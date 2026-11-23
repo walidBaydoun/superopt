@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+.vscode/
+.idea/
+*.egg-info/
+
+# large enumeration outputs and checkpoints (keep results CSVs and rules.json)
+experiments/checkpoints/
+*.npy
+*.pkl
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
+report/*.bbl
+report/*.blg
