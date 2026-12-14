@@ -1,14 +1,22 @@
-"""to_qiskit() converter and cost() counter. Owner: Rayen."""
 
 from qiskit import QuantumCircuit
+
+from .circuit import N_QUBITS, N_CLBITS, is_valid_op
 
 
 def to_qiskit(circuit):
     """Convert an internal circuit into a Qiskit QuantumCircuit."""
 
-    qc = QuantumCircuit(3, 2)
+    qc = QuantumCircuit(N_QUBITS, N_CLBITS)
 
     for op in circuit:
+
+        # Support tuples and operations loaded from JSON.
+        op = tuple(op)
+
+        if not is_valid_op(op):
+            raise ValueError(f"Invalid operation: {op}")
+
         name = op[0]
 
         if name == "h":
@@ -40,8 +48,5 @@ def to_qiskit(circuit):
 
             with qc.if_test((qc.clbits[c], 1)):
                 qc.z(q)
-
-        else:
-            raise ValueError(f"Unknown operation: {name}")
 
     return qc
