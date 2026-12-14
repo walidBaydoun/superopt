@@ -42,7 +42,10 @@ import numpy as np
 from .circuit import N_CLBITS, N_QUBITS, OP_ARGS, all_ops
 from .semantics import SIZE, op_channel
 
-COST_KEYS = ("cx", "meas", "cond")
+# Primary costs answer the research question; secondary costs refine it.
+PRIMARY = ("cx", "meas", "cond")          # two-qubit gates, mid-circuit measurements, conditional ops
+SECONDARY = ("oneq", "reset")             # single-qubit gates (h, s, x), resets
+COST_KEYS = PRIMARY + SECONDARY
 
 
 # ---------- alphabet and costs ----------
@@ -58,14 +61,30 @@ def alphabet(n_qubits=N_QUBITS):
 
 
 def op_cost(op):
-    return (int(op[0] == "cx"), int(op[0] == "measure"), int(op[0] in ("if_x", "if_z")))
+    """(cx, meas, cond, oneq, reset) counts of one op."""
+    name = op[0]
+    return (int(name == "cx"), int(name == "measure"), int(name in ("if_x", "if_z")),
+            int(name in ("h", "s", "x")), int(name == "reset"))
 
 
 def circuit_cost(circuit):
-    c = np.zeros(3, dtype=int)
+    c = np.zeros(len(COST_KEYS), dtype=int)
     for op in circuit:
         c += op_cost(op)
     return tuple(int(x) for x in c)
+
+
+def circuit_depth(circuit):
+    """Number of layers: each op waits for every qubit and classical bit it touches."""
+    busy = {}
+    depth = 0
+    for op in circuit:
+        wires = [(kind, a) for kind, a in zip(OP_ARGS[op[0]], op[1:])]
+        layer = 1 + max((busy.get(w, 0) for w in wires), default=0)
+        for w in wires:
+            busy[w] = layer
+        depth = max(depth, layer)
+    return depth
 
 
 # ---------- relabeling ----------

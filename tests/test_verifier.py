@@ -72,3 +72,14 @@ def test_discard_agrees_with_semantics():
         s = random_state(rng)
         assert np.allclose(discard_bit(apply(a, s), 1), discard_bit(apply(b, s), 1))
     assert equivalent(a, b, discard=1)
+
+
+def test_rule_kinds():
+    from superopt.enumerate import circuit_cost, circuit_depth
+    from superopt.rules import classify
+    k = lambda lhs, rhs: classify(circuit_cost(rhs), circuit_cost(lhs))
+    assert k((("cx", 0, 1), ("cx", 0, 1)), ()) == "pure"
+    assert k((("h", 0), ("h", 0)), ()) == "secondary"
+    assert k((("cx", 0, 1), ("measure", 0, 0)), (("measure", 0, 0), ("if_x", 0, 1))) == "trade"
+    assert k((("measure", 0, 0), ("if_x", 0, 0)), (("reset", 0),)) == "pure"
+    assert circuit_depth((("h", 0), ("h", 1), ("cx", 0, 1), ("measure", 1, 0), ("if_x", 0, 2))) == 4

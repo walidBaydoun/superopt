@@ -6,7 +6,8 @@ from qiskit import QuantumCircuit
 from qiskit.transpiler import PassManager
 
 from superopt.circuit import all_ops
-from superopt.enumerate import circuit_cost
+from superopt.enumerate import COST_KEYS, circuit_cost
+from superopt.rules import WEIGHTS
 from superopt.reverify import reverify
 from superopt.rewrite_pass import DynamicRulesPass, _to_item
 from superopt.verifier import equivalent
@@ -55,6 +56,13 @@ def test_proposal_rule3_not_applied_when_bit_read_later(pm):
     assert all(op[0] != "reset" for op in out) or circuit_cost(out) <= circuit_cost(c)
 
 
+def test_single_qubit_simplification(pm):
+    c = (("h", 0), ("h", 0), ("s", 1), ("s", 1), ("s", 1), ("s", 1), ("cx", 0, 1))
+    out = from_qc(pm.run(to_qc(c)))
+    assert circuit_cost(out)[3] == 0            # all single-qubit gates gone
+    assert equivalent(c, out)
+
+
 def test_cx_after_reset_removed(pm):
     c = (("reset", 0), ("cx", 0, 1), ("h", 2))
     out = from_qc(pm.run(to_qc(c)))
@@ -69,8 +77,9 @@ def test_random_circuits_stay_equivalent(pm, seed):
     c = tuple(ops[i] for i in rng.integers(len(ops), size=int(rng.integers(6, 14))))
     out = from_qc(pm.run(to_qc(c)))
     assert equivalent(c, out), (c, out)
-    w = lambda x: x[0] + x[1] + 0.5 * x[2]
-    assert w(circuit_cost(out)) <= w(circuit_cost(c))
+    weights = [WEIGHTS[k] for k in COST_KEYS]
+    w = lambda x: sum(a * b for a, b in zip(x, weights))
+    assert w(circuit_cost(out)) <= w(circuit_cost(c)) + 1e-9
 
 
 def test_larger_circuit_with_unrelated_gates(pm):
