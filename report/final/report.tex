@@ -425,17 +425,28 @@ replace, because a copy occupies only the classical controller and frees the qub
 
 \begin{figure}[!htb]
 \centering
-\fbox{\parbox{0.9\columnwidth}{\centering\vspace{8mm}Fig.~3 pending (sweep rerun)\vspace{8mm}}}
+\includegraphics[width=\columnwidth]{figures/fig3_fidelity_vs_pm.pdf}
 \caption{Mean Hellinger fidelity over the 15 benchmarks versus readout error $p_m$, with
 Kingston gate noise (left) and also $T_1$/$T_2$ decay while qubits wait (right). Error bars:
-one standard deviation over 5 simulator seeds, 8,192 shots each.}
+one standard deviation over 5 simulator seeds, 8,192 shots each (at most 0.002, smaller than
+the markers). In the left panel \texttt{o3} and \texttt{o3\_4} coincide, since resets carry no
+gate noise.}
 \label{fig:fidelity}
 \end{figure}
 
 \subsection{Fidelity versus Measurement Error}
 Fig.~\ref{fig:fidelity} shows the mean Hellinger fidelity
 $F=\big(\sum_v\sqrt{P(v)Q(v)}\big)^2$ between the ideal and the simulated output distribution as
-the readout error $p_m$ grows. \textbf{[Fig.~3 and this paragraph are pending: the measurement-error sweep is being rerun with independent simulator seeds.]} In the main run with Kingston's own readout errors,
+the readout error $p_m$ grows. As $p_m$ increases, the fidelity of every pipeline falls,
+because each recorded bit is flipped more often. The pipelines that remove mid-circuit
+measurements fall more slowly. With gate and readout noise only, the rules raise the fidelity
+from 0.959 to 0.963 at $p_m=0.5\%$ and from 0.766 to 0.791 at $p_m=5\%$ compared to
+\texttt{o3\_4}. This is because a removed measurement, or one replaced by a copy, is one fewer
+readout error that can be fed forward into later operations. With idle decay, the
+whole-program methods add the largest gain: from 0.936 to 0.960 at $p_m=0.5\%$ and from 0.750
+to 0.789 at $p_m=5\%$, since the qubits no longer wait for feed-forward. Hence, the gains grow
+with the measurement error, from 2.4 to 3.9 percentage points. In the main run with
+Kingston's own readout errors,
 the mean fidelity with idle decay is 0.927 for \texttt{o3}, 0.934 for \texttt{o3\_4}, 0.936 with
 the rules and 0.959 with the whole-program methods. The largest single gains are in the
 3-hop teleportation chain (0.872 to 0.943) and the random circuits (for example 0.912 to 0.985),

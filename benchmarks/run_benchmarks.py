@@ -219,7 +219,10 @@ def main(quick=False, copy_ns=600.0, sweep=False, sweep_only=False):
     print(f"device: {hw.BACKEND.name} (Heron r2), calibration snapshot {hw.SNAPSHOT}; "
           f"feed-forward {hw.T_FF * 1e9:.0f} ns, copy {copy_ns:.0f} ns\n")
     rows, all_variants = [], {}
-    for name, circ in suite():
+    part = os.environ.get("SWEEP_PART")            # "k/N": this process does benchmarks k, k+N, ...
+    for idx, (name, circ) in enumerate(suite()):
+        if sweep_only and part and idx % int(part.split("/")[1]) != int(part.split("/")[0]):
+            continue
         n, m = circ.num_qubits, circ.num_clbits
         ideal = output_distribution(circ, n, m)
         variants, info = build_variants(circ, rule_pass, passes, t_copy)
@@ -244,7 +247,8 @@ def main(quick=False, copy_ns=600.0, sweep=False, sweep_only=False):
                   f"F={row['F']:.4f} F_idle={row['F_idle']:.4f}  {row['winning_order']}", flush=True)
     os.makedirs(os.path.join(ROOT, "experiments"), exist_ok=True)
     if sweep_only:
-        noise_sweep(all_variants, os.path.join(ROOT, "experiments", "noise_sweep.csv"))
+        suffix = f"_part{part.split('/')[0]}" if part else ""
+        noise_sweep(all_variants, os.path.join(ROOT, "experiments", f"noise_sweep{suffix}.csv"))
         return
     path = os.path.join(ROOT, "experiments", "benchmarks_quick.csv" if quick else "benchmarks.csv")
     with open(path, "w", newline="") as fh:
