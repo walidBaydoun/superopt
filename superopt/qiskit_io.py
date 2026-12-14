@@ -25,6 +25,10 @@ def to_qiskit(circuit):
         elif name == "s":
             qc.s(op[1])
 
+        elif name == "copy":
+            src, dst = op[1], op[2]
+            qc.store(qc.clbits[dst], qc.clbits[src])
+
         elif name == "x":
             qc.x(op[1])
 
@@ -63,7 +67,8 @@ def circuit_metrics(qc):
         "cond": 0,
         "single_qubit": 0,
         "conditional_blocks": 0,
-        "total_ops": 0
+        "total_ops": 0,
+        "copy": 0
     }
 
     def visit(circuit, conditional=False):
@@ -88,6 +93,9 @@ def circuit_metrics(qc):
 
             elif op.name == "measure":
                 counts["meas"] += 1
+
+            elif op.name == "store":
+                counts["copy"] += 1
 
             elif op.name == "reset":
                 counts["reset"] += 1

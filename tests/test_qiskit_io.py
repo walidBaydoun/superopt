@@ -26,10 +26,12 @@ def test_conversion(op):
     assert qc.num_clbits == 2
     assert len(qc.data) == 1
 
-    expected = (
-        "if_else" if op[0].startswith("if_")
-        else op[0]
-    )
+    if op[0].startswith("if_"):
+        expected = "if_else"
+    elif op[0] == "copy":
+        expected = "store"
+    else:
+        expected = op[0]
 
     assert qc.data[0].operation.name == expected
 
@@ -99,3 +101,25 @@ def test_cost():
         "reset": 1,
         "cond": 2
     }
+
+
+
+def test_copy_one():
+    qc = to_qiskit((
+        ("x", 0),
+        ("measure", 0, 0),
+        ("copy", 0, 1)
+    ))
+
+    assert simulate(qc) == {"11": 128}
+
+
+def test_copy_zero():
+    qc = to_qiskit((
+        ("x", 0),
+        ("measure", 0, 1),
+        ("copy", 0, 1)
+    ))
+
+    assert simulate(qc) == {"00": 128}
+

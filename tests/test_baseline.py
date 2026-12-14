@@ -1,7 +1,7 @@
 from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
 
-from superopt.baselines import (
+from superopt.baseline import (
     baseline_o3,
     baseline_dynamic
 )
@@ -58,3 +58,22 @@ def test_arbitrary_input_baseline():
     )
 
     assert cost(optimized)["reset"] == 1
+
+
+from qiskit_aer import AerSimulator
+from superopt.qiskit_io import to_qiskit
+
+def test_copy_transpilation():
+    qc = to_qiskit((
+        ("x", 0),
+        ("measure", 0, 0),
+        ("copy", 0, 1),
+    ))
+
+    optimized = baseline_o3(qc)
+
+    counts = AerSimulator().run(
+        optimized, shots=128
+    ).result().get_counts()
+
+    assert counts == {"11": 128}

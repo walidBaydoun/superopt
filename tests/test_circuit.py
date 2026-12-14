@@ -1,10 +1,10 @@
 from superopt.circuit import all_ops, is_valid_op
 
 
-def test_36_ops():
+def test_38_ops():
     ops = all_ops()
-    assert len(ops) == 36
-    assert len(set(ops)) == 36
+    assert len(all_ops()) == 38
+    assert len(set(ops)) == 38
     assert all(is_valid_op(op) for op in ops)
 
 
@@ -13,3 +13,11 @@ def test_invalid_ops_rejected():
     assert not is_valid_op(("h", 3))
     assert not is_valid_op(("measure", 0, 2))
     assert not is_valid_op(("t", 0))
+
+
+def test_copy_validation():
+    assert is_valid_op(("copy", 0, 1))
+    assert is_valid_op(("copy", 1, 0))
+
+    assert not is_valid_op(("copy", 0, 0))
+    assert not is_valid_op(("copy", 0, 2))
