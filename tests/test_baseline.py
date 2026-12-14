@@ -1,7 +1,7 @@
 from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
 
-from superopt.baselines import (
+from superopt.baseline import (
     baseline_o3,
     baseline_dynamic
 )
