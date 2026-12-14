@@ -638,3 +638,43 @@ def post_counts(counts, post, num_clbits):
     return fixed
 
 
+
+
+def repeated_measure_to_copy(circ):
+    """'measure q->a; ...; measure q->b' with nothing touching q (and nothing writing a) in
+    between -> 'measure q->a; ...; copy a->b'. Exact: the second measurement of an
+    unchanged, already-measured qubit returns the same value and leaves it unchanged.
+    (On hardware the copy repeats the first readout error instead of drawing a new one.)"""
+    out = circ.copy_empty_like()
+    last = {}                         # qubit -> clbit holding its latest measurement, or None
+    for inst in circ.data:
+        op = inst.operation
+        qs = [circ.find_bit(q).index for q in inst.qubits]
+        written = set()
+        if op.name == "measure":
+            written = {circ.find_bit(inst.clbits[0]).index}
+        elif op.name == "store":
+            written = {circ.find_bit(op.lvalue.var).index}
+        elif getattr(op, "blocks", None):
+            for b in op.blocks:
+                if b is not None:
+                    for bi in b.data:
+                        if bi.operation.name in ("measure", "store"):
+                            written |= {circ.find_bit(c).index for c in inst.clbits}
+        if op.name == "measure" and last.get(qs[0]) is not None:
+            a, b = last[qs[0]], circ.find_bit(inst.clbits[0]).index
+            if a != b:
+                out.store(out.clbits[b], out.clbits[a])
+            for k, v in list(last.items()):        # b was overwritten
+                if v == b and k != qs[0]:
+                    last[k] = None
+            continue
+        for k, v in list(last.items()):
+            if v in written:
+                last[k] = None
+        for q in qs:
+            last[q] = None
+        if op.name == "measure":
+            last[qs[0]] = circ.find_bit(inst.clbits[0]).index
+        out.append(inst)
+    return out

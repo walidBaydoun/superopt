@@ -1,0 +1,490 @@
+% EECE 435 Course Project Final Report (Fall 2026) -- IEEE conference format.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\ket}[1]{|#1\rangle}
+
+\newif\ifnotes
+\notesfalse
+\definecolor{notered}{RGB}{190,0,0}
+\newcommand{\notebox}[1]{\ifnotes\par\smallskip\noindent{\color{notered}%
+  \fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \footnotesize\raggedright #1}}}\par\smallskip\fi}
+\newcounter{phcount}
+\DeclareRobustCommand{\ph}[1]{\stepcounter{phcount}{\color{gray}[#1]}}
+\AtEndDocument{\ifnum\value{phcount}>0\relax
+  \PackageWarningNoLine{report}{\thephcount\space placeholder(s) \string\ph{...} remain}\fi}
+
+\begin{document}
+
+\title{Exactly Verified Rewrite Rules for Dynamic Circuits: \\ What Qiskit Misses on IBM Kingston}
+
+\author{\IEEEauthorblockN{Al Waleed Baydoun, Rayen Tabet}
+\IEEEauthorblockA{EECE 435 Course Project, Problem U3 (with U4)\\
+Department of Electrical and Computer Engineering, American University of Beirut\\
+\{amb90, ret02\}@mail.aub.edu}}
+
+\maketitle
+
+% ---------------------------------------------------------------------
+\begin{abstract}
+Mid-circuit measurements, resets and classical feed-forward are slow on superconducting
+hardware: on an IBM Heron processor a measurement takes about two microseconds, while a
+two-qubit gate takes tens of nanoseconds. Production compilers optimize mostly the unitary
+parts of such dynamic circuits. In this paper, the problem of automatically discovering
+exactly verified rewrite rules for dynamic circuits, and of measuring which of them the Qiskit
+transpiler misses, is studied. Every circuit of up to four operations on three qubits and two
+classical bits is enumerated over a gate set with measurement, reset, classically controlled
+gates and classical copy, and equivalent circuits are proved equal as quantum channels with
+exact integer arithmetic. The search yields 149,254 rules. Qiskit at optimization level~3
+misses 89\% of the non-redundant rules of up to three operations. On 15 benchmark circuits
+scheduled on a calibration snapshot of the 156-qubit IBM Kingston processor, the verified
+rules shorten the total schedule by 7\% compared to level~3 with Qiskit's own dynamic-circuit
+passes, and combined with whole-program methods by 45\%, while the mean simulated fidelity
+rises from 0.934 to 0.959. Hence, automatically discovered rules and simple program-level
+methods recover latency that current compilers leave on the table.
+\end{abstract}
+
+\begin{IEEEkeywords}
+dynamic quantum circuits, superoptimization, circuit equivalence checking, quantum
+compilation, mid-circuit measurement, Qiskit
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------
+\section{Introduction}
+
+Dynamic circuits measure qubits in the middle of a computation and use the outcomes, in real
+time, to choose later operations. They are needed for quantum error correction, teleportation,
+qubit reuse and adaptive algorithms such as iterative phase estimation~\cite{corcoles2021dynamic}.
+They are also expensive. On the IBM Kingston processor used in this work, a measurement takes
+2280~ns and a reset 2312~ns, while a CZ gate takes 68~ns~\cite{qiskitibmruntime}, and a
+classically controlled gate must wait about 600~ns for the outcome to reach the
+controller~\cite{ibm2025dynamic}. Every measurement, reset or feed-forward that a compiler
+removes therefore saves time, during which idle qubits decohere. Yet compilers optimize these
+operations with a few hand-written passes, and nobody knows how many valid simplifications
+they miss.
+
+Two lines of work address parts of this problem. Quartz~\cite{xu2022quartz} enumerates all
+small circuits over a gate set, groups the equivalent ones, verifies them and applies the
+resulting transformations with a cost-guided search. It removes the need to write rules by
+hand. However, its semantics are unitary matrices, so it cannot express measurement, reset or
+feed-forward. Chen~\cite{chen2025branch} showed that Qiskit and tket fail to exploit
+branch-specific simplifications in dynamic circuits, and proposed recursive branch expansion,
+which moves independent sub-circuits into both branches of a conditional before running the
+Qiskit transpiler. It reduces the depth and gate count of execution paths of random circuits.
+However, branch expansion is a single hand-designed transformation, its output can grow
+exponentially with the nesting depth, and it relies on the existing transpiler to find the
+actual simplifications.
+
+To the best of our knowledge, no existing work automatically discovers rewrite rules between
+dynamic circuits, verifies them exactly, and measures which of them a production compiler
+misses on a real device model. In this paper, we answer the following question: how many
+exactly verified rules over measurement, reset, feed-forward and classical copy reduce a
+hardware cost, what fraction does Qiskit at optimization level~3 miss, and how much latency
+and fidelity do they recover on IBM Kingston?
+
+The main contribution of this paper is a superoptimizer for dynamic circuits in the spirit of
+Quartz: bounded enumeration of all circuits up to four operations, exact channel-level
+verification, and a measured comparison with Qiskit on a single, pinned device model. Towards
+achieving this goal, we make the following key contributions.
+\begin{itemize}
+\item We build an exact verifier and enumerator for dynamic circuits with 38 operations,
+including classical copy, and extract 149,254 verified rules, ranked with error rates taken
+from an IBM Kingston calibration snapshot.
+\item We show that Qiskit~2.6.2 at level~3, with its dynamic-circuit passes, misses 89\% of the
+non-redundant rules of up to three operations, because its optimizer treats measurements,
+resets and conditionals as barriers.
+\item We build a Qiskit pass that applies the rules with explicitly checked context
+conditions, and whole-program methods that defer Pauli corrections to classical
+post-processing. On 15 benchmarks scheduled on IBM Kingston, they shorten the total schedule
+by up to 45\% compared to the strongest Qiskit baseline, with every output verified exactly.
+\end{itemize}
+
+The rest of this paper is organized as follows. Section~\ref{sec:bg} gives the background,
+Section~\ref{sec:model} the system model, Section~\ref{sec:approach} the approach,
+Section~\ref{sec:results} the results, and Section~\ref{sec:conc} concludes.
+
+% ---------------------------------------------------------------------
+\section{Background}\label{sec:bg}
+
+\textbf{Dynamic circuits as channels.} With $n$ qubits and $m$ classical bits, the state of a
+dynamic circuit is a classical--quantum state $\sum_{v} \ket{v}\!\langle v| \otimes \rho_v$,
+where $v\in\{0,1\}^m$ is the content of the classical bits and $\rho_v$ is the unnormalized
+density matrix of the qubits in that classical branch; $\mathrm{Tr}\,\rho_v$ is the probability
+of reading $v$~\cite{nielsen2010}. Gates act as $\rho_v\mapsto U\rho_vU^\dagger$ in every
+branch. A measurement of qubit $q$ into bit $c$ splits each branch by the outcome and writes it
+into $c$. A reset maps the qubit to $\ket{0}$. A conditional gate acts only in the branches
+where its bit is~1, and a classical copy moves each branch to the one whose destination bit
+equals its source bit. Every circuit $C$ is therefore a linear map $\Phi_C$ on these states, a
+quantum channel. Two circuits are equivalent when their channels are equal, which means equal
+outcome probabilities and equal post-measurement states for every input.
+
+\textbf{Qiskit transpiler.} Qiskit~\cite{javadi2024qiskit} compiles a circuit through layout,
+routing, basis translation and optimization stages. Optimization level~3 repeats
+commutation-based cancellation and one- and two-qubit resynthesis until the circuit stops
+improving. In the version we use (2.6.2), control-flow blocks are optimized only inside
+themselves, and, from our reading of its commutation checker, a conditional block does not
+commute with anything, and a measurement or reset does not commute with any gate on its
+qubit. Qiskit also ships passes for dynamic circuits, such as \texttt{RemoveResetInZeroState}
+and \texttt{ResetAfterMeasureSimplification}, that level~3 never runs. We checked this by
+recording every pass executed during transpilation.
+
+% ---------------------------------------------------------------------
+\section{System Model and Problem Formulation}\label{sec:model}
+
+We consider the pipeline shown in Fig.~\ref{fig:system}. Its goal is to turn a dynamic circuit
+into an equivalent one that runs faster and with fewer errors on IBM Kingston.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+  node distance=2.2mm and 2.2mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              minimum height=8mm, text width=14.5mm, inner sep=1.5pt},
+  arr/.style={-{Stealth[length=1.4mm]}}]
+\node[box] (enum) {Enumerate\\$\le$4 ops};
+\node[box, right=of enum] (ver) {Exact\\verifier};
+\node[box, right=of ver] (rules) {149k\\rules};
+\node[box, right=of rules] (census) {Census vs\\Qiskit O3};
+\node[box, below=4mm of enum] (in) {Benchmark\\circuit};
+\node[box, right=of in] (o34) {O3 + 4\\Qiskit passes};
+\node[box, right=of o34] (pass) {Rules\\pass};
+\node[box, right=of pass] (wp) {Whole-\\program};
+\node[box, below=4mm of pass, text width=36mm] (dev) {Compile onto Kingston,\\schedule, noisy simulation};
+\draw[arr] (enum) -- (ver); \draw[arr] (ver) -- (rules); \draw[arr] (rules) -- (census);
+\draw[arr] (in) -- (o34); \draw[arr] (o34) -- (pass); \draw[arr] (pass) -- (wp);
+\draw[arr] (rules) -- (pass);
+\draw[arr] (wp) |- (dev);
+\end{tikzpicture}
+\caption{System model. Top: rule discovery, which needs no device. Bottom: the compiler
+pipeline. Every pipeline, including the baselines, ends with the same compilation onto IBM
+Kingston, so all durations and fidelities are measured on one device model.}
+\label{fig:system}
+\end{figure}
+
+\textbf{Rule universe.} Rules are circuits over three qubits and two classical bits built from
+38 operations: $H$, $S$, $X$ and reset on each qubit, CX on each ordered pair, a measurement of
+each qubit into each bit, a classically controlled $X$ or $Z$ on each qubit conditioned on each
+bit, and a copy of each bit into the other (Qiskit's \texttt{store}). The proposal allowed a
+copy only as a test case; it is now part of the operation set, as requested in the proposal
+feedback. A \emph{rule} $C\to C'$ is a pair with $\Phi_C=\Phi_{C'}$. A
+\emph{context-dependent} rule holds only when a bit $c$ is discarded,
+$\mathrm{Tr}_c\circ\Phi_C=\mathrm{Tr}_c\circ\Phi_{C'}$, and may be applied only where $c$ is
+overwritten before it is read.
+
+\textbf{Device model.} All numbers refer to IBM Kingston, a 156-qubit Heron~r2 processor, as
+recorded in its calibration snapshot of 15 April 2026 shipped with qiskit-ibm-runtime
+0.52.1~\cite{qiskitibmruntime}. The snapshot gives, per qubit and qubit pair, the durations of
+$\sqrt{X}$, $X$ and CZ gates, measurements and resets, the gate and readout errors, and $T_1$
+and $T_2$ (medians: CZ error 0.18\%, $\sqrt{X}$ error 0.024\%, readout error 0.95\%,
+$T_1=283~\mu$s, $T_2=144~\mu$s). Two numbers are not in the snapshot. The feed-forward
+latency is $t_{\rm ff}=600$~ns, as reported by IBM for the same processor
+generation~\cite{ibm2025dynamic}. The latency of a classical copy is not published; we assume
+$t_{\rm copy}=t_{\rm ff}$ and report the sensitivity to this choice.
+
+\textbf{Benchmarks and baselines.} We use 15 circuits: teleportation chains with 1 to 3 hops,
+iterative phase estimation with 3 to 5 bits~\cite{corcoles2021dynamic}, a dynamic GHZ
+preparation on 3 and 4 data qubits, a distance-3 repetition-code memory with 1 and 2 syndrome
+rounds, and five random dynamic circuits on four qubits. Each circuit starts in $\ket{0}^{n}$
+with all bits at 0, and its output is the distribution of all classical bits. The first
+baseline (\texttt{o3}) is Qiskit 2.6.2 at optimization level~3 onto the Kingston target. The
+second, stronger baseline (\texttt{o3\_4}) adds Qiskit's four dynamic-circuit passes that
+level~3 does not run: \texttt{RemoveResetInZeroState}, \texttt{RemoveFinalReset},
+\texttt{OptimizeSwapBeforeMeasure} and \texttt{ResetAfterMeasureSimplification}.
+
+\subsection{Problem Formulation}
+
+The first goal is the census. Let $n_k(C)$ count the operations of kind
+$k\in\{\mathrm{cx},\mathrm{meas},\mathrm{cond},\mathrm{1q},\mathrm{reset},\mathrm{copy}\}$ in $C$,
+and let
+\begin{equation}
+w(C)=\sum_k \omega_k\, n_k(C)
+\label{eq:cost}
+\end{equation}
+be its weighted cost, where $\omega_k$ is the error rate of kind $k$ on Kingston. We count the
+rules $C\to C'$ with $w(C')<w(C)$, and the fraction for which $w(Q(C))>w(C')$, where $Q(C)$ is
+the output of Qiskit's baseline on $C$.
+
+The second goal is, for a benchmark $C$, to find
+\begin{equation}
+C^{\star}=\arg\min_{C'} D(C') \quad \text{s.t.} \quad P_{C'}\circ\pi = P_C,
+\label{eq:goal}
+\end{equation}
+where $D$ is the duration of the as-soon-as-possible (ASAP) schedule of $C'$ on Kingston,
+$P_C$ is the output distribution of $C$, and $\pi$ is a classical post-processing map of the
+recorded bits (the identity unless corrections are deferred). The problem is hard because
+the space of circuits grows exponentially with their size, because equivalence must hold for
+all inputs, which rules out sampling, and because Qiskit's own scheduling passes do not accept
+control flow. We split it into exact rule discovery, rule application with checked context
+conditions, and whole-program methods, described next.
+
+% ---------------------------------------------------------------------
+\section{Proposed Approach}\label{sec:approach}
+
+The approach has two halves. The first discovers rules once, without any device. The second
+applies them, with a few whole-program methods, to a circuit before the common final
+compilation onto Kingston. All components are our own Python code on top of NumPy and Qiskit,
+except where stated.
+
+\subsection{Exact Verifier}
+For three qubits and two bits, $\Phi_C$ is a $256\times256$ matrix acting on the
+$4\times8\times8$ classical--quantum state. Every operation except $H$ has entries in
+$\{0,\pm1,\pm i\}$. Using the unnormalized $H=\left[\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right]$,
+the channel of any circuit is a Gaussian-integer matrix scaled by $2^{h}$, where $h$ is its
+number of $H$ gates. Two circuits are compared by cross-multiplying these scales, so the test
+is exact and is a proof, not a numerical estimate.
+
+\subsection{Enumeration and Rule Extraction}
+We enumerate all $\sum_{L=0}^{4}38^L=2{,}141{,}491$ circuits of up to four operations. Following
+Quartz~\cite{xu2022quartz}, circuits are grouped by a fingerprint before any pair is verified.
+Unlike Quartz, our fingerprints are exact. The fingerprint of $C$ is $w^\top\Phi_C s$ for four
+fixed random Gaussian-integer vectors $s, w$, computed for all circuits of a length with a
+single matrix product by splitting each circuit into a prefix and a suffix. Equivalent circuits
+therefore always share a fingerprint. This gives 170,983 groups in under ten seconds. Inside a
+group, circuits are sorted by the weighted cost~\eqref{eq:cost}, and each canonical circuit (one
+per relabeling of qubits and bits) is verified against the cheaper members until a match is
+found. The weights are Kingston's error rates: CX 0.18\% (one CZ), measurement and reset 0.95\%,
+one-qubit gate 0.024\%, and conditional operation and copy 0.42\%, which is
+$1-e^{-t_{\rm ff}/T_2}$, the dephasing during one feed-forward wait. A rule is \emph{pure} if
+no primary cost (CX, measurements, conditionals) rises and one falls; \emph{secondary} if the
+primary costs are unchanged and a secondary one (one-qubit gates, resets, copies) falls; and a
+\emph{trade} otherwise. A rule is \emph{redundant} if a contiguous part of its left side is
+already the left side of a smaller rule. The search repeats with each bit discarded to find
+context-dependent rules. It takes 21~minutes on two CPU cores.
+
+\subsection{Rewrite Pass}
+A Qiskit \texttt{TransformationPass} applies the rules. Each instruction in the operation set
+starts a window that grows forward up to four operations, three qubits and two bits, skipping
+instructions on disjoint wires. The window is relabeled to the canonical form and looked up,
+longest window first. A context-dependent rule is applied only if the pass proves that its
+discarded bit is overwritten by a measurement before any instruction reads it. This makes the
+condition explicit and checks it at every application. Every applied window is re-verified
+exactly.
+
+\subsection{Whole-Program Methods}
+Some savings need facts about the whole program, which rules over three qubits cannot see.
+We add methods that assume, explicitly, that the program starts in $\ket{0}^n$ with bits at 0
+and that only its classical output matters. (i)~Known-value propagation removes resets of
+qubits already in $\ket{0}$ and conditionals on bits whose value is fixed. (ii)~Dead-code
+removal deletes operations whose effect never reaches a recorded bit. (iii)~Pauli-correction
+deferral removes conditional $X$ and $Z$ corrections: a correction is propagated through the
+following Clifford gates as a Pauli frame, and if it reaches a measurement as an $X$, the
+recorded bit is flipped in post-processing (the map $\pi$ in~\eqref{eq:goal}); a $Z$ reaching a
+measurement has no effect. (iv)~A repeated measurement of an untouched qubit becomes a classical
+copy. The pipeline tries several orders of these methods and of the rules pass and keeps the
+one with the shortest Kingston schedule, so it is never slower than the rules pass alone.
+
+\subsection{Implementation and Verification}
+The software is Python~3.13, Qiskit~2.6.2, Qiskit Aer~0.18.4 and qiskit-ibm-runtime~0.52.1.
+The code is checked in four ways. First, 255 unit tests cover the semantics, the verifier, the
+pass and the benchmarks, including the proposal's test rules. Second, 8,081 rules (all 3,081 of
+size 2 and 3 and 5,000 random rules of size 4) were re-checked with a separate simulator that
+builds each channel from Qiskit's own gate matrices and shares no code with the verifier; none
+failed. Third, every one of the 75 final, device-mapped benchmark circuits is compared exactly
+with the original program by computing its full output distribution. Fourth, noisy simulations
+use fixed seeds (11 for the main run, $k\cdot 1{,}000{,}003$ for $k=1,\dots,5$ in the sweep). While doing so, we found that Qiskit
+Aer~0.18.4 adds up the readout errors of all measurements written to the same bit when it uses
+its measurement-sampling shortcut (three writes at 10\% give 24\% flipped bits instead of
+10\%). We avoid this by giving every measurement its own bit in simulation and keeping the last
+write. We also found that Aer seeds shot $i$ with the seed plus $i$, so consecutive seeds
+simulate almost the same shots on dynamic circuits; the sweep seeds are therefore spaced by
+1,000,003.
+
+% ---------------------------------------------------------------------
+\section{Results and Analysis}\label{sec:results}
+
+This section answers three questions. First, how many rules exist and how many does Qiskit
+miss? Second, how much do the rules and the whole-program methods change the structure and
+duration of real dynamic circuits on Kingston? Third, how does this translate into fidelity as
+the measurement error grows? Table~\ref{tab:setup} gives the setup.
+
+\begin{table}[!htb]
+\centering
+\caption{Simulation Parameters}
+\label{tab:setup}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.36\columnwidth}p{0.6\columnwidth}@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Rule universe & 3 qubits, 2 bits, 38 operations, $\le 4$ ops \\
+Device & IBM Kingston (Heron r2), 15 Apr.\ 2026 \\
+Feed-forward / copy & 600~ns / 600~ns (copy assumed) \\
+Benchmarks & 15 circuits, 3 to 7 qubits \\
+Noise (main run) & Kingston gate, readout, $T_1$/$T_2$ \\
+Readout sweep $p_m$ & 0.5, 1, 2, 5\% (Kingston gate noise) \\
+Shots & 20{,}000 (main), 8{,}192 (sweep) \\
+Seeds & transpiler 0--2; simulator 11 (main); 5 sweep seeds spaced by 1{,}000{,}003 \\
+Baselines & \texttt{o3}, \texttt{o3\_4} (level 3 + 4 passes) \\
+Software & Qiskit 2.6.2, Aer 0.18.4, Python 3.13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rules and the Qiskit Census}
+Table~\ref{tab:rules} shows the verified rules by size and kind. The search finds 149,254
+rules, of which 38,864 are not redundant and 57,296 need a discarded bit. Two of the three test
+rules of the proposal are found as pure rules: measuring a qubit twice into two bits equals
+measuring once and copying the bit, and a measurement followed by a conditional $X$ on the
+same qubit equals a reset when the bit is discarded. The third test rule relates a CX before a measurement to a measurement followed by a conditional $X$. On Kingston it is found in the reverse direction, measurement and conditional $X$ to CX and measurement, because a CZ (0.18\%) is cheaper than a conditional (0.42\%).
+
+\begin{table}[!htb]
+\centering
+\caption{Verified Rules by Size and Kind (All / Non-Redundant), and Share of the
+Non-Redundant Rules Without a Discarded Bit That Qiskit Misses}
+\label{tab:rules}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Size & Pure & Secondary & Trade & Missed \\
+\midrule
+2 & 18 / 18 & 36 / 36 & 5 / 5 & 25/30 (83\%) \\
+3 & 1301 / 401 & 1287 / 831 & 434 / 133 & 454/508 (89\%) \\
+4 & 77{,}733 / 10{,}945 & 49{,}958 / 24{,}197 & 18{,}482 / 2298 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the census, we compiled the left side of every non-redundant rule of size 2 and 3 that
+needs no discarded bit with level~3 and Qiskit's channel-preserving dynamic passes. Qiskit
+misses 479 of these 538 rules (89\%), and 245 of the 258 pure ones (95\%). The 59 rules it does
+find are those its existing passes already cover, such as a diagonal gate before a
+measurement, cancelling CX and $X$ gates, or a reset after a measurement. The rest are missed
+because its optimizer cannot move gates past a measurement, a reset or a conditional block,
+which is exactly where the dynamic rules apply. Rules that need a discarded bit are left out, since
+Qiskit cannot know that a bit is dead. Hence, the measured share is a lower bound on what
+Qiskit misses.
+
+Following the proposal feedback, we also counted the rule families that fire on the
+benchmarks. Only 10 distinct families (left sides up to relabeling) fire. The most frequent
+one, ``measure $q\!\to\! c$; if($c$) $X$ on $t$'' $\to$ ``CX $q,t$; measure $q\!\to\! c$'',
+fires 24 times in 5 benchmarks: it replaces a 600~ns feed-forward by a 68~ns gate. Four of the
+10 families replace a repeated measurement with a classical copy. Hence, a small set of rules
+carries the gains, and they are the rules on measurement and feed-forward that Qiskit misses.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_structure.pdf}
+\caption{Structure of each benchmark on Kingston after each pipeline: two-qubit gates (CZ),
+mid-circuit measurements (measurements followed by another operation on their qubit or whose
+bit is read later), conditional operations, and depth. Hatched: the whole-program methods.
+The rules (green) remove conditionals and mid-circuit measurements in the teleportation and
+random circuits; the whole-program methods remove almost all remaining feed-forward.}
+\label{fig:structure}
+\end{figure*}
+
+\subsection{Structure and Duration on Kingston}
+Fig.~\ref{fig:structure} shows, for each benchmark, the proposal's metrics after each pipeline.
+Over the 15 circuits, the rules pass reduces mid-circuit measurements from 48 to 40 and
+conditional operations from 36 to 31 compared to \texttt{o3\_4}, at the cost of 2 more CZ
+gates. The whole-program methods then reduce them to 20 and 9, and the CZ count from 128 to 87.
+Table~\ref{tab:duration} gives the scheduled durations. Qiskit's own unused passes already
+shorten the schedule by 21\% compared to plain level~3, mostly by removing resets. On top of
+them, the rules shorten it by another 7\%, mostly in the random circuits, where they turn
+feed-forward into gates and repeated measurements into copies. The whole-program methods give
+the largest gain, 45\% in total. In the teleportation chains, deferring the corrections turns a
+schedule that grows with every hop into a constant 2.5~$\mu$s, a 78\% reduction for three
+hops. For iterative phase estimation, nothing beyond Qiskit's own passes helps, because its
+corrections are non-Clifford phase rotations that cannot be deferred.
+
+\begin{table}[!htb]
+\centering
+\caption{Scheduled Duration on IBM Kingston ($\mu$s, ASAP)}
+\label{tab:duration}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Benchmark & \texttt{o3} & \texttt{o3\_4} & +rules & +whole \\
+\midrule
+Teleport, 3 hops & 11.5 & 11.5 & 11.4 & 2.5 \\
+Iter.\ phase est., 5 & 24.1 & 14.1 & 14.1 & 14.1 \\
+Dynamic GHZ, 4 & 8.0 & 5.7 & 5.7 & 2.8 \\
+Repetition, 2 rounds & 17.8 & 11.6 & 11.6 & 8.6 \\
+Random 3 & 14.3 & 14.3 & 10.3 & 5.2 \\
+\midrule
+All 15 (total) & 187.7 & 148.1 & 137.2 & 81.6 \\
+Change vs.\ \texttt{o3\_4} & +27\% & -- & $-7\%$ & $-45\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The copy latency is an assumption, so we varied it. Without copies, the whole-program
+pipeline totals 102.0~$\mu$s, 31\% shorter than \texttt{o3\_4}. With a copy latency of 0,
+300, 600, 1200 and 2280~ns (the duration of a measurement), it totals 79.2, 80.4, 81.6, 84.0
+and 88.3~$\mu$s. Hence, copies help even when they are as slow as the measurement they
+replace, because a copy occupies only the classical controller and frees the qubit.
+
+\begin{figure}[!htb]
+\centering
+\fbox{\parbox{0.9\columnwidth}{\centering\vspace{8mm}Fig.~3 pending (sweep rerun)\vspace{8mm}}}
+\caption{Mean Hellinger fidelity over the 15 benchmarks versus readout error $p_m$, with
+Kingston gate noise (left) and also $T_1$/$T_2$ decay while qubits wait (right). Error bars:
+one standard deviation over 5 simulator seeds, 8,192 shots each.}
+\label{fig:fidelity}
+\end{figure}
+
+\subsection{Fidelity versus Measurement Error}
+Fig.~\ref{fig:fidelity} shows the mean Hellinger fidelity
+$F=\big(\sum_v\sqrt{P(v)Q(v)}\big)^2$ between the ideal and the simulated output distribution as
+the readout error $p_m$ grows. \textbf{[Fig.~3 and this paragraph are pending: the measurement-error sweep is being rerun with independent simulator seeds.]} In the main run with Kingston's own readout errors,
+the mean fidelity with idle decay is 0.927 for \texttt{o3}, 0.934 for \texttt{o3\_4}, 0.936 with
+the rules and 0.959 with the whole-program methods. The largest single gains are in the
+3-hop teleportation chain (0.872 to 0.943) and the random circuits (for example 0.912 to 0.985),
+where long feed-forward waits disappear.
+
+\subsection{Discussion and Limitations}
+Our results stop holding in several places. Durations come from an ASAP schedule on the
+snapshot's numbers, not from runs on the chip, and the copy latency is assumed. The rules cover
+only circuits of up to four operations on three qubits and two bits; larger patterns are found
+only when they decompose into these. The whole-program methods assume a known initial state and
+a classical output, so they do not apply to a sub-circuit whose quantum output is used later,
+and correction deferral applies only to Pauli corrections followed by Clifford gates. The
+benchmarks are small (up to 7 qubits), because the output of every pipeline is verified
+exactly. The census uses a logical compilation and leaves out context-dependent rules. Finally,
+a Clifford-only basis makes Qiskit level~3 fail on 8 of our 15 circuits, so we compile the rules
+stage to Clifford+T. Together, these results lead to three main findings. First, Qiskit misses
+almost all verified simplifications that involve measurement, reset, feed-forward or copy.
+Second, a handful of rule families fire on real circuits, and they target exactly the slow
+operations. Third, the largest latency gains come from combining the rules with simple
+whole-program reasoning about corrections.
+
+% ---------------------------------------------------------------------
+\section{Conclusion}\label{sec:conc}
+In this paper, we have built a superoptimizer for dynamic circuits that enumerates all circuits
+of up to four operations over measurement, reset, feed-forward and classical copy, and proves
+each rule exactly at the channel level. We have shown that Qiskit at optimization level~3 misses
+89\% of the non-redundant rules of up to three operations. Simulation results on an IBM Kingston
+calibration snapshot have shown that the rules shorten the total schedule of 15 benchmarks by
+7\%, and by 45\% with whole-program methods, compared to level~3 with Qiskit's own
+dynamic-circuit passes, while raising the mean fidelity from 0.934 to 0.959. Future work will
+run the optimized circuits on the hardware and extend the rules to five operations and to
+conditionals on several bits.
+
+% ---------------------------------------------------------------------
+\section*{Author Contributions}
+Al Waleed Baydoun wrote the semantics, exact verifier, enumerator, rule extraction and rewrite pass, and the benchmark pipeline and device model. Rayen Tabet wrote the Qiskit interface, the baselines, the census and the benchmark circuits. Both authors analyzed the results and wrote the report.
+
+\section*{Code Availability}
+The code and data that regenerate every figure and table of this paper are submitted with it as
+\texttt{superopt.zip} and are available at \url{https://github.com/walidBaydoun/superopt}.
+\texttt{python -m superopt.rules} regenerates the rules (21~min), \texttt{python
+benchmarks/run\_benchmarks.py --sweep} the benchmark tables and the sweep, and
+\texttt{experiments/plot\_fig2.py}, \texttt{plot\_fig3.py}, \texttt{qiskit\_misses.py},
+\texttt{rules\_fired.py} and \texttt{recheck\_rules.py} the figures and remaining numbers.
+
+\section*{Use of AI}
+We used AI for the literature search, and for writing parts of the code; all results were re-run and checked by us.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

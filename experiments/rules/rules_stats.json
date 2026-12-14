@@ -1,16 +1,16 @@
 {
- "n_rules": 92327,
+ "n_rules": 149254,
  "by_kind": {
-  "secondary": 17024,
-  "pure": 60870,
-  "trade": 14433
+  "secondary": 51281,
+  "pure": 79052,
+  "trade": 18921
  },
  "by_size": {
-  "2": 29,
-  "3": 1712,
-  "4": 90586
+  "2": 59,
+  "3": 3022,
+  "4": 146173
  },
- "n_redundant": 74910,
+ "n_redundant": 110390,
  "table": [
   {
    "size": 2,
@@ -46,24 +46,56 @@
   },
   {
    "size": 2,
-   "reduces": "cx",
-   "kind": "pure",
+   "reduces": "cond",
+   "kind": "trade",
    "context": "plain",
    "count_type": "minimal",
-   "count": 2
+   "count": 4
   },
   {
    "size": 2,
-   "reduces": "cx",
-   "kind": "pure",
+   "reduces": "cond",
+   "kind": "trade",
    "context": "plain",
    "count_type": "raw",
-   "count": 2
+   "count": 4
+  },
+  {
+   "size": 2,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 24
+  },
+  {
+   "size": 2,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 24
+  },
+  {
+   "size": 2,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 3
+  },
+  {
+   "size": 2,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 3
   },
   {
    "size": 2,
    "reduces": "cx",
-   "kind": "trade",
+   "kind": "pure",
    "context": "plain",
    "count_type": "minimal",
    "count": 2
@@ -71,7 +103,7 @@
   {
    "size": 2,
    "reduces": "cx",
-   "kind": "trade",
+   "kind": "pure",
    "context": "plain",
    "count_type": "raw",
    "count": 2
@@ -98,7 +130,7 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "minimal",
-   "count": 1
+   "count": 2
   },
   {
    "size": 2,
@@ -106,7 +138,7 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "raw",
-   "count": 1
+   "count": 2
   },
   {
    "size": 2,
@@ -162,7 +194,7 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "minimal",
-   "count": 50
+   "count": 74
   },
   {
    "size": 3,
@@ -170,7 +202,7 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "raw",
-   "count": 87
+   "count": 150
   },
   {
    "size": 3,
@@ -186,7 +218,119 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "raw",
-   "count": 560
+   "count": 631
+  },
+  {
+   "size": 3,
+   "reduces": "cond",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 21
+  },
+  {
+   "size": 3,
+   "reduces": "cond",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 56
+  },
+  {
+   "size": 3,
+   "reduces": "cond",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 98
+  },
+  {
+   "size": 3,
+   "reduces": "cond",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 310
+  },
+  {
+   "size": 3,
+   "reduces": "copy",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 31
+  },
+  {
+   "size": 3,
+   "reduces": "copy",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 89
+  },
+  {
+   "size": 3,
+   "reduces": "copy",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 8
+  },
+  {
+   "size": 3,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 675
+  },
+  {
+   "size": 3,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 748
+  },
+  {
+   "size": 3,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 38
+  },
+  {
+   "size": 3,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 124
+  },
+  {
+   "size": 3,
+   "reduces": "copy",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 18
+  },
+  {
+   "size": 3,
+   "reduces": "copy",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 37
+  },
+  {
+   "size": 3,
+   "reduces": "copy",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 3
   },
   {
    "size": 3,
@@ -194,52 +338,20 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "minimal",
-   "count": 2
-  },
-  {
-   "size": 3,
-   "reduces": "cx",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "raw",
    "count": 5
   },
   {
    "size": 3,
    "reduces": "cx",
    "kind": "pure",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 45
+   "context": "discard",
+   "count_type": "raw",
+   "count": 11
   },
   {
    "size": 3,
    "reduces": "cx",
    "kind": "pure",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 171
-  },
-  {
-   "size": 3,
-   "reduces": "cx",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 12
-  },
-  {
-   "size": 3,
-   "reduces": "cx",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 18
-  },
-  {
-   "size": 3,
-   "reduces": "cx",
-   "kind": "trade",
    "context": "plain",
    "count_type": "minimal",
    "count": 51
@@ -247,10 +359,34 @@
   {
    "size": 3,
    "reduces": "cx",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 165
+  },
+  {
+   "size": 3,
+   "reduces": "cx",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 1
+  },
+  {
+   "size": 3,
+   "reduces": "cx",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 1
+  },
+  {
+   "size": 3,
+   "reduces": "cx",
    "kind": "trade",
    "context": "plain",
    "count_type": "raw",
-   "count": 177
+   "count": 1
   },
   {
    "size": 3,
@@ -258,7 +394,7 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "minimal",
-   "count": 184
+   "count": 130
   },
   {
    "size": 3,
@@ -266,7 +402,7 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "raw",
-   "count": 286
+   "count": 317
   },
   {
    "size": 3,
@@ -274,7 +410,7 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "minimal",
-   "count": 22
+   "count": 33
   },
   {
    "size": 3,
@@ -282,7 +418,15 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "raw",
-   "count": 73
+   "count": 144
+  },
+  {
+   "size": 3,
+   "reduces": "meas",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 6
   },
   {
    "size": 3,
@@ -290,7 +434,15 @@
    "kind": "trade",
    "context": "discard",
    "count_type": "raw",
-   "count": 9
+   "count": 30
+  },
+  {
+   "size": 3,
+   "reduces": "meas",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 1
   },
   {
    "size": 3,
@@ -298,7 +450,7 @@
    "kind": "trade",
    "context": "plain",
    "count_type": "raw",
-   "count": 4
+   "count": 11
   },
   {
    "size": 3,
@@ -322,7 +474,7 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "raw",
-   "count": 39
+   "count": 42
   },
   {
    "size": 3,
@@ -330,55 +482,39 @@
    "kind": "secondary",
    "context": "discard",
    "count_type": "minimal",
-   "count": 1
-  },
-  {
-   "size": 3,
-   "reduces": "oneq",
-   "kind": "secondary",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 1
-  },
-  {
-   "size": 3,
-   "reduces": "oneq",
-   "kind": "secondary",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 99
-  },
-  {
-   "size": 3,
-   "reduces": "oneq",
-   "kind": "secondary",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 346
-  },
-  {
-   "size": 3,
-   "reduces": "oneq",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 1
-  },
-  {
-   "size": 3,
-   "reduces": "oneq",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 1
-  },
-  {
-   "size": 3,
-   "reduces": "oneq",
-   "kind": "trade",
-   "context": "plain",
-   "count_type": "raw",
    "count": 11
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 31
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 108
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 373
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 8
   },
   {
    "size": 3,
@@ -400,9 +536,25 @@
    "size": 3,
    "reduces": "reset",
    "kind": "secondary",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 1
+  },
+  {
+   "size": 3,
+   "reduces": "reset",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 3
+  },
+  {
+   "size": 3,
+   "reduces": "reset",
+   "kind": "secondary",
    "context": "plain",
    "count_type": "minimal",
-   "count": 8
+   "count": 9
   },
   {
    "size": 3,
@@ -410,7 +562,7 @@
    "kind": "secondary",
    "context": "plain",
    "count_type": "raw",
-   "count": 48
+   "count": 51
   },
   {
    "size": 3,
@@ -418,7 +570,7 @@
    "kind": "trade",
    "context": "discard",
    "count_type": "minimal",
-   "count": 4
+   "count": 3
   },
   {
    "size": 3,
@@ -426,7 +578,7 @@
    "kind": "trade",
    "context": "discard",
    "count_type": "raw",
-   "count": 7
+   "count": 9
   },
   {
    "size": 3,
@@ -434,7 +586,7 @@
    "kind": "trade",
    "context": "plain",
    "count_type": "minimal",
-   "count": 11
+   "count": 10
   },
   {
    "size": 3,
@@ -442,7 +594,7 @@
    "kind": "trade",
    "context": "plain",
    "count_type": "raw",
-   "count": 53
+   "count": 55
   },
   {
    "size": 4,
@@ -450,7 +602,7 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "minimal",
-   "count": 1977
+   "count": 2781
   },
   {
    "size": 4,
@@ -458,7 +610,7 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "raw",
-   "count": 5494
+   "count": 11289
   },
   {
    "size": 4,
@@ -466,7 +618,7 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "minimal",
-   "count": 3915
+   "count": 3611
   },
   {
    "size": 4,
@@ -474,7 +626,7 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "raw",
-   "count": 30875
+   "count": 37976
   },
   {
    "size": 4,
@@ -482,7 +634,7 @@
    "kind": "trade",
    "context": "discard",
    "count_type": "minimal",
-   "count": 16
+   "count": 1141
   },
   {
    "size": 4,
@@ -490,7 +642,7 @@
    "kind": "trade",
    "context": "discard",
    "count_type": "raw",
-   "count": 34
+   "count": 5566
   },
   {
    "size": 4,
@@ -498,7 +650,7 @@
    "kind": "trade",
    "context": "plain",
    "count_type": "minimal",
-   "count": 6
+   "count": 818
   },
   {
    "size": 4,
@@ -506,71 +658,151 @@
    "kind": "trade",
    "context": "plain",
    "count_type": "raw",
+   "count": 9103
+  },
+  {
+   "size": 4,
+   "reduces": "copy",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 1055
+  },
+  {
+   "size": 4,
+   "reduces": "copy",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 7914
+  },
+  {
+   "size": 4,
+   "reduces": "copy",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 1194
+  },
+  {
+   "size": 4,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 20957
+  },
+  {
+   "size": 4,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 25760
+  },
+  {
+   "size": 4,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 779
+  },
+  {
+   "size": 4,
+   "reduces": "copy",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 5654
+  },
+  {
+   "size": 4,
+   "reduces": "copy",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 709
+  },
+  {
+   "size": 4,
+   "reduces": "copy",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 3500
+  },
+  {
+   "size": 4,
+   "reduces": "copy",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 427
+  },
+  {
+   "size": 4,
+   "reduces": "cx",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 354
+  },
+  {
+   "size": 4,
+   "reduces": "cx",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 1747
+  },
+  {
+   "size": 4,
+   "reduces": "cx",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 1222
+  },
+  {
+   "size": 4,
+   "reduces": "cx",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 10119
+  },
+  {
+   "size": 4,
+   "reduces": "cx",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 86
+  },
+  {
+   "size": 4,
+   "reduces": "cx",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 126
+  },
+  {
+   "size": 4,
+   "reduces": "cx",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "minimal",
    "count": 13
   },
   {
    "size": 4,
    "reduces": "cx",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 133
-  },
-  {
-   "size": 4,
-   "reduces": "cx",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 1012
-  },
-  {
-   "size": 4,
-   "reduces": "cx",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 913
-  },
-  {
-   "size": 4,
-   "reduces": "cx",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 11262
-  },
-  {
-   "size": 4,
-   "reduces": "cx",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 857
-  },
-  {
-   "size": 4,
-   "reduces": "cx",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 1875
-  },
-  {
-   "size": 4,
-   "reduces": "cx",
-   "kind": "trade",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 1073
-  },
-  {
-   "size": 4,
-   "reduces": "cx",
    "kind": "trade",
    "context": "plain",
    "count_type": "raw",
-   "count": 9879
+   "count": 159
   },
   {
    "size": 4,
@@ -578,7 +810,7 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "minimal",
-   "count": 7081
+   "count": 4482
   },
   {
    "size": 4,
@@ -586,7 +818,7 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "raw",
-   "count": 14904
+   "count": 17762
   },
   {
    "size": 4,
@@ -594,7 +826,7 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "minimal",
-   "count": 531
+   "count": 752
   },
   {
    "size": 4,
@@ -602,7 +834,7 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "raw",
-   "count": 4756
+   "count": 9015
   },
   {
    "size": 4,
@@ -610,7 +842,7 @@
    "kind": "trade",
    "context": "discard",
    "count_type": "minimal",
-   "count": 37
+   "count": 519
   },
   {
    "size": 4,
@@ -618,7 +850,7 @@
    "kind": "trade",
    "context": "discard",
    "count_type": "raw",
-   "count": 954
+   "count": 3121
   },
   {
    "size": 4,
@@ -626,7 +858,7 @@
    "kind": "trade",
    "context": "plain",
    "count_type": "minimal",
-   "count": 8
+   "count": 70
   },
   {
    "size": 4,
@@ -634,7 +866,7 @@
    "kind": "trade",
    "context": "plain",
    "count_type": "raw",
-   "count": 563
+   "count": 1259
   },
   {
    "size": 4,
@@ -642,7 +874,7 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "minimal",
-   "count": 177
+   "count": 169
   },
   {
    "size": 4,
@@ -650,11 +882,107 @@
    "kind": "pure",
    "context": "discard",
    "count_type": "raw",
-   "count": 1977
+   "count": 2415
   },
   {
    "size": 4,
    "reduces": "oneq",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 4
+  },
+  {
+   "size": 4,
+   "reduces": "oneq",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 4712
+  },
+  {
+   "size": 4,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 360
+  },
+  {
+   "size": 4,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 2218
+  },
+  {
+   "size": 4,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 2252
+  },
+  {
+   "size": 4,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 16991
+  },
+  {
+   "size": 4,
+   "reduces": "oneq",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 9
+  },
+  {
+   "size": 4,
+   "reduces": "oneq",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 209
+  },
+  {
+   "size": 4,
+   "reduces": "oneq",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 7
+  },
+  {
+   "size": 4,
+   "reduces": "oneq",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 1189
+  },
+  {
+   "size": 4,
+   "reduces": "reset",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 3
+  },
+  {
+   "size": 4,
+   "reduces": "reset",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 386
+  },
+  {
+   "size": 4,
+   "reduces": "reset",
    "kind": "pure",
    "context": "plain",
    "count_type": "minimal",
@@ -662,99 +990,27 @@
   },
   {
    "size": 4,
-   "reduces": "oneq",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 4126
-  },
-  {
-   "size": 4,
-   "reduces": "oneq",
-   "kind": "secondary",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 76
-  },
-  {
-   "size": 4,
-   "reduces": "oneq",
-   "kind": "secondary",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 80
-  },
-  {
-   "size": 4,
-   "reduces": "oneq",
-   "kind": "secondary",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 1974
-  },
-  {
-   "size": 4,
-   "reduces": "oneq",
-   "kind": "secondary",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 14824
-  },
-  {
-   "size": 4,
-   "reduces": "oneq",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 107
-  },
-  {
-   "size": 4,
-   "reduces": "oneq",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 243
-  },
-  {
-   "size": 4,
-   "reduces": "oneq",
-   "kind": "trade",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 11
-  },
-  {
-   "size": 4,
-   "reduces": "oneq",
-   "kind": "trade",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 1293
-  },
-  {
-   "size": 4,
-   "reduces": "reset",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 4
-  },
-  {
-   "size": 4,
-   "reduces": "reset",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 308
-  },
-  {
-   "size": 4,
    "reduces": "reset",
    "kind": "pure",
    "context": "plain",
    "count_type": "raw",
-   "count": 879
+   "count": 963
+  },
+  {
+   "size": 4,
+   "reduces": "reset",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 22
+  },
+  {
+   "size": 4,
+   "reduces": "reset",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 269
   },
   {
    "size": 4,
@@ -762,7 +1018,7 @@
    "kind": "secondary",
    "context": "plain",
    "count_type": "minimal",
-   "count": 123
+   "count": 141
   },
   {
    "size": 4,
@@ -770,7 +1026,7 @@
    "kind": "secondary",
    "context": "plain",
    "count_type": "raw",
-   "count": 2160
+   "count": 2379
   },
   {
    "size": 4,
@@ -778,7 +1034,7 @@
    "kind": "trade",
    "context": "discard",
    "count_type": "minimal",
-   "count": 267
+   "count": 119
   },
   {
    "size": 4,
@@ -786,7 +1042,7 @@
    "kind": "trade",
    "context": "discard",
    "count_type": "raw",
-   "count": 555
+   "count": 661
   },
   {
    "size": 4,
@@ -794,7 +1050,7 @@
    "kind": "trade",
    "context": "plain",
    "count_type": "minimal",
-   "count": 228
+   "count": 198
   },
   {
    "size": 4,
@@ -802,17 +1058,18 @@
    "kind": "trade",
    "context": "plain",
    "count_type": "raw",
-   "count": 2765
+   "count": 2838
   }
  ],
  "max_len": 4,
  "n_qubits": 3,
  "weights": {
-  "cx": 1.0,
-  "meas": 1.0,
-  "cond": 0.5,
-  "oneq": 0.1,
-  "reset": 1.0
+  "cx": 0.1828,
+  "meas": 0.9521,
+  "cond": 0.4151,
+  "oneq": 0.0236,
+  "reset": 0.9521,
+  "copy": 0.4151
  },
- "seconds": 313.8
+ "seconds": 1242.6
 }

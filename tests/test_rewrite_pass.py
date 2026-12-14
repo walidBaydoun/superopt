@@ -30,6 +30,8 @@ def to_qc(circuit, nq=3, nc=2):
         elif name in ("if_x", "if_z"):
             with qc.if_test((qc.clbits[op[1]], 1)):
                 getattr(qc, name[3:])(op[2])
+        elif name == "copy":
+            qc.store(qc.clbits[op[2]], qc.clbits[op[1]])
         else:
             getattr(qc, name)(*op[1:])
     return qc

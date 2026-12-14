@@ -88,7 +88,7 @@ def circuit_metrics(qc):
 
             counts["total_ops"] += 1
 
-            if op.name == "cx":
+            if op.name in ("cx", "cz", "ecr"):      # two-qubit gate (Kingston's native gate is cz)
                 counts["cx"] += 1
 
             elif op.name == "measure":

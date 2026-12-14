@@ -1,11 +1,8 @@
-"""Measurement helpers for the benchmarks: gate counts, modeled duration (ASAP schedule),
-noise models, idle decay, and a work-around for a Qiskit Aer readout-error bug.
+"""Logical-stage helpers (gate counts, a rough ASAP duration, Aer readout-bug work-around).
 
-Duration model (ns, IBM-Heron-like, from qlin arXiv:2611.19618 and Shirgure et al.
-arXiv:2604.03360): rz 0, sx/x 32, cx 68, measure 800, reset 1000, feed-forward wait 600
-after the condition's measurement. An if-block occupies its qubits until its body ends.
-Noise (the proposal's): depolarizing 0.1% on sx/x, 1% on cx, 1% readout error.
-F_idle adds T1 = T2 = 200 us decay wherever a qubit waits in that schedule.
+NOT used for any reported number. run_benchmarks.py uses these only to pick between
+equivalent logical circuits before the common final step; every duration, count and
+fidelity it reports comes from hardware.py (IBM Kingston snapshot 2026-04-15).
 """
 import warnings
 

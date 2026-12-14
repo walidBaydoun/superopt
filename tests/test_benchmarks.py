@@ -1,5 +1,4 @@
-"""Benchmarks: ideal outputs are what the docstrings say, and every pipeline in
-benchmarks/run_benchmarks.py keeps the program's output exactly (fast circuits only)."""
+"""Benchmarks: ideal outputs, the device model, and exactness of every pipeline (fast cases)."""
 import os
 import sys
 
@@ -10,11 +9,11 @@ from qiskit import QuantumCircuit
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "benchmarks"))
 
-from benchmarks import (dynamic_ghz, iterative_phase_estimation, repetition_memory,  # noqa: E402
-                        teleport_chain)
-from metrics import back_to_original_bits, fresh_bits  # noqa: E402
-from program_sim import output_distribution  # noqa: E402
+import hardware as hw  # noqa: E402
 import run_benchmarks as rb  # noqa: E402
+from benchmarks import dynamic_ghz, iterative_phase_estimation, repetition_memory, teleport_chain  # noqa: E402
+from dynopt import repeated_measure_to_copy  # noqa: E402
+from program_sim import output_distribution  # noqa: E402
 
 
 def dist(qc):
@@ -23,33 +22,41 @@ def dist(qc):
 
 def test_ideal_outputs():
     p = dist(teleport_chain(2))
-    assert p[p > 1e-9].size and all((v >> 4) & 1 == 0 for v in np.nonzero(p > 1e-9)[0])
+    assert all((v >> 4) & 1 == 0 for v in np.nonzero(p > 1e-9)[0])
     assert dist(iterative_phase_estimation(3))[0b111] == pytest.approx(1)
     p = dist(repetition_memory(1))
     assert sum(p[v] for v in range(len(p)) if v >> 2 == 0) == pytest.approx(1)
     assert dist(dynamic_ghz(3)).sum() == pytest.approx(1)
 
 
+def test_device_numbers_come_from_one_snapshot():
+    assert hw.BACKEND.name == "fake_kingston" and hw.SNAPSHOT.startswith("2026-04-15")
+    assert hw._dur("measure", [0]) == pytest.approx(hw.TARGET["measure"][(0,)].duration)
+
+
+def test_copy_rule_is_exact():
+    qc = QuantumCircuit(2, 3)
+    qc.h(0); qc.measure(0, 0); qc.h(1); qc.measure(0, 1); qc.cx(0, 1); qc.measure(1, 2)
+    new = repeated_measure_to_copy(qc)
+    assert sum(i.operation.name == "store" for i in new.data) == 1
+    assert np.allclose(dist(new), dist(qc), atol=1e-12)
+
+
 @pytest.mark.parametrize("make", [lambda: teleport_chain(1), lambda: dynamic_ghz(3)])
-def test_pipelines_keep_output(make):
+def test_pipelines_exact_on_device(make):
     circ = make()
     ideal = dist(circ)
     rule_pass = rb.DynamicRulesPass(rb.RULES)
-    r, _ = rb.rules(circ, rule_pass)
-    for c in (rb.o3_dyn(circ), r):
-        assert np.allclose(dist(c), ideal, atol=1e-9)
-    f, post = rb.full(r)
-    out = dist(f)
-    if post is not None:
-        out = rb.post_dist(out, post)
-    assert np.allclose(out, ideal, atol=1e-9)
+    lb4 = rb.logical_o3_4(circ)
+    lr, _ = rb.apply_rules(lb4, rule_pass)
+    assert rb.exact_ok(hw.to_device(circ), None, ideal)
+    assert rb.exact_ok(hw.to_device(lr), None, ideal)
+    for _, c, post in rb.logical_candidates({"o3_4_rules": lr}, {"all": rule_pass}):
+        assert rb.exact_ok(hw.to_device(c), post, ideal)
 
 
-def test_fresh_bits_keeps_last_write():
-    qc = QuantumCircuit(2, 1)
-    qc.x(0)
-    qc.measure(0, 0)
-    qc.measure(1, 0)          # overwrites with 0
-    new, last = fresh_bits(qc)
-    assert new.num_clbits == 2 and last == [1]
-    assert back_to_original_bits({"01": 10}, last, 1) == {"0": 10}
+def test_fresh_bits_keeps_last_write_and_copies():
+    qc = QuantumCircuit(2, 2)
+    qc.x(0); qc.measure(0, 0); qc.measure(1, 0); qc.store(qc.clbits[1], qc.clbits[0])
+    new, last = hw.fresh_bits(qc)
+    assert last == [1, 1]

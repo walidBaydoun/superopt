@@ -3,8 +3,8 @@
 How it works
 ------------
 The circuit is read as a list of instructions. Instructions in our gate set
-(h, s, x, cx, measure, reset, and an if_else on one clbit == 1 whose body is a
-single x or z) are *matchable*; everything else is an opaque barrier on the
+(h, s, x, cx, measure, reset, a classical copy written as `store(bit, bit)`, and an
+if_else on one clbit == 1 whose body is a single x or z) are *matchable*; everything else is an opaque barrier on the
 wires it touches.
 
 From each matchable instruction, a window grows forward: later instructions on
@@ -84,10 +84,20 @@ def _condition_bit(op, circuit):
     return None
 
 
+def _is_bit_copy(op, circuit):
+    """A `store` whose target and source are both single classical bits."""
+    lv, rv = getattr(op.lvalue, "var", None), getattr(op.rvalue, "var", None)
+    return isinstance(lv, Clbit) and isinstance(rv, Clbit)
+
+
 def _to_item(inst, circuit):
     op = inst.operation
     qs = [circuit.find_bit(q).index for q in inst.qubits]
     cs = [circuit.find_bit(c).index for c in inst.clbits]
+    if op.name == "store" and _is_bit_copy(op, circuit):
+        src = circuit.find_bit(op.rvalue.var).index
+        dst = circuit.find_bit(op.lvalue.var).index
+        return _Item(("copy", src, dst), reads=[src], writes=[dst])
     if op.name in _GATES:
         if op.name == "measure":
             return _Item(("measure", qs[0], cs[0]), qubits=qs, writes=cs)
@@ -111,6 +121,8 @@ def _append(circuit, op):
     elif name in ("if_x", "if_z"):
         with circuit.if_test((circuit.clbits[op[1]], 1)):
             getattr(circuit, name[3:])(op[2])
+    elif name == "copy":
+        circuit.store(circuit.clbits[op[2]], circuit.clbits[op[1]])
     else:
         getattr(circuit, name)(*op[1:])
 
@@ -167,6 +179,8 @@ class Rewriter:
                 args = [qmap.setdefault(args[0], len(qmap)), cmap.setdefault(args[1], len(cmap))]
             elif name in ("if_x", "if_z"):
                 args = [cmap.setdefault(args[0], len(cmap)), qmap.setdefault(args[1], len(qmap))]
+            elif name == "copy":
+                args = [cmap.setdefault(a, len(cmap)) for a in args]
             else:
                 args = [qmap.setdefault(a, len(qmap)) for a in args]
             local.append((name, *args))
@@ -198,7 +212,8 @@ class Rewriter:
         out, local_rhs = [], []
         for op in rhs:
             name, args = op[0], op[1:]
-            kinds = ("q", "c") if name == "measure" else ("c", "q") if name in ("if_x", "if_z") else ("q",) * len(args)
+            kinds = (("q", "c") if name == "measure" else ("c", "q") if name in ("if_x", "if_z")
+                     else ("c", "c") if name == "copy" else ("q",) * len(args))
             mapped, loc_args = [], []
             for kind, a in zip(kinds, args):
                 loc = qinv[a] if kind == "q" else cinv[a]
@@ -263,6 +278,8 @@ def _item_from_op(op):
         return _Item(op, qubits=[op[1]], writes=[op[2]])
     if name in ("if_x", "if_z"):
         return _Item(op, qubits=[op[2]], reads=[op[1]])
+    if name == "copy":
+        return _Item(op, reads=[op[1]], writes=[op[2]])
     return _Item(op, qubits=op[1:])
 
 

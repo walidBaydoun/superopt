@@ -1,3 +1,8 @@
+> **Superseded (Dec 14, 2026).** This folder is the first exploratory study. Its durations use a
+> generic timing model (measure 800 ns, reset 1000 ns), not IBM Kingston, and its exhaustive search
+> has no classical copy. The numbers in the report come from `benchmarks/run_benchmarks.py`,
+> `experiments/` and `superopt/` (IBM Kingston snapshot 2026-04-15). Kept for reference only.
+
 # What Qiskit 2.6.2 does not optimize in dynamic circuits — and what that costs
 
 Everything here runs in your project venv (qiskit==2.6.2, qiskit-aer==0.18.4, numpy).

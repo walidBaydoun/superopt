@@ -1,4 +1,4 @@
-"""Semantics of the 36 ops as linear maps on classical-quantum states. Owner: Walid.
+"""Semantics of the 38 ops as linear maps on classical-quantum states. Owner: Walid.
 
 State layout
 ------------
@@ -109,6 +109,16 @@ def apply_op(op, state, exact=False):
         for v in range(NCL):
             if (v >> c) & 1:
                 new[v] = u @ state[v] @ u.conj().T
+        return new
+
+    if name == "copy":
+        # Classical copy (Qiskit `store`): bit dst := bit src. Moves each block to the
+        # block whose bit dst equals bit src; the old value of dst is lost.
+        src, dst = op[1], op[2]
+        new = np.zeros_like(state)
+        for v in range(NCL):
+            w = (v & ~(1 << dst)) | (((v >> src) & 1) << dst)
+            new[w] += state[v]
         return new
 
     raise ValueError(f"unknown op: {op!r}")

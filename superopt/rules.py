@@ -23,13 +23,14 @@ Steps
 
 Costs
 -----
-cost = (CX gates, measurements, conditional ops, single-qubit gates, resets).
+cost = (CX gates, measurements, conditional ops, single-qubit gates, resets, copies).
 Rewrites are ranked by a simple error model: each count is weighted by its error
-rate. CX 1%, measurement 1% and single-qubit gates 0.1% match the noise settings
-of the experiments. Conditional ops are weighted 0.5%: an assumption (classical
-feed-forward adds latency, during which idle qubits decohere, plus the
-conditional gate itself). Resets are weighted 1%, like a measurement, because
-hardware implements reset with a measurement. The weights are a parameter.
+rate on IBM Kingston (superopt/kingston.py, calibration snapshot 2026-04-15):
+CX 0.18% (one CZ), measurement 0.95%, single-qubit gate 0.024% (medians);
+conditional op 0.42% = decoherence while waiting the 600 ns feed-forward,
+1 - exp(-T_FF/T2) with the median T2; reset 0.95%, like a measurement (on
+Kingston a reset takes 2312 ns vs 2280 ns for a measurement); classical copy
+0.42%, like a conditional (assumed 600 ns, see kingston.py). The weights are a parameter.
 """
 import argparse
 import json
@@ -39,11 +40,12 @@ from collections import Counter
 import numpy as np
 
 from .circuit import N_CLBITS
+from .kingston import rule_weights
 from .enumerate import COST_KEYS, PRIMARY, SECONDARY, Alphabet, circuit_depth, fingerprints, group_ids
 from .semantics import count_h
 from .verifier import discard_matrix, equal_exact, exact_channel
 
-WEIGHTS = {"cx": 1.0, "meas": 1.0, "cond": 0.5, "oneq": 0.1, "reset": 1.0}   # error rates in %, see docstring
+WEIGHTS = rule_weights()   # error rates in %, IBM Kingston medians, see docstring
 KINDS = ("pure", "secondary", "trade")
 _P = [COST_KEYS.index(k) for k in PRIMARY]
 _S = [COST_KEYS.index(k) for k in SECONDARY]
@@ -52,7 +54,7 @@ _S = [COST_KEYS.index(k) for k in SECONDARY]
 def _costs(alpha, rows):
     valid = rows >= 0
     c = alpha.cost[np.where(valid, rows, 0)] * valid[..., None]
-    return c.sum(axis=1)                                   # (N, 3)
+    return c.sum(axis=1)                                   # (N, len(COST_KEYS))
 
 
 def _canonical_flags(alpha, rows, lens):
