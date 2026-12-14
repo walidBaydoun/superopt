@@ -1,0 +1,2 @@
+benchmark,family,qubits,classical_bits,pipeline,cx,sx/x,meas,reset,cond_ops,if_blocks,duration_ns,rule_rewrites,rule_pipeline_ms,output_match
+teleport_chain_2_no_reset,teleportation,5,5,rules_ecc,4,8,5,0,2,4,3932.0,0,2065.7203080008912,True

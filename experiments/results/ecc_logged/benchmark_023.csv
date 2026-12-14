@@ -1,0 +1,2 @@
+benchmark,family,qubits,classical_bits,pipeline,cx,sx/x,meas,reset,cond_ops,if_blocks,duration_ns,rule_rewrites,rule_pipeline_ms,output_match
+dynamic_ghz_6,ghz,11,11,rules_ecc,10,16,11,11,10,10,3944.0,5,2488.8615460004075,True
