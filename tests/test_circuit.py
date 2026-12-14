@@ -13,3 +13,11 @@ def test_invalid_ops_rejected():
     assert not is_valid_op(("h", 3))
     assert not is_valid_op(("measure", 0, 2))
     assert not is_valid_op(("t", 0))
+
+
+def test_copy_validation():
+    assert is_valid_op(("copy", 0, 1))
+    assert is_valid_op(("copy", 1, 0))
+
+    assert not is_valid_op(("copy", 0, 0))
+    assert not is_valid_op(("copy", 0, 2))
