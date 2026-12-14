@@ -1,0 +1,97 @@
+% Methods: rule discovery engine (Walid). Draft -- check every number against
+% experiments/rules/rules_stats.json before submitting.
+
+\subsection{Semantics of dynamic circuits}
+We consider three qubits and two classical bits, and the 36 operations obtained
+by placing $H$, $S$, $X$ and reset on each qubit, CX on each ordered qubit pair,
+a measurement of each qubit into each bit, and a classically controlled $X$ or
+$Z$ on each qubit conditioned on each bit. A state is a classical--quantum
+state: a $4\times 8\times 8$ array whose block $v$ is the unnormalized density
+matrix of the qubits when the bits read $v = c_0 + 2c_1$; the block traces are
+the probabilities of $v$. Gates act as $\rho \mapsto U\rho U^\dagger$ on every
+block; a measurement splits each block by its outcome and moves it to the block
+with the bit overwritten; reset applies the Kraus operators $|0\rangle\langle 0|$
+and $|0\rangle\langle 1|$; a conditional gate acts only on blocks where its bit
+is 1. Every operation is therefore a linear map (a quantum channel), and a
+circuit is a $256 \times 256$ matrix acting on the flattened state.
+
+\subsection{Exact equivalence checking}
+Two circuits are equivalent when their channels are equal, which means equal
+outcome probabilities and post-measurement states for \emph{every} input, as a
+rewrite applied inside a larger circuit sees arbitrary states. With the
+unnormalized Hadamard $\sqrt{2}H$, every operation's channel has entries in
+$\{0, \pm 1, \pm i\}$: the factors $1/\sqrt{2}$ cancel in $U \otimes \bar U$. A
+circuit's channel scaled by $2^{n_H}$ is thus a Gaussian-integer matrix, and two
+circuits $a, b$ are equivalent if and only if
+$M_a\, 2^{n_H(b)} = M_b\, 2^{n_H(a)}$ entry by entry. We evaluate this with sparse
+integer-valued matrices, so the check is exact, needs no SMT solver, and takes
+well under a millisecond. Global phases, and phases that occur only in one
+classical branch, cancel automatically. Context-dependent rules are checked
+after forgetting a designated classical bit at the output.
+
+\subsection{Enumeration and fingerprints}
+We enumerate all $\sum_{L=0}^{4} 36^L = 1{,}727{,}605$ circuits of length at most
+four. Following Quartz~\cite{quartz}, circuits are grouped by fingerprint before
+any pair is verified, but our fingerprints are exact: the fingerprint of $C$ on
+probe $p$ is $w_p^\top M_C\, s_p$ with fixed random Gaussian-integer vectors
+$s_p, w_p$ (four probes). Since channels are linear, non-physical probe vectors
+are valid, and all arithmetic stays below $2^{52}$, so it is exact in double
+precision. Equivalent circuits therefore always share a fingerprint, unlike with
+rounded floating-point fingerprints. A meet-in-the-middle factorization,
+$w^\top E_L\cdots E_{a+1}\,\cdot\, E_a \cdots E_1 s$, computes all fingerprints of
+length $L$ with one matrix product, and the whole enumeration takes under two
+seconds, yielding 148{,}874 groups. Up to the $3!\,2! = 12$ relabelings of qubits
+and bits, there are 151{,}280 distinct circuits of length four, so the
+two-qubit fallback planned in the proposal was not needed.
+
+\subsection{Rule extraction and cost model}
+The cost of a circuit is the triple (CX gates, measurements, conditional
+operations). For each canonical circuit $A$ (one per relabeling orbit) of length
+2--4 with nonzero cost, we scan the cheaper members of its fingerprint group in
+order of weighted cost and verify each against $A$ exactly; the first match is
+$A$'s best rewrite. A rule is \emph{pure} if no cost increases and one
+decreases, which are the rules of the problem statement, and a \emph{trade}
+otherwise. Trades are directed by a simple error model that weights each count
+by its error rate: CX 1\% and measurement 1\%, matching our noise settings, and
+conditional operations 0.5\%, an assumption reflecting the latency of classical
+feed-forward. When the best rewrite is a trade we also record the best pure
+rewrite. Context-dependent rules, valid only if a classical bit is not read
+afterwards, are found by repeating the search with that bit discarded and are
+kept only when they beat every unconditional rewrite. A rule is marked
+redundant if a contiguous window of its left side is the left side of a
+smaller rule.
+
+The search found 76{,}067 rules (64{,}072 pure, 11{,}995 trades; 18{,}543 of them
+context-dependent), of which 17{,}384 are not redundant, in 112\,s on a
+two-core machine. Every rule was additionally re-checked by simulating both
+sides on random mixed classical--quantum states with an independent dense
+implementation. Two of the three test rules of the proposal are rediscovered:
+measurement followed by a conditional $X$ on the measured qubit equals reset
+when the bit is discarded, and a CX followed by a measurement of its control
+is exchanged for a measurement and a conditional $X$, a trade under our
+weights. The first test rule, which copies a classical bit, is not expressible
+with our operations.
+
+\subsection{Rewrite pass}
+The rules are applied by a Qiskit \texttt{TransformationPass} run after
+optimization level~3. Instructions in our operation set are matchable; all
+others act as barriers on their wires. From each matchable instruction a window
+grows forward, skipping instructions on disjoint wires (which commute with it)
+and never moving past an instruction that shares a wire, up to four operations,
+three qubits and two bits. The window is relabeled to canonical form and looked
+up, longest window first; on a hit it is replaced by the rule's right side.
+Context-dependent rules are applied only if the discarded bit is overwritten by
+a measurement before it is next read; a bit never touched again is treated as
+live, since it belongs to the output. Bodies of other \texttt{if\_else} blocks
+are rewritten recursively with unconditional rules. Every rewrite lowers the
+weighted cost, so the pass terminates.
+
+\subsection{Re-verification}
+Each rewrite performed by the pass is re-verified with the exact checker. The
+whole output circuit is then compared with its input using MQT
+QCEC~\cite{burgholzer2022} with its dynamic-circuit transformation; when QCEC
+does not confirm equivalence (we observed false ``not equivalent'' answers on
+circuits with resets), both circuits are executed in Qiskit Aer on five random
+product input states with 20{,}000 shots each and compared with a chi-square
+two-sample test ($p > 10^{-3}$). Aer~0.18.4 fails on some dynamic circuits with
+idle qubits unless qubit truncation is disabled, which we do throughout.

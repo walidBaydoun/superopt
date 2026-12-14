@@ -41,4 +41,25 @@ pytest
 
 ## Reproducing results
 
-One command per table and figure: to be filled in by Dec 11.
+| Result | Command |
+|---|---|
+| All tests | `pytest` |
+| Rules (sizes 2–4, ~2 min) | `python -m superopt.rules --max-len 4 --out experiments/rules/rules.json --stats experiments/rules/rules_stats.json` |
+| Size-3 rules only (seconds) | `python -m superopt.rules --max-len 3 --out experiments/rules/rules_size3.json --stats experiments/rules/rules_size3_stats.json` |
+
+Using the rewrite pass after Qiskit's level-3 transpile:
+
+```python
+from qiskit import transpile
+from qiskit.transpiler import PassManager
+from superopt.rewrite_pass import DynamicRulesPass
+from superopt.reverify import reverify
+
+pm = PassManager([DynamicRulesPass("experiments/rules/rules.json")])
+o3 = transpile(circuit, basis_gates=["h", "s", "sdg", "x", "z", "cx", "measure", "reset", "if_else"],
+               optimization_level=3, seed_transpiler=0)
+optimized = pm.run(o3)
+check = reverify(o3, optimized, pm.property_set["dynamic_rules_log"])   # check["ok"] must be True
+```
+
+Note: run Aer with `AerSimulator(enable_truncation=False)`. Aer 0.18.4 fails ("unordered_map::at") on some dynamic circuits with idle qubits otherwise.
