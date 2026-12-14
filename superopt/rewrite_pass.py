@@ -45,7 +45,7 @@ MAX_SCAN = 64   # how far a window may look ahead past unrelated instructions
 _GATES = {"h", "s", "x", "cx", "measure", "reset"}
 
 
-def load_rules(rules, kinds=("pure", "trade"), use_discard=True):
+def load_rules(rules, kinds=("pure", "secondary", "trade"), use_discard=True):
     """Lookup table {(canonical lhs, discard): (rhs, weighted_rhs)} keeping the cheapest rhs."""
     if isinstance(rules, str):
         with open(rules) as f:
@@ -269,7 +269,8 @@ def _item_from_op(op):
 class DynamicRulesPass(TransformationPass):
     """Apply verified dynamic-circuit rewrite rules (run it after the level-3 transpile)."""
 
-    def __init__(self, rules="experiments/rules/rules.json", kinds=("pure", "trade"), use_discard=True):
+    def __init__(self, rules="experiments/rules/rules.json", kinds=("pure", "secondary", "trade"),
+                 use_discard=True):
         super().__init__()
         self.table = load_rules(rules, kinds, use_discard)
         self.use_discard = use_discard

@@ -45,36 +45,41 @@ and bits, there are 151{,}280 distinct circuits of length four, so the
 two-qubit fallback planned in the proposal was not needed.
 
 \subsection{Rule extraction and cost model}
-The cost of a circuit is the triple (CX gates, measurements, conditional
-operations). For each canonical circuit $A$ (one per relabeling orbit) of length
-2--4 with nonzero cost, we scan the cheaper members of its fingerprint group in
-order of weighted cost and verify each against $A$ exactly; the first match is
-$A$'s best rewrite. A rule is \emph{pure} if no cost increases and one
-decreases, which are the rules of the problem statement, and a \emph{trade}
-otherwise. Trades are directed by a simple error model that weights each count
-by its error rate: CX 1\% and measurement 1\%, matching our noise settings, and
+Each circuit has five cost counts. The \emph{primary} costs are those of the
+problem statement: CX gates, measurements and conditional operations. The
+\emph{secondary} costs are single-qubit gates ($H$, $S$, $X$) and resets.
+Rewrites are ranked by a simple error model that weights each count by its error
+rate: CX 1\%, measurement 1\% and single-qubit gates 0.1\%, matching our noise
+settings; resets 1\%, as hardware implements reset with a measurement; and
 conditional operations 0.5\%, an assumption reflecting the latency of classical
-feed-forward. When the best rewrite is a trade we also record the best pure
-rewrite. Context-dependent rules, valid only if a classical bit is not read
-afterwards, are found by repeating the search with that bit discarded and are
-kept only when they beat every unconditional rewrite. A rule is marked
-redundant if a contiguous window of its left side is the left side of a
-smaller rule.
+feed-forward. For each canonical circuit $A$ (one per relabeling orbit) of
+length 2--4 with nonzero cost, we scan the members of its fingerprint group in
+order of weighted cost and verify each cheaper member against $A$ exactly; the
+first match is $A$'s best rewrite. A rule is \emph{pure} if no primary cost
+increases and at least one decreases (the rules of the problem statement,
+Table~I); \emph{secondary} if the primary costs are unchanged and no secondary
+cost increases while one decreases; and a \emph{trade} otherwise. When the best
+rewrite is not pure we also record the best pure rewrite. Context-dependent
+rules, valid only if a classical bit is not read afterwards, are found by
+repeating the search with that bit discarded and are kept only when they beat
+every unconditional rewrite. A rule is marked redundant if a contiguous window
+of its left side is the left side of a smaller rule. For each rule we also
+record the depth of both sides.
 
-The search found 76{,}067 rules (64{,}072 pure, 11{,}995 trades; 18{,}543 of them
-context-dependent), of which 17{,}384 are not redundant, in 112\,s on a
-two-core machine. Every rule was additionally re-checked by simulating both
-sides on random mixed classical--quantum states with an independent dense
-implementation. Two of the three test rules of the proposal are rediscovered:
-measurement followed by a conditional $X$ on the measured qubit equals reset
-when the bit is discarded, and a CX followed by a measurement of its control
-is exchanged for a measurement and a conditional $X$, a trade under our
-weights. The first test rule, which copies a classical bit, is not expressible
-with our operations.
+The search found 92{,}327 rules: 60{,}870 pure, 17{,}024 secondary and 14{,}433
+trades, of which 17{,}723 are context-dependent and 17{,}417 are not redundant
+(314\,s on a two-core machine). Every rule was additionally re-checked by
+simulating both sides on random mixed classical--quantum states with an
+independent dense implementation. Two of the three test rules of the proposal
+are rediscovered: measurement followed by a conditional $X$ on the measured
+qubit equals reset when the bit is discarded (pure), and a CX followed by a
+measurement of its control is exchanged for a measurement and a conditional $X$
+(a trade under our weights). The first test rule, which copies a classical bit,
+is not expressible with our operations.
 
 \subsection{Rewrite pass}
-The rules are applied by a Qiskit \texttt{TransformationPass} run after
-optimization level~3. Instructions in our operation set are matchable; all
+The rules (pure, secondary and trades) are applied by a Qiskit
+\texttt{TransformationPass} run after optimization level~3. Instructions in our operation set are matchable; all
 others act as barriers on their wires. From each matchable instruction a window
 grows forward, skipping instructions on disjoint wires (which commute with it)
 and never moving past an instruction that shares a wire, up to four operations,

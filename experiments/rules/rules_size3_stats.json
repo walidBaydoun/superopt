@@ -1,14 +1,15 @@
 {
- "n_rules": 1343,
+ "n_rules": 1732,
  "by_kind": {
-  "pure": 1147,
-  "trade": 196
+  "secondary": 397,
+  "pure": 1088,
+  "trade": 247
  },
  "by_size": {
-  "2": 20,
-  "3": 1323
+  "2": 29,
+  "3": 1703
  },
- "n_redundant": 806,
+ "n_redundant": 1116,
  "table": [
   {
    "size": 2,
@@ -32,135 +33,167 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "minimal",
-   "count": 10
+   "count": 9
   },
   {
    "size": 2,
    "reduces": "cond",
    "kind": "pure",
    "context": "plain",
-   "count_type": "raw",
-   "count": 10
-  },
-  {
-   "size": 2,
-   "reduces": "cx",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 2
-  },
-  {
-   "size": 2,
-   "reduces": "cx",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 2
-  },
-  {
-   "size": 2,
-   "reduces": "cx",
-   "kind": "trade",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 2
-  },
-  {
-   "size": 2,
-   "reduces": "cx",
-   "kind": "trade",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 2
-  },
-  {
-   "size": 2,
-   "reduces": "meas",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 5
-  },
-  {
-   "size": 2,
-   "reduces": "meas",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 5
-  },
-  {
-   "size": 2,
-   "reduces": "meas",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 1
-  },
-  {
-   "size": 2,
-   "reduces": "meas",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 1
-  },
-  {
-   "size": 3,
-   "reduces": "cond",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 20
-  },
-  {
-   "size": 3,
-   "reduces": "cond",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 94
-  },
-  {
-   "size": 3,
-   "reduces": "cond",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 182
-  },
-  {
-   "size": 3,
-   "reduces": "cond",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 606
-  },
-  {
-   "size": 3,
-   "reduces": "cond",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 7
-  },
-  {
-   "size": 3,
-   "reduces": "cond",
-   "kind": "trade",
-   "context": "discard",
    "count_type": "raw",
    "count": 9
   },
   {
+   "size": 2,
+   "reduces": "cx",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 2
+  },
+  {
+   "size": 2,
+   "reduces": "cx",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 2
+  },
+  {
+   "size": 2,
+   "reduces": "cx",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 2
+  },
+  {
+   "size": 2,
+   "reduces": "cx",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 2
+  },
+  {
+   "size": 2,
+   "reduces": "meas",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 5
+  },
+  {
+   "size": 2,
+   "reduces": "meas",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 5
+  },
+  {
+   "size": 2,
+   "reduces": "meas",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 1
+  },
+  {
+   "size": 2,
+   "reduces": "meas",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 1
+  },
+  {
+   "size": 2,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 8
+  },
+  {
+   "size": 2,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 8
+  },
+  {
+   "size": 2,
+   "reduces": "reset",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 1
+  },
+  {
+   "size": 2,
+   "reduces": "reset",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 1
+  },
+  {
+   "size": 2,
+   "reduces": "reset",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 1
+  },
+  {
+   "size": 2,
+   "reduces": "reset",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 1
+  },
+  {
+   "size": 3,
+   "reduces": "cond",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 50
+  },
+  {
+   "size": 3,
+   "reduces": "cond",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 87
+  },
+  {
+   "size": 3,
+   "reduces": "cond",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 159
+  },
+  {
+   "size": 3,
+   "reduces": "cond",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 554
+  },
+  {
    "size": 3,
    "reduces": "cx",
    "kind": "pure",
    "context": "discard",
    "count_type": "minimal",
-   "count": 1
+   "count": 2
   },
   {
    "size": 3,
@@ -184,95 +217,231 @@
    "kind": "pure",
    "context": "plain",
    "count_type": "raw",
-   "count": 173
+   "count": 171
   },
   {
    "size": 3,
    "reduces": "cx",
    "kind": "trade",
    "context": "discard",
+   "count_type": "minimal",
+   "count": 11
+  },
+  {
+   "size": 3,
+   "reduces": "cx",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 17
+  },
+  {
+   "size": 3,
+   "reduces": "cx",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 49
+  },
+  {
+   "size": 3,
+   "reduces": "cx",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 175
+  },
+  {
+   "size": 3,
+   "reduces": "meas",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 184
+  },
+  {
+   "size": 3,
+   "reduces": "meas",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 286
+  },
+  {
+   "size": 3,
+   "reduces": "meas",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 22
+  },
+  {
+   "size": 3,
+   "reduces": "meas",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 73
+  },
+  {
+   "size": 3,
+   "reduces": "meas",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 9
+  },
+  {
+   "size": 3,
+   "reduces": "meas",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 4
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 3
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 23
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 39
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 1
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 1
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 99
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "secondary",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 346
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "minimal",
+   "count": 1
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 1
+  },
+  {
+   "size": 3,
+   "reduces": "oneq",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 11
+  },
+  {
+   "size": 3,
+   "reduces": "reset",
+   "kind": "pure",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 3
+  },
+  {
+   "size": 3,
+   "reduces": "reset",
+   "kind": "pure",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 8
+  },
+  {
+   "size": 3,
+   "reduces": "reset",
+   "kind": "secondary",
+   "context": "plain",
    "count_type": "minimal",
    "count": 8
   },
   {
    "size": 3,
-   "reduces": "cx",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 14
-  },
-  {
-   "size": 3,
-   "reduces": "cx",
-   "kind": "trade",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 50
-  },
-  {
-   "size": 3,
-   "reduces": "cx",
-   "kind": "trade",
+   "reduces": "reset",
+   "kind": "secondary",
    "context": "plain",
    "count_type": "raw",
-   "count": 171
+   "count": 48
   },
   {
    "size": 3,
-   "reduces": "meas",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "minimal",
-   "count": 200
-  },
-  {
-   "size": 3,
-   "reduces": "meas",
-   "kind": "pure",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 291
-  },
-  {
-   "size": 3,
-   "reduces": "meas",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "minimal",
-   "count": 24
-  },
-  {
-   "size": 3,
-   "reduces": "meas",
-   "kind": "pure",
-   "context": "plain",
-   "count_type": "raw",
-   "count": 74
-  },
-  {
-   "size": 3,
-   "reduces": "meas",
+   "reduces": "reset",
    "kind": "trade",
    "context": "discard",
    "count_type": "minimal",
-   "count": 7
-  },
-  {
-   "size": 3,
-   "reduces": "meas",
-   "kind": "trade",
-   "context": "discard",
-   "count_type": "raw",
-   "count": 15
-  },
-  {
-   "size": 3,
-   "reduces": "meas",
-   "kind": "trade",
-   "context": "plain",
-   "count_type": "raw",
    "count": 3
+  },
+  {
+   "size": 3,
+   "reduces": "reset",
+   "kind": "trade",
+   "context": "discard",
+   "count_type": "raw",
+   "count": 6
+  },
+  {
+   "size": 3,
+   "reduces": "reset",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "minimal",
+   "count": 11
+  },
+  {
+   "size": 3,
+   "reduces": "reset",
+   "kind": "trade",
+   "context": "plain",
+   "count_type": "raw",
+   "count": 53
   }
  ],
  "max_len": 3,
@@ -280,7 +449,9 @@
  "weights": {
   "cx": 1.0,
   "meas": 1.0,
-  "cond": 0.5
+  "cond": 0.5,
+  "oneq": 0.1,
+  "reset": 1.0
  },
- "seconds": 2.0
+ "seconds": 2.8
 }

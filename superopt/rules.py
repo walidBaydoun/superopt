@@ -8,10 +8,13 @@ Steps
 3. For every canonical circuit A (one per relabeling orbit) of length >= 2,
    walk the cheaper members of its group in that order and verify each against A
    exactly (verifier.py). The first verified match is A's best rewrite.
-4. Classify the rule A -> B:
-     pure  : no cost goes up and at least one goes down (the problem statement's rules)
-     trade : one cost goes up, another down; kept because the weighted cost drops.
-   If the best rewrite is a trade, keep scanning for the best *pure* rewrite too.
+4. Classify the rule A -> B using the primary costs (CX, measurements, conditional
+   ops) and the secondary costs (single-qubit gates, resets):
+     pure      : no primary cost goes up and at least one goes down
+                 (the rules of the problem statement; Table I)
+     secondary : primary costs unchanged; no secondary cost goes up and one goes down
+     trade     : anything else; kept because the weighted cost drops.
+   If the best rewrite is not pure, keep scanning for the best *pure* rewrite too.
 5. Context-dependent rules: repeat with classical bit c discarded at the output.
    Such a rule is kept only if it beats every rule that holds without discarding.
 6. Mark a rule redundant when a contiguous window of its left side is itself the
@@ -20,11 +23,13 @@ Steps
 
 Costs
 -----
-cost = (CX gates, measurements, conditional ops). Trades are directed by a simple
-error model: each count is weighted by its error rate. CX 1% and measurement 1%
-match the noise settings of the experiments. Conditional ops are weighted 0.5%:
-an assumption (classical feed-forward adds latency, during which idle qubits
-decohere, plus the conditional gate itself). The weights are a parameter.
+cost = (CX gates, measurements, conditional ops, single-qubit gates, resets).
+Rewrites are ranked by a simple error model: each count is weighted by its error
+rate. CX 1%, measurement 1% and single-qubit gates 0.1% match the noise settings
+of the experiments. Conditional ops are weighted 0.5%: an assumption (classical
+feed-forward adds latency, during which idle qubits decohere, plus the
+conditional gate itself). Resets are weighted 1%, like a measurement, because
+hardware implements reset with a measurement. The weights are a parameter.
 """
 import argparse
 import json
@@ -34,11 +39,14 @@ from collections import Counter
 import numpy as np
 
 from .circuit import N_CLBITS
-from .enumerate import COST_KEYS, Alphabet, fingerprints, group_ids
+from .enumerate import COST_KEYS, PRIMARY, SECONDARY, Alphabet, circuit_depth, fingerprints, group_ids
 from .semantics import count_h
 from .verifier import discard_matrix, equal_exact, exact_channel
 
-WEIGHTS = {"cx": 1.0, "meas": 1.0, "cond": 0.5}   # error rates in %, see module docstring
+WEIGHTS = {"cx": 1.0, "meas": 1.0, "cond": 0.5, "oneq": 0.1, "reset": 1.0}   # error rates in %, see docstring
+KINDS = ("pure", "secondary", "trade")
+_P = [COST_KEYS.index(k) for k in PRIMARY]
+_S = [COST_KEYS.index(k) for k in SECONDARY]
 
 
 def _costs(alpha, rows):
@@ -66,6 +74,17 @@ def _order_keys(alpha, rows, lens):
 
 def _dominates(rhs, lhs):
     return all(r <= l for r, l in zip(rhs, lhs)) and any(r < l for r, l in zip(rhs, lhs))
+
+
+def classify(cost_rhs, cost_lhs):
+    """'pure', 'secondary' or 'trade' for a rewrite with these cost vectors (COST_KEYS order)."""
+    pr, pl = [cost_rhs[i] for i in _P], [cost_lhs[i] for i in _P]
+    if _dominates(pr, pl):
+        return "pure"
+    sr, sl = [cost_rhs[i] for i in _S], [cost_lhs[i] for i in _S]
+    if list(pr) == list(pl) and _dominates(sr, sl):
+        return "secondary"
+    return "trade"
 
 
 class _Search:
@@ -130,25 +149,25 @@ def _entry(alpha, search, i, j, discard, kind):
         "cost_rhs": cr,
         "kind": kind,
         "reduces": [k for k in COST_KEYS if cr[k] < cl[k]],
-        "weighted_lhs": float(search.w[i]),
-        "weighted_rhs": float(search.w[j]),
+        "weighted_lhs": round(float(search.w[i]), 6),
+        "weighted_rhs": round(float(search.w[j]), 6),
+        "depth_lhs": circuit_depth(lhs),
+        "depth_rhs": circuit_depth(rhs),
         "redundant": False,
     }
 
 
 def _rules_for(alpha, search, i):
-    """Best rewrite of circuit i, and best pure rewrite if the best is a trade."""
+    """Best rewrite of circuit i, and best pure rewrite if the best is not pure."""
     out = []
-    best_pure = False
     for j in search.cheaper_equivalents(i):
-        dom = _dominates(search.costs[j], search.costs[i])
+        kind = classify(search.costs[j], search.costs[i])
         if not out:
-            out.append((j, "pure" if dom else "trade"))
-            best_pure = dom
-            if dom:
+            out.append((j, kind))
+            if kind == "pure":
                 break
-        elif dom and not best_pure:
-            out.append((j, "pure"))
+        elif kind == "pure":
+            out.append((j, kind))
             break
     return out
 
