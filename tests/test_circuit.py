@@ -1,10 +1,10 @@
 from superopt.circuit import all_ops, is_valid_op
 
 
-def test_36_ops():
+def test_38_ops():
     ops = all_ops()
-    assert len(ops) == 36
-    assert len(set(ops)) == 36
+    assert len(all_ops()) == 38
+    assert len(set(ops)) == 38
     assert all(is_valid_op(op) for op in ops)
 
 
