@@ -1,0 +1,2 @@
+benchmark,family,qubits,classical_bits,pipeline,cx,sx/x,meas,reset,cond_ops,if_blocks,duration_ns,rule_rewrites,rule_pipeline_ms,output_match
+random_n8_d24_s106,random,8,10,rules_ecc,2,4,9,1,2,3,3632.0,6,2556.0210209987417,True

@@ -1,0 +1,6 @@
+benchmark,family,qubits,classical_bits,pipeline,cx,sx/x,meas,reset,cond_ops,if_blocks,duration_ns,rule_rewrites,rule_pipeline_ms,output_match
+iterative_qpe_4_phase_8,iqpe,2,4,o3,1,8,4,4,0,6,7460.0,,,True
+iterative_qpe_4_phase_8,iqpe,2,4,o3_dyn,1,11,4,0,3,9,5096.0,,,True
+iterative_qpe_4_phase_8,iqpe,2,4,matched_o3,1,8,4,4,0,6,7460.0,0,,True
+iterative_qpe_4_phase_8,iqpe,2,4,rules_complete,1,10,4,1,0,8,6228.0,3,3256.0213100005058,True
+iterative_qpe_4_phase_8,iqpe,2,4,rules_minimal,1,10,4,1,2,8,6292.0,4,2022.020305001206,True

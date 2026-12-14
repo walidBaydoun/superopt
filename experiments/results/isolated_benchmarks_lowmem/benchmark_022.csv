@@ -1,0 +1,6 @@
+benchmark,family,qubits,classical_bits,pipeline,cx,sx/x,meas,reset,cond_ops,if_blocks,duration_ns,rule_rewrites,rule_pipeline_ms,output_match
+dynamic_ghz_5,ghz,9,9,o3,8,9,9,13,4,4,3808.0,,,True
+dynamic_ghz_5,ghz,9,9,o3_dyn,8,13,9,0,8,8,2808.0,,,True
+dynamic_ghz_5,ghz,9,9,matched_o3,8,9,9,13,4,4,3808.0,0,,True
+dynamic_ghz_5,ghz,9,9,rules_complete,8,13,9,9,8,8,3808.0,4,3394.363309000255,True
+dynamic_ghz_5,ghz,9,9,rules_minimal,8,13,9,9,8,8,3808.0,4,1728.891824999664,True

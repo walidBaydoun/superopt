@@ -1,0 +1,6 @@
+benchmark,family,qubits,classical_bits,pipeline,cx,sx/x,meas,reset,cond_ops,if_blocks,duration_ns,rule_rewrites,rule_pipeline_ms,output_match
+teleport_chain_4_no_reset,teleportation,9,9,o3,8,14,9,0,4,8,6932.0,,,True
+teleport_chain_4_no_reset,teleportation,9,9,o3_dyn,8,14,9,0,4,8,6932.0,,,True
+teleport_chain_4_no_reset,teleportation,9,9,matched_o3,8,14,9,0,4,8,6932.0,0,,True
+teleport_chain_4_no_reset,teleportation,9,9,rules_complete,8,14,9,0,4,8,6932.0,0,3097.1438090000447,True
+teleport_chain_4_no_reset,teleportation,9,9,rules_minimal,8,14,9,0,4,8,6932.0,0,1690.9314749991609,True
