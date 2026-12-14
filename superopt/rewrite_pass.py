@@ -1,1 +1,285 @@
-"""Qiskit TransformationPass that applies the rules. Owner: Walid."""
+"""Qiskit transpiler pass that applies the verified rules. Owner: Walid.
+
+How it works
+------------
+The circuit is read as a list of instructions. Instructions in our gate set
+(h, s, x, cx, measure, reset, and an if_else on one clbit == 1 whose body is a
+single x or z) are *matchable*; everything else is an opaque barrier on the
+wires it touches.
+
+From each matchable instruction, a window grows forward: later instructions on
+wires disjoint from the window are skipped (they commute with it), and matchable
+instructions are added while the window stays within 4 ops, 3 qubits and
+2 clbits. The window's qubits and clbits are renamed to local labels, put in the
+canonical form used by rules.py, and looked up (longest window first). On a hit
+the window is replaced by the rule's right side, mapped back to the circuit's
+wires, at the position of the window's first instruction. This repeats until no
+rule applies; every rewrite lowers the weighted cost, so it always terminates.
+
+Rules with a discarded bit c are applied only when c is dead after the window:
+the next instruction touching c overwrites it with a measurement before
+anything reads it. A bit that is never touched again is treated as live,
+because it is part of the circuit's output.
+
+The bodies of other if_else blocks are rewritten recursively with plain rules
+only (all bits treated as live inside a block).
+
+Usage
+-----
+    from qiskit.transpiler import PassManager
+    from superopt.rewrite_pass import DynamicRulesPass
+    pm = PassManager([DynamicRulesPass("experiments/rules/rules.json")])
+    optimized = pm.run(transpiled_circuit)
+"""
+import json
+
+from qiskit import QuantumCircuit
+from qiskit.circuit import Clbit, IfElseOp
+from qiskit.converters import circuit_to_dag, dag_to_circuit
+from qiskit.transpiler.basepasses import TransformationPass
+
+from .enumerate import Alphabet
+
+MAX_OPS, MAX_QUBITS, MAX_CLBITS = 4, 3, 2
+MAX_SCAN = 64   # how far a window may look ahead past unrelated instructions
+_GATES = {"h", "s", "x", "cx", "measure", "reset"}
+
+
+def load_rules(rules, kinds=("pure", "trade"), use_discard=True):
+    """Lookup table {(canonical lhs, discard): (rhs, weighted_rhs)} keeping the cheapest rhs."""
+    if isinstance(rules, str):
+        with open(rules) as f:
+            rules = json.load(f)
+    table = {}
+    for r in rules:
+        if r["kind"] not in kinds or (r["discard"] is not None and not use_discard):
+            continue
+        key = (tuple(tuple(op) for op in r["lhs"]), r["discard"])
+        rhs = tuple(tuple(op) for op in r["rhs"])
+        if key not in table or r["weighted_rhs"] < table[key][1]:
+            table[key] = (rhs, r["weighted_rhs"])
+    return table
+
+
+# ---------- circuit <-> items ----------
+
+class _Item:
+    """One instruction: either a matchable op with global wire indices, or opaque."""
+
+    __slots__ = ("op", "inst", "qubits", "reads", "writes")
+
+    def __init__(self, op=None, inst=None, qubits=(), reads=(), writes=()):
+        self.op, self.inst = op, inst
+        self.qubits, self.reads, self.writes = set(qubits), set(reads), set(writes)
+
+    @property
+    def clbits(self):
+        return self.reads | self.writes
+
+
+def _condition_bit(op, circuit):
+    cond = getattr(op, "condition", None)
+    if isinstance(cond, tuple) and len(cond) == 2 and isinstance(cond[0], Clbit) and cond[1] in (1, True):
+        return circuit.find_bit(cond[0]).index
+    return None
+
+
+def _to_item(inst, circuit):
+    op = inst.operation
+    qs = [circuit.find_bit(q).index for q in inst.qubits]
+    cs = [circuit.find_bit(c).index for c in inst.clbits]
+    if op.name in _GATES:
+        if op.name == "measure":
+            return _Item(("measure", qs[0], cs[0]), qubits=qs, writes=cs)
+        return _Item((op.name, *qs), qubits=qs)
+    if isinstance(op, IfElseOp):
+        c = _condition_bit(op, circuit)
+        body, other = op.blocks[0], (op.blocks[1] if len(op.blocks) > 1 else None)
+        if c is not None and other is None and len(body.data) == 1:
+            b = body.data[0]
+            if b.operation.name in ("x", "z") and len(b.qubits) == 1 and not b.clbits:
+                q = qs[body.find_bit(b.qubits[0]).index]
+                return _Item(("if_" + b.operation.name, c, q), qubits=[q], reads=[c])
+        return _Item(inst=inst, qubits=qs, reads=cs)          # opaque control flow: reads its bits
+    return _Item(inst=inst, qubits=qs, reads=cs, writes=cs)    # opaque: treat bits as read and written
+
+
+def _append(circuit, op):
+    name = op[0]
+    if name == "measure":
+        circuit.measure(op[1], op[2])
+    elif name in ("if_x", "if_z"):
+        with circuit.if_test((circuit.clbits[op[1]], 1)):
+            getattr(circuit, name[3:])(op[2])
+    else:
+        getattr(circuit, name)(*op[1:])
+
+
+# ---------- the rewriting ----------
+
+class Rewriter:
+    def __init__(self, table, alpha=None):
+        self.table = table
+        self.alpha = alpha or Alphabet()
+        self.applied = 0
+        self.log = []      # (local lhs, local rhs, local discarded bit or None) per rewrite
+
+    def _windows(self, items, i):
+        """Grow a window from item i; returns the list of item indices in it."""
+        win = [i]
+        qs, cs = set(items[i].qubits), set(items[i].clbits)
+        sq, sc = set(), set()        # wires touched by skipped items
+        j = i + 1
+        while j < len(items) and len(win) < MAX_OPS and j - i <= MAX_SCAN:
+            it = items[j]
+            wires_overlap = (it.qubits & qs) or (it.clbits & cs)
+            if not wires_overlap:
+                sq |= it.qubits
+                sc |= it.clbits
+                j += 1
+                continue
+            if it.op is None:
+                break
+            if (it.qubits & sq) or (it.clbits & sc):
+                break    # it would have to move past a skipped item on a shared wire
+            nq, nc = qs | it.qubits, cs | it.clbits
+            if len(nq) > MAX_QUBITS or len(nc) > MAX_CLBITS:
+                break
+            win.append(j)
+            qs, cs = nq, nc
+            j += 1
+        return win
+
+    def _bit_dead_after(self, items, last, bit):
+        for it in items[last + 1:]:
+            if bit in it.reads:
+                return False
+            if bit in it.writes:
+                return it.op is not None and it.op[0] == "measure"
+        return False   # never touched again: part of the output, so live
+
+    def _localize(self, ops):
+        qmap, cmap = {}, {}
+        local = []
+        for op in ops:
+            name, args = op[0], list(op[1:])
+            if name == "measure":
+                args = [qmap.setdefault(args[0], len(qmap)), cmap.setdefault(args[1], len(cmap))]
+            elif name in ("if_x", "if_z"):
+                args = [cmap.setdefault(args[0], len(cmap)), qmap.setdefault(args[1], len(qmap))]
+            else:
+                args = [qmap.setdefault(a, len(qmap)) for a in args]
+            local.append((name, *args))
+        return local, qmap, cmap
+
+    def _match(self, items, win, allow_discard):
+        ops = [items[k].op for k in win]
+        local, qmap, cmap = self._localize(ops)
+        canon, _, (qp, cp) = self.alpha.canonical(local)
+        hit = self.table.get((canon, None))
+        dead_local = None
+        if hit is None and allow_discard:
+            inv_c = {v: k for k, v in cmap.items()}
+            for lc, gc in inv_c.items():
+                if self._bit_dead_after(items, win[-1], gc):
+                    canon_d, d, (qp, cp) = self.alpha.canonical(local, lc)
+                    hit = self.table.get((canon_d, d))
+                    if hit is not None:
+                        dead_local = lc
+                        break
+        if hit is None:
+            return None
+        rhs = hit[0]
+        # canonical = relabel(local) with qp/cp; invert, then map local -> global
+        qinv = {qp[k]: k for k in range(len(qp))}
+        cinv = {cp[k]: k for k in range(len(cp))}
+        gq = {v: k for k, v in qmap.items()}
+        gc = {v: k for k, v in cmap.items()}
+        out, local_rhs = [], []
+        for op in rhs:
+            name, args = op[0], op[1:]
+            kinds = ("q", "c") if name == "measure" else ("c", "q") if name in ("if_x", "if_z") else ("q",) * len(args)
+            mapped, loc_args = [], []
+            for kind, a in zip(kinds, args):
+                loc = qinv[a] if kind == "q" else cinv[a]
+                table = gq if kind == "q" else gc
+                if loc not in table:
+                    return None      # rhs uses a wire the window doesn't have: cannot place it
+                mapped.append(table[loc])
+                loc_args.append(loc)
+            out.append((name, *mapped))
+            local_rhs.append((name, *loc_args))
+        self._last = (tuple(local), tuple(local_rhs), dead_local)
+        return out
+
+    def rewrite_items(self, items, allow_discard=True):
+        changed = True
+        while changed:
+            changed = False
+            for i in range(len(items)):
+                if items[i].op is None:
+                    continue
+                win = self._windows(items, i)
+                for length in range(len(win), 1, -1):
+                    new_ops = self._match(items, win[:length], allow_discard)
+                    if new_ops is None:
+                        continue
+                    sub = win[:length]
+                    new_items = [_item_from_op(op) for op in new_ops]
+                    drop = set(sub)
+                    keep = [it for k, it in enumerate(items) if k not in drop]
+                    pos = sub[0]       # no item before the window's first item is removed
+                    items[:] = keep[:pos] + new_items + keep[pos:]
+                    self.applied += 1
+                    self.log.append(self._last)
+                    changed = True
+                    break
+                if changed:
+                    break
+        return items
+
+    def rewrite_circuit(self, circuit, allow_discard=True):
+        items = [_to_item(inst, circuit) for inst in circuit.data]
+        # recurse into the bodies of opaque if_else blocks (plain rules only)
+        for it in items:
+            if it.inst is not None and isinstance(it.inst.operation, IfElseOp):
+                op = it.inst.operation
+                blocks = [self.rewrite_circuit(b, allow_discard=False) if b is not None else None
+                          for b in op.blocks]
+                it.inst = it.inst.replace(operation=op.replace_blocks(blocks))
+        self.rewrite_items(items, allow_discard)
+        out = circuit.copy_empty_like()
+        for it in items:
+            if it.op is not None:
+                _append(out, it.op)
+            else:
+                out.append(it.inst.operation, it.inst.qubits, it.inst.clbits)
+        return out
+
+
+def _item_from_op(op):
+    name = op[0]
+    if name == "measure":
+        return _Item(op, qubits=[op[1]], writes=[op[2]])
+    if name in ("if_x", "if_z"):
+        return _Item(op, qubits=[op[2]], reads=[op[1]])
+    return _Item(op, qubits=op[1:])
+
+
+class DynamicRulesPass(TransformationPass):
+    """Apply verified dynamic-circuit rewrite rules (run it after the level-3 transpile)."""
+
+    def __init__(self, rules="experiments/rules/rules.json", kinds=("pure", "trade"), use_discard=True):
+        super().__init__()
+        self.table = load_rules(rules, kinds, use_discard)
+        self.use_discard = use_discard
+        self.rewriter = Rewriter(self.table)
+
+    def run(self, dag):
+        self.rewriter.applied = 0
+        self.rewriter.log = []
+        circuit = dag_to_circuit(dag)
+        new = self.rewriter.rewrite_circuit(circuit, allow_discard=self.use_discard)
+        self.property_set["dynamic_rules_applied"] = self.rewriter.applied
+        self.property_set["dynamic_rules_log"] = list(self.rewriter.log)
+        return circuit_to_dag(new)
