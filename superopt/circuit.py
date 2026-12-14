@@ -1,5 +1,4 @@
-"""Shared circuit format (owned by both). DRAFT until the Sunday Nov 22 call.
-
+"""
 A circuit is a tuple of ops on 3 qubits (0-2) and 2 classical bits (0-1):
 
     ("h", q)  ("s", q)  ("x", q)  ("cx", ctrl, tgt)
@@ -8,8 +7,6 @@ A circuit is a tuple of ops on 3 qubits (0-2) and 2 classical bits (0-1):
 Ordering convention (same as Qiskit): qubit 0 is the least significant bit,
 and the classical index is v = c0 + 2*c1.
 
-After the Sunday call this format is frozen: change it only after telling
-the other person.
 """
 
 N_QUBITS = 3
