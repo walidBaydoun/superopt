@@ -7,6 +7,7 @@ Run from the repo root:
     python benchmarks/run_benchmarks.py --copy-ns 300    # other copy latency (default 600)
     python benchmarks/run_benchmarks.py --sweep          # + measurement-error sweep (Fig. 3)
                                                          #   -> experiments/noise_sweep.csv
+    python benchmarks/run_benchmarks.py --sweep-only     # only the sweep (leaves benchmarks.csv)
 
 Extra row `o3_4_rules_raw` (a record, not a pipeline): the rules output BEFORE the
 "keep only if faster" check, so the rules' changes can be reported even when duration did
@@ -63,6 +64,8 @@ CLIFFORD_T = ["h", "s", "sdg", "x", "z", "t", "tdg", "rz", "cx", "measure", "res
 SHOTS = 20000
 SWEEP_PM = (0.005, 0.01, 0.02, 0.05)
 SWEEP_SEEDS = (1, 2, 3, 4, 5)
+SEED_STRIDE = 1_000_003   # Aer seeds shot i with seed + i, so seeds 1, 2, 3 would share almost all
+                          # shots on dynamic circuits; seed k uses k * SEED_STRIDE (> shots) instead
 SWEEP_SHOTS = 8192
 
 # ---------- logical stage (before the common final step onto the device) ----------
@@ -196,8 +199,10 @@ def noise_sweep(all_variants, path):
                 continue
             for pm in SWEEP_PM:
                 for seed in SWEEP_SEEDS:
-                    F, Fi = fidelity_pair(mapped, post, ideal, m, hw.T_COPY, readout=pm, seed=seed, shots=SWEEP_SHOTS)
-                    rows.append(dict(benchmark=name, pipeline=label, pm=pm, seed=seed, F=round(F, 5), F_idle=round(Fi, 5)))
+                    sim_seed = seed * SEED_STRIDE
+                    F, Fi = fidelity_pair(mapped, post, ideal, m, hw.T_COPY, readout=pm, seed=sim_seed, shots=SWEEP_SHOTS)
+                    rows.append(dict(benchmark=name, pipeline=label, pm=pm, seed=seed, simulator_seed=sim_seed,
+                                     F=round(F, 5), F_idle=round(Fi, 5)))
             print(f"  sweep {name:20} {label:10} done", flush=True)
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
@@ -206,7 +211,7 @@ def noise_sweep(all_variants, path):
     print(f"wrote {path} ({len(rows)} runs)")
 
 
-def main(quick=False, copy_ns=600.0, sweep=False):
+def main(quick=False, copy_ns=600.0, sweep=False, sweep_only=False):
     t_copy = copy_ns * 1e-9
     hw.T_COPY = t_copy
     rule_pass = DynamicRulesPass(RULES)
@@ -221,6 +226,8 @@ def main(quick=False, copy_ns=600.0, sweep=False):
         for label, mapped, post in variants:
             assert exact_ok(mapped, post, ideal), f"{name} {label}: output changed"
         all_variants[name] = (variants, ideal, m)
+        if sweep_only:
+            continue
         fids = [[float("nan")] * 2] * len(variants) if quick else fidelities(variants, ideal, m, t_copy)
         for (label, mapped, post), (F, Fi) in zip(variants, fids):
             row = dict(benchmark=name, pipeline=label, **hw.counts_of(mapped),
@@ -236,6 +243,9 @@ def main(quick=False, copy_ns=600.0, sweep=False):
                   f"copy={row['copy']:2} if={row['if_blocks']:2} {row['duration_ns']:6} ns  "
                   f"F={row['F']:.4f} F_idle={row['F_idle']:.4f}  {row['winning_order']}", flush=True)
     os.makedirs(os.path.join(ROOT, "experiments"), exist_ok=True)
+    if sweep_only:
+        noise_sweep(all_variants, os.path.join(ROOT, "experiments", "noise_sweep.csv"))
+        return
     path = os.path.join(ROOT, "experiments", "benchmarks_quick.csv" if quick else "benchmarks.csv")
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
@@ -260,4 +270,5 @@ if __name__ == "__main__":
     ns = 600.0
     if "--copy-ns" in sys.argv:
         ns = float(sys.argv[sys.argv.index("--copy-ns") + 1])
-    main(quick="--quick" in sys.argv, copy_ns=ns, sweep="--sweep" in sys.argv)
+    main(quick="--quick" in sys.argv, copy_ns=ns, sweep="--sweep" in sys.argv,
+         sweep_only="--sweep-only" in sys.argv)

@@ -312,18 +312,18 @@ the measurement error grows? Table~\ref{tab:setup} gives the setup.
 \caption{Simulation Parameters}
 \label{tab:setup}
 \footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}p{0.36\columnwidth}p{0.6\columnwidth}@{}}
 \toprule
 Parameter & Value \\
 \midrule
 Rule universe & 3 qubits, 2 bits, 38 operations, $\le 4$ ops \\
 Device & IBM Kingston (Heron r2), 15 Apr.\ 2026 \\
-Feed-forward / copy latency & 600~ns / 600~ns (assumed) \\
+Feed-forward / copy & 600~ns / 600~ns (copy assumed) \\
 Benchmarks & 15 circuits, 3 to 7 qubits \\
 Noise (main run) & Kingston gate, readout, $T_1$/$T_2$ \\
 Readout sweep $p_m$ & 0.5, 1, 2, 5\% (Kingston gate noise) \\
 Shots & 20{,}000 (main), 8{,}192 (sweep) \\
-Seeds & transpiler 0--2; simulator 11; sweep $k\cdot 1{,}000{,}003$, $k{=}1..5$ \\
+Seeds & transpiler 0--2; simulator 11 (main); 5 sweep seeds spaced by 1{,}000{,}003 \\
 Baselines & \texttt{o3}, \texttt{o3\_4} (level 3 + 4 passes) \\
 Software & Qiskit 2.6.2, Aer 0.18.4, Python 3.13 \\
 \bottomrule
