@@ -3,3 +3,5 @@ qiskit==2.6.2
 qiskit-aer==0.18.4
 mqt.qcec==3.12.0
 pytest==9.2.0
+qiskit-ibm-runtime==0.52.1
+matplotlib==3.11.2

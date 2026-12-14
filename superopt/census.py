@@ -1,4 +1,8 @@
-"""Isolated rule census with matched IBM-basis compilation controls.
+"""Isolated rule census with matched compilation controls on IBM Kingston.
+
+The "ibm_*" stages compile onto IBM Kingston (superopt/kingston.py: Heron r2, calibration
+snapshot 2026-04-15): layout, routing and the cz gate set; durations are the ASAP schedule
+on that snapshot (benchmarks/hardware.py). Logical stages use Clifford+T.
 
 Run from the repo root: python -m superopt.census --max-size 2
 The comparison uses arbitrary quantum inputs, not known-zero initialization.
@@ -23,7 +27,7 @@ from .verifier import equivalent
 ROOT = Path(__file__).resolve().parents[1]
 CLIFFORD_T = ["h", "s", "sdg", "x", "z", "t", "tdg", "rz", "cx",
               "measure", "reset", "if_else"]
-IBM = ["rz", "sx", "x", "cx", "measure", "reset", "if_else"]
+IBM = None            # None = compile onto the Kingston target (superopt.baseline)
 PRIMARY = ("cx", "meas", "reset", "cond")
 METRICS = PRIMARY + ("single_qubit", "copy")
 STAGES = (
@@ -41,17 +45,18 @@ PAIRS = {
     "ibm_dyn_ablation": ("ibm_matched_dyn", "ibm_dyn_rules"),
 }
 
-# Reuse the benchmark duration model if it exists; never invent durations.
+# Durations: the Kingston schedule from benchmarks/hardware.py; never invent durations.
 DURATION = None
 DURATION_MODEL = "unavailable"
 bench_dir = ROOT / "benchmarks"
-if (bench_dir / "metrics.py").is_file():
+if (bench_dir / "hardware.py").is_file():
     sys.path.insert(0, str(bench_dir))
     try:
-        from metrics import IBM as BENCHMARK_IBM, duration as benchmark_duration
-        IBM = list(BENCHMARK_IBM)
-        DURATION = benchmark_duration
-        DURATION_MODEL = "benchmarks.metrics.duration"
+        from hardware import SNAPSHOT, duration as _kingston_duration
+
+        def DURATION(qc):                                  # seconds -> ns
+            return 1e9 * _kingston_duration(qc)
+        DURATION_MODEL = f"benchmarks.hardware.duration (IBM Kingston, snapshot {SNAPSHOT})"
     except Exception as exc:
         DURATION_MODEL = f"unavailable: {type(exc).__name__}: {exc}"
     finally:
@@ -85,7 +90,9 @@ def compile_o3(qc, seed, basis):
 
 
 def compile_dynamic(qc, seed, basis):
-    return baseline_dynamic(qc, seed=seed, initially_zero=False, basis_gates=basis)
+    # Channel-preserving passes only (whole_program=False): the census compares rules
+    # that hold for arbitrary inputs and keep the final quantum state.
+    return baseline_dynamic(qc, seed=seed, initially_zero=False, basis_gates=basis, whole_program=False)
 
 
 @lru_cache(maxsize=128)

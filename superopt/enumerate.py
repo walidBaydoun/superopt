@@ -2,7 +2,7 @@
 
 Encoding
 --------
-Ops are numbered by their position in ``alphabet(n_qubits)`` (36 ops on 3 qubits).
+Ops are numbered by their position in ``alphabet(n_qubits)`` (38 ops on 3 qubits, including 2 classical copies).
 A circuit of length L is a row of L op indices, first op first. All circuits of
 length L form an array of shape (n_ops**L, L).
 
@@ -31,8 +31,8 @@ into different groups.
 Speed: meet in the middle
 -------------------------
 For a circuit of length L = a + b, w^T M_C s = (w^T E_L ... E_{a+1}) . (E_a ... E_1 s).
-The right factors for all 36**a prefixes and the left factors for all 36**b
-suffixes are computed once, and one matrix product gives all 36**L fingerprints.
+The right factors for all 38**a prefixes and the left factors for all 38**b
+suffixes are computed once, and one matrix product gives all 38**L fingerprints.
 Length 4 on 3 qubits (1.68 million circuits) takes seconds.
 """
 from itertools import permutations
@@ -44,7 +44,7 @@ from .semantics import SIZE, op_channel
 
 # Primary costs answer the research question; secondary costs refine it.
 PRIMARY = ("cx", "meas", "cond")          # two-qubit gates, mid-circuit measurements, conditional ops
-SECONDARY = ("oneq", "reset")             # single-qubit gates (h, s, x), resets
+SECONDARY = ("oneq", "reset", "copy")     # single-qubit gates (h, s, x), resets, classical copies
 COST_KEYS = PRIMARY + SECONDARY
 
 
@@ -61,10 +61,10 @@ def alphabet(n_qubits=N_QUBITS):
 
 
 def op_cost(op):
-    """(cx, meas, cond, oneq, reset) counts of one op."""
+    """(cx, meas, cond, oneq, reset, copy) counts of one op."""
     name = op[0]
     return (int(name == "cx"), int(name == "measure"), int(name in ("if_x", "if_z")),
-            int(name in ("h", "s", "x")), int(name == "reset"))
+            int(name in ("h", "s", "x")), int(name == "reset"), int(name == "copy"))
 
 
 def circuit_cost(circuit):
