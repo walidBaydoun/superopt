@@ -1,0 +1,16 @@
+size 1: 26 circuits generated, 26 new representatives, 0 exact checks (0s)
+size 2: 676 circuits generated, 350 new representatives, 326 exact checks (0s)
+size 3: 4155 circuits generated, 3261 new representatives, 1228 exact checks (0s)
+size 4: 28630 circuits generated, 23438 new representatives, 6616 exact checks (4s)
+minimal rewrites with a cost change: 3396 (2757 wins, 639 trades)
+distinct up to relabeling: 1194
+  asked Qiskit about 200/1194 (9s)
+  asked Qiskit about 400/1194 (14s)
+  asked Qiskit about 600/1194 (20s)
+  asked Qiskit about 800/1194 (25s)
+  asked Qiskit about 1000/1194 (31s)
+win   unitary-only:  104 rewrites, Qiskit misses 33
+win   dynamic     :  864 rewrites, Qiskit misses 760
+trade unitary-only:   43 rewrites, Qiskit misses 36
+trade dynamic     :  183 rewrites, Qiskit misses 183
+wrote enum_n2_m2_k4.csv (37s total)

@@ -1,0 +1,48 @@
+  ok  worst TVD 0.016: measure q0->c0; x q0; measure q0->c0  ->  x q0; measure q0->c0
+  ok  worst TVD 0.008: measure q0->c0; h q0; cx q1,q0; if(c0) z q1  ->  measure q0->c0; h q0
+  ok  worst TVD 0.010: measure q0->c0; reset q1; cx q0,q1; if(c0) x q1  ->  measure q0->c0; reset q1
+  ok  worst TVD 0.006: reset q0; if(c0) x q0; measure q0->c0  ->  reset q0; if(c0) x q0
+  ok  worst TVD 0.009: measure q0->c1; if(c0) x q0; measure q0->c1  ->  if(c0) x q0; measure q0->c1
+  ok  worst TVD 0.011: reset q0; cx q1,q0; cx q0,q1; reset q1  ->  reset q0; cx q1,q0; cx q0,q1
+  ok  worst TVD 0.009: measure q1->c0; cx q0,q1; if(c0) x q1; measure q0->c0  ->  measure q0->c0; reset q1; cx q0,q1
+  ok  worst TVD 0.014: reset q1; measure q1->c0; h q1; measure q0->c0  ->  measure q0->c0; reset q1; h q1
+  ok  worst TVD 0.010: measure q0->c0; h q0; s q0; if(c0) z q1  ->  measure q0->c0; h q0; cx q1,q0; s q0
+  ok  worst TVD 0.012: measure q0->c0; measure q1->c1; if(c0) x q0; measure q1->c0  ->  measure q1->c0; measure q1->c1; reset q0
+  ok  worst TVD 0.010: measure q1->c0; measure q0->c0; h q0; if(c0) z q0  ->  measure q0->c0; cx q1,q0; reset q0; h q0
+  ok  worst TVD 0.013: measure q1->c0; measure q0->c0; if(c1) x q1; measure q1->c0  ->  measure q0->c0; if(c1) x q1; measure q1->c0
+  ok  worst TVD 0.005: measure q0->c0; measure q0->c1; h q0; if(c0) x q1  ->  cx q0,q1; measure q0->c0; measure q0->c1; h q0
+  ok  worst TVD 0.002: reset q0; if(c0) x q1; s q1; cx q0,q1  ->  reset q0; if(c0) x q1; s q1
+  ok  worst TVD 0.004: sdg q0; cx q0,q1; sdg q1; measure q0->c0  ->  cx q0,q1; sdg q1; measure q0->c0
+  ok  worst TVD 0.005: if(c0) z q1; measure q0->c0; cx q1,q0; reset q0  ->  measure q0->c0; cx q1,q0; reset q0
+  ok  worst TVD 0.006: measure q0->c0; cx q1,q0; reset q1; if(c1) z q0  ->  measure q0->c0; cx q1,q0; reset q1
+  ok  worst TVD 0.002: s q0; s q1; h q1; reset q0  ->  s q1; h q1; reset q0
+  ok  worst TVD 0.006: measure q0->c0; measure q1->c1; measure q0->c1; if(c0) x q0  ->  measure q0->c0; measure q0->c1; cx q1,q0; reset q0
+  ok  worst TVD 0.003: z q0; z q1; if(c0) x q0; measure q0->c1  ->  z q1; if(c0) x q0; measure q0->c1
+  corrupted: worst TVD 0.942: measure q0->c0; reset q1; if(c0) z q0  ->  reset q1
+  corrupted: worst TVD 0.947: z q1; measure q0->c0; x q0; reset q1  ->  x q0; reset q1
+  corrupted: worst TVD 0.855: sdg q0; if(c0) x q0; measure q1->c0; measure q0->c0  ->  measure q1->c0; measure q0->c0
+  corrupted: worst TVD 0.920: sdg q0; cx q0,q1; measure q0->c0  ->  measure q0->c0
+  corrupted: worst TVD 0.849: cx q0,q1; cx q1,q0; cx q0,q1; reset q0  ->  cx q0,q1; cx q1,q0
+  corrupted: worst TVD 0.830: reset q0; if(c0) x q1; s q1; if(c1) z q0  ->  if(c0) x q1; s q1
+  ok  worst TVD 0.020: measure q0->c0; x q0; measure q0->c0  ->  x q0; measure q0->c0
+  ok  worst TVD 0.013: reset q0; if(c0) x q0; measure q0->c0  ->  reset q0; if(c0) x q0
+  ok  worst TVD 0.018: measure q0->c1; if(c0) x q0; measure q0->c1  ->  if(c0) x q0; measure q0->c1
+  ok  worst TVD 0.005: s q0; reset q0  ->  reset q0
+  ok  worst TVD 0.004: sdg q1; measure q0->c0; reset q1  ->  measure q0->c0; reset q1
+  ok  worst TVD 0.004: reset q0; if(c0) x q0; s q0  ->  reset q0; if(c0) x q0
+  ok  worst TVD 0.005: if(c0) x q0; reset q0  ->  reset q0
+  ok  worst TVD 0.009: measure q0->c0; x q0; if(c0) z q0  ->  measure q0->c0; x q0
+  ok  worst TVD 0.012: if(c0) x q1; measure q0->c0; reset q1  ->  measure q0->c0; reset q1
+  ok  worst TVD 0.004: h q1; measure q0->c0; reset q1  ->  measure q0->c0; reset q1
+  ok  worst TVD 0.004: s q1; sdg q0; reset q1  ->  sdg q0; reset q1
+  ok  worst TVD 0.013: reset q0; reset q0  ->  reset q0
+  ok  worst TVD 0.016: measure q1->c0; reset q0; reset q1  ->  measure q1->c0; reset q0; if(c0) x q1
+  corrupted: worst TVD 0.687: h q1; x q0; reset q1  ->  reset q1
+  corrupted: worst TVD 0.514: reset q1; measure q1->c0; measure q0->c0  ->  reset q1
+  corrupted: worst TVD 0.433: if(c0) z q1; cx q0,q1; if(c0) z q1  ->  if(c0) z q0
+  corrupted: worst TVD 1.000: cx q0,q1; measure q0->c0; reset q1  ->  reset q1
+  corrupted: worst TVD 0.979: reset q0; cx q0,q1  ->  x q0
+  corrupted: worst TVD 0.834: s q1; x q0; reset q1  ->  reset q1
+
+Aer re-checked 33 rules from the search: all pass
+corrupted rules caught: 12/12

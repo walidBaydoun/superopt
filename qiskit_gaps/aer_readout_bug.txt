@@ -1,0 +1,19 @@
+qubit in |0>, measured k times into the same bit, 10% readout error; correct P(bit=1) = 0.100
+  k=1 plain      stabilizer     P(1)=0.100  measure_sampling=True
+  k=1 plain      statevector    P(1)=0.100  measure_sampling=True
+  k=1 plain      density_matrix P(1)=0.100  measure_sampling=True
+  k=1 id between stabilizer     P(1)=0.100  measure_sampling=True
+  k=1 id between statevector    P(1)=0.100  measure_sampling=True
+  k=1 id between density_matrix P(1)=0.100  measure_sampling=True
+  k=2 plain      stabilizer     P(1)=0.179  measure_sampling=True   <-- wrong
+  k=2 plain      statevector    P(1)=0.179  measure_sampling=True   <-- wrong
+  k=2 plain      density_matrix P(1)=0.179  measure_sampling=True   <-- wrong
+  k=2 id between stabilizer     P(1)=0.099  measure_sampling=False
+  k=2 id between statevector    P(1)=0.099  measure_sampling=False
+  k=2 id between density_matrix P(1)=0.099  measure_sampling=False
+  k=3 plain      stabilizer     P(1)=0.243  measure_sampling=True   <-- wrong
+  k=3 plain      statevector    P(1)=0.243  measure_sampling=True   <-- wrong
+  k=3 plain      density_matrix P(1)=0.243  measure_sampling=True   <-- wrong
+  k=3 id between stabilizer     P(1)=0.100  measure_sampling=False
+  k=3 id between statevector    P(1)=0.100  measure_sampling=False
+  k=3 id between density_matrix P(1)=0.100  measure_sampling=False

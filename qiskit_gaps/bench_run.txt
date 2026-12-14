@@ -1,0 +1,56 @@
+teleport_chain_1       qiskit   cx=  2 sx/x=  5 meas= 3 reset= 2 if= 2 cond_ops= 1    2432 ns  F=0.9589  F_idle=0.9540
+teleport_chain_1       +own     cx=  2 sx/x=  5 meas= 3 reset= 0 if= 2 cond_ops= 1    2432 ns  F=0.9581  F_idle=0.9545
+teleport_chain_1       +dynopt  cx=  2 sx/x=  5 meas= 3 reset= 0 if= 2 cond_ops= 1    2432 ns  F=0.9590  F_idle=0.9554
+teleport_chain_1       +defer   cx=  2 sx/x=  4 meas= 3 reset= 0 if= 0 cond_ops= 0    1000 ns  F=0.9579  F_idle=0.9636
+teleport_chain_2       qiskit   cx=  4 sx/x=  8 meas= 5 reset= 4 if= 4 cond_ops= 2    3932 ns  F=0.9299  F_idle=0.9168
+teleport_chain_2       +own     cx=  4 sx/x=  8 meas= 5 reset= 0 if= 4 cond_ops= 2    3932 ns  F=0.9305  F_idle=0.9169
+teleport_chain_2       +dynopt  cx=  4 sx/x=  8 meas= 5 reset= 0 if= 4 cond_ops= 2    3932 ns  F=0.9305  F_idle=0.9158
+teleport_chain_2       +defer   cx=  4 sx/x=  6 meas= 5 reset= 0 if= 0 cond_ops= 0    1000 ns  F=0.9283  F_idle=0.9300
+teleport_chain_3       qiskit   cx=  6 sx/x= 11 meas= 7 reset= 6 if= 6 cond_ops= 3    5432 ns  F=0.9004  F_idle=0.8778
+teleport_chain_3       +own     cx=  6 sx/x= 11 meas= 7 reset= 0 if= 6 cond_ops= 3    5432 ns  F=0.8999  F_idle=0.8779
+teleport_chain_3       +dynopt  cx=  6 sx/x= 11 meas= 7 reset= 0 if= 6 cond_ops= 3    5432 ns  F=0.8985  F_idle=0.8786
+teleport_chain_3       +defer   cx=  6 sx/x=  8 meas= 7 reset= 0 if= 0 cond_ops= 0    1000 ns  F=0.9019  F_idle=0.9045
+iterative_qpe_3        qiskit   cx=  5 sx/x=  8 meas= 3 reset= 3 if= 3 cond_ops= 0    5932 ns  F=0.9393  F_idle=0.9313
+iterative_qpe_3        +own     cx=  5 sx/x= 10 meas= 3 reset= 0 if= 5 cond_ops= 2    3796 ns  F=0.9367  F_idle=0.9338
+iterative_qpe_3        +dynopt  cx=  5 sx/x=  8 meas= 3 reset= 2 if= 3 cond_ops= 0    4932 ns  F=0.9393  F_idle=0.9360
+iterative_qpe_3        +reset   cx=  5 sx/x= 10 meas= 3 reset= 0 if= 5 cond_ops= 2    3796 ns  F=0.9389  F_idle=0.9354
+iterative_qpe_4        qiskit   cx=  7 sx/x= 10 meas= 4 reset= 4 if= 6 cond_ops= 0    7932 ns  F=0.9194  F_idle=0.9104
+iterative_qpe_4        +own     cx=  7 sx/x= 13 meas= 4 reset= 0 if= 9 cond_ops= 3    5228 ns  F=0.9180  F_idle=0.9137
+iterative_qpe_4        +dynopt  cx=  7 sx/x= 10 meas= 4 reset= 3 if= 6 cond_ops= 0    6932 ns  F=0.9191  F_idle=0.9170
+iterative_qpe_4        +reset   cx=  7 sx/x= 13 meas= 4 reset= 0 if= 9 cond_ops= 3    5228 ns  F=0.9203  F_idle=0.9139
+iterative_qpe_5        qiskit   cx=  9 sx/x= 12 meas= 5 reset= 5 if=10 cond_ops= 0    9932 ns  F=0.9007  F_idle=0.8931
+iterative_qpe_5        +own     cx=  9 sx/x= 16 meas= 5 reset= 0 if=14 cond_ops= 4    6660 ns  F=0.9007  F_idle=0.8883
+iterative_qpe_5        +dynopt  cx=  9 sx/x= 12 meas= 5 reset= 4 if=10 cond_ops= 0    8932 ns  F=0.9020  F_idle=0.8951
+iterative_qpe_5        +reset   cx=  9 sx/x= 16 meas= 5 reset= 0 if=14 cond_ops= 4    6660 ns  F=0.8983  F_idle=0.8889
+dynamic_ghz_3          qiskit   cx=  4 sx/x=  5 meas= 5 reset= 7 if= 2 cond_ops= 2    3536 ns  F=0.9304  F_idle=0.9218
+dynamic_ghz_3          +own     cx=  4 sx/x=  5 meas= 5 reset= 0 if= 2 cond_ops= 2    2536 ns  F=0.9309  F_idle=0.9254
+dynamic_ghz_3          +dynopt  cx=  4 sx/x=  5 meas= 5 reset= 0 if= 2 cond_ops= 2    2536 ns  F=0.9315  F_idle=0.9253
+dynamic_ghz_3          +defer   cx=  4 sx/x=  3 meas= 5 reset= 0 if= 0 cond_ops= 0    1104 ns  F=0.9269  F_idle=0.9303
+dynamic_ghz_4          qiskit   cx=  6 sx/x=  7 meas= 7 reset=10 if= 3 cond_ops= 3    3672 ns  F=0.9004  F_idle=0.8881
+dynamic_ghz_4          +own     cx=  6 sx/x=  7 meas= 7 reset= 0 if= 3 cond_ops= 3    2672 ns  F=0.9003  F_idle=0.8896
+dynamic_ghz_4          +dynopt  cx=  6 sx/x=  7 meas= 7 reset= 0 if= 3 cond_ops= 3    2672 ns  F=0.8990  F_idle=0.8900
+dynamic_ghz_4          +defer   cx=  6 sx/x=  4 meas= 7 reset= 0 if= 0 cond_ops= 0    1240 ns  F=0.8975  F_idle=0.9003
+repetition_1rounds     qiskit   cx=  8 sx/x=  5 meas= 5 reset= 2 if= 3 cond_ops= 3    2840 ns  F=0.8876  F_idle=0.8727
+repetition_1rounds     +own     cx=  8 sx/x=  5 meas= 5 reset= 0 if= 3 cond_ops= 3    2840 ns  F=0.8885  F_idle=0.8731
+repetition_1rounds     +dynopt  cx=  8 sx/x=  5 meas= 5 reset= 0 if= 3 cond_ops= 3    2840 ns  F=0.8892  F_idle=0.8734
+repetition_1rounds     +defer   cx=  8 sx/x=  2 meas= 5 reset= 0 if= 0 cond_ops= 0    1408 ns  F=0.8858  F_idle=0.8863
+repetition_2rounds     qiskit   cx= 12 sx/x=  5 meas= 7 reset= 4 if= 3 cond_ops= 3    4776 ns  F=0.8371  F_idle=0.8055
+repetition_2rounds     +own     cx= 12 sx/x=  7 meas= 7 reset= 0 if= 5 cond_ops= 5    3808 ns  F=0.8390  F_idle=0.8201
+repetition_2rounds     +dynopt  cx= 12 sx/x=  5 meas= 7 reset= 2 if= 3 cond_ops= 3    4776 ns  F=0.8390  F_idle=0.8073
+repetition_2rounds     +reset   cx= 12 sx/x=  7 meas= 7 reset= 0 if= 5 cond_ops= 5    3808 ns  F=0.8397  F_idle=0.8195
+repetition_2rounds     +defer   cx= 12 sx/x=  2 meas= 7 reset= 0 if= 0 cond_ops= 0    2344 ns  F=0.8402  F_idle=0.8316
+random_0               qiskit   cx=  5 sx/x=  3 meas= 7 reset= 1 if= 4 cond_ops= 1    4472 ns  F=0.9505  F_idle=0.9503
+random_0               +own     cx=  5 sx/x=  3 meas= 7 reset= 1 if= 4 cond_ops= 1    4472 ns  F=0.9502  F_idle=0.9510
+random_0               +dynopt  cx=  1 sx/x=  2 meas= 7 reset= 0 if= 0 cond_ops= 0    3200 ns  F=0.9710  F_idle=0.9713
+random_1               qiskit   cx=  5 sx/x=  3 meas= 8 reset= 1 if= 3 cond_ops= 1    4136 ns  F=0.9233  F_idle=0.9269
+random_1               +own     cx=  5 sx/x=  3 meas= 8 reset= 0 if= 3 cond_ops= 1    3868 ns  F=0.9257  F_idle=0.9224
+random_1               +dynopt  cx=  1 sx/x=  2 meas= 8 reset= 0 if= 0 cond_ops= 0    3200 ns  F=0.9470  F_idle=0.9490
+random_2               qiskit   cx=  3 sx/x=  3 meas= 7 reset= 2 if= 3 cond_ops= 1    6036 ns  F=0.9339  F_idle=0.9380
+random_2               +own     cx=  3 sx/x=  3 meas= 7 reset= 1 if= 3 cond_ops= 1    5036 ns  F=0.9350  F_idle=0.9346
+random_2               +dynopt  cx=  0 sx/x=  2 meas= 6 reset= 0 if= 0 cond_ops= 0    2400 ns  F=0.9528  F_idle=0.9517
+random_3               qiskit   cx=  4 sx/x=  5 meas=10 reset= 3 if= 2 cond_ops= 1    5400 ns  F=0.9433  F_idle=0.9406
+random_3               +own     cx=  4 sx/x=  5 meas=10 reset= 2 if= 2 cond_ops= 1    5400 ns  F=0.9421  F_idle=0.9403
+random_3               +dynopt  cx=  2 sx/x=  4 meas= 9 reset= 2 if= 0 cond_ops= 0    4268 ns  F=0.9444  F_idle=0.9409
+random_4               qiskit   cx=  7 sx/x=  4 meas= 6 reset= 2 if= 5 cond_ops= 2    5072 ns  F=0.8938  F_idle=0.8654
+random_4               +own     cx=  7 sx/x=  4 meas= 6 reset= 2 if= 5 cond_ops= 2    5072 ns  F=0.8942  F_idle=0.8662
+random_4               +dynopt  cx=  0 sx/x=  3 meas= 6 reset= 0 if= 0 cond_ops= 0    2400 ns  F=0.9495  F_idle=0.9474
