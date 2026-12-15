@@ -90,9 +90,9 @@ def main():
     x = np.arange(len(PIPES))
     ax.bar(x - 0.18, fs.mean_fidelity, width=0.36, color="#64748b", label="Without idle noise")
     ax.bar(x + 0.18, fs.mean_fidelity_idle, width=0.36, color="#0891b2", label="With idle noise")
-    ax.set(xticks=x, ylabel="Mean fidelity", ylim=(0, 1.05), title="Simulated Fidelity — 100 Benchmarks")
+    ax.set(xticks=x, ylabel="Mean fidelity", ylim=(0, 1.2), title="Simulated Fidelity — 100 Benchmarks")
     ax.set_xticklabels([LABEL[p] for p in PIPES], rotation=20, ha="right")
-    ax.legend(loc="upper left")
+    ax.legend(loc="upper center", ncol=2)
     save(fig, "11_fidelity")
 
     rf = pd.read_csv(A / "rule_family_summary.csv")
@@ -111,7 +111,7 @@ def main():
         ax.plot(d.copy_ns, d.total_duration_ns / 1000, marker="o", color=COLOR[p], label=LABEL[p], lw=2)
     ax.set(xlabel="Assumed classical copy latency (ns)", ylabel="Total modeled duration (µs)",
            title="Copy-Latency Sensitivity — 100 Benchmarks")
-    ax.legend(fontsize=9, loc="upper right")
+    ax.legend(fontsize=9, loc="center right")
     save(fig, "16_copy_sensitivity")
 
     # derived CSVs of the original analysis
