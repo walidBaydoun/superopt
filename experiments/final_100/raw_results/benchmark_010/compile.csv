@@ -1,8 +1,8 @@
-benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
-iterative_qpe_3_phase_4,o3,2,3,1,3,2,0,3,5,3,0,22,13972.000000000004,7.258700000000001,121.68471599943587,0,0,True,False,
-iterative_qpe_3_phase_4,o3_dyn,2,3,1,3,2,2,5,7,0,0,21,8104.000000000001,5.279799999999999,128.0789319998803,0,0,True,False,
-iterative_qpe_3_phase_4,matched_o3_dyn,2,3,1,3,2,2,5,7,0,0,21,8104.000000000001,5.279799999999999,175.8682339996085,0,0,True,False,
-iterative_qpe_3_phase_4,ecc_weight,2,3,1,3,2,0,4,5,0,0,20,8172.000000000001,4.817500000000001,259.681692000413,5334.985808000056,2,True,False,
-iterative_qpe_3_phase_4,ecc_kingston,2,3,1,3,2,0,4,5,0,0,20,8172.000000000001,4.817500000000001,198.33539699993707,3220.1790850003817,2,True,False,
-iterative_qpe_3_phase_4,whole_only,2,3,1,2,1,0,0,4,0,1,6,4692.0,2.5965,432.8648210002939,0,0,True,False,methods+copy
-iterative_qpe_3_phase_4,ecc_kingston_whole,2,3,1,2,1,0,0,4,0,1,7,4692.0,2.5965,472.52236300028017,3220.1790850003817,2,True,False,methods+copy
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+iterative_qpe_3_phase_4,o3,2,3,1,3,2,0,3,5,3,0,22,13972.000000000004,7.258700000000001,38.19300001487136,0,0,True,False,
+iterative_qpe_3_phase_4,o3_dyn,2,3,1,3,2,2,5,7,0,0,21,8300.0,5.279799999999999,38.64809998776764,0,0,True,False,
+iterative_qpe_3_phase_4,matched_o3_dyn,2,3,1,3,2,2,5,7,0,0,21,8300.0,5.279799999999999,56.159600033424795,0,0,True,False,
+iterative_qpe_3_phase_4,ecc_weight,2,3,1,3,2,0,4,5,0,0,20,8172.000000000001,4.817500000000001,103.436800010968,1425.2334000193514,2,True,False,
+iterative_qpe_3_phase_4,ecc_kingston,2,3,1,3,2,0,4,5,0,0,20,8172.000000000001,4.817500000000001,85.36530000856146,1477.2811000002548,2,True,False,
+iterative_qpe_3_phase_4,whole_only,2,3,1,2,1,0,0,3,0,1,7,4692.0,2.5728999999999997,176.31550005171448,0,0,True,False,methods+copy
+iterative_qpe_3_phase_4,ecc_kingston_whole,2,3,1,2,1,0,0,3,0,1,6,4692.0,2.5728999999999997,227.7841999894008,1477.2811000002548,2,True,False,methods+copy

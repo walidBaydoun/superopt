@@ -1,8 +1,8 @@
-benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
-repetition_3rounds,o3,5,9,34,9,6,3,3,59,6,0,75,23020.0,23.134399999999996,224.401145000229,0,0,True,False,
-repetition_3rounds,o3_dyn,5,9,34,9,6,8,8,64,0,0,76,14500.000000000005,19.6153,261.60127599996486,0,0,True,False,
-repetition_3rounds,matched_o3_dyn,5,9,34,9,6,8,8,64,0,0,76,14500.000000000005,19.6153,301.54783399939333,0,0,True,False,
-repetition_3rounds,ecc_weight,5,9,34,9,6,9,9,66,0,0,77,15700.000000000005,20.0776,797.5409439995929,5209.093544000098,5,True,False,
-repetition_3rounds,ecc_kingston,5,9,34,9,6,9,9,66,0,0,77,15700.000000000005,20.0776,527.6929680003377,3251.7387389998476,5,True,False,
-repetition_3rounds,whole_only,5,9,32,9,4,0,0,59,0,0,65,11424.000000000004,15.810899999999998,646.2651800002277,0,0,True,True,methods
-repetition_3rounds,ecc_kingston_whole,5,9,32,9,4,0,0,59,0,0,65,11424.000000000004,15.810899999999998,923.4299970003121,3251.7387389998476,5,True,True,methods
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+repetition_3rounds,o3,5,9,34,9,6,3,3,59,6,0,75,23020.0,23.134399999999996,120.05139997927472,0,0,True,False,
+repetition_3rounds,o3_dyn,5,9,34,9,6,8,8,64,0,0,76,16300.000000000004,19.6153,126.37899996479973,0,0,True,False,
+repetition_3rounds,matched_o3_dyn,5,9,34,9,6,8,8,64,0,0,76,16300.000000000004,19.6153,161.03820002172142,0,0,True,False,
+repetition_3rounds,ecc_weight,5,9,34,9,6,9,9,66,0,0,77,15700.000000000005,20.0776,493.7983999843709,2497.042800008785,5,True,False,
+repetition_3rounds,ecc_kingston,5,9,34,9,6,9,9,66,0,0,77,15700.000000000005,20.0776,252.3098000092432,1870.6686000223272,5,True,False,
+repetition_3rounds,whole_only,5,9,32,9,4,0,0,57,0,0,62,11392.000000000002,15.763699999999998,412.4471999821253,0,0,True,True,methods
+repetition_3rounds,ecc_kingston_whole,5,9,32,9,4,0,0,57,0,0,62,11392.000000000002,15.763699999999998,529.1209000279196,1870.6686000223272,5,True,True,methods

@@ -1,8 +1,8 @@
-benchmark,pipeline,pm,seed,shots,F,F_idle
-iterative_qpe_5_phase_2,o3,calibration,11,20000,0.9842500000000001,0.9514
-iterative_qpe_5_phase_2,o3_dyn,calibration,11,20000,0.9850500000000001,0.966
-iterative_qpe_5_phase_2,matched_o3_dyn,calibration,11,20000,0.9848,0.97315
-iterative_qpe_5_phase_2,ecc_weight,calibration,11,20000,0.98545,0.96905
-iterative_qpe_5_phase_2,ecc_kingston,calibration,11,20000,0.98545,0.96905
-iterative_qpe_5_phase_2,whole_only,calibration,11,20000,0.9849,0.9747
-iterative_qpe_5_phase_2,ecc_kingston_whole,calibration,11,20000,0.9842,0.9713
+benchmark,pipeline,pm,seed,shots,F,F_idle
+iterative_qpe_5_phase_2,o3,calibration,11,20000,0.98415,0.9694499999999999
+iterative_qpe_5_phase_2,o3_dyn,calibration,11,20000,0.9848,0.9704999999999999
+iterative_qpe_5_phase_2,matched_o3_dyn,calibration,11,20000,0.9850500000000001,0.96505
+iterative_qpe_5_phase_2,ecc_weight,calibration,11,20000,0.9855499999999999,0.9643
+iterative_qpe_5_phase_2,ecc_kingston,calibration,11,20000,0.9855499999999999,0.9643
+iterative_qpe_5_phase_2,whole_only,calibration,11,20000,0.9842500000000001,0.9649
+iterative_qpe_5_phase_2,ecc_kingston_whole,calibration,11,20000,0.9855499999999999,0.9656999999999999

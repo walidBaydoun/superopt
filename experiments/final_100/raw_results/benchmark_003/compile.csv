@@ -1,8 +1,8 @@
-benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
-teleport_chain_2_no_reset,o3,5,5,4,5,4,2,4,16,0,0,21,8468.000000000002,7.5297,119.40029600009439,0,0,True,False,
-teleport_chain_2_no_reset,o3_dyn,5,5,4,5,4,2,4,16,0,0,21,8468.000000000002,7.5297,110.5662980003217,0,0,True,False,
-teleport_chain_2_no_reset,matched_o3_dyn,5,5,4,5,4,2,4,16,0,0,21,8468.000000000002,7.5297,204.60241799992218,0,0,True,False,
-teleport_chain_2_no_reset,ecc_weight,5,5,6,5,2,0,2,14,0,0,22,8336.0,7.0179,344.3785439999374,4311.239916999966,2,True,False,
-teleport_chain_2_no_reset,ecc_kingston,5,5,6,5,2,0,2,14,0,0,22,8336.0,7.0179,324.88779000004797,4825.146097000015,2,True,False,
-teleport_chain_2_no_reset,whole_only,5,5,4,5,0,0,0,13,0,0,11,2512.0000000000005,5.7985,654.8251670001264,0,0,True,True,methods
-teleport_chain_2_no_reset,ecc_kingston_whole,5,5,6,5,0,0,0,13,0,0,18,2812.0000000000005,6.1640999999999995,717.7686070003801,4825.146097000015,2,True,True,methods
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+teleport_chain_2_no_reset,o3,5,5,4,5,4,2,4,16,0,0,19,8468.000000000002,7.5297,42.948000016622245,0,0,True,False,
+teleport_chain_2_no_reset,o3_dyn,5,5,4,5,4,2,4,16,0,0,19,8468.000000000002,7.5297,43.34419994847849,0,0,True,False,
+teleport_chain_2_no_reset,matched_o3_dyn,5,5,4,5,4,2,4,16,0,0,19,8468.000000000002,7.5297,74.50350001454353,0,0,True,False,
+teleport_chain_2_no_reset,ecc_weight,5,5,6,5,2,0,2,16,0,0,20,8336.0,7.0651,124.30699996184558,1581.897400028538,2,True,False,
+teleport_chain_2_no_reset,ecc_kingston,5,5,6,5,2,0,2,16,0,0,20,8336.0,7.0651,123.87939996551722,1626.869199972134,2,True,False,
+teleport_chain_2_no_reset,whole_only,5,5,4,5,0,0,0,13,0,0,9,2512.0000000000005,5.7985,245.23260002024472,0,0,True,True,methods
+teleport_chain_2_no_reset,ecc_kingston_whole,5,5,6,5,0,0,0,15,0,0,17,2812.0000000000005,6.2113,253.24829999590293,1626.869199972134,2,True,True,methods

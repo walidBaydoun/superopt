@@ -1,8 +1,8 @@
-benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
-teleport_chain_3_no_reset,o3,7,7,6,7,6,3,6,23,0,0,27,11480.000000000002,10.7949,150.45115999964764,0,0,True,False,
-teleport_chain_3_no_reset,o3_dyn,7,7,6,7,6,3,6,23,0,0,27,11480.000000000002,10.7949,181.3392180001756,0,0,True,False,
-teleport_chain_3_no_reset,matched_o3_dyn,7,7,6,7,6,3,6,23,0,0,27,11480.000000000002,10.7949,208.9328400006707,0,0,True,False,
-teleport_chain_3_no_reset,ecc_weight,7,7,9,7,3,0,3,21,0,0,28,11248.0,10.050799999999999,259.9342710000201,4645.1659149997795,3,True,False,
-teleport_chain_3_no_reset,ecc_kingston,7,7,9,7,3,0,3,21,0,0,28,11248.0,10.050799999999999,260.4236140005014,3419.6954469998673,3,True,False,
-teleport_chain_3_no_reset,whole_only,7,7,6,7,0,0,0,19,0,0,11,2512.0000000000005,8.2099,602.8480260001743,0,0,True,True,methods
-teleport_chain_3_no_reset,ecc_kingston_whole,7,7,9,7,0,0,0,19,0,0,24,3012.0,8.758299999999998,613.9933149997887,3419.6954469998673,3,True,True,methods
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+teleport_chain_3_no_reset,o3,7,7,6,7,6,3,6,23,0,0,25,11480.000000000002,10.7949,43.943599972408265,0,0,True,False,
+teleport_chain_3_no_reset,o3_dyn,7,7,6,7,6,3,6,23,0,0,25,11480.000000000002,10.7949,68.85679997503757,0,0,True,False,
+teleport_chain_3_no_reset,matched_o3_dyn,7,7,6,7,6,3,6,23,0,0,25,11480.000000000002,10.7949,68.54190002195537,0,0,True,False,
+teleport_chain_3_no_reset,ecc_weight,7,7,9,7,3,0,3,23,0,0,26,11248.0,10.097999999999999,141.6317000403069,1628.9333999739029,3,True,False,
+teleport_chain_3_no_reset,ecc_kingston,7,7,9,7,3,0,3,23,0,0,26,11248.0,10.097999999999999,131.2292999937199,1661.973099980969,3,True,False,
+teleport_chain_3_no_reset,whole_only,7,7,6,7,0,0,0,19,0,0,9,2512.0000000000005,8.2099,271.49710000958294,0,0,True,True,methods
+teleport_chain_3_no_reset,ecc_kingston_whole,7,7,9,7,0,0,0,22,0,0,23,3012.0,8.829099999999999,299.5634999824688,1661.973099980969,3,True,True,methods

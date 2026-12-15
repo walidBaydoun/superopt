@@ -1,8 +1,8 @@
-benchmark,pipeline,pm,seed,shots,F,F_idle
-repetition_4rounds,o3,calibration,11,20000,0.8737499999999999,0.6811
-repetition_4rounds,o3_dyn,calibration,11,20000,0.87685,0.7588500000000001
-repetition_4rounds,matched_o3_dyn,calibration,11,20000,0.87685,0.7588500000000001
-repetition_4rounds,ecc_weight,calibration,11,20000,0.8612,0.6932500000000001
-repetition_4rounds,ecc_kingston,calibration,11,20000,0.8612,0.6932500000000001
-repetition_4rounds,whole_only,calibration,11,20000,0.8702500000000001,0.7388000000000001
-repetition_4rounds,ecc_kingston_whole,calibration,11,20000,0.8702500000000001,0.7388000000000001
+benchmark,pipeline,pm,seed,shots,F,F_idle
+repetition_4rounds,o3,calibration,11,20000,0.8742000000000001,0.6801500000000001
+repetition_4rounds,o3_dyn,calibration,11,20000,0.8758,0.74215
+repetition_4rounds,matched_o3_dyn,calibration,11,20000,0.8758,0.74215
+repetition_4rounds,ecc_weight,calibration,11,20000,0.8603500000000001,0.6964
+repetition_4rounds,ecc_kingston,calibration,11,20000,0.8603500000000001,0.6964
+repetition_4rounds,whole_only,calibration,11,20000,0.8702,0.7370000000000002
+repetition_4rounds,ecc_kingston_whole,calibration,11,20000,0.8702,0.7370000000000002

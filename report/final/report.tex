@@ -34,7 +34,7 @@ Department of Electrical and Computer Engineering, American University of Beirut
 \maketitle
 
 \begin{abstract}
-Mid-circuit measurement and reset are costly on superconducting processors. We develop a superoptimizer that enumerates small dynamic circuits, including classical copy, and proves rewrite equivalence using exact Gaussian-integer channel arithmetic. The search produces 149,254 verified rules, organized into 14,192 connected equivalence-class groups (ECCs). A census of 538 non-redundant, context-independent size-two and size-three rules finds that Qiskit 2.6.2 misses 89.0\%. We compare error-weighted and duration-based ECC representative selection on 100 dynamic circuits with 2--11 logical qubits, using the IBM Kingston calibration snapshot. Relative to a matched enhanced Qiskit baseline, the two strategies reduce aggregate modeled execution duration by 7.27\% and 7.42\%, respectively. The duration-selected strategy with whole-program methods reduces duration by 37.84\% and increases mean simulated output fidelity with idle decay from 0.8822 to 0.9481. Whole-program reasoning alone achieves 37.50\% duration reduction, showing that its contribution is dominant; ECC provides a smaller incremental gain. A retrospective fallback avoids duration regressions. All 700 compiled variants pass output-distribution checks.
+Mid-circuit measurement and reset are costly on superconducting processors. We develop a superoptimizer that enumerates small dynamic circuits, including classical copy, and proves rewrite equivalence using exact Gaussian-integer channel arithmetic. The search produces 149,254 verified rules, organized into 14,192 connected equivalence-class groups (ECCs). A census of 538 non-redundant, context-independent size-two and size-three rules finds that Qiskit 2.6.2 misses 89.0\%. We compare error-weighted and duration-based ECC representative selection on 100 dynamic circuits with 2--11 logical qubits, using the IBM Kingston calibration snapshot. Relative to a matched enhanced Qiskit baseline, the two strategies reduce aggregate modeled execution duration by 8.81\% and 8.96\%, respectively. The duration-selected strategy with whole-program methods reduces duration by 38.86\% and increases mean simulated output fidelity with idle decay from 0.8798 to 0.9479. Whole-program reasoning alone achieves 37.95\% duration reduction, showing that its contribution is dominant; ECC provides a smaller incremental gain. A retrospective fallback avoids duration regressions. All 700 compiled variants pass output-distribution checks.
 \end{abstract}
 \begin{IEEEkeywords}
 Dynamic quantum circuits, superoptimization, circuit equivalence checking, equivalence classes, quantum compilation, mid-circuit measurement.
@@ -45,7 +45,7 @@ Dynamic circuits measure qubits in the middle of a computation and use the outco
 
 Can automatically discovered, rigorously verified rewrites recover optimizations missed by a production compiler? We distinguish reusable channel-equivalent rules, valid even on arbitrary entangled inputs, from program-level optimizations that assume a known initial state or unused quantum output.
 
-\textbf{Related work.} Quartz~\cite{xu2022quartz} generates small equivalent quantum circuits and uses them in a cost-guided compiler search. We extend its equivalence-class idea to dynamic classical--quantum channels. Burgholzer and Wille~\cite{burgholzer2022nonunitaries} address the verification of circuits containing non-unitaries, rather than automated hardware-aware rule generation. Chen~\cite{chen2025branch} exploits branch-specific opportunities through branch expansion and subsequent transpilation. Fulginiti et al.~\cite{fulginiti2026simplification} use static analysis and a probabilistic circuit representation to simplify classically controlled operations. MBUndo~\cite{yang2026mbundo} automatically identifies sound opportunities for measurement-based uncomputation, with a different objective of reducing expensive unitary uncomputation. These approaches are complementary to our bounded enumeration of locally verified dynamic rewrites. We do not implement or benchmark their algorithms directly.
+\textbf{Related work.} Quartz~\cite{xu2022quartz} generates small equivalent quantum circuits and uses them in a cost-guided compiler search. We extend its equivalence-class idea to dynamic classical--quantum channels. Burgholzer and Wille~\cite{burgholzer2022nonunitaries} address the verification of circuits containing non-unitaries, rather than automated hardware-aware rule generation. Chen~\cite{chen2025branch} exploits branch-specific opportunities through branch expansion and subsequent transpilation. Fulginiti et al.~\cite{fulginiti2026simplification} use static analysis and a probabilistic circuit representation to simplify classically controlled operations. MBUndo~\cite{yang2026mbundo} automatically identifies sound opportunities for measurement-based uncomputation, with a different objective of reducing expensive unitary uncomputation. Fulginiti and Chen~\cite{fulginiti2026bqcp} propagate known quantum and classical values across branches, and qlin~\cite{malarchick2026qlin} hoists operations out of branches and sinks Pauli corrections with proven rules. These approaches are complementary to our bounded enumeration of locally verified dynamic rewrites. We do not implement or benchmark their algorithms directly.
 
 Our main contributions are:
 \begin{itemize}
@@ -135,7 +135,7 @@ For each rule, the signs of $\Delta\mathbf{n}=\mathbf{n}(C')-\mathbf{n}(C)$ defi
 A Qiskit \texttt{TransformationPass} applies the selected table. Each supported instruction starts a candidate window that grows forward up to four operations, three qubits and two bits, skipping disjoint instructions. The pass canonicalizes the window and queries the table, preferring longer matches. A conditional-discard rule is applied only if the bit is proved overwritten by measurement before any read. Unsupported gates and complex classical expressions limit eligible matches. Every applied rewrite window is re-verified exactly.
 
 \subsection{Whole-Program Methods}
-Some optimizations require information beyond a four-operation window. We assume explicitly that the program begins in $\ket{0}^n$ with all classical bits zero and that its output is a classical distribution. Known-value propagation simplifies operations conditioned on known classical or quantum values. Dead-code removal removes operations whose effects do not reach an observed bit. Pauli-correction deferral propagates conditional $X$ and $Z$ corrections through subsequent Clifford operations, using classical post-processing of recorded outcomes whenever possible. A repeated measurement of an untouched qubit can become a classical copy. Unlike local rewrite rules, these transformations are restricted to the stated whole-program context.
+Some optimizations require information beyond a four-operation window. We assume explicitly that the program begins in $\ket{0}^n$ with all classical bits zero and that its output is a classical distribution. Known-value propagation simplifies operations conditioned on known classical or quantum values. Dead-code removal removes operations whose effects do not reach an observed bit. Pauli-correction deferral propagates conditional $X$ and $Z$ corrections through subsequent Clifford operations, using classical post-processing of recorded outcomes whenever possible. A repeated measurement of an untouched qubit can become a classical copy. These are known techniques, namely constant propagation~\cite{fulginiti2026bqcp} and Pauli-frame tracking~\cite{knill2005noisy,malarchick2026qlin}; we use them as a control and a complement to the rules. Unlike local rewrite rules, these transformations are restricted to the stated whole-program context.
 
 Both whole-program arms choose the shortest modeled schedule among the unchanged mapped input, the program-level methods, and methods plus repeated-measurement-to-copy conversion when applicable. They differ only in the starting circuit (matched logical baseline or ECC-K output); neither explores all possible method orderings.
 
@@ -176,7 +176,7 @@ We compare seven pipelines on the same Kingston target:
 Final target transpilation considers seeds 0--2 and selects by modeled duration. Logical Clifford+T preprocessing is shared so that the cost of translating to the rewrite basis is controlled for. In particular, \matched\ is the appropriate baseline for attributing gains to ECC, and \textsc{Whole} is the appropriate control for the incremental value of ECC in the combined pipeline.
 
 \subsection{Correctness, Timing and Noise}
-Software versions are Python~3.13, Qiskit~2.6.2, Aer~0.18.4 and qiskit-ibm-runtime~0.52.1. The implementation passed 255 unit tests. Independently, 8,081 rules (all 3,081 size-two and size-three rules and 5,000 randomly selected size-four rules) were rechecked against a separate channel simulator using Qiskit gate matrices. No discrepancy was found. The local verifier uses exact arithmetic; the benchmark-level check is numerical: all 700 compiled outputs, including classical post-processing when present, match the full ideal classical distribution to absolute tolerance $10^{-9}$ with zero relative tolerance. A low-memory statevector branching approach permits checking larger circuits without building full-program channel matrices.
+Software versions are Python~3.13, Qiskit~2.6.2, Aer~0.18.4 and qiskit-ibm-runtime~0.52.1. The implementation passes 270 unit tests. Independently, 8,081 rules (all 3,081 size-two and size-three rules and 5,000 randomly selected size-four rules) were rechecked against a separate channel simulator using Qiskit gate matrices. No discrepancy was found. The local verifier uses exact arithmetic; the benchmark-level check is numerical: all 700 compiled outputs, including classical post-processing when present, match the full ideal classical distribution to absolute tolerance $10^{-9}$ with zero relative tolerance. A low-memory statevector branching approach permits checking larger circuits without building full-program channel matrices.
 
 The final device-level schedule uses the durations of native gates, measurement and reset from the calibration snapshot, qubit availability, classical data dependencies and the modeled feed-forward/copy delays. The reported $D_K$ is a modeled makespan, not a wall-clock measurement. The physical weighted cost counts CZ, measurements, resets, conditional blocks, SX/X and copies using the weights in (\ref{eq:cost}).
 
@@ -184,7 +184,7 @@ We simulate 20,000 shots per pipeline and circuit (seed~11) with calibration-bas
 \begin{equation}
  F(P,Q)=\left(\sum_v\sqrt{P(v)Q(v)}\right)^2,
 \end{equation}
-where $P$ is the ideal output distribution and $Q$ the simulated one, after post-processing. During implementation, we found a readout-error issue in Aer's measurement-sampling shortcut for repeated writes to a classical bit. The simulator avoids this shortcut issue by assigning distinct measurement records where applicable and retaining the last write. We report both fidelity with gate/readout noise alone and fidelity including idle decay. The main run uses one fixed simulator seed; it does not establish uncertainty across seeds or across hardware calibrations.
+where $P$ is the ideal output distribution and $Q$ the simulated one, after post-processing. During implementation, we found a readout-error issue in Aer's measurement-sampling shortcut for repeated writes to a classical bit. The simulator avoids this shortcut issue by assigning distinct measurement records where applicable and retaining the last write. We also found that Qiskit's \texttt{ResetAfterMeasureSimplification} adds its conditional $X$ without the measured bit among the instruction's classical arguments. The condition still reads the bit, so outputs are correct, but Qiskit's DAG and any scheduler that reads the instruction's bits miss the wait for the measurement and feed-forward. We attach the bit; without this fix, the enhanced and matched baselines were 21~$\mu$s too short in total. We report both fidelity with gate/readout noise alone and fidelity including idle decay. The main run uses one fixed simulator seed; it does not establish uncertainty across seeds or across hardware calibrations.
 
 Classical compilation time is recorded separately from database loading. The reported compile times include the relevant logical and native transpilation stages and rewrite/program-method execution, as instrumented, but exclude the output-distribution verification performed in the outer benchmark record. This avoids confusing execution-time savings with classical compiler cost.
 
@@ -239,7 +239,7 @@ Serial-time increase & 148 & 0\\
 Although the duration table is about 5.6\% smaller than the weighted table, both retain candidates from almost all ECC groups. The 56 weight-increasing entries in ECC-K and 148 time-increasing entries in ECC-W illustrate why neither local objective captures the other.
 
 \subsection{Quantum Duration and Circuit Structure}
-Table~\ref{tab:main} and Fig.~\ref{fig:main} summarize the results. Enhanced O3 reduces duration by 15.53\% relative to plain O3. Relative to \matched, \eccw\ and \ecck\ achieve 7.27\% and 7.42\% reductions and decrease weighted cost by about 3.4\%. ECC-K is slightly faster, by only 1.848~$\mu$s across 100 circuits; ECC-W achieves the slightly lower weighted cost.
+Table~\ref{tab:main} and Fig.~\ref{fig:main} summarize the results. Enhanced O3 reduces duration by 14.09\% relative to plain O3. Relative to \matched, \eccw\ and \ecck\ achieve 8.81\% and 8.96\% reductions and decrease weighted cost by about 3.3\%. ECC-K is slightly faster, by only 1.912~$\mu$s across 100 circuits; ECC-W achieves the slightly lower weighted cost.
 
 \begin{table*}[t]
 \centering
@@ -250,13 +250,13 @@ Table~\ref{tab:main} and Fig.~\ref{fig:main} summarize the results. Enhanced O3 
 \toprule
 Pipeline & Duration ($\mu$s) & $W$ & CZ & Meas. & Mid-meas. & Reset & Copy & If blocks & Rewrites & $F_{\rm idle}$ & Compile (ms)\\
 \midrule
-O3 & 1475.712 & 1764.82 & 1690 & 858 & 347 & 341 & 0 & 553 & 0 & .8736 & 290.7\\
-Dyn & 1246.504 & 1603.25 & 1699 & 858 & 348 & 132 & 0 & 634 & 0 & .8826 & 302.0\\
-Matched & 1248.136 & 1602.15 & 1694 & 858 & 348 & 132 & 0 & 634 & 0 & .8822 & 349.9\\
-ECC-W & 1157.432 & 1547.22 & 1786 & 822 & 310 & 117 & 18 & 559 & 304 & .8889 & 546.3\\
-ECC-K & 1155.584 & 1547.54 & 1788 & 822 & 310 & 117 & 18 & 559 & 287 & .8880 & 433.1\\
-Whole & 780.128 & 966.45 & 523 & 790 & 207 & 30 & 51 & 93 & 0 & .9481 & 687.1\\
-ECC+Whole & \textbf{775.884} & \textbf{965.60} & 542 & 790 & 208 & 30 & 46 & 89 & 287 & \textbf{.9481} & 757.9\\
+O3 & 1475.520 & 1763.19 & 1690 & 858 & 347 & 341 & 0 & 553 & 0 & .8749 & 107.9\\
+Dyn & 1267.576 & 1601.42 & 1697 & 858 & 347 & 132 & 0 & 634 & 0 & .8814 & 119.6\\
+Matched & 1268.972 & 1599.37 & 1688 & 858 & 347 & 132 & 0 & 634 & 0 & .8798 & 149.6\\
+ECC-W & 1157.164 & 1546.18 & 1786 & 822 & 309 & 117 & 18 & 559 & 304 & .8865 & 278.6\\
+ECC-K & 1155.252 & 1546.59 & 1788 & 822 & 309 & 117 & 18 & 559 & 287 & .8859 & 205.1\\
+Whole & 787.456 & 966.26 & 523 & 790 & 207 & 30 & 51 & 93 & 0 & .9473 & 343.9\\
+ECC+Whole & \textbf{775.852} & \textbf{965.83} & 542 & 790 & 208 & 30 & 46 & 89 & 287 & \textbf{.9479} & 383.5\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -268,12 +268,12 @@ ECC+Whole & \textbf{775.884} & \textbf{965.60} & 542 & 790 & 208 & 30 & 46 & 89 
 \label{fig:main}
 \end{figure}
 
-ECC-K reduces mid-circuit measurements from 348 to 310, resets from 132 to 117 and conditional blocks from 634 to 559 relative to \matched. It introduces 18 classical copies and increases CZ count from 1694 to 1788 (5.55\%). The increased two-qubit gate count is an intentional trade-off: more native gates may still be preferable to long resets or classical dependencies. The total schedule improves despite this increase.
+ECC-K reduces mid-circuit measurements from 347 to 309, resets from 132 to 117 and conditional blocks from 634 to 559 relative to \matched. It introduces 18 classical copies and increases CZ count from 1688 to 1788 (5.92\%). The increased two-qubit gate count is an intentional trade-off: more native gates may still be preferable to long resets or classical dependencies. The total schedule improves despite this increase.
 
 \subsection{Paired Outcomes and Whole-Program Ablation}
-A lower aggregate duration does not mean every circuit improves (Fig.~\ref{fig:outcomes}). Relative to \matched, \eccw\ improves 54 circuits, ties 22 and regresses on 24; \ecck\ improves 55, ties 22 and regresses on 23. Their median percentage improvements are only 0.80\% and 0.86\%, while the largest single benefit is 40.49\% and the worst regression is 13.29\% for both. Local optimization can change the critical path, placement or native cancellation opportunities, so end-to-end duration is not monotonic.
+A lower aggregate duration does not mean every circuit improves (Fig.~\ref{fig:outcomes}). Relative to \matched, \eccw\ improves 71 circuits, ties 22 and regresses on 7; \ecck\ improves 72, ties 22 and regresses on 6. Their median percentage improvements are 2.26\% and 2.30\%, while the largest single benefit is 40.66\% and the worst regression is 10.35\% for both. Local optimization can change the critical path, placement or native cancellation opportunities, so end-to-end duration is not monotonic.
 
-The whole-program methods alone reduce total duration by 37.50\% and improve 94 of 100 circuits. Adding \ecck\ before these methods yields 37.84\% reduction relative to \matched, but only 0.54\% incremental aggregate reduction relative to \textsc{Whole}. On that direct comparison, eight circuits improve, 68 tie and 24 regress. Thus the combined pipeline has the best total duration, but applying ECC before whole-program reasoning is not uniformly beneficial. Without this control, most of the combined gain could be incorrectly attributed to ECC.
+The whole-program methods alone reduce total duration by 37.95\% and improve 94 of 100 circuits. Adding \ecck\ before these methods yields 38.86\% reduction relative to \matched\ and improves all 100 circuits, but only 1.47\% incremental aggregate reduction relative to \textsc{Whole}. On that direct comparison, 18 circuits improve, 68 tie and 14 regress. Thus the combined pipeline has the best total duration, but applying ECC before whole-program reasoning is not uniformly beneficial. Without this control, most of the combined gain could be incorrectly attributed to ECC.
 
 \begin{figure}[htbp]
 \centering
@@ -282,7 +282,7 @@ The whole-program methods alone reduce total duration by 37.50\% and improve 94 
 \label{fig:outcomes}
 \end{figure}
 
-Fig.~\ref{fig:paired} shows the dependence on circuit family. Standalone ECC-K improves random dynamic circuits by 11.41\% and teleportation by 1.31\%, leaves the GHZ family unchanged, and regresses on iterative QPE and repetition-code circuits by 3.76\% and 9.24\%. Whole-program reasoning is particularly beneficial to teleportation, where correction deferral and classical post-processing remove feed-forward dependencies. The combined pipeline improves random circuits by 41.07\% and teleportation by 70.80\% relative to \matched. The latter is smaller than the 74.81\% obtained by whole-program reasoning alone on teleportation. The predominance of random circuits in the suite is therefore relevant when interpreting aggregate gains.
+Fig.~\ref{fig:paired} shows the dependence on circuit family. Standalone ECC-K improves random dynamic circuits by 11.58\%, repetition-code circuits by 3.33\%, iterative QPE by 1.79\% and teleportation by 1.31\%, and leaves the GHZ family unchanged. Whole-program reasoning is particularly beneficial to teleportation, where correction deferral and classical post-processing remove feed-forward dependencies. The combined pipeline improves random circuits by 41.17\% and teleportation by 70.80\% relative to \matched. The latter is smaller than the 74.81\% obtained by whole-program reasoning alone on teleportation. The predominance of random circuits in the suite is therefore relevant when interpreting aggregate gains.
 
 \begin{figure}[htbp]
 \centering
@@ -301,7 +301,7 @@ Fig.~\ref{fig:paired} shows the dependence on circuit family. Standalone ECC-K i
 
 
 \subsection{Duration-Based Fallback}
-To address regressions, we evaluate a policy that compares the final modeled duration of the baseline and optimized candidate and retains the shorter, breaking ties in favor of the baseline. This is computed retrospectively from the same benchmark results. Table~\ref{tab:fallback} shows that ECC-K with fallback achieves 8.85\% aggregate reduction relative to \matched, with no regressions by construction. Comparing the two whole-program arms in the same way gives an additional 2.42\% reduction relative to \textsc{Whole}, or 39.01\% relative to \matched. This is a practical selection policy rather than evidence of a globally optimal circuit. No additional end-to-end fallback compilation-time measurement is available: the policy requires access to both candidate schedules and may incur extra classical work.
+To address regressions, we evaluate a policy that compares the final modeled duration of the baseline and optimized candidate and retains the shorter, breaking ties in favor of the baseline. This is computed retrospectively from the same benchmark results. Table~\ref{tab:fallback} shows that ECC-K with fallback achieves 9.32\% aggregate reduction relative to \matched, with no regressions by construction. Comparing the two whole-program arms in the same way gives an additional 2.68\% reduction relative to \textsc{Whole}, or 39.61\% relative to \matched. This is a practical selection policy rather than evidence of a globally optimal circuit. No additional end-to-end fallback compilation-time measurement is available: the policy requires access to both candidate schedules and may incur extra classical work.
 
 \begin{table}[htbp]
 \centering
@@ -312,9 +312,9 @@ To address regressions, we evaluate a policy that compares the final modeled dur
 \toprule
 Candidate / control & Total ($\mu$s) & Gain & Improved\\
 \midrule
-ECC-W / Matched & 1138.428 & 8.79\% & 54/100\\
-ECC-K / Matched & 1137.616 & 8.85\% & 55/100\\
-ECC+Whole / Whole & 761.216 & 2.42\% & 8/100\\
+ECC-W / Matched & 1151.576 & 9.25\% & 71/100\\
+ECC-K / Matched & 1150.700 & 9.32\% & 72/100\\
+ECC+Whole / Whole & 766.376 & 2.68\% & 18/100\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -326,12 +326,12 @@ Figure~\ref{fig:family_frequency} reports the most frequently applied families f
 
 
 
-The top five families contribute 272.448~$\mu$s of the 359.652~$\mu$s net local serial-duration savings (75.75\%) for ECC-K. Yet the end-to-end reduction is only 92.552~$\mu$s relative to \matched, demonstrating that local benefits are not additive on the scheduled critical path. These local savings motivate prioritizing slow dynamic operations in future searches.
+The top five families contribute 272.448~$\mu$s of the 359.652~$\mu$s net local serial-duration savings (75.75\%) for ECC-K. Yet the end-to-end reduction is only 113.720~$\mu$s relative to \matched, demonstrating that local benefits are not additive on the scheduled critical path. These local savings motivate prioritizing slow dynamic operations in future searches.
 
 
 
 \subsection{Fidelity and Sensitivity}
-Figure~\ref{fig:fidelity} compares mean simulated output fidelity across pipelines. The matched baseline obtains mean simulated fidelity 0.9334 with gate/readout noise and 0.8822 with added idle decay. ECC-W attains 0.9346 and 0.8889; ECC-K attains 0.9346 and 0.8880. The improvement from ECC-K with idle decay is therefore 0.576 percentage points. Whole-program reasoning alone raises idle-inclusive fidelity to 0.94806, and the combined pipeline to 0.94812, a 6.59 percentage-point gain relative to \matched. The incremental mean fidelity difference between the two whole-program arms is only 0.0055 percentage points. Given the single-seed shot-based experiment, we do not claim a statistically established fidelity advantage for ECC in the combined arm.
+Figure~\ref{fig:fidelity} compares mean simulated output fidelity across pipelines. The matched baseline obtains mean simulated fidelity 0.9333 with gate/readout noise and 0.8798 with added idle decay. ECC-W attains 0.9352 and 0.8865; ECC-K attains 0.9351 and 0.8859. The improvement from ECC-K with idle decay is therefore 0.61 percentage points. Whole-program reasoning alone raises idle-inclusive fidelity to 0.9473, and the combined pipeline to 0.9479, a 6.81 percentage-point gain relative to \matched. The incremental mean fidelity difference between the two whole-program arms is only 0.05 percentage points. Given the single-seed shot-based experiment, we do not claim a statistically established fidelity advantage for ECC in the combined arm.
 
 \begin{figure}[htbp]
 \centering
@@ -349,17 +349,17 @@ The trends are consistent with reducing idle times, measurements and feed-forwar
 \label{fig:copy}
 \end{figure}
 
-We reschedule fixed mapped circuits at copy latencies of 0, 300, 600, 1200 and 2280~ns (Fig.~\ref{fig:copy}). ECC-K totals 1151.108--1169.348~$\mu$s, still 6.31\% faster than \matched\ at 2280~ns. The combined pipeline spans 759.324--827.964~$\mu$s. This is fixed-output sensitivity, not reoptimization. The 100-circuit experiment does not include a readout-error sweep.
+We reschedule fixed mapped circuits at copy latencies of 0, 300, 600, 1200 and 2280~ns (Fig.~\ref{fig:copy}). ECC-K totals 1150.776--1169.016~$\mu$s, still 7.88\% faster than \matched\ at 2280~ns. The combined pipeline spans 759.304--827.932~$\mu$s. This is fixed-output sensitivity, not reoptimization. The 100-circuit experiment does not include a readout-error sweep.
 
 \subsection{Classical Compilation Overhead and Limitations}
-The mean recorded compilation time excluding database loading is 349.9~ms for \matched, 546.3~ms for ECC-W and 433.1~ms for ECC-K. The additional times relative to the matched baseline are approximately 196 and 83~ms. The run separately measures average database construction/loading of 4.12~s and 3.96~s for the two tables, respectively, because each benchmark loads a fresh pass. In an integrated compiler this cost could be amortized by caching the lookup table; we did not measure such an implementation. Whole-program-only and combined compilation take 687.1 and 757.9~ms (excluding the latter's database load). These measurements reflect the experiment's Colab environment, not asymptotic guarantees or an end-to-end deployment benchmark.
+The mean recorded compilation time excluding database loading is 149.6~ms for \matched, 278.6~ms for ECC-W and 205.1~ms for ECC-K. The additional times relative to the matched baseline are approximately 129 and 56~ms. The run separately measures average database construction/loading of 2.05~s and 2.04~s for the two tables, respectively, because each benchmark loads a fresh pass. In an integrated compiler this cost could be amortized by caching the lookup table; we did not measure such an implementation. Whole-program-only and combined compilation take 343.9 and 383.5~ms (excluding the latter's database load). These measurements reflect one laptop, not asymptotic guarantees or an end-to-end deployment benchmark.
 
 The search is bounded to four operations, three qubits and two bits. Whole-program methods require stronger input/output assumptions, and non-Clifford operations limit correction deferral. The suite is relatively small and dominated by random circuits. Duration estimates depend on modeled controller timing, while fidelity uses one snapshot and one seed; neither constitutes hardware validation.
 
 \section{Conclusion}\label{sec:conc}
-We generated 149,254 exactly verified dynamic-circuit rewrites, grouped into 14,192 connected ECCs. Qiskit misses 89.0\% of 538 tested context-independent, non-redundant size-two and size-three rules. On 100 benchmarks mapped to IBM Kingston, weighted and duration-selected ECC reduce modeled duration by 7.27\% and 7.42\% relative to matched enhanced O3.
+We generated 149,254 exactly verified dynamic-circuit rewrites, grouped into 14,192 connected ECCs. Qiskit misses 89.0\% of 538 tested context-independent, non-redundant size-two and size-three rules. On 100 benchmarks mapped to IBM Kingston, weighted and duration-selected ECC reduce modeled duration by 8.81\% and 8.96\% relative to matched enhanced O3.
 
-Combining ECC with whole-program methods reduces duration by 37.84\% and raises idle-inclusive simulated fidelity from 0.8822 to 0.9481. The ablation shows that program-level reasoning accounts for most of the benefit. Retrospective duration fallback raises the reduction to 39.01\%. Future work should extend the search, integrate persistent lookup and schedule-aware selection, and validate the benefits on real hardware across noise conditions.
+Combining ECC with whole-program methods reduces duration by 38.86\% and raises idle-inclusive simulated fidelity from 0.8798 to 0.9479. The ablation shows that program-level reasoning accounts for most of the benefit. Retrospective duration fallback raises the reduction to 39.61\%. Future work should extend the search, integrate persistent lookup and schedule-aware selection, and validate the benefits on real hardware across noise conditions.
 
 \section*{Author Contributions}
 Al Waleed Baydoun developed the semantics, exact verifier, enumerator, rule extraction, rewrite pass, whole-program optimization and device model. Rayen Tabet developed the Qiskit interface, baseline and census experiments, copy-aware ECC grouping, rule-family classification, hardware-aware representative selection and extended benchmark evaluation. Both authors analyzed the results and prepared the report.
@@ -371,4 +371,4 @@ The project code is available at \url{https://github.com/walidBaydoun/superopt}.
 We used AI tools to support the literature search, code development, data visualization and report editing. The experimental outputs were generated and checked by the authors.
 \bibliographystyle{IEEEtran}
 \bibliography{references}
-\end{document}
+\end{document}

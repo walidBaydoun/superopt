@@ -1,8 +1,8 @@
-benchmark,pipeline,pm,seed,shots,F,F_idle
-teleport_chain_1,o3,calibration,11,20000,0.9827776992723004,0.9795318339945628
-teleport_chain_1,o3_dyn,calibration,11,20000,0.9828565213852724,0.9803006683833917
-teleport_chain_1,matched_o3_dyn,calibration,11,20000,0.9828565213852724,0.9803006683833917
-teleport_chain_1,ecc_weight,calibration,11,20000,0.9862682299763158,0.9779872447713015
-teleport_chain_1,ecc_kingston,calibration,11,20000,0.9862682299763158,0.9779872447713015
-teleport_chain_1,whole_only,calibration,11,20000,0.9816231816480024,0.9814233769388275
-teleport_chain_1,ecc_kingston_whole,calibration,11,20000,0.9872494383102416,0.9868993118714973
+benchmark,pipeline,pm,seed,shots,F,F_idle
+teleport_chain_1,o3,calibration,11,20000,0.9827776992723004,0.9796309693781106
+teleport_chain_1,o3_dyn,calibration,11,20000,0.9828565213852724,0.9804016427698342
+teleport_chain_1,matched_o3_dyn,calibration,11,20000,0.9828565213852724,0.9804016427698342
+teleport_chain_1,ecc_weight,calibration,11,20000,0.986562396933742,0.9781380362048763
+teleport_chain_1,ecc_kingston,calibration,11,20000,0.986562396933742,0.9781380362048763
+teleport_chain_1,whole_only,calibration,11,20000,0.9816231816480024,0.9814233769388275
+teleport_chain_1,ecc_kingston_whole,calibration,11,20000,0.9869490510937785,0.986549911182029

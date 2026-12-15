@@ -1,8 +1,8 @@
-benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
-repetition_5rounds,o3,5,13,48,13,10,3,3,81,10,0,100,32599.999999999993,33.8296,202.0377210001243,0,0,True,False,
-repetition_5rounds,o3_dyn,5,13,48,13,10,13,13,91,0,0,101,19819.999999999996,28.6956,233.01248300049338,0,0,True,False,
-repetition_5rounds,matched_o3_dyn,5,13,48,13,10,13,13,91,0,0,101,19819.999999999996,28.6956,257.9618149993621,0,0,True,False,
-repetition_5rounds,ecc_weight,5,13,48,13,10,13,13,95,0,0,111,22187.999999999993,28.79,857.454331999179,4805.550439000399,9,True,False,
-repetition_5rounds,ecc_kingston,5,13,48,13,10,13,13,95,0,0,111,22187.999999999993,28.79,650.2413909993265,3274.171510999622,9,True,False,
-repetition_5rounds,whole_only,5,13,46,13,8,0,0,79,0,0,90,16348.000000000007,22.650499999999997,613.9785599989409,0,0,True,True,methods
-repetition_5rounds,ecc_kingston_whole,5,13,46,13,8,0,0,79,0,0,90,16348.000000000007,22.650499999999997,1082.0287239994286,3274.171510999622,9,True,True,methods
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+repetition_5rounds,o3,5,13,48,13,10,3,3,80,10,0,102,32599.999999999993,33.806,122.47919995570555,0,0,True,False,
+repetition_5rounds,o3_dyn,5,13,48,13,10,13,13,90,0,0,103,22819.999999999996,28.671999999999997,149.8839000123553,0,0,True,False,
+repetition_5rounds,matched_o3_dyn,5,13,48,13,10,13,13,90,0,0,103,22819.999999999996,28.671999999999997,157.00619999552146,0,0,True,False,
+repetition_5rounds,ecc_weight,5,13,48,13,10,13,13,94,0,0,113,22187.999999999993,28.766399999999997,558.6175000062212,2154.4837999972515,9,True,False,
+repetition_5rounds,ecc_kingston,5,13,48,13,10,13,13,94,0,0,113,22187.999999999993,28.766399999999997,314.3982000183314,2210.881400038488,9,True,False,
+repetition_5rounds,whole_only,5,13,46,13,8,0,0,77,0,0,92,16348.000000000007,22.603299999999997,420.2792000141926,0,0,True,True,methods
+repetition_5rounds,ecc_kingston_whole,5,13,46,13,8,0,0,77,0,0,92,16348.000000000007,22.603299999999997,632.3002999997698,2210.881400038488,9,True,True,methods

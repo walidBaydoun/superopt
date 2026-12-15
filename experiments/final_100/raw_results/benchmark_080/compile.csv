@@ -1,8 +1,8 @@
-benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
-random_n7_d48_s101,o3,7,9,29,15,7,3,9,65,1,0,78,20728.000000000004,25.8047,589.8563229984575,0,0,True,False,
-random_n7_d48_s101,o3_dyn,7,9,29,15,7,3,9,65,1,0,78,20728.000000000004,25.8047,429.76430999988224,0,0,True,False,
-random_n7_d48_s101,matched_o3_dyn,7,9,29,15,7,3,9,65,1,0,78,20728.000000000004,25.8047,469.44329799771367,0,0,True,False,
-random_n7_d48_s101,ecc_weight,7,9,30,14,5,2,8,61,1,0,62,18260.000000000004,24.5259,692.0047129988234,3475.31897600129,2,True,False,
-random_n7_d48_s101,ecc_kingston,7,9,28,14,5,2,8,56,1,0,68,17956.000000000004,24.0423,544.5001309999498,3227.67272999954,1,True,False,
-random_n7_d48_s101,whole_only,7,9,0,13,2,0,0,2,0,1,6,14280.0,12.8396,732.1306289977656,0,0,True,False,methods+copy
-random_n7_d48_s101,ecc_kingston_whole,7,9,0,13,2,0,0,2,0,1,6,14280.0,12.8396,804.1588510004658,3227.67272999954,1,True,False,methods+copy
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+random_n7_d48_s101,o3,7,9,29,15,7,3,9,65,1,0,77,20728.000000000004,25.8047,156.48830001009628,0,0,True,False,
+random_n7_d48_s101,o3_dyn,7,9,29,15,7,3,9,65,1,0,77,20728.000000000004,25.8047,143.89810001011938,0,0,True,False,
+random_n7_d48_s101,matched_o3_dyn,7,9,29,15,7,3,9,65,1,0,77,20728.000000000004,25.8047,142.93389994418249,0,0,True,False,
+random_n7_d48_s101,ecc_weight,7,9,30,14,5,2,8,58,1,0,62,18228.000000000004,24.4551,324.3163999868557,2249.4110999978147,2,True,False,
+random_n7_d48_s101,ecc_kingston,7,9,28,14,5,2,8,56,1,0,67,17891.999999999996,24.0423,255.3898999467492,2506.184800004121,1,True,False,
+random_n7_d48_s101,whole_only,7,9,0,13,2,0,0,2,0,1,6,14280.0,12.8396,340.84329998586327,0,0,True,False,methods+copy
+random_n7_d48_s101,ecc_kingston_whole,7,9,0,13,2,0,0,2,0,1,6,14280.0,12.8396,400.12299991212785,2506.184800004121,1,True,False,methods+copy

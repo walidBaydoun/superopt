@@ -1,8 +1,8 @@
-benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
-random_n5_d48_s105,o3,5,7,21,8,3,3,7,45,1,0,60,11064.0,16.375400000000003,328.6369840006955,0,0,True,False,
-random_n5_d48_s105,o3_dyn,5,7,21,8,3,3,7,45,1,0,60,11064.0,16.375400000000003,382.78748400080076,0,0,True,False,
-random_n5_d48_s105,matched_o3_dyn,5,7,21,8,3,3,7,44,1,0,55,11064.0,16.3518,516.1162259992125,0,0,True,False,
-random_n5_d48_s105,ecc_weight,5,7,23,8,2,3,6,47,1,0,62,10616.000000000002,16.3731,464.1828809999424,3504.727682000521,1,True,False,
-random_n5_d48_s105,ecc_kingston,5,7,23,8,2,3,6,47,1,0,62,10616.000000000002,16.3731,435.0429250007437,3431.0094750017015,1,True,False,
-random_n5_d48_s105,whole_only,5,7,13,8,3,0,0,24,1,0,33,9720.0,11.5117,757.9735129984329,0,0,True,False,methods
-random_n5_d48_s105,ecc_kingston_whole,5,7,13,8,3,0,0,24,1,0,33,9720.0,11.5117,665.0303229998826,3431.0094750017015,1,True,False,methods
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+random_n5_d48_s105,o3,5,7,21,8,3,3,7,42,1,0,58,11064.0,16.3046,133.30599997425452,0,0,True,False,
+random_n5_d48_s105,o3_dyn,5,7,21,8,3,3,7,42,1,0,58,11064.0,16.3046,146.5021999902092,0,0,True,False,
+random_n5_d48_s105,matched_o3_dyn,5,7,21,8,3,3,7,43,1,0,56,11064.0,16.328200000000002,177.8817999875173,0,0,True,False,
+random_n5_d48_s105,ecc_weight,5,7,23,8,2,3,6,47,1,0,62,10616.000000000002,16.3731,249.25340001937002,2346.1318999761716,1,True,False,
+random_n5_d48_s105,ecc_kingston,5,7,23,8,2,3,6,47,1,0,62,10616.000000000002,16.3731,249.5244000456296,2287.6353000174277,1,True,False,
+random_n5_d48_s105,whole_only,5,7,13,8,3,0,0,24,1,0,34,9720.0,11.5117,358.01440000068396,0,0,True,False,methods
+random_n5_d48_s105,ecc_kingston_whole,5,7,13,8,3,0,0,24,1,0,34,9720.0,11.5117,450.63120004488155,2287.6353000174277,1,True,False,methods

@@ -1,8 +1,8 @@
-benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
-random_n7_d24_s105,o3,7,9,18,9,2,2,2,32,0,0,31,7872.0,13.4447,164.28715099937108,0,0,True,False,
-random_n7_d24_s105,o3_dyn,7,9,18,9,2,2,2,32,0,0,31,7872.0,13.4447,172.0143469992763,0,0,True,False,
-random_n7_d24_s105,matched_o3_dyn,7,9,18,9,2,2,2,33,0,0,31,7872.0,13.4683,233.07893200035323,0,0,True,False,
-random_n7_d24_s105,ecc_weight,7,9,18,9,2,2,2,33,0,0,31,7872.0,13.4683,380.17096200019296,3959.0994770005636,0,True,False,
-random_n7_d24_s105,ecc_kingston,7,9,18,9,2,2,2,33,0,0,31,7872.0,13.4683,271.2931910009502,4459.2239080011495,0,True,False,
-random_n7_d24_s105,whole_only,7,9,2,8,1,0,0,7,0,1,10,5160.000000000001,8.5627,490.71496699980344,0,0,True,False,methods+copy
-random_n7_d24_s105,ecc_kingston_whole,7,9,2,8,1,0,0,7,0,1,10,5160.000000000001,8.5627,526.6832070010423,4459.2239080011495,0,True,False,methods+copy
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+random_n7_d24_s105,o3,7,9,18,9,2,2,2,32,0,0,31,7872.0,13.4447,49.303999985568225,0,0,True,False,
+random_n7_d24_s105,o3_dyn,7,9,18,9,2,2,2,32,0,0,31,7872.0,13.4447,109.8100000526756,0,0,True,False,
+random_n7_d24_s105,matched_o3_dyn,7,9,18,9,2,2,2,33,0,0,31,7872.0,13.4683,109.2216000542976,0,0,True,False,
+random_n7_d24_s105,ecc_weight,7,9,18,9,2,2,2,33,0,0,31,7872.0,13.4683,124.82969998382032,2378.5799000179395,0,True,False,
+random_n7_d24_s105,ecc_kingston,7,9,18,9,2,2,2,33,0,0,31,7872.0,13.4683,165.61180003918707,2240.5495999846607,0,True,False,
+random_n7_d24_s105,whole_only,7,9,2,8,1,0,0,7,0,1,8,5160.000000000001,8.5627,301.1532000382431,0,0,True,False,methods+copy
+random_n7_d24_s105,ecc_kingston_whole,7,9,2,8,1,0,0,7,0,1,8,5160.000000000001,8.5627,329.0009000338614,2240.5495999846607,0,True,False,methods+copy

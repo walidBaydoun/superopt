@@ -1,8 +1,8 @@
-benchmark,pipeline,pm,seed,shots,F,F_idle
-random_n7_d48_s101,o3,calibration,11,20000,0.86285,0.73405
-random_n7_d48_s101,o3_dyn,calibration,11,20000,0.86285,0.73405
-random_n7_d48_s101,matched_o3_dyn,calibration,11,20000,0.86285,0.73405
-random_n7_d48_s101,ecc_weight,calibration,11,20000,0.8753,0.84615
-random_n7_d48_s101,ecc_kingston,calibration,11,20000,0.87955,0.8324999999999999
-random_n7_d48_s101,whole_only,calibration,11,20000,0.98025,0.9816
-random_n7_d48_s101,ecc_kingston_whole,calibration,11,20000,0.98025,0.9816
+benchmark,pipeline,pm,seed,shots,F,F_idle
+random_n7_d48_s101,o3,calibration,11,20000,0.8631500000000001,0.7147
+random_n7_d48_s101,o3_dyn,calibration,11,20000,0.8631500000000001,0.7147
+random_n7_d48_s101,matched_o3_dyn,calibration,11,20000,0.8631500000000001,0.7147
+random_n7_d48_s101,ecc_weight,calibration,11,20000,0.8791,0.8462000000000001
+random_n7_d48_s101,ecc_kingston,calibration,11,20000,0.8802499999999999,0.81365
+random_n7_d48_s101,whole_only,calibration,11,20000,0.98025,0.9816
+random_n7_d48_s101,ecc_kingston_whole,calibration,11,20000,0.98025,0.9816

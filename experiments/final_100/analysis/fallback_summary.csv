@@ -1,4 +1,4 @@
-,strategy,baseline,baseline_duration_ns,without_fallback_ns,with_fallback_ns,aggregate_improvement_pct,mean_improvement_pct,improved,regressed
-0,ecc_weight,matched_o3_dyn,1248136.0,1157432.0,1138428.0,8.789747271130711,7.014452275496898,54,0
-1,ecc_kingston,matched_o3_dyn,1248136.0,1155584.0,1137616.0,8.854804284148521,7.1026859662822694,55,0
-2,ecc_kingston_whole,whole_only,780128.0,775884.0,761216.0,2.4242175642971375,2.131923968366373,8,0
+strategy,baseline,baseline_duration_ns,without_fallback_ns,with_fallback_ns,aggregate_improvement_pct,mean_improvement_pct,improved,regressed
+ecc_weight,matched_o3_dyn,1268972.0,1157164.0,1151576.0,9.251267955478927,7.4837196119010745,71,0
+ecc_kingston,matched_o3_dyn,1268972.0,1155252.0,1150700.0,9.32030021150979,7.575227960611785,72,0
+ecc_kingston_whole,whole_only,787456.0,775852.0,766376.0,2.676974967490242,2.304703322872431,18,0

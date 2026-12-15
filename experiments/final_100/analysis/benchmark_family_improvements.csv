@@ -1,6 +1,26 @@
-family,ecc_kingston,ecc_kingston_whole,ecc_weight,matched_o3_dyn,o3,o3_dyn,whole_only
-Dynamic GHZ,0.0,50.31271716469771,0.0,0.0,-40.16678248783878,0.0,50.72967338429465
-Iterative QPE,-3.762858689767212,5.311917223124576,-3.762858689767212,0.0,-71.99061541238044,0.0,11.550261685616315
-Random dynamic,11.411557603286026,41.07404429183058,11.210744789516005,0.0,-7.3361875991567596,0.17734118618651248,39.353226262143316
-Repetition code,-9.240192884139173,20.76545462444066,-9.240192884139173,0.0,-59.820148572917994,0.0,20.76545462444066
-Teleportation,1.3134148786845978,70.80409063565271,1.3134148786845978,0.0,0.0,0.0,74.81451774613997
+family,pipeline,baseline,benchmarks,aggregate_improvement_pct
+Dynamic GHZ,ecc_weight,matched_o3_dyn,4,0.0
+Iterative QPE,ecc_weight,matched_o3_dyn,12,1.7851042022548835
+Random dynamic,ecc_weight,matched_o3_dyn,70,11.369278039127185
+Repetition code,ecc_weight,matched_o3_dyn,6,3.3265392454716713
+Teleportation,ecc_weight,matched_o3_dyn,8,1.3134148786845934
+Dynamic GHZ,ecc_kingston,matched_o3_dyn,4,0.0
+Iterative QPE,ecc_kingston,matched_o3_dyn,12,1.7851042022548835
+Random dynamic,ecc_kingston,matched_o3_dyn,70,11.576718107174477
+Repetition code,ecc_kingston,matched_o3_dyn,6,3.3265392454716713
+Teleportation,ecc_kingston,matched_o3_dyn,8,1.3134148786845934
+Dynamic GHZ,whole_only,matched_o3_dyn,4,50.45296167247386
+Iterative QPE,whole_only,matched_o3_dyn,12,11.536271495273908
+Random dynamic,whole_only,matched_o3_dyn,70,39.383668651379175
+Repetition code,whole_only,matched_o3_dyn,6,29.827327616044286
+Teleportation,whole_only,matched_o3_dyn,8,74.81451774613997
+Dynamic GHZ,ecc_kingston_whole,matched_o3_dyn,4,50.45296167247386
+Iterative QPE,ecc_kingston_whole,matched_o3_dyn,12,10.374672588543465
+Random dynamic,ecc_kingston_whole,matched_o3_dyn,70,41.166872081517866
+Repetition code,ecc_kingston_whole,matched_o3_dyn,6,29.827327616044286
+Teleportation,ecc_kingston_whole,matched_o3_dyn,8,70.8040906356527
+Dynamic GHZ,ecc_kingston_whole,whole_only,4,0.0
+Iterative QPE,ecc_kingston_whole,whole_only,12,-1.3130792996910445
+Random dynamic,ecc_kingston_whole,whole_only,70,2.9417871231484094
+Repetition code,ecc_kingston_whole,whole_only,6,0.0
+Teleportation,ecc_kingston_whole,whole_only,8,-15.923566878980866

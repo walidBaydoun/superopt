@@ -1,8 +1,8 @@
-benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
-dynamic_ghz_4,o3,7,7,6,7,3,3,3,15,10,0,16,8008.0,18.8818,89.4512830000167,0,0,True,False,
-dynamic_ghz_4,o3_dyn,7,7,6,7,3,3,3,15,0,0,15,5696.0,9.3608,96.83403999952134,0,0,True,False,
-dynamic_ghz_4,matched_o3_dyn,7,7,6,7,3,3,3,15,0,0,15,5696.0,9.3608,130.63107800007856,0,0,True,False,
-dynamic_ghz_4,ecc_weight,7,7,7,7,3,5,5,19,0,0,16,5696.0,10.4682,599.1780089998429,4133.549864000088,3,True,False,
-dynamic_ghz_4,ecc_kingston,7,7,7,7,3,5,5,19,0,0,16,5696.0,10.4682,221.0333350003566,3927.395386999706,3,True,False,
-dynamic_ghz_4,whole_only,7,7,6,7,0,0,0,10,0,0,12,2752.0,7.9975,408.7569010007428,0,0,True,True,methods
-dynamic_ghz_4,ecc_kingston_whole,7,7,7,7,0,0,0,14,0,0,13,2784.0000000000005,8.2747,490.3398840006048,3927.395386999706,3,True,True,methods
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+dynamic_ghz_4,o3,7,7,6,7,3,3,3,13,10,0,15,7975.999999999999,18.8346,49.188800039701164,0,0,True,False,
+dynamic_ghz_4,o3_dyn,7,7,6,7,3,3,3,13,0,0,14,5664.0,9.313600000000001,75.45320002827793,0,0,True,False,
+dynamic_ghz_4,matched_o3_dyn,7,7,6,7,3,3,3,13,0,0,14,5664.0,9.313600000000001,96.29570005927235,0,0,True,False,
+dynamic_ghz_4,ecc_weight,7,7,7,7,3,5,5,17,0,0,15,5664.0,10.421,358.3694000262767,2439.371599990409,3,True,False,
+dynamic_ghz_4,ecc_kingston,7,7,7,7,3,5,5,17,0,0,15,5664.0,10.421,127.53580004209653,2158.9952999493107,3,True,False,
+dynamic_ghz_4,whole_only,7,7,6,7,0,0,0,11,0,0,12,2784.0000000000005,8.0211,241.0106000606902,0,0,True,True,methods
+dynamic_ghz_4,ecc_kingston_whole,7,7,7,7,0,0,0,12,0,0,12,2752.0,8.227500000000001,277.86570007447153,2158.9952999493107,3,True,True,methods

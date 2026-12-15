@@ -1,8 +1,8 @@
-benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
-random_n4_d24_s102,o3,4,6,10,5,1,2,4,24,2,0,31,10616.000000000007,10.719499999999998,370.80753600002936,0,0,True,False,
-random_n4_d24_s102,o3_dyn,4,6,10,5,1,2,4,24,1,0,30,8304.0,9.7674,231.094268000561,0,0,True,False,
-random_n4_d24_s102,matched_o3_dyn,4,6,10,5,1,2,4,25,1,0,29,8304.0,9.791,313.99191599939513,0,0,True,False,
-random_n4_d24_s102,ecc_weight,4,6,15,5,1,1,3,29,1,0,37,8304.0,10.3843,355.9579749999102,4830.335885999375,1,True,False,
-random_n4_d24_s102,ecc_kingston,4,6,15,5,1,1,3,29,1,0,37,8304.0,10.3843,327.95627699943,3410.34257299998,1,True,False,
-random_n4_d24_s102,whole_only,4,6,3,5,1,0,0,9,0,0,12,4792.0,5.521299999999999,508.30358999883174,0,0,True,False,methods
-random_n4_d24_s102,ecc_kingston_whole,4,6,3,5,1,0,0,9,0,0,12,4792.0,5.521299999999999,525.779202999729,3410.34257299998,1,True,False,methods
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+random_n4_d24_s102,o3,4,6,10,5,1,2,4,24,2,0,31,10616.000000000007,10.719499999999998,78.21450004121289,0,0,True,False,
+random_n4_d24_s102,o3_dyn,4,6,10,5,1,2,4,24,1,0,30,8304.0,9.7674,66.68759998865426,0,0,True,False,
+random_n4_d24_s102,matched_o3_dyn,4,6,10,5,1,2,4,24,1,0,29,8304.0,9.7674,100.59260006528348,0,0,True,False,
+random_n4_d24_s102,ecc_weight,4,6,15,5,1,1,3,28,1,0,37,8304.0,10.3607,133.1293000257574,1915.6491999747232,1,True,False,
+random_n4_d24_s102,ecc_kingston,4,6,15,5,1,1,3,28,1,0,37,8304.0,10.3607,141.09600003575906,1480.5962999816984,1,True,False,
+random_n4_d24_s102,whole_only,4,6,3,5,1,0,0,9,0,0,12,4792.0,5.521299999999999,207.07330002915114,0,0,True,False,methods
+random_n4_d24_s102,ecc_kingston_whole,4,6,3,5,1,0,0,9,0,0,12,4792.0,5.521299999999999,239.81120000826195,1480.5962999816984,1,True,False,methods
