@@ -1,21 +1,36 @@
+# Python environments and local tooling
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.coverage
+htmlcov/
 venv/
 .venv/
 .vscode/
 .idea/
 *.egg-info/
+.DS_Store
 
-# large enumeration outputs and checkpoints (keep results CSVs and rules.json)
+# Regenerable checkpoints and analysis; published CSV/JSON/PDF/PNG stay tracked
 experiments/checkpoints/
+experiments/final_100/regenerated/
 *.npy
 *.pkl
+*.qpy
+*.tmp
 
-# LaTeX build files
-report/*.aux
-report/*.log
-report/*.out
-report/*.synctex.gz
-report/*.bbl
-report/*.blg
+# LaTeX intermediate files at any report depth (including archived reports)
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.toc
+*.lof
+*.lot
+# Keep historical experimental logs as evidence
+!archive/**/*.log
+!experiments/census/results/*.log

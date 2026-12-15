@@ -6,7 +6,7 @@ used by the rules search). For every benchmark we run the same rules stage as
 benchmarks/run_benchmarks.py (Qiskit level 3 + Qiskit's dynamic passes, logical Clifford+T,
 then DynamicRulesPass, 3 seeds) and record every rewrite window it applied.
 
-    python experiments/rules_fired.py      -> experiments/rules_fired.csv + a summary
+    python experiments/rules_fired.py      -> experiments/legacy_15/results/rules_fired.csv + a summary
 """
 import csv
 import json
@@ -61,7 +61,7 @@ def main():
                          change=describe(tuple(map(tuple, lhs)), tuple(map(tuple, rhs))),
                          total_firings=sum(per.values()), benchmarks=len(per),
                          where=";".join(f"{b}:{c}" for b, c in per.items())))
-    path = os.path.join(HERE, "rules_fired.csv")
+    path = os.path.join(HERE, "legacy_15", "results", "rules_fired.csv")
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]) if rows else ["family_lhs"])
         w.writeheader()

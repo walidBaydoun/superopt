@@ -1,0 +1,8 @@
+benchmark,pipeline,pm,seed,shots,F,F_idle
+iterative_qpe_4,o3,calibration,11,20000,0.97255,0.95605
+iterative_qpe_4,o3_dyn,calibration,11,20000,0.9742999999999999,0.9633999999999999
+iterative_qpe_4,matched_o3_dyn,calibration,11,20000,0.9742999999999999,0.9633999999999999
+iterative_qpe_4,ecc_weight,calibration,11,20000,0.9739500000000001,0.9620500000000001
+iterative_qpe_4,ecc_kingston,calibration,11,20000,0.9739500000000001,0.9620500000000001
+iterative_qpe_4,whole_only,calibration,11,20000,0.9742999999999999,0.9633999999999999
+iterative_qpe_4,ecc_kingston_whole,calibration,11,20000,0.9739500000000001,0.9620500000000001

@@ -1,0 +1,8 @@
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+teleport_chain_3_no_reset,o3,7,7,6,7,6,3,6,23,0,0,27,11480.000000000002,10.7949,150.45115999964764,0,0,True,False,
+teleport_chain_3_no_reset,o3_dyn,7,7,6,7,6,3,6,23,0,0,27,11480.000000000002,10.7949,181.3392180001756,0,0,True,False,
+teleport_chain_3_no_reset,matched_o3_dyn,7,7,6,7,6,3,6,23,0,0,27,11480.000000000002,10.7949,208.9328400006707,0,0,True,False,
+teleport_chain_3_no_reset,ecc_weight,7,7,9,7,3,0,3,21,0,0,28,11248.0,10.050799999999999,259.9342710000201,4645.1659149997795,3,True,False,
+teleport_chain_3_no_reset,ecc_kingston,7,7,9,7,3,0,3,21,0,0,28,11248.0,10.050799999999999,260.4236140005014,3419.6954469998673,3,True,False,
+teleport_chain_3_no_reset,whole_only,7,7,6,7,0,0,0,19,0,0,11,2512.0000000000005,8.2099,602.8480260001743,0,0,True,True,methods
+teleport_chain_3_no_reset,ecc_kingston_whole,7,7,9,7,0,0,0,19,0,0,24,3012.0,8.758299999999998,613.9933149997887,3419.6954469998673,3,True,True,methods

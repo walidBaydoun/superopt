@@ -1,0 +1,8 @@
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+random_n8_d24_s101,o3,8,10,6,12,3,1,5,15,1,0,20,12232.0,15.903599999999999,192.56173499888973,0,0,True,False,
+random_n8_d24_s101,o3_dyn,8,10,6,12,3,1,5,15,1,0,20,12232.0,15.903599999999999,169.54283899940492,0,0,True,False,
+random_n8_d24_s101,matched_o3_dyn,8,10,6,12,3,1,5,15,1,0,20,12232.0,15.903599999999999,276.2961129992618,0,0,True,False,
+random_n8_d24_s101,ecc_weight,8,10,6,11,3,1,5,15,1,1,19,10520.0,15.366599999999998,470.00638699864794,4355.692006000027,2,True,False,
+random_n8_d24_s101,ecc_kingston,8,10,6,11,3,1,5,15,1,1,19,10520.0,15.366599999999998,262.7305010009877,3446.681311001157,1,True,False,
+random_n8_d24_s101,whole_only,8,10,0,11,2,0,0,4,0,1,5,9720.0,10.9826,534.4350459981797,0,0,True,False,methods+copy
+random_n8_d24_s101,ecc_kingston_whole,8,10,0,11,2,0,0,4,0,1,5,9720.0,10.9826,463.41466900048545,3446.681311001157,1,True,False,methods

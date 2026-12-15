@@ -1,11 +1,11 @@
 """Fig. 2: per-benchmark structure counts (the proposal's metrics, plus depth).
 
-    python experiments/plot_fig2.py      (reads experiments/benchmarks.csv)
+    python experiments/plot_fig2.py      (reads experiments/legacy_15/results/benchmarks.csv)
 
 Panels: two-qubit gates (CZ on IBM Kingston; one per logical CX), mid-circuit
 measurements, conditional operations, depth. Bars: o3, o3_4 (baseline), o3_4_rules;
 full is drawn hatched and labelled "whole-program methods". Writes
-experiments/figures/fig2_structure.{png,pdf}.
+experiments/legacy_15/figures/fig2_structure.{png,pdf}.
 """
 import csv
 import os
@@ -31,7 +31,7 @@ INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
 def main():
-    rows = list(csv.DictReader(open(os.path.join(HERE, "benchmarks.csv"))))
+    rows = list(csv.DictReader(open(os.path.join(HERE, "legacy_15", "results", "benchmarks.csv"))))
     benches = list(dict.fromkeys(r["benchmark"] for r in rows))
     val = {(r["benchmark"], r["pipeline"]): r for r in rows}
     fig, axes = plt.subplots(2, 2, figsize=(7.16, 4.6), sharex=True)   # two-column width (figure*)
@@ -63,11 +63,11 @@ def main():
     fig.legend(*axes[0].get_legend_handles_labels(), ncol=4, frameon=False, loc="upper center",
                bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.94))
-    out = os.path.join(HERE, "figures")
+    out = os.path.join(HERE, "legacy_15", "figures")
     os.makedirs(out, exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(out, f"fig2_structure.{ext}"), dpi=200)
-    print("wrote experiments/figures/fig2_structure.png/.pdf")
+    print("wrote experiments/legacy_15/figures/fig2_structure.png/.pdf")
 
 
 if __name__ == "__main__":

@@ -1,36 +1,25 @@
-# Benchmarks
+# Benchmark implementation
 
-Every reported number comes from ONE device model: **IBM Kingston (Heron r2), calibration
-snapshot 2026-04-15** (`FakeKingston` in qiskit-ibm-runtime 0.52.1): gate, measurement and
-reset durations, gate and readout errors, T1/T2 - all per qubit, from that snapshot.
-Two numbers are not in the snapshot and are stated once in `hardware.py`:
-feed-forward latency 600 ns (IBM, Nov 2025) and classical copy 600 ns (assumption; change
-with `--copy-ns`).
+The primary entry point is `run_extended_100.py`, with stages `compile`, `noise`, and `copy`
+and indices 0–99. See the root README for complete commands. All primary arms use the same
+Kingston target, logical preprocessing where matched, and enhanced final device mapping.
+The runner imports the suite and shared costs from `run_ecc_kingston.py`; keep that module.
 
-Run from the repo root (inside the venv; needs `pip install qiskit-ibm-runtime==0.52.1`):
-
-    python benchmarks/run_benchmarks.py --quick          # durations + exact checks, ~3 min
-    python benchmarks/run_benchmarks.py                  # + noisy fidelity, ~15 min
-    python benchmarks/run_benchmarks.py --copy-ns 300    # other copy latency
-    pytest tests/test_benchmarks.py
-
-Results: `experiments/benchmarks.csv` (or `benchmarks_quick.csv`).
-
-| File | Contents |
+| Module | Purpose |
 |---|---|
-| `benchmarks.py` | 15 circuits: teleportation chains (1-3 hops), iterative phase estimation (3-5 bits), dynamic GHZ (3-4), repetition-code memory (1-2 rounds), 5 random dynamic circuits |
-| `hardware.py` | The device model: durations, ASAP schedule, final compile onto Kingston, noise models, idle decay |
-| `run_benchmarks.py` | Pipelines, each building on the previous: `o3`, `o3_4` (baseline: level 3 + RemoveResetInZeroState, RemoveFinalReset, OptimizeSwapBeforeMeasure, ResetAfterMeasureSimplification), `o3_4_rules` (+ our DynamicRulesPass), `full` (+ whole-program methods, rules retried, repeated measurement -> copy; best order in `winning_order`). Every row ends with the same compile onto Kingston. Exact output check of every final circuit; rule windows re-verified |
-| `dynopt.py` | Whole-program methods: known values, dead code, if-cleanup, reset trade, Pauli corrections deferred to post-processing, repeated measurement -> copy |
-| `program_sim.py` | Exact simulator for small dynamic programs (expr conditions, store, switch, loops, box) |
-| `metrics.py` | Logical-stage helpers only (not used for reported numbers) |
-| `aer_readout_bug.py` | Reproduces a Qiskit Aer 0.18.4 bug: readout errors pile up when several measurements write one bit |
+| `benchmarks.py` | Circuit families and original 15-circuit suite |
+| `run_ecc_kingston.py` | Shared 100-circuit suite, physical weighted cost, earlier five-arm runner |
+| `run_extended_100.py` | Final seven-arm runner, numerical output checks, checkpointed noise and sensitivity |
+| `hardware.py` | Native mapping, scheduling, physical counts, noise and idle decay |
+| `dynopt.py` | Whole-program reasoning and Pauli-frame post-processing |
+| `program_sim.py` | Independent dense dynamic-circuit simulator and channel comparisons |
+| `program_sim_lowmem.py` | Branching statevector output simulator used for the larger final suite |
+| `run_benchmarks.py` | Shared methods/noise helpers plus the separate earlier 15-circuit runner |
+| `metrics.py` | Logical-stage cost/transpile helpers used by whole-program methods; not final native timing |
+| `recover_rule_logs.py`, `analyze_kingston_logs.py` | Earlier five-arm log recovery/analysis; retained for provenance |
+| `aer_readout_bug.py` | Reproduction of Aer repeated-classical-write readout issue |
 
-Columns: `cz`, `sx/x` (physical 1-qubit gates; rz is virtual), `meas`, `reset`, `copy`,
-`if_blocks`, `duration_ns` (ASAP schedule on Kingston), `F` (Aer with Kingston gate and
-readout errors), `F_idle` (also per-qubit T1/T2 decay while qubits wait),
-`post_processing` (recorded bits corrected after the run).
-
-Assumptions: `full` treats each benchmark as a whole program (starts in |0...0>, bits 0,
-only the classical result matters). The rules pass uses only rules that hold for any input.
-Durations are a schedule on the device's reported numbers, not a run on the chip.
+Do not replace `program_sim.py` with the low-memory simulator: the former supports independent
+channel checks, while the latter computes whole-program distributions under initialization
+assumptions. Keep `run_benchmarks.py` and `metrics.py`: the final runner imports their helpers.
+The old Colab workers in `experiments/colab/` are historical; the final runner is portable.
