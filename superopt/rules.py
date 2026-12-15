@@ -262,8 +262,8 @@ def main():
     ap = argparse.ArgumentParser(description="Extract verified dynamic-circuit rewrite rules.")
     ap.add_argument("--max-len", type=int, default=4)
     ap.add_argument("--qubits", type=int, default=3)
-    ap.add_argument("--out", default="rules.json")
-    ap.add_argument("--stats", default="rules_stats.json")
+    ap.add_argument("--out", default="experiments/rules/rules.json")
+    ap.add_argument("--stats", default="experiments/rules/rules_stats.json")
     args = ap.parse_args()
     rules, stats = extract(max_len=args.max_len, n_qubits=args.qubits)
     with open(args.out, "w") as f:

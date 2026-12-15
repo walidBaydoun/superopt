@@ -59,7 +59,7 @@ def duration(circ, t_copy=None):
                     for q in qs:
                         qt[q] = start
                     sched(b, qs, cs, start)
-                    end = max(end, max(qt[q] for q in qs))
+                    end = max([end] + [qt[q] for q in qs])   # a block can act on no qubit
                     qt[:] = saved
                 for q in qs:
                     qt[q] = end
@@ -255,7 +255,7 @@ def with_idle_noise(compact_circ, phys, t_copy=None):
             end = start + d("measure", qs)
             bt[cs[0]] = end
         else:
-            start = max(qt[q] for q in qs)
+            start = max([qt[q] for q in qs] + [0.0])
             end = start + d(op.name, qs)
         for q in qs:
             wait = start - qt[q]

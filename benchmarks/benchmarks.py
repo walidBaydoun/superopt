@@ -121,6 +121,67 @@ def repetition_memory(rounds):
     return qc
 
 
+def _parity(qc, bits):
+    """Condition 'XOR of these classical bits is 1' (a single bit needs no expression)."""
+    if len(bits) == 1:
+        return (qc.clbits[bits[0]], 1)
+    p = expr.lift(qc.clbits[bits[0]])
+    for b in bits[1:]:
+        p = expr.bit_xor(p, qc.clbits[b])
+    return p
+
+
+def long_range_cnot(n, inputs="+0", basis="y"):
+    """Measurement-based long-range CNOT between the two ends of a line of n qubits (n odd,
+    n >= 3), in constant depth: control q0, target q(n-1), ancillas in between. The control's
+    Z value is copied onto the first ancilla, teleported along the chain through Bell pairs
+    (all Bell measurements at once, entanglement swapping), applied to the target by one CX,
+    and the last ancilla is read out in the X basis. Two parity-conditioned corrections at the
+    end: X on the target, Z on the control. Every interaction is between neighbours.
+
+    `inputs` gives the control and target states (each of 0, 1, +, -) and `basis` the final
+    readout of both (z, x or y). The benchmark uses '+0' and 'y': the CNOT makes a Bell pair,
+    and in the Y basis its two bits always differ, so both corrections matter.
+    Classical bits: one per ancilla, then control, then target."""
+    assert n >= 3 and n % 2 == 1
+    k = n - 2
+    c, t, anc = 0, n - 1, list(range(1, n - 1))
+    qc = QuantumCircuit(n, k + 2)
+    for q, s in ((c, inputs[0]), (t, inputs[1])):
+        if s in "1-":
+            qc.x(q)
+        if s in "+-":
+            qc.h(q)
+    qc.cx(c, anc[0])                            # copy the control's Z value onto ancilla 1
+    for i in range(1, k, 2):                    # Bell pairs (a2,a3), (a4,a5), ...
+        qc.h(anc[i])
+        qc.cx(anc[i], anc[i + 1])
+    zbits, xbits = [], []
+    for i in range(0, k - 1, 2):                # Bell measurements (a1,a2), (a3,a4), ...
+        qc.cx(anc[i], anc[i + 1])
+        qc.h(anc[i])
+        qc.measure(anc[i], i)
+        qc.measure(anc[i + 1], i + 1)
+        zbits.append(i)
+        xbits.append(i + 1)
+    qc.cx(anc[-1], t)                           # the last ancilla now holds the copy
+    qc.h(anc[-1])
+    qc.measure(anc[-1], k - 1)
+    zbits.append(k - 1)
+    if xbits:
+        with qc.if_test(_parity(qc, xbits)):
+            qc.x(t)
+    with qc.if_test(_parity(qc, zbits)):
+        qc.z(c)
+    for q, b in ((c, k), (t, k + 1)):
+        if basis == "y":
+            qc.sdg(q)
+        if basis in "xy":
+            qc.h(q)
+        qc.measure(q, b)
+    return qc
+
+
 def random_dynamic(n, depth, seed, m=None):
     """Random dynamic circuit: Clifford+T layers, mid-circuit measurements, resets and
     conditional gates, final measurement of all qubits."""
@@ -157,6 +218,8 @@ def suite():
         out.append((f"teleport_chain_{h}", teleport_chain(h)))
     for b in (3, 4, 5):
         out.append((f"iterative_qpe_{b}", iterative_phase_estimation(b)))
+    for n in (5, 7, 9, 11):
+        out.append((f"long_range_cnot_{n}", long_range_cnot(n)))
     for n in (3, 4):
         out.append((f"dynamic_ghz_{n}", dynamic_ghz(n)))
     for r in (1, 2):

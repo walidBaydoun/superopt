@@ -11,7 +11,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "benchmarks"))
 
 import hardware as hw  # noqa: E402
 import run_benchmarks as rb  # noqa: E402
-from benchmarks import dynamic_ghz, iterative_phase_estimation, repetition_memory, teleport_chain  # noqa: E402
+from benchmarks import (dynamic_ghz, iterative_phase_estimation, long_range_cnot,  # noqa: E402
+                        repetition_memory, teleport_chain)
 from dynopt import repeated_measure_to_copy  # noqa: E402
 from program_sim import output_distribution  # noqa: E402
 
@@ -27,6 +28,53 @@ def test_ideal_outputs():
     p = dist(repetition_memory(1))
     assert sum(p[v] for v in range(len(p)) if v >> 2 == 0) == pytest.approx(1)
     assert dist(dynamic_ghz(3)).sum() == pytest.approx(1)
+
+
+def _plain_cnot(inputs, basis):
+    qc = QuantumCircuit(2, 2)
+    for q, s in ((0, inputs[0]), (1, inputs[1])):
+        if s in "1-":
+            qc.x(q)
+        if s in "+-":
+            qc.h(q)
+    qc.cx(0, 1)
+    for q in (0, 1):
+        if basis == "y":
+            qc.sdg(q)
+        if basis in "xy":
+            qc.h(q)
+        qc.measure(q, q)
+    return dist(qc)
+
+
+@pytest.mark.parametrize("n", [3, 5, 7])
+def test_long_range_cnot_equals_a_plain_cnot(n):
+    """For every input in {0,1,+,-}^2 and readout basis z/x/y, the control/target bits of the
+    measurement-based gadget have exactly the distribution of a plain CNOT."""
+    k = n - 2
+    for a in "01+-":
+        for b in "01+-":
+            for basis in "zxy":
+                p = dist(long_range_cnot(n, a + b, basis))
+                marg = np.zeros(4)
+                for v in np.nonzero(p > 1e-15)[0]:
+                    marg[(v >> k) & 3] += p[v]
+                assert np.allclose(marg, _plain_cnot(a + b, basis), atol=1e-9), (a + b, basis)
+
+
+def test_long_range_cnot_benchmark_output():
+    """Bell pair read out in the Y basis: control and target bits always differ."""
+    p = dist(long_range_cnot(5))
+    assert sum(p[v] for v in range(len(p)) if ((v >> 3) & 1) != ((v >> 4) & 1)) == pytest.approx(1)
+
+
+def test_duration_of_conditional_block_without_qubits():
+    """Qiskit can leave an if-block whose gates were all removed: it acts on no qubit."""
+    qc = QuantumCircuit(1, 1)
+    qc.measure(0, 0)
+    with qc.if_test((qc.clbits[0], 1)):
+        pass
+    assert hw.duration(qc) == pytest.approx(hw._dur("measure", [0]))
 
 
 def test_device_numbers_come_from_one_snapshot():
