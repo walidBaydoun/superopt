@@ -2,10 +2,10 @@
 
 The pass turns `measure q -> c; reset q` into `measure q -> c; if (c == 1) x q`, but it adds the
 new if-instruction to the DAG without its classical argument (`apply_operation_back(new_x,
-node.qargs)`, no `node.cargs`). The condition still reads c, so the program is right, but the
-instruction does not list c among its bits: the DAG has no edge from the measurement's bit to
-the if, and anything that schedules from the instruction's bits (Qiskit's DAG, our duration
-model) does not wait for the result plus the feed-forward latency.
+node.qargs)`, no `node.cargs`). The condition still reads c and Qiskit's DAG still adds the
+condition's wire, so the program is right, but the instruction does not list c among its bits
+(its clbits are empty). Anything that takes classical dependencies from the instruction's bits,
+such as our duration model, does not wait for the result plus the feed-forward latency.
 
 `ResetAfterMeasureSimplificationFixed` runs Qiskit's pass and then attaches every bit an
 if-condition reads to the if-instruction. `condition_clbits` lists those bits for any if.

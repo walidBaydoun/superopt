@@ -67,8 +67,8 @@ native ASAP makespan. Full-program checks compare output distributions numerical
 tolerance 1e-9. Noise simulation uses 20,000 shots and seed 11. These are simulations, not chip runs.
 
 Qiskit 2.6.2's `ResetAfterMeasureSimplification` adds its conditional X without the measured
-bit among the instruction's classical arguments, so schedulers miss the measurement and
-feed-forward wait. `superopt/qiskit_fixes.py` attaches the bit, and all pipelines use the fixed pass.
+bit among the instruction's classical arguments, so tools that take classical dependencies
+from an instruction's bits miss the measurement and feed-forward wait. `superopt/qiskit_fixes.py` attaches the bit, and all pipelines use the fixed pass.
 
 ## Reproduce the evaluation
 
