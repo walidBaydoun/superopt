@@ -1,0 +1,1 @@
+{"index": 23, "benchmark": "dynamic_ghz_6", "pipelines": ["o3", "o3_dyn", "matched_o3_dyn", "ecc_weight", "ecc_kingston", "whole_only", "ecc_kingston_whole"], "classical_bits": 11, "copy_ns": 600.0, "snapshot": "2026-04-15 09:15:15+02:00"}

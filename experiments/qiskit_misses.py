@@ -7,7 +7,7 @@ kept. Qiskit "finds" the rule if its output is at least as cheap as the rule's r
 under the Kingston rule weights (superopt/kingston.py); otherwise it "misses" it.
 Rules that need a discarded bit are left out: Qiskit cannot know a bit is dead.
 
-    python experiments/qiskit_misses.py      -> experiments/qiskit_misses.csv + summary
+    python experiments/qiskit_misses.py      -> experiments/census/results/qiskit_misses.csv + summary
 """
 import csv
 import json
@@ -45,7 +45,7 @@ def main():
         tally[(r["kind"], found)] += 1
         rows.append(dict(kind=r["kind"], size=r["size"], lhs=json.dumps(r["lhs"]), rhs=json.dumps(r["rhs"]),
                          qiskit_weighted=round(q, 4), rule_weighted=round(target, 4), qiskit_finds=found))
-    with open(os.path.join(HERE, "qiskit_misses.csv"), "w", newline="") as fh:
+    with open(os.path.join(HERE, "census", "results", "qiskit_misses.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)

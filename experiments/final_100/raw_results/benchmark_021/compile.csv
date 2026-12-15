@@ -1,0 +1,8 @@
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+dynamic_ghz_4,o3,7,7,6,7,3,3,3,15,10,0,16,8008.0,18.8818,89.4512830000167,0,0,True,False,
+dynamic_ghz_4,o3_dyn,7,7,6,7,3,3,3,15,0,0,15,5696.0,9.3608,96.83403999952134,0,0,True,False,
+dynamic_ghz_4,matched_o3_dyn,7,7,6,7,3,3,3,15,0,0,15,5696.0,9.3608,130.63107800007856,0,0,True,False,
+dynamic_ghz_4,ecc_weight,7,7,7,7,3,5,5,19,0,0,16,5696.0,10.4682,599.1780089998429,4133.549864000088,3,True,False,
+dynamic_ghz_4,ecc_kingston,7,7,7,7,3,5,5,19,0,0,16,5696.0,10.4682,221.0333350003566,3927.395386999706,3,True,False,
+dynamic_ghz_4,whole_only,7,7,6,7,0,0,0,10,0,0,12,2752.0,7.9975,408.7569010007428,0,0,True,True,methods
+dynamic_ghz_4,ecc_kingston_whole,7,7,7,7,0,0,0,14,0,0,13,2784.0000000000005,8.2747,490.3398840006048,3927.395386999706,3,True,True,methods

@@ -1,0 +1,8 @@
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+iterative_qpe_3,o3,2,3,5,3,2,0,3,14,3,0,36,14436.000000000004,8.2023,76.59666899962758,0,0,True,False,
+iterative_qpe_3,o3_dyn,2,3,5,3,2,2,5,16,0,0,35,8236.0,6.2234,80.43896500021219,0,0,True,False,
+iterative_qpe_3,matched_o3_dyn,2,3,5,3,2,2,5,16,0,0,35,8236.0,6.2234,117.69014299989067,0,0,True,False,
+iterative_qpe_3,ecc_weight,2,3,5,3,2,0,5,14,0,0,37,8636.0,6.1762,244.96466199980205,3159.714348000307,2,True,False,
+iterative_qpe_3,ecc_kingston,2,3,5,3,2,0,5,14,0,0,37,8636.0,6.1762,213.10808999987785,3108.669901999747,2,True,False,
+iterative_qpe_3,whole_only,2,3,5,3,2,2,5,16,0,0,35,8236.0,6.2234,456.3179839997247,0,0,True,False,unchanged
+iterative_qpe_3,ecc_kingston_whole,2,3,5,3,2,0,5,14,0,0,37,8636.0,6.1762,654.5441440002833,3108.669901999747,2,True,False,unchanged

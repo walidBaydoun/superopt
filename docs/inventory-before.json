@@ -1,0 +1,3752 @@
+[
+  {
+    "path": ".gitignore",
+    "size": 298,
+    "sha256": "d55029c89b663a3b1ace924c6f69029079f01370e5bec1cfd99deff9b79e2083"
+  },
+  {
+    "path": "README.md",
+    "size": 3980,
+    "sha256": "687ab69906d3f3542f728f523e909aad7c9ed1adb866907a34df3ffa643d8df0"
+  },
+  {
+    "path": "bench_results.csv",
+    "size": 3308,
+    "sha256": "a9d57257b9078f85d8e83c4f7eea282f6363e029fa7de6df31388c9b7fb8b216"
+  },
+  {
+    "path": "benchmarks/.gitkeep",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "benchmarks/README.md",
+    "size": 2782,
+    "sha256": "79aa6cc4c86455e9e8b7a6bbf91553f3f5b6f39eacf8d9d7b047ffbdd2253262"
+  },
+  {
+    "path": "benchmarks/aer_readout_bug.py",
+    "size": 2125,
+    "sha256": "ae9dd86419fc26cd3434783f8068626db79ab064169a46ed444b3bc2a846cf20"
+  },
+  {
+    "path": "benchmarks/analyze_kingston_logs.py",
+    "size": 2982,
+    "sha256": "b67c5f39fdec1cf733a44c0170ec2da0df695c56ec0f6f58b9bbae144a85e8be"
+  },
+  {
+    "path": "benchmarks/benchmarks.py",
+    "size": 6155,
+    "sha256": "2ce0f677302a27dd00186b94a09b9d9fa4ac9bd02483e3211977e5374c00a7ca"
+  },
+  {
+    "path": "benchmarks/dynopt.py",
+    "size": 27884,
+    "sha256": "e0a79fa50cf42c069d7db6d98d1bf7f0c865235c830e617b17eb8756db9ec12c"
+  },
+  {
+    "path": "benchmarks/hardware.py",
+    "size": 12170,
+    "sha256": "ea8c9bf989e637515f076fa42f8a431327e8eb55256655fb100859948dde576a"
+  },
+  {
+    "path": "benchmarks/metrics.py",
+    "size": 6844,
+    "sha256": "654f369b91e9a4c70d914331c0f6a0bf19a74bb349799bc7578ccc9cf874ba67"
+  },
+  {
+    "path": "benchmarks/program_sim.py",
+    "size": 11277,
+    "sha256": "436dc4415ccd8dcdd9591047808b26e7acefa532d0ea3d16c890a0978ba38747"
+  },
+  {
+    "path": "benchmarks/program_sim_lowmem.py",
+    "size": 8551,
+    "sha256": "431ba8fb457fbcf411f3b85d8cf7ad13eb4c5ecf3e80b34072dc688945438056"
+  },
+  {
+    "path": "benchmarks/recover_rule_logs.py",
+    "size": 5292,
+    "sha256": "f1493b08278bfffbb7bfaa7bbc642f18724512d192067797187cc33d1937cc25"
+  },
+  {
+    "path": "benchmarks/run_benchmarks.py",
+    "size": 14305,
+    "sha256": "095bddcad5755b899965b16de6894561e13febf446100bed8070a0f4cb4d8d8d"
+  },
+  {
+    "path": "benchmarks/run_ecc_kingston.py",
+    "size": 4890,
+    "sha256": "7bec952571fdfa696f6329fd86baba753433f877118c42743b05b58a5710eacc"
+  },
+  {
+    "path": "experiments/.gitkeep",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "experiments/benchmarks.csv",
+    "size": 4621,
+    "sha256": "c8f643bac9d8362ddbb885bcc96fd7bae2b517248850fca86bbaabe18b5fb67e"
+  },
+  {
+    "path": "experiments/colab/benchmark_worker.py",
+    "size": 5551,
+    "sha256": "9fc59ea0fece4baa669d0e17457062db15269ed4e6188210c232c99ff64f6f39"
+  },
+  {
+    "path": "experiments/colab/ecc_logging_worker.py",
+    "size": 6265,
+    "sha256": "8f256dcf732b83ce79dab80d61f88864866ab29af4a112ddea9e3436452496b4"
+  },
+  {
+    "path": "experiments/colab/ecc_worker.py",
+    "size": 4531,
+    "sha256": "5aabb9d54e3951e4a9aa1186dfd3bf5afcb7d4ef6edb6a65cd6ca437d25523d2"
+  },
+  {
+    "path": "experiments/copy_sensitivity.txt",
+    "size": 3283,
+    "sha256": "ab1dc0ee387413acbfe52fb7a9823f3dd0a8c90d03446606ab616eef0a5a9380"
+  },
+  {
+    "path": "experiments/figures/01_improvement_rate.pdf",
+    "size": 17071,
+    "sha256": "579ad2c453935aac06ede5c7e086cbeb284d380dcc1f5ef24cc59cb25b4c5ae7"
+  },
+  {
+    "path": "experiments/figures/01_improvement_rate.png",
+    "size": 112901,
+    "sha256": "c31e56c797bbb90994060497e88787b4b7533ba8f30108f1b44838bbf2a1d047"
+  },
+  {
+    "path": "experiments/figures/02_optimization_outcomes.pdf",
+    "size": 17366,
+    "sha256": "003c4c3926273c22677c48974d2992c7cf388d011b5553ce3a9b8d504c847146"
+  },
+  {
+    "path": "experiments/figures/02_optimization_outcomes.png",
+    "size": 222267,
+    "sha256": "597c9e1757f651fcd7866a06573da3d03f80c26f68a7a9052b0d2a4ed0b05beb"
+  },
+  {
+    "path": "experiments/figures/03_duration_outcomes.pdf",
+    "size": 17823,
+    "sha256": "61cc1761b4c65c179dd7b9eefb9e40d700d457e65c413070fe71fba7bbd2aceb"
+  },
+  {
+    "path": "experiments/figures/03_duration_outcomes.png",
+    "size": 183458,
+    "sha256": "d05b30e5472f3c03003e017ca909ea44befcb62af6b91b138066038a828a67b9"
+  },
+  {
+    "path": "experiments/figures/04_duration_distribution.pdf",
+    "size": 16912,
+    "sha256": "cd206da66ddd8ba9622766c18f2c267880a2b82730e4f3215f099d25bad9d340"
+  },
+  {
+    "path": "experiments/figures/04_duration_distribution.png",
+    "size": 176448,
+    "sha256": "ffb7d73d0d380631880f341c96386f207b145d8c852a7d2f45118444b2a9d59d"
+  },
+  {
+    "path": "experiments/figures/05_rule_applicability.pdf",
+    "size": 16289,
+    "sha256": "c0a0f27dbde39b1547007027f757552d8dba2d0b0ecdcc6dd551c44e90fb40da"
+  },
+  {
+    "path": "experiments/figures/05_rule_applicability.png",
+    "size": 125388,
+    "sha256": "1f4ea6f2702b37927c6b60a8cfb193c18414e5e0df15ff2d9598efdfe982a6c3"
+  },
+  {
+    "path": "experiments/figures/06_operation_reductions.pdf",
+    "size": 17105,
+    "sha256": "67e4282ef694ec21e732421fabc73526b55379ed8d690e242b5c4a032c0f8b35"
+  },
+  {
+    "path": "experiments/figures/06_operation_reductions.png",
+    "size": 234128,
+    "sha256": "8e2a3a1c5a25df81490fa259e326bf372d92894069ed088d21c5c120240fd985"
+  },
+  {
+    "path": "experiments/figures/07_rule_type_vs_duration.pdf",
+    "size": 17404,
+    "sha256": "4261c897b97cbf7ee38fb727ce43eacc31e1de50fe63f1614b3cd6d4872bb045"
+  },
+  {
+    "path": "experiments/figures/07_rule_type_vs_duration.png",
+    "size": 165782,
+    "sha256": "96481bb2bc70248ca65adc01cc14726c6ddc582fc63c34fa919b644abc1f2290"
+  },
+  {
+    "path": "experiments/figures/fig2_structure.pdf",
+    "size": 22014,
+    "sha256": "e52cce185fc8764dccff9480f4329d737799c20b094a3a06916d6d0cb788b2eb"
+  },
+  {
+    "path": "experiments/figures/fig2_structure.png",
+    "size": 92979,
+    "sha256": "2cdc0e78525f3f9ab37d081819c65716af87f152e89d4ca431bc9da4342de6c1"
+  },
+  {
+    "path": "experiments/figures/fig3_fidelity_vs_pm.pdf",
+    "size": 25232,
+    "sha256": "21bea9a0966f39f2c3e8aebe1aeaa64049d0aa2ef36612f9df1bac29d8fd9638"
+  },
+  {
+    "path": "experiments/figures/fig3_fidelity_vs_pm.png",
+    "size": 79190,
+    "sha256": "cec6c6181abacb9499664a34d00348f724284d8fe79560b49e4308552ae14506"
+  },
+  {
+    "path": "experiments/figures/non-redundant_best_rules.csv",
+    "size": 1693,
+    "sha256": "1ba6a40479d3b9fbccf0cc73d9eb50693ed25ab5cb8384659e23d807d25de475"
+  },
+  {
+    "path": "experiments/figures/non-redundant_worst_rules.csv",
+    "size": 2070,
+    "sha256": "28753198c91b01b901a535847fd3ffa74c63701850c6c7454be0d0b690bb13cd"
+  },
+  {
+    "path": "experiments/figures/size_2_best_rules.csv",
+    "size": 1034,
+    "sha256": "4e06e3600e32fb1b9e34950a2ae29f2f2f2644f5fc29c824b00a2745c82177c5"
+  },
+  {
+    "path": "experiments/figures/size_2_worst_rules.csv",
+    "size": 340,
+    "sha256": "317d2aa7030b17d58c35a888a5cebc182596f7cbd125dad18097cb8c78f534a3"
+  },
+  {
+    "path": "experiments/figures/size_3_best_rules.csv",
+    "size": 1294,
+    "sha256": "dbb77590ea10ad01e25b9dd4a88d15b2b1ec9e98aebac88f351552278d51e632"
+  },
+  {
+    "path": "experiments/figures/size_3_worst_rules.csv",
+    "size": 1599,
+    "sha256": "b6fa30b28b838a4e8939d72fed1cc824b8b2b44483af82f23bf72f105ed4e76b"
+  },
+  {
+    "path": "experiments/figures/summary.csv",
+    "size": 599,
+    "sha256": "e175f610109ab726e9b6164be635757357e826a8921e9606d25a15719aed8335"
+  },
+  {
+    "path": "experiments/noise_sweep.csv",
+    "size": 61253,
+    "sha256": "56f5c17187bd4b5c553e6e80285bcf357984a1d4a76a5365549caed7e0baa5e0"
+  },
+  {
+    "path": "experiments/plot_fig2.py",
+    "size": 3313,
+    "sha256": "e1aaf610529d556ebe814fde8b7db6a1725773436d93faf136d23dc9ea6fe9c3"
+  },
+  {
+    "path": "experiments/plot_fig3.py",
+    "size": 3320,
+    "sha256": "0bb80a68e8abfe2ee714a3ca22e084ce9dcb7e6d863f7d2e8c155ebe7817a735"
+  },
+  {
+    "path": "experiments/qiskit_misses.csv",
+    "size": 65101,
+    "sha256": "0f55058aa2236a7b90356b0e2367d55e4eedd643bd3644506727f18b271038ee"
+  },
+  {
+    "path": "experiments/qiskit_misses.py",
+    "size": 2895,
+    "sha256": "ae2900fcddf95cc7a28883104ba21934211132e88ced07ff608cc7f26641b920"
+  },
+  {
+    "path": "experiments/recheck_rules.log",
+    "size": 122,
+    "sha256": "28d2a55f680801908ddcc9d3faa64c1ac3a9a63a66f99f81a4b5da6ce87477ad"
+  },
+  {
+    "path": "experiments/recheck_rules.py",
+    "size": 2940,
+    "sha256": "195fae3d6ea2875e72e01262827a992f546c085a954d7305b3e717e6043725ad"
+  },
+  {
+    "path": "experiments/results/census_minimal.csv",
+    "size": 10117750,
+    "sha256": "70662c85b1bed4084991fddc4fd5552189af1a22cbbda8144c4c47ab7ee23fae"
+  },
+  {
+    "path": "experiments/results/census_size2.csv",
+    "size": 17884,
+    "sha256": "76b5d6081220383bc7d5ccae6d06d15ff61c50ab7dcfeea18105e8f3ded55cee"
+  },
+  {
+    "path": "experiments/results/census_size3.csv",
+    "size": 966517,
+    "sha256": "faa88dec1f1959bdd0b141a5714966b70d65fab76217a70fdc26b44bcf002a9a"
+  },
+  {
+    "path": "experiments/results/comparison_with_ecc.csv",
+    "size": 47561,
+    "sha256": "1ac58a49fa82111a9ca67ef8ec249ac8e766b067de028159a5356b2a73a58ae9"
+  },
+  {
+    "path": "experiments/results/ecc_logged/all_rule_applications.csv",
+    "size": 154465,
+    "sha256": "d150499db005280b64010213e27b94d46f90fa49adc21f9802502392dafb3dbc"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_000.csv",
+    "size": 234,
+    "sha256": "20ee6963f52ff19508f4e4ab56c665a884a41dcc2facbb9695e06a8cc27b547f"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_001.csv",
+    "size": 239,
+    "sha256": "1382d4569b5f5dcbf59d57f64e05498ddd28543ee059876795ca7961908a37d6"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_002.csv",
+    "size": 235,
+    "sha256": "3c584fa039bbf2c2c7843f87bf181968a82f7b7e2717c272c37f61a0c03eb2ee"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_003.csv",
+    "size": 243,
+    "sha256": "bf367e98165d0de87b59604c8bd60972528fa97ab4c91ea14227528bf7e35f81"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_004.csv",
+    "size": 236,
+    "sha256": "64515a941d849d4d0317c11e86324d7963d971b1b3cd7d4cf71f8ec56ebf2765"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_005.csv",
+    "size": 241,
+    "sha256": "8e74beffc1927818e98bfa7443cbf9f8515425d1f9cfa9286169f05e09333e25"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_006.csv",
+    "size": 236,
+    "sha256": "2a3f1a2fa480b3acc4213c085db59a079bb97a98b5646894b0c1c424615955d0"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_007.csv",
+    "size": 243,
+    "sha256": "850a867b40f5e316ae4fed07056997c53196c9312060d2b37d1c9d4c9b3af3c7"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_008.csv",
+    "size": 232,
+    "sha256": "1dd69d639f8b25540d845c18d0dbd6eae222648e674e69fd740aff060615547c"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_009.csv",
+    "size": 231,
+    "sha256": "78a26b1abdc04bf524ddf3dbe1408ba8a1660e44e79bc9bd52653e49776ac257"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_010.csv",
+    "size": 232,
+    "sha256": "87b46b75c5f3190e39ccea010c355c376180fba6ff14997463eebaf8c470f121"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_011.csv",
+    "size": 224,
+    "sha256": "3fda8e0f5176fc87e9ca3ee4057af6f1d33338663b688115021f2b7d3e3f6212"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_012.csv",
+    "size": 232,
+    "sha256": "207f27ff11c295b0cf8464b91c7b010a98be3bc390e90a859e144f313fa0cba7"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_013.csv",
+    "size": 231,
+    "sha256": "d03fd349246e376e97332759a80a226e68159b8e489cd23009902e09b3d525ce"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_014.csv",
+    "size": 232,
+    "sha256": "3a56b291edaa758c8286548576dd05172e2f91e37777aa79df2035c67e19806b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_015.csv",
+    "size": 225,
+    "sha256": "a3ff7b2a6ecca709fce670bbdd14a66cf4d4ab0468e7f82195ac651e87736152"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_016.csv",
+    "size": 233,
+    "sha256": "c04d9d45d3c5befcb672c1323bf6a5a8a998f1f3f0fa22db9ac127aebe08ef4d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_017.csv",
+    "size": 233,
+    "sha256": "e50254df02d3ba1cdbd32a4aece13faea3cafb2b26ea779dba60ac7dd524c5f3"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_018.csv",
+    "size": 235,
+    "sha256": "4bafe99fbb7a46a4feb58396e30afa2e556bc178e56f5fef07254fcc22663630"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_019.csv",
+    "size": 224,
+    "sha256": "fca989b6143e81741a11f0a3489b72b2038b48df2d3fbffa68345b1caa5da583"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_020.csv",
+    "size": 220,
+    "sha256": "d439b5fbdf658bf99f6808e5a0ca244319a580bdbeac0be5cde432b6f0dea69e"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_021.csv",
+    "size": 221,
+    "sha256": "8fe558fef206335c17f7ecdab00e7da8d2552f5017cae943a321fe7698fbd0a4"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_022.csv",
+    "size": 222,
+    "sha256": "45ac59ba3848283dbd93aac2d1bbd5fa8b24ca7d03b0398c8bbc07aa962b1190"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_023.csv",
+    "size": 229,
+    "sha256": "989c7fbdb4dbf562f8b1e7b0cef38552d176692eb15f8bbb538157d24a32baf3"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_024.csv",
+    "size": 232,
+    "sha256": "8f818030b96be4bbf2972d08b2cd0d29216d6c5e81b917c08a2d704c64741783"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_025.csv",
+    "size": 233,
+    "sha256": "6ccee957d207121b4e0b3819a6e5144296825271e65dd83d647f0cba6024b352"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_026.csv",
+    "size": 234,
+    "sha256": "cb3991e10b3bcfdad21f28eac337326325a6a4962c7b2b35e1fccd3693df69ee"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_027.csv",
+    "size": 238,
+    "sha256": "62ce9b21b2a1375d9247d9630dae825c4f360793be4ca07edae407f748549772"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_028.csv",
+    "size": 238,
+    "sha256": "53acdca39caaac7283159f93af8cd43358e598f9edbd6f340ec5576196784e3f"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_029.csv",
+    "size": 241,
+    "sha256": "6392f1ff10f66ac2977559fd36f4b97de8e189c59576cdda391802c4393a00fa"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_030.csv",
+    "size": 229,
+    "sha256": "7b67b2fbffa0b8fd6b72edde5e2b8611d182cfe05d95d30af9addd9081a1e47c"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_031.csv",
+    "size": 229,
+    "sha256": "fd8d772bc1235d880d858a63611423ccda4f3bbecdf14441db70672fc525a4d9"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_032.csv",
+    "size": 230,
+    "sha256": "8529487a83556492280f6c10299432828db36c2c0c102ca3969966bc073b5f02"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_033.csv",
+    "size": 228,
+    "sha256": "3de18064135addb579cd966661b86754cb571e92f3e6fb18650a4bfa7b361708"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_034.csv",
+    "size": 229,
+    "sha256": "8749b4b9eb70eabc8082bff0b8f806e4c35cff4371f3a8778a726c4f4ca37b26"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_035.csv",
+    "size": 229,
+    "sha256": "2df954d68ad40cd9771955aa6d66e889e509cd8a939ddf457fc3025d5d809c5a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_036.csv",
+    "size": 228,
+    "sha256": "103eed40ade1a1e3b6cf86d8e173a55f1554e5e09e65c958a19dec8056d27534"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_037.csv",
+    "size": 229,
+    "sha256": "61c03ecc57dc6b56872baab8835c1c8729f1f0669714f97db7220c168f960d20"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_038.csv",
+    "size": 232,
+    "sha256": "4581508c8de89737fa5eb4b07356f3900e2c9c310685b56fc5ba12ec876dc47b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_039.csv",
+    "size": 231,
+    "sha256": "3f3d98d1470963c89cdf404ff7b5ec3ea419a8d08b016f56e3dcca1bca582dae"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_040.csv",
+    "size": 231,
+    "sha256": "a57d6a95c84d8f45ccf2aef5eb47c7c058af11d3df8939675efa95e773a36e27"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_041.csv",
+    "size": 232,
+    "sha256": "c4a9c9cc0c4d47bc98c8f56c65a523e78dd391132bf51465610159c60e9dc27b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_042.csv",
+    "size": 230,
+    "sha256": "ff31a425c333e24d07b00252db1048b58b5623dc7031b5038284a63be3244165"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_043.csv",
+    "size": 230,
+    "sha256": "caf90e6567830867222078d55d40fa1a38fd8fb0a92a0c19c9cf15c8982c02fa"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_044.csv",
+    "size": 229,
+    "sha256": "affaa0c6e57a86c54192e5bf07cd0af9a05843dd4533c067c71563175e3de594"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_045.csv",
+    "size": 228,
+    "sha256": "266cff868b272e8dedc4bed8fc4db5cda38f7bc2bfe1d35e5065da812ddd7884"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_046.csv",
+    "size": 229,
+    "sha256": "707c6055089100f7056a5ef2afb23b30e0cdecd4dbd7f8c1459a88e55a4572a7"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_047.csv",
+    "size": 229,
+    "sha256": "4b55df694756c8da2a4d741e683ad052a41f8bfbf725ad3c17291328fd005b17"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_048.csv",
+    "size": 227,
+    "sha256": "4c6eeb5764f4eba8833ed818e533a49a8b81c4b747b3d71ff78f79b68d716a3e"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_049.csv",
+    "size": 228,
+    "sha256": "96bdf52398f8bee9ff8d15125616167d0a6599300ecd89b12c1ac3a57266efe8"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_050.csv",
+    "size": 228,
+    "sha256": "378ffdba8e50cff8c41d0b1b75a8f7b4afd88fe23186cc775a726bddf8b04531"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_051.csv",
+    "size": 229,
+    "sha256": "e72af10cc6dea2683ebe2198f63622911b5734785d4fbbca566d43f406245183"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_052.csv",
+    "size": 231,
+    "sha256": "4cd015bc99819d9025030132c022fe9a1dda92a5d1480232ad3ca4d570f4e62b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_053.csv",
+    "size": 230,
+    "sha256": "df0355197f563dec96e0b56e7f1d2e56af31aa080fba58548b66ec2ec2887731"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_054.csv",
+    "size": 228,
+    "sha256": "52245d800a79e1adc278d79f84ce3438a1cda822920050dc81a613d75ec966f1"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_055.csv",
+    "size": 232,
+    "sha256": "a003cc36bd414228337913bd88e5da01587c78c7c83da72daa20d73344547ce5"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_056.csv",
+    "size": 231,
+    "sha256": "d60cf90645d679a37ab5334f8a3dd4b8adc1d889fdead316efc18750b0fcbc1d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_057.csv",
+    "size": 229,
+    "sha256": "3911f2db74863bb47ca9422b434bccff0847427f8d0230d747c0fe8a85103b89"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_058.csv",
+    "size": 229,
+    "sha256": "559aa802ced4406f3956071783b0815b3cf57c2cad24e031e9927cddfbec937d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_059.csv",
+    "size": 229,
+    "sha256": "447fe3c62fcf8e3c8bac676c05c0a3962c89c6e79e02d2475f573579382792ce"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_060.csv",
+    "size": 228,
+    "sha256": "9922dc31046b65a1c3456cf8b310da71a38c931bd3187ba906b3a1fc72963f03"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_061.csv",
+    "size": 229,
+    "sha256": "11d68cb95cca84f5872b7d387a0fa4858fbeca3841f94abef10133fe57deaa5d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_062.csv",
+    "size": 229,
+    "sha256": "a248e6359dd17e6b5205b32e37684f8d3455715e5ec0a1f0361cdec2a1b6f76f"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_063.csv",
+    "size": 229,
+    "sha256": "04f2cfd0505e719c2bbec8d949d8b5ede0ee449959cbffb83761a458a59f1e77"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_064.csv",
+    "size": 229,
+    "sha256": "b1b24c1b34abe42405831223dfb9705c80275deb00e0b634c9ae28f13ebe810a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_065.csv",
+    "size": 230,
+    "sha256": "0b7e13acd233f97328a527693f5b2753b07c0406f0f0f07f20a80fada7ea054b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_066.csv",
+    "size": 233,
+    "sha256": "9adc6c6da2c1fab5b8feecc0743f6a9bb33381ead972989b63925b312031b67b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_067.csv",
+    "size": 229,
+    "sha256": "5ddf554ed2790efe915761e0fa43e465e365377659dd3b1660e355c30dbf7dd7"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_068.csv",
+    "size": 232,
+    "sha256": "800f36414fbf7a82ff5de54d24767492d2a09938cd0a6a7a781f4709439d7e71"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_069.csv",
+    "size": 232,
+    "sha256": "d039412db54655d17d260b14e53287d2519d2df4b5c329333413181a3477e4b5"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_070.csv",
+    "size": 231,
+    "sha256": "833da3580325259e87bd53d75684e3c48a6ec570d094dccd661103f3f58ce688"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_071.csv",
+    "size": 230,
+    "sha256": "b23852218b9be9b2b6f9353bce2630a5b35b0b11970db4b78dfb382ed5879d1d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_072.csv",
+    "size": 230,
+    "sha256": "6e8fe12dff13d96ab4c4c792a83b60f4c77d9505d36bba997e258b6b76bdf34d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_073.csv",
+    "size": 230,
+    "sha256": "30ea3cba242a5a7068bc9cb559f46ff342e03cc2d0ad68405d06915e0115fd87"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_074.csv",
+    "size": 228,
+    "sha256": "a05a1a00ee08b195b159eef5c3e0ae7e9edfeda93532adf7f102e1b953c22ec6"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_075.csv",
+    "size": 229,
+    "sha256": "fbdbe08fb97257d58f5dc4b76b56442a855156b88be13ef4bfd541981e99358b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_076.csv",
+    "size": 230,
+    "sha256": "ae6994c2b936821b12ec80ecc45ce85c47b61fcd3ce8cbb87dba7acfeb0556a0"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_077.csv",
+    "size": 230,
+    "sha256": "f4902b32c21bd0ea364e624ca89d30e98e842cf7ab56830f2679eb521dd85b71"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_078.csv",
+    "size": 229,
+    "sha256": "71036ea7cce83713ede37ca26ebaac17dfeb4430cbf349ea1d7aad317f8b0c21"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_079.csv",
+    "size": 232,
+    "sha256": "6b5ad6f2f681ae588bd2b349e0fe6b653453e921073da52cba92ea4edf9d33c0"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_080.csv",
+    "size": 232,
+    "sha256": "7e34bba72531a47db9d40e1cc4a487e728e956e9c5fae5c1a132840dd6a8b0ff"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_081.csv",
+    "size": 231,
+    "sha256": "f3590871595353ddf5cfb403a99a23c65d22fe2e2ad135e6702f2260aea9e09a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_082.csv",
+    "size": 231,
+    "sha256": "41ffaa586fa41f89d1d54a1640e2372dcae969146efe03ba92f27897a4875f2b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_083.csv",
+    "size": 232,
+    "sha256": "75533f4053fcbc5de4a3b328c6e8e0825876f255a7ddc0d0cf8c1b4be44dfa65"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_084.csv",
+    "size": 231,
+    "sha256": "f43e1c476793e5a709e38c0e19690529beead2ab540c149e763eb84b2ac1f440"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_085.csv",
+    "size": 230,
+    "sha256": "be04667315087418adf808e083ae28e9b6514a4b2d40f918239c661a3aeb1456"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_086.csv",
+    "size": 232,
+    "sha256": "de0e7f81d583e1ffa174461ab44b193963b1facb60f2310db8f8eabda038f304"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_087.csv",
+    "size": 229,
+    "sha256": "710f597db9544531bea19b136e577b87c31e4bcc9b18eddc5816dd4ef9006e7c"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_088.csv",
+    "size": 229,
+    "sha256": "b9cfde3faafdb9fb596c100f42ce242f404b7f5179290c2925c07d8228dd90d7"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_089.csv",
+    "size": 230,
+    "sha256": "ff9dc82724e369434602d2dc024324dec6dbd03bb48187feb07e4211e0ef974e"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_090.csv",
+    "size": 230,
+    "sha256": "bfa6ea9af60c868d24b6d6e8ce4bd941c6c13171d1d5d7dfd9f8f0d81217b30c"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_091.csv",
+    "size": 230,
+    "sha256": "373be57bd880daff98d5d234af818568ec17471fa99703016aaf3f72b6f52e75"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_092.csv",
+    "size": 230,
+    "sha256": "13968ff181c97427c45635295529b718a42ee3123248b0a20f8a915c2588252a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_093.csv",
+    "size": 232,
+    "sha256": "5b956a189bf5a7dc67c97d878dc905af09c01e591bdc2d720c34a4842db0f3eb"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_094.csv",
+    "size": 233,
+    "sha256": "5951be8f1b8a1f2951d180e670c813973cafcee27b3a8525854181864ded9d76"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_095.csv",
+    "size": 230,
+    "sha256": "62b78d25293d09901006099677cb73349e4a0a92ee5d4961a0a2163b36f7a6bb"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_096.csv",
+    "size": 232,
+    "sha256": "3dbbd812ee32d7dfef4735cc5595f9c46904f931851f494fce2b8f52f6126117"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_097.csv",
+    "size": 232,
+    "sha256": "8e85a709da7a44449575b8032389c1421adc86f490c0b8248800b010483b2c2c"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_098.csv",
+    "size": 233,
+    "sha256": "6efe8e9fa5a78ab1a9aa7d253a362a081d8f230dc396cf5c5b67a13ce2c50cd3"
+  },
+  {
+    "path": "experiments/results/ecc_logged/benchmark_099.csv",
+    "size": 232,
+    "sha256": "01ae4a1a47bf3b902f29b57f2c473c7cd52d2efe9e3aba0f7d24bb14ab3c1703"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_000.csv",
+    "size": 1039,
+    "sha256": "127e06580ebe7278a2657fc9b6f72b6c8cf4239a5d7d358b045e7efaf53c0273"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_001.csv",
+    "size": 175,
+    "sha256": "21ee1f9419e5c9be38e36a374f482525e3005ac12fffe39afeaafb48fa843b8a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_002.csv",
+    "size": 1903,
+    "sha256": "32fa564cdff97ac72e50e3a790d98c1ec44d112d661563f5f54295222c45739c"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_003.csv",
+    "size": 175,
+    "sha256": "21ee1f9419e5c9be38e36a374f482525e3005ac12fffe39afeaafb48fa843b8a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_004.csv",
+    "size": 2767,
+    "sha256": "737b6a91081bb730ea84dc91424eb6c76c8b02e0a1eefc8b4cbac06440fa97cb"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_005.csv",
+    "size": 175,
+    "sha256": "21ee1f9419e5c9be38e36a374f482525e3005ac12fffe39afeaafb48fa843b8a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_006.csv",
+    "size": 3631,
+    "sha256": "fa5418e084cc5be5d532b032e9f26a7755080eea83b6071ec50cad74dc795067"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_007.csv",
+    "size": 175,
+    "sha256": "21ee1f9419e5c9be38e36a374f482525e3005ac12fffe39afeaafb48fa843b8a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_008.csv",
+    "size": 1035,
+    "sha256": "4036a063271b322d5b6a0ee7dc820173bc75db4b215d9f3b4ac277696bcd50f0"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_009.csv",
+    "size": 972,
+    "sha256": "cad9d0f567b4157fade54e7fe5203ba554f08a80bcb808cf3059a88bf22247d6"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_010.csv",
+    "size": 972,
+    "sha256": "305dc77bff445a82b53d2992c7cdb3c8633c0e706b301dc239e238b0a3a8b525"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_011.csv",
+    "size": 1019,
+    "sha256": "166d898265e620488278b3c018151a7bd4b7d1fc241797c0f45524ee2135266b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_012.csv",
+    "size": 1465,
+    "sha256": "cab4e9f85e7f42e5f31b5d87f1f81008f1360bb2340086f531ac2fdfb8f5ae7a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_013.csv",
+    "size": 1402,
+    "sha256": "9ea47b586e89dd59da51b0933cdd24922f0f11edc8b4dffab0864759e022e96a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_014.csv",
+    "size": 1402,
+    "sha256": "08360821fa644a28a31e397807a88c5a5602af150ca2a49ca9498fd5f1d39eee"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_015.csv",
+    "size": 1441,
+    "sha256": "d0d393cb1790d25fb6e7b549d44c2a2a86cf784f9c12ea1231967af8b82101b8"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_016.csv",
+    "size": 1895,
+    "sha256": "4404ddf44f0f3dd342e33a1ad8ab22ed45f8f06c87ac525b5af299206e65ccf9"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_017.csv",
+    "size": 1832,
+    "sha256": "bc00a49c496eaed85c635ace767d9327fb3ef0ef750fed78b165070a6ad1036b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_018.csv",
+    "size": 1836,
+    "sha256": "13efc5ed92b279a7179437ca567a36f9918d7c1553d8daa65ce311bd8260b544"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_019.csv",
+    "size": 1863,
+    "sha256": "362e9b5c6bf5d9c71b0f7dca20a01533ebd9801ff89475ad31454f6f25709327"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_020.csv",
+    "size": 945,
+    "sha256": "bee24990474b74b9f421436f40a021e79b32d686c2ed658fc30f1d70275b58ce"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_021.csv",
+    "size": 1244,
+    "sha256": "56d585098ff8cf587593e1ead577b3edf6bce9876b1c7dde31e15b40f8fcd295"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_022.csv",
+    "size": 1543,
+    "sha256": "e51a045c2348e63b8247282078320768051020b3529ecdde624c4c9193df2361"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_023.csv",
+    "size": 1842,
+    "sha256": "1e57cfe316e11a39b596d376c82aaf3e23bde3ea1033e84ddbe6b2d5cf039c1d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_024.csv",
+    "size": 486,
+    "sha256": "2b8a731bf815fa27e6687129f20f9b062104e0019029b5336735414362c9517a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_025.csv",
+    "size": 1424,
+    "sha256": "1b9e6e8f0213b6d778aae94d2843c7a06359fdbcedd5e41ed90548bbd5c02b8c"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_026.csv",
+    "size": 2202,
+    "sha256": "6534f6708a2c1800eea29b3f5e9b607f3e041e9128d90b1885e88c0ca77aa564"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_027.csv",
+    "size": 3140,
+    "sha256": "c67169a7800047a4e1f013634c78fdb3096a3c3ef4263911e553b3f4e196daf3"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_028.csv",
+    "size": 3918,
+    "sha256": "f9ed2a68ec4f0fb52c8134fe31a094d68dc967c08fd4fe8bf713e76e74182706"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_029.csv",
+    "size": 4857,
+    "sha256": "b0f0ac8947f7b33959d833654aeee097ca39dd0746f7b8e23b620e7664505686"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_030.csv",
+    "size": 3132,
+    "sha256": "b0153311aca51a2df8884bfe467e2a2a8be3e5524b9ed68d5e8d5926deb41b06"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_031.csv",
+    "size": 1784,
+    "sha256": "43e7c6936844cd8987103e14ecec1b673cbcb545b6439062738b1fc38fd5c49e"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_032.csv",
+    "size": 706,
+    "sha256": "226120cc01e5fd0d6ed12ef720245d55b972058e82f46c766d4fadc39cb21597"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_033.csv",
+    "size": 653,
+    "sha256": "c289b2bf0fe27c7b0fe25fcb72c40cddff2be0712d964af8c4b1ec2ba6cf88d7"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_034.csv",
+    "size": 1312,
+    "sha256": "5f689dbf44e1a367b70d2fd0faf3efd2def293e7be21cb545d6248d36c358f44"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_035.csv",
+    "size": 1561,
+    "sha256": "9f3d1ecc4cd42fd65a5177d7c4ebccf9a050eeea6a2a4865b6d05f0f7b95ccb8"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_036.csv",
+    "size": 912,
+    "sha256": "5c4cb0836e7c282bae0da4014dc3bc92e764d4c734b5fb7b471aaa29739d6eae"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_037.csv",
+    "size": 3923,
+    "sha256": "44e1ab45dcbb524c0cf1ccc943036d67b409438b76b3d935e948d4b3ac9f2d38"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_038.csv",
+    "size": 2891,
+    "sha256": "703efc715e1332720c6632388353b51772b2a5daf66e6cb9d542a9078add6be5"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_039.csv",
+    "size": 3297,
+    "sha256": "6a6bc53c8365ea591fafef9c73a1c1718e1a09c913432026898076cce18a5572"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_040.csv",
+    "size": 1113,
+    "sha256": "e4262288d3496003c42e7879b6c37f1669923c8ecd6f8a73dfa1c5f8d49746e9"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_041.csv",
+    "size": 1582,
+    "sha256": "99681e6e6c9dd08bebf20051b3c099f93bb69255a2c59caa47f61000912d00b0"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_042.csv",
+    "size": 1302,
+    "sha256": "d7ebe7f81d0ea59f1fb6eb6b54203aee8776135f3ef71bde08b8288bedcce109"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_043.csv",
+    "size": 825,
+    "sha256": "c6fb0e1dfacc2dfd478d7674d137f90895a90bd546b97b36ee4c8251b0537634"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_044.csv",
+    "size": 647,
+    "sha256": "3b2c2c645f9421efb35313d42bc40005dd0140584bbe812ac31f9bed6cb78ee5"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_045.csv",
+    "size": 1533,
+    "sha256": "89e742b3d556ccc0c47c72896afe3338d7635921738d5077e6df3151d5ae5a60"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_046.csv",
+    "size": 1586,
+    "sha256": "720318b39c17740f2a834f0f1ca65be90e6bf610d72cb9f134c86a35d94e0af8"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_047.csv",
+    "size": 1043,
+    "sha256": "c4708faa37743a20234f91a0f47cd11de3cbf698f790cb7d54992bc2d5bb864e"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_048.csv",
+    "size": 1200,
+    "sha256": "751c95aa688f8051e9580410bc74b815125eee29c41770ae05b4e4ddebdccf6f"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_049.csv",
+    "size": 1646,
+    "sha256": "ba9b7d715d22f64d785249de27073189e3cb4818d00a1a5f0a8973d230e0b18d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_050.csv",
+    "size": 1546,
+    "sha256": "fbdd5ce12a696bc693c6c1423a1b2000ddb5f4e1c8aded66715277edee9945d0"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_051.csv",
+    "size": 3334,
+    "sha256": "d7f5b16ab360a4058549927c32ed417978a5562fea831e504b1c56a372976314"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_052.csv",
+    "size": 2713,
+    "sha256": "7c54d6d62a634cebb0b44c9f642cd398f490c2c4001946ace7ee506689d67057"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_053.csv",
+    "size": 2390,
+    "sha256": "684200d37572f782ba0d7ac0e1530c4dd4749bca87f8bb65257ce70ae2137351"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_054.csv",
+    "size": 2029,
+    "sha256": "b94d2fe7fabb208f4c219326067c1103eee56b5c8f014fae7142af714920e61d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_055.csv",
+    "size": 1841,
+    "sha256": "f7b3cf029611ce15be59b8321636389ee3097db0cbd3107102cc55340f596a56"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_056.csv",
+    "size": 1591,
+    "sha256": "255fffea60bcb1568326a99ac8a13ed09bc7dde45427d6402c03da2797bd45da"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_057.csv",
+    "size": 2084,
+    "sha256": "a651aa44270e8f222c133aaff065046356542718a2d284957a35d54de95fad6f"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_058.csv",
+    "size": 2413,
+    "sha256": "07796e46c3dcc0853a4cce28750c868a3930ca7bceac2421eba82eda6afe4449"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_059.csv",
+    "size": 1191,
+    "sha256": "687743b8b599145ca13960b2874888495aa8de0e11eb813106619363f090c0b2"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_060.csv",
+    "size": 1814,
+    "sha256": "0ec88cbce5a251a3d57a15d5c53bd1ea42b712c387f6707668cb3c7d8e4f234b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_061.csv",
+    "size": 1496,
+    "sha256": "4a37346fd47c76321252fac7593d3746d110f7235b7512af62f1ff6ec63d0fbe"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_062.csv",
+    "size": 1954,
+    "sha256": "11b5399014f5c9dcdf097d047b6aa9730652973dd41aa17d06cf63b6b99727ba"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_063.csv",
+    "size": 1119,
+    "sha256": "1feee40a10e168241cacc6fd6b192253c7f44c80a80881cd63670d1e8130a693"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_064.csv",
+    "size": 1311,
+    "sha256": "6d603a8611dfad7adc36c4a896fae9800b15f9ff5edbd937ee1fb5826583af76"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_065.csv",
+    "size": 2336,
+    "sha256": "54cb08af0d3ede578ba1602f61ae8d5454c12c2ec44c73e7d6b5388e2191ecb3"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_066.csv",
+    "size": 2899,
+    "sha256": "d53063d36875b9c6026ab2da0db0bc3b1def13acd10d4e42b571045dd585a22f"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_067.csv",
+    "size": 2755,
+    "sha256": "22d985fa5409768577c8ed70636234090649ba82d6eb9d8e4529f0979ceeb65d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_068.csv",
+    "size": 1459,
+    "sha256": "288bc7c9baea761be76a78da6e9e204b8a8f4abf930158bfe27bd47a79eafe17"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_069.csv",
+    "size": 1848,
+    "sha256": "222b10f6bc5c91052eba124222164f9a70238659853653260bcc80e1a9e1f2ab"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_070.csv",
+    "size": 629,
+    "sha256": "423a78c367512ece0949f2f43325080ddfb429e9ca08a7cdfc0b38c17bf8b868"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_071.csv",
+    "size": 1369,
+    "sha256": "543b942ceea90d36d30ffd84eeca474cfa8b7c6de3c93aa4bc11b992c732fdc5"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_072.csv",
+    "size": 2443,
+    "sha256": "b776ff8364b3f624a46aefc4247dcf95e6069ec1a11da458a03e0bda4498361e"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_073.csv",
+    "size": 1663,
+    "sha256": "d08632d80f5f24b14435299a2cb4202f8c3f8dc8db056937dc8d26fde6ffb1f5"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_074.csv",
+    "size": 1070,
+    "sha256": "75142c8fb900c438fd15100945de3e910ef8cb6d8afca7eb1b16994c48f05c92"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_075.csv",
+    "size": 175,
+    "sha256": "21ee1f9419e5c9be38e36a374f482525e3005ac12fffe39afeaafb48fa843b8a"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_076.csv",
+    "size": 971,
+    "sha256": "ff504e43d2ebd09bdd118308806ca4b341201f2e92cd8ecd95712d872230e118"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_077.csv",
+    "size": 1119,
+    "sha256": "b29cfeda4bddf3cef1276acc008a2b41823bdd4e085d14ab033ae52c4931221e"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_078.csv",
+    "size": 2301,
+    "sha256": "decd940fb62f7d1c7927ce1fee6813e49cf9732f73d3ac69287a21d164bcf781"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_079.csv",
+    "size": 831,
+    "sha256": "08f44282102a8932820323f22d36e49fc4cb38758b321b73060d9243f6d1b6fd"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_080.csv",
+    "size": 3252,
+    "sha256": "a3b67dee910726f7992652fb5bb50ce89a03495d6f0465edd3b2f74b199a1b05"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_081.csv",
+    "size": 2158,
+    "sha256": "3100d2156ddc796fa2f676326e1b07a3b415c0f39929cafc360a8830d2044355"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_082.csv",
+    "size": 2438,
+    "sha256": "f7e3420fd76d10c82cd0794709b2f39b986a8c88ec3054e59a98fd10fc1711c9"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_083.csv",
+    "size": 878,
+    "sha256": "05005055365a3eca45975a0d06212a84b5cf32abe5c242dc7bcfad579c04dd6b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_084.csv",
+    "size": 629,
+    "sha256": "35ddd0bb561db8219af7454e42d3ffcbfce938cf5ced34c0c0481d7db0738d93"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_085.csv",
+    "size": 911,
+    "sha256": "706d452dc4bede87d73510e771c78650187d72bfa5672fdec27a0891601f3599"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_086.csv",
+    "size": 2304,
+    "sha256": "a1b64cadbc2085bf88c29fa370c58f621da57293feb5d5d316574a82b79247b6"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_087.csv",
+    "size": 1618,
+    "sha256": "af1d626f56f45fa804ce66a7572e87b8430904c3078d58b7092d4905f22fe2ae"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_088.csv",
+    "size": 1905,
+    "sha256": "67a67f2b86c3b5ebdeb38329112fe56350bb3ca2dbc0ca718782af880ef22660"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_089.csv",
+    "size": 974,
+    "sha256": "ca9f2531670c0ed9db619dc52767ac8c864f09452abad5caa710cdfd60ca9269"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_090.csv",
+    "size": 1619,
+    "sha256": "f9821147828bdc9489b12c6016ca712584047cf840cd17748a1397c6773e035b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_091.csv",
+    "size": 1591,
+    "sha256": "8b9bc60c2fbd36e8a562a662c0d22805f67e47a9f42ba34c5cb84f400c5f26bf"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_092.csv",
+    "size": 2492,
+    "sha256": "a634652df10cc079f48c3999396db1569dd2a18607e06cd0c7873cb3e547bad2"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_093.csv",
+    "size": 1857,
+    "sha256": "d08ff2468afdd21c854363f33340e748a0b12fea3678fc73ba8ef5abbc6c022d"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_094.csv",
+    "size": 2691,
+    "sha256": "d9bb3894dea82d60df4067a64bcfbd0d37588aa14b04087f7b601461fde14734"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_095.csv",
+    "size": 3367,
+    "sha256": "7eb6a24824dff2f7599918ca34667c80a4ef5332f7e5d2350db93f2bc8134ea8"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_096.csv",
+    "size": 2211,
+    "sha256": "dbfd52f93cc6d5b0dae487945314f8e75742084246c0b2f853d037f6b2ba915b"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_097.csv",
+    "size": 1160,
+    "sha256": "c4209b65ac706c6d542623544c5cc0348d2ff9fb2fb6e82306d7ca805e5d9c2e"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_098.csv",
+    "size": 2114,
+    "sha256": "75bfea023b910894c2b4532ef98d3eadfa756571c61cb7ab50fc8c07182bb5f5"
+  },
+  {
+    "path": "experiments/results/ecc_logged/rules_log_099.csv",
+    "size": 1874,
+    "sha256": "855b2b8c0e1705909ff1b6c183cdc7e766bab933a67ad5343340c67596681c55"
+  },
+  {
+    "path": "experiments/results/extended_comparison.csv",
+    "size": 38689,
+    "sha256": "8d7b5e807ce5bb708ee121f6f3165233ed670239d92f9495e1ca8fd621b97713"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_000.csv",
+    "size": 234,
+    "sha256": "b59a1878a044f5458d77ef6755052d237aa05a7358219a76344b5bad2fc7b474"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_001.csv",
+    "size": 242,
+    "sha256": "ae85aff73e05612bddf99f60a667412862254ea131406a0be218939d28b9fc1e"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_002.csv",
+    "size": 235,
+    "sha256": "4def84f967ab3c8ba2f6df87a1347824c189cafe53dc57b3d41c5dc2928eeee8"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_003.csv",
+    "size": 242,
+    "sha256": "8636d7168c2638bf0f2e0ba1d6e8f2783f1b4d5ca59c0ef3d8be04511bc5fad8"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_004.csv",
+    "size": 235,
+    "sha256": "39b84fe23f6bb3a3202b8933e97c4236e6a5dcaa403794baa2ac2202104b8be1"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_005.csv",
+    "size": 243,
+    "sha256": "14dc273308b42b213272dfdc7c16d19f9be74320af66bd4c16edb55893b06a54"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_006.csv",
+    "size": 237,
+    "sha256": "24c289f968f695105fce2ef413888905cab57de3fe7921cfc4c07aee49f2bde9"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_007.csv",
+    "size": 243,
+    "sha256": "536ff5311589733df2b63f1edf087e10d2e4e3c6ecbe19f647def3445063a26b"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_008.csv",
+    "size": 232,
+    "sha256": "047a68997bb318e0568cd986d3a3ad6303c381b88948ed035af6d2870bb6345f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_009.csv",
+    "size": 231,
+    "sha256": "6e590c3d5a6460a76786b91e0fd07f27b18321e51f6f0eb0597c7a01fcf63734"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_010.csv",
+    "size": 231,
+    "sha256": "2f2d48245b170ef105cc4bf3afdbe5bf513b62af2f3f5333c2aa79606cf57229"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_011.csv",
+    "size": 224,
+    "sha256": "ae6ecabd3205aea154f51f45e42f3e5c4262cd75e7faec1ef640ddc5cedb1b29"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_012.csv",
+    "size": 233,
+    "sha256": "4dc88c168672fc384a4698d33a198408e43814b6d07e238449d8d565a4c2cc84"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_013.csv",
+    "size": 231,
+    "sha256": "455e8e337664e8cb28ead19bdfd2c09900e886f22304836c69c451b18ebe6b85"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_014.csv",
+    "size": 233,
+    "sha256": "d96a0dfc2ca41e611c36cb6c33c48cc60d7a9814d2f76030facd479651567aff"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_015.csv",
+    "size": 224,
+    "sha256": "9fcf24d9630c28198e485f0cf19d6693de2142fc55b6a8bbc2c8b40c171b559b"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_016.csv",
+    "size": 234,
+    "sha256": "89774afd83d97a0cd26e9a94995dbbb348bd83794de148e7e69599b643687c6f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_017.csv",
+    "size": 234,
+    "sha256": "006dd4baba6c4fb076ed4854375d5038992906412191e6cb311ce5faeb968b7d"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_018.csv",
+    "size": 235,
+    "sha256": "b7a29b0a948f321cfd34a5af515af5791f12ded086df3608f7a8de5cef8e9d95"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_019.csv",
+    "size": 226,
+    "sha256": "0badc58cacb034415f8ae8561480c801969c03a39f8fa1053ccffed21c7b8313"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_020.csv",
+    "size": 221,
+    "sha256": "66a41af6de9f2ae931f75df7bb1bfde1d7c895da9320b04771a485f07daabfea"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_021.csv",
+    "size": 221,
+    "sha256": "fe25a0fd755b48bc4130c47ec4558c17eabc0445641a7d576d466f38716dcc3f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_022.csv",
+    "size": 221,
+    "sha256": "ea67fc89085ecee13e3284af23b744463d6d8ee83624a27686d5c3b13f00ef29"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_023.csv",
+    "size": 229,
+    "sha256": "f5c0e27635a87037b351f473aa8badcbd1eb6411f3f8930b5007759e811e1883"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_024.csv",
+    "size": 233,
+    "sha256": "233e9a68eb1c018dc1d23d7414f1fbe336850d9569b9af47ca8977a5976b78dd"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_025.csv",
+    "size": 233,
+    "sha256": "40b48ddff36fbe5640d78af148a207e4c3a57ba8c5190dd343f6ce01d018a54f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_026.csv",
+    "size": 234,
+    "sha256": "11cb10804600bbd58609b14eff6df84e409e238ac11c600911c45d130761e7bd"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_027.csv",
+    "size": 238,
+    "sha256": "465468fd261d2bf49384f6c39948fc17db13a430ce82e50e786eda116dc6629f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_028.csv",
+    "size": 238,
+    "sha256": "dfb4a7731aca8065a8e5e1fe51b27a4a4c80c562799d3170c0e80274eae51fd5"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_029.csv",
+    "size": 239,
+    "sha256": "ee3cec28b1e24cd456b1395fcae3188d5189ca97eee9089832eae7b7d9b1466b"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_030.csv",
+    "size": 229,
+    "sha256": "5163795fdc5864952527816a3b319e366d3bf15edf964701676b397a5bb9f6b0"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_031.csv",
+    "size": 229,
+    "sha256": "cae82f9640383b8fd8b10e9b6814b413ad0bdc0c3decd4b11e14990367715e6d"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_032.csv",
+    "size": 230,
+    "sha256": "a0a818da2693e7a0259795a2fa6c8eeb5691547bfac68ff5a74966f3a088f974"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_033.csv",
+    "size": 229,
+    "sha256": "527c8d900d48934bf479399b2fe87f36bf8c8a78fd5665c8aeab613a135480ee"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_034.csv",
+    "size": 228,
+    "sha256": "7c6120008cf407777530be7a649cae8c73120a44c561df466bf4501f2bafcd37"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_035.csv",
+    "size": 229,
+    "sha256": "fa969b0875f7cbe492f45227e484efd5e9e65d332cb1b825ca6861736fd40055"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_036.csv",
+    "size": 229,
+    "sha256": "73e23cea0c808a36806862a0e226d6ccf2cbfadf19fddf5464439e199534af57"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_037.csv",
+    "size": 229,
+    "sha256": "f7530e744c79952e01388320e951f176dbf3115edb45fe18b3a03f4b3a00060f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_038.csv",
+    "size": 233,
+    "sha256": "639118b0376f2b8b432644c98646a64695510e6c1db8b44cc5f5057be83ecbbd"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_039.csv",
+    "size": 230,
+    "sha256": "d6ce181d953d41f496348790ef87ec10b0cd1160a8d5e68287b2aa8aecd57686"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_040.csv",
+    "size": 231,
+    "sha256": "32a24d50aff481d0fd258187d006b7934d7f97711b2a7ad8560304b1a9163a42"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_041.csv",
+    "size": 231,
+    "sha256": "34d0fc2ba648180c13db1aef7cf611eead6ad6167ac5c40e003394c5f30b892d"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_042.csv",
+    "size": 230,
+    "sha256": "96c40da5a38e0856be17f25d0688dba6a1172cc7531feed33d5df1294e748c21"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_043.csv",
+    "size": 230,
+    "sha256": "f17e6bc67c2f7b70e20e9ec5865c91eeef17933ea628976cb456c803c4adde64"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_044.csv",
+    "size": 229,
+    "sha256": "e618943814d13a76e9798d47e234a146666efcf69e0b37fb22179299e60c5c14"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_045.csv",
+    "size": 229,
+    "sha256": "ea3cba01670cabc00d69d53a0564512b994c3f13edd4ed6953a471eb78e0b781"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_046.csv",
+    "size": 229,
+    "sha256": "56c5977af3aae9ff8787d8759969dfe1eadc3be149eb5c64fb09d89e21f68861"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_047.csv",
+    "size": 229,
+    "sha256": "3febee0a4782ecada943581f1cfca267d309482bb03f3effbb2fcf17e90a942c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_048.csv",
+    "size": 229,
+    "sha256": "40e9718b128f3dbe7e846624d41227b241dafaa2be6d31b010d5390f40bf08cc"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_049.csv",
+    "size": 229,
+    "sha256": "88f4e90cb1f9f9b812c3734a82493b71479f8d05331f4f49589073e977b2fdb4"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_050.csv",
+    "size": 229,
+    "sha256": "9fae4480bc96a6a4b6375961e5b94e84288e761c2cf73890586a6b2c330872fc"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_051.csv",
+    "size": 229,
+    "sha256": "32185b1dd9d36eb86d6a611b9f1047b7acb82c5741eb16309b8ef408cd56ba59"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_052.csv",
+    "size": 231,
+    "sha256": "dadc97be1882f8fd00136233c82d14f47740cea31e373fc48df7a7a60c136d34"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_053.csv",
+    "size": 231,
+    "sha256": "349db86c6557f1248ec72b0b67813dd2be69360c13ba5988b9d24d50b1ce2493"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_054.csv",
+    "size": 231,
+    "sha256": "2468a5d234bbb6e15acf3069ef6f88da3773bd006420c7805534817e3f95d731"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_055.csv",
+    "size": 231,
+    "sha256": "ecffff866188f6cf369a06a93ac844fd1f868d01b5b9b0841763621a1ac88545"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_056.csv",
+    "size": 230,
+    "sha256": "f4ed67f68866707c9ee8583e90d02f60ceba8ac4f9042892b9f74b34ada2b82a"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_057.csv",
+    "size": 228,
+    "sha256": "6f37e72607a031ae4bf8c56ec56ad9178cc397289c32d8213af2d269b2ed87dc"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_058.csv",
+    "size": 228,
+    "sha256": "118b5ebb53c99f950ff5e7734bb364c7aec3ccaa97ccfdca1213889b6479df59"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_059.csv",
+    "size": 230,
+    "sha256": "ac16b2d29ea7d02b45743150b9223ce5647c39ea870acfe54f19b42b6eb920e3"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_060.csv",
+    "size": 229,
+    "sha256": "0a4a13a5ab98a3ecbba5ec29aaec312cd9a5cf1a64011ea84361f2643f405704"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_061.csv",
+    "size": 228,
+    "sha256": "5483d1cca375fb9c84301054928c945f59d8690a1fd686d876fc65542899ccda"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_062.csv",
+    "size": 229,
+    "sha256": "2900f245470d1ee32debf94bd0e19117c6949e03b5ec520144dc6453fc6657cc"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_063.csv",
+    "size": 229,
+    "sha256": "be269f7e644bc0293f9cec924880e86a03d5c2124d1f7ab676e1a558f58143ae"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_064.csv",
+    "size": 229,
+    "sha256": "718f7a2962fa0d7b5b8a728cb761c92ec02be22c3207e9859587c35175640f96"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_065.csv",
+    "size": 230,
+    "sha256": "077a0f6efd1b957d793ca7e6b5cbc1c0075166b5ad8227abb33025be474efb89"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_066.csv",
+    "size": 232,
+    "sha256": "549e64901dd7cc94f315adb6e1765f46bc9b78fba31f7c5d4430270dac8c6b32"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_067.csv",
+    "size": 231,
+    "sha256": "2b34eb8ced1bc56d1f2d7967cb68c386c758b3fa0a5333531096d6ddead9b4c2"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_068.csv",
+    "size": 232,
+    "sha256": "e54acfbe468303a900cdb27a7878748186525b0bace5611ca98a29ad58114049"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_069.csv",
+    "size": 231,
+    "sha256": "c324ce8d5854bb23aca6f21a8e09df96f8ff605d018e940c5327309e34f4d36f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_070.csv",
+    "size": 231,
+    "sha256": "b75f6789b4289d27ca22889bba2de0c92d738f26cb901aca53d56bcf8377e56d"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_071.csv",
+    "size": 230,
+    "sha256": "a4990e97cb9ed16aa494cf4d372a1c32ad7e9e1ba4878c74c5fbbf78dc95d8d5"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_072.csv",
+    "size": 230,
+    "sha256": "d83c2b04446f7045268e6e839510c05628c2cbeed2f4299325f9e1da225ba1ab"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_073.csv",
+    "size": 229,
+    "sha256": "496940bcfe5dbc0f235f3f9f45061631920641cef71242774cfbd3c7581a19b2"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_074.csv",
+    "size": 229,
+    "sha256": "4f1d37ee4208ffcea712662a814d2168e663a63b301153cea2e2786c185eaf4e"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_075.csv",
+    "size": 229,
+    "sha256": "e6343e91416bf2c9cbadf3d7863dea65d44a075c687b2e375b2eff97271382a8"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_076.csv",
+    "size": 230,
+    "sha256": "33041ea0874ba7be143d199d2a6e6d49b3a40e5beddf5697c61739ad4121f776"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_077.csv",
+    "size": 230,
+    "sha256": "e0f26f2a89ceca6cd63db1e84c30ffa341cbdd1197fcbdfaac2da3bb54ddd896"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_078.csv",
+    "size": 229,
+    "sha256": "488eea0af27fb6154b8dc2fc1cf47f4b54b9325b57a0dc5c177506093deb5971"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_079.csv",
+    "size": 231,
+    "sha256": "541b518bbefa5caca009cc114547c79e7b7ae99a96c892662631ef691600e56c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_080.csv",
+    "size": 232,
+    "sha256": "6f3d8875f9c6096a893ce8cf6f6e78222d2aaa3864ff8a3d9f7a29c08266cce4"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_081.csv",
+    "size": 231,
+    "sha256": "92a6dee739efe7185f835f2b4cfcb863b8adb8ff7f22bd70adb2ffeef6cc4691"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_082.csv",
+    "size": 231,
+    "sha256": "66bad636826fabf8a6b51fdc4ff53783d2c3f9222e8f20709ed6e9c158182b3f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_083.csv",
+    "size": 232,
+    "sha256": "bd1f06d3050e1edcfb6f675b091fe43cc7794d83c26746747098c3225744b987"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_084.csv",
+    "size": 232,
+    "sha256": "430212efa47ab033e622f5d506ab2e67d4a2634825a25214d9e615df36bd1cf7"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_085.csv",
+    "size": 230,
+    "sha256": "198eac86c09c95fcb1fedde8a372c8280e32767c8f00d8db56b59175a51c344c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_086.csv",
+    "size": 233,
+    "sha256": "c0e0e0f5a515283c57502ad3ed4d62dd7fe1df809cd796f96a5b0963f30e2684"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_087.csv",
+    "size": 230,
+    "sha256": "132d3fd5868e750015114f2ddb57e8da0c07936bcc05be3f5a76a0bf02e7a704"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_088.csv",
+    "size": 230,
+    "sha256": "a8bec0e2f60d1ed18ab6f66cbaa09098597fd46084be43320e21ef93a9121974"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_089.csv",
+    "size": 229,
+    "sha256": "7d5afd3684912de9098ad74e914d6bf30085d39f10474ee4fcc337528f3e4563"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_090.csv",
+    "size": 231,
+    "sha256": "4fcbaf278382622de4dcde60ac092860b5a2039658a149a2d0f693f8f6a54aba"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_091.csv",
+    "size": 230,
+    "sha256": "da6b9673db8b98138c58bca2ba29c7c8a777ee419cb866cd4900b5ab5768897e"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_092.csv",
+    "size": 230,
+    "sha256": "11c9bdeaceb1bc76a90904c421c28c3b1aca16bbfe697d9af5194d67c9c6400c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_093.csv",
+    "size": 233,
+    "sha256": "40c3dcbcb9fcf23f62e3ba0e1045eb9c52230e3e361d3b63892cb603b98fa235"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_094.csv",
+    "size": 233,
+    "sha256": "eb641bd6b51a32b6cc756692bca742ea97dbdc50a9002695e811c66afdbb5905"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_095.csv",
+    "size": 231,
+    "sha256": "eca9b0d01320f17f827f6749baef00effb6840fd8ee9c869554835d13a6ad6c6"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_096.csv",
+    "size": 233,
+    "sha256": "9760fbdc3a99ffa1e8a7ee14bb3294afcf6259c91541769412fa3cba1a6424e3"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_097.csv",
+    "size": 232,
+    "sha256": "0991b93fa4e67d0daac8e84cf37c72a99a16ea394d0c6ea612ddbfe6168f5c7c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_098.csv",
+    "size": 233,
+    "sha256": "0856b23af24c014f8ad9018a6717f6dc3a667e1c7a380e339f1b271b8c2b7b42"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/benchmark_099.csv",
+    "size": 233,
+    "sha256": "ceabed6c7bda7e692ac5c043facf731aed42ba5243e18029e3e834733bcea60b"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/ecc_comparison.csv",
+    "size": 8818,
+    "sha256": "2851005da14ddf7cc650cf26db62250e90c118a94916e8e6cfe0949aa840964d"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_ecc/failed_benchmarks.csv",
+    "size": 512,
+    "sha256": "29eff0e911989b530e332fb677ed1b644acb1be28a63a3f213a6475e8200138f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_000.csv",
+    "size": 541,
+    "sha256": "adfa908d54b4fc02793ad770406314ebf0e9ad4818624336f666279a1058002f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_001.csv",
+    "size": 585,
+    "sha256": "327e81f2e85340f03c5ef719578a65ab2b79210137efdf7376bb8d8bcac7ce9b"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_002.csv",
+    "size": 545,
+    "sha256": "0847c50733b4b42c93bc9a7bba367a8fec92f08d989e974f9de410100ab7ab19"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_003.csv",
+    "size": 586,
+    "sha256": "c651b8ab979e95dd90a5db383e43bf3bb073924a6ffe792a7b1b91487fbe9beb"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_004.csv",
+    "size": 550,
+    "sha256": "2ffcac2d5731f3fd41bf12d7d5651a6e4b789def398ee93ae2a49f905e5cb7cf"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_005.csv",
+    "size": 592,
+    "sha256": "b146e6931289bc9e9d5f40c95614b4abbb803aa01a4839c0c715cc2bb2931c52"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_006.csv",
+    "size": 552,
+    "sha256": "aec93c57738f9d58d0b32aadbc3f532d67c049c8cba80a85f81bd3dca3ed9abf"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_007.csv",
+    "size": 592,
+    "sha256": "6e28bc49931bd3a61a4642f172246733d1d045c3ac3ce8bbcefb577a1e6d3f46"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_008.csv",
+    "size": 533,
+    "sha256": "d4252961187e7ab70c8c9bf702f4aaf6e1bf65bfbb1f9c614abb7a3279dddf2c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_009.csv",
+    "size": 531,
+    "sha256": "85ce9b7dfdf0d2af032df77e6b63735eb2cfe1b8e768f27694620f6021f6a449"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_010.csv",
+    "size": 530,
+    "sha256": "c90e044901f002380c43c978b58f4de6314fe53fd30dfcb4cf405f92e05f8868"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_011.csv",
+    "size": 492,
+    "sha256": "7862b54d633fd343bb6c25964c4351433aaa96be378ae3f0e100d726b4be51e7"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_012.csv",
+    "size": 537,
+    "sha256": "07a30a28dd4857117a00589e2f8f48aec0ac4b1ce9f5128eba657d1d0b1fb284"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_013.csv",
+    "size": 533,
+    "sha256": "c528dec2d4f034f619cca37a5f91ec0b1122f025fcfc676591ce6b263af4d829"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_014.csv",
+    "size": 534,
+    "sha256": "8e2aa5cc41a9fa8a520ad4114ec66a4f6417e0c66eef99b87e40c43484fea6f1"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_015.csv",
+    "size": 497,
+    "sha256": "5c00701b638956550beddcde0498201ac550b4cbf77c77bc623e9e159289f061"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_016.csv",
+    "size": 541,
+    "sha256": "4b46d55f514eb831be8e43e30ed934597169385f23a243fcb01008e035ca111c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_017.csv",
+    "size": 542,
+    "sha256": "3fb8bbd06f5f0bdfb7bcf584cfbabb3e75bb003abce985bebffda4165ea5563b"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_018.csv",
+    "size": 547,
+    "sha256": "fcd5ef8ff74f8d3b4911e3079d54492836ae09541844b02790e19c35b5695069"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_019.csv",
+    "size": 502,
+    "sha256": "04b7811b65c84068c40e22a9ba1ade8de8e54befa820078a7faee7920c8bd47d"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_020.csv",
+    "size": 477,
+    "sha256": "efa5cb8c54df925869b5d890f4aaff14fddfcbdddf8246ec11c09a0b66d82549"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_021.csv",
+    "size": 482,
+    "sha256": "7d715198f230131f33e7dc526dd54bd77da9b3434994d86c63306f9f061d6aec"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_022.csv",
+    "size": 480,
+    "sha256": "fcc05e46adf52dae9af3b36fbc77beeb4ad37e32540a16f13dfdebba569538d2"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_023.csv",
+    "size": 512,
+    "sha256": "f68a0a54c5fdd11937a07f2db5f7c1a3125bca1331ae35e90f0e5433a0b3a2ce"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_024.csv",
+    "size": 536,
+    "sha256": "697b88e32c3e57ebce818cae2ab943fce3b0c3c5240a14cfa34cf220f0730a2f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_025.csv",
+    "size": 542,
+    "sha256": "68ccc3599d013eca9e9bb0e3adb4a67f27104b442e56f6b274e8eab494040be2"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_026.csv",
+    "size": 544,
+    "sha256": "c87ba69b2572eef39de17023e3dc650a4aca83aa804486d82966da9a24a615a3"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_027.csv",
+    "size": 561,
+    "sha256": "cba66cf24d5280b5b37cf9cecc0128b5691624d790b7e7d6b2ddfb2a3adf06a9"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_028.csv",
+    "size": 564,
+    "sha256": "89614791465db80e342bcd8951ceeebaa40eac8f3157fdc9fbc3d4ece06ef9a5"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_029.csv",
+    "size": 568,
+    "sha256": "ef9712e32ebf4226ddfbce04203b0c9847d26e26b8de3c2e7557ce7ed33f488e"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_030.csv",
+    "size": 517,
+    "sha256": "30209fb891a798597568275de23cb2b0a16b432cd02b29b65be78146693af431"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_031.csv",
+    "size": 516,
+    "sha256": "4ac81af8c4e52d3fb8b2b9e8e8aac0a7978711834b5bc027392e72ee004e0533"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_032.csv",
+    "size": 522,
+    "sha256": "22258b7261d6685eac31f5eecca05127d1b065d16a28c508b30dd360894f7abe"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_033.csv",
+    "size": 517,
+    "sha256": "6a1de351f15b70e8cc7b7855f6f339dd940136969aab5e656d043192e163257a"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_034.csv",
+    "size": 516,
+    "sha256": "6895ce3ab921f38d0c8989eb95510355f63751318b4c37c485bf7c0340bbf92d"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_035.csv",
+    "size": 520,
+    "sha256": "6c1b022b47fa7546f1ee8fad13b4acc48c4b9abc74f7fdd63f1125aabe56dfea"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_036.csv",
+    "size": 515,
+    "sha256": "aab6188de7bde095dde01c655ade86ad74fbc2ab7e2aedf981168ae01c701e97"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_037.csv",
+    "size": 529,
+    "sha256": "1f8fb664014bd38d96cca75595542e6f247a1e38e59f8ccb546fbe979423428f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_038.csv",
+    "size": 531,
+    "sha256": "81041be133ebfd30a74c7112785a21e6e8c2fc0c9716d1e9f87da9788166f362"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_039.csv",
+    "size": 526,
+    "sha256": "fb5a4c0e09769ca4bb4a86edf63cef75e0a8e62b23c35e654c8204c5de35c779"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_040.csv",
+    "size": 523,
+    "sha256": "f9553ad496e5af888d9a55a699d969ea346fa630aa7e043f04595179b721f490"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_041.csv",
+    "size": 525,
+    "sha256": "639024b166057788e076f5009346f57257bd4cab88f21643c33a66b22ffeca64"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_042.csv",
+    "size": 524,
+    "sha256": "1107a84fc5b4cd933996d22eaa0cd8cd18d70b42dd00450dcbfa55c446d4d903"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_043.csv",
+    "size": 522,
+    "sha256": "e39756e6542d63b5f5c3fd1d4b063ed5520a2d4bc9960d73f4313593072c4d87"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_044.csv",
+    "size": 517,
+    "sha256": "61278bbab4b4f453e5a29d58be39573310308a481d9b867c34b8e33b5e790c8b"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_045.csv",
+    "size": 516,
+    "sha256": "b5364e0f05083cf1e719507a1f3475812d3de367ae483a07aecb3589cd486cb2"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_046.csv",
+    "size": 516,
+    "sha256": "f42d96271a0b20d6e55fa484fa10d81433fbbc7ac4bd09689874bb274d07d892"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_047.csv",
+    "size": 515,
+    "sha256": "8b1a997d8d5570fa2d352c902ed995be9fe9d3b56326bb9e9eff881816354669"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_048.csv",
+    "size": 515,
+    "sha256": "222e6f00cc96353fe1b1cf4c45768cac27b1b56e59c9cc7073542bf026ebdbd1"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_049.csv",
+    "size": 519,
+    "sha256": "560ab85c042d36af2d0d253e94bc00f1a1b62a0c43bba27afca62ba31d480bc8"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_050.csv",
+    "size": 516,
+    "sha256": "31c1307de860921aa43c4f36ed9ecc49afc133b8e6bbad895d7a4bfa7bf1ed4f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_051.csv",
+    "size": 529,
+    "sha256": "fe2e277950b7c5ebbedbcad5c7e0b170fadd73732204a64f3ce748d0d428222f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_052.csv",
+    "size": 530,
+    "sha256": "91e5bed60d59b3d2796eed041db4bce4ef06534cfd02fe29faa501fe2700bef1"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_053.csv",
+    "size": 526,
+    "sha256": "216a78e3314026515cd6c4f20d0e3c42dafb012d599c7ffed944dd377a21435d"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_054.csv",
+    "size": 526,
+    "sha256": "1e28820a8f7865b49b7ba29c594bb06f802417fdf5e2d9e6bb495173135a1e70"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_055.csv",
+    "size": 528,
+    "sha256": "55199af788cb65d8604bfd59d81d3cb3b36579230c6d25aa0e8f1270989a57e5"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_056.csv",
+    "size": 523,
+    "sha256": "3145c595504ed41b9019f070d975875245e00582d463e8ed86aa7d8752f20db9"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_057.csv",
+    "size": 521,
+    "sha256": "bb3f7dcc053c42eafd0ec3a87ad2c17ba968c0939a00c4a7785488cbc91ec3f6"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_058.csv",
+    "size": 516,
+    "sha256": "77426885ed860f7ec576ddce33c7c5d34425056de130bd2a1b77aba3c03591c3"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_059.csv",
+    "size": 520,
+    "sha256": "96bbf9a69598bcd87677b53e03df53f36fb7399d4df05ab8c480251b9a00ae0d"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_060.csv",
+    "size": 514,
+    "sha256": "91f6876716c806b6889678d19bb55c47b32303f04e5fdeea574d69cba0069e51"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_061.csv",
+    "size": 516,
+    "sha256": "db4ad6fb3d34a9a5eb2b335390a0c2b0144938784ad9373565bc1c8853d691e4"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_062.csv",
+    "size": 517,
+    "sha256": "07db208a362b93c8778c2a5f1d7847ef919ad0544ff53e7389fda501c19d0324"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_063.csv",
+    "size": 519,
+    "sha256": "fe49bd0af693e075a0abd121dd740b8a94a3f399265fdf14febd1c256b54c026"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_064.csv",
+    "size": 515,
+    "sha256": "6510a6db78fb955a7d562130eb2ea3e301282fed1f62efc7e258f9f856b06e0f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_065.csv",
+    "size": 529,
+    "sha256": "a9fa293c9fe6225236674635507ffd07f6632911863cca37ecda943166bbe3dd"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_066.csv",
+    "size": 530,
+    "sha256": "89af6816f39908d1f32db2097c73d42dac3f4c11a7eb808a5cad29eb3db189ee"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_067.csv",
+    "size": 528,
+    "sha256": "10590cf96fd6fbb30405e7e9ad36a426300c993bb8e9e120448c9c43bc1a2b90"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_068.csv",
+    "size": 527,
+    "sha256": "c06a5e0c91bf096d20fcbab5d39c58344cab86241f31722d0f1f35d20b660c8b"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_069.csv",
+    "size": 529,
+    "sha256": "98e1b20772253e717325f39cde5aa4fe0cf290516fa30283d5293dee1b7f77e2"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_070.csv",
+    "size": 523,
+    "sha256": "83d05450677a471931a60877c11b8e5ae57c9af9cc9dfe9de62b1f03e0cc4b3c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_071.csv",
+    "size": 522,
+    "sha256": "b0e14cd5a2621845181daca437bf586b52edd9abdb426d1ac434201740ca89b8"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_072.csv",
+    "size": 522,
+    "sha256": "fa90c5845d1207164a15ce9080fd12f972bbce9a656f84ea8f1230cf5fc1dfe7"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_073.csv",
+    "size": 520,
+    "sha256": "804fd1cc178ffbe7f43e2cf4afea8f709c4952576d3519f28a4976ed78fe34ac"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_074.csv",
+    "size": 517,
+    "sha256": "0829b7284d6f260a6d18faba9ca80d7be80ef1dad9cf24de385b994df72c7b87"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_075.csv",
+    "size": 517,
+    "sha256": "05c1241933ba806cecb07cbff6aa4a8b8795117c0a30f7870d6efc56b016836a"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_076.csv",
+    "size": 521,
+    "sha256": "cbbc5dee298ffd82edcbb4321a29a8a07522134281a2572d4fe58c0431f14f5f"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_077.csv",
+    "size": 519,
+    "sha256": "d2969ffb659aaee6bd25405ba434e8e3a711afe2515cb01ef3d3818dba22907c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_078.csv",
+    "size": 515,
+    "sha256": "1ba27a020b7ff35dbd68aa6aebc82c77cf9afac1a458e476180dba981112372d"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_079.csv",
+    "size": 532,
+    "sha256": "2653461921bb076124ad0d87c5117d1866604a316e4e8e73406332b1bbcfe936"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_080.csv",
+    "size": 530,
+    "sha256": "830712ddefb9a16f094541af204e82422292d34596252f09aad75923a71936f3"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_081.csv",
+    "size": 530,
+    "sha256": "7219f7e299fbc984b38555baea6fc601c153d4559c925de9d684346733d655ea"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_082.csv",
+    "size": 527,
+    "sha256": "a381bb024365832ac75317a1648a240600216cce0750e6f9011f65ef4f0aaa50"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_083.csv",
+    "size": 527,
+    "sha256": "6592e8fd8ebd4c5d48d119398a40698c243284463391ea71a9c4c4dbd59d435c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_084.csv",
+    "size": 532,
+    "sha256": "4f93db9e59375e6e8e9ceaa4e9520bc87939a62adcdd8b3f3d5045eeb1e0c04c"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_085.csv",
+    "size": 523,
+    "sha256": "424b5c483537d25328ecaee2c601e3f84b17cc4690df6ba62c67e923b20c63bf"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_086.csv",
+    "size": 530,
+    "sha256": "0bcca77e0ae5289b015272180ef6b1f4cc393fd91f9d93d00f94f813c7a8eb65"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_087.csv",
+    "size": 526,
+    "sha256": "1eb1ccc6da09b2d18e1f26bd617da2a6a24688aa0af1256a2ce4ebe01eb4af9e"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_088.csv",
+    "size": 521,
+    "sha256": "239dfeeacafecb7cc658a8d7b857da1760a2fcf00f6cfc6c0b6fb084e4bbd211"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_089.csv",
+    "size": 521,
+    "sha256": "33e91321240c85bb9c18c0b43cc5d21a08f2ad05ba9048b1d08cf3d14227bdcc"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_090.csv",
+    "size": 525,
+    "sha256": "8419b57e8f9ec4ffaec5377b8d030a9d7a985b4bd285eed6f9ea3e1535aaf830"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_091.csv",
+    "size": 529,
+    "sha256": "92285e181ab19553d421c3263879f729b266a70036635a9351a9d01811359476"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_092.csv",
+    "size": 521,
+    "sha256": "568b920b1eab20f0bc88bd88aef075a905815530b672c03e99e9cf500d6c0634"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_093.csv",
+    "size": 537,
+    "sha256": "e9311225a17dd5120d83a14edb35a29f7b0fa17a2f97fa8b42a2ad210493f00a"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_094.csv",
+    "size": 532,
+    "sha256": "7d1ca963f498dd386efb79c191cc5979c9fb9a60fc64eacb9fad03126c447cad"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_095.csv",
+    "size": 535,
+    "sha256": "78fe7fc08866701a2b08eb2772b870e4d51da2cebe11bf5f9647c8de2a6130e6"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_096.csv",
+    "size": 533,
+    "sha256": "ce02af2c6b6ce2125148158972a74c4ef5a259d2363bd448820d05ac4580c63a"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_097.csv",
+    "size": 535,
+    "sha256": "da3e739ecf6387db3c232633026a1b4de24bad97770f28c8f667a00f6b2c4bb8"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_098.csv",
+    "size": 533,
+    "sha256": "de94e7e35fe2d29620c724ac717d06589abc7ed9eb167df1b035b9f384ab92e9"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/benchmark_099.csv",
+    "size": 534,
+    "sha256": "a69d9e49e299100d9b3e80a51a3e6620b7a2c68fbe9cc6eeb718ff071d2a1861"
+  },
+  {
+    "path": "experiments/results/isolated_benchmarks_lowmem/extended_comparison.csv",
+    "size": 38689,
+    "sha256": "8d7b5e807ce5bb708ee121f6f3165233ed670239d92f9495e1ca8fd621b97713"
+  },
+  {
+    "path": "experiments/results/kingston_durations.csv",
+    "size": 38510,
+    "sha256": "ff855a256f752b7a887f8d4839f49465b4667ae30a02e290e07834d3cd7f68a0"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/all_rule_applications.csv",
+    "size": 203364,
+    "sha256": "80b3e18ce236da0a5a8c55745300f4896dcac17fcfe348005ba668f58144544b"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_000.json",
+    "size": 1587,
+    "sha256": "6b69783d783d7c9aae3212c6d7d0202de1a170fb3249fbc4e7bd850f0323a46c"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_001.json",
+    "size": 811,
+    "sha256": "73904445a9e42aad326f4b72ea382dd5be7cd2abfadff5361ef9270470ec9a0d"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_002.json",
+    "size": 3123,
+    "sha256": "794fdcca0fa43e232b6ee14661c2eababa4e8f307769d062f5f6067a003b4c6a"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_003.json",
+    "size": 1665,
+    "sha256": "f83f90358bdcf932897c07edccda10ec5e652d01bd2635e1598690713348439f"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_004.json",
+    "size": 4659,
+    "sha256": "d4057a7037edb6070c4afa113d1e83847af0ce9213e3b4fcf3dea912ce888caf"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_005.json",
+    "size": 2519,
+    "sha256": "5aab19c18a63f94fbab5f5f7cfe0683458f2a87ca35d5488a374e5703b97dd02"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_006.json",
+    "size": 6195,
+    "sha256": "03c25be3f99595f882c6bc997d59c24e721a34448b22c928a2181c576c0855a4"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_007.json",
+    "size": 3373,
+    "sha256": "419b9ff1afee6db501686babd18c2523dff397cd2f0ff71565841ca7d3c79cab"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_008.json",
+    "size": 1556,
+    "sha256": "3d405e32e728f04afcb51ba0583478189a08bc8266668dc7698a9b2f098553b6"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_009.json",
+    "size": 1497,
+    "sha256": "9864ba3d80c0b3c7930cb8f83b9d29c7271ee4b28598a8b2a58c3c0bd91234b7"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_010.json",
+    "size": 1497,
+    "sha256": "bf7e45a18766f6ab792a8f4b9b78ce7dbfb6bcbee4cae37816eaa6a4f2793305"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_011.json",
+    "size": 1532,
+    "sha256": "80d85391810934ca3fb3ec094e0742787ab359e92542a5c6a3cf1a9c62641717"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_012.json",
+    "size": 2305,
+    "sha256": "f99ebb4b13ee44562b3e5f9fb0e9083081a581f8dbb11ea0712a2c57aea2b03d"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_013.json",
+    "size": 2246,
+    "sha256": "c5a746b3e872a9e13c2df6ab0964f55f679c1bae328fe1a2491423cf244e57c8"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_014.json",
+    "size": 2246,
+    "sha256": "7dd7281e9a07e7c2ef7490cbfdb204351e36c35bda953a2b7b37d00c483c17e4"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_015.json",
+    "size": 2273,
+    "sha256": "d4baf5aeabbc8c42ec7f47e44f3cdf6918f9ab19e45343ebfcd81dd372e35064"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_016.json",
+    "size": 3054,
+    "sha256": "f3b7b92afac24913a36a360950ea219211b743bb10ff69f4ed2b1cad10aac0a7"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_017.json",
+    "size": 2995,
+    "sha256": "3bf9526a6f5030e5547dc7fca375ba02576af7a523a0b4e1d7807fc9c6ef5460"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_018.json",
+    "size": 3000,
+    "sha256": "3a2507f187c1dc930510498a75050a10d54c5e422024fd99816a25a5e40d347d"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_019.json",
+    "size": 3014,
+    "sha256": "f1f4e470903898c2ae9be4344141aa6804cc04d963fc032f2ac78935b495322f"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_020.json",
+    "size": 1539,
+    "sha256": "36e3d7ca9894c91ecacad63cd6644d9507dc28464a2fbd7397e3f520f3ea002b"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_021.json",
+    "size": 2198,
+    "sha256": "8703cd2abe20083d8ad72a769cce59f11a36b374fd8424b788e3aa9eadce1e8b"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_022.json",
+    "size": 2857,
+    "sha256": "71c618e40f3c2fb452b32f90e23cb04e37560960e2c6fd7f14332da495e76019"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_023.json",
+    "size": 3516,
+    "sha256": "4df419a7eb4daae4d3b4727510bf7c7e7a1b18434bf91809c9ef627a7b369d8e"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_024.json",
+    "size": 717,
+    "sha256": "424ae11ddbf8200629ee69ebc88dbbb0d93f984e45330e01b14656739626b107"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_025.json",
+    "size": 2250,
+    "sha256": "cfb9e3171ed0807a8e296bf0c5c63babefd46f5e5413fa3d244de51a4c73b0df"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_026.json",
+    "size": 3679,
+    "sha256": "3c92c162bdb8d3ba858b6fd9277a1ae57f422dfe0d7cdf63bd43f56c9cec4e48"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_027.json",
+    "size": 5212,
+    "sha256": "554a635c75508e6ff05a00b561b11e72bcd79ef3b89143467ec8dff2e110fc6e"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_028.json",
+    "size": 6641,
+    "sha256": "69c89b28068b3be27831e16fa16e4230b66bc013e2bec51638ca59e2478c6177"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_029.json",
+    "size": 8176,
+    "sha256": "ff437fa819cc659978ac6b2315e0dd7b822984e9596b0a276b96adef46ce960c"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_030.json",
+    "size": 2275,
+    "sha256": "17ab5ca41bde1c60a43180cfd0d73f18dad540a302620fa2cd0a3dbe0d8bdd3d"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_031.json",
+    "size": 872,
+    "sha256": "94bc0a8c1bae7cb8c9e82f53657080b4962b468c7ca97554a2142b141be00890"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_032.json",
+    "size": 814,
+    "sha256": "748f779cc778cb5748a9f530cb0dfae0b20e5d5cf29f4b4586c46bebd1e896b8"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_033.json",
+    "size": 55,
+    "sha256": "25bd43409653cc719123dcfafbe6ac66e08a1e78caf0dbc784c9f03ae3f9ee92"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_034.json",
+    "size": 690,
+    "sha256": "c5e85beabd560cdb91634487ce36b49a84293960e137794bd3b449733e894300"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_035.json",
+    "size": 55,
+    "sha256": "511571d20b9a3bfc0b0f00089187a660c426cf2b6e09a432c5ccb50733820b27"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_036.json",
+    "size": 2042,
+    "sha256": "fa8fa08e3348ae1983099e0c643863e66218f2e94112efd4f452ffccbfed4054"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_037.json",
+    "size": 5256,
+    "sha256": "9ccd283fc2998adef4e85f6e88c0686f5430e0bb73e091b03725d42944ad6661"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_038.json",
+    "size": 55,
+    "sha256": "7cbcfec5b9a6ba50ffb6c47f1c768d7ff3d3232b58fe04b6fbc0f0ef832b26a6"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_039.json",
+    "size": 4559,
+    "sha256": "19bef66c8052b9f83665bacbfcd45dc78f60bbc82748ca3702fe414d2839b4d2"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_040.json",
+    "size": 1590,
+    "sha256": "092d735c7a6935bf7bb37ffcc23ea9a12528d8a39f64c1a31d8b682274909786"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_041.json",
+    "size": 55,
+    "sha256": "0bbd0c8311a38e69c8c77916b8d25ba634097f009dcff7fb9c8e8aa0a8c0de9f"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_042.json",
+    "size": 2634,
+    "sha256": "b74bafe705e7ba90ab448b3830c14306510e7b0934947888ea54f906d71a1f5a"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_043.json",
+    "size": 2771,
+    "sha256": "fee930ce76df1a0d2a06d7c5aab7b49c481786dbb69920a0a9c58249ad4225d4"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_044.json",
+    "size": 876,
+    "sha256": "9320036e358203a9eb139f53d91db31af481c1cc41359624cf087819dbc6f214"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_045.json",
+    "size": 872,
+    "sha256": "0b9a8789a679c647f2ba5c2e8ed84e3b409aa7961f110f25824ae227a9eb8963"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_046.json",
+    "size": 1554,
+    "sha256": "03f65e5c8c877a1f52ed88055bf7f3f45db581de7aab2f4c1592581cd8897f5e"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_047.json",
+    "size": 784,
+    "sha256": "6b06fab91d942a943017c6a7df0dd728d9b23cf070842aef998aec279d939ee5"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_048.json",
+    "size": 1296,
+    "sha256": "32caed04a6f4e57861a7c2c61f27e5b07d7e81f0e9128685baa4c4313336b20c"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_049.json",
+    "size": 55,
+    "sha256": "21d04095db15bec6b2cbb4440287ce14ecb01a1e74abf03713b804f3f809aa1c"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_050.json",
+    "size": 2147,
+    "sha256": "3d2b2af3185aabf6f589bdf76247ca30e6cf22375dfdfe4959cb66913bd94890"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_051.json",
+    "size": 4698,
+    "sha256": "487acfb4c26b9683995926489d08db3320648c48ca6f044807ee6b83e08c94b2"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_052.json",
+    "size": 1557,
+    "sha256": "228f2e5bb3806433fa3f0a84ccd27c1c2d7500757141265eb2c436a8deebc8b3"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_053.json",
+    "size": 4476,
+    "sha256": "bac9825e9b682cd27318fbc0809deaccaa7d042aaadf145410cc15b4415ba244"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_054.json",
+    "size": 3224,
+    "sha256": "1de3c331023681fe42bf7710107a1ce7d617820515a71c4c2bb8b3f4343f06da"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_055.json",
+    "size": 2682,
+    "sha256": "dab8ad51f7dde134aaf3f62fb03e35b56056d2e149dbddab7ab0e3ab5f6ea505"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_056.json",
+    "size": 690,
+    "sha256": "b43c7e34da72f936208965908dda95dd66866e80b6d17dd9fe16ff9c98a24cbc"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_057.json",
+    "size": 2111,
+    "sha256": "eac436589ac461b27b4c84f0c7709897b11bfe90b028425b58d3a0089a833b3a"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_058.json",
+    "size": 725,
+    "sha256": "92b5b915f093d9e8dc4316fabf10cd387468a50c92cfedd412f70af35025ec0f"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_059.json",
+    "size": 872,
+    "sha256": "0d93eb3bca03b126f6b280653f45bc2a764fffb474ace23372b13d5a5972c17a"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_060.json",
+    "size": 2164,
+    "sha256": "9897dec09ce78f2736fdf9428a169970b1938ac05bb62b2d95c65b39073ccc79"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_061.json",
+    "size": 55,
+    "sha256": "967f816d8cb0e4ffe1e6d3d5df0e0faa802835b2c92afacf579d1aac273dc6c3"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_062.json",
+    "size": 1462,
+    "sha256": "2017865341678288995f7fdcd2d88412a861d300df50561c898e4e733c019131"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_063.json",
+    "size": 55,
+    "sha256": "f7929e673a59091337c6c49f345fb45005a9cc2cd283d3520cf2181c7ee99b2a"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_064.json",
+    "size": 2147,
+    "sha256": "f755d48cd4a23b5910465bee1d0cb311793b39804faf517c9a860ab0f1b4e286"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_065.json",
+    "size": 2185,
+    "sha256": "562e6cbdbaf08a9d7106e0bc435b6c0fd27944a5af7f911867c9213f5d9897cc"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_066.json",
+    "size": 840,
+    "sha256": "2fabbeb8026837856aa9b18f5d1e9ac0047827369cdbdabd96ec4b166c002cc5"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_067.json",
+    "size": 4208,
+    "sha256": "539c12d86e94f4b152b3d92767d01f2fee8ee10f270fe0e030fb94f3dfc5a656"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_068.json",
+    "size": 3919,
+    "sha256": "a552bf2cf85f2e2c3e6b2f404d07561da1a8489ffdb018919f3401669e9aa814"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_069.json",
+    "size": 2232,
+    "sha256": "35cfd53ab386c2cdd7ad9659147e90cc5ab9ae55048757470813387341572c16"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_070.json",
+    "size": 1362,
+    "sha256": "ae1ebb6ff672acae5aa43a76f7e16e7194fff906a39351eed6de2ce6a0c3e528"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_071.json",
+    "size": 2762,
+    "sha256": "afddd54a4ab9b25bad337382c6e8e8377c3a8530f744b271d047a5d136397634"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_072.json",
+    "size": 2299,
+    "sha256": "be4ea25fbf6b02c186d062ff1fcfcbede3902f08e992b5044a1c627a17c54b51"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_073.json",
+    "size": 872,
+    "sha256": "447468ec9224204c120721ef7995f00fe18295313e1851e3d145f900b8f25187"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_074.json",
+    "size": 1465,
+    "sha256": "ba260f4264db1ab879017709227a3c946b667b213f95ea4f53421670af8fa0dd"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_075.json",
+    "size": 55,
+    "sha256": "e324bb710637b59399efc30f0a0a734fa87ad59d40931381ac44ce6590c1f892"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_076.json",
+    "size": 690,
+    "sha256": "b924d29c8219d45f01c80eca6a5b7e6ad4029c0b66abbaf505c188aa070c17d7"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_077.json",
+    "size": 55,
+    "sha256": "0efb100ac44617eb14883f8ff05d68d46ed435b63916be94028ad3cd2d7961b7"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_078.json",
+    "size": 4266,
+    "sha256": "7c643b15334ff005ae37d15bc983b983ead8f63ce80661632fcffa4b60d0f0e4"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_079.json",
+    "size": 2344,
+    "sha256": "52d5fc45a96bf1b5fe728ed686899b1ed217a63368ca00100d5832bf511e597e"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_080.json",
+    "size": 840,
+    "sha256": "73d0c94e0dfa09fe167d3f83cc236083f6859a7f437cfad1a81bf22e4469104d"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_081.json",
+    "size": 3575,
+    "sha256": "cf2bd3ebd2dc4f426788ccfad2db86f4fbc7bc3ebebaf0f60df27ee0d4cb7e3c"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_082.json",
+    "size": 2351,
+    "sha256": "9f05f391b2962b6a4ab79b871775b6f5ca9c6f280b250c8b056b819504e6ad89"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_083.json",
+    "size": 664,
+    "sha256": "87108bd3f3dfc52e1785a86e82dd8fc40964e1c5ea806912851e2cf1c95a8043"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_084.json",
+    "size": 1362,
+    "sha256": "20eaeda27218eefe45daee9a922f68da01050a7bafc5c280760ead2c674407db"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_085.json",
+    "size": 1416,
+    "sha256": "741c270d5d283eef72e23ec4c78ada331c8c62493c6c97c7ce1a7fddf8118fe6"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_086.json",
+    "size": 1567,
+    "sha256": "e7008b2469406c6c8d164caf8118e1b4c500f197cc653f023fd4a4caad5ab989"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_087.json",
+    "size": 872,
+    "sha256": "79b85e33586bf38191125c26f569c1c5b72a494be1b1d483128fbffcef63887f"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_088.json",
+    "size": 2180,
+    "sha256": "e1552d8b3a7c1481954bd65899adcf909b23a4f0a11c04fa4d08359432f8e5ef"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_089.json",
+    "size": 55,
+    "sha256": "6deba2c066d8e5cab01d941914605488fe71c6e0773e17b696ac0ceda4afa3f9"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_090.json",
+    "size": 1322,
+    "sha256": "91ce994918f4c5509ad2743814d65200fd838131d50e5f5ee59951e4ce10e761"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_091.json",
+    "size": 55,
+    "sha256": "06b9713ac15c188cabf3e00364e5e07e903af82dba7d842ca4828df6c9cf29de"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_092.json",
+    "size": 5027,
+    "sha256": "1303b6ca8c678dde7cb3e8d3cf308b341a023b1f00a11c63941db371226174dd"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_093.json",
+    "size": 3149,
+    "sha256": "528aa8fa219fa31b00e631cbc749a8641a64a19687fa8d98c64e8ba52722db94"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_094.json",
+    "size": 840,
+    "sha256": "2a75dd26b00c7e987db3c33335d3d1b0f178e67d81b1d54b2b6cb4a3d747e34f"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_095.json",
+    "size": 4347,
+    "sha256": "4e3913ad6b1626d21b071314894623c454b08243bb60f4eb892ca6f12fb8c375"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_096.json",
+    "size": 3012,
+    "sha256": "3e8d65893035765bfae7baf2bd0645d6c54929bbd654df22befa55f7d2a11790"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_097.json",
+    "size": 1314,
+    "sha256": "625189363e32d79a022c44a64d39e9fa92e170b6bc1023996479de7b1b8a5f50"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_098.json",
+    "size": 2283,
+    "sha256": "9347139c32021a9dbda10f4a9b485bde8052594c243afd19418d34cc7883d243"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston/benchmark_099.json",
+    "size": 2762,
+    "sha256": "7cfcbd68a5f8d425551fe8c4f6cf5ce30c6d5c5dc62c48f39febe5bb644e5921"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_kingston_families.png",
+    "size": 200569,
+    "sha256": "403adb0aedb8889d7562a84792c543ed4cadb73e2f91187ac4820e614e764667"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_000.json",
+    "size": 1583,
+    "sha256": "2864389648080238c91363c762c124efcf74a192ea1c4c21b01c5613644d3c0b"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_001.json",
+    "size": 809,
+    "sha256": "0eff12a2b88999954b256b8ebc9c3a8422a0b57a7711969d10ed87dbc5655d23"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_002.json",
+    "size": 3115,
+    "sha256": "833ee2e8c74e5b553aeea6cc2362f16edb862808b1a3272baa6e957c145731ad"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_003.json",
+    "size": 1661,
+    "sha256": "3f5c4598ff00c85c82ca62008672b91b5fbc9f379971b9c40df0a4976ac763ff"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_004.json",
+    "size": 4647,
+    "sha256": "0b647b48f0fdb11bead4cf76e07bbed2187d185f6bfdbd8351de24ad561dfacc"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_005.json",
+    "size": 2513,
+    "sha256": "74c74bf7f667b1e732bdea817447664ef497caf3255a4ccd43120769d3f9cbb4"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_006.json",
+    "size": 6179,
+    "sha256": "35362ee50224a1fd930b035a01006a817505cd7e313e062065cd2e0f00663031"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_007.json",
+    "size": 3365,
+    "sha256": "72550edef518eeecb86813df3a1ae3916de44a0ef281d3ab97a2f29eeefc560a"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_008.json",
+    "size": 1552,
+    "sha256": "6e8f1831bca92e3992b66419a39efc678036ccb98de491629c59bef3b7b06098"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_009.json",
+    "size": 1493,
+    "sha256": "2599964c55231e5b37ff0a58eeb9413bd3a6aaecf56ad2bc935f0ecaa4d47472"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_010.json",
+    "size": 1493,
+    "sha256": "23b213de6d9df36bdffb582dc821fb19b782f3b74f9d791a554f7d3e08395e4d"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_011.json",
+    "size": 1528,
+    "sha256": "47898eb8d76bce430b50b96995b57f81f4721941fc0e2d09a82e5bd40887f7a5"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_012.json",
+    "size": 2299,
+    "sha256": "539c0d83f7e26c3441f7d8535cacd8d74032c7156c9e0f37dfb7ec0ae5ccfc7a"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_013.json",
+    "size": 2240,
+    "sha256": "083dd05adf8c3f6beec4f65d033505fdbae62229f4c091000e91670eebdb4bdf"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_014.json",
+    "size": 2240,
+    "sha256": "0a9007d175e1e84357740919b59cdf77374a35a06f23384913391a14c7556090"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_015.json",
+    "size": 2267,
+    "sha256": "7a447d3fbefcc769e3844f9c17c1bfae26abab412d931fdd0a3e32d678378a80"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_016.json",
+    "size": 3046,
+    "sha256": "2e1d1642311c30c92b02d8060d1a65710348c2d7d8acac02568871832a02c0db"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_017.json",
+    "size": 2987,
+    "sha256": "034e8bfe9a29397c8a7bdc86d327da43f823bf9249ad119f79918b36e9a8cd09"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_018.json",
+    "size": 2992,
+    "sha256": "b6ef66c749c7cdb893e1c1c66c0d1fdab66d5fa47e62d7b470fe5fa16df93d21"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_019.json",
+    "size": 3006,
+    "sha256": "fe2a6b7cc5cdc23647a08ea0ce5cce6f7d2b3fe912b1b81a8733b53926ecd295"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_020.json",
+    "size": 1535,
+    "sha256": "2c62113829516611eb3927214fc5ee82c37da8eec00a919d32a58c0fdb0c3fc1"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_021.json",
+    "size": 2192,
+    "sha256": "0ea4910be6d7b2e46c4f4af7a7c0d3fc408ebb92cf3c5d22becadd086ba56bc2"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_022.json",
+    "size": 2849,
+    "sha256": "fc515d2557d0b0f52564eaf01818366a62e71a4a3a6263f0b74cd6a8f7aacc72"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_023.json",
+    "size": 3506,
+    "sha256": "070deefdb016552b88732099fe62cc81ad63fd2ac80071d9b7392627dd10a85b"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_024.json",
+    "size": 715,
+    "sha256": "fa84e9ae1e9fddff5b11b149aa4e34faeb1f50412b8dd68247b1f5a1ada98e8e"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_025.json",
+    "size": 2244,
+    "sha256": "ebb9fcbfd6089dd15c62ce2448566b0af60b79bc1ceea98c464ec6bc47de4220"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_026.json",
+    "size": 3669,
+    "sha256": "a3d279f1f7d88ff9313566caf554afdb6d830cc554a7c87b6a420b2211ec5f8d"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_027.json",
+    "size": 5198,
+    "sha256": "f759cc4ceaae4364e1702a05b30f64ae802bca8bfa1ab8ded3995d4f9fcfec1e"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_028.json",
+    "size": 6623,
+    "sha256": "a5db5c57eb5a5483b037951ead98d5a6c7d0ac1ee76f981120cd3e7ec32a5f15"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_029.json",
+    "size": 8154,
+    "sha256": "5ced16380cd38882f45ec8b89dde8c19e046c61beab5ee418aefc71b28a1b64c"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_030.json",
+    "size": 2269,
+    "sha256": "0337b363934f9d4aa8bc66c379439f8be93a00a2f711999cadf70db0a1b55ed3"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_031.json",
+    "size": 870,
+    "sha256": "b48ef4c6e074008fbbae31078b9d24077d67ff94057a117b27072264957c9345"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_032.json",
+    "size": 812,
+    "sha256": "f3237510775e3986192a851e8b1c90b1484c27c98feda49de3ea4375a1177504"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_033.json",
+    "size": 55,
+    "sha256": "25bd43409653cc719123dcfafbe6ac66e08a1e78caf0dbc784c9f03ae3f9ee92"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_034.json",
+    "size": 688,
+    "sha256": "c98f34219144bdab4f7a166db8ce58dae29bc7f0675c9b0228bb208ff952131a"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_035.json",
+    "size": 55,
+    "sha256": "511571d20b9a3bfc0b0f00089187a660c426cf2b6e09a432c5ccb50733820b27"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_036.json",
+    "size": 2036,
+    "sha256": "0c7e8dbcf46f0a8ba10c31641adeb25843255a40cd6ac980306ac9a43739554f"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_037.json",
+    "size": 5242,
+    "sha256": "28e26e394d602faa06cf20f829ce7406b093b7c756bf0f45fc9163e5bcf180f7"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_038.json",
+    "size": 55,
+    "sha256": "7cbcfec5b9a6ba50ffb6c47f1c768d7ff3d3232b58fe04b6fbc0f0ef832b26a6"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_039.json",
+    "size": 5205,
+    "sha256": "f141fb542ab67be95330e54a267162b8538e135d3f4c00c8955acfad61795682"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_040.json",
+    "size": 1586,
+    "sha256": "cf3a87049b9a525fd81f8aeb95ad05bc1fb59ff9f5271f50f1b665beaa8aa653"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_041.json",
+    "size": 55,
+    "sha256": "0bbd0c8311a38e69c8c77916b8d25ba634097f009dcff7fb9c8e8aa0a8c0de9f"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_042.json",
+    "size": 1967,
+    "sha256": "0911c40da9c6222e4b7b90976dc47096a727dc5fa1f3f403b6fbba675ff98bed"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_043.json",
+    "size": 2763,
+    "sha256": "207c66cedb1ebc46776716243242e6bedece04a1963cb0c2a33b9ae42168a5b7"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_044.json",
+    "size": 874,
+    "sha256": "d75cf759570b381c9e157ad78790d9d7d75be54b70991a67d25a8dcc1ee92d60"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_045.json",
+    "size": 870,
+    "sha256": "52dd5b7710c8c8388c8db9e7fdcd89fe0d2540e8f2ed9844943769f250559f1c"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_046.json",
+    "size": 1550,
+    "sha256": "5ffadf6f343d0c0e94ad1aff1d16ac447846b6267f27d8ef7c7f9d828639f76e"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_047.json",
+    "size": 782,
+    "sha256": "f576d4c5971bc8d1ea08d163e3ceb6cd2f390257bc7b7810b6431d007e79d5bb"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_048.json",
+    "size": 1292,
+    "sha256": "fff38ad64ba67970f3f8fe80d1d571d0772ed0a4bf53ce2df8464907026098ee"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_049.json",
+    "size": 55,
+    "sha256": "21d04095db15bec6b2cbb4440287ce14ecb01a1e74abf03713b804f3f809aa1c"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_050.json",
+    "size": 2318,
+    "sha256": "bc4167f8e71fb33b83bbbadf5d8b543ed94ec0b4aa151f8ddd1b8ebf042fe909"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_051.json",
+    "size": 5323,
+    "sha256": "00c764fdb1cc51925eff1ad2c5d1cc098a3ba87e2b4a36854c23b1306f9c5662"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_052.json",
+    "size": 1553,
+    "sha256": "d8009b5eef8b7da1d60fd8a0a7e33967b09d61ebcddca40a81f1ed2a501bab93"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_053.json",
+    "size": 5063,
+    "sha256": "cd7131836ad2066245c3e388c055ff4d14023fa068200547f3b9dd47a98fe8f8"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_054.json",
+    "size": 3216,
+    "sha256": "bdd0f719b52b340328abe4d04395ce4c1cf83dc530114732f8fe4afaa814d041"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_055.json",
+    "size": 2674,
+    "sha256": "abfd1e50b16dbee7df5a6a905abe4e2af9668cecdb2730b5def9db6b95a98ab9"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_056.json",
+    "size": 688,
+    "sha256": "d733ef047e2623d8d3f252e6133860f873e9f94211536d170be03a7f070eb82e"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_057.json",
+    "size": 4375,
+    "sha256": "8adf0b49ae1e8596142c8a1d5f80e2267faf48c05b95236630a6cb7c18682fb0"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_058.json",
+    "size": 723,
+    "sha256": "a19d892e29270f158a81596601de0ea47b27772da4b11312c6538676c7ff99b5"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_059.json",
+    "size": 870,
+    "sha256": "dbf3b19f18cfcf9c5a700e62203015ad43e298ebe7d80fe378c5fea6ef825453"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_060.json",
+    "size": 2158,
+    "sha256": "e46a5d14ad0bc7a72d0b68d9f6845496fa9289655ecf6c792582ff613155302c"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_061.json",
+    "size": 1409,
+    "sha256": "a46cf12dde49f429c1b907f790535a5989012ac3810202aef0e7b9ccd16babd3"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_062.json",
+    "size": 1458,
+    "sha256": "7ad49441a453b8ca93dfbd69fc93c87baf6ca5539cf0506079ce9296b4258bf3"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_063.json",
+    "size": 55,
+    "sha256": "f7929e673a59091337c6c49f345fb45005a9cc2cd283d3520cf2181c7ee99b2a"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_064.json",
+    "size": 2141,
+    "sha256": "bd0785bafe1738ee059677a9142c67155af83560c917411d18c2e9aca47342a0"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_065.json",
+    "size": 2179,
+    "sha256": "dfe9a8d0f6cacf902f509ae7a80ed9cc7fc794ea8f850fd79aa3d294db770269"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_066.json",
+    "size": 838,
+    "sha256": "29d017a2deaa9dc8d2643844b456e547e980aafead39f614ebd64ce4db096ab6"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_067.json",
+    "size": 4196,
+    "sha256": "84349a1270ac73132baeafa3ca94d52461ff093f1b83eea9442c46e789fbf358"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_068.json",
+    "size": 4578,
+    "sha256": "57d62622cde0d1368a35e796035b86d33f46e16b53df9bb9b90a72d7ae729223"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_069.json",
+    "size": 2226,
+    "sha256": "7f6fca7e6f004978e1d53e6c5f35ea7445ea034e1e18886a484a71ce3f110661"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_070.json",
+    "size": 1358,
+    "sha256": "a45ca726a5a94b57fa697efb9ec6a7cb52238b92bfeb2a2bfbed6b87fedb7fca"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_071.json",
+    "size": 3382,
+    "sha256": "9517fdf2945cd68a5232e28ead1fd8fbbd4dc00fbcfc084aaa7c5cf881fdd181"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_072.json",
+    "size": 2293,
+    "sha256": "4eeaff43a6764ed5a80f393055512d88b2297bd9d293d5ae31a393b089a187ee"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_073.json",
+    "size": 1636,
+    "sha256": "ee753d4bbd7610baf9fb9b0ded1cc0b85f80e700e10c6c0ceb40062422926dc6"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_074.json",
+    "size": 1461,
+    "sha256": "ddb2d91bd4996ed26e44e1bca7bf0e479c62a68744300991a4d95a54dcc5c475"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_075.json",
+    "size": 55,
+    "sha256": "e324bb710637b59399efc30f0a0a734fa87ad59d40931381ac44ce6590c1f892"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_076.json",
+    "size": 688,
+    "sha256": "00e2f591a5bb28404a85f66f23b231f2dd7568d69992a1eb439aec6a81356675"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_077.json",
+    "size": 55,
+    "sha256": "0efb100ac44617eb14883f8ff05d68d46ed435b63916be94028ad3cd2d7961b7"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_078.json",
+    "size": 4866,
+    "sha256": "b2e5c90517127d79793c0a9e57028dc46b9a13c5ed2ff1ff8850a1e4cfa42da0"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_079.json",
+    "size": 2338,
+    "sha256": "aa7ea2a6aa5b94dfdfbdcf4e035505df7eb3e878a1bd30825becae2ebeb13c74"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_080.json",
+    "size": 1604,
+    "sha256": "3afe65fc7bfcc2741479a1254a7b4621004b2b6b036a03168d452e11735c5935"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_081.json",
+    "size": 3565,
+    "sha256": "3ec68df73326ee02d06d6a9960a10d2e6d9c8fa7a1603b187f790a15a102c5f1"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_082.json",
+    "size": 2345,
+    "sha256": "a3a488962291870e0523ce49a9184522b9047e47ddeb41e9f799f26f23b6e8d7"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_083.json",
+    "size": 662,
+    "sha256": "fee765fc6da8cc09b2bb403259f3793d106d0073f51387de3f715972615e37ad"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_084.json",
+    "size": 1358,
+    "sha256": "1106897a2596233e564fdeae4c3828c003e11d9e51b6180eabc0558c2bc489eb"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_085.json",
+    "size": 2214,
+    "sha256": "16d743059d32f5fe621f730020ebb408be33fbbbb9c9c4538e6144741e569028"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_086.json",
+    "size": 1563,
+    "sha256": "0f3e1170af9c526363e6c6ab751e174a4df05a4f7de6556a01b545bb08d75003"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_087.json",
+    "size": 1558,
+    "sha256": "ea550f29a2522ae11e054502aa431734411c593a270310432172cc62c0586693"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_088.json",
+    "size": 2174,
+    "sha256": "c0174d8bf366841746c877730e40a7caae3a526551bffd06773f984e5ac74a3c"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_089.json",
+    "size": 688,
+    "sha256": "c77bf36e129aaad5e615880080e36e241a1fd2fbb817e79d1b89eb469e91524f"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_090.json",
+    "size": 1318,
+    "sha256": "27d06262cab0df0222499529d7e467fc4bdd29aae2eb645d546aea6a01202760"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_091.json",
+    "size": 55,
+    "sha256": "06b9713ac15c188cabf3e00364e5e07e903af82dba7d842ca4828df6c9cf29de"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_092.json",
+    "size": 5013,
+    "sha256": "beeeb13e5f52b1d9ee3f3cb3407cde20639b4e276a0d0983073223bed5a76a1e"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_093.json",
+    "size": 3141,
+    "sha256": "bb9aa7211dfcdeeb2156e0e4629d78e80df984965ef7f4e5df773f8bcff6e76f"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_094.json",
+    "size": 838,
+    "sha256": "136fb28b1e5accf907e652ff20f1482cef8fabb56257a032f7c0b08d2fce75a8"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_095.json",
+    "size": 4335,
+    "sha256": "76ac1337020ad9ff8dd9162d512913e757ecfef02517ee05520f80a5f2f9d7df"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_096.json",
+    "size": 3639,
+    "sha256": "83d6f5b0aa73e65112f3074179d7d39b8b2bbc726446cb939676d02602ed4ba3"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_097.json",
+    "size": 1310,
+    "sha256": "40bd18f1cc0dce5096446d9e57b596cfd0b1e911fcf1073546438f57d90f6064"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_098.json",
+    "size": 2277,
+    "sha256": "e40520789faff719464cdfe94fb3ce6718856e3cecb7f89f3a8a81280418baf4"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight/benchmark_099.json",
+    "size": 3403,
+    "sha256": "0a9a8ee92df715929440096e6e5bc059ca5796ba1dba22cc8c3f7cdaafcb4f14"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/ecc_weight_families.png",
+    "size": 200239,
+    "sha256": "fc7667cb531487df1a18536946a0625359c78179c515155a833fa7e1326b89fb"
+  },
+  {
+    "path": "experiments/results/kingston_recovered_logs/family_summary.csv",
+    "size": 3008,
+    "sha256": "81690e5dac82341a2462ed9af2da0d1947b38b4c630fc62c021f6847ac84729f"
+  },
+  {
+    "path": "experiments/rules/copy_aware/ecc_groups.json",
+    "size": 17261325,
+    "sha256": "fac544cbdc58b64790bcd2042a33f3f81e91446d5a69089b0907a606e36a9434"
+  },
+  {
+    "path": "experiments/rules/copy_aware/ecc_kingston_rules.json",
+    "size": 54914757,
+    "sha256": "d9067a52aaea745e07e36d19090f937497828ff60cd88cc3317fd078f1dd804a"
+  },
+  {
+    "path": "experiments/rules/copy_aware/ecc_weight_rules.json",
+    "size": 57899729,
+    "sha256": "0adf779efc19fde26758ecae2ae480ca16842f2e3bf3b93cf712d12ada42ad27"
+  },
+  {
+    "path": "experiments/rules/copy_aware/recovery_manifest.json",
+    "size": 99,
+    "sha256": "533c5ca2fb2b3ed4e7a859e9ae1b34f682fa28447feb4e8732bcd3a3176bfbca"
+  },
+  {
+    "path": "experiments/rules/copy_aware/rules_minimal.json",
+    "size": 14780539,
+    "sha256": "d6b999f8a250b66e31b76bccecc8156f97c3a5961f3190077c64e4d7af75d3be"
+  },
+  {
+    "path": "experiments/rules/ecc_groups.json",
+    "size": 7412132,
+    "sha256": "a3a50cfc08117f7d254ea8700f7dfd886e2ee6f1c867507afab52b7ef0b0f2f0"
+  },
+  {
+    "path": "experiments/rules/ecc_runtime_rules.json",
+    "size": 17624800,
+    "sha256": "65a7ffa368063c1b2fd01be79c6e4cec4007c84d41c8fb9b3e8c8f1c100f4384"
+  },
+  {
+    "path": "experiments/rules/rules.json",
+    "size": 66394783,
+    "sha256": "51900944cff90343033a1a5a6b4f73cff005c7405e01bd21ee731dad81ec01d3"
+  },
+  {
+    "path": "experiments/rules/rules_minimal.json",
+    "size": 6254244,
+    "sha256": "076c5ff4397b417362b71ad0c50704d074ac8614ceecabd02806c84157c38582"
+  },
+  {
+    "path": "experiments/rules/rules_size3.json",
+    "size": 1197415,
+    "sha256": "75a7977e599833d22662c460e7421a965e0475e4674743202b7a26439f0c135b"
+  },
+  {
+    "path": "experiments/rules/rules_size3_stats.json",
+    "size": 9830,
+    "sha256": "bc2247ca17c4db95aac237abe1c8015167bd37f35e4534b0f5f1e8ad49e2622a"
+  },
+  {
+    "path": "experiments/rules/rules_stats.json",
+    "size": 17497,
+    "sha256": "f49411fb9be554042b138f7b72ff9441b68316671d46b6f9698a9bdb2eb0d2a4"
+  },
+  {
+    "path": "experiments/rules_fired.csv",
+    "size": 1525,
+    "sha256": "b78100b3a4673bda216ac646660704c4aa16e802e70193574fb7b3ec4ff6513b"
+  },
+  {
+    "path": "experiments/rules_fired.py",
+    "size": 3261,
+    "sha256": "c71d9a10a9c7597202b4dd9627a6553e96955af3cf8e43fa5999c0e31c780ade"
+  },
+  {
+    "path": "peek_qiskit.py",
+    "size": 1515,
+    "sha256": "e479974d97634b541588624eab7d1215a2147bae53dfde4ba98878b29885a387"
+  },
+  {
+    "path": "pytest.ini",
+    "size": 42,
+    "sha256": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003"
+  },
+  {
+    "path": "qiskit_gaps/README.md",
+    "size": 5022,
+    "sha256": "b6eec55dfd9989b64254b4ed02063529fbeaeea6fc15234c18bb2bfcb1480806"
+  },
+  {
+    "path": "qiskit_gaps/aer_check.py",
+    "size": 3857,
+    "sha256": "4fce3894b0f5091a344e8a23825d80305a5f3dd004ac33ea16bd8a095551bbd3"
+  },
+  {
+    "path": "qiskit_gaps/aer_check_enum.log",
+    "size": 4237,
+    "sha256": "c34e4ea0b90fb8fd24276db6ceffdd74a39274a013b73611c3f17719396f3f02"
+  },
+  {
+    "path": "qiskit_gaps/aer_check_enum.py",
+    "size": 5143,
+    "sha256": "bd308762f6b0375fb347b527997d5ca3ea0362b4104dfc6afc84a3203cd92ade"
+  },
+  {
+    "path": "qiskit_gaps/aer_readout_bug.py",
+    "size": 2125,
+    "sha256": "ae9dd86419fc26cd3434783f8068626db79ab064169a46ed444b3bc2a846cf20"
+  },
+  {
+    "path": "qiskit_gaps/aer_readout_bug.txt",
+    "size": 1360,
+    "sha256": "641df40a589ddbc73f4feb036e6a6689b6593f01159eb728cc7e28094ad64f6a"
+  },
+  {
+    "path": "qiskit_gaps/battery.py",
+    "size": 6710,
+    "sha256": "9baa4b38f08f02f0346014c158247d4d8e48ee0767872d0a060052c26c7c54f4"
+  },
+  {
+    "path": "qiskit_gaps/battery2.py",
+    "size": 8415,
+    "sha256": "190c2cd822fa2d79f81c6927d8ef7155d978c06a75ffc7bd5b3c88a023b3cc08"
+  },
+  {
+    "path": "qiskit_gaps/bench_results.csv",
+    "size": 2485,
+    "sha256": "473e64811c1676493e769083135df1769bd896d5b2f9773b3c29715599e7d428"
+  },
+  {
+    "path": "qiskit_gaps/bench_run.log",
+    "size": 4879,
+    "sha256": "b41546511cba997c326d7db158e7b23a6c3f6d9d33a741a932a9ed793d394719"
+  },
+  {
+    "path": "qiskit_gaps/bench_run.py",
+    "size": 12324,
+    "sha256": "66b088a613961072bc9aca43952da9efcc040d918b1670ece90edcb480fec7aa"
+  },
+  {
+    "path": "qiskit_gaps/bench_run.txt",
+    "size": 6664,
+    "sha256": "3c06570c658b9c264be5b0f80c7baa13fefdeb783a2680834dd3cb37a92f8042"
+  },
+  {
+    "path": "qiskit_gaps/benchmarks.py",
+    "size": 6155,
+    "sha256": "2ce0f677302a27dd00186b94a09b9d9fa4ac9bd02483e3211977e5374c00a7ca"
+  },
+  {
+    "path": "qiskit_gaps/dynopt.py",
+    "size": 26069,
+    "sha256": "0cf3f2274ff22cc558d1984f42b488a550e2700b661ec62e76f7b52220c2d36a"
+  },
+  {
+    "path": "qiskit_gaps/dynsim.py",
+    "size": 5433,
+    "sha256": "4e2074f8176d3d14949396ab866090062f08c2b2cbc92c024b46c854b356e508"
+  },
+  {
+    "path": "qiskit_gaps/dynsim2.py",
+    "size": 11277,
+    "sha256": "436dc4415ccd8dcdd9591047808b26e7acefa532d0ea3d16c890a0978ba38747"
+  },
+  {
+    "path": "qiskit_gaps/enum_n2_m1_k3.csv",
+    "size": 61882,
+    "sha256": "5945eafca41110c0964811f7b2b34d94cd8bb798dbd2bc107389ac2312dfa6a1"
+  },
+  {
+    "path": "qiskit_gaps/enum_n2_m2_k4.csv",
+    "size": 449007,
+    "sha256": "228fd8e0b2d18e19287d5fed504f25404b2b0998cbf1703822fd2c663fc73561"
+  },
+  {
+    "path": "qiskit_gaps/enum_n2_m2_k4.log",
+    "size": 844,
+    "sha256": "7580ab6c73fd81f7fc688e8272dd98c5086001131e45f4dbd2699da93d506109"
+  },
+  {
+    "path": "qiskit_gaps/enum_n3_m2_k3.csv",
+    "size": 82557,
+    "sha256": "50f8b5a5388a6a39ed336e69d071ec4e7739349446e44cb6ec1794bbc2b5e1e8"
+  },
+  {
+    "path": "qiskit_gaps/enum_n3_m2_k3.log",
+    "size": 616,
+    "sha256": "0494a4ea7889de9ea41eb8ece4e71def719d54598aaec76ee7f94d08cf4aeb2f"
+  },
+  {
+    "path": "qiskit_gaps/enumerate_all.py",
+    "size": 9981,
+    "sha256": "c3814508b21fff5bb1cd12c9c487d8c38bb945eb93f73959214ad4be47528be4"
+  },
+  {
+    "path": "qiskit_gaps/qiskit_own_passes.py",
+    "size": 2054,
+    "sha256": "389a30bebc7da224d7396ccec79c7a2c8b3c9083b12e0412b80d4761a181e62c"
+  },
+  {
+    "path": "qiskit_gaps/qiskit_own_passes.txt",
+    "size": 1089,
+    "sha256": "694e921999af053f7090957498ff95be6f4cc386c671b87bfd05d7d382013136"
+  },
+  {
+    "path": "qiskit_gaps/results.csv",
+    "size": 4223,
+    "sha256": "82a2075a2b4149ca0accce5e53be9f10f19f246701bd4157d7a6f4545523f3c4"
+  },
+  {
+    "path": "qiskit_gaps/results_beyond.csv",
+    "size": 4085,
+    "sha256": "f36f22bb36da8325719b760ef02f56337f6edf2ab40cee72afd8c6e66d4892f8"
+  },
+  {
+    "path": "qiskit_gaps/robustness.py",
+    "size": 1667,
+    "sha256": "b7bd6ebe46f8528b5185cc28962e7042ac597750e11b5d1b5578264a19038e3f"
+  },
+  {
+    "path": "qiskit_gaps/routing_layout.py",
+    "size": 2900,
+    "sha256": "7e18c3905d7a5e4050bf3ea22cf1e69c53b5bec2fbe123f0a46d01eaa1fabbcb"
+  },
+  {
+    "path": "qiskit_gaps/run_beyond.py",
+    "size": 3496,
+    "sha256": "3dad091ff765b874e002f73df844135eb08e8b2f7880b47bc37c21e5cbbf74b2"
+  },
+  {
+    "path": "qiskit_gaps/run_gaps.py",
+    "size": 3615,
+    "sha256": "6a3cbf69f9f791e6f2832151f3d0e2f6007ba4528ff7f26d7da45224fa4e4545"
+  },
+  {
+    "path": "recorded/README.md",
+    "size": 574,
+    "sha256": "fa1360d336c3d841b0e7ab9c16fdcf0a5ee6b4f9bfbdec3aeb13aa1e3dcdf5c0"
+  },
+  {
+    "path": "recorded/outcomes_transcribed.csv",
+    "size": 305,
+    "sha256": "9d146b860fa7004a269ccabf44bb04c53e96f5efb6a2d45e5ceb50fe55b7bf84"
+  },
+  {
+    "path": "recorded/summary_transcribed.csv",
+    "size": 454,
+    "sha256": "fd55db222fb677e2e9ce5d19f3a0065065b77322b5449f9c8f96066f07d788c8"
+  },
+  {
+    "path": "report/.gitkeep",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "report/final/figures/fig2_structure.pdf",
+    "size": 22014,
+    "sha256": "e52cce185fc8764dccff9480f4329d737799c20b094a3a06916d6d0cb788b2eb"
+  },
+  {
+    "path": "report/final/figures/fig3_fidelity_vs_pm.pdf",
+    "size": 25232,
+    "sha256": "21bea9a0966f39f2c3e8aebe1aeaa64049d0aa2ef36612f9df1bac29d8fd9638"
+  },
+  {
+    "path": "report/final/references.bib",
+    "size": 2567,
+    "sha256": "091bdc4706127bdaf1fb8ecad5183e90643db05b38a4781b9bcdb8955b263190"
+  },
+  {
+    "path": "report/final/report.pdf",
+    "size": 294211,
+    "sha256": "6e06be2b61862f077b03978cdec0ef03b985ee8f2003b40dc2002eef495869e4"
+  },
+  {
+    "path": "report/final/report.tex",
+    "size": 31150,
+    "sha256": "39582e15e8e3e7391dfefb6fbe0b6c50328b11a9d03ad9c39c5b9e6d0691fefb"
+  },
+  {
+    "path": "report/methods_engine.tex",
+    "size": 7464,
+    "sha256": "2e52a26dc870704f2e00297896d2c7974eedeb7b76329b658431381ba2f5c09c"
+  },
+  {
+    "path": "requirements.txt",
+    "size": 123,
+    "sha256": "d73d2a232de0d950a18177e417d1be05cd77346c4319bba87f865ad9600c808e"
+  },
+  {
+    "path": "superopt/__init__.py",
+    "size": 80,
+    "sha256": "b8a05a90e01633bf893097233c6bbfa6abd287706c1384d8d845392704779f57"
+  },
+  {
+    "path": "superopt/baseline.py",
+    "size": 2147,
+    "sha256": "a16a659e642c5bcc8f7009ed34223ef20d6743dc7c8a3becc8cad228465575c2"
+  },
+  {
+    "path": "superopt/census.py",
+    "size": 10667,
+    "sha256": "a37564bd67fbb59ff2c4ae6b917ee646b34f2d857acdaba8fd39a804d0739d48"
+  },
+  {
+    "path": "superopt/circuit.py",
+    "size": 1819,
+    "sha256": "856ec9c70435b5de2193cc483d5c6cb2b993cf064fe10ee6292611688d9a1577"
+  },
+  {
+    "path": "superopt/ecc_dual.py",
+    "size": 4230,
+    "sha256": "e00f0f13ef135bdd0dfb6f4433c0e4504f2cc911325be30d271684b45a558cfe"
+  },
+  {
+    "path": "superopt/ecc_lookup.py",
+    "size": 5166,
+    "sha256": "3595c6ff1d45533c850e7defc0762609988a5d29247a1afc9b0b4b77c64f7ce2"
+  },
+  {
+    "path": "superopt/enumerate.py",
+    "size": 9616,
+    "sha256": "15fce1bc661faf9296a34c9ed408e981b9ea2400f96e47aa7705344cad708069"
+  },
+  {
+    "path": "superopt/group_rules.py",
+    "size": 2400,
+    "sha256": "6e46d1d16ddbc78487ccc8b659828da19e2e0bc6ac6a060dec3257a41b4a53d7"
+  },
+  {
+    "path": "superopt/kingston.py",
+    "size": 2269,
+    "sha256": "ca924d69dbc53aa10d60637edd4d8d19363c5fdaad3a611275d1c5f5ef70a9c8"
+  },
+  {
+    "path": "superopt/label_ecc.py",
+    "size": 7250,
+    "sha256": "6f1771625bd9471c5f1d7f5e016c8fea8554a21f50358e66e9d94bfd7fb30389"
+  },
+  {
+    "path": "superopt/prepare_copy_aware.py",
+    "size": 2161,
+    "sha256": "03ba10ddc775f6973ff6c664378cbeee9dbcd5ab50aefa4473118bc708db4c8b"
+  },
+  {
+    "path": "superopt/qiskit_io.py",
+    "size": 2764,
+    "sha256": "6bcbae04475efaa8bff96736a4f6f5a7b4e96d3e24c1d6a549a0799cc5ec77da"
+  },
+  {
+    "path": "superopt/reverify.py",
+    "size": 3617,
+    "sha256": "fa985630e33bd05e57dfae14d4426868f71a536ce6ef6132173714343ad3178f"
+  },
+  {
+    "path": "superopt/rewrite_pass.py",
+    "size": 12697,
+    "sha256": "042f3450dc60646359737ad527a3f5fbea0b9450ee4b1cc6b34786a752e3201c"
+  },
+  {
+    "path": "superopt/rules.py",
+    "size": 11371,
+    "sha256": "ea32fff8747bd1d2d79156e3385df519f98f6bc43c49c9d2bbe0a374aa604c49"
+  },
+  {
+    "path": "superopt/semantics.py",
+    "size": 6667,
+    "sha256": "abeeafe36800f6553bcee30d5119e16afd674d330909adf472e44ea38c715d89"
+  },
+  {
+    "path": "superopt/verifier.py",
+    "size": 3314,
+    "sha256": "9e4ee74095ebce0a718a8aa505c3b5336c0ae896dafd3118e6f38702ac4afe24"
+  },
+  {
+    "path": "tests/test_baseline.py",
+    "size": 1422,
+    "sha256": "4a5da6869e38bb728a8583e0a5a8311f61a0b79cac15ca9197bec58137a16ae6"
+  },
+  {
+    "path": "tests/test_benchmarks.py",
+    "size": 2382,
+    "sha256": "7c64ab6c2677d15b98e4520315d807a2a4f5fccc7538e71ce478ef92f08e308f"
+  },
+  {
+    "path": "tests/test_circuit.py",
+    "size": 591,
+    "sha256": "2d5a3674c869bb45be24277c83c39386b49ec741e7d4b8fda9aad0c6dacb2f09"
+  },
+  {
+    "path": "tests/test_environment.py",
+    "size": 942,
+    "sha256": "c7b87621b3cd4f8fb3b22af643160b2a21a0920f08b81e43f4491a28feaf4d81"
+  },
+  {
+    "path": "tests/test_qiskit_io.py",
+    "size": 2121,
+    "sha256": "fd0ed3f670eb9293790685a363decb61a2ae3cf8d156f65b06957ec09015bd0d"
+  },
+  {
+    "path": "tests/test_rewrite_pass.py",
+    "size": 3943,
+    "sha256": "b9f60d82935599087be88cc48f01251319b52adebe9168892b9f016d3679d7d5"
+  },
+  {
+    "path": "tests/test_semantics.py",
+    "size": 4333,
+    "sha256": "e25523658d20d1b4190aa212049a2221893e62b7d95f17828df7f08d48347e18"
+  },
+  {
+    "path": "tests/test_verifier.py",
+    "size": 3636,
+    "sha256": "1367b5f1f50ff3d80cd1b564d3f14b69247ef45ff258359b12a48c44d787476e"
+  }
+]

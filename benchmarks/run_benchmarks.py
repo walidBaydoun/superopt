@@ -6,7 +6,7 @@ Run from the repo root:
     python benchmarks/run_benchmarks.py                  # + noisy Aer fidelity (~10-15 min)
     python benchmarks/run_benchmarks.py --copy-ns 300    # other copy latency (default 600)
     python benchmarks/run_benchmarks.py --sweep          # + measurement-error sweep (Fig. 3)
-                                                         #   -> experiments/noise_sweep.csv
+                                                         #   -> experiments/legacy_15/results/noise_sweep.csv
     python benchmarks/run_benchmarks.py --sweep-only     # only the sweep (leaves benchmarks.csv)
 
 Extra row `o3_4_rules_raw` (a record, not a pipeline): the rules output BEFORE the
@@ -57,6 +57,7 @@ from superopt.reverify import check_windows  # noqa: E402
 from superopt.rewrite_pass import DynamicRulesPass  # noqa: E402
 
 warnings.filterwarnings("ignore")
+RESULTS = os.path.join(ROOT, "experiments", "legacy_15", "results")
 RULES = os.path.join(ROOT, "experiments", "rules", "rules.json")
 CLIFFORD_T = ["h", "s", "sdg", "x", "z", "t", "tdg", "rz", "cx", "measure", "reset", "if_else"]
 # A Clifford-only basis (h s sdg x z cx) makes level 2/3 fail ("Unable to translate") on 8 of
@@ -245,12 +246,12 @@ def main(quick=False, copy_ns=600.0, sweep=False, sweep_only=False):
                   f"cond={row['cond_ops']:2}  |  depth={row['depth']:3} sx/x={row['sx/x']:3} reset={row['reset']:2} "
                   f"copy={row['copy']:2} if={row['if_blocks']:2} {row['duration_ns']:6} ns  "
                   f"F={row['F']:.4f} F_idle={row['F_idle']:.4f}  {row['winning_order']}", flush=True)
-    os.makedirs(os.path.join(ROOT, "experiments"), exist_ok=True)
+    os.makedirs(RESULTS, exist_ok=True)
     if sweep_only:
         suffix = f"_part{part.split('/')[0]}" if part else ""
-        noise_sweep(all_variants, os.path.join(ROOT, "experiments", f"noise_sweep{suffix}.csv"))
+        noise_sweep(all_variants, os.path.join(RESULTS, f"noise_sweep{suffix}.csv"))
         return
-    path = os.path.join(ROOT, "experiments", "benchmarks_quick.csv" if quick else "benchmarks.csv")
+    path = os.path.join(RESULTS, "benchmarks_quick.csv" if quick else "benchmarks.csv")
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
@@ -267,7 +268,7 @@ def main(quick=False, copy_ns=600.0, sweep=False, sweep_only=False):
     print(f"vs baseline o3_4: rules {100 * (1 - d['o3_4_rules'] / d['o3_4']):.0f}% shorter, "
           f"full {100 * (1 - d['full'] / d['o3_4']):.0f}% shorter;  wrote {path}")
     if sweep:
-        noise_sweep(all_variants, os.path.join(ROOT, "experiments", "noise_sweep.csv"))
+        noise_sweep(all_variants, os.path.join(RESULTS, "noise_sweep.csv"))
 
 
 if __name__ == "__main__":

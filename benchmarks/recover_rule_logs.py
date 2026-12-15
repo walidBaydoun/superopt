@@ -21,9 +21,11 @@ from superopt.label_ecc import effect, mechanism, pattern_key
 from superopt.ecc_dual import info
 
 
-OUT = Path(
-    "/content/drive/MyDrive/superopt_backup/recovered_logs"
-)
+import argparse
+
+parser = argparse.ArgumentParser(description="Regenerate logs for the earlier five-pipeline run")
+parser.add_argument("--out", type=Path, default=ROOT / "experiments/checkpoints/recovered_logs")
+OUT = parser.parse_args().out
 
 OUT.mkdir(parents=True, exist_ok=True)
 

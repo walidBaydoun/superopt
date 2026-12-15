@@ -1,11 +1,11 @@
 """Fig. 3: mean Hellinger fidelity vs readout error pm.
 
-    python experiments/plot_fig3.py      (reads experiments/noise_sweep.csv)
+    python experiments/plot_fig3.py      (reads experiments/legacy_15/results/noise_sweep.csv)
 
 For each pipeline, pm and simulator seed, the fidelity is averaged over the 15 benchmarks;
 points show the mean over the 5 seeds and error bars one standard deviation. Left panel:
 F (Kingston gate noise + readout pm). Right panel: F_idle (also T1/T2 decay while qubits
-wait). Writes experiments/figures/fig3_fidelity_vs_pm.{png,pdf}.
+wait). Writes experiments/legacy_15/figures/fig3_fidelity_vs_pm.{png,pdf}.
 """
 import csv
 import os
@@ -31,7 +31,7 @@ INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
 def main():
-    rows = list(csv.DictReader(open(os.path.join(HERE, "noise_sweep.csv"))))
+    rows = list(csv.DictReader(open(os.path.join(HERE, "legacy_15", "results", "noise_sweep.csv"))))
     fig, axes = plt.subplots(1, 2, figsize=(3.5, 2.6), sharey=True)     # one column
     for ax, col, title in zip(axes, ("F", "F_idle"), ("Gate + readout", "+ idle decay")):
         for p, label, marker in PIPES:
@@ -61,11 +61,11 @@ def main():
     fig.legend(*axes[0].get_legend_handles_labels(), ncol=2, frameon=False, loc="upper center",
                bbox_to_anchor=(0.5, 1.0), fontsize=6.5)
     fig.tight_layout(rect=(0, 0, 1, 0.83))
-    out = os.path.join(HERE, "figures")
+    out = os.path.join(HERE, "legacy_15", "figures")
     os.makedirs(out, exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(out, f"fig3_fidelity_vs_pm.{ext}"), dpi=200)
-    print("wrote experiments/figures/fig3_fidelity_vs_pm.png/.pdf")
+    print("wrote experiments/legacy_15/figures/fig3_fidelity_vs_pm.png/.pdf")
 
 
 if __name__ == "__main__":

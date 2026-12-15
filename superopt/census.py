@@ -240,7 +240,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rules", default="experiments/rules/rules.json")
     parser.add_argument("--max-size", type=int, default=2)
-    parser.add_argument("--out", default="experiments/results/census.csv")
+    parser.add_argument("--out", default="experiments/census/results/census.csv")
     parser.add_argument("--seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--nonredundant", action="store_true")
     parser.add_argument("--limit", type=int, default=None)

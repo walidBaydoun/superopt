@@ -1,0 +1,8 @@
+benchmark,pipeline,pm,seed,shots,F,F_idle
+repetition_3rounds,o3,calibration,11,20000,0.89585,0.7300500000000001
+repetition_3rounds,o3_dyn,calibration,11,20000,0.8926499999999999,0.79755
+repetition_3rounds,matched_o3_dyn,calibration,11,20000,0.8926499999999999,0.79755
+repetition_3rounds,ecc_weight,calibration,11,20000,0.8745,0.7285499999999999
+repetition_3rounds,ecc_kingston,calibration,11,20000,0.8745,0.7285499999999999
+repetition_3rounds,whole_only,calibration,11,20000,0.8861000000000001,0.7819499999999999
+repetition_3rounds,ecc_kingston_whole,calibration,11,20000,0.8861000000000001,0.7819499999999999

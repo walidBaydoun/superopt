@@ -1,0 +1,8 @@
+benchmark,pipeline,logical_qubits,classical_bits,cz,meas,mid_meas,cond_ops,if_blocks,sx/x,reset,copy,depth,duration_ns,weighted_cost,compile_ms,database_load_ms,rule_rewrites,output_match,post_processing,winning_order
+teleport_chain_3,o3,7,7,6,7,6,3,6,23,6,0,27,11480.000000000002,16.5075,152.68887900037953,0,0,True,False,
+teleport_chain_3,o3_dyn,7,7,6,7,6,3,6,23,0,0,27,11480.000000000002,10.7949,151.68726399951993,0,0,True,False,
+teleport_chain_3,matched_o3_dyn,7,7,6,7,6,3,6,23,0,0,27,11480.000000000002,10.7949,223.65124100087996,0,0,True,False,
+teleport_chain_3,ecc_weight,7,7,9,7,6,6,9,27,0,0,30,11384.0,12.683,402.14426800048386,3666.5937939997093,6,True,False,
+teleport_chain_3,ecc_kingston,7,7,9,7,6,6,9,27,0,0,30,11384.0,12.683,285.30974200020864,4680.632746999436,6,True,False,
+teleport_chain_3,whole_only,7,7,6,7,0,0,0,19,0,0,11,2512.0000000000005,8.2099,535.840798001118,0,0,True,True,methods
+teleport_chain_3,ecc_kingston_whole,7,7,9,7,0,0,0,19,0,0,24,3012.0,8.758299999999998,610.8450620004078,4680.632746999436,6,True,True,methods

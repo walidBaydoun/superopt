@@ -1,0 +1,1 @@
+[[[["measure", 0, 0], ["if_z", 0, 1]], [["h", 0], ["cx", 1, 0], ["h", 0], ["measure", 0, 0]], null], [[["reset", 0], ["cx", 0, 1], ["cx", 2, 0]], [["reset", 0], ["cx", 2, 0]], null], [[["reset", 0], ["reset", 0], ["measure", 0, 0]], [["reset", 0], ["measure", 0, 0]], null]]

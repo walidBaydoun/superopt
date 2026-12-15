@@ -1,0 +1,8 @@
+benchmark,pipeline,pm,seed,shots,F,F_idle
+teleport_chain_2,o3,calibration,11,20000,0.9637242788806768,0.9429056988252379
+teleport_chain_2,o3_dyn,calibration,11,20000,0.9644716920487079,0.9436916580723517
+teleport_chain_2,matched_o3_dyn,calibration,11,20000,0.9644716920487079,0.9436916580723517
+teleport_chain_2,ecc_weight,calibration,11,20000,0.972868435924174,0.9381143655661226
+teleport_chain_2,ecc_kingston,calibration,11,20000,0.972868435924174,0.9381143655661226
+teleport_chain_2,whole_only,calibration,11,20000,0.9637245988580864,0.9634747095145441
+teleport_chain_2,ecc_kingston_whole,calibration,11,20000,0.9739661272922213,0.9714098833452448
