@@ -1,7 +1,7 @@
 """Rebuild the final evaluation from per-benchmark observations, never aggregates.
 
-Original submitted plots/tables stay in final_100/analysis. Outputs default to
-final_100/regenerated. Compilation, simulation and local serial-rule savings are
+Outputs default to final_100/regenerated; pass --out experiments/final_100/analysis to
+refresh the published tables. Compilation, simulation and local serial-rule savings are
 different measurements; retrospective fallback does not have measured runtime.
 """
 import argparse

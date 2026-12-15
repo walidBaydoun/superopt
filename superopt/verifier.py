@@ -1,4 +1,4 @@
-"""Equivalence of dynamic circuits as quantum channels. Owner: Walid.
+"""Equivalence of dynamic circuits as quantum channels.
 
 Two circuits are equivalent when they define the same channel on 3 qubits and
 2 classical bits: the same 256x256 matrix (see semantics.py). Equality of the

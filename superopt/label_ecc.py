@@ -146,7 +146,7 @@ def annotate(rules,ecc):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--rules',default='experiments/rules/rules.json')
-    p.add_argument('--ecc',default='experiments/rules/ecc_groups.json')
+    p.add_argument('--ecc',default='experiments/rules/copy_aware/ecc_groups.json')
     args=p.parse_args()
     rules=json.loads(Path(args.rules).read_text())
     path=Path(args.ecc)

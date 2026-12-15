@@ -14,7 +14,7 @@ from superopt.rewrite_pass import DynamicRulesPass
 from superopt.reverify import check_windows
 from superopt.ecc_dual import info
 from superopt.rules import WEIGHTS
-OUT=ROOT/"experiments/results/kingston_dual"
+OUT=ROOT/"experiments/checkpoints/kingston_dual"
 RULES=ROOT/"experiments/rules/copy_aware"
 CLIFFORD_T=["h","s","sdg","x","z","t","tdg","rz","cx","measure","reset","if_else"]
 

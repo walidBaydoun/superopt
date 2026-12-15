@@ -1,4 +1,4 @@
-"""Rule extraction: verified, cost-reducing rewrite rules -> rules.json. Owner: Walid.
+"""Rule extraction: verified, cost-reducing rewrite rules -> rules.json.
 
 Steps
 -----

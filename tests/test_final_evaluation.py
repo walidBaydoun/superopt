@@ -1,4 +1,4 @@
-"""Integrity of submitted observations and final-runner integration."""
+"""Integrity of the published observations and final-runner integration."""
 import sys
 from pathlib import Path
 
@@ -24,16 +24,16 @@ def test_published_results_reproduce_report(results):
     data = tables(c, f, s)
     summary = data["main_summary"].set_index("pipeline")
     assert summary.total_duration_ns.to_dict() == pytest.approx({
-        "o3": 1475712, "o3_dyn": 1246504, "matched_o3_dyn": 1248136,
-        "ecc_weight": 1157432, "ecc_kingston": 1155584,
-        "whole_only": 780128, "ecc_kingston_whole": 775884})
+        "o3": 1475520, "o3_dyn": 1267576, "matched_o3_dyn": 1268972,
+        "ecc_weight": 1157164, "ecc_kingston": 1155252,
+        "whole_only": 787456, "ecc_kingston_whole": 775852})
     assert len(c) == len(f) == 700 and len(s) == 3500 and len(logs) == 591
     outcomes = data["comparison_outcomes"].set_index(["target", "baseline"])
-    assert outcomes.loc[("ecc_kingston", "matched_o3_dyn"), "regressed"] == 23
-    assert outcomes.loc[("ecc_kingston_whole", "whole_only"), "regressed"] == 24
+    assert outcomes.loc[("ecc_kingston", "matched_o3_dyn"), "regressed"] == 6
+    assert outcomes.loc[("ecc_kingston_whole", "whole_only"), "regressed"] == 14
     fallback = data["fallback_summary"].set_index("strategy")
-    assert fallback.loc["ecc_kingston", "with_fallback_ns"] == pytest.approx(1137616)
-    assert fallback.loc["ecc_kingston_whole", "with_fallback_ns"] == pytest.approx(761216)
+    assert fallback.loc["ecc_kingston", "with_fallback_ns"] == pytest.approx(1150700)
+    assert fallback.loc["ecc_kingston_whole", "with_fallback_ns"] == pytest.approx(766376)
 
 
 def test_analysis_rejects_failed_verification(monkeypatch):

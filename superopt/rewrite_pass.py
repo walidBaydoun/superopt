@@ -1,4 +1,4 @@
-"""Qiskit transpiler pass that applies the verified rules. Owner: Walid.
+"""Qiskit transpiler pass that applies the verified rules.
 
 How it works
 ------------

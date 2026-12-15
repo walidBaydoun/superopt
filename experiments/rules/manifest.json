@@ -1,5 +1,5 @@
 {
-  "description": "Read-only inventory at submission reorganization; no database regenerated or edited.",
+  "description": "Checksums, sizes and counts of the rule databases used by the report.",
   "databases": [
     {
       "path": "experiments/rules/copy_aware/ecc_groups.json",
@@ -39,21 +39,6 @@
       "non_redundant": 38864
     },
     {
-      "path": "experiments/rules/ecc_groups.json",
-      "sha256": "a3a50cfc08117f7d254ea8700f7dfd886e2ee6f1c867507afab52b7ef0b0f2f0",
-      "bytes": 7412132,
-      "groups": 10670,
-      "implicit_directed_pairs": 7991152
-    },
-    {
-      "path": "experiments/rules/ecc_runtime_rules.json",
-      "sha256": "65a7ffa368063c1b2fd01be79c6e4cec4007c84d41c8fb9b3e8c8f1c100f4384",
-      "bytes": 17624800,
-      "entries": 89586,
-      "context_dependent": 16496,
-      "copy_involving": 0
-    },
-    {
       "path": "experiments/rules/rules.json",
       "sha256": "51900944cff90343033a1a5a6b4f73cff005c7405e01bd21ee731dad81ec01d3",
       "bytes": 66394783,
@@ -61,29 +46,6 @@
       "context_dependent": 57296,
       "copy_involving": 58389,
       "non_redundant": 38864
-    },
-    {
-      "path": "experiments/rules/rules_minimal.json",
-      "sha256": "076c5ff4397b417362b71ad0c50704d074ac8614ceecabd02806c84157c38582",
-      "bytes": 6254244,
-      "entries": 17417,
-      "context_dependent": 8385,
-      "copy_involving": 0,
-      "non_redundant": 17417
-    },
-    {
-      "path": "experiments/rules/rules_size3.json",
-      "sha256": "75a7977e599833d22662c460e7421a965e0475e4674743202b7a26439f0c135b",
-      "bytes": 1197415,
-      "entries": 2872,
-      "context_dependent": 1223,
-      "copy_involving": 1213,
-      "non_redundant": 1370
-    },
-    {
-      "path": "experiments/rules/rules_size3_stats.json",
-      "sha256": "bc2247ca17c4db95aac237abe1c8015167bd37f35e4534b0f5f1e8ad49e2622a",
-      "bytes": 9830
     },
     {
       "path": "experiments/rules/rules_stats.json",

@@ -1,4 +1,4 @@
-"""Re-verification of rewrite-pass outputs. Owner: Walid.
+"""Re-verification of rewrite-pass outputs.
 
 Nothing unverified goes into a table or plot. For each circuit the pass changed:
 

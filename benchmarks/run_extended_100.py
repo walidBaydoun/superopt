@@ -100,7 +100,8 @@ def compile_one(index, folder):
         posts.append(post)
         print(f"{name} {label:20s} {rows[-1]['duration_ns']:10.1f} ns", flush=True)
 
-    # Identical first five pipelines to the earlier 100-circuit experiment.
+    # Pipelines 1-5: O3, enhanced O3, matched enhanced O3, then ECC-W and ECC-K
+    # applied to the matched logical (Clifford+T) circuit.
     start = time.perf_counter()
     pre = e.transpile(original, basis_gates=e.CLIFFORD_T,
                       optimization_level=3, seed_transpiler=0)

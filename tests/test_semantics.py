@@ -66,7 +66,7 @@ def test_cx_control_and_target():
 # ---------- measurement, reset, feed-forward ----------
 
 def test_bit_order_matches_qiskit():
-    # The Thursday check with Rayen: x q0; measure q0 -> c1 puts the 1 in bit 1 (v = 2).
+    # Bit-order check: x q0; measure q0 -> c1 puts the 1 in bit 1 (v = 2).
     out = apply((("x", 0), ("measure", 0, 1)), basis_state())
     assert same(out, basis_state(qubits=0b001, clbits=0b10))
 

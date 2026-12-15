@@ -1,2 +1,0 @@
-benchmark,family,qubits,classical_bits,pipeline,cx,sx/x,meas,reset,cond_ops,if_blocks,duration_ns,rule_rewrites,rule_pipeline_ms,output_match
-repetition_4rounds,repetition,5,11,rules_ecc,20,12,11,1,10,10,7544.0,7,2577.825424999901,True

@@ -1,4 +1,4 @@
-"""Semantics of the 38 ops as linear maps on classical-quantum states. Owner: Walid.
+"""Semantics of the 38 ops as linear maps on classical-quantum states.
 
 State layout
 ------------

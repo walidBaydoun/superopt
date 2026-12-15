@@ -19,7 +19,7 @@ experiments/final_100/regenerated/
 *.qpy
 *.tmp
 
-# LaTeX intermediate files at any report depth (including archived reports)
+# LaTeX intermediate files
 *.aux
 *.log
 *.out
@@ -31,6 +31,5 @@ experiments/final_100/regenerated/
 *.toc
 *.lof
 *.lot
-# Keep historical experimental logs as evidence
-!archive/**/*.log
+# Keep experiment logs
 !experiments/census/results/*.log

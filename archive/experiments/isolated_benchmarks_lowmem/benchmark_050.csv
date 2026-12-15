@@ -1,6 +1,0 @@
-benchmark,family,qubits,classical_bits,pipeline,cx,sx/x,meas,reset,cond_ops,if_blocks,duration_ns,rule_rewrites,rule_pipeline_ms,output_match
-random_n5_d24_s106,random,5,7,o3,4,6,6,1,1,4,3900.0,,,True
-random_n5_d24_s106,random,5,7,o3_dyn,4,6,6,1,1,4,3900.0,,,True
-random_n5_d24_s106,random,5,7,matched_o3,4,6,6,1,1,4,3900.0,0,,True
-random_n5_d24_s106,random,5,7,rules_complete,2,7,6,1,2,4,4296.0,3,3426.8523959999584,True
-random_n5_d24_s106,random,5,7,rules_minimal,2,7,6,1,2,4,4296.0,4,1782.026760000008,True

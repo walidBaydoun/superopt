@@ -1,3 +1,0 @@
-rule_id,lhs,rhs,kind,ibm_ablation_saved_ns,ibm_ablation_saved_pct,ibm_dyn_ablation_saved_ns
-11,"[[""cx"", 0, 1], [""measure"", 0, 0]]","[[""measure"", 0, 0], [""if_x"", 0, 1]]",trade,-564.0,-64.97695852534562,-564.0
-14,"[[""measure"", 0, 0], [""cx"", 0, 1]]","[[""measure"", 0, 0], [""if_x"", 0, 1]]",trade,-564.0,-64.97695852534562,-564.0

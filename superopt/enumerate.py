@@ -1,4 +1,4 @@
-"""Enumeration of all small circuits, relabeling, and fingerprints. Owner: Walid.
+"""Enumeration of all small circuits, relabeling, and fingerprints.
 
 Encoding
 --------

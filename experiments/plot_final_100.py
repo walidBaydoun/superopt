@@ -4,7 +4,7 @@
     python experiments/plot_final_100.py
 
 Writes the PDF/PNG figures to experiments/final_100/analysis/ and copies the PDFs the report uses to
-report/final/figures/. Same layout and colours as the original figures of the submitted analysis.
+report/final/figures/.
 """
 import shutil
 from pathlib import Path
@@ -114,7 +114,7 @@ def main():
     ax.legend(fontsize=9, loc="center right")
     save(fig, "16_copy_sensitivity")
 
-    # derived CSVs of the original analysis
+    # derived CSVs
     pd.DataFrame({"pipeline": PIPES, "total_duration_us": ms.total_duration_us.values,
                   "mean_fidelity_idle": fs.mean_fidelity_idle.values}).to_csv(
         A / "duration_fidelity_tradeoff.csv", index=False)

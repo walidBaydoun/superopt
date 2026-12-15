@@ -1,2 +1,0 @@
-benchmark,family,qubits,classical_bits,pipeline,cx,sx/x,meas,reset,cond_ops,if_blocks,duration_ns,rule_rewrites,rule_pipeline_ms,output_match
-iterative_qpe_5_phase_2,iqpe,2,5,rules_ecc,7,10,5,1,0,13,7936.0,4,2388.808571999107,True

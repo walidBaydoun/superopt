@@ -1,6 +1,0 @@
-benchmark,family,qubits,classical_bits,pipeline,cx,sx/x,meas,reset,cond_ops,if_blocks,duration_ns,rule_rewrites,rule_pipeline_ms,output_match
-dynamic_ghz_4,ghz,7,7,o3,6,7,7,10,3,3,3672.0,,,True
-dynamic_ghz_4,ghz,7,7,o3_dyn,6,10,7,0,6,6,2672.0,,,True
-dynamic_ghz_4,ghz,7,7,matched_o3,6,7,7,10,3,3,3672.0,0,,True
-dynamic_ghz_4,ghz,7,7,rules_complete,6,10,7,7,6,6,3672.0,3,3820.6923529996857,True
-dynamic_ghz_4,ghz,7,7,rules_minimal,6,10,7,7,6,6,3672.0,3,2832.7588030006154,True

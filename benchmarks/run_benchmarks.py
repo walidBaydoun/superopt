@@ -5,8 +5,8 @@ Run from the repo root:
     python benchmarks/run_benchmarks.py --quick          # durations + exact checks only
     python benchmarks/run_benchmarks.py                  # + noisy Aer fidelity (~10-15 min)
     python benchmarks/run_benchmarks.py --copy-ns 300    # other copy latency (default 600)
-    python benchmarks/run_benchmarks.py --sweep          # + measurement-error sweep (Fig. 3)
-                                                         #   -> experiments/legacy_15/results/noise_sweep.csv
+    python benchmarks/run_benchmarks.py --sweep          # + measurement-error sweep
+                                                         #   -> experiments/checkpoints/benchmarks_15/noise_sweep.csv
     python benchmarks/run_benchmarks.py --sweep-only     # only the sweep (leaves benchmarks.csv)
 
 Extra row `o3_4_rules_raw` (a record, not a pipeline): the rules output BEFORE the
@@ -58,7 +58,7 @@ from superopt.reverify import check_windows  # noqa: E402
 from superopt.rewrite_pass import DynamicRulesPass  # noqa: E402
 
 warnings.filterwarnings("ignore")
-RESULTS = os.path.join(ROOT, "experiments", "legacy_15", "results")
+RESULTS = os.path.join(ROOT, "experiments", "checkpoints", "benchmarks_15")
 RULES = os.path.join(ROOT, "experiments", "rules", "rules.json")
 CLIFFORD_T = ["h", "s", "sdg", "x", "z", "t", "tdg", "rz", "cx", "measure", "reset", "if_else"]
 # A Clifford-only basis (h s sdg x z cx) makes level 2/3 fail ("Unable to translate") on 8 of
