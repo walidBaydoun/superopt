@@ -16,6 +16,7 @@ from qiskit.transpiler.passes import (OptimizeSwapBeforeMeasure, RemoveFinalRese
 from qiskit_aer.noise import NoiseModel, ReadoutError, depolarizing_error, thermal_relaxation_error
 
 from superopt import kingston as _k
+from superopt.qiskit_fixes import ResetAfterMeasureSimplificationFixed, condition_clbits
 
 BACKEND, TARGET, PROPS, SNAPSHOT = _k.BACKEND, _k.TARGET, _k.PROPS, _k.SNAPSHOT
 T_FF = _k.T_FF
@@ -49,7 +50,9 @@ def duration(circ, t_copy=None):
             if op.name in ("barrier", "delay"):
                 continue
             if op.name == "if_else":
-                ready = max([bt[c] for c in cs] or [0.0])
+                # condition bits too: Qiskit 2.6.2's ResetAfterMeasureSimplification leaves them
+                # out of the instruction (see superopt/qiskit_fixes.py)
+                ready = max([bt[c] for c in cs] + [bt[cmap[cc.find_bit(c).index]] for c in condition_clbits(op)] or [0.0])
                 start = max([qt[q] for q in qs] + [ready + T_FF, floor])
                 end = start
                 for b in op.blocks:
@@ -81,7 +84,7 @@ def duration(circ, t_copy=None):
 def own_passes(mapped):
     """The 4 dynamic-circuit passes Qiskit ships but level 3 never runs."""
     a = PassManager([RemoveResetInZeroState(), RemoveFinalReset(), OptimizeSwapBeforeMeasure()]).run(mapped)
-    b = PassManager([ResetAfterMeasureSimplification()]).run(a)
+    b = PassManager([ResetAfterMeasureSimplificationFixed()]).run(a)
     return b if duration(b) < duration(a) else a
 
 
@@ -247,7 +250,7 @@ def with_idle_noise(compact_circ, phys, t_copy=None):
             out.append(inst)
             continue
         if op.name == "if_else":
-            ready = max([bt[x] for x in cs] or [0.0])
+            ready = max([bt[x] for x in cs] + [bt[c.find_bit(x).index] for x in condition_clbits(op)] or [0.0])
             start = max([qt[q] for q in qs] + [ready + T_FF])
             end = start + max(body_len(b, qs) for b in op.blocks if b is not None)
         elif op.name == "measure":

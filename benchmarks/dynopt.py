@@ -616,8 +616,8 @@ def reset_after_measure_to_cond_x(circ):
     This is Qiskit's own ResetAfterMeasureSimplification pass, which level 3 never runs.
     Worth it when a reset (~1000 ns) costs more than feed-forward + X (~600 + 32 ns); the
     conditional X sits on the just-measured qubit, which is the case IBM's fast path targets."""
-    from qiskit.transpiler.passes import ResetAfterMeasureSimplification
-    return PassManager([ResetAfterMeasureSimplification()]).run(circ)
+    from superopt.qiskit_fixes import ResetAfterMeasureSimplificationFixed   # Qiskit 2.6.2 bug fix
+    return PassManager([ResetAfterMeasureSimplificationFixed()]).run(circ)
 
 
 def post_dist(p, post):

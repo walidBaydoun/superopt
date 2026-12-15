@@ -53,6 +53,7 @@ from dynopt import (defer_pauli_corrections, dyn_optimize, post_counts, post_dis
 from metrics import IBM, best_transpile  # noqa: E402   (logical-stage helpers only)
 from metrics import duration as logical_duration  # noqa: E402
 from program_sim import output_distribution  # noqa: E402
+from superopt.qiskit_fixes import ResetAfterMeasureSimplificationFixed  # noqa: E402  (Qiskit 2.6.2 bug fix)
 from superopt.reverify import check_windows  # noqa: E402
 from superopt.rewrite_pass import DynamicRulesPass  # noqa: E402
 
@@ -78,7 +79,7 @@ def logical_o3_4(c):
         base = transpile(c, basis_gates=IBM, optimization_level=3, seed_transpiler=seed)
         own = best_transpile(PassManager([RemoveResetInZeroState(), RemoveFinalReset(),
                                           OptimizeSwapBeforeMeasure()]).run(base))
-        alt = best_transpile(PassManager([ResetAfterMeasureSimplification()]).run(own))
+        alt = best_transpile(PassManager([ResetAfterMeasureSimplificationFixed()]).run(own))
         return alt if logical_duration(alt) < logical_duration(own) else own
     return min((one(s) for s in range(3)), key=logical_duration)
 

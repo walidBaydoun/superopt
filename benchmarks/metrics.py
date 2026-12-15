@@ -7,6 +7,7 @@ fidelity it reports comes from hardware.py (IBM Kingston snapshot 2026-04-15).
 import warnings
 
 from qiskit import QuantumCircuit, transpile
+from superopt.qiskit_fixes import condition_clbits  # noqa: E402
 from qiskit_aer.noise import NoiseModel, ReadoutError, depolarizing_error, thermal_relaxation_error
 
 warnings.filterwarnings("ignore")
@@ -55,7 +56,7 @@ def duration(circ):
             if op.name in ("barrier", "delay"):
                 continue
             if op.name == "if_else":
-                ready_bits = max([bt[c] for c in cs] or [0.0])
+                ready_bits = max([bt[c] for c in cs] + [bt[cmap[cc.find_bit(c).index]] for c in condition_clbits(op)] or [0.0])
                 start = max([qt[q] for q in qs] + [ready_bits + T_FF, start_floor])
                 for q in qs:
                     qt[q] = start
@@ -104,7 +105,7 @@ def with_idle_noise(circ):
             out.append(inst)
             continue
         if op.name == "if_else":
-            ready = max([bt[c] for c in cs] or [0.0])
+            ready = max([bt[c] for c in cs] + [bt[circ.find_bit(c).index] for c in condition_clbits(op)] or [0.0])
             start = max([qt[q] for q in qs] + [ready + T_FF])
             end = start + max(duration(b) for b in op.blocks if b is not None)
         elif op.name == "measure":
