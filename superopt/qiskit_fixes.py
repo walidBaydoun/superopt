@@ -7,6 +7,8 @@ condition's wire, so the program is right, but the instruction does not list c a
 (its clbits are empty). Anything that takes classical dependencies from the instruction's bits,
 such as our duration model, does not wait for the result plus the feed-forward latency.
 
+Reported upstream as Qiskit issue #17820.
+
 `ResetAfterMeasureSimplificationFixed` runs Qiskit's pass and then attaches every bit an
 if-condition reads to the if-instruction. `condition_clbits` lists those bits for any if.
 """
