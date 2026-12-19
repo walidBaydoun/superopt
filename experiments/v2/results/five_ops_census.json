@@ -1,0 +1,1852 @@
+{
+ "space": "n qubits, 2 classical bits, Clifford+T alphabet, every circuit of 1 to 5 operations",
+ "metric": "modeled Kingston duration: ASAP schedule with the Kingston median gate times (population.schedule_ps); serial duration = sum of gate times",
+ "optimizer": "rule pass alone, plain rules (rewrite_items, allow_discard=False)",
+ "pipelines": {
+  "four_window": "4-op table, window",
+  "four_graph": "4-op table, graph",
+  "five_graph": "5-op table, graph",
+  "optimum": "best <= 5-op equivalent (min serial duration)"
+ },
+ "tables": {
+  "old": "complete Clifford+T ECC-K table, circuits of <= 4 operations (3-qubit table up to 3 qubits, 4-qubit table at 4)",
+  "new": "the same plus every minimal 5-operation rule (five_ops.py)"
+ },
+ "spaces": {
+  "1": {
+   "n_qubits": 1,
+   "n_ops": 14,
+   "circuits": 579194,
+   "classes": 6254,
+   "orbits": 294262,
+   "reducible_orbits": 245800,
+   "optima_proved_random_sample": 20000,
+   "outputs": {
+    "class_checked": 867004,
+    "longer_than_5": 15782,
+    "longer_than_5_proved": 15782,
+    "proof_probability_for_longer_outputs": 1.0
+   },
+   "label_independence": {
+    "random_circuits": 20000,
+    "by_length": {
+     "2": 6,
+     "3": 101,
+     "4": 1318,
+     "5": 18575
+    },
+    "mismatches": {
+     "four_window": 0,
+     "four_graph": 0,
+     "five_graph": 0
+    }
+   },
+   "rows": [
+    {
+     "subset": "L=1..5",
+     "circuits": 579194,
+     "orbits": 294262,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 578831,
+      "4-op table, window": {
+       "mean_gain_pct": 27.468,
+       "aggregate_gain_pct": 31.488,
+       "shorter_same_longer_pct": [
+        77.871,
+        22.065,
+        0.064
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 28.315,
+       "aggregate_gain_pct": 32.166,
+       "shorter_same_longer_pct": [
+        80.08,
+        19.699,
+        0.221
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 28.797,
+       "aggregate_gain_pct": 32.508,
+       "shorter_same_longer_pct": [
+        81.517,
+        18.253,
+        0.23
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 28.531,
+       "aggregate_gain_pct": 32.279,
+       "shorter_same_longer_pct": [
+        80.915,
+        16.834,
+        2.251
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 27.373,
+      "4-op table, graph": 28.263,
+      "5-op table, graph": 28.748,
+      "best <= 5-op equivalent (min serial duration)": 28.695
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 93.6106,
+      "4-op table, graph": 97.7301,
+      "5-op table, graph": 99.5972
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 1.1178,
+      "4-op table, graph": 1.2783,
+      "5-op table, graph": 1.2925
+     },
+     "reducible_pct": 83.77
+    },
+    {
+     "subset": "L=1..4",
+     "circuits": 41370,
+     "orbits": 21462,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 41250,
+      "4-op table, window": {
+       "mean_gain_pct": 22.348,
+       "aggregate_gain_pct": 26.263,
+       "shorter_same_longer_pct": [
+        65.482,
+        34.484,
+        0.034
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 22.712,
+       "aggregate_gain_pct": 26.556,
+       "shorter_same_longer_pct": [
+        66.836,
+        32.995,
+        0.169
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 22.712,
+       "aggregate_gain_pct": 26.556,
+       "shorter_same_longer_pct": [
+        66.836,
+        32.995,
+        0.169
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 22.745,
+       "aggregate_gain_pct": 26.532,
+       "shorter_same_longer_pct": [
+        67.416,
+        30.23,
+        2.354
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 22.335,
+      "4-op table, graph": 22.76,
+      "5-op table, graph": 22.76,
+      "best <= 5-op equivalent (min serial duration)": 22.9
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 97.387,
+      "4-op table, graph": 99.2966,
+      "5-op table, graph": 99.2966
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.174,
+      "4-op table, graph": 0.2611,
+      "5-op table, graph": 0.2611
+     },
+     "reducible_pct": 70.225
+    },
+    {
+     "subset": "L=1",
+     "circuits": 14,
+     "orbits": 10,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 11,
+      "4-op table, window": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0,
+      "best <= 5-op equivalent (min serial duration)": 0.0
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 100.0,
+      "4-op table, graph": 100.0,
+      "5-op table, graph": 100.0
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0
+     },
+     "reducible_pct": 0.0
+    },
+    {
+     "subset": "L=2",
+     "circuits": 196,
+     "orbits": 116,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 187,
+      "4-op table, window": {
+       "mean_gain_pct": 9.344,
+       "aggregate_gain_pct": 11.344,
+       "shorter_same_longer_pct": [
+        22.959,
+        77.041,
+        0.0
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 9.344,
+       "aggregate_gain_pct": 11.344,
+       "shorter_same_longer_pct": [
+        22.959,
+        77.041,
+        0.0
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 9.344,
+       "aggregate_gain_pct": 11.344,
+       "shorter_same_longer_pct": [
+        22.959,
+        77.041,
+        0.0
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 9.344,
+       "aggregate_gain_pct": 11.344,
+       "shorter_same_longer_pct": [
+        22.959,
+        77.041,
+        0.0
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 9.344,
+      "4-op table, graph": 9.344,
+      "5-op table, graph": 9.344,
+      "best <= 5-op equivalent (min serial duration)": 9.344
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 100.0,
+      "4-op table, graph": 100.0,
+      "5-op table, graph": 100.0
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0
+     },
+     "reducible_pct": 22.959
+    },
+    {
+     "subset": "L=3",
+     "circuits": 2744,
+     "orbits": 1480,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 2717,
+      "4-op table, window": {
+       "mean_gain_pct": 16.322,
+       "aggregate_gain_pct": 19.748,
+       "shorter_same_longer_pct": [
+        47.194,
+        52.806,
+        0.0
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 16.55,
+       "aggregate_gain_pct": 19.963,
+       "shorter_same_longer_pct": [
+        48.141,
+        51.859,
+        0.0
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 16.55,
+       "aggregate_gain_pct": 19.963,
+       "shorter_same_longer_pct": [
+        48.141,
+        51.859,
+        0.0
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 16.893,
+       "aggregate_gain_pct": 20.135,
+       "shorter_same_longer_pct": [
+        49.198,
+        48.907,
+        1.895
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 16.334,
+      "4-op table, graph": 16.563,
+      "5-op table, graph": 16.563,
+      "best <= 5-op equivalent (min serial duration)": 17.003
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 97.8134,
+      "4-op table, graph": 98.8338,
+      "5-op table, graph": 98.8338
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0
+     },
+     "reducible_pct": 50.802
+    },
+    {
+     "subset": "L=4",
+     "circuits": 38416,
+     "orbits": 19856,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 38335,
+      "4-op table, window": {
+       "mean_gain_pct": 22.845,
+       "aggregate_gain_pct": 26.654,
+       "shorter_same_longer_pct": [
+        67.029,
+        32.934,
+        0.036
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 23.221,
+       "aggregate_gain_pct": 26.952,
+       "shorter_same_longer_pct": [
+        68.419,
+        31.398,
+        0.182
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 23.221,
+       "aggregate_gain_pct": 26.952,
+       "shorter_same_longer_pct": [
+        68.419,
+        31.398,
+        0.182
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 23.231,
+       "aggregate_gain_pct": 26.918,
+       "shorter_same_longer_pct": [
+        68.969,
+        28.631,
+        2.4
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 22.83,
+      "4-op table, graph": 23.271,
+      "5-op table, graph": 23.271,
+      "best <= 5-op equivalent (min serial duration)": 23.391
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 97.3423,
+      "4-op table, graph": 99.3258,
+      "5-op table, graph": 99.3258
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.1874,
+      "4-op table, graph": 0.2811,
+      "5-op table, graph": 0.2811
+     },
+     "reducible_pct": 71.879
+    },
+    {
+     "subset": "L=5",
+     "circuits": 537824,
+     "orbits": 272800,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 537581,
+      "4-op table, window": {
+       "mean_gain_pct": 27.86,
+       "aggregate_gain_pct": 31.804,
+       "shorter_same_longer_pct": [
+        78.824,
+        21.11,
+        0.067
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 28.745,
+       "aggregate_gain_pct": 32.506,
+       "shorter_same_longer_pct": [
+        81.098,
+        18.676,
+        0.225
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 29.264,
+       "aggregate_gain_pct": 32.868,
+       "shorter_same_longer_pct": [
+        82.647,
+        17.119,
+        0.235
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 28.975,
+       "aggregate_gain_pct": 32.627,
+       "shorter_same_longer_pct": [
+        81.953,
+        15.804,
+        2.243
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 27.759,
+      "4-op table, graph": 28.685,
+      "5-op table, graph": 29.208,
+      "best <= 5-op equivalent (min serial duration)": 29.14
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 93.3201,
+      "4-op table, graph": 97.6096,
+      "5-op table, graph": 99.6203
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 1.1904,
+      "4-op table, graph": 1.3566,
+      "5-op table, graph": 1.3718
+     },
+     "reducible_pct": 84.812
+    }
+   ],
+   "seconds": 33.5
+  },
+  "2": {
+   "n_qubits": 2,
+   "n_ops": 28,
+   "circuits": 17847788,
+   "classes": 316270,
+   "orbits": 4606761,
+   "reducible_orbits": 2961453,
+   "optima_proved_random_sample": 20000,
+   "outputs": {
+    "class_checked": 12823676,
+    "longer_than_5": 996607,
+    "longer_than_5_proved": 996607,
+    "proof_probability_for_longer_outputs": 1.0
+   },
+   "label_independence": {
+    "random_circuits": 20000,
+    "by_length": {
+     "2": 1,
+     "3": 20,
+     "4": 685,
+     "5": 19294
+    },
+    "mismatches": {
+     "four_window": 0,
+     "four_graph": 0,
+     "five_graph": 0
+    }
+   },
+   "rows": [
+    {
+     "subset": "L=1..5",
+     "circuits": 17847788,
+     "orbits": 4606761,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 17838458,
+      "4-op table, window": {
+       "mean_gain_pct": 16.85,
+       "aggregate_gain_pct": 20.802,
+       "shorter_same_longer_pct": [
+        55.935,
+        42.429,
+        1.636
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 17.962,
+       "aggregate_gain_pct": 22.076,
+       "shorter_same_longer_pct": [
+        59.972,
+        37.356,
+        2.672
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 18.157,
+       "aggregate_gain_pct": 22.265,
+       "shorter_same_longer_pct": [
+        60.525,
+        36.862,
+        2.613
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 16.812,
+       "aggregate_gain_pct": 21.475,
+       "shorter_same_longer_pct": [
+        59.264,
+        33.82,
+        6.916
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 16.422,
+      "4-op table, graph": 17.857,
+      "5-op table, graph": 18.026,
+      "best <= 5-op equivalent (min serial duration)": 16.943
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 91.2711,
+      "4-op table, graph": 98.58,
+      "5-op table, graph": 99.6544
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 5.1281,
+      "4-op table, graph": 6.7454,
+      "5-op table, graph": 6.7641
+     },
+     "reducible_pct": 64.8
+    },
+    {
+     "subset": "L=1..4",
+     "circuits": 637420,
+     "orbits": 169705,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 635866,
+      "4-op table, window": {
+       "mean_gain_pct": 13.398,
+       "aggregate_gain_pct": 17.01,
+       "shorter_same_longer_pct": [
+        43.98,
+        54.913,
+        1.107
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 13.925,
+       "aggregate_gain_pct": 17.601,
+       "shorter_same_longer_pct": [
+        46.329,
+        52.004,
+        1.667
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 13.943,
+       "aggregate_gain_pct": 17.624,
+       "shorter_same_longer_pct": [
+        46.336,
+        52.006,
+        1.658
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 13.317,
+       "aggregate_gain_pct": 17.241,
+       "shorter_same_longer_pct": [
+        47.104,
+        47.676,
+        5.22
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 13.216,
+      "4-op table, graph": 13.931,
+      "5-op table, graph": 13.947,
+      "best <= 5-op equivalent (min serial duration)": 13.581
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 95.399,
+      "4-op table, graph": 99.1964,
+      "5-op table, graph": 99.4145
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 1.5745,
+      "4-op table, graph": 2.0012,
+      "5-op table, graph": 2.0078
+     },
+     "reducible_pct": 51.606
+    },
+    {
+     "subset": "L=1",
+     "circuits": 28,
+     "orbits": 11,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 22,
+      "4-op table, window": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0,
+      "best <= 5-op equivalent (min serial duration)": 0.0
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 100.0,
+      "4-op table, graph": 100.0,
+      "5-op table, graph": 100.0
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0
+     },
+     "reducible_pct": 0.0
+    },
+    {
+     "subset": "L=2",
+     "circuits": 784,
+     "orbits": 246,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 748,
+      "4-op table, window": {
+       "mean_gain_pct": 5.159,
+       "aggregate_gain_pct": 6.72,
+       "shorter_same_longer_pct": [
+        13.52,
+        86.48,
+        0.0
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 5.159,
+       "aggregate_gain_pct": 6.72,
+       "shorter_same_longer_pct": [
+        13.52,
+        86.48,
+        0.0
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 5.159,
+       "aggregate_gain_pct": 6.72,
+       "shorter_same_longer_pct": [
+        13.52,
+        86.48,
+        0.0
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 5.423,
+       "aggregate_gain_pct": 6.948,
+       "shorter_same_longer_pct": [
+        14.541,
+        85.459,
+        0.0
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 5.159,
+      "4-op table, graph": 5.159,
+      "5-op table, graph": 5.159,
+      "best <= 5-op equivalent (min serial duration)": 5.423
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 98.9796,
+      "4-op table, graph": 98.9796,
+      "5-op table, graph": 98.9796
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0
+     },
+     "reducible_pct": 14.541
+    },
+    {
+     "subset": "L=3",
+     "circuits": 21952,
+     "orbits": 6176,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 21736,
+      "4-op table, window": {
+       "mean_gain_pct": 9.522,
+       "aggregate_gain_pct": 12.35,
+       "shorter_same_longer_pct": [
+        29.674,
+        69.798,
+        0.528
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 9.753,
+       "aggregate_gain_pct": 12.607,
+       "shorter_same_longer_pct": [
+        30.676,
+        68.686,
+        0.638
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 9.76,
+       "aggregate_gain_pct": 12.618,
+       "shorter_same_longer_pct": [
+        30.676,
+        68.686,
+        0.638
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 9.748,
+       "aggregate_gain_pct": 12.659,
+       "shorter_same_longer_pct": [
+        31.979,
+        65.324,
+        2.697
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 9.505,
+      "4-op table, graph": 9.769,
+      "5-op table, graph": 9.776,
+      "best <= 5-op equivalent (min serial duration)": 9.932
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 97.7679,
+      "4-op table, graph": 99.2074,
+      "5-op table, graph": 99.3714
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0547,
+      "4-op table, graph": 0.1276,
+      "5-op table, graph": 0.1276
+     },
+     "reducible_pct": 33.919
+    },
+    {
+     "subset": "L=4",
+     "circuits": 614656,
+     "orbits": 163272,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 613360,
+      "4-op table, window": {
+       "mean_gain_pct": 13.546,
+       "aggregate_gain_pct": 17.146,
+       "shorter_same_longer_pct": [
+        44.532,
+        54.339,
+        1.129
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 14.084,
+       "aggregate_gain_pct": 17.746,
+       "shorter_same_longer_pct": [
+        46.932,
+        51.362,
+        1.706
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 14.103,
+       "aggregate_gain_pct": 17.77,
+       "shorter_same_longer_pct": [
+        46.94,
+        51.364,
+        1.697
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 13.453,
+       "aggregate_gain_pct": 17.374,
+       "shorter_same_longer_pct": [
+        47.688,
+        46.995,
+        5.317
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 13.358,
+      "4-op table, graph": 14.089,
+      "5-op table, graph": 14.106,
+      "best <= 5-op equivalent (min serial duration)": 13.72
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 95.3096,
+      "4-op table, graph": 99.1963,
+      "5-op table, graph": 99.4166
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 1.6308,
+      "4-op table, graph": 2.0708,
+      "5-op table, graph": 2.0776
+     },
+     "reducible_pct": 52.287
+    },
+    {
+     "subset": "L=5",
+     "circuits": 17210368,
+     "orbits": 4437056,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 17202592,
+      "4-op table, window": {
+       "mean_gain_pct": 16.977,
+       "aggregate_gain_pct": 20.915,
+       "shorter_same_longer_pct": [
+        56.378,
+        41.967,
+        1.656
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 18.112,
+       "aggregate_gain_pct": 22.21,
+       "shorter_same_longer_pct": [
+        60.477,
+        36.813,
+        2.71
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 18.313,
+       "aggregate_gain_pct": 22.404,
+       "shorter_same_longer_pct": [
+        61.051,
+        36.301,
+        2.648
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 16.941,
+       "aggregate_gain_pct": 21.602,
+       "shorter_same_longer_pct": [
+        59.714,
+        33.307,
+        6.979
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 16.541,
+      "4-op table, graph": 18.002,
+      "5-op table, graph": 18.177,
+      "best <= 5-op equivalent (min serial duration)": 17.067
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 91.1183,
+      "4-op table, graph": 98.5571,
+      "5-op table, graph": 99.6633
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 5.2597,
+      "4-op table, graph": 6.9211,
+      "5-op table, graph": 6.9402
+     },
+     "reducible_pct": 65.289
+    }
+   ],
+   "seconds": 481.0
+  },
+  "3": {
+   "n_qubits": 3,
+   "n_ops": 44,
+   "circuits": 168751484,
+   "classes": 3578505,
+   "orbits": 14902167,
+   "reducible_orbits": 7430754,
+   "optima_proved_random_sample": 20000,
+   "outputs": {
+    "class_checked": 40201913,
+    "longer_than_5": 4504588,
+    "longer_than_5_proved": 225169,
+    "proof_probability_for_longer_outputs": 0.05
+   },
+   "label_independence": {
+    "random_circuits": 20000,
+    "by_length": {
+     "3": 13,
+     "4": 415,
+     "5": 19572
+    },
+    "mismatches": {
+     "four_window": 0,
+     "four_graph": 0,
+     "five_graph": 0
+    }
+   },
+   "rows": [
+    {
+     "subset": "L=1..5",
+     "circuits": 168751484,
+     "orbits": 14902167,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 168685055,
+      "4-op table, window": {
+       "mean_gain_pct": 12.155,
+       "aggregate_gain_pct": 15.608,
+       "shorter_same_longer_pct": [
+        43.856,
+        54.45,
+        1.695
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 13.086,
+       "aggregate_gain_pct": 16.721,
+       "shorter_same_longer_pct": [
+        47.995,
+        49.323,
+        2.683
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 13.184,
+       "aggregate_gain_pct": 16.828,
+       "shorter_same_longer_pct": [
+        48.23,
+        49.12,
+        2.65
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 11.234,
+       "aggregate_gain_pct": 15.514,
+       "shorter_same_longer_pct": [
+        45.628,
+        46.361,
+        8.011
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 11.839,
+      "4-op table, graph": 13.094,
+      "5-op table, graph": 13.174,
+      "best <= 5-op equivalent (min serial duration)": 11.518
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 93.5235,
+      "4-op table, graph": 99.37,
+      "5-op table, graph": 99.8407
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 7.9271,
+      "4-op table, graph": 10.3373,
+      "5-op table, graph": 10.3464
+     },
+     "reducible_pct": 50.188
+    },
+    {
+     "subset": "L=1..4",
+     "circuits": 3835260,
+     "orbits": 359191,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 3827880,
+      "4-op table, window": {
+       "mean_gain_pct": 9.554,
+       "aggregate_gain_pct": 12.599,
+       "shorter_same_longer_pct": [
+        33.504,
+        65.479,
+        1.017
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 10.02,
+       "aggregate_gain_pct": 13.146,
+       "shorter_same_longer_pct": [
+        35.796,
+        62.741,
+        1.463
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 10.036,
+       "aggregate_gain_pct": 13.168,
+       "shorter_same_longer_pct": [
+        35.801,
+        62.74,
+        1.459
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 9.219,
+       "aggregate_gain_pct": 12.551,
+       "shorter_same_longer_pct": [
+        36.078,
+        58.763,
+        5.159
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 9.448,
+      "4-op table, graph": 10.071,
+      "5-op table, graph": 10.085,
+      "best <= 5-op equivalent (min serial duration)": 9.539
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 96.3296,
+      "4-op table, graph": 99.5558,
+      "5-op table, graph": 99.6651
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 2.3216,
+      "4-op table, graph": 2.9643,
+      "5-op table, graph": 2.9666
+     },
+     "reducible_pct": 39.956
+    },
+    {
+     "subset": "L=1",
+     "circuits": 44,
+     "orbits": 11,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 35,
+      "4-op table, window": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0,
+      "best <= 5-op equivalent (min serial duration)": 0.0
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 100.0,
+      "4-op table, graph": 100.0,
+      "5-op table, graph": 100.0
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0
+     },
+     "reducible_pct": 0.0
+    },
+    {
+     "subset": "L=2",
+     "circuits": 1936,
+     "orbits": 268,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 1855,
+      "4-op table, window": {
+       "mean_gain_pct": 3.522,
+       "aggregate_gain_pct": 4.787,
+       "shorter_same_longer_pct": [
+        9.659,
+        90.341,
+        0.0
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 3.522,
+       "aggregate_gain_pct": 4.787,
+       "shorter_same_longer_pct": [
+        9.659,
+        90.341,
+        0.0
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 3.522,
+       "aggregate_gain_pct": 4.787,
+       "shorter_same_longer_pct": [
+        9.659,
+        90.341,
+        0.0
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 3.842,
+       "aggregate_gain_pct": 5.086,
+       "shorter_same_longer_pct": [
+        10.899,
+        89.101,
+        0.0
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 3.522,
+      "4-op table, graph": 3.522,
+      "5-op table, graph": 3.522,
+      "best <= 5-op equivalent (min serial duration)": 3.842
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 98.7603,
+      "4-op table, graph": 98.7603,
+      "5-op table, graph": 98.7603
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0
+     },
+     "reducible_pct": 10.899
+    },
+    {
+     "subset": "L=3",
+     "circuits": 85184,
+     "orbits": 8992,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 84455,
+      "4-op table, window": {
+       "mean_gain_pct": 6.682,
+       "aggregate_gain_pct": 8.998,
+       "shorter_same_longer_pct": [
+        21.911,
+        77.68,
+        0.409
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 6.86,
+       "aggregate_gain_pct": 9.213,
+       "shorter_same_longer_pct": [
+        22.75,
+        76.757,
+        0.493
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 6.866,
+       "aggregate_gain_pct": 9.223,
+       "shorter_same_longer_pct": [
+        22.75,
+        76.757,
+        0.493
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 6.805,
+       "aggregate_gain_pct": 9.229,
+       "shorter_same_longer_pct": [
+        23.866,
+        73.845,
+        2.289
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 6.694,
+      "4-op table, graph": 6.904,
+      "5-op table, graph": 6.91,
+      "best <= 5-op equivalent (min serial duration)": 6.987
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 98.3166,
+      "4-op table, graph": 99.4999,
+      "5-op table, graph": 99.6267
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0423,
+      "4-op table, graph": 0.0986,
+      "5-op table, graph": 0.0986
+     },
+     "reducible_pct": 25.401
+    },
+    {
+     "subset": "L=4",
+     "circuits": 3748096,
+     "orbits": 349920,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 3741535,
+      "4-op table, window": {
+       "mean_gain_pct": 9.622,
+       "aggregate_gain_pct": 12.665,
+       "shorter_same_longer_pct": [
+        33.78,
+        65.189,
+        1.031
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 10.095,
+       "aggregate_gain_pct": 13.218,
+       "shorter_same_longer_pct": [
+        36.107,
+        62.408,
+        1.485
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 10.11,
+       "aggregate_gain_pct": 13.24,
+       "shorter_same_longer_pct": [
+        36.112,
+        62.407,
+        1.481
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 9.277,
+       "aggregate_gain_pct": 12.612,
+       "shorter_same_longer_pct": [
+        36.369,
+        58.404,
+        5.227
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 9.513,
+      "4-op table, graph": 10.146,
+      "5-op table, graph": 10.16,
+      "best <= 5-op equivalent (min serial duration)": 9.6
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 96.2832,
+      "4-op table, graph": 99.5575,
+      "5-op table, graph": 99.6665
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 2.3746,
+      "4-op table, graph": 3.031,
+      "5-op table, graph": 3.0334
+     },
+     "reducible_pct": 40.302
+    },
+    {
+     "subset": "L=5",
+     "circuits": 164916224,
+     "orbits": 14542976,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 164857175,
+      "4-op table, window": {
+       "mean_gain_pct": 12.216,
+       "aggregate_gain_pct": 15.665,
+       "shorter_same_longer_pct": [
+        44.097,
+        54.193,
+        1.71
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 13.157,
+       "aggregate_gain_pct": 16.789,
+       "shorter_same_longer_pct": [
+        48.279,
+        49.01,
+        2.711
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 13.257,
+       "aggregate_gain_pct": 16.898,
+       "shorter_same_longer_pct": [
+        48.519,
+        48.803,
+        2.678
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 11.28,
+       "aggregate_gain_pct": 15.57,
+       "shorter_same_longer_pct": [
+        45.85,
+        46.073,
+        8.077
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 11.895,
+      "4-op table, graph": 13.164,
+      "5-op table, graph": 13.245,
+      "best <= 5-op equivalent (min serial duration)": 11.564
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 93.4583,
+      "4-op table, graph": 99.3656,
+      "5-op table, graph": 99.8448
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 8.0575,
+      "4-op table, graph": 10.5088,
+      "5-op table, graph": 10.518
+     },
+     "reducible_pct": 50.425
+    }
+   ],
+   "seconds": 994.1
+  },
+  "4": {
+   "n_qubits": 4,
+   "n_ops": 62,
+   "circuits": 931151402,
+   "classes": 20972375,
+   "orbits": 23096163,
+   "reducible_orbits": 9659608,
+   "optima_proved_random_sample": 20000,
+   "outputs": {
+    "class_checked": 61831203,
+    "longer_than_5": 7457286,
+    "longer_than_5_proved": 372104,
+    "proof_probability_for_longer_outputs": 0.05
+   },
+   "label_independence": {
+    "random_circuits": 20000,
+    "by_length": {
+     "3": 5,
+     "4": 320,
+     "5": 19675
+    },
+    "mismatches": {
+     "four_window": 0,
+     "four_graph": 0,
+     "five_graph": 0
+    }
+   },
+   "rows": [
+    {
+     "subset": "L=1..5",
+     "circuits": 931151402,
+     "orbits": 23096163,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 930879950,
+      "4-op table, window": {
+       "mean_gain_pct": 9.51,
+       "aggregate_gain_pct": 12.516,
+       "shorter_same_longer_pct": [
+        36.27,
+        62.307,
+        1.423
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 10.278,
+       "aggregate_gain_pct": 13.453,
+       "shorter_same_longer_pct": [
+        40.089,
+        57.697,
+        2.214
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 10.335,
+       "aggregate_gain_pct": 13.521,
+       "shorter_same_longer_pct": [
+        40.208,
+        57.595,
+        2.196
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 8.097,
+       "aggregate_gain_pct": 11.87,
+       "shorter_same_longer_pct": [
+        36.39,
+        55.69,
+        7.92
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 9.289,
+      "4-op table, graph": 10.333,
+      "5-op table, graph": 10.379,
+      "best <= 5-op equivalent (min serial duration)": 8.494
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 95.2654,
+      "4-op table, graph": 99.6783,
+      "5-op table, graph": 99.9147
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 9.3433,
+      "4-op table, graph": 11.8926,
+      "5-op table, graph": 11.8974
+     },
+     "reducible_pct": 39.833
+    },
+    {
+     "subset": "L=1..4",
+     "circuits": 15018570,
+     "orbits": 440887,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 14995950,
+      "4-op table, window": {
+       "mean_gain_pct": 7.405,
+       "aggregate_gain_pct": 10.009,
+       "shorter_same_longer_pct": [
+        27.196,
+        72.009,
+        0.794
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 7.795,
+       "aggregate_gain_pct": 10.482,
+       "shorter_same_longer_pct": [
+        29.232,
+        69.652,
+        1.116
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 7.807,
+       "aggregate_gain_pct": 10.5,
+       "shorter_same_longer_pct": [
+        29.236,
+        69.65,
+        1.114
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 6.946,
+       "aggregate_gain_pct": 9.764,
+       "shorter_same_longer_pct": [
+        29.033,
+        66.323,
+        4.645
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 7.353,
+      "4-op table, graph": 7.865,
+      "5-op table, graph": 7.876,
+      "best <= 5-op equivalent (min serial duration)": 7.3
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 97.1642,
+      "4-op table, graph": 99.7393,
+      "5-op table, graph": 99.7955
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 2.635,
+      "4-op table, graph": 3.2966,
+      "5-op table, graph": 3.2973
+     },
+     "reducible_pct": 32.228
+    },
+    {
+     "subset": "L=1",
+     "circuits": 62,
+     "orbits": 11,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 50,
+      "4-op table, window": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0,
+      "best <= 5-op equivalent (min serial duration)": 0.0
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 100.0,
+      "4-op table, graph": 100.0,
+      "5-op table, graph": 100.0
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0
+     },
+     "reducible_pct": 0.0
+    },
+    {
+     "subset": "L=2",
+     "circuits": 3844,
+     "orbits": 269,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 3700,
+      "4-op table, window": {
+       "mean_gain_pct": 2.642,
+       "aggregate_gain_pct": 3.72,
+       "shorter_same_longer_pct": [
+        7.492,
+        92.508,
+        0.0
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 2.642,
+       "aggregate_gain_pct": 3.72,
+       "shorter_same_longer_pct": [
+        7.492,
+        92.508,
+        0.0
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 2.642,
+       "aggregate_gain_pct": 3.72,
+       "shorter_same_longer_pct": [
+        7.492,
+        92.508,
+        0.0
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 2.962,
+       "aggregate_gain_pct": 4.04,
+       "shorter_same_longer_pct": [
+        8.741,
+        91.259,
+        0.0
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 2.642,
+      "4-op table, graph": 2.642,
+      "5-op table, graph": 2.642,
+      "best <= 5-op equivalent (min serial duration)": 2.962
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 98.7513,
+      "4-op table, graph": 98.7513,
+      "5-op table, graph": 98.7513
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0,
+      "4-op table, graph": 0.0,
+      "5-op table, graph": 0.0
+     },
+     "reducible_pct": 8.741
+    },
+    {
+     "subset": "L=3",
+     "circuits": 238328,
+     "orbits": 9519,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 236600,
+      "4-op table, window": {
+       "mean_gain_pct": 5.11,
+       "aggregate_gain_pct": 7.076,
+       "shorter_same_longer_pct": [
+        17.4,
+        82.308,
+        0.292
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 5.248,
+       "aggregate_gain_pct": 7.254,
+       "shorter_same_longer_pct": [
+        18.088,
+        81.56,
+        0.352
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 5.252,
+       "aggregate_gain_pct": 7.262,
+       "shorter_same_longer_pct": [
+        18.088,
+        81.56,
+        0.352
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 5.168,
+       "aggregate_gain_pct": 7.251,
+       "shorter_same_longer_pct": [
+        19.012,
+        79.078,
+        1.91
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 5.138,
+      "4-op table, graph": 5.303,
+      "5-op table, graph": 5.307,
+      "best <= 5-op equivalent (min serial duration)": 5.352
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 98.7261,
+      "4-op table, graph": 99.6694,
+      "5-op table, graph": 99.76
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 0.0302,
+      "4-op table, graph": 0.0705,
+      "5-op table, graph": 0.0705
+     },
+     "reducible_pct": 20.209
+    },
+    {
+     "subset": "L=4",
+     "circuits": 14776336,
+     "orbits": 431088,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 14755600,
+      "4-op table, window": {
+       "mean_gain_pct": 7.443,
+       "aggregate_gain_pct": 10.047,
+       "shorter_same_longer_pct": [
+        27.36,
+        71.838,
+        0.802
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 7.838,
+       "aggregate_gain_pct": 10.524,
+       "shorter_same_longer_pct": [
+        29.418,
+        69.454,
+        1.129
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 7.849,
+       "aggregate_gain_pct": 10.542,
+       "shorter_same_longer_pct": [
+        29.421,
+        69.452,
+        1.127
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 6.976,
+       "aggregate_gain_pct": 9.796,
+       "shorter_same_longer_pct": [
+        29.2,
+        66.11,
+        4.69
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 7.39,
+      "4-op table, graph": 7.908,
+      "5-op table, graph": 7.919,
+      "best <= 5-op equivalent (min serial duration)": 7.332
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 97.1386,
+      "4-op table, graph": 99.7407,
+      "5-op table, graph": 99.7963
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 2.6777,
+      "4-op table, graph": 3.3495,
+      "5-op table, graph": 3.3502
+     },
+     "reducible_pct": 32.428
+    },
+    {
+     "subset": "L=5",
+     "circuits": 916132832,
+     "orbits": 22655276,
+     "scheduled_duration": {
+      "circuits_with_nonzero_duration": 915884000,
+      "4-op table, window": {
+       "mean_gain_pct": 9.544,
+       "aggregate_gain_pct": 12.55,
+       "shorter_same_longer_pct": [
+        36.419,
+        62.148,
+        1.433
+       ]
+      },
+      "4-op table, graph": {
+       "mean_gain_pct": 10.319,
+       "aggregate_gain_pct": 13.493,
+       "shorter_same_longer_pct": [
+        40.267,
+        57.501,
+        2.232
+       ]
+      },
+      "5-op table, graph": {
+       "mean_gain_pct": 10.377,
+       "aggregate_gain_pct": 13.562,
+       "shorter_same_longer_pct": [
+        40.388,
+        57.398,
+        2.214
+       ]
+      },
+      "best <= 5-op equivalent (min serial duration)": {
+       "mean_gain_pct": 8.116,
+       "aggregate_gain_pct": 11.898,
+       "shorter_same_longer_pct": [
+        36.511,
+        55.516,
+        7.973
+       ]
+      }
+     },
+     "serial_duration_mean_gain_pct": {
+      "4-op table, window": 9.321,
+      "4-op table, graph": 10.373,
+      "5-op table, graph": 10.42,
+      "best <= 5-op equivalent (min serial duration)": 8.514
+     },
+     "reaches_serial_optimum_pct": {
+      "4-op table, window": 95.2343,
+      "4-op table, graph": 99.6773,
+      "5-op table, graph": 99.9167
+     },
+     "beats_serial_optimum_pct": {
+      "4-op table, window": 9.4532,
+      "4-op table, graph": 12.0335,
+      "5-op table, graph": 12.0384
+     },
+     "reducible_pct": 39.958
+    }
+   ],
+   "seconds": 2121.5
+  }
+ },
+ "seconds_total": 3630.1
+}
