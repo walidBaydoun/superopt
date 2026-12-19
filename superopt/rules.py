@@ -43,7 +43,8 @@ from .circuit import N_CLBITS
 from .kingston import rule_weights
 from .enumerate import COST_KEYS, PRIMARY, SECONDARY, Alphabet, circuit_depth, fingerprints, group_ids
 from .semantics import count_h
-from .verifier import discard_matrix, equal_exact, exact_channel
+from .verifier import discard_matrix, exact_channel_pair
+from .zeta8 import pair_equal
 
 WEIGHTS = rule_weights()   # error rates in %, IBM Kingston medians, see docstring
 KINDS = ("pure", "secondary", "trade")
@@ -116,9 +117,9 @@ class _Search:
     def channel(self, i):
         if i not in self._cache:
             c = self.alpha.decode(self.rows[i])
-            m = exact_channel(c)
+            m = exact_channel_pair(c)          # (A, B) = A + B w; B is None without T
             if self.discard is not None:
-                m = discard_matrix(self.discard) @ m
+                m = tuple(None if x is None else discard_matrix(self.discard) @ x for x in m)
             if len(self._cache) >= 50_000:
                 self._cache.clear()
             self._cache[i] = (m, count_h(c))
@@ -133,7 +134,7 @@ class _Search:
                 break
             mi, ni = self.channel(i)
             mj, nj = self.channel(j)
-            if equal_exact(mi, ni, mj, nj):
+            if pair_equal(mi, ni, mj, nj):
                 yield j
 
 
@@ -183,10 +184,13 @@ def _orbit_duplicate(alpha, row, c):
 
 
 def extract(max_len=4, n_qubits=3, weights=WEIGHTS, discards=tuple(range(N_CLBITS)),
-            min_len=2, log=print):
-    """Find all verified cost-reducing rules up to max_len. Returns (rules, stats)."""
+            min_len=2, log=print, gates="clifford"):
+    """Find all verified cost-reducing rules up to max_len. Returns (rules, stats).
+
+    gates="clifford" is the published 38-op alphabet; "clifford+t" adds T and T^dagger.
+    """
     t0 = time.time()
-    alpha = Alphabet(n_qubits)
+    alpha = Alphabet(n_qubits, gates)
     log(f"alphabet: {alpha.n} ops on {n_qubits} qubits, {len(alpha.relabels)} relabelings")
 
     plain = _Search(alpha, max_len, weights, None, log)
@@ -220,6 +224,8 @@ def extract(max_len=4, n_qubits=3, weights=WEIGHTS, discards=tuple(range(N_CLBIT
     stats = summarize(rules)
     stats.update({"max_len": max_len, "n_qubits": n_qubits, "weights": weights,
                   "seconds": round(time.time() - t0, 1)})
+    if gates != "clifford":
+        stats["gates"] = gates
     log(f"done: {len(rules):,} rules in {stats['seconds']}s")
     return rules, stats
 
@@ -264,8 +270,9 @@ def main():
     ap.add_argument("--qubits", type=int, default=3)
     ap.add_argument("--out", default="experiments/rules/rules.json")
     ap.add_argument("--stats", default="experiments/rules/rules_stats.json")
+    ap.add_argument("--gates", default="clifford", choices=["clifford", "clifford+t"])
     args = ap.parse_args()
-    rules, stats = extract(max_len=args.max_len, n_qubits=args.qubits)
+    rules, stats = extract(max_len=args.max_len, n_qubits=args.qubits, gates=args.gates)
     with open(args.out, "w") as f:
         json.dump(rules, f)
     with open(args.stats, "w") as f:

@@ -2,7 +2,8 @@
 
 Encoding
 --------
-Ops are numbered by their position in ``alphabet(n_qubits)`` (38 ops on 3 qubits, including 2 classical copies).
+Ops are numbered by their position in ``alphabet(n_qubits, gates)`` (38 ops on 3 qubits with
+the published Clifford gate set, including 2 classical copies; 44 with gates="clifford+t").
 A circuit of length L is a row of L op indices, first op first. All circuits of
 length L form an array of shape (n_ops**L, L).
 
@@ -21,7 +22,9 @@ are fixed random vectors of small Gaussian integers. Because channels are linear
 probing with arbitrary vectors (not only physical states) is valid, and the
 whole computation stays in exact integer arithmetic (all values far below 2**53,
 so float64 is exact). Each fingerprint is rescaled by 2**(L_max - nH) so that
-circuits with different numbers of H gates are comparable.
+circuits with different numbers of H gates are comparable. With T gates the channel
+is A + B w over Z[w] (zeta8.py); the fingerprint is then the pair (w^T A s, w^T B s),
+still exact integers.
 
 Equivalent circuits always get equal fingerprints. Different circuits almost
 never do; when they do, the exact verifier separates them. There is no rounding,
@@ -39,21 +42,26 @@ from itertools import permutations
 
 import numpy as np
 
-from .circuit import N_CLBITS, N_QUBITS, OP_ARGS, all_ops
+from .circuit import CLIFFORD_GATES, N_CLBITS, N_QUBITS, OP_ARGS, all_ops
 from .semantics import SIZE, op_channel
 
 # Primary costs answer the research question; secondary costs refine it.
 PRIMARY = ("cx", "meas", "cond")          # two-qubit gates, mid-circuit measurements, conditional ops
-SECONDARY = ("oneq", "reset", "copy")     # single-qubit gates (h, s, x), resets, classical copies
+SECONDARY = ("oneq", "reset", "copy")     # single-qubit gates (h, s, x, t, tdg), resets, classical copies
 COST_KEYS = PRIMARY + SECONDARY
 
 
 # ---------- alphabet and costs ----------
 
-def alphabet(n_qubits=N_QUBITS):
-    """The ops on qubits 0..n_qubits-1 and both classical bits, in all_ops() order."""
+def alphabet(n_qubits=N_QUBITS, gates=CLIFFORD_GATES):
+    """The ops on qubits 0..n_qubits-1 and both classical bits, in all_ops() order.
+
+    For more than 3 qubits this is all_ops(n_qubits, 2, gates) (used for the scaling study).
+    """
+    if n_qubits > N_QUBITS:
+        return all_ops(n_qubits, N_CLBITS, gates)
     out = []
-    for op in all_ops():
+    for op in all_ops(gates=gates):
         qubits = [a for kind, a in zip(OP_ARGS[op[0]], op[1:]) if kind == "q"]
         if all(q < n_qubits for q in qubits):
             out.append(op)
@@ -64,7 +72,7 @@ def op_cost(op):
     """(cx, meas, cond, oneq, reset, copy) counts of one op."""
     name = op[0]
     return (int(name == "cx"), int(name == "measure"), int(name in ("if_x", "if_z")),
-            int(name in ("h", "s", "x")), int(name == "reset"), int(name == "copy"))
+            int(name in ("h", "s", "x", "t", "tdg")), int(name == "reset"), int(name == "copy"))
 
 
 def circuit_cost(circuit):
@@ -109,9 +117,10 @@ def relabelings(n_qubits=N_QUBITS):
 class Alphabet:
     """Op alphabet with index maps, relabeling tables and per-op data."""
 
-    def __init__(self, n_qubits=N_QUBITS):
+    def __init__(self, n_qubits=N_QUBITS, gates=CLIFFORD_GATES):
         self.n_qubits = n_qubits
-        self.ops = alphabet(n_qubits)
+        self.ops = alphabet(n_qubits, gates)
+        self.has_t = any(op[0] in ("t", "tdg") for op in self.ops)
         self.n = len(self.ops)
         self.index = {op: i for i, op in enumerate(self.ops)}
         self.relabels = relabelings(n_qubits)
@@ -172,6 +181,17 @@ def _exact_ops(alpha):
     return np.stack([op_channel(op, exact=True) for op in alpha.ops])  # (n, 256, 256)
 
 
+def _exact_op_pairs(alpha):
+    """(Ea, Eb), each (n, 256, 256): op o's exact channel is Ea[o] + Eb[o] w (Clifford+T)."""
+    from .verifier import _op_pair
+    ea, eb = [], []
+    for op in alpha.ops:
+        a, b = _op_pair(op)
+        ea.append(a.toarray())
+        eb.append(np.zeros((SIZE, SIZE), dtype=complex) if b is None else b.toarray())
+    return np.stack(ea), np.stack(eb)
+
+
 def probes(n_probes=4, seed=435, bound=1000):
     """Fixed random Gaussian-integer vectors s_p (inputs) and w_p (read-outs)."""
     rng = np.random.default_rng(seed)
@@ -201,12 +221,36 @@ def _suffix_vectors(E, w, b):
     return L
 
 
+def _prefix_pairs(Ea, Eb, s, a):
+    """Pair version of _prefix_vectors: R = Ra + Rb w, applying E = Ea + Eb w."""
+    Ra, Rb = s[:, None, :], np.zeros_like(s[:, None, :])
+    for _ in range(a):
+        na = np.tensordot(Ra, Ea, axes=([2], [2])) + 1j * np.tensordot(Rb, Eb, axes=([2], [2]))
+        nb = np.tensordot(Rb, Ea, axes=([2], [2])) + np.tensordot(Ra, Eb, axes=([2], [2]))
+        Ra, Rb = na.reshape(na.shape[0], -1, SIZE), nb.reshape(nb.shape[0], -1, SIZE)
+    return Ra, Rb
+
+
+def _suffix_pairs(Ea, Eb, w, b):
+    """Pair version of _suffix_vectors: L = La + Lb w, multiplying E = Ea + Eb w on the right."""
+    La, Lb = w[:, None, :], np.zeros_like(w[:, None, :])
+    for _ in range(b):
+        na = np.tensordot(La, Ea, axes=([2], [1])) + 1j * np.tensordot(Lb, Eb, axes=([2], [1]))
+        nb = np.tensordot(La, Eb, axes=([2], [1])) + np.tensordot(Lb, Ea, axes=([2], [1]))
+        La = np.ascontiguousarray(na.transpose(0, 2, 1, 3)).reshape(na.shape[0], -1, SIZE)
+        Lb = np.ascontiguousarray(nb.transpose(0, 2, 1, 3)).reshape(nb.shape[0], -1, SIZE)
+    return La, Lb
+
+
 def fingerprints(alpha, max_len=4, discard_matrix=None, n_probes=4, seed=435):
     """Exact fingerprints of every circuit of length 0..max_len.
 
-    Returns rows (N, max_len) padded with -1, lengths (N,), fp (N, 2 * n_probes) int64.
+    Returns rows (N, max_len) padded with -1, lengths (N,), fp (N, 2 * n_probes) int64
+    (N, 4 * n_probes with T gates: the w-part is appended).
     With discard_matrix D (256x256), fingerprints are taken after D (forgetting a bit).
     """
+    if alpha.has_t:
+        return _fingerprints_t(alpha, max_len, discard_matrix, n_probes, seed)
     E = _exact_ops(alpha)
     s, w = probes(n_probes, seed)
     if discard_matrix is not None:
@@ -229,6 +273,34 @@ def fingerprints(alpha, max_len=4, discard_matrix=None, n_probes=4, seed=435):
         all_rows.append(padded)
         all_len.append(np.full(len(rows), L, dtype=np.int64))
         all_fp.append(np.round(fp).astype(np.int64))
+    return np.concatenate(all_rows), np.concatenate(all_len), np.concatenate(all_fp)
+
+
+def _fingerprints_t(alpha, max_len, discard_matrix, n_probes, seed):
+    """fingerprints() for an alphabet with T: exact over Z[w] in pair form."""
+    Ea, Eb = _exact_op_pairs(alpha)
+    s, w = probes(n_probes, seed)
+    if discard_matrix is not None:
+        w = w @ discard_matrix
+    all_rows, all_len, all_fp = [], [], []
+    for L in range(max_len + 1):
+        a = (L + 1) // 2
+        b = L - a
+        Ra, Rb = _prefix_pairs(Ea, Eb, s, a)
+        La, Lb = _suffix_pairs(Ea, Eb, w, b)
+        Fa = (np.matmul(Ra, La.transpose(0, 2, 1)) + 1j * np.matmul(Rb, Lb.transpose(0, 2, 1))).reshape(n_probes, -1)
+        Fb = (np.matmul(Rb, La.transpose(0, 2, 1)) + np.matmul(Ra, Lb.transpose(0, 2, 1))).reshape(n_probes, -1)
+        rows = alpha.all_circuits(L)
+        nh = alpha.is_h[rows].sum(axis=1) if L else np.zeros(1, dtype=np.int64)
+        scale = 2.0 ** (max_len - nh)
+        fp = np.concatenate([(Fa * scale).real, (Fa * scale).imag, (Fb * scale).real, (Fb * scale).imag], axis=0).T
+        assert np.all(np.abs(fp) < 2.0**52), "fingerprint too large to be exact"
+        assert np.array_equal(fp, np.round(fp)), "fingerprint not integral"
+        padded = np.full((len(rows), max_len), -1, dtype=np.int64)
+        padded[:, :L] = rows
+        all_rows.append(padded)
+        all_len.append(np.full(len(rows), L, dtype=np.int64))
+        all_fp.append(fp.astype(np.int64))
     return np.concatenate(all_rows), np.concatenate(all_len), np.concatenate(all_fp)
 
 

@@ -1,0 +1,3525 @@
+{
+ "published": "experiments/rules/rules.json",
+ "published_sha256": "51900944cff90343033a1a5a6b4f73cff005c7405e01bd21ee731dad81ec01d3",
+ "regenerated_sha256": "51900944cff90343033a1a5a6b4f73cff005c7405e01bd21ee731dad81ec01d3",
+ "regenerated_identical": true,
+ "n_rules": 149254,
+ "integer_weights": {
+  "cx": 1828,
+  "meas": 9521,
+  "cond": 4151,
+  "oneq": 236,
+  "reset": 9521,
+  "copy": 4151
+ },
+ "n_not_strictly_cheaper": 58,
+ "n_equal_integer_weight": 58,
+ "n_heavier_integer_weight": 0,
+ "equal_weight_by_context": {
+  "plain": 35,
+  "c0": 13,
+  "c1": 10
+ },
+ "equal_weight_by_size": {
+  "4": 58
+ },
+ "equal_weight_redundant": 5,
+ "equal_weight_rules": [
+  {
+   "lhs": [
+    [
+     "h",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "s",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "s",
+     0
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "x",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "x",
+     0
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "s",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "s",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "x",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "x",
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "x",
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "s",
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "s",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "x",
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "x",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "s",
+     1
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "s",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "x",
+     1
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "x",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 2,
+    "reset": 0,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 2,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     2,
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     2,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 2,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "reset",
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "reset",
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 2,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "reset",
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 2,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "copy",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "copy",
+     0,
+     1
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 0,
+    "copy": 1
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 1
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "copy",
+     1,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "copy",
+     1,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 0,
+    "copy": 1
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 1
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     1
+    ],
+    [
+     "copy",
+     1,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "copy",
+     0,
+     1
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 0,
+    "copy": 1
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 1
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "copy",
+     1,
+     0
+    ],
+    [
+     "measure",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "copy",
+     1,
+     0
+    ],
+    [
+     "measure",
+     0,
+     1
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 0,
+    "copy": 1
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 1
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 2,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     2
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "if_x",
+     0,
+     2
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "cx",
+     1,
+     2
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "if_x",
+     0,
+     2
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "copy",
+     1,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "copy",
+     1,
+     0
+    ],
+    [
+     "measure",
+     0,
+     1
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 0,
+    "copy": 1
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 1
+   }
+  },
+  {
+   "lhs": [
+    [
+     "copy",
+     0,
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "copy",
+     0,
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ]
+   ],
+   "discard": null,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 0,
+    "copy": 1
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 1
+   }
+  },
+  {
+   "lhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     1,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "measure",
+     1,
+     1
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 2,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     1,
+     0
+    ],
+    [
+     "measure",
+     0,
+     1
+    ],
+    [
+     "if_x",
+     1,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     1
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     1,
+     1
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     2,
+     0
+    ],
+    [
+     "measure",
+     0,
+     1
+    ],
+    [
+     "if_x",
+     1,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     1
+    ],
+    [
+     "cx",
+     2,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     1,
+     1
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "measure",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "measure",
+     0,
+     1
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 2,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     1
+    ],
+    [
+     "reset",
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "measure",
+     0,
+     1
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 2,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "measure",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "reset",
+     0
+    ],
+    [
+     "h",
+     0
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "measure",
+     0,
+     1
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 0,
+    "meas": 2,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 1,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 0,
+    "meas": 1,
+    "cond": 0,
+    "oneq": 1,
+    "reset": 2,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "measure",
+     0,
+     1
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "if_x",
+     1,
+     0
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ],
+    [
+     "measure",
+     0,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "if_x",
+     1,
+     0
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ],
+    [
+     "measure",
+     1,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "if_x",
+     1,
+     0
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "if_x",
+     1,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "if_x",
+     1,
+     0
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     2
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "if_x",
+     1,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "if_x",
+     1,
+     2
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "if_x",
+     1,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "if_x",
+     1,
+     0
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "cx",
+     1,
+     2
+    ],
+    [
+     "if_x",
+     1,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "reset",
+     1
+    ],
+    [
+     "if_x",
+     1,
+     2
+    ]
+   ],
+   "discard": 0,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": 1,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ],
+    [
+     "measure",
+     2,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     2,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": 1,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": 1,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "measure",
+     2,
+     1
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     2,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": 1,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": 1,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ],
+    [
+     "measure",
+     2,
+     1
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     2,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": 1,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": 1,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "measure",
+     2,
+     1
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     2,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": 1,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "cx",
+     0,
+     1
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     1
+    ]
+   ],
+   "discard": 1,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  },
+  {
+   "lhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "measure",
+     1,
+     1
+    ],
+    [
+     "cx",
+     0,
+     2
+    ],
+    [
+     "if_x",
+     0,
+     0
+    ]
+   ],
+   "rhs": [
+    [
+     "measure",
+     0,
+     0
+    ],
+    [
+     "cx",
+     1,
+     0
+    ],
+    [
+     "reset",
+     0
+    ],
+    [
+     "if_x",
+     0,
+     2
+    ]
+   ],
+   "discard": 1,
+   "cost_lhs": {
+    "cx": 1,
+    "meas": 2,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 0,
+    "copy": 0
+   },
+   "cost_rhs": {
+    "cx": 1,
+    "meas": 1,
+    "cond": 1,
+    "oneq": 0,
+    "reset": 1,
+    "copy": 0
+   }
+  }
+ ],
+ "equal_weight_swaps": {
+  "meas+1 reset-1": 14,
+  "meas-1 reset+1": 44
+ }
+}

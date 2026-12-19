@@ -1,0 +1,269 @@
+{
+ "gates": "clifford+t",
+ "n_qubits": 3,
+ "n_clbits": 2,
+ "max_len": 4,
+ "alphabet_size": 44,
+ "partition": {
+  "levels": [
+   {
+    "level": 1,
+    "new_classes": 44,
+    "expanded": 1,
+    "seconds": 0.0
+   },
+   {
+    "level": 2,
+    "new_classes": 1062,
+    "expanded": 45,
+    "seconds": 0.2
+   },
+   {
+    "level": 3,
+    "new_classes": 18622,
+    "expanded": 1107,
+    "seconds": 5.1
+   },
+   {
+    "level": 4,
+    "new_classes": 266124,
+    "expanded": 19729,
+    "seconds": 86.4
+   }
+  ],
+  "n_classes": 285853,
+  "verified_merges_inline": null,
+  "verified_merges_deferred": 384779,
+  "seconds_verify": 73.0,
+  "seconds_total": 164.6
+ },
+ "discard_partition": {
+  "c0": {
+   "classes": 244261,
+   "merges_verified_exactly": 41592,
+   "seconds": 92.4
+  },
+  "c1": {
+   "classes": 244261,
+   "merges_verified_exactly": 41592,
+   "seconds": 63.1
+  }
+ },
+ "circuits": 3835261,
+ "per_length": [
+  {
+   "context": "plain",
+   "length": 0,
+   "circuits": 1,
+   "distinct_classes_hit": 1,
+   "weight_reducible": 0,
+   "duration_reducible": 0,
+   "weight_optimal_fraction": 1.0,
+   "duration_optimal_fraction": 1.0
+  },
+  {
+   "context": "plain",
+   "length": 1,
+   "circuits": 44,
+   "distinct_classes_hit": 44,
+   "weight_reducible": 0,
+   "duration_reducible": 0,
+   "weight_optimal_fraction": 1.0,
+   "duration_optimal_fraction": 1.0
+  },
+  {
+   "context": "plain",
+   "length": 2,
+   "circuits": 1936,
+   "distinct_classes_hit": 1080,
+   "weight_reducible": 238,
+   "duration_reducible": 187,
+   "weight_optimal_fraction": 0.877066,
+   "duration_optimal_fraction": 0.903409,
+   "mean_weight_saving_pct_of_reducible": 30.019,
+   "mean_duration_saving_ns_of_reducible": 625.54
+  },
+  {
+   "context": "plain",
+   "length": 3,
+   "circuits": 85184,
+   "distinct_classes_hit": 19441,
+   "weight_reducible": 24977,
+   "duration_reducible": 19553,
+   "weight_optimal_fraction": 0.706788,
+   "duration_optimal_fraction": 0.770462,
+   "mean_weight_saving_pct_of_reducible": 22.07,
+   "mean_duration_saving_ns_of_reducible": 689.911
+  },
+  {
+   "context": "plain",
+   "length": 4,
+   "circuits": 3748096,
+   "distinct_classes_hit": 284036,
+   "weight_reducible": 1667110,
+   "duration_reducible": 1284109,
+   "weight_optimal_fraction": 0.555211,
+   "duration_optimal_fraction": 0.657397,
+   "mean_weight_saving_pct_of_reducible": 21.287,
+   "mean_duration_saving_ns_of_reducible": 836.774
+  },
+  {
+   "context": "discard_c0",
+   "length": 0,
+   "circuits": 1,
+   "distinct_classes_hit": 1,
+   "weight_reducible": 0,
+   "duration_reducible": 0,
+   "weight_optimal_fraction": 1.0,
+   "duration_optimal_fraction": 1.0
+  },
+  {
+   "context": "discard_c0",
+   "length": 1,
+   "circuits": 44,
+   "distinct_classes_hit": 44,
+   "weight_reducible": 1,
+   "duration_reducible": 1,
+   "weight_optimal_fraction": 0.977273,
+   "duration_optimal_fraction": 0.977273,
+   "mean_weight_saving_pct_of_reducible": 100.0,
+   "mean_duration_saving_ns_of_reducible": 600.0
+  },
+  {
+   "context": "discard_c0",
+   "length": 2,
+   "circuits": 1936,
+   "distinct_classes_hit": 1037,
+   "weight_reducible": 328,
+   "duration_reducible": 277,
+   "weight_optimal_fraction": 0.830579,
+   "duration_optimal_fraction": 0.856921,
+   "mean_weight_saving_pct_of_reducible": 39.939,
+   "mean_duration_saving_ns_of_reducible": 659.264
+  },
+  {
+   "context": "discard_c0",
+   "length": 3,
+   "circuits": 85184,
+   "distinct_classes_hit": 17623,
+   "weight_reducible": 30155,
+   "duration_reducible": 24947,
+   "weight_optimal_fraction": 0.646002,
+   "duration_optimal_fraction": 0.70714,
+   "mean_weight_saving_pct_of_reducible": 28.112,
+   "mean_duration_saving_ns_of_reducible": 744.967
+  },
+  {
+   "context": "discard_c0",
+   "length": 4,
+   "circuits": 3748096,
+   "distinct_classes_hit": 244261,
+   "weight_reducible": 1908778,
+   "duration_reducible": 1557133,
+   "weight_optimal_fraction": 0.490734,
+   "duration_optimal_fraction": 0.584554,
+   "mean_weight_saving_pct_of_reducible": 25.904,
+   "mean_duration_saving_ns_of_reducible": 904.764
+  },
+  {
+   "context": "discard_c1",
+   "length": 0,
+   "circuits": 1,
+   "distinct_classes_hit": 1,
+   "weight_reducible": 0,
+   "duration_reducible": 0,
+   "weight_optimal_fraction": 1.0,
+   "duration_optimal_fraction": 1.0
+  },
+  {
+   "context": "discard_c1",
+   "length": 1,
+   "circuits": 44,
+   "distinct_classes_hit": 44,
+   "weight_reducible": 1,
+   "duration_reducible": 1,
+   "weight_optimal_fraction": 0.977273,
+   "duration_optimal_fraction": 0.977273,
+   "mean_weight_saving_pct_of_reducible": 100.0,
+   "mean_duration_saving_ns_of_reducible": 600.0
+  },
+  {
+   "context": "discard_c1",
+   "length": 2,
+   "circuits": 1936,
+   "distinct_classes_hit": 1037,
+   "weight_reducible": 328,
+   "duration_reducible": 277,
+   "weight_optimal_fraction": 0.830579,
+   "duration_optimal_fraction": 0.856921,
+   "mean_weight_saving_pct_of_reducible": 39.939,
+   "mean_duration_saving_ns_of_reducible": 659.264
+  },
+  {
+   "context": "discard_c1",
+   "length": 3,
+   "circuits": 85184,
+   "distinct_classes_hit": 17623,
+   "weight_reducible": 30155,
+   "duration_reducible": 24947,
+   "weight_optimal_fraction": 0.646002,
+   "duration_optimal_fraction": 0.70714,
+   "mean_weight_saving_pct_of_reducible": 28.112,
+   "mean_duration_saving_ns_of_reducible": 744.967
+  },
+  {
+   "context": "discard_c1",
+   "length": 4,
+   "circuits": 3748096,
+   "distinct_classes_hit": 244261,
+   "weight_reducible": 1908778,
+   "duration_reducible": 1557133,
+   "weight_optimal_fraction": 0.490734,
+   "duration_optimal_fraction": 0.584554,
+   "mean_weight_saving_pct_of_reducible": 25.904,
+   "mean_duration_saving_ns_of_reducible": 904.764
+  }
+ ],
+ "t_gate": {
+  "circuits_with_t": 1693770,
+  "t_count_reducible": 443946,
+  "t_removable_entirely": 365514,
+  "classes_needing_t": 114870,
+  "classes_total": 285853
+ },
+ "tables": {
+  "weight": {
+   "entries": 246852,
+   "context_dependent": 84364,
+   "copy_involving": 88317,
+   "t_involving": 102716,
+   "by_kind": {
+    "secondary": 118452,
+    "pure": 103455,
+    "trade": 24945
+   },
+   "by_size": {
+    "2": 78,
+    "3": 4413,
+    "4": 242361
+   }
+  },
+  "duration": {
+   "entries": 207312,
+   "context_dependent": 84590,
+   "copy_involving": 84727,
+   "t_involving": 65442,
+   "by_kind": {
+    "secondary": 69724,
+    "trade": 34095,
+    "pure": 103493
+   },
+   "by_size": {
+    "2": 65,
+    "3": 3728,
+    "4": 203519
+   }
+  }
+ },
+ "seconds_total": 364.4
+}

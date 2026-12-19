@@ -17,6 +17,14 @@ entry by entry. The entries are small integers stored exactly in complex128,
 and the matrices are very sparse (at most 4 nonzeros per column per H), so
 the check is exact and fast.
 
+Clifford+T
+----------
+T = diag(1, w), w = e^{i pi/4}, puts w into the channel, which is then not a Gaussian
+integer matrix. Every exact channel is therefore kept as a pair (A, B) of
+Gaussian-integer matrices meaning A + B w (zeta8.py), and both parts are compared by
+the same cross-multiplication. {1, w} is a basis of Q(zeta_8) over Q(i), so this is
+still an exact equality test. Without T, B = 0 and the test is the one above.
+
 Context-dependent rules
 -----------------------
 equivalent(a, b, discard=c) compares the channels after forgetting classical
@@ -28,7 +36,10 @@ from functools import lru_cache
 import numpy as np
 from scipy import sparse
 
+from . import zeta8
 from .semantics import NCL, SIZE, channel, count_h, op_channel
+
+T_GATES = ("t", "tdg")
 
 BLOCK = SIZE // NCL  # 64 entries per classical block
 
@@ -41,12 +52,38 @@ def _op_sparse(op):
     return m
 
 
+def has_t(circuit):
+    return any(op[0] in T_GATES for op in circuit)
+
+
 def exact_channel(circuit):
-    """Exact channel of a circuit (scaled by 2**count_h), as a sparse matrix."""
+    """Exact channel of a T-free circuit (scaled by 2**count_h), as a sparse matrix.
+
+    Circuits with T are not Gaussian-integer; use exact_channel_pair.
+    """
+    if has_t(circuit):
+        raise ValueError("circuit has T gates: use exact_channel_pair (exact over Z[w])")
     m = sparse.identity(SIZE, dtype=complex, format="csr")
     for op in circuit:
         m = _op_sparse(op) @ m
     return m
+
+
+@lru_cache(maxsize=None)
+def _op_pair(op):
+    """Exact channel of one op as (A, B) = A + B w; B is None except for T and T^dagger."""
+    if op[0] in T_GATES:
+        from .space import get_space        # 3 qubits, 2 bits: same layout as semantics.py
+        return get_space(3, 2, "clifford+t").op_pair(op)
+    return _op_sparse(op), None
+
+
+def exact_channel_pair(circuit):
+    """Exact channel (A, B) of any circuit over the Clifford+T alphabet: A + B w, scaled by 2**count_h."""
+    p = (sparse.identity(SIZE, dtype=complex, format="csr"), None)
+    for op in circuit:
+        p = zeta8.pair_matmul(_op_pair(tuple(op)), p)
+    return p
 
 
 @lru_cache(maxsize=None)
@@ -75,7 +112,7 @@ def equal_exact(ma, na, mb, nb):
 def equivalent(a, b, discard=None, method="exact"):
     """Do circuits a and b define the same channel (optionally forgetting bit `discard`)?
 
-    method="exact"  : exact Gaussian-integer comparison (default, a proof).
+    method="exact"  : exact comparison over Z[w] (Gaussian integers without T); default, a proof.
     method="numeric": floating-point comparison of the normalized channels (np.allclose).
     method="both"   : numeric first as a quick filter, then exact to confirm.
     """
@@ -89,6 +126,6 @@ def equivalent(a, b, discard=None, method="exact"):
             return False
         if method == "numeric":
             return True
-    ea = _with_discard(exact_channel(a), discard)
-    eb = _with_discard(exact_channel(b), discard)
-    return equal_exact(ea, count_h(a), eb, count_h(b))
+    ea = tuple(None if m is None else _with_discard(m, discard) for m in exact_channel_pair(a))
+    eb = tuple(None if m is None else _with_discard(m, discard) for m in exact_channel_pair(b))
+    return zeta8.pair_equal(ea, count_h(a), eb, count_h(b))

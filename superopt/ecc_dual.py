@@ -17,7 +17,8 @@ def median_ps(name):
 
 SX, X, CZ, RZ = (median_ps(g) for g in ("sx", "x", "cz", "rz"))
 FF, COPY = round(T_FF * 1e12), round(T_COPY * 1e12)
-D = {"h": SX+2*RZ, "s": RZ, "x": X, "cx": CZ+2*SX+4*RZ,
+# T and T^dagger are virtual rz(+-pi/4) on IBM hardware, like S = rz(pi/2): RZ (0 ps)
+D = {"h": SX+2*RZ, "s": RZ, "t": RZ, "tdg": RZ, "x": X, "cx": CZ+2*SX+4*RZ,
      "measure": median_ps("measure"), "reset": median_ps("reset"),
      "if_x": FF+X, "if_z": FF+RZ, "copy": COPY}
 

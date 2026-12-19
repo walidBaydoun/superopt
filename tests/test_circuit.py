@@ -12,7 +12,7 @@ def test_invalid_ops_rejected():
     assert not is_valid_op(("cx", 1, 1))
     assert not is_valid_op(("h", 3))
     assert not is_valid_op(("measure", 0, 2))
-    assert not is_valid_op(("t", 0))
+    assert not is_valid_op(("rz", 0))     # was ("t", 0); T is now part of the Clifford+T gate set
 
 
 def test_copy_validation():

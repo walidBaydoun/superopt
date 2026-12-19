@@ -5,12 +5,13 @@ How it works
 The circuit is read as a list of instructions. Instructions in our gate set
 (h, s, x, cx, measure, reset, a classical copy written as `store(bit, bit)`, and an
 if_else on one clbit == 1 whose body is a single x or z) are *matchable*; everything else is an opaque barrier on the
-wires it touches.
+wires it touches. With a Clifford+T rule table, t and tdg are matchable too (they stay
+opaque with a Clifford-only table, so the published behavior is unchanged).
 
 From each matchable instruction, a window grows forward: later instructions on
 wires disjoint from the window are skipped (they commute with it), and matchable
 instructions are added while the window stays within 4 ops, 3 qubits and
-2 clbits. The window's qubits and clbits are renamed to local labels, put in the
+2 clbits (max_qubits=4 for a table built on 4 qubits). The window's qubits and clbits are renamed to local labels, put in the
 canonical form used by rules.py, and looked up (longest window first). On a hit
 the window is replaced by the rule's right side, mapped back to the circuit's
 wires, at the position of the window's first instruction. This repeats until no
@@ -43,6 +44,23 @@ from .enumerate import Alphabet
 MAX_OPS, MAX_QUBITS, MAX_CLBITS = 4, 3, 2
 MAX_SCAN = 64   # how far a window may look ahead past unrelated instructions
 _GATES = {"h", "s", "x", "cx", "measure", "reset"}
+T_GATES = {"t", "tdg"}
+
+
+def table_gates(table):
+    """Matchable gate names for a rule table: t and tdg only if the table uses them."""
+    uses_t = any(op[0] in T_GATES for (lhs, _), (rhs, _) in table.items() for op in lhs + rhs)
+    return _GATES | T_GATES if uses_t else set(_GATES)
+
+
+def table_qubits(table):
+    """Largest number of distinct qubits on a rule's left side (3 for the published tables)."""
+    from .circuit import OP_ARGS
+    best = 0
+    for (lhs, _) in table:
+        qs = {a for op in lhs for kind, a in zip(OP_ARGS[op[0]], op[1:]) if kind == "q"}
+        best = max(best, len(qs))
+    return max(best, MAX_QUBITS)
 
 
 def load_rules(rules, kinds=("pure", "secondary", "trade"), use_discard=True):
@@ -90,7 +108,7 @@ def _is_bit_copy(op, circuit):
     return isinstance(lv, Clbit) and isinstance(rv, Clbit)
 
 
-def _to_item(inst, circuit):
+def _to_item(inst, circuit, gates=_GATES):
     op = inst.operation
     qs = [circuit.find_bit(q).index for q in inst.qubits]
     cs = [circuit.find_bit(c).index for c in inst.clbits]
@@ -98,7 +116,7 @@ def _to_item(inst, circuit):
         src = circuit.find_bit(op.rvalue.var).index
         dst = circuit.find_bit(op.lvalue.var).index
         return _Item(("copy", src, dst), reads=[src], writes=[dst])
-    if op.name in _GATES:
+    if op.name in gates:
         if op.name == "measure":
             return _Item(("measure", qs[0], cs[0]), qubits=qs, writes=cs)
         return _Item((op.name, *qs), qubits=qs)
@@ -130,9 +148,17 @@ def _append(circuit, op):
 # ---------- the rewriting ----------
 
 class Rewriter:
-    def __init__(self, table, alpha=None):
+    def __init__(self, table, alpha=None, max_qubits=None):
         self.table = table
-        self.alpha = alpha or Alphabet()
+        self.gates = table_gates(table)
+        self.max_qubits = max_qubits or table_qubits(table)
+        if alpha is None:
+            # canonical forms are taken in the alphabet the table was built with
+            if self.max_qubits > MAX_QUBITS:
+                alpha = Alphabet(self.max_qubits, "clifford+t" if self.gates & T_GATES else "clifford")
+            else:
+                alpha = Alphabet(gates="clifford+t") if self.gates & T_GATES else Alphabet()
+        self.alpha = alpha
         self.applied = 0
         self.log = []      # (local lhs, local rhs, local discarded bit or None) per rewrite
 
@@ -155,7 +181,7 @@ class Rewriter:
             if (it.qubits & sq) or (it.clbits & sc):
                 break    # it would have to move past a skipped item on a shared wire
             nq, nc = qs | it.qubits, cs | it.clbits
-            if len(nq) > MAX_QUBITS or len(nc) > MAX_CLBITS:
+            if len(nq) > self.max_qubits or len(nc) > MAX_CLBITS:
                 break
             win.append(j)
             qs, cs = nq, nc
@@ -254,7 +280,7 @@ class Rewriter:
         return items
 
     def rewrite_circuit(self, circuit, allow_discard=True):
-        items = [_to_item(inst, circuit) for inst in circuit.data]
+        items = [_to_item(inst, circuit, self.gates) for inst in circuit.data]
         # recurse into the bodies of opaque if_else blocks (plain rules only)
         for it in items:
             if it.inst is not None and isinstance(it.inst.operation, IfElseOp):
@@ -283,15 +309,42 @@ def _item_from_op(op):
     return _Item(op, qubits=op[1:])
 
 
+def rules_objective(rules):
+    """The objective a rule list was compiled for: "duration" for ECC-K tables, else "weight"."""
+    found = {r.get("objective", "weight") for r in rules} or {"weight"}
+    if len(found) != 1:
+        raise ValueError(f"rules mix objectives: {sorted(found)}")
+    return found.pop()
+
+
 class DynamicRulesPass(TransformationPass):
-    """Apply verified dynamic-circuit rewrite rules (run it after the level-3 transpile)."""
+    """Apply verified dynamic-circuit rewrite rules (run it after the level-3 transpile).
+
+    matcher="window" is the published left-to-right window matcher (Rewriter);
+    matcher="graph" is the commutation-aware dependency-graph matcher
+    (graph_rewrite.GraphRewriter), which needs the table's objective: taken from the
+    rules' "objective" field when rules is a path or a list, else pass it explicitly.
+    """
 
     def __init__(self, rules="experiments/rules/rules.json", kinds=("pure", "secondary", "trade"),
-                 use_discard=True):
+                 use_discard=True, matcher="window", objective=None):
         super().__init__()
-        self.table = load_rules(rules, kinds, use_discard)
+        # rules: a path, a list of rule dicts, or an already built lookup table (dict)
+        if isinstance(rules, str):
+            with open(rules) as f:
+                rules = json.load(f)
+        if objective is None and not isinstance(rules, dict):
+            objective = rules_objective(rules)
+        self.table = rules if isinstance(rules, dict) else load_rules(rules, kinds, use_discard)
         self.use_discard = use_discard
-        self.rewriter = Rewriter(self.table)
+        self.matcher = matcher
+        if matcher == "window":
+            self.rewriter = Rewriter(self.table)
+        elif matcher == "graph":
+            from .graph_rewrite import GraphRewriter
+            self.rewriter = GraphRewriter(self.table, objective=objective or "weight")
+        else:
+            raise ValueError(matcher)
 
     def run(self, dag):
         self.rewriter.applied = 0

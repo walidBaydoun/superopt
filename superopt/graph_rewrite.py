@@ -1,0 +1,472 @@
+"""Rule matching on the circuit's dependency graph (commutation-aware matcher).
+
+The window matcher in rewrite_pass.py reads the instruction list from left to right
+and grows a window only through instructions that share a wire with it, so it finds a
+rule only if the rule's left side appears as a "forward-connected" run of the list. A
+left side such as x(q0) x(q1) cx(q0, q1) x(q0) is never formed: x(q1) shares no wire
+with x(q0). This module matches on the dependency graph instead, so the written order
+of independent instructions no longer matters.
+
+Dependency graph
+----------------
+Nodes are the circuit's instructions. Two instructions *conflict* if they share a
+qubit, or a classical bit that at least one of them writes (a measurement writes its
+bit; a conditional reads its bit; a copy reads its source and writes its target;
+opaque instructions are taken to read and write every bit they touch). Two
+instructions that do not conflict act on disjoint systems or only read a common bit,
+so they commute exactly. The dependency order is the transitive closure of
+"a before b and a conflicts with b". Every node carries a float key; the keys always
+form a valid topological order (initially the instruction index).
+
+Matches
+-------
+A candidate is a set S of 2..4 matchable nodes that is
+  * connected: grown through wire neighbours (previous/next instruction on a wire),
+  * within the table's limits (3 qubits and 2 bits for the published tables),
+  * convex: no dependency path leaves S and comes back. Then the circuit can be
+    reordered, using only exact commutations, into A . S . B, where B holds the nodes
+    that depend on S. S is written in key order (a valid order of S), put in the
+    canonical form of rules.py and looked up, exactly as the window matcher does.
+A discard rule on bit c is used only if c is dead after S: the first instruction of B
+that touches c is a measurement into c (overwrites it before anything reads it).
+A bit that is never touched again is part of the output, so it is live.
+
+Rewriting
+---------
+S is replaced by the rule's right side, which acts only on S's wires; the nodes of B
+that had keys inside S's span move after it, keeping their order. Each rewrite must
+lower the table's objective (integer error weight W, or for duration tables the
+serial duration in ps; ecc_dual.W and ecc_dual.D) strictly, so rewriting terminates.
+Among the candidates rooted at a node, the one with the largest gain is applied.
+
+Worklist
+--------
+Every node starts on a worklist (ordered by key). A node is the root of the
+candidates whose smallest key it holds, so each set is looked at once. After a
+rewrite only the nodes within three wire-steps of the edit go back on the worklist.
+Convexity and bit liveness can change further away, so when the worklist is empty
+one full sweep checks every node; the matcher stops only when a full sweep finds
+nothing, i.e. at a fixpoint: no candidate in the circuit has a rule.
+
+Every applied rewrite is logged in the same format as the window matcher, so
+reverify.check_windows re-proves each one exactly.
+"""
+import heapq
+from bisect import bisect_left, bisect_right, insort
+
+from .ecc_dual import D as DURATION_PS, W as INT_WEIGHT
+from .enumerate import COST_KEYS, op_cost
+from .rewrite_pass import MAX_CLBITS, Rewriter, _append, _to_item, _Item
+from qiskit.circuit import IfElseOp
+
+DFS_CAP = 4096          # convexity search budget per candidate; above it the candidate is skipped
+RENUMBER_GAP = 1e-6     # smallest key gap before all keys are renumbered
+
+
+_WEIGHT = {}
+
+
+def op_weight(op):
+    """Integer error weight of one op (10^4 x the Kingston weight, ecc_dual.W)."""
+    w = _WEIGHT.get(op[0])
+    if w is None:
+        w = _WEIGHT[op[0]] = sum(INT_WEIGHT[k] * v for k, v in zip(COST_KEYS, op_cost(op)))
+    return w
+
+
+def op_duration(op):
+    """Serial duration of one op in ps (ecc_dual.D)."""
+    return DURATION_PS[op[0]]
+
+
+class _Node:
+    __slots__ = ("op", "inst", "qubits", "reads", "writes", "wires", "key", "alive", "queued", "uid")
+
+    def __init__(self, item, key, uid):
+        self.op, self.inst = item.op, item.inst
+        self.qubits = frozenset(item.qubits)
+        if item.op is None:                       # opaque: every bit it touches is read and written
+            bits = frozenset(item.reads | item.writes)
+            self.reads = self.writes = bits
+        else:
+            self.reads, self.writes = frozenset(item.reads), frozenset(item.writes)
+        self.wires = tuple(("q", q) for q in sorted(self.qubits)) + \
+            tuple(("c", c) for c in sorted(self.reads | self.writes))
+        self.key, self.alive, self.queued, self.uid = key, True, False, uid
+
+    @property
+    def clbits(self):
+        return self.reads | self.writes
+
+    def item(self):
+        if self.op is None:
+            return _Item(inst=self.inst, qubits=self.qubits, reads=self.reads, writes=self.writes)
+        return _Item(self.op, qubits=self.qubits, reads=self.reads, writes=self.writes)
+
+
+class _Graph:
+    """Instructions ordered by key, with one key-ordered list per wire."""
+
+    def __init__(self, items):
+        self.uid = 0
+        self.order, self.keys = [], []
+        self.wire = {}
+        for i, it in enumerate(items):
+            n = self._new(it, float(i))
+            self.order.append(n)
+            self.keys.append(n.key)
+            for w in n.wires:
+                lst = self.wire.setdefault(w, ([], []))
+                lst[0].append(n)
+                lst[1].append(n.key)
+
+    def _new(self, item, key):
+        n = _Node(item, key, self.uid)
+        self.uid += 1
+        return n
+
+    # ----- local structure -----
+    def _index(self, w, n):
+        nodes, keys = self.wire[w]
+        i = bisect_left(keys, n.key)
+        assert nodes[i] is n
+        return i
+
+    def neighbors(self, n):
+        """Previous and next instruction on each of n's wires."""
+        for w in n.wires:
+            nodes = self.wire[w][0]
+            i = self._index(w, n)
+            if i > 0:
+                yield nodes[i - 1]
+            if i + 1 < len(nodes):
+                yield nodes[i + 1]
+
+    def successors(self, n):
+        """Direct dependency successors of n (their transitive closure is the dependency order)."""
+        for w in n.wires:
+            nodes = self.wire[w][0]
+            i = self._index(w, n)
+            if w[0] == "q":
+                if i + 1 < len(nodes):
+                    yield nodes[i + 1]
+                continue
+            c = w[1]
+            writes = c in n.writes
+            for j in range(i + 1, len(nodes)):
+                y = nodes[j]
+                if c in y.writes:
+                    yield y
+                    break
+                if writes:
+                    yield y            # a read of a bit n wrote
+
+    def descendants_in_span(self, S, kmax, budget):
+        """Nodes with key < kmax that depend on S, or None if S is not convex
+        (or the search exceeds the budget; the caller then skips S)."""
+        inside = set(S)
+        found, stack = set(), []
+        for s in S:
+            for y in self.successors(s):
+                if y not in inside and y.key < kmax and y not in found:
+                    found.add(y)
+                    stack.append(y)
+        while stack:
+            x = stack.pop()
+            for y in self.successors(x):
+                if y in inside:
+                    return None                       # a path leaves S and comes back
+                if y.key < kmax and y not in found:
+                    found.add(y)
+                    if len(found) > budget:
+                        return None
+                    stack.append(y)
+        return found
+
+    def first_after(self, c, D, kmax):
+        """First instruction touching bit c in B = D (by key) followed by the nodes after kmax."""
+        on_c = [d for d in D if c in d.reads or c in d.writes]
+        if on_c:
+            return min(on_c, key=lambda d: d.key)
+        nodes, keys = self.wire.get(("c", c), ([], []))
+        i = bisect_right(keys, kmax)
+        return nodes[i] if i < len(nodes) else None
+
+    # ----- edits -----
+    def _remove(self, n):
+        i = bisect_left(self.keys, n.key)
+        assert self.order[i] is n
+        del self.order[i], self.keys[i]
+        for w in n.wires:
+            j = self._index(w, n)
+            nodes, keys = self.wire[w]
+            del nodes[j], keys[j]
+
+    def _insert(self, n):
+        i = bisect_left(self.keys, n.key)
+        self.order.insert(i, n)
+        self.keys.insert(i, n.key)
+        for w in n.wires:
+            nodes, keys = self.wire.setdefault(w, ([], []))
+            j = bisect_left(keys, n.key)
+            nodes.insert(j, n)
+            keys.insert(j, n.key)
+
+    def renumber(self):
+        for i, n in enumerate(self.order):
+            n.key = float(i)
+        self.keys = [n.key for n in self.order]
+        for nodes, keys in self.wire.values():
+            keys[:] = [n.key for n in nodes]
+
+    def replace(self, S, D, rhs_items):
+        """Replace S by rhs_items; move D after S's span. Returns the new rhs nodes."""
+        kmax = max(s.key for s in S)
+        i = bisect_right(self.keys, kmax)
+        knext = self.keys[i] if i < len(self.keys) else kmax + 1.0
+        moved = sorted(D, key=lambda d: d.key)
+        m = len(rhs_items) + len(moved)
+        if m and (knext - kmax) / (m + 1) < RENUMBER_GAP:
+            self.renumber()
+            kmax = max(s.key for s in S)
+            i = bisect_right(self.keys, kmax)
+            knext = self.keys[i] if i < len(self.keys) else kmax + 1.0
+        for n in list(S) + moved:
+            self._remove(n)
+        for s in S:
+            s.alive = False
+        step = (knext - kmax) / (m + 1)
+        new = [self._new(it, 0.0) for it in rhs_items]
+        for j, n in enumerate(new + moved):
+            n.key = kmax + step * (j + 1)
+            self._insert(n)
+        return new
+
+    def check(self):
+        """Invariants (used by the tests): keys strictly increase, wire lists agree."""
+        assert all(a < b for a, b in zip(self.keys, self.keys[1:]))
+        assert all(n.key == k and n.alive for n, k in zip(self.order, self.keys))
+        seen = {}
+        for n in self.order:
+            for w in n.wires:
+                seen.setdefault(w, []).append(n)
+        for w, (nodes, keys) in self.wire.items():
+            assert nodes == seen.get(w, []), w
+            assert keys == [n.key for n in nodes]
+
+
+class GraphRewriter(Rewriter):
+    """Commutation-aware matcher on the dependency graph; same table format as Rewriter.
+
+    objective: "weight" (integer error weight) or "duration" (serial ps, then weight);
+    every rewrite must lower it strictly.
+    """
+
+    def __init__(self, table, alpha=None, max_qubits=None, objective="weight", check=False):
+        super().__init__(table, alpha, max_qubits)
+        if objective not in ("weight", "duration"):
+            raise ValueError(objective)
+        self.objective = objective
+        self.max_ops = max((len(lhs) for lhs, _ in table), default=0)
+        self.check = check
+        self._canon = {}
+        self.stats = {}
+
+    # ----- costs -----
+    def _score(self, ops):
+        w = sum(op_weight(op) for op in ops)
+        if self.objective == "weight":
+            return (w,)
+        return (sum(op_duration(op) for op in ops), w)
+
+    def _gain(self, lhs, rhs):
+        a, b = self._score(lhs), self._score(rhs)
+        return tuple(x - y for x, y in zip(a, b))
+
+    # ----- lookup -----
+    def _canonical(self, local, lc=None):
+        key = (local, lc)
+        hit = self._canon.get(key)
+        if hit is None:
+            hit = self._canon[key] = self.alpha.canonical(local, lc)
+        return hit
+
+    def _place(self, rhs, qp, cp, qmap, cmap):
+        qinv = {qp[k]: k for k in range(len(qp))}
+        cinv = {cp[k]: k for k in range(len(cp))}
+        gq = {v: k for k, v in qmap.items()}
+        gc = {v: k for k, v in cmap.items()}
+        out, local_rhs = [], []
+        for op in rhs:
+            name, args = op[0], op[1:]
+            kinds = (("q", "c") if name == "measure" else ("c", "q") if name in ("if_x", "if_z")
+                     else ("c", "c") if name == "copy" else ("q",) * len(args))
+            mapped, loc_args = [], []
+            for kind, a in zip(kinds, args):
+                loc = qinv[a] if kind == "q" else cinv[a]
+                table = gq if kind == "q" else gc
+                if loc not in table:
+                    return None
+                mapped.append(table[loc])
+                loc_args.append(loc)
+            out.append((name, *mapped))
+            local_rhs.append((name, *loc_args))
+        return out, tuple(local_rhs)
+
+    # ----- candidates -----
+    def _sets(self, g, v):
+        """Connected sets of 2..max_ops matchable nodes whose smallest key is v's."""
+        out, seen = [], set()
+        stack = [(frozenset((v,)), v.qubits, v.clbits)]
+        while stack:
+            S, qs, cs = stack.pop()
+            if len(S) >= 2:
+                out.append(S)
+            if len(S) >= self.max_ops:
+                continue
+            for u in S:
+                for nb in g.neighbors(u):
+                    if nb in S or nb.op is None or nb.key <= v.key:
+                        continue
+                    nq, nc = qs | nb.qubits, cs | nb.clbits
+                    if len(nq) > self.max_qubits or len(nc) > MAX_CLBITS:
+                        continue
+                    T = S | {nb}
+                    if T in seen:
+                        continue
+                    seen.add(T)
+                    stack.append((T, nq, nc))
+        return out
+
+    def _best(self, g, v, allow_discard):
+        """Best rewrite (largest gain) among the candidates rooted at v, or None."""
+        best = None
+        st = self.stats
+        for S in self._sets(g, v):
+            st["candidates"] = st.get("candidates", 0) + 1
+            nodes = sorted(S, key=lambda n: n.key)
+            ops = [n.op for n in nodes]
+            local, qmap, cmap = self._localize(ops)
+            local = tuple(local)
+            options = []
+            canon, _, perm = self._canonical(local)
+            hit = self.table.get((canon, None))
+            if hit is not None:
+                options.append((hit, perm, None))
+            if allow_discard:
+                for gc, lc in cmap.items():
+                    canon_d, d, perm_d = self._canonical(local, lc)
+                    hit_d = self.table.get((canon_d, d))
+                    if hit_d is not None:
+                        options.append((hit_d, perm_d, (gc, lc)))
+            if not options:
+                continue
+            kmax = nodes[-1].key
+            D = g.descendants_in_span(nodes, kmax, DFS_CAP)
+            if D is None:
+                st["not_convex"] = st.get("not_convex", 0) + 1
+                continue
+            for (rhs, _), (qp, cp), dead in options:
+                if dead is not None:
+                    first = g.first_after(dead[0], D, kmax)
+                    if not (first is not None and dead[0] not in first.reads and first.op is not None
+                            and first.op[0] == "measure" and first.op[2] == dead[0]):
+                        continue
+                placed = self._place(rhs, qp, cp, qmap, cmap)
+                if placed is None:
+                    continue
+                new_ops, local_rhs = placed
+                gain = self._gain(ops, new_ops)
+                if gain[0] <= 0:
+                    st["not_improving"] = st.get("not_improving", 0) + 1
+                    continue
+                rank = (gain, len(S), tuple(-n.key for n in nodes))
+                if best is None or rank > best[0]:
+                    best = (rank, nodes, D, new_ops, (local, local_rhs, None if dead is None else dead[1]))
+        return best
+
+    # ----- driver -----
+    def _push(self, heap, n):
+        if n.alive and n.op is not None:
+            heapq.heappush(heap, (n.key, n.uid, n))
+            n.queued = True
+
+    def _apply(self, g, heap, found):
+        _, nodes, D, new_ops, entry = found
+        seeds = set(D)
+        for s in nodes:
+            seeds.update(g.neighbors(s))
+        seeds -= set(nodes)
+        new = g.replace(nodes, D, [_item_from_op(op) for op in new_ops])
+        seeds.update(new)
+        # every candidate that is new because of this edit has its root within 3 wire-steps
+        near, frontier = set(seeds), list(seeds)
+        for _ in range(3):
+            nxt = []
+            for x in frontier:
+                for y in g.neighbors(x):
+                    if y not in near:
+                        near.add(y)
+                        nxt.append(y)
+            frontier = nxt
+        for x in near:
+            self._push(heap, x)
+        self.applied += 1
+        self.log.append(entry)
+        if self.check:
+            g.check()
+
+    def rewrite_items(self, items, allow_discard=True):
+        g = _Graph(items)
+        heap = []
+        for n in g.order:
+            self._push(heap, n)
+        sweeps = 0
+        while True:
+            while heap:
+                key, _, n = heapq.heappop(heap)
+                if not n.alive or not n.queued:
+                    continue                       # stale entry
+                if n.key != key:                   # the node moved (or keys were renumbered)
+                    heapq.heappush(heap, (n.key, n.uid, n))
+                    continue
+                n.queued = False
+                found = self._best(g, n, allow_discard)
+                if found is not None:
+                    self._apply(g, heap, found)
+            # full sweep: stop only when no node anywhere has a rewrite
+            sweeps += 1
+            for n in list(g.order):
+                if n.alive and n.op is not None and not n.queued:
+                    found = self._best(g, n, allow_discard)
+                    if found is not None:
+                        self._apply(g, heap, found)
+            if not heap:
+                break
+        self.stats["sweeps"] = self.stats.get("sweeps", 0) + sweeps
+        if self.check:
+            g.check()
+        items[:] = [n.item() for n in g.order]
+        return items
+
+    def rewrite_circuit(self, circuit, allow_discard=True):
+        items = [_to_item(inst, circuit, self.gates) for inst in circuit.data]
+        for it in items:
+            if it.inst is not None and isinstance(it.inst.operation, IfElseOp):
+                op = it.inst.operation
+                blocks = [self.rewrite_circuit(b, allow_discard=False) if b is not None else None
+                          for b in op.blocks]
+                it.inst = it.inst.replace(operation=op.replace_blocks(blocks))
+        self.rewrite_items(items, allow_discard)
+        out = circuit.copy_empty_like()
+        for it in items:
+            if it.op is not None:
+                _append(out, it.op)
+            else:
+                out.append(it.inst.operation, it.inst.qubits, it.inst.clbits)
+        return out
+
+
+def _item_from_op(op):
+    from .rewrite_pass import _item_from_op as f
+    return f(op)

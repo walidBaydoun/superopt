@@ -1,4 +1,4 @@
-"""Semantics of the 38 ops as linear maps on classical-quantum states.
+"""Semantics of the ops (38 Clifford, plus T and T^dagger) as linear maps on classical-quantum states.
 
 State layout
 ------------
@@ -20,6 +20,11 @@ With ``exact=True``, H is the unnormalized matrix [[1, 1], [1, -1]]. Every op's
 channel then has entries in {0, 1, -1, i, -i}, so a circuit's channel holds
 Gaussian integers (stored exactly in complex128), scaled by 2**count_h(circuit).
 The verifier uses this to compare channels exactly.
+
+T and T^dagger (Clifford+T gate set) have the phase w = e^{i pi/4}, which is not a
+Gaussian integer, so ``exact=True`` refuses them; their exact channels are built over
+Z[w] in space.py / zeta8.py, and the verifier uses those. ``exact=False`` (floating
+point, for simulation and tests) supports them.
 """
 from functools import lru_cache
 
@@ -36,6 +41,8 @@ I2 = np.eye(2, dtype=complex)
 X = np.array([[0, 1], [1, 0]], dtype=complex)
 Z = np.array([[1, 0], [0, -1]], dtype=complex)
 S = np.array([[1, 0], [0, 1j]], dtype=complex)
+T = np.array([[1, 0], [0, np.exp(1j * np.pi / 4)]], dtype=complex)
+TDG = T.conj().T
 H_EXACT = np.array([[1, 1], [1, -1]], dtype=complex)
 H = H_EXACT / np.sqrt(2)
 
@@ -78,6 +85,11 @@ def apply_op(op, state, exact=False):
     if name in ("h", "s", "x"):
         u = {"h": H_EXACT if exact else H, "s": S, "x": X}[name]
         return _conj(embed(u, op[1]), state)
+
+    if name in ("t", "tdg"):
+        if exact:
+            raise ValueError("T has no Gaussian-integer channel; use superopt.space (exact over Z[w])")
+        return _conj(embed(T if name == "t" else TDG, op[1]), state)
 
     if name == "cx":
         return _conj(cx_matrix(op[1], op[2]), state)

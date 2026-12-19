@@ -1,0 +1,259 @@
+{
+ "gates": "clifford+t",
+ "workers": 8,
+ "seconds": 416.1,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "basis": [
+  "h",
+  "s",
+  "sdg",
+  "x",
+  "z",
+  "t",
+  "tdg",
+  "rz",
+  "cx",
+  "measure",
+  "reset",
+  "if_else"
+ ],
+ "circuits": 162488,
+ "summary": [
+  {
+   "population": "all",
+   "size": "any",
+   "kind": "any",
+   "circuits": 162488,
+   "qiskit_misses": 127372,
+   "miss_rate_pct": 78.39
+  },
+  {
+   "population": "all",
+   "size": "any",
+   "kind": "pure",
+   "circuits": 72538,
+   "qiskit_misses": 67810,
+   "miss_rate_pct": 93.48
+  },
+  {
+   "population": "all",
+   "size": "any",
+   "kind": "secondary",
+   "circuits": 72838,
+   "qiskit_misses": 44942,
+   "miss_rate_pct": 61.7
+  },
+  {
+   "population": "all",
+   "size": "any",
+   "kind": "trade",
+   "circuits": 17112,
+   "qiskit_misses": 14620,
+   "miss_rate_pct": 85.44
+  },
+  {
+   "population": "all",
+   "size": 2,
+   "kind": "any",
+   "circuits": 45,
+   "qiskit_misses": 33,
+   "miss_rate_pct": 73.33
+  },
+  {
+   "population": "all",
+   "size": 2,
+   "kind": "pure",
+   "circuits": 15,
+   "qiskit_misses": 14,
+   "miss_rate_pct": 93.33
+  },
+  {
+   "population": "all",
+   "size": 2,
+   "kind": "secondary",
+   "circuits": 25,
+   "qiskit_misses": 15,
+   "miss_rate_pct": 60.0
+  },
+  {
+   "population": "all",
+   "size": 2,
+   "kind": "trade",
+   "circuits": 5,
+   "qiskit_misses": 4,
+   "miss_rate_pct": 80.0
+  },
+  {
+   "population": "all",
+   "size": 3,
+   "kind": "any",
+   "circuits": 2855,
+   "qiskit_misses": 2187,
+   "miss_rate_pct": 76.6
+  },
+  {
+   "population": "all",
+   "size": 3,
+   "kind": "pure",
+   "circuits": 1064,
+   "qiskit_misses": 981,
+   "miss_rate_pct": 92.2
+  },
+  {
+   "population": "all",
+   "size": 3,
+   "kind": "secondary",
+   "circuits": 1353,
+   "qiskit_misses": 819,
+   "miss_rate_pct": 60.53
+  },
+  {
+   "population": "all",
+   "size": 3,
+   "kind": "trade",
+   "circuits": 438,
+   "qiskit_misses": 387,
+   "miss_rate_pct": 88.36
+  },
+  {
+   "population": "all",
+   "size": 4,
+   "kind": "any",
+   "circuits": 159588,
+   "qiskit_misses": 125152,
+   "miss_rate_pct": 78.42
+  },
+  {
+   "population": "all",
+   "size": 4,
+   "kind": "pure",
+   "circuits": 71459,
+   "qiskit_misses": 66815,
+   "miss_rate_pct": 93.5
+  },
+  {
+   "population": "all",
+   "size": 4,
+   "kind": "secondary",
+   "circuits": 71460,
+   "qiskit_misses": 44108,
+   "miss_rate_pct": 61.72
+  },
+  {
+   "population": "all",
+   "size": 4,
+   "kind": "trade",
+   "circuits": 16669,
+   "qiskit_misses": 14229,
+   "miss_rate_pct": 85.36
+  },
+  {
+   "population": "nonredundant",
+   "size": "any",
+   "kind": "any",
+   "circuits": 17833,
+   "qiskit_misses": 14471,
+   "miss_rate_pct": 81.15
+  },
+  {
+   "population": "nonredundant",
+   "size": 2,
+   "kind": "any",
+   "circuits": 45,
+   "qiskit_misses": 33,
+   "miss_rate_pct": 73.33
+  },
+  {
+   "population": "nonredundant",
+   "size": 2,
+   "kind": "pure",
+   "circuits": 15,
+   "qiskit_misses": 14,
+   "miss_rate_pct": 93.33
+  },
+  {
+   "population": "nonredundant",
+   "size": 2,
+   "kind": "secondary",
+   "circuits": 25,
+   "qiskit_misses": 15,
+   "miss_rate_pct": 60.0
+  },
+  {
+   "population": "nonredundant",
+   "size": 2,
+   "kind": "trade",
+   "circuits": 5,
+   "qiskit_misses": 4,
+   "miss_rate_pct": 80.0
+  },
+  {
+   "population": "nonredundant",
+   "size": 3,
+   "kind": "any",
+   "circuits": 765,
+   "qiskit_misses": 607,
+   "miss_rate_pct": 79.35
+  },
+  {
+   "population": "nonredundant",
+   "size": 3,
+   "kind": "pure",
+   "circuits": 266,
+   "qiskit_misses": 250,
+   "miss_rate_pct": 93.98
+  },
+  {
+   "population": "nonredundant",
+   "size": 3,
+   "kind": "secondary",
+   "circuits": 377,
+   "qiskit_misses": 246,
+   "miss_rate_pct": 65.25
+  },
+  {
+   "population": "nonredundant",
+   "size": 3,
+   "kind": "trade",
+   "circuits": 122,
+   "qiskit_misses": 111,
+   "miss_rate_pct": 90.98
+  },
+  {
+   "population": "nonredundant",
+   "size": 4,
+   "kind": "any",
+   "circuits": 17023,
+   "qiskit_misses": 13831,
+   "miss_rate_pct": 81.25
+  },
+  {
+   "population": "nonredundant",
+   "size": 4,
+   "kind": "pure",
+   "circuits": 6997,
+   "qiskit_misses": 6774,
+   "miss_rate_pct": 96.81
+  },
+  {
+   "population": "nonredundant",
+   "size": 4,
+   "kind": "secondary",
+   "circuits": 8741,
+   "qiskit_misses": 5966,
+   "miss_rate_pct": 68.25
+  },
+  {
+   "population": "nonredundant",
+   "size": 4,
+   "kind": "trade",
+   "circuits": 1285,
+   "qiskit_misses": 1091,
+   "miss_rate_pct": 84.9
+  }
+ ]
+}

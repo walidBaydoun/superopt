@@ -1,0 +1,36 @@
+{
+ "gates": "clifford+t",
+ "probes": 4,
+ "seed": 2027,
+ "op_channels": "benchmarks/program_sim.py (Qiskit matrices)",
+ "results": [
+  {
+   "context": "plain",
+   "circuits": 3835261,
+   "classes": 285853,
+   "max_deviation_within_class": 5.832386959276583e-16,
+   "distinct_rounded_fingerprints": 285853,
+   "no_false_merge": true,
+   "no_false_split": true
+  },
+  {
+   "context": "discard_c0",
+   "circuits": 3835261,
+   "classes": 244261,
+   "max_deviation_within_class": 6.38378239159465e-16,
+   "distinct_rounded_fingerprints": 244261,
+   "no_false_merge": true,
+   "no_false_split": true
+  },
+  {
+   "context": "discard_c1",
+   "circuits": 3835261,
+   "classes": 244261,
+   "max_deviation_within_class": 6.713178136967714e-16,
+   "distinct_rounded_fingerprints": 244261,
+   "no_false_merge": true,
+   "no_false_split": true
+  }
+ ],
+ "seconds": 3.9
+}

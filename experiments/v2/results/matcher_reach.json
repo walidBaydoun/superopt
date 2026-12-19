@@ -1,0 +1,33 @@
+{
+ "rules": "non-redundant plain rules of experiments/rules/rules.json (distinct left sides)",
+ "by_size": {
+  "2": {
+   "left_sides": 30,
+   "window_formable": 30,
+   "graph_formable": 30,
+   "window_reaches_optimum": 30,
+   "graph_reaches_optimum": 30
+  },
+  "3": {
+   "left_sides": 508,
+   "window_formable": 229,
+   "graph_formable": 290,
+   "window_reaches_optimum": 447,
+   "graph_reaches_optimum": 508
+  },
+  "4": {
+   "left_sides": 9629,
+   "window_formable": 2467,
+   "graph_formable": 4270,
+   "window_reaches_optimum": 7352,
+   "graph_reaches_optimum": 9611
+  }
+ },
+ "total": {
+  "left_sides": 10167,
+  "window_formable": 2726,
+  "graph_formable": 4590,
+  "window_reaches_optimum": 7829,
+  "graph_reaches_optimum": 10149
+ }
+}

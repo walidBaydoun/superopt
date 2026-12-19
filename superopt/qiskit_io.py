@@ -4,17 +4,17 @@ from qiskit import QuantumCircuit
 from .circuit import N_QUBITS, N_CLBITS, is_valid_op
 
 
-def to_qiskit(circuit):
+def to_qiskit(circuit, n_qubits=N_QUBITS, n_clbits=N_CLBITS):
     """Convert an internal circuit into a Qiskit QuantumCircuit."""
 
-    qc = QuantumCircuit(N_QUBITS, N_CLBITS)
+    qc = QuantumCircuit(n_qubits, n_clbits)
 
     for op in circuit:
 
         # Support tuples and operations loaded from JSON.
         op = tuple(op)
 
-        if not is_valid_op(op):
+        if not is_valid_op(op, n_qubits, n_clbits):
             raise ValueError(f"Invalid operation: {op}")
 
         name = op[0]
@@ -24,6 +24,12 @@ def to_qiskit(circuit):
 
         elif name == "s":
             qc.s(op[1])
+
+        elif name == "t":
+            qc.t(op[1])
+
+        elif name == "tdg":
+            qc.tdg(op[1])
 
         elif name == "copy":
             src, dst = op[1], op[2]
