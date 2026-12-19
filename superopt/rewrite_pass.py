@@ -49,6 +49,8 @@ T_GATES = {"t", "tdg"}
 
 def table_gates(table):
     """Matchable gate names for a rule table: t and tdg only if the table uses them."""
+    if hasattr(table, "gate_names"):                 # packed_table.PackedTable
+        return set(table.gate_names)
     uses_t = any(op[0] in T_GATES for (lhs, _), (rhs, _) in table.items() for op in lhs + rhs)
     return _GATES | T_GATES if uses_t else set(_GATES)
 
@@ -56,6 +58,8 @@ def table_gates(table):
 def table_qubits(table):
     """Largest number of distinct qubits on a rule's left side (3 for the published tables)."""
     from .circuit import OP_ARGS
+    if hasattr(table, "max_lhs_qubits"):             # packed_table.PackedTable
+        return max(table.max_lhs_qubits, MAX_QUBITS)
     best = 0
     for (lhs, _) in table:
         qs = {a for op in lhs for kind, a in zip(OP_ARGS[op[0]], op[1:]) if kind == "q"}
@@ -361,7 +365,8 @@ class DynamicRulesPass(TransformationPass):
                 rules = json.load(f)
         if objective is None and not isinstance(rules, dict):
             objective = rules_objective(rules)
-        self.table = rules if isinstance(rules, dict) else load_rules(rules, kinds, use_discard)
+        self.table = rules if isinstance(rules, dict) or hasattr(rules, "max_ops") \
+            else load_rules(rules, kinds, use_discard)
         self.use_discard = use_discard
         self.matcher = matcher
         if matcher == "window":

@@ -565,14 +565,126 @@ def part_uniform(args):
     print(f"done in {time.time() - t0:.0f}s")
 
 
+# ---------------- part 4: duration only, every size up to 156 qubits ----------------
+
+TIME_POOL = (2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 156)
+TIME_PER_SIZE = 1000
+TIME_SEED0 = 7000          # a fresh pool, apart from the seeds of part "random"
+TIME_PIPELINES = {   # label: (table, width of its alphabet, matcher)
+    "ecc_k_published": ("published", 3, "window"),
+    "ecc_k_complete_t_4q_graph": ("old4", 4, "graph"),
+    "ecc_k5_complete_t_4q_graph": ("new4", 4, "graph"),
+}
+
+
+def _time_tables():
+    import five_ops as F
+    return {"published": os.path.join(ROOT, "experiments", "rules", "copy_aware", "ecc_kingston_rules.json"),
+            "old4": F.packed(F.OLD_TABLE[4], 4), "new4": F.packed(F.NEW_TABLE[4], 4)}
+
+
+def _init_time(paths):
+    global _PASSES
+    from superopt.packed_table import PackedTable
+    from superopt.rewrite_pass import DynamicRulesPass, load_rules, rules_objective
+    _PASSES = {}
+    for label, (name, nq, matcher) in TIME_PIPELINES.items():
+        path = paths[name]
+        if path.endswith(".npz"):
+            table, objective = PackedTable.from_file(path, nq), "duration"
+        else:
+            rules = _load(path)
+            table, objective = load_rules(rules), rules_objective(rules)
+        _PASSES[label] = DynamicRulesPass(table, matcher=matcher, objective=objective)
+
+
+def _time_job(args):
+    n, seed = args
+    import hardware as hw
+    from qiskit import transpile
+    from benchmarks import random_dynamic
+    from large_circuits import CLIFFORD_T
+    circ = random_dynamic(n, 6 * n, seed, m=2)
+    t = time.perf_counter()
+    pre = transpile(circ, basis_gates=CLIFFORD_T, optimization_level=3, seed_transpiler=0)
+    o3_ms = (time.perf_counter() - t) * 1000
+    rows, outs = _run_passes(pre, n, circ.num_clbits)
+    outs = {"matched": pre, **outs}
+    out = []
+    for label, qc in outs.items():
+        r = rows.get(label, {"pass_ms": round(o3_ms, 1), "rewrites": 0, "certified": True})
+        out.append({"qubits": n, "seed": seed, "pipeline": label, "pass_ms": r["pass_ms"],
+                    "rewrites": r["rewrites"], "certified": r["certified"], "ops": qc.size(),
+                    "device_duration_ns": round(hw.duration(hw.to_device(qc)) * 1e9, 1)})
+    return out
+
+
+def part_time(args):
+    t0 = time.time()
+    paths = _time_tables()
+    jobs = [(n, TIME_SEED0 + i) for n in sorted(TIME_POOL, reverse=True) for i in range(TIME_PER_SIZE)]
+    rows = []
+    with get_context("spawn").Pool(args.workers, initializer=_init_time, initargs=(paths,)) as pool:
+        for k, r in enumerate(pool.imap_unordered(_time_job, jobs, chunksize=2)):
+            rows += r
+            if (k + 1) % 500 == 0:
+                print(f"  {k + 1:,}/{len(jobs):,} circuits ({time.time() - t0:.0f}s)", flush=True)
+    rows.sort(key=lambda r: (r["qubits"], r["seed"], r["pipeline"]))
+    _write_rows(rows, os.path.join(RESULTS, "population_time.csv.gz"))
+    by = {}
+    for r in rows:
+        by.setdefault(r["qubits"], {}).setdefault(r["pipeline"], {})[r["seed"]] = r
+    out = []
+    for n in sorted(by):
+        pipes = by[n]
+        ids = sorted(pipes["matched"])
+        base = [pipes["matched"][i]["device_duration_ns"] for i in ids]
+        e = {"qubits": n, "circuits": len(ids), "base_mean_duration_us": round(float(np.mean(base)) / 1000, 3)}
+        for label in TIME_PIPELINES:
+            rs = pipes[label]
+            assert sorted(rs) == ids and all(rs[i]["certified"] for i in ids)
+            e[label] = sample_summary(base, [rs[i]["device_duration_ns"] for i in ids])
+            e[label]["mean_pass_ms"] = round(float(np.mean([rs[i]["pass_ms"] for i in ids])), 1)
+        old = np.array([pipes["ecc_k_complete_t_4q_graph"][i]["device_duration_ns"] for i in ids])
+        new = np.array([pipes["ecc_k5_complete_t_4q_graph"][i]["device_duration_ns"] for i in ids])
+        mean, half = interval((old - new) / np.array(base) * 100)
+        e["five_minus_four_gain_pct"] = {"mean": round(mean, 3), "ci95": round(half, 3),
+                                         "five_shorter_same_longer": [int(np.sum(new < old)), int(np.sum(new == old)),
+                                                                      int(np.sum(new > old))]}
+        out.append(e)
+    summary = {"pool": f"benchmarks.random_dynamic(n, 6n, seed, m=2), seeds {TIME_SEED0} + i, "
+                       f"{TIME_PER_SIZE} circuits at each n",
+               "baseline": "Qiskit O3 onto Clifford+T (matched logical circuit)",
+               "metric": "modeled Kingston duration after mapping (hardware.to_device: Qiskit O3 onto Kingston, "
+                         "best of transpiler seeds 0-2), for every circuit",
+               "pipelines": {"ecc_k_published": "published ECC-K table, window matcher",
+                             "ecc_k_complete_t_4q_graph": "complete 4-qubit Clifford+T ECC-K table (<= 4 ops), "
+                                                          "graph matcher",
+                             "ecc_k5_complete_t_4q_graph": "the same plus every minimal 5-operation rule, "
+                                                           "graph matcher"},
+               "interval": "95%: t-interval of the mean per-circuit gain; percentile bootstrap (2000) of the "
+                           "aggregate gain",
+               "checks": "every rewrite window re-verified exactly and every output's rewrite record replayed "
+                         "by certify.py",
+               "all_outputs_certified": all(r["certified"] for r in rows),
+               "by_qubits": out, "seconds": round(time.time() - t0, 1)}
+    with open(os.path.join(RESULTS, "population_time.json"), "w") as fh:
+        json.dump(summary, fh, indent=1)
+    for e in out:
+        print(f"n={e['qubits']:3d} N={e['circuits']}: " + ", ".join(
+            f"{p}: {e[p]['mean_gain_pct']}+-{e[p]['ci95_pct']}%" for p in TIME_PIPELINES), flush=True)
+    print(f"done in {time.time() - t0:.0f}s")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", required=True, choices=["exhaustive", "random", "uniform"])
+    ap.add_argument("--part", required=True, choices=["exhaustive", "random", "uniform", "time"])
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--qubits", type=int, nargs="*", default=[1, 2, 3, 4])
     ap.add_argument("--label-sample", type=int, default=20000)
     args = ap.parse_args()
-    {"exhaustive": part_exhaustive, "random": part_random, "uniform": part_uniform}[args.part](args)
+    {"exhaustive": part_exhaustive, "random": part_random, "uniform": part_uniform,
+     "time": part_time}[args.part](args)
 
 
 if __name__ == "__main__":

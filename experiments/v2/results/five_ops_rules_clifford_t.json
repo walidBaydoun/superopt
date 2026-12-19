@@ -1,0 +1,119 @@
+{
+ "gates": "clifford+t",
+ "n_qubits": 3,
+ "n_clbits": 2,
+ "max_len": 5,
+ "objective": "duration (ECC-K)",
+ "partition": {
+  "levels": [
+   {
+    "level": 1,
+    "new_classes": 44,
+    "expanded": 1,
+    "seconds": 0.0
+   },
+   {
+    "level": 2,
+    "new_classes": 1062,
+    "expanded": 45,
+    "seconds": 0.0
+   },
+   {
+    "level": 3,
+    "new_classes": 18622,
+    "expanded": 1107,
+    "seconds": 0.8
+   },
+   {
+    "level": 4,
+    "new_classes": 266124,
+    "expanded": 19729,
+    "seconds": 12.1
+   },
+   {
+    "level": 5,
+    "new_classes": 3292652,
+    "expanded": 266124,
+    "children_fingerprinted": 11709456,
+    "seconds": 40.7,
+    "seconds_fingerprints": 36.3,
+    "workers": 12
+   }
+  ],
+  "prime": 23068673,
+  "probes": 4,
+  "seed": 2027,
+  "seconds_setup": 0.0,
+  "n_classes": 3578505,
+  "seconds_total": 53.8
+ },
+ "circuits": 168751485,
+ "classes": {
+  "plain": 3578505,
+  "discard_c0": 2940612,
+  "discard_c1": 2940612
+ },
+ "search": {
+  "canonical_prefixes_minimal": 229396,
+  "lhs_candidates_plain": 3031434,
+  "lhs_candidates_discard_c0": 2383768,
+  "lhs_candidates_discard_c1": 1196154
+ },
+ "contexts": {
+  "plain": {
+   "right_side_candidates_last_length": 521648,
+   "self_best_prefixes": 266980,
+   "new_rules": 273022
+  },
+  "discard_c0": {
+   "right_side_candidates_last_length": 399482,
+   "self_best_prefixes": 266980,
+   "new_rules": 73709
+  },
+  "discard_c1": {
+   "right_side_candidates_last_length": 210731,
+   "self_best_prefixes": 266980,
+   "new_rules": 111777
+  }
+ },
+ "seconds_search": 22.5,
+ "new_rules": {
+  "entries": 458508,
+  "context_dependent": 185486,
+  "copy_involving": 192006,
+  "t_involving": 183111,
+  "by_kind": {
+   "secondary": 112329,
+   "trade": 154001,
+   "pure": 192178
+  },
+  "by_size": {
+   "5": 458508
+  },
+  "serial_duration_saved_ns": {
+   "mean": 755.7,
+   "rhs_length": {
+    "4": 219411,
+    "5": 146106,
+    "3": 74732,
+    "2": 16421,
+    "1": 1800,
+    "0": 38
+   }
+  }
+ },
+ "certificates": {
+  "distinct_rewrites": 458508,
+  "proved": 458508,
+  "refuted": 0,
+  "refuted_examples": [],
+  "seconds": 86.4
+ },
+ "table": {
+  "path": "experiments/v2/rules/clifford_t/ecc_kingston5_rules.json.gz",
+  "entries": 665820,
+  "from_4_operation_table": 207312,
+  "new": 458508
+ },
+ "seconds_total": 193.5
+}

@@ -1,0 +1,107 @@
+{
+ "benchmarks": 100,
+ "metric": "modeled Kingston duration of the mapped circuit (best of transpiler seeds 0-2), reduction vs the matched O3 dynamic baseline",
+ "checks": "every output matches the ideal distribution; every rewrite window re-verified exactly; every rule pass's record replayed by certify.py",
+ "pipelines": {
+  "whole_only": {
+   "mean_reduction_pct": 37.53,
+   "median_reduction_pct": 35.82,
+   "shorter_same_longer": [
+    94,
+    6,
+    0
+   ],
+   "mean_compile_ms": 314.1
+  },
+  "ecc_kingston": {
+   "mean_reduction_pct": 7.19,
+   "median_reduction_pct": 2.3,
+   "shorter_same_longer": [
+    72,
+    22,
+    6
+   ],
+   "mean_compile_ms": 128.8
+  },
+  "ecc_kingston_complete_t": {
+   "mean_reduction_pct": 7.26,
+   "median_reduction_pct": 2.3,
+   "shorter_same_longer": [
+    72,
+    22,
+    6
+   ],
+   "mean_compile_ms": 108.2
+  },
+  "ecc_kingston_complete_t_graph": {
+   "mean_reduction_pct": 15.03,
+   "median_reduction_pct": 9.18,
+   "shorter_same_longer": [
+    76,
+    18,
+    6
+   ],
+   "mean_compile_ms": 136.5
+  },
+  "ecc_kingston5_complete_t_graph": {
+   "mean_reduction_pct": 14.76,
+   "median_reduction_pct": 11.97,
+   "shorter_same_longer": [
+    78,
+    16,
+    6
+   ],
+   "mean_compile_ms": 131.8
+  },
+  "ecc_kingston_complete_t_4q_graph": {
+   "mean_reduction_pct": 15.23,
+   "median_reduction_pct": 8.13,
+   "shorter_same_longer": [
+    81,
+    12,
+    7
+   ],
+   "mean_compile_ms": 135.3
+  },
+  "ecc_kingston5_complete_t_4q_graph": {
+   "mean_reduction_pct": 15.15,
+   "median_reduction_pct": 11.97,
+   "shorter_same_longer": [
+    85,
+    10,
+    5
+   ],
+   "mean_compile_ms": 197.5
+  }
+ },
+ "new_vs_old": {
+  "ecc_kingston5_complete_t_graph vs ecc_kingston_complete_t_graph": {
+   "shorter_same_longer": [
+    15,
+    74,
+    11
+   ],
+   "mean_extra_reduction_pct": 0.08,
+   "total_duration_ratio": 0.9908
+  },
+  "ecc_kingston5_complete_t_4q_graph vs ecc_kingston_complete_t_4q_graph": {
+   "shorter_same_longer": [
+    20,
+    68,
+    12
+   ],
+   "mean_extra_reduction_pct": 0.16,
+   "total_duration_ratio": 0.9886
+  },
+  "ecc_kingston5_complete_t_4q_graph vs ecc_kingston": {
+   "shorter_same_longer": [
+    60,
+    29,
+    11
+   ],
+   "mean_extra_reduction_pct": 8.56,
+   "total_duration_ratio": 0.8856
+  }
+ },
+ "seconds": 36.1
+}

@@ -113,9 +113,10 @@ def _dot(Y, V):
 class ModularPartition:
     """Classes of all circuits of length <= max_len over space.ops, by modular fingerprints."""
 
-    def __init__(self, space, max_len, n_probes=4, seed=2027, log=print, batch=None):
+    def __init__(self, space, max_len, n_probes=4, seed=2027, log=print, batch=None, keep=False):
         t0 = time.time()
         self.space, self.max_len, self.log = space, max_len, log
+        self.keep = keep        # keep what deep.py needs to go one level further
         self.n_ops = len(space.ops)
         self.n_probes = n_probes
         rng = np.random.default_rng(seed)
@@ -182,6 +183,8 @@ class ModularPartition:
                                 new_store[hit] = out[oi][:, b * npr:(b + 1) * npr].astype(np.int32)
                         rows[b, oi] = hit
                 steps.extend(rows)
+            if lev == L and self.keep:
+                self.last_store = store          # states of the classes first reached at length L - 1
             store = new_store
             frontier = new if lev < L else []
             self.stats["levels"].append({"level": lev, "new_classes": len(new), "expanded": len(steps),
@@ -196,6 +199,11 @@ class ModularPartition:
         assert np.all(self.level[:n_exp] < L) and np.all(self.level[n_exp:] == L)
         self.step = np.stack(steps).astype(np.int32) if n_exp else np.zeros((0, n_ops), np.int32)
         self.stats["n_classes"] = self.n_classes
+        if self.keep:
+            keys = [None] * len(parent)
+            for key, k in index.items():
+                keys[k] = key
+            self.plain_keys = np.array(keys, dtype=np.int64)           # (n_classes, n_probes)
 
     def discard_classes(self, cb):
         """Discard-context class of every class (equal fingerprints after forgetting bit cb)."""

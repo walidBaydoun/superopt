@@ -273,7 +273,7 @@ class GraphRewriter(Rewriter):
         if objective not in ("weight", "duration", "tcount"):
             raise ValueError(objective)
         self.objective = objective
-        self.max_ops = max((len(lhs) for lhs, _ in table), default=0)
+        self.max_ops = table.max_ops if hasattr(table, "max_ops") else max((len(lhs) for lhs, _ in table), default=0)
         self.check = check
         self._canon = {}
         self.stats = {}

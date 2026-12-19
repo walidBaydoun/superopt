@@ -1,0 +1,125 @@
+{
+ "gates": "clifford+t",
+ "n_qubits": 4,
+ "n_clbits": 2,
+ "max_len": 5,
+ "objective": "duration (ECC-K)",
+ "partition": {
+  "levels": [
+   {
+    "level": 1,
+    "new_classes": 62,
+    "expanded": 1,
+    "seconds": 0.0
+   },
+   {
+    "level": 2,
+    "new_classes": 2128,
+    "expanded": 63,
+    "seconds": 0.2
+   },
+   {
+    "level": 3,
+    "new_classes": 53516,
+    "expanded": 2191,
+    "seconds": 5.5
+   },
+   {
+    "level": 4,
+    "new_classes": 1103680,
+    "expanded": 55707,
+    "seconds": 127.9
+   },
+   {
+    "level": 5,
+    "new_classes": 19812988,
+    "expanded": 1103680,
+    "children_fingerprinted": 68428160,
+    "seconds": 713.4,
+    "seconds_fingerprints": 678.7,
+    "workers": 12
+   }
+  ],
+  "prime": 23068673,
+  "probes": 4,
+  "seed": 2027,
+  "seconds_setup": 0.0,
+  "n_classes": 20972375,
+  "seconds_total": 847.4
+ },
+ "circuits": 931151403,
+ "classes": {
+  "plain": 20972375,
+  "discard_c0": 17904227,
+  "discard_c1": 17904227
+ },
+ "search": {
+  "canonical_prefixes_minimal": 301412,
+  "lhs_candidates_plain": 3977355,
+  "lhs_candidates_discard_c0": 3090615,
+  "lhs_candidates_discard_c1": 1408745
+ },
+ "contexts": {
+  "plain": {
+   "right_side_candidates_last_length": 809744,
+   "self_best_prefixes": 1105824,
+   "new_rules": 304779
+  },
+  "discard_c0": {
+   "right_side_candidates_last_length": 614385,
+   "self_best_prefixes": 1105824,
+   "new_rules": 79375
+  },
+  "discard_c1": {
+   "right_side_candidates_last_length": 283804,
+   "self_best_prefixes": 1105824,
+   "new_rules": 122725
+  }
+ },
+ "seconds_search": 76.6,
+ "new_rules": {
+  "entries": 506879,
+  "context_dependent": 202100,
+  "copy_involving": 207681,
+  "t_involving": 186569,
+  "by_kind": {
+   "secondary": 122711,
+   "trade": 172512,
+   "pure": 211656
+  },
+  "by_size": {
+   "5": 506879
+  },
+  "serial_duration_saved_ns": {
+   "mean": 744.4,
+   "rhs_length": {
+    "4": 247252,
+    "5": 164606,
+    "3": 76762,
+    "2": 16421,
+    "1": 1800,
+    "0": 38
+   }
+  }
+ },
+ "certificates": {
+  "distinct_rewrites": 506879,
+  "proved": 506879,
+  "refuted": 0,
+  "refuted_examples": [],
+  "seconds": 95.4
+ },
+ "vs_3_qubits": {
+  "three_qubit_new_rules": 458508,
+  "new_rules_using_at_most_3_qubits": 458508,
+  "same_left_sides": true,
+  "same_optimal_duration": 458508
+ },
+ "table": {
+  "path": "experiments/v2/rules/clifford_t_4q/ecc_kingston5_rules.json.gz",
+  "entries": 727325,
+  "from_4_operation_table": 220446,
+  "new": 506879
+ },
+ "seconds_total": 1117.2
+}
