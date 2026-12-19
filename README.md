@@ -8,6 +8,11 @@ The [report](report/final/report.pdf) (source in `report/final/`) describes the 
 results; [`experiments/final_100/`](experiments/final_100/README.md) holds the 100-benchmark
 evaluation and [`experiments/rules/`](experiments/rules/README.md) the rule databases.
 
+**superopt 2.0** (branch `superopt2.0`) adds T and T†, complete coverage of the
+enumerated circuits, rules beyond 3 qubits with exact proofs and certified rewriting, and
+a commutation-aware matcher: see [`SUPEROPT2.md`](SUPEROPT2.md) and
+[`experiments/v2/`](experiments/v2/README.md).
+
 ## Installation
 
 Use Python **3.12 or newer** (the experiments used 3.13). From the repository root:

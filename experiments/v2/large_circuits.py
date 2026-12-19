@@ -15,7 +15,9 @@ list order) and the dependency-graph matcher (graph_rewrite.GraphRewriter):
     replayed by the independent checker (certify.py), which proves the output equal to
     the input at full width (T included); for circuits with at most 14 qubits the whole
     program's output distribution is also checked against the preprocessed circuit
-    (branching statevector simulator, atol 1e-9);
+    (branching statevector simulator, atol 1e-9, when the bits number at most 20), and
+    for at most 11 qubits the exact randomized check modcheck.py compares output and
+    input;
   * tables: published Clifford ECC-W; complete Clifford+T ECC-W, ECC-K and fault-tolerant
     (T-count first) at 3 qubits; complete Clifford+T ECC-W at 4 qubits;
   * device stage (--device): Kingston mapping and modeled ASAP duration for circuits
@@ -50,6 +52,8 @@ TABLES = {
     "ecc_w_complete_t_4q": os.path.join(ROOT, "experiments", "v2", "rules", "clifford_t_4q", "ecc_weight_rules.json.gz"),
 }
 SIM_MAX_QUBITS = 14
+SIM_MAX_CLBITS = 20       # the simulator keeps a dense distribution over 2**m outcomes
+MODCHECK_MAX_QUBITS = 11
 
 
 def suite():
@@ -124,7 +128,7 @@ def _job(args):
              "pass_ms": 0.0, "preprocess_ms": round(pre_ms, 1), "rewrites": 0, **_metrics(pre)}]
     outs = {"matched_logical": pre}
     ideal = None
-    if n <= SIM_MAX_QUBITS:
+    if n <= SIM_MAX_QUBITS and m <= SIM_MAX_CLBITS:
         from program_sim_lowmem import output_distribution
         ideal = output_distribution(pre, n, m)
     for label, rp in _PASSES.items():
@@ -141,12 +145,16 @@ def _job(args):
         if ideal is not None:
             from program_sim_lowmem import output_distribution
             sim_ok = bool(np.allclose(output_distribution(out, n, m), ideal, rtol=0, atol=1e-9))
-        if not windows_ok or sim_ok is False:
+        mod = None
+        if n <= MODCHECK_MAX_QUBITS:
+            from superopt import modcheck
+            mod = modcheck.equivalent(pre, out)
+        if not windows_ok or sim_ok is False or mod == "not_equivalent":
             raise AssertionError(f"{name}/{label}: verification failed")
         rows.append({"benchmark": name, "qubits": n, "clbits": m, "pipeline": label, "pass_ms": round(ms, 1),
                      "preprocess_ms": round(pre_ms, 1), "rewrites": len(log), "windows_verified": windows_ok,
                      "certified": certified, "certificate_check_ms": round(cert_ms, 1),
-                     "output_distribution_checked": sim_ok, **_metrics(out)})
+                     "output_distribution_checked": sim_ok, "modcheck": mod, **_metrics(out)})
         outs[label] = out
     if device and n <= 128:
         import hardware as hw
