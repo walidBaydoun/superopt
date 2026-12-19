@@ -1,0 +1,192 @@
+{
+ "benchmarks": 100,
+ "pipelines": 12,
+ "distinct_outputs": {
+  "outputs": 266,
+  "certificate_proved": 266,
+  "qcec": {
+   "error: RuntimeError": 169,
+   "equivalent": 8,
+   "error: AttributeError": 20,
+   "error: NotImplementedError": 69
+  },
+  "modcheck": {
+   "equivalent": 264,
+   "equivalent_on_zero_input": 2
+  },
+  "qcec_equivalent": 8,
+  "modcheck_equivalent": 264,
+  "qcec_undecided_but_modcheck_equivalent": 256,
+  "confirmed_by_qcec_or_modcheck": 264,
+  "any_not_equivalent": []
+ },
+ "distinct_changed_outputs": {
+  "outputs": 255,
+  "certificate_proved": 255,
+  "qcec": {
+   "error: RuntimeError": 158,
+   "equivalent": 8,
+   "error: AttributeError": 20,
+   "error: NotImplementedError": 69
+  },
+  "modcheck": {
+   "equivalent": 253,
+   "equivalent_on_zero_input": 2
+  },
+  "qcec_equivalent": 8,
+  "modcheck_equivalent": 253,
+  "qcec_undecided_but_modcheck_equivalent": 245,
+  "confirmed_by_qcec_or_modcheck": 253,
+  "any_not_equivalent": []
+ },
+ "by_qubits": {
+  "2": {
+   "outputs": 18,
+   "certificate_proved": 18,
+   "qcec": {
+    "error: RuntimeError": 18
+   },
+   "modcheck": {
+    "equivalent": 18
+   },
+   "qcec_equivalent": 0,
+   "modcheck_equivalent": 18,
+   "qcec_undecided_but_modcheck_equivalent": 18,
+   "confirmed_by_qcec_or_modcheck": 18,
+   "any_not_equivalent": []
+  },
+  "3": {
+   "outputs": 4,
+   "certificate_proved": 4,
+   "qcec": {
+    "error: RuntimeError": 2,
+    "equivalent": 2
+   },
+   "modcheck": {
+    "equivalent": 4
+   },
+   "qcec_equivalent": 2,
+   "modcheck_equivalent": 4,
+   "qcec_undecided_but_modcheck_equivalent": 2,
+   "confirmed_by_qcec_or_modcheck": 4,
+   "any_not_equivalent": []
+  },
+  "4": {
+   "outputs": 32,
+   "certificate_proved": 32,
+   "qcec": {
+    "error: RuntimeError": 22,
+    "error: NotImplementedError": 10
+   },
+   "modcheck": {
+    "equivalent": 32
+   },
+   "qcec_equivalent": 0,
+   "modcheck_equivalent": 32,
+   "qcec_undecided_but_modcheck_equivalent": 32,
+   "confirmed_by_qcec_or_modcheck": 32,
+   "any_not_equivalent": []
+  },
+  "5": {
+   "outputs": 61,
+   "certificate_proved": 61,
+   "qcec": {
+    "error: RuntimeError": 29,
+    "equivalent": 2,
+    "error: AttributeError": 14,
+    "error: NotImplementedError": 16
+   },
+   "modcheck": {
+    "equivalent": 61
+   },
+   "qcec_equivalent": 2,
+   "modcheck_equivalent": 61,
+   "qcec_undecided_but_modcheck_equivalent": 59,
+   "confirmed_by_qcec_or_modcheck": 61,
+   "any_not_equivalent": []
+  },
+  "6": {
+   "outputs": 39,
+   "certificate_proved": 39,
+   "qcec": {
+    "error: RuntimeError": 30,
+    "error: NotImplementedError": 9
+   },
+   "modcheck": {
+    "equivalent": 39
+   },
+   "qcec_equivalent": 0,
+   "modcheck_equivalent": 39,
+   "qcec_undecided_but_modcheck_equivalent": 39,
+   "confirmed_by_qcec_or_modcheck": 39,
+   "any_not_equivalent": []
+  },
+  "7": {
+   "outputs": 47,
+   "certificate_proved": 47,
+   "qcec": {
+    "error: RuntimeError": 30,
+    "equivalent": 2,
+    "error: AttributeError": 2,
+    "error: NotImplementedError": 13
+   },
+   "modcheck": {
+    "equivalent": 47
+   },
+   "qcec_equivalent": 2,
+   "modcheck_equivalent": 47,
+   "qcec_undecided_but_modcheck_equivalent": 45,
+   "confirmed_by_qcec_or_modcheck": 47,
+   "any_not_equivalent": []
+  },
+  "8": {
+   "outputs": 46,
+   "certificate_proved": 46,
+   "qcec": {
+    "error: NotImplementedError": 21,
+    "error: RuntimeError": 25
+   },
+   "modcheck": {
+    "equivalent": 46
+   },
+   "qcec_equivalent": 0,
+   "modcheck_equivalent": 46,
+   "qcec_undecided_but_modcheck_equivalent": 46,
+   "confirmed_by_qcec_or_modcheck": 46,
+   "any_not_equivalent": []
+  },
+  "9": {
+   "outputs": 6,
+   "certificate_proved": 6,
+   "qcec": {
+    "error: RuntimeError": 2,
+    "equivalent": 2,
+    "error: AttributeError": 2
+   },
+   "modcheck": {
+    "equivalent": 6
+   },
+   "qcec_equivalent": 2,
+   "modcheck_equivalent": 6,
+   "qcec_undecided_but_modcheck_equivalent": 4,
+   "confirmed_by_qcec_or_modcheck": 6,
+   "any_not_equivalent": []
+  },
+  "11": {
+   "outputs": 2,
+   "certificate_proved": 2,
+   "qcec": {
+    "error: AttributeError": 2
+   },
+   "modcheck": {
+    "equivalent_on_zero_input": 2
+   },
+   "qcec_equivalent": 0,
+   "modcheck_equivalent": 0,
+   "qcec_undecided_but_modcheck_equivalent": 0,
+   "confirmed_by_qcec_or_modcheck": 0,
+   "any_not_equivalent": []
+  }
+ },
+ "seconds": 112.2
+}

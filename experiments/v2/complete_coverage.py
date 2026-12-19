@@ -13,14 +13,25 @@ enumerated circuits (all lengths 0..4, all relabelings) to its exact class, then
      complete class using only existing wires), and compares them with the published
      tables built from the incomplete groups.
 
+  4. (Clifford+T) also a fault-tolerant table: T-count first, then weight;
+  5. proves every entry of every table exactly and independently (Kraus-Gram
+     certificates, kraus.py), so no table entry rests on the grouping alone.
+
     python experiments/v2/complete_coverage.py --gates clifford
     python experiments/v2/complete_coverage.py --gates clifford+t
+    python experiments/v2/complete_coverage.py --gates clifford+t --n-qubits 4
 
-Writes experiments/v2/results/coverage_<gates>.json, the complete runtime tables in
-experiments/v2/rules/<gates>/ and per-circuit arrays in experiments/checkpoints/v2/.
+Up to 3 qubits the classes come from exact channels (classes.py); from 4 qubits, where
+an exact channel is 1024 x 1024, from modular fingerprints (modular.py), which never
+split a class and are cross-checked against the exact partition at 3 qubits.
+
+Writes experiments/v2/results/coverage_<gates>[_<n>q].json, the complete runtime tables
+in experiments/v2/rules/<gates>[_<n>q]/ and per-circuit arrays in experiments/checkpoints/v2/.
 """
 import argparse
 import gzip
+import io
+from multiprocessing import get_context
 import json
 import os
 import sys
@@ -34,10 +45,14 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
 
 from superopt.classes import Partition  # noqa: E402
+from superopt.circuit import OP_ARGS  # noqa: E402
 from superopt.complete import Universe, ecc_table, table_entries  # noqa: E402
 from superopt.ecc_dual import D as DURATIONS, W as INT_WEIGHTS  # noqa: E402
-from superopt.enumerate import COST_KEYS  # noqa: E402
+from superopt.enumerate import COST_KEYS, Alphabet  # noqa: E402
+from superopt.modular import ModularPartition  # noqa: E402
 from superopt.space import Space  # noqa: E402
+
+TABLE_NAME = {"weight": "ecc_weight_rules", "duration": "ecc_kingston_rules", "tcount": "ecc_ft_rules"}
 
 TAG = {"clifford": "clifford", "clifford+t": "clifford_t"}
 
@@ -149,6 +164,105 @@ def compare_ecc(u, entries, mode, log):
             "new_left_sides_by_context": dict(new_by_ctx)}
 
 
+def _wires(ops):
+    qs, cs = set(), set()
+    for op in ops:
+        for kind, x in zip(OP_ARGS[op[0]], op[1:]):
+            (qs if kind == "q" else cs).add(x)
+    return qs, cs
+
+
+def connected(ops):
+    """True if the ops are linked through shared qubits and bits (one window's worth)."""
+    parent = {}
+
+    def find(x):
+        while parent.setdefault(x, x) != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for op in ops:
+        ws = [(kind, x) for kind, x in zip(OP_ARGS[op[0]], op[1:])]
+        for w in ws[1:]:
+            parent[find(ws[0])] = find(w)
+        find(ws[0])
+    return len({find(w) for w in parent}) <= 1
+
+
+def tcount(ops):
+    return sum(op[0] in ("t", "tdg") for op in ops)
+
+
+def width_summary(entries, n):
+    """Entries whose left side uses all n qubits: the only ones width n adds (Lemma 1)."""
+    full = [e for e in entries if len(_wires(e["lhs"])[0]) == n]
+    return {"lhs_using_all_qubits": len(full),
+            "of_which_connected": sum(connected(e["lhs"]) for e in full),
+            "of_which_with_t": sum(any(op[0] in ("t", "tdg") for op in e["lhs"] + e["rhs"]) for e in full),
+            "of_which_with_t_connected": sum(any(op[0] in ("t", "tdg") for op in e["lhs"] + e["rhs"])
+                                             and connected(e["lhs"]) for e in full),
+            "of_which_reduce_t_count": sum(tcount(e["rhs"]) < tcount(e["lhs"]) for e in full),
+            "examples": [[e["lhs"], e["rhs"], e["discard"]] for e in full
+                         if connected(e["lhs"])][:10] or [[e["lhs"], e["rhs"], e["discard"]] for e in full][:10]}
+
+
+def orbit_key(alpha3, lhs, discard):
+    """Relabeling-orbit key of a circuit on at most 3 qubits (to compare tables of two widths)."""
+    qmap, cmap = {}, {}
+    local = []
+    for op in lhs:
+        args = [(qmap if kind == "q" else cmap).setdefault(x, len(qmap if kind == "q" else cmap))
+                for kind, x in zip(OP_ARGS[op[0]], op[1:])]
+        local.append((op[0], *args))
+    d = None if discard is None else cmap[discard]
+    canon, dc, _ = alpha3.canonical(local, d)
+    return tuple(canon), dc
+
+
+def compare_narrower(entries, mode, gates, n, log):
+    """Lemma 1 check: the entries of the width-n table whose left side uses < n qubits are
+    exactly the (n-1)-qubit table, with the same optimal cost."""
+    path = os.path.join(ROOT, "experiments", "v2", "rules", TAG[gates] + ("" if n - 1 == 3 else f"_{n - 1}q"),
+                        TABLE_NAME[mode] + ".json.gz")
+    if n - 1 != 3 or not os.path.exists(path):
+        return None
+    alpha3 = Alphabet(3, gates)
+    prim = "weighted_rhs" if mode == "weight" else "serial_ns_rhs"
+    with gzip.open(path, "rt") as fh:
+        narrow = {orbit_key(alpha3, e["lhs"], e["discard"]): e for e in json.load(fh)}
+    wide = {orbit_key(alpha3, e["lhs"], e["discard"]): e for e in entries if len(_wires(e["lhs"])[0]) < n}
+    same_keys = set(narrow) == set(wide)
+    cost_equal = sum(1 for k in narrow.keys() & wide.keys()
+                     if (tcount(narrow[k]["rhs"]), narrow[k][prim]) == (tcount(wide[k]["rhs"]), wide[k][prim]))
+    out = {"narrower_table_entries": len(narrow), "entries_using_fewer_qubits": len(wide),
+           "same_left_sides": same_keys, "same_optimal_cost": cost_equal}
+    log(f"  vs {n - 1}-qubit {mode} table: {out}")
+    return out
+
+
+def _certify_job(chunk):
+    from superopt import kraus
+    return [kraus.equivalent(a, b, d) for a, b, d in chunk]
+
+
+def certify(triples, workers, log):
+    """Prove every (lhs, rhs, discard) exactly with Kraus-Gram certificates."""
+    t = time.time()
+    triples = sorted(triples)
+    chunks = [triples[i:i + 5000] for i in range(0, len(triples), 5000)]
+    ok = 0
+    refuted = []
+    with get_context("spawn").Pool(workers) as pool:
+        for chunk, res in zip(chunks, pool.imap(_certify_job, chunks)):
+            for tr, r in zip(chunk, res):
+                ok += r
+                if not r:
+                    refuted.append(tr)
+    log(f"  Kraus-Gram certificates: {ok:,}/{len(triples):,} proved ({time.time() - t:.0f}s)")
+    return {"distinct_rewrites": len(triples), "proved": ok, "refuted": len(refuted),
+            "refuted_examples": [list(map(str, r)) for r in refuted[:10]], "seconds": round(time.time() - t, 1)}
+
+
 def table_summary(entries):
     return {"entries": len(entries),
             "context_dependent": sum(e["discard"] is not None for e in entries),
@@ -161,25 +275,31 @@ def table_summary(entries):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gates", default="clifford+t", choices=["clifford", "clifford+t"])
+    ap.add_argument("--n-qubits", type=int, default=3)
     ap.add_argument("--max-len", type=int, default=4)
+    ap.add_argument("--grouping", choices=["exact", "modular"], default=None,
+                    help="default: exact up to 3 qubits, modular beyond")
+    ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
-    tag = TAG[args.gates]
+    n = args.n_qubits
+    grouping = args.grouping or ("exact" if n <= 3 else "modular")
+    tag = TAG[args.gates] + ("" if n == 3 else f"_{n}q")
     t0 = time.time()
-    res = {"gates": args.gates, "n_qubits": 3, "n_clbits": 2, "max_len": args.max_len}
+    res = {"gates": args.gates, "n_qubits": n, "n_clbits": 2, "max_len": args.max_len, "grouping": grouping}
 
-    log(f"partition: {args.gates}, 3 qubits, 2 bits, length <= {args.max_len}")
-    space = Space(3, 2, args.gates)
-    part = Partition(space, args.max_len, log=log)
+    log(f"partition ({grouping}): {args.gates}, {n} qubits, 2 bits, length <= {args.max_len}")
+    space = Space(n, 2, args.gates)
+    part = (Partition if grouping == "exact" else ModularPartition)(space, args.max_len, log=log)
     res["alphabet_size"] = len(space.ops)
     res["partition"] = part.stats
     dcls, dstats = {}, {}
     for c in (0, 1):
         t = time.time()
         m, n_claims = part.discard_classes(c)
-        dstats[c] = {"classes": int(m.max()) + 1, "merges_verified_exactly": n_claims,
-                     "seconds": round(time.time() - t, 1)}
+        dstats[c] = {"classes": int(m.max()) + 1, "merged_classes": n_claims,
+                     "merges_verified_exactly": grouping == "exact", "seconds": round(time.time() - t, 1)}
         dcls[c] = m
-        log(f"  discard c{c}: {int(m.max()) + 1:,} classes ({n_claims:,} merges verified exactly)")
+        log(f"  discard c{c}: {int(m.max()) + 1:,} classes ({n_claims:,} merges)")
     res["discard_partition"] = {f"c{c}": v for c, v in dstats.items()}
 
     u = Universe(part, DURATIONS, INT_WEIGHTS)
@@ -195,7 +315,7 @@ def main():
         res["t_gate"] = t_stats(u, classes)
         log(f"  T: {res['t_gate']}")
 
-    if args.gates == "clifford" and args.max_len == 4:
+    if args.gates == "clifford" and args.max_len == 4 and n == 3:
         res["published_database_check"] = compare_with_published(u, classes, {0: ctx[0], 1: ctx[1]}, log)
 
     # complete runtime tables
@@ -203,8 +323,10 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     res["tables"] = {}
     canon = {c: u.canonical(c) for c in ctx}
-    for mode in ("weight", "duration"):
-        entries, compact = [], []
+    modes = ("weight", "duration") + (("tcount",) if args.gates == "clifford+t" else ())
+    triples = set()
+    for mode in modes:
+        entries = []
         prim = u.primary(mode)
         plain_best = {}
         for c, cl in ctx.items():
@@ -218,14 +340,24 @@ def main():
                                 dtype=bool)
                 lhs, rhs = lhs[keep], rhs[keep]
             entries += table_entries(u, lhs, rhs, mode, c, cl, INT_WEIGHTS)
-            compact.append(np.stack([lhs, rhs, np.full(len(lhs), -1 if c is None else c)], axis=1))
-        name = "ecc_weight_rules" if mode == "weight" else "ecc_kingston_rules"
-        with gzip.open(os.path.join(outdir, name + ".json.gz"), "wt") as fh:
+        for e in entries:
+            triples.add((tuple(e["lhs"]), tuple(e["rhs"]), e["discard"]))
+        # mtime=0: the same table always gives the same bytes
+        with gzip.GzipFile(os.path.join(outdir, TABLE_NAME[mode] + ".json.gz"), "wb", mtime=0) as gz, \
+                io.TextIOWrapper(gz, encoding="utf-8") as fh:
             json.dump(entries, fh, separators=(",", ":"))
         res["tables"][mode] = table_summary(entries)
-        log(f"  complete {mode} table: {len(entries):,} entries {res['tables'][mode]['by_kind']}")
-        if args.gates == "clifford" and args.max_len == 4:
+        res["tables"][mode]["using_all_qubits"] = width_summary(entries, n)
+        log(f"  complete {mode} table: {len(entries):,} entries {res['tables'][mode]['by_kind']}; "
+            f"left side uses all {n} qubits: {res['tables'][mode]['using_all_qubits']['lhs_using_all_qubits']:,}")
+        if mode == "tcount":
+            res["tables"][mode]["reduce_t_count"] = sum(tcount(e["rhs"]) < tcount(e["lhs"]) for e in entries)
+        if args.gates == "clifford" and args.max_len == 4 and n == 3:
             res["tables"][mode]["vs_published"] = compare_ecc(u, entries, mode, log)
+        if n > 3:
+            res["tables"][mode]["vs_narrower"] = compare_narrower(entries, mode, args.gates, n, log)
+    res["certificates"] = certify(triples, args.workers, log)
+    assert res["certificates"]["refuted"] == 0, "a table entry failed its exact proof"
 
     ck = os.path.join(ROOT, "experiments", "checkpoints", "v2")
     os.makedirs(ck, exist_ok=True)

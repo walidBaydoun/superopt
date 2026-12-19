@@ -25,8 +25,21 @@ from .verifier import equivalent
 
 
 def check_windows(log):
-    """Re-verify every (lhs, rhs, discard) rewrite recorded by the pass."""
-    return all(equivalent(lhs, rhs, discard) for lhs, rhs, discard in log)
+    """Re-verify every (lhs, rhs, discard) rewrite recorded by the pass.
+
+    Windows on at most 3 qubits and 2 bits use the exact channel verifier; wider ones
+    (from tables built on 4 qubits) the Kraus-Gram certificate, which works at any width.
+    """
+    from .kraus import _wires, equivalent as kraus_equivalent
+    for lhs, rhs, discard in log:
+        qs, cs = _wires([tuple(map(tuple, lhs)), tuple(map(tuple, rhs))])
+        if max(qs, default=0) < 3 and max(cs, default=0) < 2:
+            ok = equivalent(lhs, rhs, discard)
+        else:
+            ok = kraus_equivalent(lhs, rhs, discard)
+        if not ok:
+            return False
+    return True
 
 
 def qcec_verdict(a, b, timeout=60):

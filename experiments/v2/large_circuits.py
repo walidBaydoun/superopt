@@ -11,9 +11,13 @@ list order) and the dependency-graph matcher (graph_rewrite.GraphRewriter):
   * logical stage: matched Clifford+T preprocessing (as in the report), then the
     published Clifford ECC-W table and the complete Clifford+T ECC-W / ECC-K tables,
     each with both matchers;
-  * every applied rewrite is re-verified exactly; for circuits with at most 14 qubits
-    the whole program's output distribution is checked against the preprocessed circuit
+  * every applied rewrite is re-verified exactly, and the pass's rewrite record is
+    replayed by the independent checker (certify.py), which proves the output equal to
+    the input at full width (T included); for circuits with at most 14 qubits the whole
+    program's output distribution is also checked against the preprocessed circuit
     (branching statevector simulator, atol 1e-9);
+  * tables: published Clifford ECC-W; complete Clifford+T ECC-W, ECC-K and fault-tolerant
+    (T-count first) at 3 qubits; complete Clifford+T ECC-W at 4 qubits;
   * device stage (--device): Kingston mapping and modeled ASAP duration for circuits
     that fit the 156-qubit device, best of seeds 0-2 as in the report.
 
@@ -42,6 +46,8 @@ TABLES = {
     "ecc_w_published": os.path.join(ROOT, "experiments", "rules", "copy_aware", "ecc_weight_rules.json"),
     "ecc_w_complete_t": os.path.join(ROOT, "experiments", "v2", "rules", "clifford_t", "ecc_weight_rules.json.gz"),
     "ecc_k_complete_t": os.path.join(ROOT, "experiments", "v2", "rules", "clifford_t", "ecc_kingston_rules.json.gz"),
+    "ecc_ft_complete_t": os.path.join(ROOT, "experiments", "v2", "rules", "clifford_t", "ecc_ft_rules.json.gz"),
+    "ecc_w_complete_t_4q": os.path.join(ROOT, "experiments", "v2", "rules", "clifford_t_4q", "ecc_weight_rules.json.gz"),
 }
 SIM_MAX_QUBITS = 14
 
@@ -49,14 +55,15 @@ SIM_MAX_QUBITS = 14
 def suite():
     from benchmarks import dynamic_ghz, long_range_cnot, random_dynamic, repetition_memory, teleport_chain
     out = []
-    for n in (8, 16, 32, 64, 128):
+    for n in (8, 16, 32, 64, 128, 156):
         for s in range(3):
             out.append((f"random_n{n}_d{6 * n}_s{s}", lambda n=n, s=s: random_dynamic(n, 6 * n, 200 + s, m=2)))
+    out.append(("random_n156_d3600_s0", lambda: random_dynamic(156, 3600, 200, m=2)))      # deep, for pass time
     for h in (4, 8, 16, 32):
         out.append((f"teleport_chain_{h}", lambda h=h: teleport_chain(h, reuse=True)))
     for n in (4, 8, 16, 32):
         out.append((f"dynamic_ghz_{n}", lambda n=n: dynamic_ghz(n)))
-    for n in (8, 16, 32, 64):
+    for n in (9, 17, 33, 65):                       # the builder needs an odd number of qubits
         out.append((f"long_range_cnot_{n}", lambda n=n: long_range_cnot(n)))
     for r in (8, 16, 32, 64):
         out.append((f"repetition_{r}rounds", lambda r=r: repetition_memory(r)))
@@ -105,6 +112,7 @@ def _job(args):
     import numpy as np
     from qiskit import transpile
     from qiskit.transpiler import PassManager
+    from superopt.certify import Checker
     from superopt.reverify import check_windows
     name, build = suite()[index]
     circ = build()
@@ -126,6 +134,9 @@ def _job(args):
         ms = (time.perf_counter() - t) * 1000
         log = pm.property_set["dynamic_rules_log"] or []
         windows_ok = check_windows(log)
+        t = time.perf_counter()
+        certified = Checker().check(pm.property_set["dynamic_rules_certificate"])   # raises if wrong
+        cert_ms = (time.perf_counter() - t) * 1000
         sim_ok = None
         if ideal is not None:
             from program_sim_lowmem import output_distribution
@@ -134,9 +145,10 @@ def _job(args):
             raise AssertionError(f"{name}/{label}: verification failed")
         rows.append({"benchmark": name, "qubits": n, "clbits": m, "pipeline": label, "pass_ms": round(ms, 1),
                      "preprocess_ms": round(pre_ms, 1), "rewrites": len(log), "windows_verified": windows_ok,
+                     "certified": certified, "certificate_check_ms": round(cert_ms, 1),
                      "output_distribution_checked": sim_ok, **_metrics(out)})
         outs[label] = out
-    if device and n <= 120:
+    if device and n <= 128:
         import hardware as hw
         for label, qc in outs.items():
             t = time.perf_counter()

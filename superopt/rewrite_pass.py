@@ -161,6 +161,8 @@ class Rewriter:
         self.alpha = alpha
         self.applied = 0
         self.log = []      # (local lhs, local rhs, local discarded bit or None) per rewrite
+        self.records = []  # per rewrite: positions S and D, global rhs, global discarded bit (certify.py)
+        self.certificate = None
 
     def _windows(self, items, i):
         """Grow a window from item i; returns the list of item indices in it."""
@@ -229,6 +231,7 @@ class Rewriter:
                         break
         if hit is None:
             return None
+        self._last_dead = None if dead_local is None else {v: k for k, v in cmap.items()}[dead_local]
         rhs = hit[0]
         # canonical = relabel(local) with qp/cp; invert, then map local -> global
         qinv = {qp[k]: k for k in range(len(qp))}
@@ -268,6 +271,10 @@ class Rewriter:
                     sub = win[:length]
                     new_items = [_item_from_op(op) for op in new_ops]
                     drop = set(sub)
+                    # skipped items inside the window's span end up after the right side
+                    self.records.append({"S": list(sub), "rhs": [list(op) for op in new_ops],
+                                         "D": [k for k in range(sub[0], sub[-1]) if k not in drop],
+                                         "discard": self._last_dead})
                     keep = [it for k, it in enumerate(items) if k not in drop]
                     pos = sub[0]       # no item before the window's first item is removed
                     items[:] = keep[:pos] + new_items + keep[pos:]
@@ -280,15 +287,34 @@ class Rewriter:
         return items
 
     def rewrite_circuit(self, circuit, allow_discard=True):
+        """Rewrite a QuantumCircuit; self.certificate then holds the record (certify.py)."""
         items = [_to_item(inst, circuit, self.gates) for inst in circuit.data]
         # recurse into the bodies of opaque if_else blocks (plain rules only)
+        proofs = {}
         for it in items:
             if it.inst is not None and isinstance(it.inst.operation, IfElseOp):
                 op = it.inst.operation
-                blocks = [self.rewrite_circuit(b, allow_discard=False) if b is not None else None
-                          for b in op.blocks]
+                blocks, certs = [], []
+                for b in op.blocks:
+                    blocks.append(None if b is None else self.rewrite_circuit(b, allow_discard=False))
+                    certs.append(None if b is None else self.certificate)
                 it.inst = it.inst.replace(operation=op.replace_blocks(blocks))
+                proofs[id(it.inst)] = certs
+        token, opaque = {}, {}
+        for it in items:
+            if it.op is None:
+                k = token[id(it.inst)] = len(token)
+                opaque[k] = {"name": it.inst.operation.name, "qubits": sorted(it.qubits),
+                             "clbits": sorted(it.clbits), "blocks": proofs.get(id(it.inst))}
+
+        def listing():
+            return [list(it.op) if it.op is not None else ["@opaque", token[id(it.inst)]] for it in items]
+
+        initial = listing()
+        saved, self.records = self.records, []
         self.rewrite_items(items, allow_discard)
+        records, self.records = self.records, saved
+        self.certificate = {"initial": initial, "records": records, "final": listing(), "opaque": opaque}
         out = circuit.copy_empty_like()
         for it in items:
             if it.op is not None:
@@ -310,7 +336,7 @@ def _item_from_op(op):
 
 
 def rules_objective(rules):
-    """The objective a rule list was compiled for: "duration" for ECC-K tables, else "weight"."""
+    """The objective a rule list was compiled for: "duration" (ECC-K), "tcount" (fault-tolerant) or "weight"."""
     found = {r.get("objective", "weight") for r in rules} or {"weight"}
     if len(found) != 1:
         raise ValueError(f"rules mix objectives: {sorted(found)}")
@@ -353,4 +379,5 @@ class DynamicRulesPass(TransformationPass):
         new = self.rewriter.rewrite_circuit(circuit, allow_discard=self.use_discard)
         self.property_set["dynamic_rules_applied"] = self.rewriter.applied
         self.property_set["dynamic_rules_log"] = list(self.rewriter.log)
+        self.property_set["dynamic_rules_certificate"] = self.rewriter.certificate
         return circuit_to_dag(new)

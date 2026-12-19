@@ -274,3 +274,34 @@ def test_renumbering_keeps_invariants(ecc_w, monkeypatch):
         c = random_ops(rng, 3, 2, 24)
         out, log = run(graph, c, opaque=("barrier", "t"))
         assert Space(3, 2, "clifford+t").equivalent(physical(c), physical(out))
+
+
+def _one_rule_table(lhs, rhs):
+    """A table with one rule, stored under its canonical left side (as the tables are)."""
+    from superopt import kraus
+    from superopt.enumerate import Alphabet
+    canon, _, (qp, cp) = Alphabet(3, "clifford+t").canonical(lhs)
+    rhs_c = kraus.relabel(rhs, {k: qp[k] for k in range(len(qp))}, {k: cp[k] for k in range(len(cp))})
+    assert kraus.equivalent(canon, rhs_c)
+    return {(tuple(canon), None): (tuple(rhs_c), 0.0)}
+
+
+def test_tcount_objective_refuses_more_t():
+    # cx cx s -> t t lowers the error weight but raises the T-count
+    lhs = (("cx", 0, 1), ("cx", 0, 1), ("s", 0))
+    rhs = (("t", 0), ("t", 0))
+    table = _one_rule_table(lhs, rhs)
+    for objective, expect in (("weight", 1), ("tcount", 0)):
+        rw = GraphRewriter(table, objective=objective)
+        items = [_item_from_op(op) for op in lhs]
+        rw.rewrite_items(items)
+        assert rw.applied == expect, objective
+
+
+def test_tcount_objective_takes_weight_only_gains():
+    # cx cx -> nothing: same T-count, lower weight: applied under the T-count-first objective
+    table = _one_rule_table((("cx", 0, 1), ("cx", 0, 1)), ())
+    rw = GraphRewriter(table, objective="tcount")
+    items = [_item_from_op(op) for op in (("cx", 0, 1), ("t", 2), ("cx", 0, 1))]
+    rw.rewrite_items(items)
+    assert rw.applied == 1 and [it.op for it in items] == [("t", 2)]

@@ -3,6 +3,7 @@
  "n_qubits": 3,
  "n_clbits": 2,
  "max_len": 4,
+ "grouping": "exact",
  "alphabet_size": 38,
  "partition": {
   "levels": [
@@ -10,43 +11,49 @@
     "level": 1,
     "new_classes": 38,
     "expanded": 1,
+    "verified_merges_inline": 0,
     "seconds": 0.0
    },
    {
     "level": 2,
     "new_classes": 810,
     "expanded": 39,
+    "verified_merges_inline": 634,
     "seconds": 0.1
    },
    {
     "level": 3,
     "new_classes": 12578,
     "expanded": 849,
-    "seconds": 2.4
+    "verified_merges_inline": 18202,
+    "seconds": 2.2
    },
    {
     "level": 4,
     "new_classes": 157556,
     "expanded": 13427,
-    "seconds": 34.9
+    "verified_merges_inline": 98172,
+    "seconds": 31.6
    }
   ],
   "n_classes": 170983,
-  "verified_merges_inline": null,
+  "verified_merges_inline": 117008,
   "verified_merges_deferred": 222236,
-  "seconds_verify": 21.2,
-  "seconds_total": 58.6
+  "seconds_verify": 19.4,
+  "seconds_total": 53.3
  },
  "discard_partition": {
   "c0": {
    "classes": 139197,
-   "merges_verified_exactly": 31786,
-   "seconds": 32.7
+   "merged_classes": 31786,
+   "merges_verified_exactly": true,
+   "seconds": 23.0
   },
   "c1": {
    "classes": 139197,
-   "merges_verified_exactly": 31786,
-   "seconds": 31.6
+   "merged_classes": 31786,
+   "merges_verified_exactly": true,
+   "seconds": 23.0
   }
  },
  "circuits": 2141491,
@@ -247,6 +254,310 @@
     "3": 2978,
     "4": 141367
    },
+   "using_all_qubits": {
+    "lhs_using_all_qubits": 52760,
+    "of_which_connected": 15714,
+    "of_which_with_t": 0,
+    "of_which_with_t_connected": 0,
+    "of_which_reduce_t_count": 0,
+    "examples": [
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "cx",
+        0,
+        2
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "cx",
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        1,
+        2
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "cx",
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        2,
+        0
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "cx",
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        2,
+        1
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        1,
+        2
+       ],
+       [
+        "cx",
+        0,
+        1
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        1,
+        2
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        1,
+        2
+       ],
+       [
+        "cx",
+        0,
+        2
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        1,
+        2
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        0,
+        2
+       ]
+      ],
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        0
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        1
+       ],
+       [
+        "cx",
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        1
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        2
+       ],
+       [
+        "cx",
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        "reset",
+        2
+       ],
+       [
+        "cx",
+        0,
+        1
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        2
+       ],
+       [
+        "cx",
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        "reset",
+        2
+       ],
+       [
+        "cx",
+        0,
+        1
+       ]
+      ],
+      null
+     ]
+    ]
+   },
    "vs_published": {
     "published_entries": 144447,
     "published_entries_in_complete_table": 144404,
@@ -272,6 +583,310 @@
     "3": 2982,
     "4": 139156
    },
+   "using_all_qubits": {
+    "lhs_using_all_qubits": 51480,
+    "of_which_connected": 15650,
+    "of_which_with_t": 0,
+    "of_which_with_t_connected": 0,
+    "of_which_reduce_t_count": 0,
+    "examples": [
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "cx",
+        0,
+        2
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "cx",
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        1,
+        2
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "cx",
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        2,
+        0
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "cx",
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        2,
+        1
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        1,
+        2
+       ],
+       [
+        "cx",
+        0,
+        1
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        1,
+        2
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        1,
+        2
+       ],
+       [
+        "cx",
+        0,
+        2
+       ]
+      ],
+      [
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        1,
+        2
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        0
+       ],
+       [
+        "cx",
+        0,
+        2
+       ]
+      ],
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        0
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        1
+       ],
+       [
+        "cx",
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        1
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        2
+       ],
+       [
+        "cx",
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        "reset",
+        2
+       ],
+       [
+        "cx",
+        0,
+        1
+       ]
+      ],
+      null
+     ],
+     [
+      [
+       [
+        "cx",
+        0,
+        1
+       ],
+       [
+        "reset",
+        2
+       ],
+       [
+        "cx",
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        "reset",
+        2
+       ],
+       [
+        "cx",
+        0,
+        1
+       ]
+      ],
+      null
+     ]
+    ]
+   },
    "vs_published": {
     "published_entries": 136385,
     "published_entries_in_complete_table": 136342,
@@ -287,5 +902,12 @@
    }
   }
  },
- "seconds_total": 157.4
+ "certificates": {
+  "distinct_rewrites": 151301,
+  "proved": 151301,
+  "refuted": 0,
+  "refuted_examples": [],
+  "seconds": 50.0
+ },
+ "seconds_total": 178.6
 }

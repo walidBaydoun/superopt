@@ -56,8 +56,7 @@ from bisect import bisect_left, bisect_right, insort
 
 from .ecc_dual import D as DURATION_PS, W as INT_WEIGHT
 from .enumerate import COST_KEYS, op_cost
-from .rewrite_pass import MAX_CLBITS, Rewriter, _append, _to_item, _Item
-from qiskit.circuit import IfElseOp
+from .rewrite_pass import MAX_CLBITS, Rewriter, _Item
 
 DFS_CAP = 4096          # convexity search budget per candidate; above it the candidate is skipped
 RENUMBER_GAP = 1e-6     # smallest key gap before all keys are renumbered
@@ -192,6 +191,12 @@ class _Graph:
         i = bisect_right(keys, kmax)
         return nodes[i] if i < len(nodes) else None
 
+    def position(self, n):
+        """Index of n in the current instruction list."""
+        i = bisect_left(self.keys, n.key)
+        assert self.order[i] is n
+        return i
+
     # ----- edits -----
     def _remove(self, n):
         i = bisect_left(self.keys, n.key)
@@ -258,13 +263,14 @@ class _Graph:
 class GraphRewriter(Rewriter):
     """Commutation-aware matcher on the dependency graph; same table format as Rewriter.
 
-    objective: "weight" (integer error weight) or "duration" (serial ps, then weight);
-    every rewrite must lower it strictly.
+    objective: "weight" (integer error weight), "duration" (serial ps, then weight) or
+    "tcount" (number of T and T-dagger gates, then weight: a fault-tolerant cost);
+    every rewrite must lower it strictly (lexicographically).
     """
 
     def __init__(self, table, alpha=None, max_qubits=None, objective="weight", check=False):
         super().__init__(table, alpha, max_qubits)
-        if objective not in ("weight", "duration"):
+        if objective not in ("weight", "duration", "tcount"):
             raise ValueError(objective)
         self.objective = objective
         self.max_ops = max((len(lhs) for lhs, _ in table), default=0)
@@ -277,6 +283,8 @@ class GraphRewriter(Rewriter):
         w = sum(op_weight(op) for op in ops)
         if self.objective == "weight":
             return (w,)
+        if self.objective == "tcount":
+            return (sum(op[0] in ("t", "tdg") for op in ops), w)
         return (sum(op_duration(op) for op in ops), w)
 
     def _gain(self, lhs, rhs):
@@ -377,12 +385,13 @@ class GraphRewriter(Rewriter):
                     continue
                 new_ops, local_rhs = placed
                 gain = self._gain(ops, new_ops)
-                if gain[0] <= 0:
+                if gain <= (0,) * len(gain):          # must lower the objective lexicographically
                     st["not_improving"] = st.get("not_improving", 0) + 1
                     continue
                 rank = (gain, len(S), tuple(-n.key for n in nodes))
                 if best is None or rank > best[0]:
-                    best = (rank, nodes, D, new_ops, (local, local_rhs, None if dead is None else dead[1]))
+                    best = (rank, nodes, D, new_ops, (local, local_rhs, None if dead is None else dead[1]),
+                            None if dead is None else dead[0])
         return best
 
     # ----- driver -----
@@ -392,7 +401,10 @@ class GraphRewriter(Rewriter):
             n.queued = True
 
     def _apply(self, g, heap, found):
-        _, nodes, D, new_ops, entry = found
+        _, nodes, D, new_ops, entry, dead_bit = found
+        self.records.append({"S": [g.position(n) for n in nodes],
+                             "D": sorted(g.position(d) for d in D),
+                             "rhs": [list(op) for op in new_ops], "discard": dead_bit})
         seeds = set(D)
         for s in nodes:
             seeds.update(g.neighbors(s))
@@ -448,23 +460,6 @@ class GraphRewriter(Rewriter):
             g.check()
         items[:] = [n.item() for n in g.order]
         return items
-
-    def rewrite_circuit(self, circuit, allow_discard=True):
-        items = [_to_item(inst, circuit, self.gates) for inst in circuit.data]
-        for it in items:
-            if it.inst is not None and isinstance(it.inst.operation, IfElseOp):
-                op = it.inst.operation
-                blocks = [self.rewrite_circuit(b, allow_discard=False) if b is not None else None
-                          for b in op.blocks]
-                it.inst = it.inst.replace(operation=op.replace_blocks(blocks))
-        self.rewrite_items(items, allow_discard)
-        out = circuit.copy_empty_like()
-        for it in items:
-            if it.op is not None:
-                _append(out, it.op)
-            else:
-                out.append(it.inst.operation, it.inst.qubits, it.inst.clbits)
-        return out
 
 
 def _item_from_op(op):

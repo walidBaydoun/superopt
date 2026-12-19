@@ -6,6 +6,9 @@
 2. Totals: modeled duration summed over the 100 benchmarks, reduction versus MATCHED,
    weighted cost, and per-benchmark improve / tie / regress counts versus MATCHED and,
    for every graph-matcher pipeline, versus the same table with the window matcher.
+3. Two cost models: Kingston (duration, error weight; T is a virtual rz there) and
+   fault-tolerant (logical T-count, then weight).
+4. Every rule pipeline's rewrite record was replayed and proved (column certified).
 
     python experiments/v2/analyze_rerun.py
 """
@@ -33,6 +36,9 @@ def main():
     wc = d.pivot(index="benchmark", columns="pipeline", values="weighted_cost")
     rw = d.pivot(index="benchmark", columns="pipeline", values="rule_rewrites")
     ms = d.pivot(index="benchmark", columns="pipeline", values="compile_ms")
+    tc = d.pivot(index="benchmark", columns="pipeline", values="t_count")
+    rules = d[d["pipeline"].str.startswith("ecc")]
+    assert rules["certified"].astype(str).eq("True").all(), "every rule output must be certified"
 
     pub = pd.read_csv(PUBLISHED).pivot(index="benchmark", columns="pipeline", values="duration_ns")
     repro = {}
@@ -55,7 +61,10 @@ def main():
                "total_duration_us": round(dur[p].sum() / 1000, 3),
                "reduction_vs_matched_pct": round(100 * (1 - dur[p].sum() / base.sum()), 2),
                "total_weighted_cost": round(float(wc[p].sum()), 4),
-               "rewrites": int(rw[p].sum()), "mean_compile_ms": round(float(ms[p].mean()), 1)}
+               "rewrites": int(rw[p].sum()), "mean_compile_ms": round(float(ms[p].mean()), 1),
+               "total_t_count": int(tc[p].sum()),
+               "t_count_reduction_vs_matched_pct": round(100 * (1 - tc[p].sum() / tc["matched_o3_dyn"].sum()), 2),
+               "benchmarks_with_lower_t_count": int((tc[p] < tc["matched_o3_dyn"]).sum())}
         row["vs_matched_improved_tied_regressed"] = outcome(dur[p], base)
         # as in the report: keep the shorter of MATCHED and the candidate, per benchmark
         row["keep_shorter_reduction_vs_matched_pct"] = round(
@@ -69,9 +78,11 @@ def main():
         extra = (f"  vs {row['vs_window_twin']}: {row['vs_window_duration_change_pct']:+.2f}% "
                  f"{row['vs_window_improved_tied_regressed']}" if "_graph" in p else "")
         print(f"{p:38s} {row['total_duration_us']:10.3f} us {row['reduction_vs_matched_pct']:6.2f}% "
-              f"{row['vs_matched_improved_tied_regressed']}{extra}")
+              f"{row['vs_matched_improved_tied_regressed']} T={row['total_t_count']}{extra}")
     out = {"reproduction_vs_published": repro, "pipelines": rows,
-           "matched_total_duration_us": round(base.sum() / 1000, 3)}
+           "matched_total_duration_us": round(base.sum() / 1000, 3),
+           "matched_total_t_count": int(tc["matched_o3_dyn"].sum()),
+           "rule_outputs_certified": int(len(rules))}
     with open(os.path.join(RES, "rerun_100_summary.json"), "w") as fh:
         json.dump(out, fh, indent=1)
 

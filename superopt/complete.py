@@ -18,6 +18,9 @@ from .enumerate import COST_KEYS, Alphabet, op_cost
 from .rules import WEIGHTS, classify
 
 
+TCOUNT_SCALE = 10 ** 9
+
+
 def _wire_bit(kind, a, n_qubits):
     return 1 << (a if kind == "q" else n_qubits + a)
 
@@ -127,12 +130,15 @@ class Universe:
         mode "weight":   (integer weight, duration, length, index)   [ECC-W ranking]
         mode "duration": (duration, integer weight, length, index)   [ECC-K ranking]
         mode "legacy":   (float weight, length, index)               [rules.py ranking]
+        mode "tcount":   (T-count, integer weight, duration, length, index)  [fault-tolerant]
         """
         gidx = np.arange(self.n, dtype=np.int64)
         if mode == "weight":
             keys = (gidx, self.length, self.d, self.w, classes)
         elif mode == "duration":
             keys = (gidx, self.length, self.w, self.d, classes)
+        elif mode == "tcount":
+            keys = (gidx, self.length, self.d, self.w, self.tcount, classes)
         elif mode == "legacy":
             keys = (gidx, self.length, self.wf, classes)
         else:
@@ -149,6 +155,10 @@ class Universe:
         return first[classes]
 
     def primary(self, mode):
+        """The cost a rewrite must lower strictly; for "tcount" the pair (T-count, weight) as one integer."""
+        if mode == "tcount":
+            assert int(self.w.max()) < TCOUNT_SCALE
+            return self.tcount.astype(np.int64) * TCOUNT_SCALE + self.w
         return self.w if mode == "weight" else self.d if mode == "duration" else self.wf
 
 
