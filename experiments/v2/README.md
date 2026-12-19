@@ -225,7 +225,7 @@ defined populations of circuits: exactly where every circuit can be listed, and 
 median error rates of the operations, the ECC-W objective). Gain of a circuit:
 (cost before − cost after) / cost before.
 
-**Every circuit, exact** (`--part exhaustive`, 7 min). Every circuit of 1 to 4
+**Every circuit, exact** (`--part exhaustive`, 10 min). Every circuit of 1 to 4
 operations on n qubits and 2 bits with the Clifford+T alphabet (circuits on fewer
 wires included), through the optimizer alone (no Qiskit; plain rules, since every bit
 is an output), compared with the cheapest equivalent circuit of at most 4 operations.
@@ -234,7 +234,7 @@ once, on its canonical member, weighted by its size (sizes add up to n_ops^L exa
 and up to 20,000 randomly drawn other members per n give the same results, with 0 differences).
 Every optimum used is proved equal to its circuit (kraus.py, 454,546 proofs); every
 output of at most 4 operations lies in its input's class, and the longer outputs plus
-2,000 random others per pipeline are proved equal (kraus.py, 206,262 proofs).
+2,000 random others per pipeline are proved equal (kraus.py, 377,059 proofs).
 
 | qubits | circuits | can be improved | best 4-op equivalent: mean gain | window matcher | graph matcher | graph reaches or beats the best 4-op equivalent | T-count, graph |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -256,6 +256,22 @@ four-qubit circuits the graph matcher's output is cheaper still, for example
 `if_x c0 q0; if_z c0 q0 → s q0; if_x c0 q0; tdg q0; tdg q0` (a conditional Y as S X S†,
 cheaper because a conditional gate costs more than three single-qubit gates). Every
 such output is proved equal to its input.
+
+Modeled duration on the same circuits (ASAP schedule of the Kingston median gate times,
+`schedule_ps`; S and T take 0 ps, so the 31,674 circuits made only of them are left out
+of the mean), with the ECC-W tables above and the duration-first ECC-K table:
+
+| qubits | ECC-W, window | ECC-W, graph | ECC-K, window | ECC-K, graph | ECC-K graph: shorter / same / longer |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 22.16% | 22.40% | 22.35% | 22.71% | 66.8 / 33.0 / 0.2% |
+| 2 | 13.21% | 13.65% | 13.40% | 13.93% | 46.3 / 52.0 / 1.7% |
+| 3 | 9.41% | 9.84% | 9.55% | 10.02% | 35.8 / 62.7 / 1.5% |
+| 4 | 7.30% | 7.67% | 7.40% | 7.79% | 29.2 / 69.7 / 1.1% |
+
+The two matchers are close here because a circuit of at most 4 operations fits in one
+window, so the window matcher sees every rule instance; the gap opens on larger
+circuits (below). A rewrite that lowers the serial cost can lengthen the schedule: with
+the ECC-K graph matcher this happens on 0.2% to 1.7% of these circuits.
 
 **Random dynamic circuits, 2 to 156 qubits** (`--part random`, 19 min). Pool R(n):
 `benchmarks.random_dynamic(n, 6n, seed, m=2)` for seeds 5000 + i (Clifford+T gates,
@@ -378,7 +394,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/large_circuits.py --device --workers 3` | 6 min | `results/large_circuits.json` |
 | `python experiments/v2/scaling.py --part universe` | 10 min | `results/scaling_universe.json` |
 | `python experiments/v2/scaling.py --part rules4` | 3 min | `results/scaling_rules4.json` |
-| `python experiments/v2/population.py --part exhaustive` | 7 min | `results/population_exhaustive.json` |
+| `python experiments/v2/population.py --part exhaustive` | 10 min | `results/population_exhaustive.json` |
 | `python experiments/v2/population.py --part random` | 19 min | `results/population_random.json`, `.csv.gz` |
 | `python experiments/v2/population.py --part uniform` | 1.5 min | `results/population_uniform.json`, `.csv.gz` |
 | `python experiments/v2/figures.py` | seconds | `figures/*.png` |

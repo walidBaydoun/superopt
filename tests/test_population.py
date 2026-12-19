@@ -78,3 +78,11 @@ def test_exhaustive_stats_weights_by_orbit_size():
     assert r["optimum"]["mean_gain_pct"] == 37.5 and r["p"]["mean_gain_pct"] == 37.5
     assert r["p"]["reaches_optimum_pct"] == 100.0 and r["p"]["share_of_optimal_gain_pct"] == 100.0
     assert r["p"]["t_count_reduction_pct"] == 50.0
+
+
+def test_schedule_runs_independent_gates_in_parallel():
+    from superopt.ecc_dual import D
+    assert P.schedule_ps((("h", 0), ("h", 1), ("cx", 0, 1)), D) == D["h"] + D["cx"]
+    # a conditional gate waits for the measurement that writes its bit
+    assert P.schedule_ps((("measure", 0, 0), ("if_x", 0, 1)), D) == D["measure"] + D["if_x"]
+    assert P.schedule_ps((("s", 0), ("t", 0), ("tdg", 1)), D) == 0

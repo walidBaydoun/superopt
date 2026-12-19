@@ -8,7 +8,9 @@ Part "exhaustive": every circuit, exact, no sampling.
     operations; classes from modular.py, which never splits a class, and every
     reducible circuit proved equal to its optimum with kraus.py), and the optimizer's
     output: window and dependency-graph matcher with the complete 3-qubit Clifford+T
-    ECC-W table, and at n = 4 also with the complete 4-qubit table. The optimizer runs
+    ECC-W table, and at n = 4 also with the complete 4-qubit table; for duration, also the
+    duration-first complete 3-qubit ECC-K table (modeled duration: ASAP schedule of the
+    Kingston median gate times, schedule_ps). The optimizer runs
     alone (baseline: the circuit as written), in the plain context (every bit is an
     output, so only plain rules apply). Each relabeling orbit (qubit and bit
     permutations) is run once, on its canonical member, and counted with its size; a
@@ -63,6 +65,7 @@ RESULTS = os.path.join(HERE, "results")
 
 TABLE3 = os.path.join(ROOT, "experiments", "v2", "rules", "clifford_t", "ecc_weight_rules.json.gz")
 TABLE4 = os.path.join(ROOT, "experiments", "v2", "rules", "clifford_t_4q", "ecc_weight_rules.json.gz")
+TABLE3K = os.path.join(ROOT, "experiments", "v2", "rules", "clifford_t", "ecc_kingston_rules.json.gz")
 
 POOL = {2: 1000, 3: 1000, 4: 1000, 6: 1000, 8: 1000, 12: 1000, 16: 1000,
         24: 400, 32: 400, 48: 400, 64: 200, 96: 200, 128: 200, 156: 200}
@@ -127,14 +130,57 @@ _RW = None
 def _init_rw(paths):
     global _RW
     from superopt.graph_rewrite import GraphRewriter
-    from superopt.rewrite_pass import Rewriter, load_rules
+    from superopt.rewrite_pass import Rewriter, load_rules, rules_objective
     _RW = {}
     for label, path in paths.items():
         rules = [r for r in _load(path) if r["discard"] is None]
+        objective = rules_objective(rules)
         table = load_rules(rules)
         del rules
         _RW[f"{label}_window"] = Rewriter(table)
-        _RW[f"{label}_graph"] = GraphRewriter(table, objective="weight")
+        _RW[f"{label}_graph"] = GraphRewriter(table, objective=objective)
+
+
+def schedule_ps(circuit, durations):
+    """Modeled duration (ps) of an op-tuple circuit: ASAP schedule with the Kingston median
+    gate times of ecc_dual.D; an op waits for every qubit and bit it touches (a conditional
+    gate for the bit it reads, a measurement for the bit it writes)."""
+    free = {}
+    end = 0
+    for op in circuit:
+        name = op[0]
+        if name == "measure":
+            res = (("q", op[1]), ("c", op[2]))
+        elif name in ("if_x", "if_z"):
+            res = (("c", op[1]), ("q", op[2]))
+        elif name == "copy":
+            res = (("c", op[1]), ("c", op[2]))
+        elif name == "cx":
+            res = (("q", op[1]), ("q", op[2]))
+        else:
+            res = (("q", op[1]),)
+        t = max(free.get(r, 0) for r in res) + durations[name]
+        for r in res:
+            free[r] = t
+        end = max(end, t)
+    return end
+
+
+def duration_stats(size, d0, dafter, mask):
+    """Scheduled-duration reduction over the circuits selected by mask, each counted size times;
+    the per-circuit mean is over circuits of nonzero duration (S and T alone take 0 ps)."""
+    W = size[mask].astype(float)
+    pos = d0[mask] > 0
+    out = {"circuits_with_nonzero_duration": int(W[pos].sum())}
+    for name, da in dafter.items():
+        a, b = d0[mask].astype(float), da[mask].astype(float)
+        gain = np.where(pos, (a - b) / np.where(pos, a, 1), 0.0)
+        out[name] = {"mean_gain_pct": round(100 * float((W[pos] * gain[pos]).sum() / W[pos].sum()), 3),
+                     "aggregate_gain_pct": round(100 * (1 - (W * b).sum() / (W * a).sum()), 3),
+                     "shorter_same_longer_pct": [round(100 * float(W[b < a].sum() / W.sum()), 3),
+                                                 round(100 * float(W[b == a].sum() / W.sum()), 3),
+                                                 round(100 * float(W[b > a].sum() / W.sum()), 3)]}
+    return out
 
 
 def _rw_job(chunk):
@@ -249,7 +295,8 @@ def part_exhaustive(args):
         print(f"n={n}: {u.n:,} circuits, {part.n_classes:,} classes, {len(g):,} orbits, "
               f"{len(red):,} reducible orbits ({time.time() - t0:.0f}s)", flush=True)
         opw = {tuple(op): int(u.w[u.offsets[1] + i]) for i, op in enumerate(u.ops)}
-        paths = {"3q": TABLE3} if n < 4 else {"3q": TABLE3, "4q": TABLE4}
+        paths = {"3q": TABLE3, "3qK": TABLE3K} if n < 4 else {"3q": TABLE3, "4q": TABLE4, "3qK": TABLE3K}
+        weight_pipes = [p for p in (f"{t}_{m}" for t in paths for m in ("window", "graph")) if "K" not in p]
         with get_context("spawn").Pool(args.workers) as pool:
             pairs = [(circuits[i], u.decode(best[g[i]])) for i in red]
             proved = sum(_pool_map(pool, _prove_job, pairs, 2000), [])
@@ -266,13 +313,20 @@ def part_exhaustive(args):
             sample_out = {name: sum((p[name] for p in sparts), []) for name in sparts[0]}
         pos = np.full(u.n, -1, dtype=np.int64)
         pos[g] = np.arange(len(g))
-        after, tafter, checks = {}, {}, {}
+        after, tafter, dafter, checks = {}, {}, {}, {}
         tcount = u.tcount[g].astype(np.int64)
+        d0 = np.array([schedule_ps(c, D) for c in circuits], dtype=np.int64)
+        serial = {tuple(op): int(u.d[u.offsets[1] + i]) for i, op in enumerate(u.ops)}
         prove_pairs = []
         for name, res in outs.items():
             wa = np.array([sum(opw[op] for op in c) for c in res], dtype=np.int64)
-            assert np.all(wa <= w0), f"{name}: a rewrite raised the cost"
+            if name in weight_pipes:
+                assert np.all(wa <= w0), f"{name}: a rewrite raised the cost"
+            else:       # duration-first table: the serial duration never rises
+                sd = np.array([sum(serial[op] for op in c) for c in res], dtype=np.int64)
+                assert np.all(sd <= u.d[g]), f"{name}: a rewrite raised the cost"
             after[name] = wa
+            dafter[name] = np.array([schedule_ps(c, D) for c in res], dtype=np.int64)
             tafter[name] = np.array([sum(op[0] in ("t", "tdg") for op in c) for c in res], dtype=np.int64)
             changed = [i for i, c in enumerate(res) if c != circuits[i]]
             short = [i for i in changed if len(res[i]) <= 4]
@@ -288,20 +342,25 @@ def part_exhaustive(args):
         mismatch = {}
         for name in outs:
             ws = np.array([sum(opw[op] for op in c) for c in sample_out[name]], dtype=np.int64)
-            mismatch[name] = int(np.sum(ws != after[name][pos[canon_of]]))
+            ds = np.array([schedule_ps(c, D) for c in sample_out[name]], dtype=np.int64)
+            mismatch[name] = int(np.sum((ws != after[name][pos[canon_of]]) |
+                                        (ds != dafter[name][pos[canon_of]])))
         with get_context("spawn").Pool(args.workers) as pool:
             proved = sum(_pool_map(pool, _prove_job, prove_pairs, 500), [])
         assert all(proved), "an output is not equal to its input"
         lengths = u.length[g]
         allq = (u.mask[g].astype(np.int64) & ((1 << n) - 1)) == (1 << n) - 1
         rows = {}
-        for L in range(1, 5):
-            rows[f"L={L}"] = exhaustive_stats(size, w0, wopt, after, tcount, tafter, lengths == L)
-            rows[f"L={L}, all {n} qubits"] = exhaustive_stats(size, w0, wopt, after, tcount, tafter,
-                                                             (lengths == L) & allq)
-        rows["L<=4"] = exhaustive_stats(size, w0, wopt, after, tcount, tafter, lengths >= 1)
-        rows[f"L<=4, all {n} qubits"] = exhaustive_stats(size, w0, wopt, after, tcount, tafter,
-                                                        (lengths >= 1) & allq)
+        wsel = {p: after[p] for p in weight_pipes}
+        masks = {f"L={L}": lengths == L for L in range(1, 5)}
+        masks.update({f"L={L}, all {n} qubits": (lengths == L) & allq for L in range(1, 5)})
+        masks["L<=4"] = lengths >= 1
+        masks[f"L<=4, all {n} qubits"] = (lengths >= 1) & allq
+        for key, mask in masks.items():
+            if not np.any(mask):        # e.g. one operation cannot touch 3 qubits
+                continue
+            rows[key] = exhaustive_stats(size, w0, wopt, wsel, tcount, tafter, mask)
+            rows[key]["scheduled_duration"] = duration_stats(size, d0, dafter, mask)
         entry = {"qubits": n, "ops": u.n_ops, "circuits": int(u.n - 1), "classes": int(part.n_classes),
                  "orbits": int(len(g)), "reducible_orbits": int(len(red)), "optima_proved": int(len(red)),
                  "output_checks": checks, "label_sample": int(len(sample)), "label_mismatches": mismatch,
@@ -312,7 +371,8 @@ def part_exhaustive(args):
             r = rows[key]
             print(f"  {key}: reducible {r['reducible_pct']}%, optimum mean gain {r['optimum']['mean_gain_pct']}%, "
                   + ", ".join(f"{p}: {r[p]['mean_gain_pct']}% (optimum on {r[p]['reaches_optimum_pct']}%)"
-                              for p in outs), flush=True)
+                              for p in weight_pipes) + "; duration: "
+                  + ", ".join(f"{p}: {r['scheduled_duration'][p]['mean_gain_pct']}%" for p in outs), flush=True)
         del u, part, sp
     report["seconds"] = round(time.time() - t_all, 1)
     with open(os.path.join(RESULTS, "population_exhaustive.json"), "w") as fh:

@@ -50,7 +50,8 @@ produced it.
 * **Gain over whole populations.** Over every circuit of up to 4 operations on 4 qubits
   (15,018,570 circuits, exact), the graph matcher lowers the error weight by 7.7% on
   average and reaches or beats the cheapest equivalent of at most 4 operations on
-  99.99% of them (1 to 3 qubits: 25.2%, 14.9%, 10.3%). On 9,000 random dynamic
+  99.99% of them (1 to 3 qubits: 25.2%, 14.9%, 10.3%); scheduled duration drops by
+  22.7%, 13.9%, 10.0% and 7.8% at 1 to 4 qubits with the duration-first table. On 9,000 random dynamic
   Clifford+T circuits of 2 to 156 qubits it lowers the error weight of Qiskit O3's
   output by 16% to 18% at every size (17.2 ± 0.3% at 156 qubits, 95% interval), while
   the published window matcher falls from 12% to 5%; modeled Kingston duration drops
@@ -112,7 +113,7 @@ python experiments/v2/verify_outputs.py --workers 3                         # 2 
 python experiments/v2/large_circuits.py --device --workers 3
 python experiments/v2/scaling.py --part universe
 python experiments/v2/scaling.py --part rules4
-python experiments/v2/population.py --part exhaustive                         # 7 min
+python experiments/v2/population.py --part exhaustive                         # 10 min
 python experiments/v2/population.py --part random                             # 19 min
 python experiments/v2/population.py --part uniform                            # 2 min
 python experiments/v2/figures.py
