@@ -1,0 +1,1551 @@
+{
+ "space": "n qubits, 2 classical bits, Clifford+T alphabet, every circuit of 1 to 4 operations",
+ "cost": "integer error weight (ecc_dual.W: Kingston median error rates x 10^4)",
+ "optimum": "cheapest equivalent circuit of at most 4 operations (modular classes, optima proved with kraus.py)",
+ "optimizer": "rule pass alone, plain rules (rewrite_items, allow_discard=False)",
+ "tables": {
+  "3q": "complete 3-qubit Clifford+T ECC-W",
+  "4q": "complete 4-qubit Clifford+T ECC-W"
+ },
+ "spaces": [
+  {
+   "qubits": 1,
+   "ops": 14,
+   "circuits": 41370,
+   "classes": 1981,
+   "orbits": 21462,
+   "reducible_orbits": 17245,
+   "optima_proved": 17245,
+   "output_checks": {
+    "3q_window": {
+     "changed": 17289,
+     "class_checked": 16945,
+     "longer_than_4": 344,
+     "kraus_proved": 2306
+    },
+    "3q_graph": {
+     "changed": 17531,
+     "class_checked": 17173,
+     "longer_than_4": 358,
+     "kraus_proved": 2315
+    }
+   },
+   "label_sample": 19904,
+   "label_mismatches": {
+    "3q_window": 0,
+    "3q_graph": 0
+   },
+   "rows": {
+    "L=1": {
+     "circuits": 14,
+     "reducible_pct": 0.0,
+     "optimum": {
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "mean_gain_among_reducible_pct": 0.0
+     },
+     "with_t_pct": 14.286,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=1, all 1 qubits": {
+     "circuits": 12,
+     "reducible_pct": 0.0,
+     "optimum": {
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "mean_gain_among_reducible_pct": 0.0
+     },
+     "with_t_pct": 16.667,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=2": {
+     "circuits": 196,
+     "reducible_pct": 31.633,
+     "optimum": {
+      "mean_gain_pct": 10.78,
+      "aggregate_gain_pct": 12.244,
+      "mean_gain_among_reducible_pct": 34.078
+     },
+     "with_t_pct": 26.531,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 31.633,
+      "mean_gain_pct": 10.78,
+      "aggregate_gain_pct": 12.244,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 17.857
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 31.633,
+      "mean_gain_pct": 10.78,
+      "aggregate_gain_pct": 12.244,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 17.857
+     }
+    },
+    "L=2, all 1 qubits": {
+     "circuits": 192,
+     "reducible_pct": 30.208,
+     "optimum": {
+      "mean_gain_pct": 9.963,
+      "aggregate_gain_pct": 11.407,
+      "mean_gain_among_reducible_pct": 32.98
+     },
+     "with_t_pct": 27.083,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 30.208,
+      "mean_gain_pct": 9.963,
+      "aggregate_gain_pct": 11.407,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 17.857
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 30.208,
+      "mean_gain_pct": 9.963,
+      "aggregate_gain_pct": 11.407,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 17.857
+     }
+    },
+    "L=3": {
+     "circuits": 2744,
+     "reducible_pct": 61.042,
+     "optimum": {
+      "mean_gain_pct": 18.038,
+      "aggregate_gain_pct": 21.056,
+      "mean_gain_among_reducible_pct": 29.55
+     },
+     "with_t_pct": 37.026,
+     "3q_window": {
+      "reaches_optimum_pct": 99.417,
+      "reaches_optimum_among_reducible_pct": 99.045,
+      "below_4_op_optimum": 40,
+      "improved_pct": 61.917,
+      "mean_gain_pct": 18.384,
+      "aggregate_gain_pct": 21.351,
+      "share_of_optimal_gain_pct": 101.401,
+      "t_count_reduction_pct": 42.347
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 44,
+      "improved_pct": 62.646,
+      "mean_gain_pct": 18.518,
+      "aggregate_gain_pct": 21.527,
+      "share_of_optimal_gain_pct": 102.239,
+      "t_count_reduction_pct": 42.007
+     }
+    },
+    "L=3, all 1 qubits": {
+     "circuits": 2736,
+     "reducible_pct": 60.928,
+     "optimum": {
+      "mean_gain_pct": 17.896,
+      "aggregate_gain_pct": 20.914,
+      "mean_gain_among_reducible_pct": 29.371
+     },
+     "with_t_pct": 37.135,
+     "3q_window": {
+      "reaches_optimum_pct": 99.415,
+      "reaches_optimum_among_reducible_pct": 99.04,
+      "below_4_op_optimum": 40,
+      "improved_pct": 61.806,
+      "mean_gain_pct": 18.242,
+      "aggregate_gain_pct": 21.21,
+      "share_of_optimal_gain_pct": 101.415,
+      "t_count_reduction_pct": 42.347
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 44,
+      "improved_pct": 62.537,
+      "mean_gain_pct": 18.377,
+      "aggregate_gain_pct": 21.387,
+      "share_of_optimal_gain_pct": 102.261,
+      "t_count_reduction_pct": 42.007
+     }
+    },
+    "L=4": {
+     "circuits": 38416,
+     "reducible_pct": 81.706,
+     "optimum": {
+      "mean_gain_pct": 25.312,
+      "aggregate_gain_pct": 28.658,
+      "mean_gain_among_reducible_pct": 30.98
+     },
+     "with_t_pct": 46.022,
+     "3q_window": {
+      "reaches_optimum_pct": 98.089,
+      "reaches_optimum_among_reducible_pct": 97.662,
+      "below_4_op_optimum": 624,
+      "improved_pct": 81.872,
+      "mean_gain_pct": 25.365,
+      "aggregate_gain_pct": 28.637,
+      "share_of_optimal_gain_pct": 99.928,
+      "t_count_reduction_pct": 56.806
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 672,
+      "improved_pct": 83.08,
+      "mean_gain_pct": 25.782,
+      "aggregate_gain_pct": 29.061,
+      "share_of_optimal_gain_pct": 101.408,
+      "t_count_reduction_pct": 57.48
+     }
+    },
+    "L=4, all 1 qubits": {
+     "circuits": 38400,
+     "reducible_pct": 81.698,
+     "optimum": {
+      "mean_gain_pct": 25.291,
+      "aggregate_gain_pct": 28.637,
+      "mean_gain_among_reducible_pct": 30.957
+     },
+     "with_t_pct": 46.042,
+     "3q_window": {
+      "reaches_optimum_pct": 98.089,
+      "reaches_optimum_among_reducible_pct": 97.66,
+      "below_4_op_optimum": 624,
+      "improved_pct": 81.865,
+      "mean_gain_pct": 25.345,
+      "aggregate_gain_pct": 28.617,
+      "share_of_optimal_gain_pct": 99.928,
+      "t_count_reduction_pct": 56.806
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 672,
+      "improved_pct": 83.073,
+      "mean_gain_pct": 25.761,
+      "aggregate_gain_pct": 29.041,
+      "share_of_optimal_gain_pct": 101.409,
+      "t_count_reduction_pct": 57.48
+     }
+    },
+    "L<=4": {
+     "circuits": 41370,
+     "reducible_pct": 80.07,
+     "optimum": {
+      "mean_gain_pct": 24.752,
+      "aggregate_gain_pct": 28.23,
+      "mean_gain_among_reducible_pct": 30.913
+     },
+     "with_t_pct": 45.323,
+     "3q_window": {
+      "reaches_optimum_pct": 98.187,
+      "reaches_optimum_among_reducible_pct": 97.736,
+      "below_4_op_optimum": 664,
+      "improved_pct": 80.283,
+      "mean_gain_pct": 24.825,
+      "aggregate_gain_pct": 28.226,
+      "share_of_optimal_gain_pct": 99.984,
+      "t_count_reduction_pct": 55.973
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 716,
+      "improved_pct": 81.453,
+      "mean_gain_pct": 25.22,
+      "aggregate_gain_pct": 28.636,
+      "share_of_optimal_gain_pct": 101.438,
+      "t_count_reduction_pct": 56.594
+     }
+    },
+    "L<=4, all 1 qubits": {
+     "circuits": 41340,
+     "reducible_pct": 80.06,
+     "optimum": {
+      "mean_gain_pct": 24.723,
+      "aggregate_gain_pct": 28.204,
+      "mean_gain_among_reducible_pct": 30.881
+     },
+     "with_t_pct": 45.356,
+     "3q_window": {
+      "reaches_optimum_pct": 98.186,
+      "reaches_optimum_among_reducible_pct": 97.734,
+      "below_4_op_optimum": 664,
+      "improved_pct": 80.273,
+      "mean_gain_pct": 24.796,
+      "aggregate_gain_pct": 28.199,
+      "share_of_optimal_gain_pct": 99.984,
+      "t_count_reduction_pct": 55.973
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 716,
+      "improved_pct": 81.444,
+      "mean_gain_pct": 25.192,
+      "aggregate_gain_pct": 28.61,
+      "share_of_optimal_gain_pct": 101.44,
+      "t_count_reduction_pct": 56.594
+     }
+    }
+   },
+   "seconds": 14.1
+  },
+  {
+   "qubits": 2,
+   "ops": 28,
+   "circuits": 637420,
+   "classes": 42552,
+   "orbits": 169705,
+   "reducible_orbits": 100794,
+   "optima_proved": 100794,
+   "output_checks": {
+    "3q_window": {
+     "changed": 103655,
+     "class_checked": 95365,
+     "longer_than_4": 8290,
+     "kraus_proved": 10128
+    },
+    "3q_graph": {
+     "changed": 108918,
+     "class_checked": 98874,
+     "longer_than_4": 10044,
+     "kraus_proved": 11876
+    }
+   },
+   "label_sample": 20000,
+   "label_mismatches": {
+    "3q_window": 0,
+    "3q_graph": 0
+   },
+   "rows": {
+    "L=1": {
+     "circuits": 28,
+     "reducible_pct": 0.0,
+     "optimum": {
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "mean_gain_among_reducible_pct": 0.0
+     },
+     "with_t_pct": 14.286,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=1, all 2 qubits": {
+     "circuits": 2,
+     "reducible_pct": 0.0,
+     "optimum": {
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "mean_gain_among_reducible_pct": 0.0
+     },
+     "with_t_pct": 0.0,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=2": {
+     "circuits": 784,
+     "reducible_pct": 17.857,
+     "optimum": {
+      "mean_gain_pct": 5.648,
+      "aggregate_gain_pct": 6.65,
+      "mean_gain_among_reducible_pct": 31.627
+     },
+     "with_t_pct": 26.531,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 17.857,
+      "mean_gain_pct": 5.648,
+      "aggregate_gain_pct": 6.65,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 8.929
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 17.857,
+      "mean_gain_pct": 5.648,
+      "aggregate_gain_pct": 6.65,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 8.929
+     }
+    },
+    "L=2, all 2 qubits": {
+     "circuits": 396,
+     "reducible_pct": 5.051,
+     "optimum": {
+      "mean_gain_pct": 1.015,
+      "aggregate_gain_pct": 1.116,
+      "mean_gain_among_reducible_pct": 20.102
+     },
+     "with_t_pct": 26.263,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 5.051,
+      "mean_gain_pct": 1.015,
+      "aggregate_gain_pct": 1.116,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 5.051,
+      "mean_gain_pct": 1.015,
+      "aggregate_gain_pct": 1.116,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=3": {
+     "circuits": 21952,
+     "reducible_pct": 40.698,
+     "optimum": {
+      "mean_gain_pct": 9.763,
+      "aggregate_gain_pct": 11.73,
+      "mean_gain_among_reducible_pct": 23.99
+     },
+     "with_t_pct": 37.026,
+     "3q_window": {
+      "reaches_optimum_pct": 98.761,
+      "reaches_optimum_among_reducible_pct": 96.955,
+      "below_4_op_optimum": 468,
+      "improved_pct": 41.5,
+      "mean_gain_pct": 10.19,
+      "aggregate_gain_pct": 12.108,
+      "share_of_optimal_gain_pct": 103.221,
+      "t_count_reduction_pct": 20.408
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 540,
+      "improved_pct": 42.848,
+      "mean_gain_pct": 10.39,
+      "aggregate_gain_pct": 12.38,
+      "share_of_optimal_gain_pct": 105.538,
+      "t_count_reduction_pct": 19.898
+     }
+    },
+    "L=3, all 2 qubits": {
+     "circuits": 16472,
+     "reducible_pct": 33.949,
+     "optimum": {
+      "mean_gain_pct": 7.034,
+      "aggregate_gain_pct": 8.467,
+      "mean_gain_among_reducible_pct": 20.72
+     },
+     "with_t_pct": 37.008,
+     "3q_window": {
+      "reaches_optimum_pct": 98.543,
+      "reaches_optimum_among_reducible_pct": 95.708,
+      "below_4_op_optimum": 388,
+      "improved_pct": 34.726,
+      "mean_gain_pct": 7.488,
+      "aggregate_gain_pct": 8.874,
+      "share_of_optimal_gain_pct": 104.805,
+      "t_count_reduction_pct": 13.095
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 452,
+      "improved_pct": 36.28,
+      "mean_gain_pct": 7.71,
+      "aggregate_gain_pct": 9.179,
+      "share_of_optimal_gain_pct": 108.411,
+      "t_count_reduction_pct": 12.528
+     }
+    },
+    "L=4": {
+     "circuits": 614656,
+     "reducible_pct": 59.873,
+     "optimum": {
+      "mean_gain_pct": 14.179,
+      "aggregate_gain_pct": 16.661,
+      "mean_gain_among_reducible_pct": 23.682
+     },
+     "with_t_pct": 46.022,
+     "3q_window": {
+      "reaches_optimum_pct": 96.77,
+      "reaches_optimum_among_reducible_pct": 94.604,
+      "below_4_op_optimum": 31044,
+      "improved_pct": 61.804,
+      "mean_gain_pct": 14.462,
+      "aggregate_gain_pct": 16.754,
+      "share_of_optimal_gain_pct": 100.554,
+      "t_count_reduction_pct": 30.231
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.995,
+      "reaches_optimum_among_reducible_pct": 99.992,
+      "below_4_op_optimum": 39636,
+      "improved_pct": 65.083,
+      "mean_gain_pct": 15.059,
+      "aggregate_gain_pct": 17.478,
+      "share_of_optimal_gain_pct": 104.9,
+      "t_count_reduction_pct": 30.562
+     }
+    },
+    "L=4, all 2 qubits": {
+     "circuits": 537840,
+     "reducible_pct": 56.755,
+     "optimum": {
+      "mean_gain_pct": 12.59,
+      "aggregate_gain_pct": 14.862,
+      "mean_gain_among_reducible_pct": 22.184
+     },
+     "with_t_pct": 46.021,
+     "3q_window": {
+      "reaches_optimum_pct": 96.581,
+      "reaches_optimum_among_reducible_pct": 93.976,
+      "below_4_op_optimum": 29796,
+      "improved_pct": 58.938,
+      "mean_gain_pct": 12.906,
+      "aggregate_gain_pct": 14.971,
+      "share_of_optimal_gain_pct": 100.736,
+      "t_count_reduction_pct": 26.434
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.995,
+      "reaches_optimum_among_reducible_pct": 99.991,
+      "below_4_op_optimum": 38292,
+      "improved_pct": 62.513,
+      "mean_gain_pct": 13.53,
+      "aggregate_gain_pct": 15.74,
+      "share_of_optimal_gain_pct": 105.91,
+      "t_count_reduction_pct": 26.717
+     }
+    },
+    "L<=4": {
+     "circuits": 637420,
+     "reducible_pct": 59.158,
+     "optimum": {
+      "mean_gain_pct": 14.016,
+      "aggregate_gain_pct": 16.526,
+      "mean_gain_among_reducible_pct": 23.692
+     },
+     "with_t_pct": 45.687,
+     "3q_window": {
+      "reaches_optimum_pct": 96.842,
+      "reaches_optimum_among_reducible_pct": 94.662,
+      "below_4_op_optimum": 31512,
+      "improved_pct": 61.048,
+      "mean_gain_pct": 14.303,
+      "aggregate_gain_pct": 16.626,
+      "share_of_optimal_gain_pct": 100.604,
+      "t_count_reduction_pct": 29.961
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.996,
+      "reaches_optimum_among_reducible_pct": 99.993,
+      "below_4_op_optimum": 40176,
+      "improved_pct": 64.256,
+      "mean_gain_pct": 14.886,
+      "aggregate_gain_pct": 17.338,
+      "share_of_optimal_gain_pct": 104.91,
+      "t_count_reduction_pct": 30.27
+     }
+    },
+    "L<=4, all 2 qubits": {
+     "circuits": 554710,
+     "reducible_pct": 56.04,
+     "optimum": {
+      "mean_gain_pct": 12.417,
+      "aggregate_gain_pct": 14.715,
+      "mean_gain_among_reducible_pct": 22.157
+     },
+     "with_t_pct": 45.739,
+     "3q_window": {
+      "reaches_optimum_pct": 96.642,
+      "reaches_optimum_among_reducible_pct": 94.008,
+      "below_4_op_optimum": 30184,
+      "improved_pct": 58.18,
+      "mean_gain_pct": 12.737,
+      "aggregate_gain_pct": 14.831,
+      "share_of_optimal_gain_pct": 100.788,
+      "t_count_reduction_pct": 26.126
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.995,
+      "reaches_optimum_among_reducible_pct": 99.991,
+      "below_4_op_optimum": 38744,
+      "improved_pct": 61.692,
+      "mean_gain_pct": 13.348,
+      "aggregate_gain_pct": 15.589,
+      "share_of_optimal_gain_pct": 105.942,
+      "t_count_reduction_pct": 26.389
+     }
+    }
+   },
+   "seconds": 37.8
+  },
+  {
+   "qubits": 3,
+   "ops": 44,
+   "circuits": 3835260,
+   "classes": 285853,
+   "orbits": 359191,
+   "reducible_orbits": 162488,
+   "optima_proved": 162488,
+   "output_checks": {
+    "3q_window": {
+     "changed": 174380,
+     "class_checked": 152087,
+     "longer_than_4": 22293,
+     "kraus_proved": 24028
+    },
+    "3q_graph": {
+     "changed": 185051,
+     "class_checked": 158571,
+     "longer_than_4": 26480,
+     "kraus_proved": 28187
+    }
+   },
+   "label_sample": 20000,
+   "label_mismatches": {
+    "3q_window": 0,
+    "3q_graph": 0
+   },
+   "rows": {
+    "L=1": {
+     "circuits": 44,
+     "reducible_pct": 0.0,
+     "optimum": {
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "mean_gain_among_reducible_pct": 0.0
+     },
+     "with_t_pct": 13.636,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=1, all 3 qubits": {
+     "circuits": 0,
+     "reducible_pct": NaN,
+     "optimum": {
+      "mean_gain_pct": NaN,
+      "aggregate_gain_pct": NaN,
+      "mean_gain_among_reducible_pct": 0.0
+     },
+     "with_t_pct": NaN,
+     "3q_window": {
+      "reaches_optimum_pct": NaN,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": NaN,
+      "mean_gain_pct": NaN,
+      "aggregate_gain_pct": NaN,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": NaN,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": NaN,
+      "mean_gain_pct": NaN,
+      "aggregate_gain_pct": NaN,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=2": {
+     "circuits": 1936,
+     "reducible_pct": 12.293,
+     "optimum": {
+      "mean_gain_pct": 3.69,
+      "aggregate_gain_pct": 4.477,
+      "mean_gain_among_reducible_pct": 30.019
+     },
+     "with_t_pct": 25.413,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 12.293,
+      "mean_gain_pct": 3.69,
+      "aggregate_gain_pct": 4.477,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 5.682
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 12.293,
+      "mean_gain_pct": 3.69,
+      "aggregate_gain_pct": 4.477,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 5.682
+     }
+    },
+    "L=2, all 3 qubits": {
+     "circuits": 168,
+     "reducible_pct": 0.0,
+     "optimum": {
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "mean_gain_among_reducible_pct": 0.0
+     },
+     "with_t_pct": 14.286,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=3": {
+     "circuits": 85184,
+     "reducible_pct": 29.321,
+     "optimum": {
+      "mean_gain_pct": 6.471,
+      "aggregate_gain_pct": 7.903,
+      "mean_gain_among_reducible_pct": 22.07
+     },
+     "with_t_pct": 35.584,
+     "3q_window": {
+      "reaches_optimum_pct": 99.0,
+      "reaches_optimum_among_reducible_pct": 96.589,
+      "below_4_op_optimum": 1884,
+      "improved_pct": 30.392,
+      "mean_gain_pct": 6.855,
+      "aggregate_gain_pct": 8.294,
+      "share_of_optimal_gain_pct": 104.95,
+      "t_count_reduction_pct": 12.758
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 2136,
+      "improved_pct": 31.519,
+      "mean_gain_pct": 7.014,
+      "aggregate_gain_pct": 8.517,
+      "share_of_optimal_gain_pct": 107.77,
+      "t_count_reduction_pct": 12.379
+     }
+    },
+    "L=3, all 3 qubits": {
+     "circuits": 27552,
+     "reducible_pct": 11.585,
+     "optimum": {
+      "mean_gain_pct": 2.041,
+      "aggregate_gain_pct": 2.263,
+      "mean_gain_among_reducible_pct": 17.615
+     },
+     "with_t_pct": 32.578,
+     "3q_window": {
+      "reaches_optimum_pct": 99.695,
+      "reaches_optimum_among_reducible_pct": 97.368,
+      "below_4_op_optimum": 600,
+      "improved_pct": 13.24,
+      "mean_gain_pct": 2.312,
+      "aggregate_gain_pct": 2.657,
+      "share_of_optimal_gain_pct": 117.385,
+      "t_count_reduction_pct": 1.773
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 648,
+      "improved_pct": 13.72,
+      "mean_gain_pct": 2.364,
+      "aggregate_gain_pct": 2.733,
+      "share_of_optimal_gain_pct": 120.766,
+      "t_count_reduction_pct": 1.773
+     }
+    },
+    "L=4": {
+     "circuits": 3748096,
+     "reducible_pct": 44.479,
+     "optimum": {
+      "mean_gain_pct": 9.468,
+      "aggregate_gain_pct": 11.317,
+      "mean_gain_among_reducible_pct": 21.287
+     },
+     "with_t_pct": 44.368,
+     "3q_window": {
+      "reaches_optimum_pct": 97.453,
+      "reaches_optimum_among_reducible_pct": 94.274,
+      "below_4_op_optimum": 254772,
+      "improved_pct": 48.379,
+      "mean_gain_pct": 9.884,
+      "aggregate_gain_pct": 11.612,
+      "share_of_optimal_gain_pct": 102.607,
+      "t_count_reduction_pct": 19.428
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.993,
+      "reaches_optimum_among_reducible_pct": 99.983,
+      "below_4_op_optimum": 313476,
+      "improved_pct": 51.607,
+      "mean_gain_pct": 10.377,
+      "aggregate_gain_pct": 12.229,
+      "share_of_optimal_gain_pct": 108.059,
+      "t_count_reduction_pct": 19.363
+     }
+    },
+    "L=4, all 3 qubits": {
+     "circuits": 2019360,
+     "reducible_pct": 32.546,
+     "optimum": {
+      "mean_gain_pct": 6.07,
+      "aggregate_gain_pct": 7.194,
+      "mean_gain_among_reducible_pct": 18.652
+     },
+     "with_t_pct": 42.952,
+     "3q_window": {
+      "reaches_optimum_pct": 98.114,
+      "reaches_optimum_among_reducible_pct": 94.205,
+      "below_4_op_optimum": 163512,
+      "improved_pct": 38.031,
+      "mean_gain_pct": 6.587,
+      "aggregate_gain_pct": 7.667,
+      "share_of_optimal_gain_pct": 106.577,
+      "t_count_reduction_pct": 10.984
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.99,
+      "reaches_optimum_among_reducible_pct": 99.971,
+      "below_4_op_optimum": 196584,
+      "improved_pct": 41.098,
+      "mean_gain_pct": 6.979,
+      "aggregate_gain_pct": 8.167,
+      "share_of_optimal_gain_pct": 113.529,
+      "t_count_reduction_pct": 10.57
+     }
+    },
+    "L<=4": {
+     "circuits": 3835260,
+     "reducible_pct": 44.125,
+     "optimum": {
+      "mean_gain_pct": 9.399,
+      "aggregate_gain_pct": 11.258,
+      "mean_gain_among_reducible_pct": 21.3
+     },
+     "with_t_pct": 44.163,
+     "3q_window": {
+      "reaches_optimum_pct": 97.489,
+      "reaches_optimum_among_reducible_pct": 94.309,
+      "below_4_op_optimum": 256656,
+      "improved_pct": 47.96,
+      "mean_gain_pct": 9.813,
+      "aggregate_gain_pct": 11.554,
+      "share_of_optimal_gain_pct": 102.634,
+      "t_count_reduction_pct": 19.312
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.993,
+      "reaches_optimum_among_reducible_pct": 99.984,
+      "below_4_op_optimum": 315612,
+      "improved_pct": 51.14,
+      "mean_gain_pct": 10.299,
+      "aggregate_gain_pct": 12.164,
+      "share_of_optimal_gain_pct": 108.055,
+      "t_count_reduction_pct": 19.243
+     }
+    },
+    "L<=4, all 3 qubits": {
+     "circuits": 2047080,
+     "reducible_pct": 32.262,
+     "optimum": {
+      "mean_gain_pct": 6.016,
+      "aggregate_gain_pct": 7.145,
+      "mean_gain_among_reducible_pct": 18.647
+     },
+     "with_t_pct": 42.81,
+     "3q_window": {
+      "reaches_optimum_pct": 98.135,
+      "reaches_optimum_among_reducible_pct": 94.22,
+      "below_4_op_optimum": 164112,
+      "improved_pct": 37.694,
+      "mean_gain_pct": 6.529,
+      "aggregate_gain_pct": 7.618,
+      "share_of_optimal_gain_pct": 106.61,
+      "t_count_reduction_pct": 10.896
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.991,
+      "reaches_optimum_among_reducible_pct": 99.971,
+      "below_4_op_optimum": 197232,
+      "improved_pct": 40.726,
+      "mean_gain_pct": 6.917,
+      "aggregate_gain_pct": 8.114,
+      "share_of_optimal_gain_pct": 113.551,
+      "t_count_reduction_pct": 10.486
+     }
+    }
+   },
+   "seconds": 74.2
+  },
+  {
+   "qubits": 4,
+   "ops": 62,
+   "circuits": 15018570,
+   "classes": 1159387,
+   "orbits": 440887,
+   "reducible_orbits": 174019,
+   "optima_proved": 174019,
+   "output_checks": {
+    "3q_window": {
+     "changed": 190624,
+     "class_checked": 162864,
+     "longer_than_4": 27760,
+     "kraus_proved": 29461
+    },
+    "3q_graph": {
+     "changed": 202389,
+     "class_checked": 169804,
+     "longer_than_4": 32585,
+     "kraus_proved": 34268
+    },
+    "4q_window": {
+     "changed": 190698,
+     "class_checked": 162940,
+     "longer_than_4": 27758,
+     "kraus_proved": 29492
+    },
+    "4q_graph": {
+     "changed": 202433,
+     "class_checked": 169848,
+     "longer_than_4": 32585,
+     "kraus_proved": 34236
+    }
+   },
+   "label_sample": 20000,
+   "label_mismatches": {
+    "3q_window": 0,
+    "3q_graph": 0,
+    "4q_window": 0,
+    "4q_graph": 0
+   },
+   "rows": {
+    "L=1": {
+     "circuits": 62,
+     "reducible_pct": 0.0,
+     "optimum": {
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "mean_gain_among_reducible_pct": 0.0
+     },
+     "with_t_pct": 12.903,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "4q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "4q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=1, all 4 qubits": {
+     "circuits": 0,
+     "reducible_pct": NaN,
+     "optimum": {
+      "mean_gain_pct": NaN,
+      "aggregate_gain_pct": NaN,
+      "mean_gain_among_reducible_pct": 0.0
+     },
+     "with_t_pct": NaN,
+     "3q_window": {
+      "reaches_optimum_pct": NaN,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": NaN,
+      "mean_gain_pct": NaN,
+      "aggregate_gain_pct": NaN,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": NaN,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": NaN,
+      "mean_gain_pct": NaN,
+      "aggregate_gain_pct": NaN,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "4q_window": {
+      "reaches_optimum_pct": NaN,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": NaN,
+      "mean_gain_pct": NaN,
+      "aggregate_gain_pct": NaN,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "4q_graph": {
+      "reaches_optimum_pct": NaN,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": NaN,
+      "mean_gain_pct": NaN,
+      "aggregate_gain_pct": NaN,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=2": {
+     "circuits": 3844,
+     "reducible_pct": 9.261,
+     "optimum": {
+      "mean_gain_pct": 2.67,
+      "aggregate_gain_pct": 3.326,
+      "mean_gain_among_reducible_pct": 28.83
+     },
+     "with_t_pct": 24.142,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 9.261,
+      "mean_gain_pct": 2.67,
+      "aggregate_gain_pct": 3.326,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 4.032
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 9.261,
+      "mean_gain_pct": 2.67,
+      "aggregate_gain_pct": 3.326,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 4.032
+     },
+     "4q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 9.261,
+      "mean_gain_pct": 2.67,
+      "aggregate_gain_pct": 3.326,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 4.032
+     },
+     "4q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 9.261,
+      "mean_gain_pct": 2.67,
+      "aggregate_gain_pct": 3.326,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 4.032
+     }
+    },
+    "L=2, all 4 qubits": {
+     "circuits": 24,
+     "reducible_pct": 0.0,
+     "optimum": {
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "mean_gain_among_reducible_pct": 0.0
+     },
+     "with_t_pct": 0.0,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "4q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     },
+     "4q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 0,
+      "improved_pct": 0.0,
+      "mean_gain_pct": 0.0,
+      "aggregate_gain_pct": 0.0,
+      "share_of_optimal_gain_pct": 100.0,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=3": {
+     "circuits": 238328,
+     "reducible_pct": 22.478,
+     "optimum": {
+      "mean_gain_pct": 4.724,
+      "aggregate_gain_pct": 5.843,
+      "mean_gain_among_reducible_pct": 21.016
+     },
+     "with_t_pct": 33.93,
+     "3q_window": {
+      "reaches_optimum_pct": 99.228,
+      "reaches_optimum_among_reducible_pct": 96.565,
+      "below_4_op_optimum": 5032,
+      "improved_pct": 23.667,
+      "mean_gain_pct": 5.06,
+      "aggregate_gain_pct": 6.223,
+      "share_of_optimal_gain_pct": 106.506,
+      "t_count_reduction_pct": 8.949
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 5624,
+      "improved_pct": 24.566,
+      "mean_gain_pct": 5.183,
+      "aggregate_gain_pct": 6.4,
+      "share_of_optimal_gain_pct": 109.541,
+      "t_count_reduction_pct": 8.672
+     },
+     "4q_window": {
+      "reaches_optimum_pct": 99.228,
+      "reaches_optimum_among_reducible_pct": 96.565,
+      "below_4_op_optimum": 5032,
+      "improved_pct": 23.667,
+      "mean_gain_pct": 5.06,
+      "aggregate_gain_pct": 6.223,
+      "share_of_optimal_gain_pct": 106.506,
+      "t_count_reduction_pct": 8.949
+     },
+     "4q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 5624,
+      "improved_pct": 24.566,
+      "mean_gain_pct": 5.183,
+      "aggregate_gain_pct": 6.4,
+      "share_of_optimal_gain_pct": 109.541,
+      "t_count_reduction_pct": 8.672
+     }
+    },
+    "L=3, all 4 qubits": {
+     "circuits": 18336,
+     "reducible_pct": 3.141,
+     "optimum": {
+      "mean_gain_pct": 0.511,
+      "aggregate_gain_pct": 0.555,
+      "mean_gain_among_reducible_pct": 16.257
+     },
+     "with_t_pct": 23.56,
+     "3q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 144,
+      "improved_pct": 3.927,
+      "mean_gain_pct": 0.604,
+      "aggregate_gain_pct": 0.725,
+      "share_of_optimal_gain_pct": 130.57,
+      "t_count_reduction_pct": 0.0
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 144,
+      "improved_pct": 3.927,
+      "mean_gain_pct": 0.604,
+      "aggregate_gain_pct": 0.725,
+      "share_of_optimal_gain_pct": 130.57,
+      "t_count_reduction_pct": 0.0
+     },
+     "4q_window": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 144,
+      "improved_pct": 3.927,
+      "mean_gain_pct": 0.604,
+      "aggregate_gain_pct": 0.725,
+      "share_of_optimal_gain_pct": 130.57,
+      "t_count_reduction_pct": 0.0
+     },
+     "4q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 144,
+      "improved_pct": 3.927,
+      "mean_gain_pct": 0.604,
+      "aggregate_gain_pct": 0.725,
+      "share_of_optimal_gain_pct": 130.57,
+      "t_count_reduction_pct": 0.0
+     }
+    },
+    "L=4": {
+     "circuits": 14776336,
+     "reducible_pct": 34.13,
+     "optimum": {
+      "mean_gain_pct": 6.92,
+      "aggregate_gain_pct": 8.367,
+      "mean_gain_among_reducible_pct": 20.276
+     },
+     "with_t_pct": 42.455,
+     "3q_window": {
+      "reaches_optimum_pct": 98.065,
+      "reaches_optimum_among_reducible_pct": 94.331,
+      "below_4_op_optimum": 1096728,
+      "improved_pct": 39.169,
+      "mean_gain_pct": 7.381,
+      "aggregate_gain_pct": 8.772,
+      "share_of_optimal_gain_pct": 104.838,
+      "t_count_reduction_pct": 13.789
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.987,
+      "reaches_optimum_among_reducible_pct": 99.961,
+      "below_4_op_optimum": 1311672,
+      "improved_pct": 41.969,
+      "mean_gain_pct": 7.772,
+      "aggregate_gain_pct": 9.273,
+      "share_of_optimal_gain_pct": 110.829,
+      "t_count_reduction_pct": 13.611
+     },
+     "4q_window": {
+      "reaches_optimum_pct": 98.079,
+      "reaches_optimum_among_reducible_pct": 94.371,
+      "below_4_op_optimum": 1096632,
+      "improved_pct": 39.183,
+      "mean_gain_pct": 7.384,
+      "aggregate_gain_pct": 8.774,
+      "share_of_optimal_gain_pct": 104.861,
+      "t_count_reduction_pct": 13.789
+     },
+     "4q_graph": {
+      "reaches_optimum_pct": 99.994,
+      "reaches_optimum_among_reducible_pct": 99.981,
+      "below_4_op_optimum": 1311672,
+      "improved_pct": 41.976,
+      "mean_gain_pct": 7.774,
+      "aggregate_gain_pct": 9.274,
+      "share_of_optimal_gain_pct": 110.841,
+      "t_count_reduction_pct": 13.611
+     }
+    },
+    "L=4, all 4 qubits": {
+     "circuits": 3318240,
+     "reducible_pct": 13.78,
+     "optimum": {
+      "mean_gain_pct": 2.624,
+      "aggregate_gain_pct": 3.01,
+      "mean_gain_among_reducible_pct": 19.045
+     },
+     "with_t_pct": 37.61,
+     "3q_window": {
+      "reaches_optimum_pct": 99.39,
+      "reaches_optimum_among_reducible_pct": 95.57,
+      "below_4_op_optimum": 261408,
+      "improved_pct": 20.738,
+      "mean_gain_pct": 3.108,
+      "aggregate_gain_pct": 3.591,
+      "share_of_optimal_gain_pct": 119.288,
+      "t_count_reduction_pct": 3.413
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.968,
+      "reaches_optimum_among_reducible_pct": 99.769,
+      "below_4_op_optimum": 292896,
+      "improved_pct": 22.207,
+      "mean_gain_pct": 3.268,
+      "aggregate_gain_pct": 3.798,
+      "share_of_optimal_gain_pct": 126.166,
+      "t_count_reduction_pct": 3.282
+     },
+     "4q_window": {
+      "reaches_optimum_pct": 99.45,
+      "reaches_optimum_among_reducible_pct": 96.011,
+      "below_4_op_optimum": 261312,
+      "improved_pct": 20.798,
+      "mean_gain_pct": 3.123,
+      "aggregate_gain_pct": 3.6,
+      "share_of_optimal_gain_pct": 119.608,
+      "t_count_reduction_pct": 3.413
+     },
+     "4q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 292896,
+      "improved_pct": 22.239,
+      "mean_gain_pct": 3.276,
+      "aggregate_gain_pct": 3.803,
+      "share_of_optimal_gain_pct": 126.33,
+      "t_count_reduction_pct": 3.282
+     }
+    },
+    "L<=4": {
+     "circuits": 15018570,
+     "reducible_pct": 33.939,
+     "optimum": {
+      "mean_gain_pct": 6.884,
+      "aggregate_gain_pct": 8.336,
+      "mean_gain_among_reducible_pct": 20.285
+     },
+     "with_t_pct": 42.315,
+     "3q_window": {
+      "reaches_optimum_pct": 98.084,
+      "reaches_optimum_among_reducible_pct": 94.355,
+      "below_4_op_optimum": 1101760,
+      "improved_pct": 38.915,
+      "mean_gain_pct": 7.343,
+      "aggregate_gain_pct": 8.74,
+      "share_of_optimal_gain_pct": 104.851,
+      "t_count_reduction_pct": 13.73
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.987,
+      "reaches_optimum_among_reducible_pct": 99.961,
+      "below_4_op_optimum": 1317296,
+      "improved_pct": 41.684,
+      "mean_gain_pct": 7.729,
+      "aggregate_gain_pct": 9.238,
+      "share_of_optimal_gain_pct": 110.818,
+      "t_count_reduction_pct": 13.551
+     },
+     "4q_window": {
+      "reaches_optimum_pct": 98.098,
+      "reaches_optimum_among_reducible_pct": 94.395,
+      "below_4_op_optimum": 1101664,
+      "improved_pct": 38.929,
+      "mean_gain_pct": 7.346,
+      "aggregate_gain_pct": 8.742,
+      "share_of_optimal_gain_pct": 104.875,
+      "t_count_reduction_pct": 13.73
+     },
+     "4q_graph": {
+      "reaches_optimum_pct": 99.994,
+      "reaches_optimum_among_reducible_pct": 99.982,
+      "below_4_op_optimum": 1317296,
+      "improved_pct": 41.691,
+      "mean_gain_pct": 7.731,
+      "aggregate_gain_pct": 9.239,
+      "share_of_optimal_gain_pct": 110.83,
+      "t_count_reduction_pct": 13.551
+     }
+    },
+    "L<=4, all 4 qubits": {
+     "circuits": 3336600,
+     "reducible_pct": 13.721,
+     "optimum": {
+      "mean_gain_pct": 2.613,
+      "aggregate_gain_pct": 3.001,
+      "mean_gain_among_reducible_pct": 19.041
+     },
+     "with_t_pct": 37.533,
+     "3q_window": {
+      "reaches_optimum_pct": 99.393,
+      "reaches_optimum_among_reducible_pct": 95.576,
+      "below_4_op_optimum": 261552,
+      "improved_pct": 20.645,
+      "mean_gain_pct": 3.094,
+      "aggregate_gain_pct": 3.58,
+      "share_of_optimal_gain_pct": 119.296,
+      "t_count_reduction_pct": 3.402
+     },
+     "3q_graph": {
+      "reaches_optimum_pct": 99.968,
+      "reaches_optimum_among_reducible_pct": 99.769,
+      "below_4_op_optimum": 293040,
+      "improved_pct": 22.107,
+      "mean_gain_pct": 3.253,
+      "aggregate_gain_pct": 3.786,
+      "share_of_optimal_gain_pct": 126.169,
+      "t_count_reduction_pct": 3.272
+     },
+     "4q_window": {
+      "reaches_optimum_pct": 99.453,
+      "reaches_optimum_among_reducible_pct": 96.016,
+      "below_4_op_optimum": 261456,
+      "improved_pct": 20.706,
+      "mean_gain_pct": 3.109,
+      "aggregate_gain_pct": 3.59,
+      "share_of_optimal_gain_pct": 119.616,
+      "t_count_reduction_pct": 3.402
+     },
+     "4q_graph": {
+      "reaches_optimum_pct": 100.0,
+      "reaches_optimum_among_reducible_pct": 100.0,
+      "below_4_op_optimum": 293040,
+      "improved_pct": 22.138,
+      "mean_gain_pct": 3.262,
+      "aggregate_gain_pct": 3.791,
+      "share_of_optimal_gain_pct": 126.333,
+      "t_count_reduction_pct": 3.272
+     }
+    }
+   },
+   "seconds": 266.5
+  }
+ ],
+ "seconds": 393.0
+}

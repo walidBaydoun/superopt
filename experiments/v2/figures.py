@@ -6,6 +6,9 @@
                           8 to 156 qubits (large_circuits.json)
   partition_cost.png      time to partition every circuit of length <= 4 by qubits,
                           exact channels vs modular fingerprints (scaling_universe.json)
+  population_gain.png     random dynamic circuits, 2 to 156 qubits: mean per-circuit
+                          reduction vs matched O3 with 95% intervals, error weight and
+                          Kingston duration (population_random.json)
 
     python experiments/v2/figures.py
 """
@@ -109,9 +112,44 @@ def partition_cost():
     plt.close(fig)
 
 
+def population_gain():
+    s = json.load(open(os.path.join(RES, "population_random.json")))
+    rows = s["by_qubits"]
+    lines = (("ecc_w_published", "Published table, window", MUTED, "--"),
+             ("ecc_w_complete_t", "Complete Clifford+T table, window", BLUE, "-"),
+             ("ecc_w_complete_t_graph", "Complete Clifford+T table, graph", ORANGE, "-"))
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3))
+    for ax, metric, title in ((axes[0], None, "Error weight"), (axes[1], "device_duration", "Kingston duration")):
+        top = 0
+        for key, label, color, ls in lines:
+            pts = [(r["qubits"], r[key] if metric is None else r[key].get(metric)) for r in rows]
+            pts = [(n, e) for n, e in pts if e]
+            x = np.array([n for n, _ in pts])
+            y = np.array([e["mean_gain_pct"] for _, e in pts])
+            h = np.array([e["ci95_pct"] for _, e in pts])
+            top = max(top, float((y + h).max()))
+            ax.fill_between(x, y - h, y + h, color=color, alpha=0.18, linewidth=0)
+            ax.plot(x, y, ls, color=color, lw=2, marker="o", ms=4, markeredgecolor="white",
+                    markeredgewidth=0.6, label=label if metric is None else None)
+        ax.set_xscale("log", base=2)
+        ticks = [n for n in (2, 4, 8, 16, 32, 64, 156) if n <= x.max()]
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([str(n) for n in ticks])
+        ax.minorticks_off()
+        ax.set_xlabel("Qubits")
+        ax.set_title(title, fontsize=9, color=INK)
+        ax.set_ylim(0, top * 1.08)
+    axes[0].set_ylabel("Mean reduction vs matched O3 (%)")
+    fig.legend(loc="upper center", ncol=3, fontsize=7, bbox_to_anchor=(0.5, 1.0))
+    fig.text(0.99, 0.01, "bands: 95% confidence interval of the mean", ha="right", va="bottom",
+             fontsize=7, color=MUTED)
+    fig.tight_layout(rect=(0, 0.02, 1, 0.92))
+    fig.savefig(os.path.join(OUT, "population_gain.png"), dpi=300)
+    plt.close(fig)
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for f in (matcher_benchmarks, pass_time, partition_cost):
+    for f in (matcher_benchmarks, pass_time, partition_cost, population_gain):
         try:
             f()
             print("wrote", f.__name__)

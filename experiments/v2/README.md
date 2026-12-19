@@ -146,7 +146,7 @@ All 273,474 distinct rewrites are proved exactly. A typical new connected rule i
 `reset 0; cx 0 1; cx 0 2; cx 0 3 → reset 0` (a CX fan-out from a freshly reset qubit).
 No connected T rule needs 4 qubits at L ≤ 4: such a rule would be three two-qubit
 operations plus a T, and the complete table has none. New T rules at 4 qubits
-and beyond start at L = 5, which was not run (Section 9).
+and beyond start at L = 5, which was not run (Section 10).
 
 **How far do 3-qubit rules get on 4-qubit circuits?** (`scaling.py --part rules4`.)
 Of the 11,531 canonical circuits of length ≤ 4 that touch all 4 qubits and have a
@@ -217,7 +217,112 @@ critical path after scheduling. The 100-benchmark evaluation reports, as the rep
 does, the shorter of the matched circuit and the candidate (Section 4,
 `keep_shorter_reduction_vs_matched_pct` in `rerun_100_summary.json`).
 
-## 8. Independent checks of the benchmark outputs (`verify_outputs.py`)
+## 8. Gain over whole populations of circuits (`population.py`)
+
+The benchmark numbers hold for the benchmarks. This section measures the gain over
+defined populations of circuits: exactly where every circuit can be listed, and with
+95% confidence intervals where they cannot. Cost: error weight (sum of the Kingston
+median error rates of the operations, the ECC-W objective). Gain of a circuit:
+(cost before − cost after) / cost before.
+
+**Every circuit, exact** (`--part exhaustive`, 7 min). Every circuit of 1 to 4
+operations on n qubits and 2 bits with the Clifford+T alphabet (circuits on fewer
+wires included), through the optimizer alone (no Qiskit; plain rules, since every bit
+is an output), compared with the cheapest equivalent circuit of at most 4 operations.
+Each of the 15,018,570 four-qubit circuits counts once: every relabeling orbit runs
+once, on its canonical member, weighted by its size (sizes add up to n_ops^L exactly,
+and up to 20,000 randomly drawn other members per n give the same results, with 0 differences).
+Every optimum used is proved equal to its circuit (kraus.py, 454,546 proofs); every
+output of at most 4 operations lies in its input's class, and the longer outputs plus
+2,000 random others per pipeline are proved equal (kraus.py, 206,262 proofs).
+
+| qubits | circuits | can be improved | best 4-op equivalent: mean gain | window matcher | graph matcher | graph reaches or beats the best 4-op equivalent | T-count, graph |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 41,370 | 80.1% | 24.75% | 24.83% | 25.22% | 100.0% | −56.6% |
+| 2 | 637,420 | 59.2% | 14.02% | 14.30% | 14.89% | 99.996% | −30.3% |
+| 3 | 3,835,260 | 44.1% | 9.40% | 9.81% | 10.30% | 99.993% | −19.2% |
+| 4 | 15,018,570 | 33.9% | 6.88% | 7.34% | 7.73% | 99.987% | −13.6% |
+| 4, with the 4-qubit table | | | | 7.35% | 7.73% | 99.994% | −13.6% |
+
+Mean gains are over all circuits, including the ones that cannot be improved; over
+the circuits that can, the best 4-op equivalent saves 30.9%, 23.7%, 21.3% and 20.3% at
+1 to 4 qubits. The gain falls with n because a random 4-operation circuit on more
+qubits more often acts on separate qubits, with nothing to cancel; on the circuits that
+touch all 4 qubits (3,336,600), the graph matcher with the 4-qubit table reaches the
+best 4-op equivalent on 100.0% (to three decimals). The window matcher reaches it on 96.8% to
+98.2% of all circuits. The optimizer's mean gain exceeds that of the best 4-op
+equivalent because its outputs may be longer than 4 operations: on 8.8% of the
+four-qubit circuits the graph matcher's output is cheaper still, for example
+`if_x c0 q0; if_z c0 q0 → s q0; if_x c0 q0; tdg q0; tdg q0` (a conditional Y as S X S†,
+cheaper because a conditional gate costs more than three single-qubit gates). Every
+such output is proved equal to its input.
+
+**Random dynamic circuits, 2 to 156 qubits** (`--part random`, 19 min). Pool R(n):
+`benchmarks.random_dynamic(n, 6n, seed, m=2)` for seeds 5000 + i (Clifford+T gates,
+mid-circuit measurements into 2 bits, resets and conditional gates, 6 instructions per
+qubit, a final measurement of every qubit); 9,000 circuits. Baseline: Qiskit O3 onto
+Clifford+T (the report's matched logical circuit). Mean per-circuit gain ± half-width
+of the 95% t-interval; every one of the 36,000 outputs is proved equal to its input by
+replaying its rewrite record. Kingston duration (mapping and ASAP schedule as in the
+report) for the first 200 circuits at each n ≤ 64.
+
+| qubits | circuits | published table, window | complete T table, window | complete T table, graph | graph − window | T-count, fault-tolerant graph | Kingston duration, graph (200 circuits) | graph longer on device |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 1,000 | 12.0 ± 0.7% | 12.8 ± 0.7% | 16.3 ± 0.8% | +3.5 ± 0.4 | 345 → 118 | 18.4 ± 2.9% | 7 / 200 |
+| 3 | 1,000 | 10.8 ± 0.6% | 11.2 ± 0.6% | 16.4 ± 0.7% | +5.1 ± 0.4 | 569 → 192 | 20.0 ± 2.8% | 18 / 200 |
+| 4 | 1,000 | 10.2 ± 0.5% | 10.8 ± 0.5% | 16.8 ± 0.7% | +5.9 ± 0.4 | 756 → 281 | 21.7 ± 2.8% | 25 / 200 |
+| 6 | 1,000 | 9.7 ± 0.4% | 10.2 ± 0.4% | 17.2 ± 0.5% | +7.0 ± 0.3 | 1,194 → 477 | 22.2 ± 2.5% | 14 / 200 |
+| 8 | 1,000 | 9.0 ± 0.3% | 9.5 ± 0.3% | 17.1 ± 0.5% | +7.6 ± 0.3 | 1,578 → 648 | 22.8 ± 2.5% | 18 / 200 |
+| 12 | 1,000 | 8.6 ± 0.3% | 9.0 ± 0.3% | 17.7 ± 0.4% | +8.7 ± 0.3 | 2,300 → 965 | 23.6 ± 2.3% | 19 / 200 |
+| 16 | 1,000 | 7.8 ± 0.2% | 8.1 ± 0.2% | 17.4 ± 0.4% | +9.2 ± 0.3 | 3,088 → 1,247 | 22.2 ± 2.3% | 19 / 200 |
+| 24 | 400 | 7.6 ± 0.3% | 7.9 ± 0.3% | 17.7 ± 0.5% | +9.7 ± 0.3 | 1,892 → 794 | 22.8 ± 2.2% | 14 / 200 |
+| 32 | 400 | 7.0 ± 0.2% | 7.2 ± 0.2% | 17.5 ± 0.4% | +10.2 ± 0.3 | 2,570 → 1,081 | 21.9 ± 2.1% | 16 / 200 |
+| 48 | 400 | 6.4 ± 0.2% | 6.6 ± 0.2% | 17.6 ± 0.3% | +11.0 ± 0.3 | 3,727 → 1,634 | 23.1 ± 1.7% | 9 / 200 |
+| 64 | 200 | 5.9 ± 0.2% | 6.1 ± 0.2% | 17.1 ± 0.4% | +11.0 ± 0.3 | 2,491 → 1,103 | 22.6 ± 1.6% | 4 / 200 |
+| 96 | 200 | 5.3 ± 0.1% | 5.6 ± 0.2% | 17.1 ± 0.3% | +11.6 ± 0.3 | 3,842 → 1,665 |  |  |
+| 128 | 200 | 5.1 ± 0.1% | 5.3 ± 0.1% | 17.2 ± 0.3% | +11.9 ± 0.2 | 5,153 → 2,263 |  |  |
+| 156 | 200 | 5.1 ± 0.1% | 5.4 ± 0.1% | 17.2 ± 0.3% | +11.8 ± 0.2 | 6,214 → 2,704 |  |  |
+
+The graph matcher's gain is flat at 16% to 18% of the error weight from 2 to 156 qubits
+(17.2 ± 0.3% at 156), and every circuit from 8 qubits up is improved. The window
+matcher's gain falls from 12–13% to 5%: it only sees rule instances whose gates are
+adjacent in the instruction list, and in a wider random circuit the gates of an
+instance are more often separated by unrelated instructions. The graph matcher is
+better on every one of the 3,000 circuits from 16 qubits up. On Kingston, the graph
+matcher shortens the modeled duration by 18% to 24% on average; 2% to 13% of circuits
+come out longer, which keeping the shorter of the two circuits (as in Section 4) removes. The
+fault-tolerant table removes 56% to 66% of the T gates. The aggregate gains
+(`population_random.json`, bootstrap intervals) are within 1.8 points of the means.
+
+![gain over random circuits](figures/population_gain.png)
+
+**Longer circuits of the small spaces** (`--part uniform`, 1.5 min). Uniform random
+sequences of 8, 16 and 32 operations from the n-qubit alphabet (1,000 each), through
+the full pass, certificates replayed, baseline the circuit as written:
+
+| qubits | operations | window | graph |
+|---:|---:|---:|---:|
+| 2 | 8 | 27.0 ± 1.1% | 29.8 ± 1.1% |
+| 2 | 16 | 41.4 ± 1.0% | 48.1 ± 0.9% |
+| 2 | 32 | 53.8 ± 0.9% | 65.5 ± 0.7% |
+| 3 | 8 | 19.8 ± 1.0% | 22.3 ± 1.0% |
+| 3 | 16 | 29.6 ± 0.9% | 37.6 ± 0.9% |
+| 3 | 32 | 38.1 ± 0.9% | 53.0 ± 0.8% |
+| 4 | 8 | 14.9 ± 0.9% | 17.1 ± 0.9% |
+| 4 | 16 | 23.2 ± 0.9% | 30.2 ± 0.8% |
+| 4 | 32 | 29.8 ± 0.8% | 44.1 ± 0.8% |
+
+Uniform sequences contain many redundant pairs (two resets in a row, a gate next to its
+inverse), so these gains are high and grow with length; the population is artificial,
+but it extends the exact table above past 4 operations.
+
+**What the numbers claim.** For the exact part: these are the means over every circuit
+of the stated size. For the sampled parts: the mean over the stated pool lies in the
+interval with 95% confidence. Neither is a claim about circuits outside those
+populations; the benchmark families (Sections 4 and 7) remain the evidence for
+realistic programs.
+
+## 9. Independent checks of the benchmark outputs (`verify_outputs.py`)
 
 For each of the 100 benchmarks and each of the 12 rule pipelines, the logical output is
 compared with the logical input (the matched O3 Clifford+T circuit) by three methods that
@@ -238,7 +343,7 @@ checker handles unitary circuits only and needs a Haskell toolchain that is not
 installed here; the modular check takes that role. In addition, rerun_100.py checks
 every mapped output's distribution against the ideal one (atol 1e-9).
 
-## 9. Limitations
+## 10. Limitations
 
 * Rules have at most 4 operations. New T rules on 4 or more qubits need L ≥ 5; the
   5-operation sweep at 4–5 qubits is the next experiment (an estimated several
@@ -249,10 +354,13 @@ every mapped output's distribution against the ideal one (atol 1e-9).
 * Objectives are serial costs. Rewrites that lower them can lengthen the scheduled
   device duration (Section 7).
 * Durations are modeled; the noise simulations of the report were not redone.
+* The population gains (Section 8) hold for the stated populations: every circuit of
+  at most 4 operations on up to 4 qubits (exact), and the random and uniform pools
+  (95% intervals). Random circuits are not real algorithms.
 * The modular check fixes the classical input to 0 (as the circuits run) and, for 2
   circuits, also the quantum input; record replay covers all inputs.
 
-## 10. Reproducing
+## 11. Reproducing
 
 From the repository root (times on the laptop used):
 
@@ -270,6 +378,9 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/large_circuits.py --device --workers 3` | 6 min | `results/large_circuits.json` |
 | `python experiments/v2/scaling.py --part universe` | 10 min | `results/scaling_universe.json` |
 | `python experiments/v2/scaling.py --part rules4` | 3 min | `results/scaling_rules4.json` |
+| `python experiments/v2/population.py --part exhaustive` | 7 min | `results/population_exhaustive.json` |
+| `python experiments/v2/population.py --part random` | 19 min | `results/population_random.json`, `.csv.gz` |
+| `python experiments/v2/population.py --part uniform` | 1.5 min | `results/population_uniform.json`, `.csv.gz` |
 | `python experiments/v2/figures.py` | seconds | `figures/*.png` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
