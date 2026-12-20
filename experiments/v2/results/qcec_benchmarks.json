@@ -1,0 +1,532 @@
+{
+ "part": "benchmarks",
+ "circuits": 100,
+ "pipelines": [
+  "ecc_ft_complete_t",
+  "ecc_ft_complete_t_graph",
+  "ecc_kingston",
+  "ecc_kingston5_complete_t_4q_graph",
+  "ecc_kingston5_complete_t_graph",
+  "ecc_kingston_complete",
+  "ecc_kingston_complete_graph",
+  "ecc_kingston_complete_t",
+  "ecc_kingston_complete_t_4q_graph",
+  "ecc_kingston_complete_t_graph",
+  "ecc_kingston_graph",
+  "ecc_weight",
+  "ecc_weight_complete_t",
+  "ecc_weight_complete_t_graph",
+  "ecc_weight_graph"
+ ],
+ "rows": 1500,
+ "unchanged_outputs": 103,
+ "duplicate_outputs": 1083,
+ "distinct_changed": {
+  "outputs": 314,
+  "qcec": {
+   "equivalent": 181,
+   "timeout": 133
+  },
+  "qcec_exact": {
+   "not_equivalent": 267,
+   "equivalent": 47
+  },
+  "decided_by_exact": 47,
+  "qcec_equivalent": 181,
+  "same_structure": 13,
+  "qcec_equivalent_same_structure": 6,
+  "control": {
+   "not_equivalent": 314
+  },
+  "max_lowered_qubits": 49,
+  "qcec_seconds_median": 13.577,
+  "qcec_seconds_max": 75.189
+ },
+ "by_qubits": {
+  "2": {
+   "outputs": 18,
+   "qcec": {
+    "equivalent": 18
+   },
+   "qcec_exact": {
+    "not_equivalent": 15,
+    "equivalent": 3
+   },
+   "decided_by_exact": 3,
+   "qcec_equivalent": 18,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 18
+   },
+   "max_lowered_qubits": 17,
+   "qcec_seconds_median": 3.714,
+   "qcec_seconds_max": 3.875
+  },
+  "3": {
+   "outputs": 4,
+   "qcec": {
+    "equivalent": 4
+   },
+   "qcec_exact": {
+    "not_equivalent": 2,
+    "equivalent": 2
+   },
+   "decided_by_exact": 2,
+   "qcec_equivalent": 4,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 4
+   },
+   "max_lowered_qubits": 11,
+   "qcec_seconds_median": 3.833,
+   "qcec_seconds_max": 3.842
+  },
+  "4": {
+   "outputs": 41,
+   "qcec": {
+    "equivalent": 41
+   },
+   "qcec_exact": {
+    "equivalent": 6,
+    "not_equivalent": 35
+   },
+   "decided_by_exact": 6,
+   "qcec_equivalent": 41,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 41
+   },
+   "max_lowered_qubits": 27,
+   "qcec_seconds_median": 4.43,
+   "qcec_seconds_max": 4.728
+  },
+  "5": {
+   "outputs": 81,
+   "qcec": {
+    "timeout": 3,
+    "equivalent": 78
+   },
+   "qcec_exact": {
+    "not_equivalent": 69,
+    "equivalent": 12
+   },
+   "decided_by_exact": 12,
+   "qcec_equivalent": 78,
+   "same_structure": 4,
+   "qcec_equivalent_same_structure": 4,
+   "control": {
+    "not_equivalent": 81
+   },
+   "max_lowered_qubits": 47,
+   "qcec_seconds_median": 6.694,
+   "qcec_seconds_max": 75.022
+  },
+  "6": {
+   "outputs": 51,
+   "qcec": {
+    "equivalent": 22,
+    "timeout": 29
+   },
+   "qcec_exact": {
+    "equivalent": 6,
+    "not_equivalent": 45
+   },
+   "decided_by_exact": 6,
+   "qcec_equivalent": 22,
+   "same_structure": 3,
+   "qcec_equivalent_same_structure": 2,
+   "control": {
+    "not_equivalent": 51
+   },
+   "max_lowered_qubits": 33,
+   "qcec_seconds_median": 75.014,
+   "qcec_seconds_max": 75.045
+  },
+  "7": {
+   "outputs": 53,
+   "qcec": {
+    "timeout": 43,
+    "equivalent": 10
+   },
+   "qcec_exact": {
+    "not_equivalent": 43,
+    "equivalent": 10
+   },
+   "decided_by_exact": 10,
+   "qcec_equivalent": 10,
+   "same_structure": 2,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 53
+   },
+   "max_lowered_qubits": 36,
+   "qcec_seconds_median": 75.027,
+   "qcec_seconds_max": 75.051
+  },
+  "8": {
+   "outputs": 55,
+   "qcec": {
+    "equivalent": 6,
+    "timeout": 49
+   },
+   "qcec_exact": {
+    "equivalent": 6,
+    "not_equivalent": 49
+   },
+   "decided_by_exact": 6,
+   "qcec_equivalent": 6,
+   "same_structure": 4,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 55
+   },
+   "max_lowered_qubits": 39,
+   "qcec_seconds_median": 75.028,
+   "qcec_seconds_max": 75.051
+  },
+  "9": {
+   "outputs": 8,
+   "qcec": {
+    "timeout": 6,
+    "equivalent": 2
+   },
+   "qcec_exact": {
+    "not_equivalent": 6,
+    "equivalent": 2
+   },
+   "decided_by_exact": 2,
+   "qcec_equivalent": 2,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 8
+   },
+   "max_lowered_qubits": 40,
+   "qcec_seconds_median": 75.023,
+   "qcec_seconds_max": 75.189
+  },
+  "11": {
+   "outputs": 3,
+   "qcec": {
+    "timeout": 3
+   },
+   "qcec_exact": {
+    "not_equivalent": 3
+   },
+   "decided_by_exact": 0,
+   "qcec_equivalent": 0,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 3
+   },
+   "max_lowered_qubits": 49,
+   "qcec_seconds_median": 75.048,
+   "qcec_seconds_max": 75.064
+  }
+ },
+ "by_pipeline": {
+  "ecc_ft_complete_t": {
+   "outputs": 94,
+   "qcec": {
+    "equivalent": 62,
+    "timeout": 32
+   },
+   "qcec_exact": {
+    "not_equivalent": 68,
+    "equivalent": 26
+   },
+   "decided_by_exact": 26,
+   "qcec_equivalent": 62,
+   "same_structure": 7,
+   "qcec_equivalent_same_structure": 4,
+   "control": {
+    "not_equivalent": 94
+   },
+   "max_lowered_qubits": 49,
+   "qcec_seconds_median": 4.934,
+   "qcec_seconds_max": 75.189
+  },
+  "ecc_ft_complete_t_graph": {
+   "outputs": 78,
+   "qcec": {
+    "equivalent": 47,
+    "timeout": 31
+   },
+   "qcec_exact": {
+    "not_equivalent": 69,
+    "equivalent": 9
+   },
+   "decided_by_exact": 9,
+   "qcec_equivalent": 47,
+   "same_structure": 3,
+   "qcec_equivalent_same_structure": 1,
+   "control": {
+    "not_equivalent": 78
+   },
+   "max_lowered_qubits": 47,
+   "qcec_seconds_median": 12.062,
+   "qcec_seconds_max": 75.166
+  },
+  "ecc_kingston": {
+   "outputs": 21,
+   "qcec": {
+    "equivalent": 11,
+    "timeout": 10
+   },
+   "qcec_exact": {
+    "not_equivalent": 17,
+    "equivalent": 4
+   },
+   "decided_by_exact": 4,
+   "qcec_equivalent": 11,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 21
+   },
+   "max_lowered_qubits": 36,
+   "qcec_seconds_median": 56.273,
+   "qcec_seconds_max": 75.051
+  },
+  "ecc_kingston5_complete_t_4q_graph": {
+   "outputs": 56,
+   "qcec": {
+    "timeout": 25,
+    "equivalent": 31
+   },
+   "qcec_exact": {
+    "not_equivalent": 51,
+    "equivalent": 5
+   },
+   "decided_by_exact": 5,
+   "qcec_equivalent": 31,
+   "same_structure": 3,
+   "qcec_equivalent_same_structure": 1,
+   "control": {
+    "not_equivalent": 56
+   },
+   "max_lowered_qubits": 49,
+   "qcec_seconds_median": 13.228,
+   "qcec_seconds_max": 75.064
+  },
+  "ecc_kingston5_complete_t_graph": {
+   "outputs": 11,
+   "qcec": {
+    "equivalent": 6,
+    "timeout": 5
+   },
+   "qcec_exact": {
+    "not_equivalent": 11
+   },
+   "decided_by_exact": 0,
+   "qcec_equivalent": 6,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 11
+   },
+   "max_lowered_qubits": 35,
+   "qcec_seconds_median": 60.827,
+   "qcec_seconds_max": 75.047
+  },
+  "ecc_kingston_complete": {
+   "outputs": 3,
+   "qcec": {
+    "equivalent": 2,
+    "timeout": 1
+   },
+   "qcec_exact": {
+    "not_equivalent": 2,
+    "equivalent": 1
+   },
+   "decided_by_exact": 1,
+   "qcec_equivalent": 2,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 3
+   },
+   "max_lowered_qubits": 30,
+   "qcec_seconds_median": 22.149,
+   "qcec_seconds_max": 75.026
+  },
+  "ecc_kingston_complete_graph": {
+   "outputs": 18,
+   "qcec": {
+    "equivalent": 7,
+    "timeout": 11
+   },
+   "qcec_exact": {
+    "not_equivalent": 17,
+    "equivalent": 1
+   },
+   "decided_by_exact": 1,
+   "qcec_equivalent": 7,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 18
+   },
+   "max_lowered_qubits": 49,
+   "qcec_seconds_median": 75.018,
+   "qcec_seconds_max": 75.04
+  },
+  "ecc_kingston_complete_t": {
+   "outputs": 3,
+   "qcec": {
+    "equivalent": 1,
+    "timeout": 2
+   },
+   "qcec_exact": {
+    "not_equivalent": 3
+   },
+   "decided_by_exact": 0,
+   "qcec_equivalent": 1,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 3
+   },
+   "max_lowered_qubits": 36,
+   "qcec_seconds_median": 75.022,
+   "qcec_seconds_max": 75.03
+  },
+  "ecc_kingston_complete_t_4q_graph": {
+   "outputs": 11,
+   "qcec": {
+    "equivalent": 7,
+    "timeout": 4
+   },
+   "qcec_exact": {
+    "not_equivalent": 10,
+    "equivalent": 1
+   },
+   "decided_by_exact": 1,
+   "qcec_equivalent": 7,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 11
+   },
+   "max_lowered_qubits": 47,
+   "qcec_seconds_median": 4.819,
+   "qcec_seconds_max": 75.043
+  },
+  "ecc_kingston_complete_t_graph": {
+   "outputs": 1,
+   "qcec": {
+    "timeout": 1
+   },
+   "qcec_exact": {
+    "not_equivalent": 1
+   },
+   "decided_by_exact": 0,
+   "qcec_equivalent": 0,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 1
+   },
+   "max_lowered_qubits": 33,
+   "qcec_seconds_median": 75.039,
+   "qcec_seconds_max": 75.039
+  },
+  "ecc_kingston_graph": {
+   "outputs": 4,
+   "qcec": {
+    "equivalent": 2,
+    "timeout": 2
+   },
+   "qcec_exact": {
+    "not_equivalent": 4
+   },
+   "decided_by_exact": 0,
+   "qcec_equivalent": 2,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 4
+   },
+   "max_lowered_qubits": 39,
+   "qcec_seconds_median": 75.032,
+   "qcec_seconds_max": 75.036
+  },
+  "ecc_weight": {
+   "outputs": 2,
+   "qcec": {
+    "timeout": 2
+   },
+   "qcec_exact": {
+    "not_equivalent": 2
+   },
+   "decided_by_exact": 0,
+   "qcec_equivalent": 0,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 2
+   },
+   "max_lowered_qubits": 33,
+   "qcec_seconds_median": 75.036,
+   "qcec_seconds_max": 75.036
+  },
+  "ecc_weight_complete_t": {
+   "outputs": 0,
+   "qcec": {},
+   "qcec_exact": {},
+   "decided_by_exact": 0,
+   "qcec_equivalent": 0,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {},
+   "max_lowered_qubits": 0,
+   "qcec_seconds_median": null,
+   "qcec_seconds_max": null
+  },
+  "ecc_weight_complete_t_graph": {
+   "outputs": 1,
+   "qcec": {
+    "timeout": 1
+   },
+   "qcec_exact": {
+    "not_equivalent": 1
+   },
+   "decided_by_exact": 0,
+   "qcec_equivalent": 0,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 1
+   },
+   "max_lowered_qubits": 30,
+   "qcec_seconds_median": 75.027,
+   "qcec_seconds_max": 75.027
+  },
+  "ecc_weight_graph": {
+   "outputs": 11,
+   "qcec": {
+    "equivalent": 5,
+    "timeout": 6
+   },
+   "qcec_exact": {
+    "not_equivalent": 11
+   },
+   "decided_by_exact": 0,
+   "qcec_equivalent": 5,
+   "same_structure": 0,
+   "qcec_equivalent_same_structure": 0,
+   "control": {
+    "not_equivalent": 11
+   },
+   "max_lowered_qubits": 39,
+   "qcec_seconds_median": 75.013,
+   "qcec_seconds_max": 75.034
+  }
+ },
+ "timeout_s": 60,
+ "seconds": 1257.8
+}

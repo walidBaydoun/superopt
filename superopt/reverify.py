@@ -53,6 +53,76 @@ def qcec_verdict(a, b, timeout=60):
         return f"error: {type(e).__name__}"
 
 
+def qcec_lowered(a, b, mode="exact", timeout=60):
+    """MQT QCEC on the deferred-measurement forms of a and b (superopt.deferred).
+
+    mode "exact": the two lowered circuits, every extra qubit starting in |0>, must be
+    the same unitary on those inputs, up to global phase, on every output qubit,
+    discarded ones included. That implies the two circuits are the same channel (it is
+    stronger: two equal channels can discard different things).
+    mode "partial_z" / "partial_x": QCEC's partial equivalence, discarded qubits traced
+    out: for every input state, the same probabilities of the data qubits and bits read
+    in the computational basis ("x": data qubits read in the X basis). Necessary for
+    equal channels, not sufficient (it ignores, e.g., a final Z on a data qubit in "z").
+    mode "channel": partial equivalence of superopt.deferred.tomography_form, whose
+    selector qubits choose a spanning set of inputs and the Z, X or Y readout of every
+    data qubit: equivalent exactly when the two circuits are the same channel.
+    Returns 'equivalent', 'not_equivalent', 'no_information', 'timeout' or 'error: ...'.
+    """
+    from mqt import qcec
+    from mqt.core.plugins.qiskit import qiskit_to_mqt
+    from .deferred import lowered_pair, tomography_form
+    try:
+        la, lb, n, m = lowered_pair(a, b, readout="x" if mode == "partial_x" else "z")
+        partial = mode != "exact"
+        if mode == "channel":
+            la, garbage = tomography_form(la, n, m)
+            lb, _ = tomography_form(lb, n, m)
+            qa, qb = qiskit_to_mqt(la), qiskit_to_mqt(lb)
+            for q in (qa, qb):
+                for k in range(5 * n, q.num_qubits):
+                    q.set_circuit_qubit_ancillary(k)
+                for k in garbage:
+                    q.set_circuit_qubit_garbage(k)
+        else:
+            qa, qb = qiskit_to_mqt(la), qiskit_to_mqt(lb)
+            for q in (qa, qb):
+                for k in range(n, q.num_qubits):
+                    q.set_circuit_qubit_ancillary(k)
+                    if partial and k >= n + m:
+                        q.set_circuit_qubit_garbage(k)
+        res = qcec.verify(qa, qb, check_partial_equivalence=partial, timeout=timeout,
+                          parallel=False, elide_permutations=False, reconstruct_swaps=False,
+                          backpropagate_output_permutation=False)
+        name = str(res.equivalence).split(".")[-1]
+        return "equivalent" if name.startswith("equivalent") else name
+    except Exception as e:  # noqa: BLE001
+        return f"error: {type(e).__name__}: {str(e)[:80]}"
+
+
+def qcec_lowered_hard(a, b, mode="channel", deadline=60):
+    """qcec_lowered in a separate process killed after deadline seconds ('timeout')."""
+    import io
+    import os
+    import subprocess
+    import sys
+    from qiskit import qpy
+    buf = io.BytesIO()
+    qpy.dump([a, b], buf)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    env = dict(os.environ, PYTHONPATH=root + os.pathsep + os.environ.get("PYTHONPATH", ""),
+               OPENBLAS_NUM_THREADS="1")
+    try:
+        done = subprocess.run([sys.executable, "-m", "superopt.qcec_worker", mode, str(int(deadline))],
+                              input=buf.getvalue(), capture_output=True, timeout=deadline + 15, env=env, cwd=root)
+    except subprocess.TimeoutExpired:
+        return "timeout"
+    for line in done.stdout.decode(errors="replace").splitlines():
+        if line.startswith("VERDICT "):
+            return line[8:]
+    return f"error: worker exit {done.returncode}: {done.stderr.decode(errors='replace')[-80:]}"
+
+
 def _with_random_input(circuit, rng):
     prep = QuantumCircuit(circuit.num_qubits, circuit.num_clbits)
     for q in range(circuit.num_qubits):
