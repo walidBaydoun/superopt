@@ -1,0 +1,147 @@
+"""The search mode (superopt/search_rewrite.py): its schedule model, and that every output
+is proved, is the same channel as its input, and is never longer under that model."""
+import gzip
+import json
+import os
+import random
+
+import numpy as np
+import pytest
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import random_density_matrix
+from qiskit.transpiler import PassManager
+
+from superopt.certify import Checker
+from superopt.graph_rewrite import GraphRewriter
+from superopt.reverify import check_windows
+from superopt.rewrite_pass import DynamicRulesPass, _append, _item_from_op, _to_item, _GATES, T_GATES, load_rules
+from superopt.search_rewrite import SearchRewriter, schedule
+from test_deferred import channel
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+ECC_K_T = os.path.join(ROOT, "experiments", "v2", "rules", "clifford_t", "ecc_kingston_rules.json.gz")
+pytestmark = pytest.mark.skipif(not os.path.exists(ECC_K_T), reason="rule table missing")
+
+
+@pytest.fixture(scope="module")
+def table():
+    with gzip.open(ECC_K_T, "rt") as fh:
+        return load_rules(json.load(fh))
+
+
+def circuit(ops, n, m):
+    qc = QuantumCircuit(n, m)
+    for op in ops:
+        _append(qc, op)
+    return qc
+
+
+def ops_of(qc):
+    return [_to_item(i, qc, _GATES | T_GATES).op for i in qc.data]
+
+
+def random_ops(rng, n, m, length):
+    ops = []
+    for _ in range(length):
+        k, q, c = rng.random(), rng.randrange(n), rng.randrange(m)
+        if k < 0.35:
+            ops.append((rng.choice(["h", "s", "t", "tdg", "x"]), q))
+        elif k < 0.6:
+            a, b = rng.sample(range(n), 2)
+            ops.append(("cx", a, b))
+        elif k < 0.72:
+            ops.append(("measure", q, c))
+        elif k < 0.8:
+            ops.append(("reset", q))
+        elif k < 0.95:
+            ops.append((rng.choice(["if_x", "if_z"]), c, q))
+        else:
+            ops.append(("copy", c, 1 - c))
+    return ops
+
+
+def run(table, qc, matcher, **opts):
+    rp = DynamicRulesPass(table, matcher=matcher, objective="duration", search_options=opts or None)
+    pm = PassManager([rp])
+    out = pm.run(qc.copy())
+    return out, pm.property_set["dynamic_rules_log"] or [], pm.property_set["dynamic_rules_certificate"]
+
+
+# ---------- the schedule model ----------
+
+def test_schedule_follows_the_device_rules():
+    # a measurement waits for its qubit and bit; a conditional starts T_FF (600 ns) after
+    # its bit is ready and leaves the bit free; a copy sets only its target
+    its = [_item_from_op(op) for op in (("h", 0), ("measure", 0, 0), ("if_x", 0, 1), ("h", 0),
+                                         ("copy", 0, 1), ("measure", 2, 1))]
+    end, ready = schedule(its)
+    assert ready[("q", 0)] == 32000 + 2280000 + 32000
+    assert ready[("q", 1)] == 32000 + 2280000 + 600000 + 32000
+    assert ready[("c", 1)] == 32000 + 2280000 + 600000 + 2280000      # copy, then measure into c1
+    assert end == ready[("c", 1)]
+
+
+def test_schedule_runs_independent_wires_in_parallel():
+    its = [_item_from_op(op) for op in (("x", 0), ("x", 1), ("reset", 0), ("reset", 1), ("cx", 0, 1))]
+    assert schedule(its)[0] == 32000 + 2312000 + 132000
+
+
+def test_reset_of_an_untouched_qubit_is_free():
+    # the mapping step removes it (hardware.own_passes: the qubit starts in |0>)
+    its = [_item_from_op(op) for op in (("reset", 0), ("h", 0), ("reset", 0))]
+    assert schedule(its)[0] == 32000 + 2312000
+
+
+# ---------- the search ----------
+
+@pytest.mark.parametrize("seed", range(30))
+def test_search_output_is_proved_and_the_same_channel(table, seed):
+    rng = random.Random(seed)
+    n, m = 3, 2
+    qc = circuit(random_ops(rng, n, m, 24), n, m)
+    out, log, cert = run(table, qc, "search", window=4, beam=3)
+    assert check_windows(log)
+    assert Checker().check(cert)
+    rho = random_density_matrix(2 ** n, seed=seed).data
+    a, b = channel(qc, rho), channel(out, rho)
+    for k in set(a) | set(b):
+        assert np.allclose(a.get(k, 0), b.get(k, 0), atol=1e-9)
+    s_in = schedule([_item_from_op(op) for op in ops_of(qc)])[0]
+    s_out = schedule([_item_from_op(op) for op in ops_of(out)])[0]
+    assert s_out <= s_in
+
+
+def test_search_never_lengthens_the_schedule_where_greedy_does(table):
+    """On random circuits, greedy (serial objective) sometimes lengthens the modeled
+    schedule; the search never does, and it is shorter than greedy on average."""
+    greedy_longer, diff = 0, []
+    for seed in range(60):
+        rng = random.Random(1000 + seed)
+        qc = circuit(random_ops(rng, 3, 2, 30), 3, 2)
+        s_in = schedule([_item_from_op(op) for op in ops_of(qc)])[0]
+        g, _, _ = run(table, qc, "graph")
+        s, _, cert = run(table, qc, "search")
+        Checker().check(cert)
+        s_g = schedule([_item_from_op(op) for op in ops_of(g)])[0]
+        s_s = schedule([_item_from_op(op) for op in ops_of(s)])[0]
+        assert s_s <= s_in
+        greedy_longer += s_g > s_in
+        diff.append(s_g - s_s)
+    assert greedy_longer > 0
+    assert np.mean(diff) > 0
+
+
+def test_search_finds_what_greedy_finds_on_a_plain_chain(table):
+    # nothing schedule-related to trade: both reach the same circuit
+    qc = circuit([("h", 0), ("h", 0), ("x", 1), ("x", 1), ("cx", 0, 1), ("cx", 0, 1)], 2, 1)
+    g, _, _ = run(table, qc, "graph")
+    s, _, _ = run(table, qc, "search")
+    assert ops_of(g) == ops_of(s) == []
+
+
+def test_rewriter_options_reach_the_search(table):
+    rw = SearchRewriter(table, window=5, reopen=2, beam=1, local_beam=1, children=1)
+    assert (rw.window, rw.reopen, rw.beam) == (5, 2, 1)
+    with pytest.raises(ValueError):
+        DynamicRulesPass(table, matcher="search", objective="weight")
+    assert isinstance(DynamicRulesPass(table, matcher="graph", objective="duration").rewriter, GraphRewriter)

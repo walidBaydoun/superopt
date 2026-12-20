@@ -354,10 +354,12 @@ class DynamicRulesPass(TransformationPass):
     matcher="graph" is the commutation-aware dependency-graph matcher
     (graph_rewrite.GraphRewriter), which needs the table's objective: taken from the
     rules' "objective" field when rules is a path or a list, else pass it explicitly.
+    matcher="search" is the beam search over window replacements on the modeled schedule
+    (search_rewrite.SearchRewriter; duration tables only); search_options go to it.
     """
 
     def __init__(self, rules="experiments/rules/rules.json", kinds=("pure", "secondary", "trade"),
-                 use_discard=True, matcher="window", objective=None):
+                 use_discard=True, matcher="window", objective=None, search_options=None):
         super().__init__()
         # rules: a path, a list of rule dicts, or an already built lookup table (dict)
         if isinstance(rules, str):
@@ -374,6 +376,11 @@ class DynamicRulesPass(TransformationPass):
         elif matcher == "graph":
             from .graph_rewrite import GraphRewriter
             self.rewriter = GraphRewriter(self.table, objective=objective or "weight")
+        elif matcher == "search":
+            from .search_rewrite import SearchRewriter
+            if (objective or "duration") != "duration":
+                raise ValueError("the search mode needs a duration table")
+            self.rewriter = SearchRewriter(self.table, **(search_options or {}))
         else:
             raise ValueError(matcher)
 

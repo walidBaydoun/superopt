@@ -78,6 +78,18 @@ produced it.
   circuits of up to 4 operations one by one reproduces the orbit-weighted census
   exactly.
 
+* **Search mode (time only).** A new opt-in matcher (`matcher="search"`) searches
+  instead of choosing greedily: windows slide over the circuit, each window's part is
+  rewritten with the exact database's fastest equal circuits, and a beam keeps the 4
+  best circuits by the modeled Kingston *schedule* (the greedy matcher lowers the serial
+  sum, which can lengthen the schedule). Every output is proved like the greedy ones. On
+  the 100 benchmarks the Kingston duration drops 20.0% on average (greedy with the same
+  table: 15.1%), and no benchmark ends longer than Qiskit O3 (greedy: 5), at 2.6 times
+  greedy's run time (0.54 s against 0.21 s). On 1,400 random circuits from 2 to 156
+  qubits: 25.8% against 22.5% (+3.3 ± 0.5 points, above zero at every size up to 128
+  qubits), at 1.9 times the run time. Without the beam it keeps most of the gain (25.5%)
+  and runs faster than greedy: the gain comes mainly from optimizing the schedule.
+
 ## How to review
 
 1. Read `experiments/v2/README.md` (methods, numbers, limitations).
@@ -85,12 +97,13 @@ produced it.
    `zeta8.py`, `space.py` (exact Z[ω] channels), `classes.py` (exact partition),
    `complete.py` (complete tables), `graph_rewrite.py` (matcher), `modular.py`
    (fingerprints mod p), `kraus.py` (exact certificates), `certify.py` (record checker),
-   `modcheck.py` (whole-circuit check).
+   `modcheck.py` (whole-circuit check), `deferred.py` (deferred-measurement lowering for
+   MQT QCEC), `search_rewrite.py` (search mode).
 3. Changed modules: `circuit.py`, `semantics.py`, `verifier.py`, `enumerate.py`,
    `rules.py`, `ecc_dual.py`, `qiskit_io.py`, `rewrite_pass.py`, `reverify.py`. With
    the default arguments they behave as before (same 38-op alphabet in the same order,
    same rules, same window matcher).
-4. Tests: `python -m pytest -q` runs 505 tests (270 existing, 235 new) in about 4 minutes.
+4. Tests: `python -m pytest -q` runs 640 tests (270 existing, 370 new) in about 10 minutes.
    **One existing assertion changed**, in `tests/test_circuit.py`:
    `assert not is_valid_op(("t", 0))` became `assert not is_valid_op(("rz", 0))`,
    because T is now a valid op; the test still checks that an op outside the gate set
@@ -109,6 +122,10 @@ produced it.
   (`matcher="graph"`). Its known limit: it only matches connected left sides, so 18 of
   10,167 left sides (disconnected ones whose optimum couples the pieces) are not
   finished by it.
+* The search mode is opt-in too (`matcher="search"`, duration tables only). Its
+  objective is the modeled schedule of the logical circuit; routing is not modeled, so
+  on the device it is longer than greedy on 11 of the 100 benchmarks, 9 of them by
+  mapping effects (Section 11 of the experiments README).
 * The 58 published rules that do not lower the exact integer weight are left in the
   published database (they come from rounding the float weights); they are not in any
   ECC table and the graph matcher never applies them.
@@ -136,6 +153,9 @@ python experiments/v2/verify_outputs.py --workers 3                         # 2 
 python experiments/v2/qcec_check.py --part benchmarks --timeout 60          # 21 min, then --timeout 300 (67 min)
 python experiments/v2/qcec_check.py --part random --per-size 5 --timeout 60  # 36 min
 python experiments/v2/qcec_check.py --part large --timeout 60               # 40 min
+python experiments/v2/search_mode.py --part tune --workers 12                # 4 min
+python experiments/v2/search_mode.py --part benchmarks --workers 12          # 1 min
+python experiments/v2/search_mode.py --part random --per-size 100 --workers 12   # 32 min
 python experiments/v2/large_circuits.py --device --workers 3
 python experiments/v2/scaling.py --part universe
 python experiments/v2/scaling.py --part rules4

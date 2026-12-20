@@ -12,6 +12,7 @@ published 100-benchmark numbers are reproduced exactly (Section 4).
 | 2. Complete coverage | every enumerated circuit put in its exact class; complete rule tables | `classes.py`, `complete.py` |
 | 3. Beyond 3 qubits | rules at 4 qubits with T; proofs that do not depend on the enumeration width; outputs proved equal at any width; a matcher that finds rules the window misses | `modular.py`, `kraus.py`, `certify.py`, `graph_rewrite.py` |
 | Checks | independent whole-circuit check of benchmark outputs | `modcheck.py` |
+| Search mode | beam search over window replacements on the modeled Kingston schedule | `search_rewrite.py` |
 
 ## 1. Exactness: what is proved and how
 
@@ -530,7 +531,105 @@ construction checker builds the whole function of both circuits; QCEC runs out o
 or reports no information. Undecided outputs remain proved by their rewrite certificates
 and, up to 11 qubits, by the modular check above.
 
-## 11. Limitations
+## 11. Search mode: beam search over window replacements (`search_mode.py`)
+
+**Why.** The greedy matcher applies, root by root, the rewrite that most lowers the
+*serial* duration (the sum of gate times). What is measured is the *scheduled* duration,
+where gates on different qubits overlap, and a greedy choice is never undone. With the
+5-operation table, 5 of the 100 benchmarks end longer than Qiskit O3: on the dynamic GHZ
+circuits the matcher turns a reset of a fresh qubit (which the mapping step removes for
+free) into a measurement on the critical path, 5.5 µs → 10.0 µs.
+
+**What** (`superopt/search_rewrite.py`, `DynamicRulesPass(table, matcher="search")`):
+
+* Objective: the modeled Kingston schedule of the logical circuit, with the rules of
+  `hardware.duration` (a measurement waits for its qubit and bit; a conditional starts
+  600 ns after its bit is ready; a reset of a qubit nothing has touched yet is free,
+  since the mapping step removes it), then serial duration, then error weight. Routing
+  is not modeled.
+* Moves: window replacements from the exact database, the same table the greedy run
+  uses (complete 4-qubit Clifford+T ECC-K table plus every minimal 5-operation rule): a
+  convex set of at most 5 instructions on at most 4 qubits is replaced by its fastest
+  equal circuit.
+* Windows: the instruction list is cut into windows of 8; each is processed together
+  with up to 5 reopened instructions per wire from the circuit built so far, chosen so
+  that the part stays convex (later instructions that depend on it, and do not lead back
+  into it, move after it).
+* Search: a beam of 4 circuits is carried from window to window; inside a window a
+  local beam of 4 applies rewrites and keeps the best children even when they are longer
+  than their parent, so a rewrite that lengthens the schedule can be kept when a later one
+  pays it back; the 3 best local results of each circuit become successors. A pass keeps
+  its best final circuit only if it is shorter than the pass's input; passes repeat over
+  two window orders (list order, schedule order) and two offsets until four in a row
+  change nothing.
+* Proof: the chosen rewrites are replayed on the input's dependency graph, so the pass
+  writes the same record as the greedy matcher; `certify.Checker` replays every record
+  and every window is re-proved exactly (`reverify.check_windows`). On the benchmarks,
+  every mapped output's distribution also equals the ideal one. `tests/test_search_rewrite.py`
+  checks the schedule model and, on 30 random circuits, that the output is the same
+  channel as the input (dense computation) and never longer in the model.
+* Settings were chosen on random circuits with seeds apart from every evaluation
+  (`--part tune`, seeds 9000 + i). On the final code, every setting tried beats the greedy
+  matcher's modeled schedule at 3, 8, 16, 32, 64 and 128 qubits and loses at 5 (24.9% vs
+  27.3%); no setting is best at every size, and settings differ by up to 4 points.
+
+Both pipelines run on the same circuits in the same worker, one after the other (12
+workers in parallel); run time is the rule pass alone (mapping is the same final step for
+both and is not included). Kingston duration after mapping, reduction against the
+matched O3 circuit.
+
+**The 100 benchmarks** (`--part benchmarks`, 41 s). The greedy rows equal Section 9's
+run of the same pipeline on all 100 benchmarks.
+
+| pipeline | mean | median | total | shorter / same / longer than O3 | run time, mean (median) |
+|---|---:|---:|---:|---:|---:|
+| greedy, 5-operation table, graph matcher | 15.1% | 12.0% | 19.4% | 85 / 10 / 5 | 0.21 s (0.14 s) |
+| search | 20.0% | 20.1% | 23.5% | 88 / 12 / 0 | 0.54 s (0.19 s) |
+| search without beam (widths 1) | 19.5% | 19.6% | 22.6% | 86 / 13 / 1 | 0.26 s (0.13 s) |
+
+Against greedy, the search is shorter on 33 benchmarks, the same on 56 and longer on 11
+(mean +4.8 ± 3.3 points; total duration 5.1% lower). In its own model it is longer than
+greedy on only 2 of them; the other 9 are mapping effects (for teleport_chain_2 the search
+output couples three qubits in a triangle, which the heavy-hex lattice cannot host, so
+routing adds a SWAP: 10 CZ against greedy's 6, 6.6 µs against 3.5 µs). Taking the shorter of the two outputs on the
+device costs one more mapping and gives 20.8% (90 / 10 / 0).
+
+**Random circuits from 2 to 156 qubits** (`--part random --per-size 100`, 32 min): the
+first 100 circuits of each size of `population.py --part time`; the greedy rows equal that
+run on all 1,400. Mean reduction against O3; the difference is search minus greedy with
+its 95% t-interval; run times in seconds per circuit (greedy / search / search without beam).
+
+| qubits | greedy | search | difference | search shorter / same / longer | without beam | run time (s) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 16.7% | 18.7% | +2.0 ± 1.7 | 13 / 86 / 1 | 17.8% | 0.01 / 0.03 / 0.02 |
+| 3 | 16.0% | 18.4% | +2.4 ± 1.6 | 25 / 72 / 3 | 18.5% | 0.04 / 0.09 / 0.05 |
+| 4 | 18.4% | 21.8% | +3.4 ± 1.5 | 37 / 59 / 4 | 21.2% | 0.09 / 0.17 / 0.10 |
+| 6 | 21.7% | 25.9% | +4.3 ± 2.0 | 46 / 45 / 9 | 26.3% | 0.15 / 0.34 / 0.17 |
+| 8 | 21.9% | 27.0% | +5.1 ± 2.1 | 54 / 30 / 16 | 25.7% | 0.24 / 0.52 / 0.26 |
+| 12 | 23.3% | 27.4% | +4.2 ± 1.9 | 61 / 16 / 23 | 27.0% | 0.33 / 0.68 / 0.35 |
+| 16 | 23.9% | 26.7% | +2.8 ± 1.8 | 57 / 8 / 35 | 27.0% | 0.78 / 1.69 / 0.79 |
+| 24 | 25.3% | 30.5% | +5.2 ± 1.9 | 66 / 5 / 29 | 30.2% | 1.21 / 2.29 / 1.16 |
+| 32 | 25.4% | 29.4% | +4.0 ± 1.7 | 73 / 1 / 26 | 28.7% | 2.02 / 3.65 / 1.81 |
+| 48 | 26.7% | 29.3% | +2.6 ± 1.6 | 59 / 0 / 41 | 29.3% | 2.99 / 5.46 / 2.63 |
+| 64 | 23.9% | 27.6% | +3.7 ± 1.6 | 67 / 0 / 33 | 27.7% | 4.41 / 7.90 / 3.90 |
+| 96 | 25.4% | 27.8% | +2.5 ± 1.6 | 63 / 0 / 37 | 28.1% | 6.06 / 11.59 / 5.28 |
+| 128 | 23.7% | 26.5% | +2.7 ± 1.4 | 62 / 0 / 38 | 26.1% | 7.72 / 15.21 / 6.36 |
+| 156 | 23.1% | 24.4% | +1.2 ± 1.5 | 56 / 0 / 44 | 23.9% | 12.05 / 24.22 / 10.65 |
+
+Over all 1,400 circuits: 25.8% against 22.5% (+3.3 ± 0.5 points), total duration 3.6%
+lower, at 1.9 times greedy's run time; longer than O3 on 31 circuits against greedy's 82.
+The difference is above zero at every size up to 128 qubits; at 156 the interval
+includes zero. Per circuit the search loses to greedy often on wide circuits (44 of 100
+at 156 qubits), where mapping adds most and the model, which has no routing, is furthest
+from the device.
+
+**What the gain comes from.** Without the beam (one circuit, one local candidate) the
+search keeps most of its gain: 25.5% on the random circuits and 19.5% on the benchmarks,
+at 0.88 and 1.3 times greedy's run time. The gain comes mainly from optimizing the
+schedule instead of the serial sum, with repeated window passes; the beam adds 0.3 to 0.5
+points on average.
+
+## 12. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
   for the duration objective only, on at most 4 qubits. The 5-operation sweep at 5
@@ -538,8 +637,10 @@ and, up to 11 qubits, by the modular check above.
 * The graph matcher matches connected left sides only, and orders any two gates on a
   common qubit (no gate-level commutation): 18 disconnected left sides of the published
   database and 44 of the 4-qubit circuits above are out of its reach.
-* Objectives are serial costs. Rewrites that lower them can lengthen the scheduled
-  device duration (Section 7).
+* The greedy matchers' objectives are serial costs; rewrites that lower them can
+  lengthen the scheduled device duration (Section 7). The search mode (Section 11)
+  optimizes the modeled schedule of the logical circuit, without routing, so on the
+  device it is longer than greedy on some circuits.
 * Durations are modeled; the noise simulations of the report were not redone.
 * The population gains (Section 8) hold for the stated populations: every circuit of
   at most 4 operations on up to 4 qubits (exact), and the random and uniform pools
@@ -547,7 +648,7 @@ and, up to 11 qubits, by the modular check above.
 * The modular check fixes the classical input to 0 (as the circuits run) and, for 2
   circuits, also the quantum input; record replay covers all inputs.
 
-## 12. Reproducing
+## 13. Reproducing
 
 From the repository root (times on the laptop used):
 
@@ -576,6 +677,9 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/five_ops.py --part census --qubits 1 2 3 4 --workers 12` | 1 h | `results/five_ops_census.json` |
 | `python experiments/v2/five_ops.py --part direct --qubits 1 2 3 4 --workers 12` | 13 min | `results/population_direct.json` |
 | `python experiments/v2/population.py --part time --workers 12` | 2.2 h | `results/population_time.json`, `.csv.gz` |
+| `python experiments/v2/search_mode.py --part tune --workers 12` | 4 min | `results/search_mode_tune.json` |
+| `python experiments/v2/search_mode.py --part benchmarks --workers 12` | 1 min | `results/search_mode_benchmarks.csv`, `.json` |
+| `python experiments/v2/search_mode.py --part random --per-size 100 --workers 12` | 32 min | `results/search_mode_random.json`, `.csv.gz` |
 | `python experiments/v2/figures.py` | seconds | `figures/*.png` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

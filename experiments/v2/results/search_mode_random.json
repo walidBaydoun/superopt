@@ -1,0 +1,1598 @@
+{
+ "pool": "benchmarks.random_dynamic(n, 6n, seed, m=2), seeds 7000 + i, i < 100, n in [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 156]",
+ "metric": "modeled Kingston duration after mapping (hardware.to_device, best of transpiler seeds 0-2) vs the matched O3 circuit; run time of the rule pass alone",
+ "checks": "every rewrite window re-proved exactly and every record replayed by certify.py",
+ "all_certified": true,
+ "greedy5_reproduces_population_time": "1400 / 1400",
+ "all_sizes": {
+  "pipelines": {
+   "greedy5": {
+    "n": 1400,
+    "mean_gain_pct": 22.526,
+    "ci95_pct": 0.818,
+    "median_gain_pct": 23.114,
+    "aggregate_gain_pct": 24.682,
+    "aggregate_ci95_pct": [
+     23.989,
+     25.398
+    ],
+    "improved_tied_worse": [
+     1271,
+     47,
+     82
+    ],
+    "mean_pass_ms": 2722.7,
+    "median_pass_ms": 905.9,
+    "max_pass_ms": 20479.3,
+    "logical_mean_gain_pct": 25.61
+   },
+   "search": {
+    "n": 1400,
+    "mean_gain_pct": 25.814,
+    "ci95_pct": 0.801,
+    "median_gain_pct": 26.503,
+    "aggregate_gain_pct": 27.418,
+    "aggregate_ci95_pct": [
+     26.764,
+     28.1
+    ],
+    "improved_tied_worse": [
+     1311,
+     58,
+     31
+    ],
+    "mean_pass_ms": 5274.3,
+    "median_pass_ms": 1780.3,
+    "max_pass_ms": 41752.1,
+    "logical_mean_gain_pct": 29.766
+   },
+   "search_no_beam": {
+    "n": 1400,
+    "mean_gain_pct": 25.53,
+    "ci95_pct": 0.788,
+    "median_gain_pct": 26.119,
+    "aggregate_gain_pct": 27.122,
+    "aggregate_ci95_pct": [
+     26.464,
+     27.788
+    ],
+    "improved_tied_worse": [
+     1308,
+     57,
+     35
+    ],
+    "mean_pass_ms": 2395.8,
+    "median_pass_ms": 863.5,
+    "max_pass_ms": 16205.7,
+    "logical_mean_gain_pct": 29.205
+   }
+  },
+  "comparisons": {
+   "search vs greedy5": {
+    "shorter_same_longer": [
+     739,
+     322,
+     339
+    ],
+    "mean_extra_gain_pct": 3.289,
+    "ci95_pct": 0.456,
+    "total_duration_ratio": 0.9637,
+    "run_time_ratio": 1.94
+   },
+   "search_no_beam vs greedy5": {
+    "shorter_same_longer": [
+     735,
+     315,
+     350
+    ],
+    "mean_extra_gain_pct": 3.005,
+    "ci95_pct": 0.464,
+    "total_duration_ratio": 0.9676,
+    "run_time_ratio": 0.88
+   },
+   "best of greedy5 and search on the device": {
+    "n": 1400,
+    "mean_gain_pct": 27.101,
+    "ci95_pct": 0.794,
+    "median_gain_pct": 28.147,
+    "aggregate_gain_pct": 29.205,
+    "aggregate_ci95_pct": [
+     28.583,
+     29.834
+    ],
+    "improved_tied_worse": [
+     1318,
+     59,
+     23
+    ]
+   }
+  }
+ },
+ "by_qubits": [
+  {
+   "qubits": 2,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 16.699,
+     "ci95_pct": 4.11,
+     "median_gain_pct": 7.045,
+     "aggregate_gain_pct": 20.26,
+     "aggregate_ci95_pct": [
+      15.335,
+      25.307
+     ],
+     "improved_tied_worse": [
+      73,
+      24,
+      3
+     ],
+     "mean_pass_ms": 15.0,
+     "median_pass_ms": 11.4,
+     "max_pass_ms": 94.5,
+     "logical_mean_gain_pct": 18.604
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 18.713,
+     "ci95_pct": 4.2,
+     "median_gain_pct": 7.771,
+     "aggregate_gain_pct": 22.264,
+     "aggregate_ci95_pct": [
+      17.286,
+      26.934
+     ],
+     "improved_tied_worse": [
+      76,
+      22,
+      2
+     ],
+     "mean_pass_ms": 31.5,
+     "median_pass_ms": 20.6,
+     "max_pass_ms": 215.9,
+     "logical_mean_gain_pct": 20.699
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 17.75,
+     "ci95_pct": 3.908,
+     "median_gain_pct": 7.771,
+     "aggregate_gain_pct": 21.081,
+     "aggregate_ci95_pct": [
+      16.435,
+      25.557
+     ],
+     "improved_tied_worse": [
+      76,
+      22,
+      2
+     ],
+     "mean_pass_ms": 18.4,
+     "median_pass_ms": 14.8,
+     "max_pass_ms": 81.4,
+     "logical_mean_gain_pct": 19.931
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      13,
+      86,
+      1
+     ],
+     "mean_extra_gain_pct": 2.013,
+     "ci95_pct": 1.673,
+     "total_duration_ratio": 0.9749,
+     "run_time_ratio": 2.1
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      10,
+      85,
+      5
+     ],
+     "mean_extra_gain_pct": 1.051,
+     "ci95_pct": 1.806,
+     "total_duration_ratio": 0.9897,
+     "run_time_ratio": 1.23
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 18.723,
+     "ci95_pct": 4.198,
+     "median_gain_pct": 7.771,
+     "aggregate_gain_pct": 22.268,
+     "aggregate_ci95_pct": [
+      17.286,
+      26.943
+     ],
+     "improved_tied_worse": [
+      76,
+      23,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 3,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 16.029,
+     "ci95_pct": 3.456,
+     "median_gain_pct": 16.423,
+     "aggregate_gain_pct": 18.019,
+     "aggregate_ci95_pct": [
+      14.568,
+      21.479
+     ],
+     "improved_tied_worse": [
+      76,
+      14,
+      10
+     ],
+     "mean_pass_ms": 44.8,
+     "median_pass_ms": 32.1,
+     "max_pass_ms": 188.5,
+     "logical_mean_gain_pct": 17.195
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 18.394,
+     "ci95_pct": 3.588,
+     "median_gain_pct": 17.44,
+     "aggregate_gain_pct": 20.19,
+     "aggregate_ci95_pct": [
+      16.394,
+      23.989
+     ],
+     "improved_tied_worse": [
+      79,
+      18,
+      3
+     ],
+     "mean_pass_ms": 90.1,
+     "median_pass_ms": 61.0,
+     "max_pass_ms": 579.4,
+     "logical_mean_gain_pct": 19.838
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 18.484,
+     "ci95_pct": 3.573,
+     "median_gain_pct": 18.127,
+     "aggregate_gain_pct": 20.283,
+     "aggregate_ci95_pct": [
+      16.531,
+      23.97
+     ],
+     "improved_tied_worse": [
+      79,
+      18,
+      3
+     ],
+     "mean_pass_ms": 50.2,
+     "median_pass_ms": 37.8,
+     "max_pass_ms": 207.2,
+     "logical_mean_gain_pct": 19.921
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      25,
+      72,
+      3
+     ],
+     "mean_extra_gain_pct": 2.365,
+     "ci95_pct": 1.627,
+     "total_duration_ratio": 0.9735,
+     "run_time_ratio": 2.01
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      24,
+      73,
+      3
+     ],
+     "mean_extra_gain_pct": 2.456,
+     "ci95_pct": 1.592,
+     "total_duration_ratio": 0.9724,
+     "run_time_ratio": 1.12
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 18.623,
+     "ci95_pct": 3.567,
+     "median_gain_pct": 18.127,
+     "aggregate_gain_pct": 20.456,
+     "aggregate_ci95_pct": [
+      16.707,
+      24.136
+     ],
+     "improved_tied_worse": [
+      79,
+      18,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 4,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 18.394,
+     "ci95_pct": 3.81,
+     "median_gain_pct": 18.395,
+     "aggregate_gain_pct": 20.632,
+     "aggregate_ci95_pct": [
+      16.869,
+      24.389
+     ],
+     "improved_tied_worse": [
+      79,
+      6,
+      15
+     ],
+     "mean_pass_ms": 86.0,
+     "median_pass_ms": 65.1,
+     "max_pass_ms": 381.8,
+     "logical_mean_gain_pct": 20.171
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 21.757,
+     "ci95_pct": 3.792,
+     "median_gain_pct": 22.654,
+     "aggregate_gain_pct": 24.082,
+     "aggregate_ci95_pct": [
+      20.268,
+      27.911
+     ],
+     "improved_tied_worse": [
+      84,
+      11,
+      5
+     ],
+     "mean_pass_ms": 172.6,
+     "median_pass_ms": 116.2,
+     "max_pass_ms": 729.2,
+     "logical_mean_gain_pct": 24.069
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 21.216,
+     "ci95_pct": 3.658,
+     "median_gain_pct": 20.978,
+     "aggregate_gain_pct": 23.512,
+     "aggregate_ci95_pct": [
+      19.795,
+      27.307
+     ],
+     "improved_tied_worse": [
+      85,
+      11,
+      4
+     ],
+     "mean_pass_ms": 95.9,
+     "median_pass_ms": 70.8,
+     "max_pass_ms": 318.0,
+     "logical_mean_gain_pct": 23.167
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      37,
+      59,
+      4
+     ],
+     "mean_extra_gain_pct": 3.363,
+     "ci95_pct": 1.481,
+     "total_duration_ratio": 0.9565,
+     "run_time_ratio": 2.01
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      33,
+      60,
+      7
+     ],
+     "mean_extra_gain_pct": 2.821,
+     "ci95_pct": 1.567,
+     "total_duration_ratio": 0.9637,
+     "run_time_ratio": 1.12
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 21.932,
+     "ci95_pct": 3.734,
+     "median_gain_pct": 22.654,
+     "aggregate_gain_pct": 24.252,
+     "aggregate_ci95_pct": [
+      20.464,
+      28.057
+     ],
+     "improved_tied_worse": [
+      84,
+      12,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 6,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 21.686,
+     "ci95_pct": 3.602,
+     "median_gain_pct": 20.732,
+     "aggregate_gain_pct": 24.234,
+     "aggregate_ci95_pct": [
+      20.316,
+      28.225
+     ],
+     "improved_tied_worse": [
+      87,
+      2,
+      11
+     ],
+     "mean_pass_ms": 150.8,
+     "median_pass_ms": 126.1,
+     "max_pass_ms": 607.5,
+     "logical_mean_gain_pct": 22.054
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 25.949,
+     "ci95_pct": 3.482,
+     "median_gain_pct": 22.133,
+     "aggregate_gain_pct": 28.395,
+     "aggregate_ci95_pct": [
+      24.485,
+      32.36
+     ],
+     "improved_tied_worse": [
+      92,
+      4,
+      4
+     ],
+     "mean_pass_ms": 341.9,
+     "median_pass_ms": 262.6,
+     "max_pass_ms": 1791.8,
+     "logical_mean_gain_pct": 26.478
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 26.33,
+     "ci95_pct": 3.455,
+     "median_gain_pct": 24.673,
+     "aggregate_gain_pct": 28.606,
+     "aggregate_ci95_pct": [
+      25.03,
+      32.295
+     ],
+     "improved_tied_worse": [
+      91,
+      4,
+      5
+     ],
+     "mean_pass_ms": 173.5,
+     "median_pass_ms": 146.7,
+     "max_pass_ms": 1019.2,
+     "logical_mean_gain_pct": 26.754
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      46,
+      45,
+      9
+     ],
+     "mean_extra_gain_pct": 4.263,
+     "ci95_pct": 2.0,
+     "total_duration_ratio": 0.9451,
+     "run_time_ratio": 2.27
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      44,
+      45,
+      11
+     ],
+     "mean_extra_gain_pct": 4.643,
+     "ci95_pct": 2.053,
+     "total_duration_ratio": 0.9423,
+     "run_time_ratio": 1.15
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 26.387,
+     "ci95_pct": 3.503,
+     "median_gain_pct": 24.319,
+     "aggregate_gain_pct": 28.822,
+     "aggregate_ci95_pct": [
+      24.987,
+      32.773
+     ],
+     "improved_tied_worse": [
+      93,
+      3,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 8,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 21.897,
+     "ci95_pct": 3.401,
+     "median_gain_pct": 21.189,
+     "aggregate_gain_pct": 24.316,
+     "aggregate_ci95_pct": [
+      20.737,
+      27.639
+     ],
+     "improved_tied_worse": [
+      89,
+      1,
+      10
+     ],
+     "mean_pass_ms": 244.8,
+     "median_pass_ms": 231.1,
+     "max_pass_ms": 647.2,
+     "logical_mean_gain_pct": 22.902
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 26.994,
+     "ci95_pct": 3.187,
+     "median_gain_pct": 25.839,
+     "aggregate_gain_pct": 28.987,
+     "aggregate_ci95_pct": [
+      25.809,
+      32.042
+     ],
+     "improved_tied_worse": [
+      95,
+      3,
+      2
+     ],
+     "mean_pass_ms": 521.6,
+     "median_pass_ms": 479.6,
+     "max_pass_ms": 2296.4,
+     "logical_mean_gain_pct": 27.834
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 25.661,
+     "ci95_pct": 3.309,
+     "median_gain_pct": 23.86,
+     "aggregate_gain_pct": 27.747,
+     "aggregate_ci95_pct": [
+      24.526,
+      30.997
+     ],
+     "improved_tied_worse": [
+      93,
+      2,
+      5
+     ],
+     "mean_pass_ms": 262.2,
+     "median_pass_ms": 246.7,
+     "max_pass_ms": 973.0,
+     "logical_mean_gain_pct": 27.562
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      54,
+      30,
+      16
+     ],
+     "mean_extra_gain_pct": 5.097,
+     "ci95_pct": 2.13,
+     "total_duration_ratio": 0.9383,
+     "run_time_ratio": 2.13
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      52,
+      26,
+      22
+     ],
+     "mean_extra_gain_pct": 3.764,
+     "ci95_pct": 2.176,
+     "total_duration_ratio": 0.9547,
+     "run_time_ratio": 1.07
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 27.864,
+     "ci95_pct": 3.184,
+     "median_gain_pct": 26.401,
+     "aggregate_gain_pct": 29.996,
+     "aggregate_ci95_pct": [
+      26.851,
+      33.026
+     ],
+     "improved_tied_worse": [
+      95,
+      3,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 12,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 23.269,
+     "ci95_pct": 3.463,
+     "median_gain_pct": 23.126,
+     "aggregate_gain_pct": 25.766,
+     "aggregate_ci95_pct": [
+      21.919,
+      29.324
+     ],
+     "improved_tied_worse": [
+      91,
+      0,
+      9
+     ],
+     "mean_pass_ms": 334.9,
+     "median_pass_ms": 302.6,
+     "max_pass_ms": 933.5,
+     "logical_mean_gain_pct": 25.104
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 27.429,
+     "ci95_pct": 3.228,
+     "median_gain_pct": 26.71,
+     "aggregate_gain_pct": 29.896,
+     "aggregate_ci95_pct": [
+      26.381,
+      33.12
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ],
+     "mean_pass_ms": 681.9,
+     "median_pass_ms": 609.4,
+     "max_pass_ms": 2621.1,
+     "logical_mean_gain_pct": 30.331
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 27.035,
+     "ci95_pct": 3.096,
+     "median_gain_pct": 25.341,
+     "aggregate_gain_pct": 29.4,
+     "aggregate_ci95_pct": [
+      26.058,
+      32.497
+     ],
+     "improved_tied_worse": [
+      98,
+      0,
+      2
+     ],
+     "mean_pass_ms": 350.2,
+     "median_pass_ms": 331.0,
+     "max_pass_ms": 1073.2,
+     "logical_mean_gain_pct": 29.612
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      61,
+      16,
+      23
+     ],
+     "mean_extra_gain_pct": 4.16,
+     "ci95_pct": 1.908,
+     "total_duration_ratio": 0.9444,
+     "run_time_ratio": 2.04
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      60,
+      17,
+      23
+     ],
+     "mean_extra_gain_pct": 3.766,
+     "ci95_pct": 1.893,
+     "total_duration_ratio": 0.951,
+     "run_time_ratio": 1.05
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 29.055,
+     "ci95_pct": 3.196,
+     "median_gain_pct": 28.256,
+     "aggregate_gain_pct": 31.574,
+     "aggregate_ci95_pct": [
+      27.912,
+      34.782
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 16,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 23.85,
+     "ci95_pct": 3.691,
+     "median_gain_pct": 21.574,
+     "aggregate_gain_pct": 25.995,
+     "aggregate_ci95_pct": [
+      22.389,
+      29.601
+     ],
+     "improved_tied_worse": [
+      92,
+      0,
+      8
+     ],
+     "mean_pass_ms": 781.9,
+     "median_pass_ms": 678.2,
+     "max_pass_ms": 2551.9,
+     "logical_mean_gain_pct": 27.306
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 26.679,
+     "ci95_pct": 3.739,
+     "median_gain_pct": 27.478,
+     "aggregate_gain_pct": 29.085,
+     "aggregate_ci95_pct": [
+      25.331,
+      32.513
+     ],
+     "improved_tied_worse": [
+      92,
+      0,
+      8
+     ],
+     "mean_pass_ms": 1692.4,
+     "median_pass_ms": 1417.6,
+     "max_pass_ms": 7523.7,
+     "logical_mean_gain_pct": 30.933
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 26.953,
+     "ci95_pct": 3.571,
+     "median_gain_pct": 28.755,
+     "aggregate_gain_pct": 29.202,
+     "aggregate_ci95_pct": [
+      25.741,
+      32.46
+     ],
+     "improved_tied_worse": [
+      93,
+      0,
+      7
+     ],
+     "mean_pass_ms": 793.3,
+     "median_pass_ms": 669.3,
+     "max_pass_ms": 2119.4,
+     "logical_mean_gain_pct": 30.133
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      57,
+      8,
+      35
+     ],
+     "mean_extra_gain_pct": 2.829,
+     "ci95_pct": 1.806,
+     "total_duration_ratio": 0.9582,
+     "run_time_ratio": 2.16
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      58,
+      5,
+      37
+     ],
+     "mean_extra_gain_pct": 3.103,
+     "ci95_pct": 1.56,
+     "total_duration_ratio": 0.9567,
+     "run_time_ratio": 1.01
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 28.571,
+     "ci95_pct": 3.572,
+     "median_gain_pct": 30.075,
+     "aggregate_gain_pct": 30.884,
+     "aggregate_ci95_pct": [
+      27.352,
+      34.144
+     ],
+     "improved_tied_worse": [
+      94,
+      0,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 24,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 25.264,
+     "ci95_pct": 3.103,
+     "median_gain_pct": 26.978,
+     "aggregate_gain_pct": 26.513,
+     "aggregate_ci95_pct": [
+      23.504,
+      29.42
+     ],
+     "improved_tied_worse": [
+      94,
+      0,
+      6
+     ],
+     "mean_pass_ms": 1211.9,
+     "median_pass_ms": 1133.3,
+     "max_pass_ms": 3160.8,
+     "logical_mean_gain_pct": 28.036
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 30.466,
+     "ci95_pct": 2.6,
+     "median_gain_pct": 30.276,
+     "aggregate_gain_pct": 31.473,
+     "aggregate_ci95_pct": [
+      28.796,
+      33.974
+     ],
+     "improved_tied_worse": [
+      97,
+      0,
+      3
+     ],
+     "mean_pass_ms": 2294.5,
+     "median_pass_ms": 1983.9,
+     "max_pass_ms": 5997.3,
+     "logical_mean_gain_pct": 33.584
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 30.192,
+     "ci95_pct": 2.601,
+     "median_gain_pct": 30.831,
+     "aggregate_gain_pct": 31.292,
+     "aggregate_ci95_pct": [
+      28.714,
+      33.738
+     ],
+     "improved_tied_worse": [
+      98,
+      0,
+      2
+     ],
+     "mean_pass_ms": 1161.1,
+     "median_pass_ms": 1016.3,
+     "max_pass_ms": 3002.1,
+     "logical_mean_gain_pct": 32.642
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      66,
+      5,
+      29
+     ],
+     "mean_extra_gain_pct": 5.202,
+     "ci95_pct": 1.876,
+     "total_duration_ratio": 0.9325,
+     "run_time_ratio": 1.89
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      67,
+      3,
+      30
+     ],
+     "mean_extra_gain_pct": 4.928,
+     "ci95_pct": 1.901,
+     "total_duration_ratio": 0.935,
+     "run_time_ratio": 0.96
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 31.725,
+     "ci95_pct": 2.634,
+     "median_gain_pct": 31.391,
+     "aggregate_gain_pct": 32.715,
+     "aggregate_ci95_pct": [
+      30.024,
+      35.264
+     ],
+     "improved_tied_worse": [
+      98,
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 32,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 25.415,
+     "ci95_pct": 2.621,
+     "median_gain_pct": 25.709,
+     "aggregate_gain_pct": 26.197,
+     "aggregate_ci95_pct": [
+      23.481,
+      28.665
+     ],
+     "improved_tied_worse": [
+      96,
+      0,
+      4
+     ],
+     "mean_pass_ms": 2015.0,
+     "median_pass_ms": 1969.0,
+     "max_pass_ms": 3290.4,
+     "logical_mean_gain_pct": 29.772
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 29.389,
+     "ci95_pct": 2.656,
+     "median_gain_pct": 29.923,
+     "aggregate_gain_pct": 30.23,
+     "aggregate_ci95_pct": [
+      27.522,
+      32.843
+     ],
+     "improved_tied_worse": [
+      99,
+      0,
+      1
+     ],
+     "mean_pass_ms": 3646.7,
+     "median_pass_ms": 3404.8,
+     "max_pass_ms": 7513.1,
+     "logical_mean_gain_pct": 34.165
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 28.712,
+     "ci95_pct": 2.714,
+     "median_gain_pct": 29.384,
+     "aggregate_gain_pct": 29.55,
+     "aggregate_ci95_pct": [
+      26.854,
+      32.15
+     ],
+     "improved_tied_worse": [
+      99,
+      0,
+      1
+     ],
+     "mean_pass_ms": 1806.5,
+     "median_pass_ms": 1751.2,
+     "max_pass_ms": 3370.9,
+     "logical_mean_gain_pct": 33.628
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      73,
+      1,
+      26
+     ],
+     "mean_extra_gain_pct": 3.974,
+     "ci95_pct": 1.657,
+     "total_duration_ratio": 0.9454,
+     "run_time_ratio": 1.81
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      71,
+      1,
+      28
+     ],
+     "mean_extra_gain_pct": 3.297,
+     "ci95_pct": 1.479,
+     "total_duration_ratio": 0.9546,
+     "run_time_ratio": 0.9
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 31.112,
+     "ci95_pct": 2.511,
+     "median_gain_pct": 32.53,
+     "aggregate_gain_pct": 31.896,
+     "aggregate_ci95_pct": [
+      29.312,
+      34.366
+     ],
+     "improved_tied_worse": [
+      99,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 48,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 26.69,
+     "ci95_pct": 2.133,
+     "median_gain_pct": 26.356,
+     "aggregate_gain_pct": 27.391,
+     "aggregate_ci95_pct": [
+      25.23,
+      29.721
+     ],
+     "improved_tied_worse": [
+      99,
+      0,
+      1
+     ],
+     "mean_pass_ms": 2992.5,
+     "median_pass_ms": 2925.2,
+     "max_pass_ms": 5547.5,
+     "logical_mean_gain_pct": 31.211
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 29.322,
+     "ci95_pct": 2.12,
+     "median_gain_pct": 29.705,
+     "aggregate_gain_pct": 30.094,
+     "aggregate_ci95_pct": [
+      28.005,
+      32.317
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ],
+     "mean_pass_ms": 5458.3,
+     "median_pass_ms": 5056.9,
+     "max_pass_ms": 14359.5,
+     "logical_mean_gain_pct": 35.118
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 29.276,
+     "ci95_pct": 1.994,
+     "median_gain_pct": 27.648,
+     "aggregate_gain_pct": 29.819,
+     "aggregate_ci95_pct": [
+      27.787,
+      31.858
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ],
+     "mean_pass_ms": 2632.2,
+     "median_pass_ms": 2698.3,
+     "max_pass_ms": 5573.1,
+     "logical_mean_gain_pct": 34.501
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      59,
+      0,
+      41
+     ],
+     "mean_extra_gain_pct": 2.632,
+     "ci95_pct": 1.646,
+     "total_duration_ratio": 0.9628,
+     "run_time_ratio": 1.82
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      60,
+      0,
+      40
+     ],
+     "mean_extra_gain_pct": 2.586,
+     "ci95_pct": 1.734,
+     "total_duration_ratio": 0.9666,
+     "run_time_ratio": 0.88
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 31.406,
+     "ci95_pct": 1.95,
+     "median_gain_pct": 30.52,
+     "aggregate_gain_pct": 32.094,
+     "aggregate_ci95_pct": [
+      30.114,
+      34.185
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 64,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 23.92,
+     "ci95_pct": 2.276,
+     "median_gain_pct": 25.128,
+     "aggregate_gain_pct": 24.805,
+     "aggregate_ci95_pct": [
+      22.584,
+      27.012
+     ],
+     "improved_tied_worse": [
+      97,
+      0,
+      3
+     ],
+     "mean_pass_ms": 4408.9,
+     "median_pass_ms": 4286.0,
+     "max_pass_ms": 7878.3,
+     "logical_mean_gain_pct": 29.319
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 27.645,
+     "ci95_pct": 2.114,
+     "median_gain_pct": 28.29,
+     "aggregate_gain_pct": 28.528,
+     "aggregate_ci95_pct": [
+      26.422,
+      30.543
+     ],
+     "improved_tied_worse": [
+      98,
+      0,
+      2
+     ],
+     "mean_pass_ms": 7901.6,
+     "median_pass_ms": 7784.9,
+     "max_pass_ms": 13534.2,
+     "logical_mean_gain_pct": 33.772
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 27.718,
+     "ci95_pct": 2.265,
+     "median_gain_pct": 29.358,
+     "aggregate_gain_pct": 28.553,
+     "aggregate_ci95_pct": [
+      26.4,
+      30.805
+     ],
+     "improved_tied_worse": [
+      98,
+      0,
+      2
+     ],
+     "mean_pass_ms": 3895.6,
+     "median_pass_ms": 3838.5,
+     "max_pass_ms": 7537.3,
+     "logical_mean_gain_pct": 32.877
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      67,
+      0,
+      33
+     ],
+     "mean_extra_gain_pct": 3.724,
+     "ci95_pct": 1.627,
+     "total_duration_ratio": 0.9505,
+     "run_time_ratio": 1.79
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      75,
+      0,
+      25
+     ],
+     "mean_extra_gain_pct": 3.798,
+     "ci95_pct": 1.801,
+     "total_duration_ratio": 0.9502,
+     "run_time_ratio": 0.88
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 29.307,
+     "ci95_pct": 1.965,
+     "median_gain_pct": 29.694,
+     "aggregate_gain_pct": 30.144,
+     "aggregate_ci95_pct": [
+      28.174,
+      32.046
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 96,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 25.376,
+     "ci95_pct": 2.039,
+     "median_gain_pct": 26.225,
+     "aggregate_gain_pct": 25.804,
+     "aggregate_ci95_pct": [
+      23.762,
+      27.75
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ],
+     "mean_pass_ms": 6060.9,
+     "median_pass_ms": 5494.0,
+     "max_pass_ms": 14618.3,
+     "logical_mean_gain_pct": 29.145
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 27.835,
+     "ci95_pct": 1.735,
+     "median_gain_pct": 29.17,
+     "aggregate_gain_pct": 28.295,
+     "aggregate_ci95_pct": [
+      26.551,
+      29.891
+     ],
+     "improved_tied_worse": [
+      99,
+      0,
+      1
+     ],
+     "mean_pass_ms": 11585.3,
+     "median_pass_ms": 10383.5,
+     "max_pass_ms": 26690.9,
+     "logical_mean_gain_pct": 33.767
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 28.143,
+     "ci95_pct": 1.697,
+     "median_gain_pct": 28.434,
+     "aggregate_gain_pct": 28.374,
+     "aggregate_ci95_pct": [
+      26.751,
+      30.084
+     ],
+     "improved_tied_worse": [
+      99,
+      0,
+      1
+     ],
+     "mean_pass_ms": 5282.5,
+     "median_pass_ms": 4566.9,
+     "max_pass_ms": 14004.1,
+     "logical_mean_gain_pct": 33.224
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      63,
+      0,
+      37
+     ],
+     "mean_extra_gain_pct": 2.459,
+     "ci95_pct": 1.575,
+     "total_duration_ratio": 0.9664,
+     "run_time_ratio": 1.91
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      66,
+      0,
+      34
+     ],
+     "mean_extra_gain_pct": 2.767,
+     "ci95_pct": 1.732,
+     "total_duration_ratio": 0.9654,
+     "run_time_ratio": 0.87
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 29.843,
+     "ci95_pct": 1.689,
+     "median_gain_pct": 30.167,
+     "aggregate_gain_pct": 30.273,
+     "aggregate_ci95_pct": [
+      28.619,
+      31.889
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 128,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 23.726,
+     "ci95_pct": 1.758,
+     "median_gain_pct": 23.567,
+     "aggregate_gain_pct": 24.011,
+     "aggregate_ci95_pct": [
+      22.355,
+      25.697
+     ],
+     "improved_tied_worse": [
+      99,
+      0,
+      1
+     ],
+     "mean_pass_ms": 7719.6,
+     "median_pass_ms": 7477.3,
+     "max_pass_ms": 15196.6,
+     "logical_mean_gain_pct": 28.905
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 26.471,
+     "ci95_pct": 1.592,
+     "median_gain_pct": 27.078,
+     "aggregate_gain_pct": 26.701,
+     "aggregate_ci95_pct": [
+      25.081,
+      28.217
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ],
+     "mean_pass_ms": 15206.7,
+     "median_pass_ms": 14567.4,
+     "max_pass_ms": 31002.4,
+     "logical_mean_gain_pct": 33.492
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 26.085,
+     "ci95_pct": 1.57,
+     "median_gain_pct": 26.737,
+     "aggregate_gain_pct": 26.361,
+     "aggregate_ci95_pct": [
+      24.816,
+      27.911
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ],
+     "mean_pass_ms": 6364.1,
+     "median_pass_ms": 6291.0,
+     "max_pass_ms": 10044.1,
+     "logical_mean_gain_pct": 32.746
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      62,
+      0,
+      38
+     ],
+     "mean_extra_gain_pct": 2.745,
+     "ci95_pct": 1.436,
+     "total_duration_ratio": 0.9646,
+     "run_time_ratio": 1.97
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      57,
+      0,
+      43
+     ],
+     "mean_extra_gain_pct": 2.359,
+     "ci95_pct": 1.579,
+     "total_duration_ratio": 0.9691,
+     "run_time_ratio": 0.82
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 28.038,
+     "ci95_pct": 1.562,
+     "median_gain_pct": 28.22,
+     "aggregate_gain_pct": 28.259,
+     "aggregate_ci95_pct": [
+      26.732,
+      29.834
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "qubits": 156,
+   "circuits": 100,
+   "pipelines": {
+    "greedy5": {
+     "n": 100,
+     "mean_gain_pct": 23.145,
+     "ci95_pct": 1.638,
+     "median_gain_pct": 24.482,
+     "aggregate_gain_pct": 23.411,
+     "aggregate_ci95_pct": [
+      21.839,
+      24.853
+     ],
+     "improved_tied_worse": [
+      99,
+      0,
+      1
+     ],
+     "mean_pass_ms": 12050.6,
+     "median_pass_ms": 12909.8,
+     "max_pass_ms": 20479.3,
+     "logical_mean_gain_pct": 28.815
+    },
+    "search": {
+     "n": 100,
+     "mean_gain_pct": 24.359,
+     "ci95_pct": 1.625,
+     "median_gain_pct": 25.344,
+     "aggregate_gain_pct": 24.684,
+     "aggregate_ci95_pct": [
+      23.131,
+      26.236
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ],
+     "mean_pass_ms": 24215.4,
+     "median_pass_ms": 24386.7,
+     "max_pass_ms": 41752.1,
+     "logical_mean_gain_pct": 32.637
+    },
+    "search_no_beam": {
+     "n": 100,
+     "mean_gain_pct": 23.87,
+     "ci95_pct": 1.652,
+     "median_gain_pct": 24.247,
+     "aggregate_gain_pct": 24.159,
+     "aggregate_ci95_pct": [
+      22.562,
+      25.685
+     ],
+     "improved_tied_worse": [
+      99,
+      0,
+      1
+     ],
+     "mean_pass_ms": 10654.7,
+     "median_pass_ms": 11061.7,
+     "max_pass_ms": 16205.7,
+     "logical_mean_gain_pct": 32.173
+    }
+   },
+   "comparisons": {
+    "search vs greedy5": {
+     "shorter_same_longer": [
+      56,
+      0,
+      44
+     ],
+     "mean_extra_gain_pct": 1.214,
+     "ci95_pct": 1.481,
+     "total_duration_ratio": 0.9834,
+     "run_time_ratio": 2.01
+    },
+    "search_no_beam vs greedy5": {
+     "shorter_same_longer": [
+      58,
+      0,
+      42
+     ],
+     "mean_extra_gain_pct": 0.725,
+     "ci95_pct": 1.435,
+     "total_duration_ratio": 0.9902,
+     "run_time_ratio": 0.88
+    },
+    "best of greedy5 and search on the device": {
+     "n": 100,
+     "mean_gain_pct": 26.831,
+     "ci95_pct": 1.43,
+     "median_gain_pct": 27.805,
+     "aggregate_gain_pct": 27.142,
+     "aggregate_ci95_pct": [
+      25.769,
+      28.458
+     ],
+     "improved_tied_worse": [
+      100,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "seconds_this_run": 1926.3
+}

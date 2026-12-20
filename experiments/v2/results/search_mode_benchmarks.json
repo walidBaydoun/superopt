@@ -1,0 +1,125 @@
+{
+ "benchmarks": 100,
+ "table": "complete 4-qubit Clifford+T ECC-K table + every minimal 5-operation rule",
+ "metric": "modeled Kingston duration of the mapped circuit (hardware.to_device, best of transpiler seeds 0-2), reduction vs the matched O3 circuit; run time of the rule pass alone",
+ "checks": "every rewrite window re-proved exactly, every record replayed by certify.py, every mapped output's distribution equal to the ideal one",
+ "all_certified": true,
+ "all_outputs_match": true,
+ "greedy5_reproduces_five_ops_run": "100 / 100",
+ "pipelines": {
+  "greedy5": {
+   "n": 100,
+   "mean_gain_pct": 15.146,
+   "ci95_pct": 5.096,
+   "median_gain_pct": 11.972,
+   "aggregate_gain_pct": 19.375,
+   "aggregate_ci95_pct": [
+    15.318,
+    23.288
+   ],
+   "improved_tied_worse": [
+    85,
+    10,
+    5
+   ],
+   "mean_pass_ms": 207.7,
+   "median_pass_ms": 137.1,
+   "max_pass_ms": 768.0,
+   "logical_mean_gain_pct": 20.08
+  },
+  "search": {
+   "n": 100,
+   "mean_gain_pct": 19.961,
+   "ci95_pct": 3.576,
+   "median_gain_pct": 20.055,
+   "aggregate_gain_pct": 23.465,
+   "aggregate_ci95_pct": [
+    19.957,
+    26.98
+   ],
+   "improved_tied_worse": [
+    88,
+    12,
+    0
+   ],
+   "mean_pass_ms": 536.3,
+   "median_pass_ms": 191.8,
+   "max_pass_ms": 3358.6,
+   "logical_mean_gain_pct": 25.265
+  },
+  "search_no_beam": {
+   "n": 100,
+   "mean_gain_pct": 19.457,
+   "ci95_pct": 3.609,
+   "median_gain_pct": 19.555,
+   "aggregate_gain_pct": 22.637,
+   "aggregate_ci95_pct": [
+    19.141,
+    26.19
+   ],
+   "improved_tied_worse": [
+    86,
+    13,
+    1
+   ],
+   "mean_pass_ms": 264.1,
+   "median_pass_ms": 132.7,
+   "max_pass_ms": 1656.8,
+   "logical_mean_gain_pct": 24.996
+  }
+ },
+ "comparisons": {
+  "search vs greedy5": {
+   "shorter_same_longer": [
+    33,
+    56,
+    11
+   ],
+   "mean_extra_gain_pct": 4.816,
+   "ci95_pct": 3.312,
+   "total_duration_ratio": 0.9493,
+   "run_time_ratio": 2.58
+  },
+  "search_no_beam vs greedy5": {
+   "shorter_same_longer": [
+    28,
+    58,
+    14
+   ],
+   "mean_extra_gain_pct": 4.311,
+   "ci95_pct": 3.197,
+   "total_duration_ratio": 0.9595,
+   "run_time_ratio": 1.27
+  },
+  "best of greedy5 and search on the device": {
+   "n": 100,
+   "mean_gain_pct": 20.805,
+   "ci95_pct": 3.73,
+   "median_gain_pct": 20.606,
+   "aggregate_gain_pct": 24.278,
+   "aggregate_ci95_pct": [
+    20.66,
+    27.845
+   ],
+   "improved_tied_worse": [
+    90,
+    10,
+    0
+   ]
+  }
+ },
+ "longer_than_o3": {
+  "greedy5": [
+   "dynamic_ghz_3",
+   "dynamic_ghz_4",
+   "dynamic_ghz_5",
+   "dynamic_ghz_6",
+   "random_n6_d24_s100"
+  ],
+  "search": [],
+  "search_no_beam": [
+   "random_n7_d48_s106"
+  ]
+ },
+ "seconds": 41.3
+}
