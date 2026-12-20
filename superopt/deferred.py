@@ -10,7 +10,9 @@ into a circuit of gates only, on more qubits:
   multi-controlled X gates, one for each assignment of the bits e reads that makes e true;
 * `reset q` gives q a fresh |0> qubit; the old one keeps its state, discarded;
 * `if_else(cond)` applies each gate of the branch taken, for each assignment of the bits
-  cond reads, controlled on those bits' qubits being in that assignment.
+  cond reads, controlled on those bits' qubits being in that assignment; a condition on
+  more than 3 bits is first computed onto a fresh |0> qubit (CX for XOR, Toffoli for
+  AND, ...), which then controls the branches (a classical copy, discarded at the end).
 
 A bit's qubit is only ever a control after it is written, so it behaves as a classical
 bit: tracing it out, or reading it in the computational basis, gives the measurement's
@@ -26,8 +28,11 @@ the end puts each final qubit in its place.
 from itertools import product
 
 from qiskit.circuit import Clbit, ClassicalRegister, IfElseOp, QuantumCircuit
-from qiskit.circuit.classical import expr
+from qiskit.circuit.classical import expr, types
 from qiskit.circuit.library import MCXGate, SdgGate, XGate
+
+
+ENUM_MAX = 3      # conditions on more bits are computed onto a fresh qubit (_compute)
 
 
 class Unsupported(ValueError):
@@ -69,7 +74,7 @@ def _value(circuit, e, val):
         return e.value
     if isinstance(e, expr.Cast):
         x = _value(circuit, e.operand, val)
-        return bool(x) if e.type.kind is expr.types.Bool else int(x)
+        return bool(x) if e.type.kind is types.Bool else int(x)
     if isinstance(e, expr.Unary):
         x = _value(circuit, e.operand, val)
         if e.op is expr.Unary.Op.LOGIC_NOT:
@@ -135,12 +140,83 @@ class _Lowering:
         state = "".join(str(v) for _, v in reversed(controls))    # Qiskit: little-endian
         self.ops.append((op.control(len(controls), ctrl_state=state, annotated=False), ctrl_wires + wires))
 
+    def _compute(self, circuit, e, cmap):
+        """A fresh qubit holding the value of a Boolean condition (linear in its size).
+
+        Used for conditions on more than ENUM_MAX bits, where one controlled copy of the
+        body per assignment would be exponential (e.g. parity corrections in dynamic GHZ).
+        """
+        w = self.fresh()
+        self._xor_into(circuit, e, cmap, w)
+        return w
+
+    def _lit(self, circuit, e, cmap):
+        """(qubit, polarity) whose value equals e when polarity is 1, its negation when 0."""
+        if isinstance(e, expr.Var) and isinstance(e.var, Clbit):
+            return self.c[cmap[circuit.find_bit(e.var).index]], 1
+        if isinstance(e, tuple) and isinstance(e[0], Clbit):
+            return self.c[cmap[circuit.find_bit(e[0]).index]], int(bool(e[1]))
+        if isinstance(e, expr.Unary) and e.op in (expr.Unary.Op.LOGIC_NOT, expr.Unary.Op.BIT_NOT) \
+                and e.type.kind is types.Bool:
+            w, pol = self._lit(circuit, e.operand, cmap)
+            return w, 1 - pol
+        return self._compute(circuit, e, cmap), 1
+
+    def _xor_into(self, circuit, e, cmap, w):
+        """XOR the value of e into qubit w (gates only on w, controlled by bit qubits)."""
+        O = expr.Binary.Op
+
+        def bit(b):
+            return self.c[cmap[circuit.find_bit(b).index]]
+
+        if isinstance(e, tuple):
+            target, want = e
+            bits = [target] if isinstance(target, Clbit) else list(target)
+            self.ops.append((MCXGate(len(bits), ctrl_state=int(want)), [bit(b) for b in bits] + [w]))
+        elif isinstance(e, expr.Var) and isinstance(e.var, Clbit):
+            self.ops.append((MCXGate(1), [bit(e.var), w]))
+        elif isinstance(e, expr.Value):
+            if e.value:
+                self.ops.append((XGate(), [w]))
+        elif isinstance(e, expr.Unary) and e.op in (expr.Unary.Op.LOGIC_NOT, expr.Unary.Op.BIT_NOT) \
+                and e.type.kind is types.Bool:
+            self._xor_into(circuit, e.operand, cmap, w)
+            self.ops.append((XGate(), [w]))
+        elif isinstance(e, expr.Binary) and e.type.kind is types.Bool and isinstance(e.left, expr.Var) \
+                and isinstance(e.left.var, ClassicalRegister) and isinstance(e.right, expr.Value) \
+                and e.op in (O.EQUAL, O.NOT_EQUAL):
+            bits = list(e.left.var)
+            self.ops.append((MCXGate(len(bits), ctrl_state=int(e.right.value)), [bit(b) for b in bits] + [w]))
+            if e.op is O.NOT_EQUAL:
+                self.ops.append((XGate(), [w]))
+        elif isinstance(e, expr.Binary) and e.left.type.kind is types.Bool \
+                and e.right.type.kind is types.Bool:
+            if e.op in (O.BIT_XOR, O.NOT_EQUAL, O.EQUAL):
+                self._xor_into(circuit, e.left, cmap, w)
+                self._xor_into(circuit, e.right, cmap, w)
+                if e.op is O.EQUAL:
+                    self.ops.append((XGate(), [w]))
+            elif e.op in (O.BIT_AND, O.LOGIC_AND, O.BIT_OR, O.LOGIC_OR):
+                (x, px), (y, py) = self._lit(circuit, e.left, cmap), self._lit(circuit, e.right, cmap)
+                if e.op in (O.BIT_AND, O.LOGIC_AND):        # w ^= x & y
+                    self.ops.append((MCXGate(2, ctrl_state=px | (py << 1)), [x, y, w]))
+                else:                                       # w ^= not(not x & not y)
+                    self.ops.append((MCXGate(2, ctrl_state=(1 - px) | ((1 - py) << 1)), [x, y, w]))
+                    self.ops.append((XGate(), [w]))
+            else:
+                raise Unsupported(f"binary {e.op}")
+        else:
+            raise Unsupported(f"condition {e!r}")
+
     def _store(self, circuit, op, cmap):
         lv = op.lvalue
         if not (isinstance(lv, expr.Var) and isinstance(lv.var, Clbit)):
             raise Unsupported("store into something other than one bit")
         dst = cmap[circuit.find_bit(lv.var).index]
         reads = _bits_of(circuit, op.rvalue)
+        if len(reads) > ENUM_MAX:
+            self.c[dst] = self._compute(circuit, op.rvalue, cmap)
+            return
         w = self.fresh()
         wires = [self.c[cmap[i]] for i in reads]
         for vals in product((0, 1), repeat=len(reads)):
@@ -152,9 +228,17 @@ class _Lowering:
 
     def _if_else(self, circuit, op, inst, qmap, cmap, controls):
         reads = _bits_of(circuit, op.condition)
-        wires = [self.c[cmap[i]] for i in reads]
         inner_q = [qmap[circuit.find_bit(x).index] for x in inst.qubits]
         inner_c = [cmap[circuit.find_bit(x).index] for x in inst.clbits]
+        if len(reads) > ENUM_MAX:
+            if controls:
+                raise Unsupported("a many-bit condition inside an if body")
+            w = self._compute(circuit, op.condition, cmap)
+            for v, body in ((1, op.blocks[0]), (0, op.blocks[1] if len(op.blocks) > 1 else None)):
+                if body is not None:
+                    self.run(body, dict(enumerate(inner_q)), dict(enumerate(inner_c)), ((w, v),))
+            return
+        wires = [self.c[cmap[i]] for i in reads]
         for vals in product((0, 1), repeat=len(reads)):
             taken = _value(circuit, op.condition, dict(zip(reads, vals)))
             body = op.blocks[0] if taken else (op.blocks[1] if len(op.blocks) > 1 else None)

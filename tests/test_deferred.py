@@ -76,14 +76,13 @@ def _run(circuit, states, qmap, cmap, n):
     return states
 
 
-def lowered_channel(lowered, n, m, rho):
+def lowered_channel(lowered, n, m, rho, U=None):
     """The lowered circuit on rho (x) |0..0>, bit qubits read, other extra qubits traced out."""
     N = lowered.num_qubits
-    U = Operator(lowered).data
-    anc = np.zeros((2 ** (N - n), 2 ** (N - n)))
-    anc[0, 0] = 1
-    big = np.kron(anc, rho)                # qubit 0 is the least significant index
-    out = U @ big @ U.conj().T
+    if U is None:
+        U = Operator(lowered).data
+    V = U[:, :2 ** n]                      # extra qubits (the high ones) start in |0>
+    out = V @ rho @ V.conj().T
     T = out.reshape([2] * (2 * N))         # axes: out bits N-1..0, then in bits N-1..0
     res = {}
     g = N - n - m
@@ -100,11 +99,12 @@ def lowered_channel(lowered, n, m, rho):
 
 def same_channel(circuit, lowered, n, m):
     """Equal on every input |i><j| (a basis of the data operators), within 1e-9."""
+    U = Operator(lowered).data
     for i in range(2 ** n):
         for j in range(2 ** n):
             rho = np.zeros((2 ** n, 2 ** n), dtype=complex)
             rho[i, j] = 1
-            a, b = channel(circuit, rho), lowered_channel(lowered, n, m, rho)
+            a, b = channel(circuit, rho), lowered_channel(lowered, n, m, rho, U)
             for key in set(a) | set(b):
                 x = a.get(key, 0)
                 y = b.get(key, 0)
@@ -284,3 +284,34 @@ def test_qcec_channel_mode_agrees_with_dense_channels(seed):
     assert qcec_lowered(a, b, mode="channel") == ("equivalent" if truth else "not_equivalent")
     if qcec_lowered(a, b, mode="exact") == "equivalent":
         assert truth
+
+
+@pytest.mark.parametrize("kind", ["xor", "and_or", "register", "not_xor", "store_xor"])
+def test_many_bit_conditions_are_the_same_channel(kind):
+    """Conditions on more than 3 bits take the linear-size path, and stay exact."""
+    from qiskit.circuit import ClassicalRegister, QuantumRegister
+    q, c = QuantumRegister(2), ClassicalRegister(4)
+    qc = QuantumCircuit(q, c)
+    qc.h(0)
+    qc.measure(0, 0)
+    qc.h(1)
+    qc.measure(1, 1)
+    qc.h(0)
+    qc.measure(0, 3)          # bit 2 stays 0
+    b = qc.clbits
+    xor4 = expr.bit_xor(expr.bit_xor(expr.bit_xor(b[0], b[1]), b[2]), b[3])
+    cond = {"xor": xor4,
+            "and_or": expr.logic_or(expr.logic_and(b[0], b[1]), expr.logic_and(b[2], expr.logic_not(b[3]))),
+            "register": expr.equal(c, 9),
+            "not_xor": expr.logic_not(xor4)}.get(kind)
+    if kind == "store_xor":
+        qc.store(b[0], xor4)
+        with qc.if_test((b[0], 1)):
+            qc.s(1)
+    else:
+        with qc.if_test(cond) as else_:
+            qc.x(1)
+        with else_:
+            qc.h(1)
+    low, n, m = lower(qc)
+    assert same_channel(qc, low, n, m)

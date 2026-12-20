@@ -474,6 +474,7 @@ share no code. 255 distinct outputs differ from their input:
 | modular random-probe check (modcheck.py) | all quantum inputs, classical register at 0 | 253 / 255 |
 | same, on the input the circuits run on, \|0…0⟩ | the 2 eleven-qubit outputs (too many branches for all inputs) | 2 / 2 |
 | MQT QCEC 3.12 (dynamic-circuit transformation) | all inputs | 8 / 255 |
+| MQT QCEC 3.12 on deferred-measurement forms (`qcec_check.py`, below) | all inputs | 203 / 314 |
 
 QCEC raised errors on the other 247: it needs each measured qubit to map to one bit and
 rejects bit copies (`store`) and classical expressions in conditions, which most of these
@@ -482,6 +483,52 @@ second opinion where QCEC does not decide; they were not run, because the path-s
 checker handles unitary circuits only and needs a Haskell toolchain that is not
 installed here; the modular check takes that role. In addition, rerun_100.py checks
 every mapped output's distribution against the ideal one (atol 1e-9).
+
+**MQT QCEC as an outside check** (`qcec_check.py`). QCEC's own transformation rejects
+these circuits, so each one is first rewritten into gates only (`superopt/deferred.py`):
+every bit becomes a qubit holding its value, a measurement is a CX onto a fresh qubit, a
+reset gives the qubit a fresh |0⟩ one, and an if is the branch's gates controlled on the
+bits it reads (a condition on more than 3 bits, such as a 31-bit parity, is first
+computed onto a fresh qubit). `tests/test_deferred.py` proves, by dense computation over a
+basis of inputs, that the lowered circuit with its discarded qubits traced out is the
+same channel as the original, on 40 random circuits and 5 many-bit conditions.
+
+Two lowered circuits can be different unitaries even when the dynamic circuits are the
+same channel, because they discard different things (a rewrite that removes a reset or
+a measurement whose bit is overwritten). So QCEC is asked a question that is equivalent
+to channel equality: 4 extra input qubits per data qubit choose its input among |0⟩,
+|1⟩, |+⟩, |−⟩, |+i⟩, |−i⟩ and its readout among Z, X and Y (`deferred.tomography_form`),
+the discarded qubits are marked as garbage, and QCEC's partial equivalence checks that
+the output probabilities agree for every computational-basis input. The inputs span all
+operators on the data qubits and Z, X, Y readouts of every qubit determine each output
+state, so this holds exactly when the two circuits are the same channel; a
+`not_equivalent` verdict would be a counterexample. Two QCEC requirements matter: the
+ancillary and garbage qubits must be the last qubits (otherwise its partial equivalence
+gives wrong answers), and QCEC's time limit is cooperative, so each check runs in its own
+process that is killed at the limit. On 30 random pairs (12 of them unequal channels) and
+6 hand-made ones (a Z hidden behind a measurement, a reset replaced by a conditional X,
+a bit measured twice), QCEC's verdict equals a dense computation of both channels.
+QCEC's exact unitary check of the lowered circuits, run first, proves the pair when it
+succeeds (it implies channel equality).
+
+Every distinct rewritten output is checked: 1 min per check, then 5 min for the
+benchmark outputs that ran out of time. As a control, every output QCEC proves equal is
+also checked with one extra X on a data qubit at the end, which QCEC must report unequal.
+
+| outputs | distinct changed | proved equal | not decided in time | unequal | control caught |
+|---|---:|---:|---:|---:|---:|
+| 100 benchmarks, 15 pipelines | 314 | 203 | 111 | 0 | 203 / 203 |
+| random circuits, 5 per size, 2–156 qubits, 3 pipelines | 181 | 32 | 149 | 0 | 32 / 32 |
+| large circuits (Section 7) + 5-op table, 11 pipelines | 199 | 21 | 178 | 0 | 21 / 21 |
+
+What QCEC decides depends on the number of data qubits, not on depth. Every benchmark
+output up to 5 qubits is proved (144 of 144), 41 of 51 at 6 qubits, 18 of 119 at 7 to 11;
+every random output at 2 to 4 qubits (25) and 7 of 11 at 6, none from 8 qubits on; all
+20 repetition-code outputs (5 qubits, up to 64 rounds, 395 qubits after lowering), and 1
+other large output. Wider circuits need 4 selector qubits per data qubit and the
+construction checker builds the whole function of both circuits; QCEC runs out of time
+or reports no information. Undecided outputs remain proved by their rewrite certificates
+and, up to 11 qubits, by the modular check above.
 
 ## 11. Limitations
 
@@ -515,6 +562,9 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/matcher_reach.py` | 1 min | `results/matcher_reach.json` |
 | `python experiments/v2/rerun_100.py --workers 3` then `analyze_rerun.py` | 2 min | `results/rerun_100.csv`, `rerun_100_summary.json` |
 | `python experiments/v2/verify_outputs.py --workers 3` | 2 min | `results/verify_outputs.csv`, `verify_outputs_summary.json` |
+| `python experiments/v2/qcec_check.py --part benchmarks --timeout 60`, then `--timeout 300` | 21 min + 67 min | `results/qcec_benchmarks.json`, `.csv.gz` |
+| `python experiments/v2/qcec_check.py --part random --per-size 5 --timeout 60` | 36 min | `results/qcec_random.json`, `.csv.gz` |
+| `python experiments/v2/qcec_check.py --part large --timeout 60` | 40 min | `results/qcec_large.json`, `.csv.gz` |
 | `python experiments/v2/large_circuits.py --device --workers 3` | 6 min | `results/large_circuits.json` |
 | `python experiments/v2/scaling.py --part universe` | 10 min | `results/scaling_universe.json` |
 | `python experiments/v2/scaling.py --part rules4` | 3 min | `results/scaling_rules4.json` |

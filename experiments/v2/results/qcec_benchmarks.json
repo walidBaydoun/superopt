@@ -24,23 +24,24 @@
  "distinct_changed": {
   "outputs": 314,
   "qcec": {
-   "equivalent": 181,
-   "timeout": 133
+   "equivalent": 203,
+   "timeout": 111
   },
   "qcec_exact": {
    "not_equivalent": 267,
    "equivalent": 47
   },
   "decided_by_exact": 47,
-  "qcec_equivalent": 181,
+  "qcec_equivalent": 203,
   "same_structure": 13,
-  "qcec_equivalent_same_structure": 6,
+  "qcec_equivalent_same_structure": 7,
   "control": {
-   "not_equivalent": 314
+   "not_equivalent": 203,
+   "skipped": 111
   },
   "max_lowered_qubits": 49,
   "qcec_seconds_median": 13.577,
-  "qcec_seconds_max": 75.189
+  "qcec_seconds_max": 315.186
  },
  "by_qubits": {
   "2": {
@@ -106,15 +107,14 @@
   "5": {
    "outputs": 81,
    "qcec": {
-    "timeout": 3,
-    "equivalent": 78
+    "equivalent": 81
    },
    "qcec_exact": {
     "not_equivalent": 69,
     "equivalent": 12
    },
    "decided_by_exact": 12,
-   "qcec_equivalent": 78,
+   "qcec_equivalent": 81,
    "same_structure": 4,
    "qcec_equivalent_same_structure": 4,
    "control": {
@@ -122,28 +122,29 @@
    },
    "max_lowered_qubits": 47,
    "qcec_seconds_median": 6.694,
-   "qcec_seconds_max": 75.022
+   "qcec_seconds_max": 255.929
   },
   "6": {
    "outputs": 51,
    "qcec": {
-    "equivalent": 22,
-    "timeout": 29
+    "equivalent": 41,
+    "timeout": 10
    },
    "qcec_exact": {
     "equivalent": 6,
     "not_equivalent": 45
    },
    "decided_by_exact": 6,
-   "qcec_equivalent": 22,
+   "qcec_equivalent": 41,
    "same_structure": 3,
-   "qcec_equivalent_same_structure": 2,
+   "qcec_equivalent_same_structure": 3,
    "control": {
-    "not_equivalent": 51
+    "not_equivalent": 41,
+    "skipped": 10
    },
    "max_lowered_qubits": 33,
-   "qcec_seconds_median": 75.014,
-   "qcec_seconds_max": 75.045
+   "qcec_seconds_median": 80.745,
+   "qcec_seconds_max": 315.043
   },
   "7": {
    "outputs": 53,
@@ -160,11 +161,12 @@
    "same_structure": 2,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 53
+    "skipped": 43,
+    "not_equivalent": 10
    },
    "max_lowered_qubits": 36,
-   "qcec_seconds_median": 75.027,
-   "qcec_seconds_max": 75.051
+   "qcec_seconds_median": 315.034,
+   "qcec_seconds_max": 315.084
   },
   "8": {
    "outputs": 55,
@@ -181,11 +183,12 @@
    "same_structure": 4,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 55
+    "not_equivalent": 6,
+    "skipped": 49
    },
    "max_lowered_qubits": 39,
-   "qcec_seconds_median": 75.028,
-   "qcec_seconds_max": 75.051
+   "qcec_seconds_median": 315.029,
+   "qcec_seconds_max": 315.052
   },
   "9": {
    "outputs": 8,
@@ -202,11 +205,12 @@
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 8
+    "skipped": 6,
+    "not_equivalent": 2
    },
    "max_lowered_qubits": 40,
-   "qcec_seconds_median": 75.023,
-   "qcec_seconds_max": 75.189
+   "qcec_seconds_median": 315.03,
+   "qcec_seconds_max": 315.186
   },
   "11": {
    "outputs": 3,
@@ -221,117 +225,122 @@
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 3
+    "skipped": 3
    },
    "max_lowered_qubits": 49,
-   "qcec_seconds_median": 75.048,
-   "qcec_seconds_max": 75.064
+   "qcec_seconds_median": 315.035,
+   "qcec_seconds_max": 315.036
   }
  },
  "by_pipeline": {
   "ecc_ft_complete_t": {
    "outputs": 94,
    "qcec": {
-    "equivalent": 62,
-    "timeout": 32
+    "equivalent": 68,
+    "timeout": 26
    },
    "qcec_exact": {
     "not_equivalent": 68,
     "equivalent": 26
    },
    "decided_by_exact": 26,
-   "qcec_equivalent": 62,
+   "qcec_equivalent": 68,
    "same_structure": 7,
-   "qcec_equivalent_same_structure": 4,
+   "qcec_equivalent_same_structure": 5,
    "control": {
-    "not_equivalent": 94
+    "not_equivalent": 68,
+    "skipped": 26
    },
    "max_lowered_qubits": 49,
    "qcec_seconds_median": 4.934,
-   "qcec_seconds_max": 75.189
+   "qcec_seconds_max": 315.186
   },
   "ecc_ft_complete_t_graph": {
    "outputs": 78,
    "qcec": {
-    "equivalent": 47,
-    "timeout": 31
+    "equivalent": 53,
+    "timeout": 25
    },
    "qcec_exact": {
     "not_equivalent": 69,
     "equivalent": 9
    },
    "decided_by_exact": 9,
-   "qcec_equivalent": 47,
+   "qcec_equivalent": 53,
    "same_structure": 3,
    "qcec_equivalent_same_structure": 1,
    "control": {
-    "not_equivalent": 78
+    "not_equivalent": 53,
+    "skipped": 25
    },
    "max_lowered_qubits": 47,
    "qcec_seconds_median": 12.062,
-   "qcec_seconds_max": 75.166
+   "qcec_seconds_max": 315.143
   },
   "ecc_kingston": {
    "outputs": 21,
    "qcec": {
-    "equivalent": 11,
-    "timeout": 10
+    "equivalent": 12,
+    "timeout": 9
    },
    "qcec_exact": {
     "not_equivalent": 17,
     "equivalent": 4
    },
    "decided_by_exact": 4,
-   "qcec_equivalent": 11,
+   "qcec_equivalent": 12,
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 21
+    "not_equivalent": 12,
+    "skipped": 9
    },
    "max_lowered_qubits": 36,
    "qcec_seconds_median": 56.273,
-   "qcec_seconds_max": 75.051
+   "qcec_seconds_max": 315.046
   },
   "ecc_kingston5_complete_t_4q_graph": {
    "outputs": 56,
    "qcec": {
-    "timeout": 25,
-    "equivalent": 31
+    "equivalent": 36,
+    "timeout": 20
    },
    "qcec_exact": {
     "not_equivalent": 51,
     "equivalent": 5
    },
    "decided_by_exact": 5,
-   "qcec_equivalent": 31,
+   "qcec_equivalent": 36,
    "same_structure": 3,
    "qcec_equivalent_same_structure": 1,
    "control": {
-    "not_equivalent": 56
+    "not_equivalent": 36,
+    "skipped": 20
    },
    "max_lowered_qubits": 49,
    "qcec_seconds_median": 13.228,
-   "qcec_seconds_max": 75.064
+   "qcec_seconds_max": 315.064
   },
   "ecc_kingston5_complete_t_graph": {
    "outputs": 11,
    "qcec": {
-    "equivalent": 6,
-    "timeout": 5
+    "equivalent": 7,
+    "timeout": 4
    },
    "qcec_exact": {
     "not_equivalent": 11
    },
    "decided_by_exact": 0,
-   "qcec_equivalent": 6,
+   "qcec_equivalent": 7,
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 11
+    "not_equivalent": 7,
+    "skipped": 4
    },
    "max_lowered_qubits": 35,
    "qcec_seconds_median": 60.827,
-   "qcec_seconds_max": 75.047
+   "qcec_seconds_max": 315.034
   },
   "ecc_kingston_complete": {
    "outputs": 3,
@@ -348,32 +357,34 @@
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 3
+    "not_equivalent": 2,
+    "skipped": 1
    },
    "max_lowered_qubits": 30,
    "qcec_seconds_median": 22.149,
-   "qcec_seconds_max": 75.026
+   "qcec_seconds_max": 315.027
   },
   "ecc_kingston_complete_graph": {
    "outputs": 18,
    "qcec": {
-    "equivalent": 7,
-    "timeout": 11
+    "equivalent": 9,
+    "timeout": 9
    },
    "qcec_exact": {
     "not_equivalent": 17,
     "equivalent": 1
    },
    "decided_by_exact": 1,
-   "qcec_equivalent": 7,
+   "qcec_equivalent": 9,
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 18
+    "not_equivalent": 9,
+    "skipped": 9
    },
    "max_lowered_qubits": 49,
-   "qcec_seconds_median": 75.018,
-   "qcec_seconds_max": 75.04
+   "qcec_seconds_median": 315.012,
+   "qcec_seconds_max": 315.04
   },
   "ecc_kingston_complete_t": {
    "outputs": 3,
@@ -389,32 +400,34 @@
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 3
+    "not_equivalent": 1,
+    "skipped": 2
    },
    "max_lowered_qubits": 36,
-   "qcec_seconds_median": 75.022,
-   "qcec_seconds_max": 75.03
+   "qcec_seconds_median": 315.025,
+   "qcec_seconds_max": 315.04
   },
   "ecc_kingston_complete_t_4q_graph": {
    "outputs": 11,
    "qcec": {
-    "equivalent": 7,
-    "timeout": 4
+    "equivalent": 8,
+    "timeout": 3
    },
    "qcec_exact": {
     "not_equivalent": 10,
     "equivalent": 1
    },
    "decided_by_exact": 1,
-   "qcec_equivalent": 7,
+   "qcec_equivalent": 8,
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 11
+    "not_equivalent": 8,
+    "skipped": 3
    },
    "max_lowered_qubits": 47,
    "qcec_seconds_median": 4.819,
-   "qcec_seconds_max": 75.043
+   "qcec_seconds_max": 315.061
   },
   "ecc_kingston_complete_t_graph": {
    "outputs": 1,
@@ -429,11 +442,11 @@
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 1
+    "skipped": 1
    },
    "max_lowered_qubits": 33,
-   "qcec_seconds_median": 75.039,
-   "qcec_seconds_max": 75.039
+   "qcec_seconds_median": 315.043,
+   "qcec_seconds_max": 315.043
   },
   "ecc_kingston_graph": {
    "outputs": 4,
@@ -449,11 +462,12 @@
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 4
+    "not_equivalent": 2,
+    "skipped": 2
    },
    "max_lowered_qubits": 39,
-   "qcec_seconds_median": 75.032,
-   "qcec_seconds_max": 75.036
+   "qcec_seconds_median": 315.034,
+   "qcec_seconds_max": 315.035
   },
   "ecc_weight": {
    "outputs": 2,
@@ -468,11 +482,11 @@
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 2
+    "skipped": 2
    },
    "max_lowered_qubits": 33,
-   "qcec_seconds_median": 75.036,
-   "qcec_seconds_max": 75.036
+   "qcec_seconds_median": 315.042,
+   "qcec_seconds_max": 315.042
   },
   "ecc_weight_complete_t": {
    "outputs": 0,
@@ -500,11 +514,11 @@
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 1
+    "skipped": 1
    },
    "max_lowered_qubits": 30,
-   "qcec_seconds_median": 75.027,
-   "qcec_seconds_max": 75.027
+   "qcec_seconds_median": 315.038,
+   "qcec_seconds_max": 315.038
   },
   "ecc_weight_graph": {
    "outputs": 11,
@@ -520,13 +534,17 @@
    "same_structure": 0,
    "qcec_equivalent_same_structure": 0,
    "control": {
-    "not_equivalent": 11
+    "not_equivalent": 5,
+    "skipped": 6
    },
    "max_lowered_qubits": 39,
-   "qcec_seconds_median": 75.013,
-   "qcec_seconds_max": 75.034
+   "qcec_seconds_median": 315.027,
+   "qcec_seconds_max": 315.043
   }
  },
- "timeout_s": 60,
- "seconds": 1257.8
+ "timeout_s": {
+  "60": 181,
+  "300": 133
+ },
+ "seconds_this_run": 4045.3
 }

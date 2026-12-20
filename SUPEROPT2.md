@@ -40,6 +40,13 @@ produced it.
   randomized check in arithmetic mod a prime, and the 2 eleven-qubit ones on the input
   they run on; MQT QCEC 3.12 decides 8 (it rejects most of these circuits); no method
   found any output unequal.
+* **MQT QCEC as an outside check.** Each circuit is rewritten into gates only (deferred
+  measurement, proved to be the same channel), and selector qubits make QCEC's partial
+  equivalence hold exactly when two circuits are the same channel (checked against dense
+  computation on 36 pairs). QCEC proves 203 of the 314 distinct rewritten benchmark
+  outputs (all up to 5 qubits), 32 of 181 random outputs (all at 2 to 4 qubits) and 21 of
+  199 large ones (all repetition-code outputs, up to 64 rounds); the rest are beyond it in
+  1 to 5 min. It finds no output unequal, and catches every deliberately broken copy.
 * **Bigger circuits.** On 35 circuits of up to 156 qubits and 3,356 instructions, every
   one of the 350 rule-pass outputs is proved equal to its input by record replay (under
   1 s each). The graph matcher doubles the window matcher's error-weight reduction
@@ -105,6 +112,8 @@ produced it.
 * The 58 published rules that do not lower the exact integer weight are left in the
   published database (they come from rounding the float weights); they are not in any
   ECC table and the graph matcher never applies them.
+* MQT QCEC proves the outputs of up to about 6 data qubits; wider outputs are not
+  decided by it in 5 min (the selector construction makes it check the whole channel).
 * Feynman path sums were planned as a second opinion where QCEC does not decide. They
   were not used: the path-sum checker handles unitary circuits only (these all have
   measurement, reset and feed-forward) and needs a Haskell toolchain this machine does
@@ -124,6 +133,9 @@ python experiments/v2/audit_published.py                                    # 22
 python experiments/v2/matcher_reach.py
 python experiments/v2/rerun_100.py --workers 3 && python experiments/v2/analyze_rerun.py   # 2 min
 python experiments/v2/verify_outputs.py --workers 3                         # 2 min
+python experiments/v2/qcec_check.py --part benchmarks --timeout 60          # 21 min, then --timeout 300 (67 min)
+python experiments/v2/qcec_check.py --part random --per-size 5 --timeout 60  # 36 min
+python experiments/v2/qcec_check.py --part large --timeout 60               # 40 min
 python experiments/v2/large_circuits.py --device --workers 3
 python experiments/v2/scaling.py --part universe
 python experiments/v2/scaling.py --part rules4
