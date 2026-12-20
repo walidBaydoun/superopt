@@ -147,9 +147,58 @@ def population_gain():
     fig.savefig(os.path.join(OUT, "population_gain.png"), dpi=300)
     plt.close(fig)
 
+
+def five_ops_time():
+    """Duration only: every circuit of up to 5 operations (left), random circuits on Kingston (right)."""
+    census = json.load(open(os.path.join(RES, "five_ops_census.json")))
+    pool = json.load(open(os.path.join(RES, "population_time.json")))
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw={"width_ratios": [1, 1.35]})
+    ax = axes[0]
+    bars = (("4-op table, window", "4-op table, window", AQUA),
+            ("4-op table, graph", "4-op table, graph", BLUE),
+            ("5-op table, graph", "5-op table, graph", ORANGE))
+    ns = sorted(census["spaces"], key=int)
+    width = 0.26
+    for j, (key, label, color) in enumerate(bars):
+        y = [census["spaces"][n]["rows"][0]["scheduled_duration"][key]["mean_gain_pct"] for n in ns]
+        ax.bar(np.arange(len(ns)) + (j - 1) * width, y, width * 0.92, color=color, label=label)
+    ax.set_xticks(np.arange(len(ns)))
+    ax.set_xticklabels(ns)
+    ax.set_xlabel("Qubits")
+    ax.set_ylabel("Mean duration reduction (%)")
+    ax.set_title("Every circuit of 1 to 5 operations", fontsize=9, color=INK)
+    ax = axes[1]
+    rows = pool["by_qubits"]
+    lines = (("ecc_k_published", "Published table, window", MUTED, "--"),
+             ("ecc_k_complete_t_4q_graph", None, BLUE, "-"),
+             ("ecc_k5_complete_t_4q_graph", None, ORANGE, "-"))
+    x = np.array([r["qubits"] for r in rows])
+    for key, label, color, ls in lines:
+        y = np.array([r[key]["mean_gain_pct"] for r in rows])
+        h = np.array([r[key]["ci95_pct"] for r in rows])
+        ax.fill_between(x, y - h, y + h, color=color, alpha=0.18, linewidth=0)
+        ax.plot(x, y, ls, color=color, lw=2, marker="o", ms=4, markeredgecolor="white",
+                markeredgewidth=0.6, label=label)
+    ax.axhline(0, color=MUTED, lw=0.6)
+    ax.set_xscale("log", base=2)
+    ticks = (2, 4, 8, 16, 32, 64, 156)
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([str(n) for n in ticks])
+    ax.minorticks_off()
+    ax.set_xlabel("Qubits")
+    ax.set_ylabel("Mean reduction vs matched O3 (%)")
+    ax.set_title("1,000 random circuits per size, on Kingston", fontsize=9, color=INK)
+    fig.legend(loc="upper center", ncol=4, fontsize=7, bbox_to_anchor=(0.5, 1.0))
+    fig.text(0.99, 0.01, "bands: 95% confidence interval of the mean", ha="right", va="bottom",
+             fontsize=7, color=MUTED)
+    fig.tight_layout(rect=(0, 0.02, 1, 0.92))
+    fig.savefig(os.path.join(OUT, "five_ops_time.png"), dpi=300)
+    plt.close(fig)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for f in (matcher_benchmarks, pass_time, partition_cost, population_gain):
+    for f in (matcher_benchmarks, pass_time, partition_cost, population_gain, five_ops_time):
         try:
             f()
             print("wrote", f.__name__)

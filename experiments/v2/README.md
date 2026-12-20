@@ -146,7 +146,7 @@ All 273,474 distinct rewrites are proved exactly. A typical new connected rule i
 `reset 0; cx 0 1; cx 0 2; cx 0 3 → reset 0` (a CX fan-out from a freshly reset qubit).
 No connected T rule needs 4 qubits at L ≤ 4: such a rule would be three two-qubit
 operations plus a T, and the complete table has none. New T rules at 4 qubits
-and beyond start at L = 5, which was not run (Section 10).
+and beyond start at L = 5: Section 9 finds 3,458 of them.
 
 **How far do 3-qubit rules get on 4-qubit circuits?** (`scaling.py --part rules4`.)
 Of the 11,531 canonical circuits of length ≤ 4 that touch all 4 qubits and have a
@@ -338,7 +338,131 @@ interval with 95% confidence. Neither is a claim about circuits outside those
 populations; the benchmark families (Sections 4 and 7) remain the evidence for
 realistic programs.
 
-## 9. Independent checks of the benchmark outputs (`verify_outputs.py`)
+## 9. Rules with five operations, and duration-only runs (`five_ops.py`)
+
+Everything in this section measures time only: the modeled Kingston duration (serial or
+ASAP-scheduled, with the median gate times of `ecc_dual.D`, T and S being virtual).
+
+**The search.** Every circuit of up to 5 operations, 168,751,485 at 3 qubits and
+931,151,403 at 4, is grouped into classes by the modular fingerprints of Section 5.
+Holding the probe states of the 1.1 million 4-qubit classes first reached at length 4
+would take 18 GB, so `superopt/deep.py` stops `ModularPartition` one level early,
+recomputes each length-4 state from its parent, and fingerprints its 62 children in
+12 processes: 68,428,160 fingerprints (11 min) instead of 931 million, giving 19,812,988
+new classes. Nothing is stored per circuit of length 5; every later pass streams over
+the length-4 prefixes. A new rule has a left side of exactly 5 operations that is
+canonical (one per relabeling orbit), connected (the graph matcher only matches
+connected sets), minimal (neither its first 4 nor its last 4 operations can be
+shortened by a circuit of at most 4 operations on their wires, so no 4-operation rule
+applies to either window), and strictly shortened in serial duration by the top-ranked equivalent
+circuit of at most 5 operations on its wires (in a context where a bit is discarded
+afterwards, strictly shorter than the best without discarding, since the pass tries
+plain rules first). An optimum has no improvable window, so only
+the length-5 circuits whose first and last 4 operations are each top-ranked need to be
+considered as right sides (0.8 million at 4 qubits in the plain context). On small spaces the search
+returns exactly what a brute-force evaluation of the same definition over every
+circuit returns (`tests/test_deep.py`).
+
+| qubits | circuits ≤ 5 ops | classes | new rules (plain / discard c0 / c1) | table entries | time |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 168,751,485 | 3,578,505 | 458,508 (273,022 / 73,709 / 111,777) | 665,820 | 3 min |
+| 4 | 931,151,403 | 20,972,375 | 506,879 (304,779 / 79,375 / 122,725) | 727,325 | 19 min |
+
+Every new rule is proved exactly with a Kraus-Gram certificate (965,387 proofs, 3 min
+in all). At 4 qubits, the new rules on at most 3 qubits are exactly the 3-qubit new
+rules, with the same optimal durations (Lemma 1); 48,371 use all 4 qubits, 3,458 of
+them with T, e.g. `t 0; cx 0 1; measure 0 0; if_z c0 2; if_z c0 3 → cx 0 1; cx 2 3;
+measure 0 0; if_z c0 3; cx 2 3` (3.61 → 3.28 µs). A new rule saves 0.74 µs of serial
+duration on average. The tables are `rules/clifford_t{,_4q}/ecc_kingston5_rules.json.gz`
+(the complete 4-operation ECC-K table plus the new rules). `superopt/packed_table.py`
+holds a table of this size with integer keys; the matchers give identical outputs with
+it.
+
+**The 100 benchmarks** (`--part benchmarks`, 36 s). Same suite, preprocessing, Kingston
+mapping and checks as `rerun_100.py` (every output's distribution, every rewrite window,
+every record replayed). Duration reduction against matched O3:
+
+| pipeline | mean | median | shorter / same / longer |
+|---|---:|---:|---:|
+| published ECC-K table, window | 7.2% | 2.3% | 72 / 22 / 6 |
+| complete 3-qubit table (≤ 4 ops), graph | 15.0% | 9.2% | 76 / 18 / 6 |
+| + 5-operation rules, graph | 14.8% | 12.0% | 78 / 16 / 6 |
+| complete 4-qubit table (≤ 4 ops), graph | 15.2% | 8.1% | 81 / 12 / 7 |
+| + 5-operation rules, graph | 15.2% | 12.0% | 85 / 10 / 5 |
+
+With the 4-qubit tables, the 5-operation rules make 20 benchmarks shorter, 68 the same
+and 12 longer than the 4-operation table, and the 100 durations add up to 1.1% less.
+The gain on realistic programs is small: most of what a rule pass can remove there is
+found by rules of 4 operations.
+
+**Every circuit of up to 5 operations** (`--part census`, 1 h). One circuit per
+relabeling orbit (23,096,163 orbits at 4 qubits), weighted by the orbit's size, so the
+means are over every circuit; scheduled duration before and after the rule pass alone
+(plain rules), circuits of zero duration excluded:
+
+| qubits | circuits | 4-op table, window | 4-op table, graph | 5-op table, graph | reaches the ≤ 5-op serial optimum (4-op → 5-op graph) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 579,194 | 27.47% | 28.32% | 28.80% | 97.73% → 99.60% |
+| 2 | 17,847,788 | 16.85% | 17.96% | 18.16% | 98.58% → 99.65% |
+| 3 | 168,751,484 | 12.15% | 13.09% | 13.18% | 99.37% → 99.84% |
+| 4 | 931,151,402 | 9.51% | 10.28% | 10.34% | 99.68% → 99.91% |
+
+The 5-operation rules close most of the gap to the optimum of serial duration among
+circuits of at most 5 operations; the duration gain itself grows by only 0.48 points
+at 1 qubit and 0.06 at 4, because 4-operation rules already find most of it. 10% to 12%
+of circuits at 3 and 4 qubits end below that optimum, through outputs longer than 5
+operations. Checks: every output of at most 5 operations is in its input's class
+(115,723,796 outputs), outputs longer than 5 are proved with Kraus-Gram certificates
+(all at 1 and 2 qubits, a 5% random sample at 3 and 4: 1,609,662 proofs), a random
+sample of 20,000 optima per space is proved, and 20,000 random circuits per space give
+the same result as their orbit's representative for every pipeline.
+
+**Random circuits up to 156 qubits** (`population.py --part time`, 2.2 h). 1,000
+`random_dynamic(n, 6n)` circuits at each of the 14 sizes (seeds 7000 onward, a pool
+apart from part `random`), Qiskit O3 onto Clifford+T, each pipeline, then every output
+mapped to Kingston (best of 3 seeds); all 42,000 rule-pass outputs certified. Mean
+reduction of the device duration against matched O3, 95% interval:
+
+| qubits | published table, window | 4-qubit table (≤ 4 ops), graph | + 5-op rules, graph | 5-op minus 4-op |
+|---:|---:|---:|---:|---:|
+| 2 | 13.9 ± 1.1% | 17.5 ± 1.3% | 18.4 ± 1.3% | +0.9 ± 0.4 |
+| 4 | 13.6 ± 1.0% | 20.1 ± 1.2% | 21.3 ± 1.2% | +1.2 ± 0.4 |
+| 8 | 12.3 ± 0.9% | 21.3 ± 1.1% | 22.1 ± 1.1% | +0.8 ± 0.5 |
+| 16 | 9.9 ± 0.7% | 23.9 ± 1.0% | 24.6 ± 1.0% | +0.7 ± 0.4 |
+| 32 | 6.3 ± 0.6% | 24.9 ± 0.8% | 25.7 ± 0.8% | +0.8 ± 0.4 |
+| 64 | 2.6 ± 0.6% | 23.7 ± 0.7% | 24.2 ± 0.7% | +0.5 ± 0.5 |
+| 128 | −1.9 ± 0.5% | 21.8 ± 0.6% | 22.9 ± 0.6% | +1.1 ± 0.4 |
+| 156 | −3.3 ± 0.5% | 21.4 ± 0.5% | 21.9 ± 0.6% | +0.5 ± 0.4 |
+
+(All 14 sizes are in `results/population_time.json`.) With the graph matcher, the device
+duration drops by 17.5% to 24.9% at every size (18.4% to 25.7% with the 5-operation
+rules); the 5-operation rules add 0.5 to 1.3 points, with a 95% interval above zero at
+every size. The published window pass makes
+circuits from 128 qubits up longer on the device. The 5-operation table costs time:
+the pass takes 5.4 s instead of 1.8 s at 156 qubits.
+
+![duration, five-operation rules](figures/five_ops_time.png)
+
+**The census of Section 8 without relabeling orbits** (`--part direct`, 13 min). All
+19,532,620 circuits of 1 to 4 operations on 1 to 4 qubits are each rewritten
+themselves, instead of one circuit per relabeling orbit. With the 3-qubit ECC-K table,
+window and graph matchers, the mean and aggregate reductions of scheduled duration
+equal those of Section 8 at every length and every qubit count, to all 3 decimals
+reported (`results/population_direct.json`, `vs_orbit_census`). Over all circuits of up
+to 4 operations:
+
+| qubits | circuits | 3-qubit table, window | 3-qubit table, graph | 5-op table, graph |
+|---:|---:|---:|---:|---:|
+| 1 | 41,370 | 22.35% | 22.71% | 22.71% |
+| 2 | 637,420 | 13.40% | 13.93% | 13.94% |
+| 3 | 3,835,260 | 9.55% | 10.02% | 10.04% |
+| 4 | 15,018,570 | 7.40% | 7.79% | 7.81% |
+
+Outputs are checked as in the census above (56,766,336 class checks, 130,579 proofs).
+The orbit weighting was therefore exact, not an approximation: the earlier label
+sample (79,904 circuits) found no differences, and the full run finds none either.
+
+## 10. Independent checks of the benchmark outputs (`verify_outputs.py`)
 
 For each of the 100 benchmarks and each of the 12 rule pipelines, the logical output is
 compared with the logical input (the matched O3 Clifford+T circuit) by three methods that
@@ -359,11 +483,11 @@ checker handles unitary circuits only and needs a Haskell toolchain that is not
 installed here; the modular check takes that role. In addition, rerun_100.py checks
 every mapped output's distribution against the ideal one (atol 1e-9).
 
-## 10. Limitations
+## 11. Limitations
 
-* Rules have at most 4 operations. New T rules on 4 or more qubits need L ≥ 5; the
-  5-operation sweep at 4–5 qubits is the next experiment (an estimated several
-  core-hours at 5 qubits, sharded by prefix) and was not run.
+* Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
+  for the duration objective only, on at most 4 qubits. The 5-operation sweep at 5
+  qubits was not run.
 * The graph matcher matches connected left sides only, and orders any two gates on a
   common qubit (no gate-level commutation): 18 disconnected left sides of the published
   database and 44 of the 4-qubit circuits above are out of its reach.
@@ -376,7 +500,7 @@ every mapped output's distribution against the ideal one (atol 1e-9).
 * The modular check fixes the classical input to 0 (as the circuits run) and, for 2
   circuits, also the quantum input; record replay covers all inputs.
 
-## 11. Reproducing
+## 12. Reproducing
 
 From the repository root (times on the laptop used):
 
@@ -397,9 +521,16 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/population.py --part exhaustive` | 10 min | `results/population_exhaustive.json` |
 | `python experiments/v2/population.py --part random` | 19 min | `results/population_random.json`, `.csv.gz` |
 | `python experiments/v2/population.py --part uniform` | 1.5 min | `results/population_uniform.json`, `.csv.gz` |
+| `python experiments/v2/five_ops.py --qubits 3 4 --workers 12` | 22 min | `results/five_ops_rules_*.json`, `rules/*/ecc_kingston5_rules.json.gz` |
+| `python experiments/v2/five_ops.py --part benchmarks --workers 10` | 1 min | `results/five_ops_benchmarks.csv`, `_summary.json` |
+| `python experiments/v2/five_ops.py --part census --qubits 1 2 3 4 --workers 12` | 1 h | `results/five_ops_census.json` |
+| `python experiments/v2/five_ops.py --part direct --qubits 1 2 3 4 --workers 12` | 13 min | `results/population_direct.json` |
+| `python experiments/v2/population.py --part time --workers 12` | 2.2 h | `results/population_time.json`, `.csv.gz` |
 | `python experiments/v2/figures.py` | seconds | `figures/*.png` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
 an extra `objective` field; `DynamicRulesPass(path, matcher="graph")` reads them
 directly. The independent check needs the per-circuit arrays the coverage runs write to
-`experiments/checkpoints/v2/` (not committed; about 50 MB).
+`experiments/checkpoints/v2/` (not committed; about 50 MB). The five-operation runs keep their
+partitions there too (`deep5_*.npz`, about 1 GB at 4 qubits); the rules run makes them, the
+census and direct runs reuse them. The 4-qubit rules run peaks at about 10 GB of memory.

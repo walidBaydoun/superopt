@@ -56,6 +56,20 @@ produced it.
   output by 16% to 18% at every size (17.2 ± 0.3% at 156 qubits, 95% interval), while
   the published window matcher falls from 12% to 5%; modeled Kingston duration drops
   18% to 24% (up to 64 qubits). All 36,000 outputs are proved equal to their inputs.
+* **Rules with five operations (time only).** Every circuit of up to 5 operations on 4
+  qubits (931,151,403) is grouped into classes; 506,879 minimal 5-operation rules that
+  shorten the Kingston duration are added to the complete table, every one proved
+  exactly (458,508 at 3 qubits, the same ones as the 4-qubit rules on 3 qubits). Over
+  every circuit of up to 5 operations, the graph matcher's duration cut goes from
+  28.3%, 18.0%, 13.1%, 10.3% to 28.8%, 18.2%, 13.2%, 10.3% at 1 to 4 qubits, and it
+  reaches the best equivalent of at most 5 operations on 99.6% to 99.9% of circuits
+  (97.7% to 99.7% before). On 14,000 random circuits from 2 to 156 qubits mapped to
+  Kingston, the duration drops 18.4% to 25.7% at every size, 0.5 to 1.3 points more than
+  with 4-operation rules (95% intervals above zero); the published table makes circuits
+  from 128 qubits up 2% to 3% slower. On the 100 benchmarks the gain is small: 20
+  shorter, 68 the same, 12 longer, 1.1% less total duration. Running all 19.5 million
+  circuits of up to 4 operations one by one reproduces the orbit-weighted census
+  exactly.
 
 ## How to review
 
@@ -116,5 +130,10 @@ python experiments/v2/scaling.py --part rules4
 python experiments/v2/population.py --part exhaustive                         # 10 min
 python experiments/v2/population.py --part random                             # 19 min
 python experiments/v2/population.py --part uniform                            # 2 min
+python experiments/v2/population.py --part time --workers 12                # 2.2 h
+python experiments/v2/five_ops.py --qubits 3 4 --workers 12                 # 22 min, about 10 GB
+python experiments/v2/five_ops.py --part benchmarks --workers 10            # 1 min
+python experiments/v2/five_ops.py --part census --qubits 1 2 3 4 --workers 12   # 1 h
+python experiments/v2/five_ops.py --part direct --qubits 1 2 3 4 --workers 12   # 13 min
 python experiments/v2/figures.py
 ```
