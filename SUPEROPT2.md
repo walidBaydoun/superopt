@@ -47,6 +47,11 @@ produced it.
   outputs (all up to 5 qubits), 32 of 181 random outputs (all at 2 to 4 qubits) and 21 of
   199 large ones (all repetition-code outputs, up to 64 rounds); the rest are beyond it in
   1 to 5 min. It finds no output unequal, and catches every deliberately broken copy.
+  Exact random-input simulation (`random_sim_check.py`) then decides 200 of the 438 outputs
+  QCEC left open (all 147 up to 9 qubits and 2 at 12 qubits for every input, 51 at 11 to
+  16 qubits on the input they run on), none unequal, every broken copy caught; with QCEC, every
+  distinct benchmark output is decided. The 238 left, of 16 qubits and more, rest on their
+  certificates.
 * **Bigger circuits.** On 35 circuits of up to 156 qubits and 3,356 instructions, every
   one of the 350 rule-pass outputs is proved equal to its input by record replay (under
   1 s each). The graph matcher doubles the window matcher's error-weight reduction
@@ -83,12 +88,22 @@ produced it.
   rewritten with the exact database's fastest equal circuits, and a beam keeps the 4
   best circuits by the modeled Kingston *schedule* (the greedy matcher lowers the serial
   sum, which can lengthen the schedule). Every output is proved like the greedy ones. On
-  the 100 benchmarks the Kingston duration drops 20.0% on average (greedy with the same
+  the 100 benchmarks the Kingston duration drops 20.1% on average (greedy with the same
   table: 15.1%), and no benchmark ends longer than Qiskit O3 (greedy: 5), at 2.6 times
-  greedy's run time (0.54 s against 0.21 s). On 1,400 random circuits from 2 to 156
-  qubits: 25.8% against 22.5% (+3.3 ± 0.5 points, above zero at every size up to 128
-  qubits), at 1.9 times the run time. Without the beam it keeps most of the gain (25.5%)
-  and runs faster than greedy: the gain comes mainly from optimizing the schedule.
+  greedy's run time (0.30 s against 0.12 s). On 1,400 random circuits from 2 to 156
+  qubits: 25.6% against 22.5% (+3.1 ± 0.5 points, above zero at every size up to 128
+  qubits), at 2.0 times the run time. Without the beam it keeps most of the gain (25.3%)
+  and runs about as fast as greedy: the gain comes mainly from optimizing the schedule.
+* **Alternative equal pieces in the search.** The exact partition of all 15 million
+  circuits of up to 4 operations on 4 qubits gives, for 248,421 pieces, members of their
+  class besides the fastest one the table holds: members that finish some wires earlier
+  or the whole piece sooner (317,795 alternatives; `alternatives.py`). The search may take
+  one when it shortens the local schedule; typically a measurement moves past a CX, or a CX
+  after a measurement becomes a conditional X, so the 2.3 µs measurement overlaps other
+  work. With them the benchmarks drop 25.3% (median 27.8%; 1 longer than O3) at 0.54 s
+  per circuit, and the random circuits 40.7% (+15.1 ± 0.7 points over the search, above
+  zero at every size, growing with width to 55.9% at 156 qubits), at 9.6 times greedy's
+  run time (58 s per circuit at 156 qubits). Every output is proved like the others.
 
 ## How to review
 
@@ -98,12 +113,12 @@ produced it.
    `complete.py` (complete tables), `graph_rewrite.py` (matcher), `modular.py`
    (fingerprints mod p), `kraus.py` (exact certificates), `certify.py` (record checker),
    `modcheck.py` (whole-circuit check), `deferred.py` (deferred-measurement lowering for
-   MQT QCEC), `search_rewrite.py` (search mode).
+   MQT QCEC), `search_rewrite.py` (search mode, with optional alternative pieces).
 3. Changed modules: `circuit.py`, `semantics.py`, `verifier.py`, `enumerate.py`,
    `rules.py`, `ecc_dual.py`, `qiskit_io.py`, `rewrite_pass.py`, `reverify.py`. With
    the default arguments they behave as before (same 38-op alphabet in the same order,
    same rules, same window matcher).
-4. Tests: `python -m pytest -q` runs 640 tests (270 existing, 370 new) in about 10 minutes.
+4. Tests: `python -m pytest -q` runs 654 tests (270 existing, 384 new) in about 6 minutes.
    **One existing assertion changed**, in `tests/test_circuit.py`:
    `assert not is_valid_op(("t", 0))` became `assert not is_valid_op(("rz", 0))`,
    because T is now a valid op; the test still checks that an op outside the gate set
@@ -124,17 +139,19 @@ produced it.
   finished by it.
 * The search mode is opt-in too (`matcher="search"`, duration tables only). Its
   objective is the modeled schedule of the logical circuit; routing is not modeled, so
-  on the device it is longer than greedy on 11 of the 100 benchmarks, 9 of them by
-  mapping effects (Section 11 of the experiments README).
+  on the device it is longer than greedy on 15 of the 100 benchmarks, 12 of them by
+  mapping effects (Section 11 of the experiments README). The alternative pieces cover
+  pieces of up to 4 operations on 4 qubits.
 * The 58 published rules that do not lower the exact integer weight are left in the
   published database (they come from rounding the float weights); they are not in any
   ECC table and the graph matcher never applies them.
 * MQT QCEC proves the outputs of up to about 6 data qubits; wider outputs are not
   decided by it in 5 min (the selector construction makes it check the whole channel).
-* Feynman path sums were planned as a second opinion where QCEC does not decide. They
-  were not used: the path-sum checker handles unitary circuits only (these all have
-  measurement, reset and feed-forward) and needs a Haskell toolchain this machine does
-  not have. The modular random-probe check takes that role.
+* Feynman path sums were planned as a second opinion where QCEC does not decide, and were
+  left out: Feynman checks whether two circuits are the same unitary, while these circuits
+  measure, reset and discard qubits, so the question is channel equality and correct
+  outputs fail the unitary test (QCEC's unitary check says "not equivalent" on 267 of the
+  314 benchmark outputs, all equal channels). Exact random-input simulation takes that role.
 
 ## Reproducing
 
@@ -153,9 +170,12 @@ python experiments/v2/verify_outputs.py --workers 3                         # 2 
 python experiments/v2/qcec_check.py --part benchmarks --timeout 60          # 21 min, then --timeout 300 (67 min)
 python experiments/v2/qcec_check.py --part random --per-size 5 --timeout 60  # 36 min
 python experiments/v2/qcec_check.py --part large --timeout 60               # 40 min
+python experiments/v2/random_sim_check.py --workers 5                        # 40 min
 python experiments/v2/search_mode.py --part tune --workers 12                # 4 min
+python experiments/v2/alternatives.py                                       # 20 min
+python experiments/v2/search_mode.py --part tune_alt --workers 12            # 16 min
 python experiments/v2/search_mode.py --part benchmarks --workers 12          # 1 min
-python experiments/v2/search_mode.py --part random --per-size 100 --workers 12   # 32 min
+python experiments/v2/search_mode.py --part random --per-size 100 --workers 12   # 48 min
 python experiments/v2/large_circuits.py --device --workers 3
 python experiments/v2/scaling.py --part universe
 python experiments/v2/scaling.py --part rules4

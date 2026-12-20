@@ -1,0 +1,344 @@
+{
+ "method": "superopt/modcheck.py, 2 probes, modulus 2013265921; memory per state 2e+09 bytes; time limit 300 s per check",
+ "all": {
+  "outputs": 438,
+  "sim": {
+   "equivalent": 149,
+   "equivalent_on_zero_input": 51,
+   "too_large": 238
+  },
+  "mode": {
+   "operator": 147,
+   "zero_input": 51,
+   "None": 238,
+   "vector": 2
+  },
+  "control": {
+   "not_equivalent": 200,
+   "skipped": 238
+  },
+  "sim_seconds_max": 212.106
+ },
+ "by_part": {
+  "benchmarks": {
+   "outputs": 111,
+   "sim": {
+    "equivalent": 108,
+    "equivalent_on_zero_input": 3
+   },
+   "mode": {
+    "operator": 108,
+    "zero_input": 3
+   },
+   "control": {
+    "not_equivalent": 111
+   },
+   "sim_seconds_max": 57.132
+  },
+  "random": {
+   "outputs": 149,
+   "sim": {
+    "equivalent": 19,
+    "equivalent_on_zero_input": 22,
+    "too_large": 108
+   },
+   "mode": {
+    "operator": 17,
+    "vector": 2,
+    "zero_input": 22,
+    "None": 108
+   },
+   "control": {
+    "not_equivalent": 41,
+    "skipped": 108
+   },
+   "sim_seconds_max": 212.106
+  },
+  "large": {
+   "outputs": 178,
+   "sim": {
+    "equivalent": 22,
+    "equivalent_on_zero_input": 26,
+    "too_large": 130
+   },
+   "mode": {
+    "operator": 22,
+    "zero_input": 26,
+    "None": 130
+   },
+   "control": {
+    "not_equivalent": 48,
+    "skipped": 130
+   },
+   "sim_seconds_max": 58.148
+  }
+ },
+ "by_qubits": {
+  "6": {
+   "outputs": 14,
+   "sim": {
+    "equivalent": 14
+   },
+   "mode": {
+    "operator": 14
+   },
+   "control": {
+    "not_equivalent": 14
+   },
+   "sim_seconds_max": 0.03
+  },
+  "7": {
+   "outputs": 46,
+   "sim": {
+    "equivalent": 46
+   },
+   "mode": {
+    "operator": 46
+   },
+   "control": {
+    "not_equivalent": 46
+   },
+   "sim_seconds_max": 0.334
+  },
+  "8": {
+   "outputs": 79,
+   "sim": {
+    "equivalent": 79
+   },
+   "mode": {
+    "operator": 79
+   },
+   "control": {
+    "not_equivalent": 79
+   },
+   "sim_seconds_max": 2.408
+  },
+  "9": {
+   "outputs": 8,
+   "sim": {
+    "equivalent": 8
+   },
+   "mode": {
+    "operator": 8
+   },
+   "control": {
+    "not_equivalent": 8
+   },
+   "sim_seconds_max": 58.148
+  },
+  "11": {
+   "outputs": 3,
+   "sim": {
+    "equivalent_on_zero_input": 3
+   },
+   "mode": {
+    "zero_input": 3
+   },
+   "control": {
+    "not_equivalent": 3
+   },
+   "sim_seconds_max": 32.822
+  },
+  "12": {
+   "outputs": 13,
+   "sim": {
+    "equivalent": 2,
+    "equivalent_on_zero_input": 11
+   },
+   "mode": {
+    "vector": 2,
+    "zero_input": 11
+   },
+   "control": {
+    "not_equivalent": 13
+   },
+   "sim_seconds_max": 164.184
+  },
+  "15": {
+   "outputs": 3,
+   "sim": {
+    "equivalent_on_zero_input": 3
+   },
+   "mode": {
+    "zero_input": 3
+   },
+   "control": {
+    "not_equivalent": 3
+   },
+   "sim_seconds_max": 36.925
+  },
+  "16": {
+   "outputs": 37,
+   "sim": {
+    "equivalent_on_zero_input": 34,
+    "too_large": 3
+   },
+   "mode": {
+    "zero_input": 34,
+    "None": 3
+   },
+   "control": {
+    "not_equivalent": 34,
+    "skipped": 3
+   },
+   "sim_seconds_max": 43.88
+  },
+  "17": {
+   "outputs": 2,
+   "sim": {
+    "too_large": 2
+   },
+   "mode": {
+    "None": 2
+   },
+   "control": {
+    "skipped": 2
+   },
+   "sim_seconds_max": 46.484
+  },
+  "24": {
+   "outputs": 15,
+   "sim": {
+    "too_large": 15
+   },
+   "mode": {
+    "None": 15
+   },
+   "control": {
+    "skipped": 15
+   },
+   "sim_seconds_max": 212.106
+  },
+  "31": {
+   "outputs": 3,
+   "sim": {
+    "too_large": 3
+   },
+   "mode": {
+    "None": 3
+   },
+   "control": {
+    "skipped": 3
+   },
+   "sim_seconds_max": 0.011
+  },
+  "32": {
+   "outputs": 37,
+   "sim": {
+    "too_large": 37
+   },
+   "mode": {
+    "None": 37
+   },
+   "control": {
+    "skipped": 37
+   },
+   "sim_seconds_max": 0.011
+  },
+  "33": {
+   "outputs": 2,
+   "sim": {
+    "too_large": 2
+   },
+   "mode": {
+    "None": 2
+   },
+   "control": {
+    "skipped": 2
+   },
+   "sim_seconds_max": 0.005
+  },
+  "48": {
+   "outputs": 15,
+   "sim": {
+    "too_large": 15
+   },
+   "mode": {
+    "None": 15
+   },
+   "control": {
+    "skipped": 15
+   },
+   "sim_seconds_max": 0.005
+  },
+  "63": {
+   "outputs": 3,
+   "sim": {
+    "too_large": 3
+   },
+   "mode": {
+    "None": 3
+   },
+   "control": {
+    "skipped": 3
+   },
+   "sim_seconds_max": 0.005
+  },
+  "64": {
+   "outputs": 44,
+   "sim": {
+    "too_large": 44
+   },
+   "mode": {
+    "None": 44
+   },
+   "control": {
+    "skipped": 44
+   },
+   "sim_seconds_max": 0.005
+  },
+  "65": {
+   "outputs": 2,
+   "sim": {
+    "too_large": 2
+   },
+   "mode": {
+    "None": 2
+   },
+   "control": {
+    "skipped": 2
+   },
+   "sim_seconds_max": 0.005
+  },
+  "96": {
+   "outputs": 15,
+   "sim": {
+    "too_large": 15
+   },
+   "mode": {
+    "None": 15
+   },
+   "control": {
+    "skipped": 15
+   },
+   "sim_seconds_max": 0.005
+  },
+  "128": {
+   "outputs": 43,
+   "sim": {
+    "too_large": 43
+   },
+   "mode": {
+    "None": 43
+   },
+   "control": {
+    "skipped": 43
+   },
+   "sim_seconds_max": 0.005
+  },
+  "156": {
+   "outputs": 54,
+   "sim": {
+    "too_large": 54
+   },
+   "mode": {
+    "None": 54
+   },
+   "control": {
+    "skipped": 54
+   },
+   "sim_seconds_max": 0.005
+  }
+ },
+ "seconds_this_run": 1541.0
+}

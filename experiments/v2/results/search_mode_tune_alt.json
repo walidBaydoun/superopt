@@ -1,0 +1,138 @@
+{
+ "pool": "random_dynamic(n, 6n, seed, m=2), seeds 9000 + i, i < 4",
+ "metric": "modeled logical schedule (search_rewrite.schedule), mean reduction vs the O3 circuit",
+ "settings": {
+  "search": {},
+  "alt": {
+   "alternatives": "alternatives_clifford_t_4q.npz"
+  },
+  "alt_strict": {
+   "alternatives": "alternatives_clifford_t_4q.npz",
+   "alt_strict": true
+  },
+  "alt_depth4": {
+   "alternatives": "alternatives_clifford_t_4q.npz",
+   "max_depth": 4
+  },
+  "alt_strict_no_beam": {
+   "alternatives": "alternatives_clifford_t_4q.npz",
+   "alt_strict": true,
+   "beam": 1,
+   "local_beam": 1,
+   "children": 1
+  }
+ },
+ "by_qubits": {
+  "3": {
+   "search": {
+    "logical_gain_pct": 25.53,
+    "pass_ms": 84.5
+   },
+   "alt": {
+    "logical_gain_pct": 25.59,
+    "pass_ms": 545.3
+   },
+   "alt_strict": {
+    "logical_gain_pct": 25.53,
+    "pass_ms": 185.9
+   },
+   "alt_depth4": {
+    "logical_gain_pct": 25.53,
+    "pass_ms": 294.2
+   },
+   "alt_strict_no_beam": {
+    "logical_gain_pct": 25.53,
+    "pass_ms": 54.0
+   }
+  },
+  "8": {
+   "search": {
+    "logical_gain_pct": 25.44,
+    "pass_ms": 151.5
+   },
+   "alt": {
+    "logical_gain_pct": 36.59,
+    "pass_ms": 7798.9
+   },
+   "alt_strict": {
+    "logical_gain_pct": 36.72,
+    "pass_ms": 3883.4
+   },
+   "alt_depth4": {
+    "logical_gain_pct": 36.72,
+    "pass_ms": 3753.8
+   },
+   "alt_strict_no_beam": {
+    "logical_gain_pct": 36.72,
+    "pass_ms": 649.7
+   }
+  },
+  "16": {
+   "search": {
+    "logical_gain_pct": 31.38,
+    "pass_ms": 603.2
+   },
+   "alt": {
+    "logical_gain_pct": 46.96,
+    "pass_ms": 33334.6
+   },
+   "alt_strict": {
+    "logical_gain_pct": 43.25,
+    "pass_ms": 13804.3
+   },
+   "alt_depth4": {
+    "logical_gain_pct": 46.82,
+    "pass_ms": 15765.1
+   },
+   "alt_strict_no_beam": {
+    "logical_gain_pct": 46.82,
+    "pass_ms": 2585.5
+   }
+  },
+  "32": {
+   "search": {
+    "logical_gain_pct": 31.26,
+    "pass_ms": 1326.7
+   },
+   "alt": {
+    "logical_gain_pct": 53.89,
+    "pass_ms": 109970.1
+   },
+   "alt_strict": {
+    "logical_gain_pct": 50.09,
+    "pass_ms": 44990.9
+   },
+   "alt_depth4": {
+    "logical_gain_pct": 50.76,
+    "pass_ms": 43146.7
+   },
+   "alt_strict_no_beam": {
+    "logical_gain_pct": 51.27,
+    "pass_ms": 4727.5
+   }
+  },
+  "64": {
+   "search": {
+    "logical_gain_pct": 30.07,
+    "pass_ms": 3713.1
+   },
+   "alt": {
+    "logical_gain_pct": 61.65,
+    "pass_ms": 289943.0
+   },
+   "alt_strict": {
+    "logical_gain_pct": 63.32,
+    "pass_ms": 184126.1
+   },
+   "alt_depth4": {
+    "logical_gain_pct": 59.75,
+    "pass_ms": 109135.8
+   },
+   "alt_strict_no_beam": {
+    "logical_gain_pct": 61.81,
+    "pass_ms": 29256.9
+   }
+  }
+ },
+ "seconds": 977.2
+}

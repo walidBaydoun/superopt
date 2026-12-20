@@ -41,6 +41,16 @@ duration, then weight). Passes are repeated on the previous one's output, cyclin
 two window orders (the list's own order, and a topological order that follows the
 schedule) and two offsets (0 and half a window), until four passes in a row change nothing.
 
+Alternative equal pieces
+------------------------
+The table gives one replacement per piece, the member of its class with the lowest serial
+duration. With `alternatives` (an Alternatives index, experiments/v2/alternatives.py), a
+piece of 2 to 4 instructions can also be replaced by other members of its exact class on
+its wires: those that finish earliest overall, earliest in sum, or earliest on one wire,
+when the piece itself does not dominate them. Such a move needs no serial gain; it is
+judged by the schedule (with `alt_strict`, it is taken only when it shortens the local
+part). It is written to the certificate like any other rewrite.
+
 Certificate
 -----------
 The chosen circuit's rewrites are replayed, in order, on the input's dependency graph with
@@ -51,6 +61,12 @@ same in every topological order, and liveness is checked again during the replay
 """
 from .ecc_dual import D as DURATION_PS
 from .graph_rewrite import DFS_CAP, GraphRewriter, _Graph, _item_from_op
+
+ALT = "alternative"                 # tag of a move to an alternative equal piece (no serial gain needed)
+
+
+class ReplayError(AssertionError):
+    """The searched rewrites do not replay on the input's dependency graph."""
 
 T_FF = DURATION_PS["if_z"]          # feed-forward latency (if_x = T_FF + x, if_z = T_FF + a virtual z)
 RESET_PS = DURATION_PS["reset"]
@@ -134,6 +150,49 @@ def item_wires(item):
     return tuple(("q", q) for q in item.qubits) + tuple(("c", c) for c in (item.reads | item.writes))
 
 
+class Alternatives:
+    """Alternative equal pieces (experiments/v2/alternatives.py): for a canonical circuit of 2
+    to 4 operations, members of its exact class on its wires that may schedule better than
+    both it and the table's fastest-by-sum member. Stored as Universe/PackedTable codes."""
+
+    def __init__(self, path):
+        import numpy as np
+        from .enumerate import Alphabet
+        z = np.load(path)
+        self.n_qubits = int(z["n_qubits"])
+        self.ops = [tuple(op) for op in Alphabet(self.n_qubits, "clifford+t").ops]
+        self.index = {op: i for i, op in enumerate(self.ops)}
+        self.n_ops = len(self.ops)
+        self.offsets = [0]
+        for L in range(12):
+            self.offsets.append(self.offsets[-1] + self.n_ops ** L)
+        self.start, self.values = z["start"].tolist(), z["values"].tolist()
+        self._pos = {k: i for i, k in enumerate(z["keys"].tolist())}
+
+    def _decode(self, code):
+        L = 0
+        while self.offsets[L + 1] <= code:
+            L += 1
+        i = code - self.offsets[L]
+        return tuple(self.ops[(i // self.n_ops ** (L - 1 - j)) % self.n_ops] for j in range(L))
+
+    def get(self, circuit):
+        """The alternatives of a canonical circuit (op tuples), [] if it has none."""
+        i = 0
+        try:
+            for op in circuit:
+                i = i * self.n_ops + self.index[tuple(op)]
+        except KeyError:
+            return []
+        k = self._pos.get(self.offsets[len(circuit)] + i)
+        if k is None:
+            return []
+        return [self._decode(v) for v in self.values[self.start[k]:self.start[k + 1]]]
+
+    def __len__(self):
+        return len(self._pos)
+
+
 class _Entry:
     """An instruction of a search state; ids are unique across the whole search."""
 
@@ -172,8 +231,15 @@ class SearchRewriter(GraphRewriter):
     """
 
     def __init__(self, table, alpha=None, max_qubits=None, window=8, reopen=5, beam=4, local_beam=4,
-                 children=3, max_depth=8, scan=512, max_passes=20, check=False):
+                 children=3, max_depth=8, scan=512, max_passes=20, alternatives=None, alt_strict=False,
+                 check=False):
         super().__init__(table, alpha, max_qubits, objective="duration", check=check)
+        if isinstance(alternatives, str):
+            alternatives = Alternatives(alternatives)
+        if alternatives is not None:
+            assert alternatives.n_qubits == self.alpha.n_qubits, "alternatives and table alphabets differ"
+        self.alternatives = alternatives   # None: table rewrites only
+        self.alt_strict = alt_strict       # True: a move to an alternative must shorten the local part
         self.window, self.reopen, self.beam, self.scan = window, reopen, beam, scan
         self.max_passes = max_passes
         self.local_beam, self.children, self.max_depth = local_beam, children, max_depth
@@ -204,6 +270,10 @@ class SearchRewriter(GraphRewriter):
         h = self.table.get((canon, None))
         if h is not None:
             out.append((h, perm, None, local, qmap, cmap))
+        if self.alternatives is not None:
+            for alt in self.alternatives.get(canon):
+                if h is None or tuple(alt) != tuple(h[0]):          # not the table's own move
+                    out.append(((alt, ALT), perm, None, local, qmap, cmap))
         for gc, lc in cmap.items():
             canon_d, d, perm_d = self._canonical(local, lc)
             h = self.table.get((canon_d, d))
@@ -236,7 +306,7 @@ class SearchRewriter(GraphRewriter):
                 Dn = g.descendants_in_span(Sn, kmax, DFS_CAP)
                 if Dn is None:
                     continue
-                for (rhs, _), (qp, cp), dead, local, qmap, cmap in opts:
+                for (rhs, tag), (qp, cp), dead, local, qmap, cmap in opts:
                     if dead is not None:
                         if not allow_discard or not any(dead[0] in n.writes for n in Sn):
                             continue
@@ -252,16 +322,20 @@ class SearchRewriter(GraphRewriter):
                     if placed is None:
                         continue
                     new_ops, local_rhs = placed
-                    gain = self._gain(list(ops), new_ops)
-                    if gain <= (0,) * len(gain):
-                        continue
+                    if tag is ALT:                 # judged by the schedule alone
+                        if tuple(new_ops) == ops:
+                            continue
+                    else:
+                        gain = self._gain(list(ops), new_ops)
+                        if gain <= (0,) * len(gain):
+                            continue
                     out.append(([pos[n] for n in Sn], sorted(pos[d] for d in Dn), new_ops,
                                 (local, local_rhs, None if dead is None else dead[1]),
-                                None if dead is None else dead[0]))
+                                None if dead is None else dead[0], tag is ALT))
         return out
 
     def _apply_local(self, entries, move):
-        S, D, new_ops, _, _ = move
+        S, D, new_ops = move[:3]
         lo, hi = S[0], S[-1]
         Sset, Dset = set(S), set(D)
         A = [entries[i] for i in range(lo, hi) if i not in Sset and i not in Dset]
@@ -281,13 +355,15 @@ class SearchRewriter(GraphRewriter):
         def sig(es):
             return tuple(e.item.op if e.item.op is not None else ("@", e.id) for e in es)
 
-        start = (self._local_key(entries, ready0, wires), entries, ())
-        seen = {sig(entries)}
+        # ties are broken by the circuit itself, not by the order moves were generated in
+        # (which follows set iteration over objects and changes from run to run)
+        start = (self._local_key(entries, ready0, wires), entries, (), sig(entries))
+        seen = {start[3]}
         results = [start]
         frontier = [start]
         for _ in range(self.max_depth):
             kids = []
-            for _, es, hist in frontier:
+            for pkey, es, hist, _ in frontier:
                 fr = fresh | {e.id for h in hist for e in h[2]}
                 for mv in self._moves(es, fr, dead_after, allow_discard):
                     child, new = self._apply_local(es, mv)
@@ -295,16 +371,19 @@ class SearchRewriter(GraphRewriter):
                     if s in seen:
                         continue
                     seen.add(s)
+                    key = self._local_key(child, ready0, wires)
+                    if mv[5] and self.alt_strict and not key < pkey:
+                        continue
                     S_ids = tuple(es[i].id for i in mv[0])
                     rec = (S_ids, mv[2], tuple(new), mv[3], mv[4])
-                    kids.append((self._local_key(child, ready0, wires), child, hist + (rec,)))
+                    kids.append((key, child, hist + (rec,), s))
             if not kids:
                 break
-            kids.sort(key=lambda k: k[0])
+            kids.sort(key=lambda k: (k[0], k[3]))
             frontier = kids[:self.local_beam]
             results += kids
             self.stats["local_states"] = self.stats.get("local_states", 0) + len(kids)
-        results.sort(key=lambda k: k[0])
+        results.sort(key=lambda k: (k[0], k[3]))
         return results[:self.children]
 
     # ----- one window for one state -----
@@ -384,7 +463,7 @@ class SearchRewriter(GraphRewriter):
         wires = sorted(local_wires)
         local_ready0 = {w: ready0[w] for w in local_wires if w in ready0}
         out = []
-        for key, es, hist in self._local_search(entries, local_ready0, wires, fresh, dead, allow_discard):
+        for key, es, hist, _ in self._local_search(entries, local_ready0, wires, fresh, dead, allow_discard):
             ready = dict(ready0)
             placed = []
             for e in es + desc:
@@ -477,8 +556,9 @@ class SearchRewriter(GraphRewriter):
                     if s in seen:
                         continue
                     seen.add(s)
-                    kids.append(child)
-            kids.sort(key=lambda s: s.key)
+                    kids.append((child.key, s, child))
+            kids.sort(key=lambda k: k[:2])
+            kids = [k[2] for k in kids]
             beam = kids[:self.beam]
             self._opts.clear() if len(self._opts) > 200000 else None
         best = min(beam, key=lambda s: (s.key[0], s.key[2], s.key[3]))
@@ -493,7 +573,17 @@ class SearchRewriter(GraphRewriter):
             h, local = h
             rewrites.extend(reversed(local))
         rewrites.reverse()
-        self._replay(items, base, rewrites, best)
+        n_rec, n_log, n_app = len(self.records), len(self.log), self.applied
+        try:
+            self._replay(items, base, rewrites, best)
+        except ReplayError:
+            # the search's local view admitted a set that is not convex in the whole circuit:
+            # drop this pass (its input stays) rather than emit anything unproved
+            del self.records[n_rec:]
+            del self.log[n_log:]
+            self.applied = n_app
+            self.stats["replay_rejected"] = self.stats.get("replay_rejected", 0) + 1
+            return False
         return True
 
     def _replay(self, items, base, rewrites, best):
@@ -505,12 +595,12 @@ class SearchRewriter(GraphRewriter):
             kmax = nodes[-1].key
             D = g.descendants_in_span(nodes, kmax, len(g.order) + 1)
             if D is None:
-                raise AssertionError("search: a rewritten set is not convex in the circuit")
+                raise ReplayError("search: a rewritten set is not convex in the circuit")
             if dead is not None:
                 first = g.first_after(dead, D, kmax)
                 if not (first is not None and dead not in first.reads and first.op is not None
                         and first.op[0] == "measure" and first.op[2] == dead):
-                    raise AssertionError("search: a discarded bit is live in the circuit")
+                    raise ReplayError("search: a discarded bit is live in the circuit")
             self.records.append({"S": [g.position(x) for x in nodes],
                                  "D": sorted(g.position(d) for d in D),
                                  "rhs": [list(op) for op in new_ops], "discard": dead})
@@ -525,7 +615,7 @@ class SearchRewriter(GraphRewriter):
         final = sorted(map(repr, (it.op if it.op is not None else id(it.inst) for it in out)))
         want = sorted(map(repr, (e.item.op if e.item.op is not None else id(e.item.inst) for e in best.prefix)))
         if final != want:
-            raise AssertionError("search: replay does not give the searched circuit")
+            raise ReplayError("search: replay does not give the searched circuit")
         self.stats["rewrites"] = self.stats.get("rewrites", 0) + len(rewrites)
         items[:] = out
         return items

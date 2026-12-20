@@ -12,6 +12,7 @@ from qiskit.quantum_info import random_density_matrix
 from qiskit.transpiler import PassManager
 
 from superopt.certify import Checker
+from superopt.circuit import OP_ARGS as OP_KINDS
 from superopt.graph_rewrite import GraphRewriter
 from superopt.reverify import check_windows
 from superopt.rewrite_pass import DynamicRulesPass, _append, _item_from_op, _to_item, _GATES, T_GATES, load_rules
@@ -145,3 +146,72 @@ def test_rewriter_options_reach_the_search(table):
     with pytest.raises(ValueError):
         DynamicRulesPass(table, matcher="search", objective="weight")
     assert isinstance(DynamicRulesPass(table, matcher="graph", objective="duration").rewriter, GraphRewriter)
+
+
+# ---------- alternative equal pieces ----------
+
+@pytest.fixture(scope="module")
+def alternatives(tmp_path_factory):
+    """The alternatives index of experiments/v2/alternatives.py, at 3 qubits and 3 operations."""
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "experiments", "v2"))
+    import alternatives as A
+    from superopt.search_rewrite import Alternatives
+    path = str(tmp_path_factory.mktemp("alt") / "alt3.npz")
+    A.build_index(3, 3, path, log=lambda *a: None)
+    return Alternatives(path)
+
+
+def test_alternatives_are_equal_pieces_on_the_same_wires(alternatives):
+    from superopt import kraus
+    from superopt.packed_table import PackedTable
+    rng = random.Random(7)
+    keys = sorted(alternatives._pos)
+    assert len(keys) > 1000
+    n_checked = 0
+    for code in rng.sample(keys, 300):
+        lhs = alternatives._decode(code)
+        wires = {(k, a) for op in lhs for k, a in zip(OP_KINDS[op[0]], op[1:])}
+        for alt in alternatives.get(lhs):
+            assert alt != lhs
+            assert {(k, a) for op in alt for k, a in zip(OP_KINDS[op[0]], op[1:])} <= wires
+            assert kraus.equivalent(lhs, alt)
+            n_checked += 1
+    assert n_checked >= 300
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_search_with_alternatives_is_proved_and_the_same_channel(table, alternatives, seed):
+    rng = random.Random(500 + seed)
+    n, m = 3, 2
+    qc = circuit(random_ops(rng, n, m, 24), n, m)
+    out, log, cert = run(table, qc, "search", window=4, beam=3, alternatives=alternatives)
+    assert check_windows(log)
+    assert Checker().check(cert)
+    rho = random_density_matrix(2 ** n, seed=seed).data
+    a, b = channel(qc, rho), channel(out, rho)
+    for k in set(a) | set(b):
+        assert np.allclose(a.get(k, 0), b.get(k, 0), atol=1e-9)
+    s_in = schedule([_item_from_op(op) for op in ops_of(qc)])[0]
+    s_out = schedule([_item_from_op(op) for op in ops_of(out)])[0]
+    assert s_out <= s_in
+
+
+def test_a_pass_whose_rewrites_do_not_replay_is_dropped(table, monkeypatch):
+    """If the searched rewrites do not replay on the whole circuit, the pass keeps its input
+    and leaves no record behind."""
+    from superopt import search_rewrite as SR
+
+    def fail(self, items, base, rewrites, best):
+        self.records.append({"S": [0], "D": [], "rhs": [], "discard": None})   # half-written
+        self.log.append(None)
+        raise SR.ReplayError("forced")
+    monkeypatch.setattr(SR.SearchRewriter, "_replay", fail)
+    qc = circuit([("h", 0), ("h", 0), ("x", 1), ("x", 1), ("cx", 0, 1), ("cx", 0, 1)], 2, 1)
+    rp = DynamicRulesPass(table, matcher="search", objective="duration")
+    pm = PassManager([rp])
+    out = pm.run(qc.copy())
+    assert ops_of(out) == ops_of(qc)
+    assert rp.rewriter.records == [] and rp.rewriter.log == []
+    assert rp.rewriter.stats["replay_rejected"] >= 1
+    assert Checker().check(pm.property_set["dynamic_rules_certificate"])

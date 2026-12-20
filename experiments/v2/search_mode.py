@@ -3,7 +3,8 @@
 Both use the same table: the complete 4-qubit Clifford+T ECC-K table with every minimal
 5-operation rule (five_ops.py). The greedy matcher (graph_rewrite.GraphRewriter) applies
 the rewrite that most lowers the serial duration, root by root; the search mode is a beam
-search over window replacements on the modeled Kingston schedule. Reported: the modeled
+search over window replacements on the modeled Kingston schedule; search_alt also moves to
+alternative equal pieces (alternatives.py, which must be run first). Reported: the modeled
 Kingston duration after mapping (hardware.to_device: Qiskit O3 onto Kingston, best of
 transpiler seeds 0-2, the measure of every other experiment here) and the optimizer's run
 time (the rule pass alone; mapping is the same final step for every pipeline and timed
@@ -16,6 +17,7 @@ output's distribution equals the ideal one (atol 1e-9).
 Parts
   --part tune         the defaults' choice: settings on random circuits whose seeds are
                       apart from every evaluation (9000 + i), modeled logical schedule only
+  --part tune_alt     the same for how alternative pieces are allowed (search_alt's setting)
   --part benchmarks   the 100 benchmarks (rerun_100.py's suite and preprocessing)
   --part random       random_dynamic(n, 6n, seed, m=2), seeds 7000 + i, i < --per-size,
                       n in population.TIME_POOL (2 to 156 qubits): the circuits of
@@ -48,6 +50,10 @@ PIPELINES = {   # label: (matcher, search options)
     "greedy5": ("graph", None),
     "search": ("search", None),
     "search_no_beam": ("search", {"beam": 1, "local_beam": 1, "children": 1}),
+    # moves also to alternative equal pieces (experiments/v2/alternatives.py), taken only when they
+    # shorten the local part; one candidate (the setting chosen by --part tune_alt)
+    "search_alt": ("search", {"alternatives": os.path.join(CKPT, "alternatives_clifford_t_4q.npz"),
+                              "alt_strict": True, "beam": 1, "local_beam": 1, "children": 1}),
 }
 TUNE = {"w4_r3": {"window": 4, "reopen": 3}, "w4_r5": {"window": 4, "reopen": 5},
         "w8_r5": {"window": 8, "reopen": 5},
@@ -55,6 +61,13 @@ TUNE = {"w4_r3": {"window": 4, "reopen": 3}, "w4_r5": {"window": 4, "reopen": 5}
         "w8_r5_beam2": {"window": 8, "reopen": 5, "beam": 2, "local_beam": 2, "children": 2},
         "w8_r5_beam8": {"window": 8, "reopen": 5, "beam": 8}}
 TUNE_SIZES, TUNE_PER_SIZE, TUNE_SEED0 = (3, 5, 8, 16, 32, 64, 128), 6, 9000
+ALT_FILE = os.path.join(CKPT, "alternatives_clifford_t_4q.npz")
+TUNE_ALT = {"search": {}, "alt": {"alternatives": ALT_FILE},
+            "alt_strict": {"alternatives": ALT_FILE, "alt_strict": True},
+            "alt_depth4": {"alternatives": ALT_FILE, "max_depth": 4},
+            "alt_strict_no_beam": {"alternatives": ALT_FILE, "alt_strict": True, "beam": 1, "local_beam": 1,
+                                   "children": 1}}
+TUNE_ALT_SIZES, TUNE_ALT_PER_SIZE = (3, 8, 16, 32, 64), 4
 
 _PASSES = None
 _TABLE = None
@@ -73,8 +86,17 @@ def _init(path, pipelines):
     global _PASSES, _TABLE
     from superopt.packed_table import PackedTable
     from superopt.rewrite_pass import DynamicRulesPass
+    from superopt.search_rewrite import Alternatives
     _TABLE = PackedTable.from_file(path, 4)
-    _PASSES = {label: (matcher, opts) for label, (matcher, opts) in pipelines.items()}
+    alts = {}                                    # load each alternatives file once per worker
+    _PASSES = {}
+    for label, (matcher, opts) in pipelines.items():
+        if opts and isinstance(opts.get("alternatives"), str):
+            f = opts["alternatives"]
+            if f not in alts:
+                alts[f] = Alternatives(f)
+            opts = dict(opts, alternatives=alts[f])
+        _PASSES[label] = (matcher, opts)
 
 
 def _make(label):
@@ -102,7 +124,8 @@ def _run_pipelines(pre, ideal=None, device=True):
     mapped = hw.to_device(pre) if device else None
     map_ms = (time.perf_counter() - t) * 1000
     sched, serial = _logical(pre)
-    out["matched"] = {"pass_ms": 0.0, "map_ms": round(map_ms, 1), "rewrites": 0, "ops": pre.size(),
+    out["matched"] = {"pass_ms": 0.0, "map_ms": round(map_ms, 1), "rewrites": 0, "replay_rejected": 0,
+                      "ops": pre.size(),
                       "logical_ps": sched, "serial_ps": serial,
                       "device_ns": round(hw.duration(mapped) * 1e9, 1) if device else None,
                       "certified": True, "output_match": _match(mapped, ideal)}
@@ -124,6 +147,7 @@ def _run_pipelines(pre, ideal=None, device=True):
         if ok is False:
             raise AssertionError(f"{label}: output distribution changed")
         out[label] = {"pass_ms": round(ms, 1), "map_ms": round(map_ms, 1), "rewrites": len(rlog),
+                      "replay_rejected": getattr(rp.rewriter, "stats", {}).get("replay_rejected", 0),
                       "ops": res.size(), "logical_ps": sched, "serial_ps": serial,
                       "device_ns": round(hw.duration(mapped) * 1e9, 1) if device else None,
                       "certified": True, "output_match": ok}
@@ -181,6 +205,17 @@ def _compare(rows_by, labels, base="matched"):
             "total_duration_ratio": round(float(d.sum() / g.sum()), 4),
             "run_time_ratio": round(float(np.mean([rows_by[k][label]["pass_ms"] for k in keys])
                                           / np.mean([rows_by[k]["greedy5"]["pass_ms"] for k in keys])), 2)}
+    if "search_alt" in labels:                   # what the alternative pieces add to the search
+        s_ = np.array([rows_by[k]["search"]["device_ns"] for k in keys])
+        d = np.array([rows_by[k]["search_alt"]["device_ns"] for k in keys])
+        mean, half = interval((s_ - d) / b * 100)
+        vs["search_alt vs search"] = {
+            "shorter_same_longer": [int(np.sum(d < s_ - 1e-6)), int(np.sum(abs(d - s_) <= 1e-6)),
+                                    int(np.sum(d > s_ + 1e-6))],
+            "mean_extra_gain_pct": round(mean, 3), "ci95_pct": round(half, 3),
+            "total_duration_ratio": round(float(d.sum() / s_.sum()), 4),
+            "run_time_ratio": round(float(np.mean([rows_by[k]["search_alt"]["pass_ms"] for k in keys])
+                                          / np.mean([rows_by[k]["search"]["pass_ms"] for k in keys])), 2)}
     # best of the two on the device (one extra mapping)
     s_ = np.array([rows_by[k]["search"]["device_ns"] for k in keys])
     best = np.minimum(g, s_)
@@ -251,7 +286,7 @@ def part_random(args):
     from population import TIME_POOL, TIME_SEED0, _write_rows, interval
     t0 = time.time()
     path = _table_path()
-    ck = os.path.join(CKPT, f"search_mode_random_{args.per_size}.jsonl")
+    ck = os.path.join(CKPT, f"search_mode_random_{args.per_size}_{len(PIPELINES)}pipelines.jsonl")
     done = {}
     if os.path.exists(ck):
         with open(ck) as fh:
@@ -351,13 +386,39 @@ def part_tune(args):
         log(n, {k: (v["logical_gain_pct"], v["pass_ms"]) for k, v in row.items()})
 
 
+def part_tune_alt(args):
+    """How moves to alternative equal pieces are allowed: settings on the tuning seeds."""
+    t0 = time.time()
+    pipes = {k: ("search", v or None) for k, v in TUNE_ALT.items()}
+    jobs = [(n, TUNE_SEED0 + i) for n in TUNE_ALT_SIZES for i in range(TUNE_ALT_PER_SIZE)]
+    res = {}
+    with get_context("spawn").Pool(args.workers, initializer=_init, initargs=(_table_path(), pipes)) as pool:
+        for n, out in pool.imap_unordered(_tune_job, jobs):
+            for k, v in out.items():
+                res.setdefault(n, {}).setdefault(k, []).append(v)
+            log(n, {k: v for k, v in out.items()})
+    table = {n: {k: {"logical_gain_pct": round(float(np.mean([x[0] for x in v])), 2),
+                     "pass_ms": round(float(np.mean([x[1] for x in v])), 1)} for k, v in res[n].items()}
+             for n in sorted(res)}
+    summary = {"pool": f"random_dynamic(n, 6n, seed, m=2), seeds {TUNE_SEED0} + i, i < {TUNE_ALT_PER_SIZE}",
+               "metric": "modeled logical schedule (search_rewrite.schedule), mean reduction vs the O3 circuit",
+               "settings": {k: {kk: (os.path.basename(vv) if kk == "alternatives" else vv) for kk, vv in v.items()}
+                            for k, v in TUNE_ALT.items()},
+               "by_qubits": table, "seconds": round(time.time() - t0, 1)}
+    with open(os.path.join(RESULTS, "search_mode_tune_alt.json"), "w") as fh:
+        json.dump(summary, fh, indent=1)
+    for n, row in table.items():
+        log(n, {k: (v["logical_gain_pct"], v["pass_ms"]) for k, v in row.items()})
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", required=True, choices=["tune", "benchmarks", "random"])
+    ap.add_argument("--part", required=True, choices=["tune", "tune_alt", "benchmarks", "random"])
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--per-size", type=int, default=100)
     args = ap.parse_args()
-    {"tune": part_tune, "benchmarks": part_benchmarks, "random": part_random}[args.part](args)
+    {"tune": part_tune, "tune_alt": part_tune_alt, "benchmarks": part_benchmarks,
+     "random": part_random}[args.part](args)
 
 
 if __name__ == "__main__":

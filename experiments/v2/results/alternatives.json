@@ -1,0 +1,33 @@
+{
+ "space": "4 qubits, 2 bits, Clifford+T, every circuit of at most 4 operations",
+ "circuits": 15018571,
+ "classes": 1159387,
+ "canonical_left_sides": 440876,
+ "left_sides_with_alternatives": 248421,
+ "alternatives": 317795,
+ "alternatives_per_left_side": {
+  "1": 198498,
+  "2": 33951,
+  "3": 12632,
+  "4": 3201,
+  "5": 139
+ },
+ "serial_vs_left_side_ns": {
+  "lower": 167282,
+  "same": 129103,
+  "higher": 21410
+ },
+ "by_ranking": {
+  "serial": 214633,
+  "makespan": 16818,
+  "sum": 13713,
+  "wire0": 17212,
+  "wire1": 9372,
+  "wire2": 10290,
+  "wire3": 4857,
+  "wire4": 17173,
+  "wire5": 13727
+ },
+ "file": "experiments/checkpoints/v2/alternatives_clifford_t_4q.npz",
+ "seconds": 1272.0
+}
