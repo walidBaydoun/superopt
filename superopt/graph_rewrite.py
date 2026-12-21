@@ -65,6 +65,10 @@ RENUMBER_GAP = 1e-6     # smallest key gap before all keys are renumbered
 _WEIGHT = {}
 
 
+def _by_key(n):
+    return n.key
+
+
 def op_weight(op):
     """Integer error weight of one op (10^4 x the Kingston weight, ecc_dual.W)."""
     w = _WEIGHT.get(op[0])
@@ -323,7 +327,12 @@ class GraphRewriter(Rewriter):
 
     # ----- candidates -----
     def _sets(self, g, v):
-        """Connected sets of 2..max_ops matchable nodes whose smallest key is v's."""
+        """Connected sets of 2..max_ops matchable nodes whose smallest key is v's.
+
+        The sets come in an order that depends only on the circuit: each set is grown from
+        its nodes in key order. (Iterating the frozenset itself follows the nodes' hashes,
+        i.e. their memory addresses, and the search mode's results depend on the order of
+        its moves, so they changed from run to run.)"""
         out, seen = [], set()
         stack = [(frozenset((v,)), v.qubits, v.clbits)]
         while stack:
@@ -332,7 +341,7 @@ class GraphRewriter(Rewriter):
                 out.append(S)
             if len(S) >= self.max_ops:
                 continue
-            for u in S:
+            for u in sorted(S, key=_by_key):
                 for nb in g.neighbors(u):
                     if nb in S or nb.op is None or nb.key <= v.key:
                         continue

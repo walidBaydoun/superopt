@@ -249,3 +249,40 @@ def test_keep_couplings_removes_new_pairs(table, alternatives):
         assert _pairs(out) <= _pairs(qc)
         assert check_windows(log)
         assert Checker().check(cert)
+
+
+# ---------- the same output on every run ----------
+
+def _salted_hashes(monkeypatch, salt):
+    """Give the dependency-graph nodes hashes that change with salt, as memory addresses
+    change from run to run (a node's default hash is its address)."""
+    from superopt.graph_rewrite import _Node
+    monkeypatch.setattr(_Node, "__hash__", lambda self: hash((salt, self.uid)))
+
+
+def test_candidate_sets_come_in_the_same_order_whatever_the_hashes(table, monkeypatch):
+    from superopt.graph_rewrite import _Graph
+    rw = GraphRewriter(table, objective="duration")
+    items = [_item_from_op(op) for op in random_ops(random.Random(3), 3, 2, 40)]
+    orders = []
+    for salt in range(4):
+        _salted_hashes(monkeypatch, salt)
+        g = _Graph(items)
+        orders.append([[tuple(sorted(n.uid for n in S)) for S in rw._sets(g, v)]
+                       for v in g.order if v.op is not None])
+    assert sum(len(o) for o in orders[0]) > 100
+    assert all(o == orders[0] for o in orders)
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_search_with_alternatives_gives_the_same_output_whatever_the_hashes(table, alternatives, monkeypatch, seed):
+    """The search's moves come in an order fixed by the circuit, so its output and its rewrite
+    record do not depend on where in memory the nodes happen to be."""
+    qc = circuit(random_ops(random.Random(900 + seed), 3, 2, 40), 3, 2)
+    runs = []
+    for salt in range(3):
+        _salted_hashes(monkeypatch, salt)
+        out, log, cert = run(table, qc, "search", window=4, beam=1, local_beam=1, children=1,
+                             alternatives=alternatives, alt_strict=True)
+        runs.append((ops_of(out), cert["records"]))
+    assert all(r == runs[0] for r in runs)
