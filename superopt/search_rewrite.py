@@ -69,6 +69,7 @@ same record as the greedy matcher, and certify.Checker re-proves every step inde
 A discarded bit is used only if a rewritten instruction writes it, so its next use is the
 same in every topological order, and liveness is checked again during the replay.
 """
+from .certify import Checker
 from .ecc_dual import D as DURATION_PS
 from .graph_rewrite import DFS_CAP, GraphRewriter, _Graph, _item_from_op
 
@@ -77,6 +78,22 @@ ALT = "alternative"                 # tag of a move to an alternative equal piec
 
 class ReplayError(AssertionError):
     """The searched rewrites do not replay on the input's dependency graph."""
+
+
+def _wire_orders(nodes):
+    """Per wire, the order of the nodes on it: a qubit's nodes, a bit's writes, and each read of
+    a bit with the number of writes before it. Two orders of the same nodes give the same value
+    exactly when one is the other with neighbours that commute swapped (certify._signature)."""
+    sig, writes = {}, {}
+    for n in nodes:
+        for q in n.qubits:
+            sig.setdefault(("q", q), []).append(n.uid)
+        for c in n.writes:
+            sig.setdefault(("w", c), []).append(n.uid)
+            writes[c] = writes.get(c, 0) + 1
+        for c in n.reads - n.writes:
+            sig.setdefault(("r", c), set()).add((n.uid, writes.get(c, 0)))
+    return sig
 
 T_FF = DURATION_PS["if_z"]          # feed-forward latency (if_x = T_FF + x, if_z = T_FF + a virtual z)
 RESET_PS = DURATION_PS["reset"]
@@ -107,6 +124,9 @@ def _body_ps(circuit):
     return total
 
 
+_PLANS = {}                         # op -> its plan (a function of the op alone)
+
+
 def plan(item):
     """How an instruction is scheduled, following hardware.duration: (waits, updates, ps).
 
@@ -115,6 +135,16 @@ def plan(item):
     and leaves the bit alone; a copy sets only its target. A reset of a qubit that nothing
     has touched yet takes no time (advance): the mapping step removes it (the qubit starts
     in |0>, hardware.own_passes)."""
+    op = item.op
+    if op is None:
+        return _plan(item)
+    p = _PLANS.get(op)
+    if p is None:
+        p = _PLANS[op] = _plan(item)
+    return p
+
+
+def _plan(item):
     q = tuple(("q", x) for x in sorted(item.qubits))
     op = item.op
     if op is None:
@@ -257,12 +287,16 @@ class SearchRewriter(GraphRewriter):
         self.local_beam, self.children, self.max_depth = local_beam, children, max_depth
         self._next_id = 0
         self._opts = {}                    # tuple of ops of a candidate set -> table options
+        self._op_scores = {}               # op -> (serial duration, weight)
 
     # ----- per-instruction costs -----
     def _score_of(self, item):
         if item.op is None:
             return 0, 0
-        return self._score([item.op])
+        s = self._op_scores.get(item.op)
+        if s is None:
+            s = self._op_scores[item.op] = self._score([item.op])
+        return s
 
     def _fresh(self, item):
         e = _Entry(self._next_id, item, self)
@@ -359,7 +393,9 @@ class SearchRewriter(GraphRewriter):
         return out, new
 
     def _local_key(self, entries, ready0, wires):
-        _, ready = schedule([e.item for e in entries], ready0)
+        ready = dict(ready0)
+        for e in entries:                  # schedule(), from the plans the entries hold
+            advance(e.waits, e.upd, e.ps, ready)
         r = [ready.get(w, 0) for w in wires]
         serial = sum(e.serial for e in entries)
         weight = sum(e.weight for e in entries)
@@ -603,12 +639,31 @@ class SearchRewriter(GraphRewriter):
             return False
         return True
 
+    def _same_window(self, nodes, order, new_ops, dead):
+        """Whether the circuit's order of a rewritten set (nodes) still equals the right side:
+        yes if it is the search's order up to swaps of commuting neighbours, otherwise decided
+        by the exact proof certify.Checker makes of every record."""
+        if nodes == order or _wire_orders(nodes) == _wire_orders(order):
+            return True
+        self.stats["reordered_windows"] = self.stats.get("reordered_windows", 0) + 1
+        checker = self.__dict__.setdefault("_checker", Checker())
+        key = checker._local([n.op for n in nodes], [tuple(op) for op in new_ops], dead)
+        if key not in checker.proved:
+            checker.proved[key] = bool(checker.prove(*key))
+        return checker.proved[key]
+
     def _replay(self, items, base, rewrites, best):
         """Apply the chosen rewrites to the input's dependency graph, writing the record."""
         g = _Graph(items)
         node = {e.id: g.order[i] for i, e in enumerate(base)}
         for S_ids, new_ops, new_entries, entry, dead in rewrites:
-            nodes = sorted((node[i] for i in S_ids), key=lambda x: x.key)
+            order = [node[i] for i in S_ids]                   # the set in the search's order
+            nodes = sorted(order, key=lambda x: x.key)         # and in the circuit's
+            if not self._same_window(nodes, order, new_ops, dead):
+                # the search's lists and the circuit can place a rewrite's right side differently
+                # around an instruction it does not touch; a later set can then come in another
+                # order here, and the rule found for the search's order need not hold in this one
+                raise ReplayError("search: the rule does not hold in the circuit's order of the set")
             kmax = nodes[-1].key
             D = g.descendants_in_span(nodes, kmax, len(g.order) + 1)
             if D is None:

@@ -112,6 +112,7 @@ def test_search_output_is_proved_and_the_same_channel(table, seed):
     assert s_out <= s_in
 
 
+@pytest.mark.slow
 def test_search_never_lengthens_the_schedule_where_greedy_does(table):
     """On random circuits, greedy (serial objective) sometimes lengthens the modeled
     schedule; the search never does, and it is shorter than greedy on average."""
@@ -249,3 +250,70 @@ def test_keep_couplings_removes_new_pairs(table, alternatives):
         assert _pairs(out) <= _pairs(qc)
         assert check_windows(log)
         assert Checker().check(cert)
+
+
+# ---------- the same output on every run ----------
+
+def _salted_hashes(monkeypatch, salt):
+    """Give the dependency-graph nodes hashes that change with salt, as memory addresses
+    change from run to run (a node's default hash is its address)."""
+    from superopt.graph_rewrite import _Node
+    monkeypatch.setattr(_Node, "__hash__", lambda self: hash((salt, self.uid)))
+
+
+def test_candidate_sets_come_in_the_same_order_whatever_the_hashes(table, monkeypatch):
+    from superopt.graph_rewrite import _Graph
+    rw = GraphRewriter(table, objective="duration")
+    items = [_item_from_op(op) for op in random_ops(random.Random(3), 3, 2, 40)]
+    orders = []
+    for salt in range(4):
+        _salted_hashes(monkeypatch, salt)
+        g = _Graph(items)
+        orders.append([[tuple(sorted(n.uid for n in S)) for S in rw._sets(g, v)]
+                       for v in g.order if v.op is not None])
+    assert sum(len(o) for o in orders[0]) > 100
+    assert all(o == orders[0] for o in orders)
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_search_with_alternatives_gives_the_same_output_whatever_the_hashes(table, alternatives, monkeypatch, seed):
+    """The search's moves come in an order fixed by the circuit, so its output and its rewrite
+    record do not depend on where in memory the nodes happen to be."""
+    qc = circuit(random_ops(random.Random(900 + seed), 3, 2, 40), 3, 2)
+    runs = []
+    for salt in range(3):
+        _salted_hashes(monkeypatch, salt)
+        out, log, cert = run(table, qc, "search", window=4, beam=1, local_beam=1, children=1,
+                             alternatives=alternatives, alt_strict=True)
+        runs.append((ops_of(out), cert["records"]))
+    assert all(r == runs[0] for r in runs)
+
+
+def test_replay_drops_a_set_the_circuit_orders_so_that_the_rule_fails(table):
+    """The search's lists and the circuit place a right side differently around an
+    instruction it does not touch (here x = if_z(c1, q0)); a later set can then come in an
+    order in which its rule does not hold. The pattern of random_dynamic(156, 936, 7034) under
+    search_alt, on 4 qubits: the replay must reject it, not write a record certify rejects."""
+    from superopt.search_rewrite import ReplayError
+    rw = SearchRewriter(table, window=8, beam=1, local_beam=1, children=1)
+    # the circuit's order; the search's (time) order puts x after the two measurements into c0
+    items = [_item_from_op(op) for op in (("if_z", 1, 1), ("if_z", 1, 0), ("measure", 1, 0),
+                                          ("measure", 2, 0), ("measure", 3, 1))]
+    base = [rw._fresh(it) for it in items]
+    g1, x, m1, m2, m3 = base
+    # 1. {if_z(c1,q1), m(q1->c0), m(q2->c0)} -> copy(c1->c0), m(q1->c1), copy(c0->c1), m(q2->c0)
+    rhs1 = [("copy", 1, 0), ("measure", 1, 1), ("copy", 0, 1), ("measure", 2, 0)]
+    new1 = [rw._fresh(_item_from_op(op)) for op in rhs1]
+    # 2. in the search's list: m(q1->c1), copy(c0->c1), x, m(q3->c1) -> m(q1->c1), if_z(c0,q0), m(q3->c1);
+    #    in the circuit x comes first, and there the rule does not hold
+    rhs2 = [("measure", 1, 1), ("if_z", 0, 0), ("measure", 3, 1)]
+    new2 = [rw._fresh(_item_from_op(op)) for op in rhs2]
+    rewrites = [((g1.id, m1.id, m2.id), rhs1, tuple(new1), None, None),
+                ((new1[1].id, new1[2].id, x.id, m3.id), rhs2, tuple(new2), None, None)]
+    assert Checker().prove(*Checker()._local(
+        [("measure", 1, 1), ("copy", 0, 1), ("if_z", 1, 0), ("measure", 3, 1)], rhs2, None))
+    assert not Checker().prove(*Checker()._local(
+        [("if_z", 1, 0), ("measure", 1, 1), ("copy", 0, 1), ("measure", 3, 1)], rhs2, None))
+    with pytest.raises(ReplayError, match="circuit's order"):
+        rw._replay(list(items), base, rewrites, best=None)
+    assert len(rw.records) == 1                # the first rewrite holds in either order

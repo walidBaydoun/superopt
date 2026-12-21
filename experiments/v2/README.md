@@ -594,17 +594,36 @@ free) into a measurement on the critical path, 5.5 µs → 10.0 µs.
   checks the schedule model and, on 30 random circuits, that the output is the same
   channel as the input (dense computation) and never longer in the model. If the chosen
   rewrites do not replay (a set that is convex in the search's local view is not convex
-  in the whole circuit), the pass is dropped and its input kept, so nothing unproved is
-  ever written; how often this happened is in the results.
+  in the whole circuit, a discarded bit is live there, or a set comes in an order in which
+  its rule does not hold, below), the pass is dropped and its input kept, so nothing
+  unproved is ever written; how often this happened is in the results.
+* The search keeps its own instruction lists (in time order) and the replay works on the
+  input's list, and the two can place a right side differently around an instruction it
+  does not touch. When that right side writes a bit its left side only read, a later set
+  can come in a different order in the circuit than in the search's list, and its rule need
+  not hold in that order. The replay therefore compares each set's order in the circuit
+  with the search's (per wire, as `certify.py` does); where they differ beyond swaps of
+  commuting neighbours, the rule is proved again in the circuit's order with the
+  certificate checker's own exact proof, and the pass is dropped if it does not hold.
+  Before this check, such a record stopped the run at the certificate check (random
+  circuit 156 qubits, seed 7034, with alternative pieces); no published output was
+  affected, since every published output passed that check.
 * Ties between equally good circuits are broken by the circuits themselves (their
-  instruction lists), so a rerun gives the same output. (A first version broke ties by
-  the order moves were generated in, which follows Python's set iteration and changed
-  between runs: 21 of 1,400 random circuits came out with a different modeled schedule on
-  a rerun. The settings runs below used that version; the results are from the fixed one.)
+  instruction lists), and the candidate sets of each node are enumerated in circuit order,
+  so a rerun gives the same output and the same record. (A first version broke ties by the
+  order moves were generated in, which follows Python's set iteration and changed between
+  runs: 21 of 1,400 random circuits came out with a different modeled schedule on a rerun.
+  A second still enumerated the candidate sets in set order, by object address; that left
+  the search with alternatives irreproducible, with different outputs on 2 of 3 circuits
+  at 64 qubits from run to run. Every number in this section, the settings runs included,
+  is from the code with both fixes; on another machine (Linux, same package versions) the
+  rule passes gave the same instruction counts and modeled schedules on the 100 benchmarks
+  and on 58 random circuits of 156 qubits, for all four pipelines.)
 * Settings were chosen on random circuits with seeds apart from every evaluation
   (`--part tune`, seeds 9000 + i). On the final code, every setting tried beats the greedy
-  matcher's modeled schedule at 3, 8, 16, 32, 64 and 128 qubits and loses at 5 (24.9% vs
-  27.3%); no setting is best at every size, and settings differ by up to 4 points.
+  matcher's modeled schedule at 3, 8, 32, 64 and 128 qubits and loses at 5 (at most 24.9%
+  vs 27.3%); at 16 every setting but one (window 4, 3 reopened, 27.3% vs 28.2%) beats it.
+  No setting is best at every size, and settings differ by up to 4 points.
 
 **Alternative equal pieces** (`alternatives.py`, `SearchRewriter(alternatives=...)`). The
 table gives one replacement per piece: the member of its class with the lowest serial
@@ -636,14 +655,17 @@ per size; modeled logical schedule, mean reduction against O3, and mean run time
 
 | qubits | search | every alternative, full beam | taken only if shorter, full beam | every alternative, depth 4 | taken only if shorter, one candidate |
 |---:|---:|---:|---:|---:|---:|
-| 3 | 25.5% (0.1 s) | 25.6% (0.5 s) | 25.5% (0.2 s) | 25.5% (0.3 s) | 25.5% (0.1 s) |
-| 8 | 25.4% (0.2 s) | 36.6% (7.8 s) | 36.7% (3.9 s) | 36.7% (3.8 s) | 36.7% (0.6 s) |
-| 16 | 31.4% (0.6 s) | 47.0% (33 s) | 43.3% (14 s) | 46.8% (16 s) | 46.8% (2.6 s) |
-| 32 | 31.3% (1.3 s) | 53.9% (110 s) | 50.1% (45 s) | 50.8% (43 s) | 51.3% (4.7 s) |
-| 64 | 30.1% (3.7 s) | 61.7% (290 s) | 63.3% (184 s) | 59.8% (109 s) | 61.8% (29 s) |
+| 3 | 25.5% (0.06 s) | 25.6% (0.4 s) | 25.5% (0.09 s) | 25.5% (0.2 s) | 25.5% (0.03 s) |
+| 8 | 25.4% (0.09 s) | 36.6% (6.9 s) | 36.7% (3.1 s) | 36.7% (2.7 s) | 36.7% (0.3 s) |
+| 16 | 31.4% (0.4 s) | 47.0% (25 s) | 41.8% (9.8 s) | 42.7% (9.0 s) | 44.8% (1.1 s) |
+| 32 | 30.9% (1.0 s) | 52.6% (111 s) | 52.0% (29 s) | 52.1% (45 s) | 53.7% (4.6 s) |
+| 64 | 30.5% (3.0 s) | 63.0% (287 s) | 64.5% (115 s) | 61.3% (71 s) | 61.9% (9.7 s) |
 
-The last setting keeps the gain at a tenth of the cost and is the one evaluated below
-(`search_alt`: alternatives taken only when they shorten the local part, beam widths 1).
+The last setting keeps most of the gain (it is the best at 8 and 32 qubits and within 2.6
+points of the best elsewhere) at under a twentieth of the run time of the first
+alternatives setting and under a sixth of the other two from 8 qubits up, and is the one
+evaluated below (`search_alt`: alternatives taken only when they shorten the local part, beam
+widths 1).
 A first benchmark run with every alternative and the full beam reached 27.8% mean (median
 30.4%) at 7.1 s per circuit, 72 times greedy's run time.
 
@@ -652,15 +674,15 @@ workers in parallel); run time is the rule pass alone (mapping is the same final
 all and is not included). Kingston duration after mapping, reduction against the
 matched O3 circuit.
 
-**The 100 benchmarks** (`--part benchmarks`, 28 s). The greedy rows equal Section 9's
+**The 100 benchmarks** (`--part benchmarks`, 33 s). The greedy rows equal Section 9's
 run of the same pipeline on all 100 benchmarks.
 
 | pipeline | mean | median | total | shorter / same / longer than O3 | run time, mean (median) |
 |---|---:|---:|---:|---:|---:|
-| greedy, 5-operation table, graph matcher | 15.1% | 12.0% | 19.4% | 85 / 10 / 5 | 0.12 s (0.08 s) |
-| search | 20.1% | 19.4% | 23.5% | 88 / 12 / 0 | 0.30 s (0.11 s) |
-| search without beam (widths 1) | 19.7% | 19.3% | 22.9% | 86 / 13 / 1 | 0.14 s (0.08 s) |
-| search with alternative pieces (one candidate, strict) | 25.3% | 27.8% | 29.1% | 93 / 6 / 1 | 0.54 s (0.36 s) |
+| greedy, 5-operation table, graph matcher | 15.1% | 12.0% | 19.4% | 85 / 10 / 5 | 0.05 s (0.03 s) |
+| search | 20.1% | 19.4% | 23.5% | 88 / 12 / 0 | 0.20 s (0.05 s) |
+| search without beam (widths 1) | 19.7% | 19.3% | 22.9% | 86 / 13 / 1 | 0.05 s (0.03 s) |
+| search with alternative pieces (one candidate, strict) | 25.3% | 27.8% | 29.1% | 93 / 6 / 1 | 0.29 s (0.18 s) |
 
 Against greedy, the search is shorter on 30 benchmarks, the same on 55 and longer on 15
 (mean +5.0 ± 3.3 points; total duration 5.1% lower). In its own model it is longer than
@@ -672,53 +694,55 @@ mapping and gives 20.8% (90 / 10 / 0).
 With alternative pieces the search is shorter than without on 63 benchmarks, the same on
 28 and longer on 9 (mean +5.2 ± 1.9 points, total duration 7.4% lower), and shorter than
 greedy on 62 and longer on 12 (3 of them longer in the model; mean +10.2 ± 3.6 points over
-greedy, total duration 12.1% lower, at 4.68 times greedy's run time); 1 benchmark ends
+greedy, total duration 12.1% lower, at 6.0 times greedy's run time); 1 benchmark ends
 longer than O3 (random_n4_d24_s105; greedy: 5, search: 0).
 
-**Random circuits from 2 to 156 qubits** (`--part random --per-size 100`, 48 min): the
+**Random circuits from 2 to 156 qubits** (`--part random --per-size 100`, 40 min): the
 first 100 circuits of each size of `population.py --part time`; the greedy rows equal that
 run on 1400 / 1400. Mean reduction against O3; the differences are against greedy, with
 95% t-intervals; run times in seconds per circuit (greedy / search / search with alternatives).
 
 | qubits | greedy | search | difference | with alternatives | difference | alternatives vs search: shorter / same / longer | run time (s) |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 16.7% | 18.7% | +2.0 ± 1.7 | 21.8% | +5.1 ± 2.6 | 27 / 70 / 3 | 0.02 / 0.03 / 0.03 |
-| 3 | 16.0% | 18.4% | +2.4 ± 1.6 | 23.4% | +7.4 ± 2.7 | 48 / 46 / 6 | 0.05 / 0.09 / 0.12 |
-| 4 | 18.4% | 21.6% | +3.2 ± 1.4 | 25.6% | +7.2 ± 2.5 | 56 / 33 / 11 | 0.09 / 0.17 / 0.30 |
-| 6 | 21.7% | 26.0% | +4.3 ± 2.0 | 32.3% | +10.6 ± 3.0 | 63 / 20 / 17 | 0.15 / 0.32 / 0.63 |
-| 8 | 21.9% | 26.7% | +4.8 ± 2.2 | 33.8% | +11.9 ± 2.5 | 72 / 8 / 20 | 0.22 / 0.48 / 1.18 |
-| 12 | 23.3% | 27.3% | +4.1 ± 1.9 | 36.7% | +13.4 ± 2.7 | 79 / 3 / 18 | 0.37 / 0.70 / 2.26 |
-| 16 | 23.9% | 26.7% | +2.9 ± 1.6 | 39.6% | +15.7 ± 2.7 | 86 / 1 / 13 | 0.47 / 1.04 / 3.67 |
-| 24 | 25.3% | 29.8% | +4.5 ± 1.9 | 44.6% | +19.3 ± 2.5 | 89 / 0 / 11 | 0.72 / 1.37 / 6.09 |
-| 32 | 25.4% | 28.9% | +3.4 ± 1.7 | 46.2% | +20.8 ± 2.4 | 92 / 0 / 8 | 0.98 / 1.85 / 8.50 |
-| 48 | 26.7% | 29.6% | +2.9 ± 1.7 | 50.7% | +24.0 ± 2.0 | 100 / 0 / 0 | 1.53 / 2.89 / 15.80 |
-| 64 | 23.9% | 27.0% | +3.0 ± 1.7 | 51.0% | +27.1 ± 1.8 | 100 / 0 / 0 | 2.19 / 4.09 / 21.06 |
-| 96 | 25.4% | 27.7% | +2.3 ± 1.6 | 53.4% | +28.1 ± 1.8 | 100 / 0 / 0 | 3.47 / 6.74 / 33.91 |
-| 128 | 23.7% | 25.4% | +1.6 ± 1.4 | 54.3% | +30.6 ± 1.8 | 100 / 0 / 0 | 4.65 / 9.27 / 48.35 |
-| 156 | 23.1% | 24.5% | +1.3 ± 1.3 | 55.9% | +32.7 ± 1.7 | 100 / 0 / 0 | 5.97 / 12.21 / 57.64 |
+| 2 | 16.7% | 18.7% | +2.0 ± 1.7 | 21.8% | +5.1 ± 2.6 | 27 / 70 / 3 | 0.01 / 0.01 / 0.01 |
+| 3 | 16.0% | 18.4% | +2.4 ± 1.6 | 23.4% | +7.4 ± 2.7 | 48 / 46 / 6 | 0.01 / 0.03 / 0.04 |
+| 4 | 18.4% | 21.6% | +3.2 ± 1.4 | 25.6% | +7.2 ± 2.5 | 56 / 33 / 11 | 0.02 / 0.06 / 0.11 |
+| 6 | 21.7% | 26.0% | +4.3 ± 2.0 | 32.3% | +10.6 ± 3.0 | 63 / 20 / 17 | 0.04 / 0.13 / 0.25 |
+| 8 | 21.9% | 26.7% | +4.8 ± 2.2 | 33.8% | +11.9 ± 2.5 | 72 / 8 / 20 | 0.06 / 0.20 / 0.48 |
+| 12 | 23.3% | 27.3% | +4.1 ± 1.9 | 36.7% | +13.4 ± 2.7 | 79 / 3 / 18 | 0.09 / 0.28 / 0.86 |
+| 16 | 23.9% | 26.7% | +2.9 ± 1.6 | 39.7% | +15.8 ± 2.7 | 86 / 1 / 13 | 0.14 / 0.49 / 1.51 |
+| 24 | 25.3% | 29.8% | +4.5 ± 1.9 | 44.6% | +19.4 ± 2.5 | 89 / 0 / 11 | 0.27 / 0.83 / 3.13 |
+| 32 | 25.4% | 28.9% | +3.4 ± 1.7 | 46.3% | +20.8 ± 2.4 | 92 / 0 / 8 | 0.30 / 0.91 / 3.57 |
+| 48 | 26.7% | 29.4% | +2.7 ± 1.7 | 50.7% | +24.1 ± 2.0 | 100 / 0 / 0 | 0.54 / 1.57 / 6.86 |
+| 64 | 23.9% | 26.9% | +3.0 ± 1.7 | 51.1% | +27.2 ± 1.8 | 100 / 0 / 0 | 1.43 / 4.21 / 17.06 |
+| 96 | 25.4% | 27.7% | +2.3 ± 1.6 | 53.3% | +27.9 ± 1.8 | 100 / 0 / 0 | 1.90 / 5.68 / 21.37 |
+| 128 | 23.7% | 25.4% | +1.6 ± 1.4 | 54.5% | +30.8 ± 1.8 | 100 / 0 / 0 | 2.77 / 8.23 / 32.02 |
+| 156 | 23.1% | 24.4% | +1.3 ± 1.3 | 56.0% | +32.8 ± 1.7 | 100 / 0 / 0 | 3.65 / 10.95 / 37.39 |
 
-Over all 1,400 circuits: greedy 22.5%, search 25.6% (+3.1 ± 0.5 points over greedy,
-1.98 times its run time), search with alternatives 40.7% (+18.1 ± 0.8 points over
-greedy, +15.1 ± 0.7 over the search, 9.56 times greedy's run time). Longer than O3: greedy
-82, search 33, with alternatives 25 circuits. Without the beam the search gets 25.3% at
-0.88 times greedy's run time. The search's difference over greedy is above zero at every
+Over all 1,400 circuits: greedy 22.5%, search 25.6% (+3.0 ± 0.5 points over greedy,
+2.99 times its run time), search with alternatives 40.7% (+18.2 ± 0.8 points over
+greedy, +15.1 ± 0.7 over the search, 11.1 times greedy's run time). Longer than O3: greedy
+82, search 33, with alternatives 25 circuits. Without the beam the search gets 25.4% at
+0.95 times greedy's run time. The search's difference over greedy is above zero at every
 size up to 128 qubits; at 156 the interval includes zero, and per circuit the search loses
-to greedy often on wide circuits (35 of 100 at 156 qubits), where mapping adds most and
+to greedy often on wide circuits (36 of 100 at 156 qubits), where mapping adds most and
 the model, which has no routing, is furthest from the device. With alternatives the
 difference over the search is above zero at every size, and from 48 qubits up it is
 shorter on every circuit. Passes dropped because their rewrites did not replay on the
-whole circuit: 5, one each on 5 circuits with alternatives (at 48, 96, 128, 128 and 156
-qubits); none without alternatives and none on the benchmarks.
+whole circuit: 7, one each on 7 circuits with alternatives (at 48, 96, 128, 128, 156, 156
+and 156 qubits): 4 because a set came in an order in which its rule does not hold, 2
+because a set was not convex and 1 because a discarded bit was live; none without
+alternatives and none on the benchmarks.
 
 **What the gain comes from.** Without the beam (one circuit, one local candidate) the
-search keeps most of its gain: 25.3% on the random circuits and 19.7% on the benchmarks,
-at 0.88 and 1.24 times greedy's run time. The gain comes mainly from optimizing the
+search keeps most of its gain: 25.4% on the random circuits and 19.7% on the benchmarks,
+at 0.95 and 1.05 times greedy's run time. The gain comes mainly from optimizing the
 schedule instead of the serial sum, with repeated window passes; the beam adds 0.2 to 0.5
 points on average. The alternative pieces add the most, and more on wider circuits (from
-+3.1 points over the search at 2 qubits to +31.4 at 156): a moved measurement or a
++3.1 points over the search at 2 qubits to +31.5 at 156): a moved measurement or a
 conditional gate in place of a CX lets a long measurement overlap work on other wires, and
 wider circuits have more such work. Their run time grows with width as well, to
-58 s per circuit at 156 qubits.
+37 s per circuit at 156 qubits.
 
 ## 12. Standard suites: MQT Bench and QASMBench (`standard_suites.py`)
 
@@ -753,14 +777,14 @@ about 35 minutes with 4 workers at low priority. Kingston duration, reduction ag
 
 | circuits | n | greedy | search | search with alternatives | run time (s): greedy / search / alternatives |
 |---|---:|---:|---:|---:|---:|
-| all | 180 | 2.5% (37 / 134 / 9) | 2.1% (33 / 134 / 13) | -4.4% (67 / 61 / 52) | 0.22 / 1.33 / 8.07 |
-| MQT Bench | 125 | 3.5% (31 / 90 / 4) | 3.0% (27 / 90 / 8) | -5.7% (47 / 49 / 29) | 0.20 / 1.58 / 5.30 |
-| QASMBench | 55 | 0.2% (6 / 44 / 5) | 0.2% (6 / 44 / 5) | -1.3% (20 / 12 / 23) | 0.27 / 0.79 / 14.38 |
-| dynamic (mid-circuit measurement, reset or feed-forward) | 22 | 0.9% (6 / 15 / 1) | 1.1% (6 / 16 / 0) | 13.8% (16 / 5 / 1) | 0.29 / 0.50 / 5.55 |
-| unitary (measurements only at the end) | 158 | 2.7% (31 / 119 / 8) | 2.3% (27 / 118 / 13) | -6.9% (51 / 56 / 51) | 0.21 / 1.45 / 8.42 |
-| 2-16 qubits | 90 | 2.8% (19 / 66 / 5) | 2.9% (17 / 68 / 5) | 0.5% (32 / 40 / 18) | 0.09 / 0.43 / 0.69 |
-| 17-64 qubits | 63 | 2.5% (14 / 47 / 2) | 1.8% (11 / 46 / 6) | -16.3% (25 / 17 / 21) | 0.30 / 2.49 / 8.64 |
-| 65-156 qubits | 27 | 1.4% (4 / 21 / 2) | 0.3% (5 / 20 / 2) | 7.4% (10 / 4 / 13) | 0.48 / 1.67 / 31.34 |
+| all | 180 | 2.5% (37 / 134 / 9) | 2.1% (33 / 134 / 13) | -4.5% (66 / 61 / 53) | 0.16 / 1.09 / 4.49 |
+| MQT Bench | 125 | 3.5% (31 / 90 / 4) | 3.0% (27 / 90 / 8) | -5.7% (47 / 49 / 29) | 0.16 / 1.30 / 2.88 |
+| QASMBench | 55 | 0.2% (6 / 44 / 5) | 0.2% (6 / 44 / 5) | -1.6% (19 / 12 / 24) | 0.18 / 0.61 / 8.15 |
+| dynamic (mid-circuit measurement, reset or feed-forward) | 22 | 0.9% (6 / 15 / 1) | 1.1% (6 / 16 / 0) | 13.8% (16 / 5 / 1) | 0.25 / 0.47 / 2.34 |
+| unitary (measurements only at the end) | 158 | 2.7% (31 / 119 / 8) | 2.3% (27 / 118 / 13) | -7.0% (50 / 56 / 52) | 0.15 / 1.17 / 4.79 |
+| 2-16 qubits | 90 | 2.8% (19 / 66 / 5) | 2.9% (17 / 68 / 5) | 0.5% (32 / 40 / 18) | 0.06 / 0.38 / 0.45 |
+| 17-64 qubits | 63 | 2.5% (14 / 47 / 2) | 1.8% (11 / 46 / 6) | -16.6% (24 / 17 / 22) | 0.22 / 1.97 / 4.60 |
+| 65-156 qubits | 27 | 1.4% (4 / 21 / 2) | 0.3% (5 / 20 / 2) | 7.4% (10 / 4 / 13) | 0.37 / 1.39 / 17.69 |
 
 On these circuits the gains are small and uneven. The median is 0% for all three: on
 most circuits nothing changes, chiefly the rotation-heavy families (QFT, phase and
@@ -772,8 +796,8 @@ and VQE with full entanglement 48 to 87% (O3 keeps every CX of the ladders
 `cx 0 1; cx 0 2; cx 1 2`, which the rules turn into two CX: 84 CX become 21 at 8 qubits).
 
 **The alternative pieces hurt structured unitary circuits on the device.** In the
-search's own model (all-to-all, no routing) they shorten the schedule by 18.9% on average
-and lengthen no circuit; on Kingston they lengthen 52 of the 180, all of them circuits
+search's own model (all-to-all, no routing) they shorten the schedule by 18.8% on average
+and lengthen no circuit; on Kingston they lengthen 53 of the 180, all of them circuits
 whose model schedule they shortened. The alternatives trade CX chains for fan-outs: on
 GHZ at 32 qubits the chain `cx 0 1; cx 1 2; ...` (every qubit talks to at most 2 others,
 which the heavy-hex lattice hosts directly) becomes 55 CX on 53 pairs with a qubit talking
@@ -794,7 +818,7 @@ some CX of the input already joins, so the output needs no coupling the input di
 ansätze, but routing also depends on the order of the gates: QASMBench's kNN and swap
 tests get longer than without it (up to 72% longer than O3), and VQE with full entanglement, where every
 pair is coupled already, stays 81% longer at 32 qubits. Over the 180 circuits the
-search with alternatives goes from -4.4% to -0.2% (33 longer instead of 52). On our own
+search with alternatives goes from -4.5% to -0.2% (33 longer instead of 53). On our own
 circuits it costs gains: on the 100 benchmarks 20.2% instead of 25.3% for the search with
 alternatives (15.3% instead of 20.1% for the search), on 280 random circuits (20 per size,
 2 to 156 qubits, seeds 7000 + i, i < 20) 40.3% instead of 41.3%
@@ -810,23 +834,24 @@ compile time of the two pipelines and their mappings:
 
 | circuits | n | search with alternatives | the same, input's pairs only | keep the fastest | O3 with 9 mapping tries | keep the fastest vs those | extra time (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| all | 180 | -4.4% (67 / 61 / 52) | -0.2% (52 / 95 / 33) | 7.3% (74 / 106 / 0) | 2.0% | 5.5% (64 / 78 / 38) | 13.1 |
-| MQT Bench | 125 | -5.7% (47 / 49 / 29) | 2.9% (42 / 66 / 17) | 7.4% (53 / 72 / 0) | 2.0% | 5.7% (47 / 54 / 24) | 10.9 |
-| QASMBench | 55 | -1.3% (20 / 12 / 23) | -7.3% (10 / 29 / 16) | 7.1% (21 / 34 / 0) | 1.9% | 5.2% (17 / 24 / 14) | 18.2 |
-| dynamic | 22 | 13.8% (16 / 5 / 1) | 8.9% (12 / 9 / 1) | 13.8% (16 / 6 / 0) | 1.6% | 13.1% (16 / 5 / 1) | 14.0 |
-| unitary | 158 | -6.9% (51 / 56 / 51) | -1.5% (40 / 86 / 32) | 6.4% (58 / 100 / 0) | 2.1% | 4.5% (48 / 73 / 37) | 13.0 |
-| 2-16 qubits | 90 | 0.5% (32 / 40 / 18) | 3.0% (31 / 49 / 10) | 4.5% (38 / 52 / 0) | 1.4% | 3.4% (31 / 39 / 20) | 1.2 |
-| 17-64 qubits | 63 | -16.3% (25 / 17 / 21) | -2.5% (16 / 33 / 14) | 8.1% (26 / 37 / 0) | 2.6% | 5.2% (23 / 27 / 13) | 11.6 |
-| 65-156 qubits | 27 | 7.4% (10 / 4 / 13) | -5.8% (5 / 13 / 9) | 15.0% (10 / 17 / 0) | 2.6% | 13.3% (10 / 12 / 5) | 56.5 |
+| all | 180 | -4.5% (66 / 61 / 53) | -0.2% (52 / 95 / 33) | 7.3% (73 / 107 / 0) | 2.0% | 5.5% (64 / 78 / 38) | 9.1 |
+| MQT Bench | 125 | -5.7% (47 / 49 / 29) | 2.9% (42 / 66 / 17) | 7.4% (53 / 72 / 0) | 2.0% | 5.7% (47 / 54 / 24) | 8.2 |
+| QASMBench | 55 | -1.6% (19 / 12 / 24) | -7.3% (10 / 29 / 16) | 7.0% (20 / 35 / 0) | 1.9% | 5.1% (17 / 24 / 14) | 11.3 |
+| dynamic | 22 | 13.8% (16 / 5 / 1) | 8.9% (12 / 9 / 1) | 13.8% (16 / 6 / 0) | 1.6% | 13.1% (16 / 5 / 1) | 9.9 |
+| unitary | 158 | -7.0% (50 / 56 / 52) | -1.5% (40 / 86 / 32) | 6.4% (57 / 101 / 0) | 2.1% | 4.4% (48 / 73 / 37) | 9.0 |
+| 2-16 qubits | 90 | 0.5% (32 / 40 / 18) | 3.0% (31 / 49 / 10) | 4.5% (38 / 52 / 0) | 1.4% | 3.4% (31 / 39 / 20) | 0.8 |
+| 17-64 qubits | 63 | -16.6% (24 / 17 / 22) | -2.5% (16 / 33 / 14) | 8.0% (25 / 38 / 0) | 2.6% | 5.1% (23 / 27 / 13) | 7.2 |
+| 65-156 qubits | 27 | 7.4% (10 / 4 / 13) | -5.8% (5 / 13 / 9) | 15.0% (10 / 17 / 0) | 2.6% | 13.3% (10 / 12 / 5) | 41.4 |
 
 Kept this way, the circuits are 7.3% ± 2.4% shorter than with O3 plus the 4 passes (95%
-interval; aggregate 9.5%), against greedy's 2.5%: shorter than greedy's on 52 circuits and
-never longer. Against O3 given the same 9 mapping tries they are 5.5% ± 2.5% shorter, so
+interval; aggregate 9.5%), against greedy's 2.5%: shorter than greedy's output on 57
+circuits (on 51 also shorter than the better of O3's and greedy's) and never longer.
+Against O3 given the same 9 mapping tries they are 5.5% ± 2.5% shorter, so
 most of the gain is the rewriting, not the extra tries; on single circuits either can
 win (64 shorter, 38 longer), because routing differs from seed to seed. Adding the
-search's output (12 tries) changes almost nothing (7.4%; 5.0% against 12 tries). The
-price is compile time: 13 s per circuit on average (8 s of it the search itself, 5 s the
-two extra mappings), 56 s at 65 to 156 qubits (`keep_fastest` in
+search's output (12 tries) changes almost nothing (7.3%; 5.0% against 12 tries). The
+price is compile time: 9.1 s per circuit on average (4.7 s of it the two rule passes,
+4.5 s the two extra mappings), 41 s at 65 to 156 qubits (`keep_fastest` in
 `results/standard_suites.json`). A search whose model
 includes Kingston's routing would avoid both the losses and the extra mappings; it is not
 built.
@@ -846,15 +871,16 @@ built.
 * The search reasons about a window with a local dependency graph; on some wide circuits
   it accepts a set that is not convex in the whole circuit (in the case examined, a path
   through a measurement outside the window into the bit an alternative's conditional
-  reads). The replay check catches it and the pass is dropped, which can cost gain but
-  never correctness.
+  reads), or keeps its lists in an order in which a later set's rule does not hold in
+  the circuit (Section 11). The replay checks catch both and the pass is dropped, which
+  can cost gain but never correctness (7 passes on 1,400 random circuits).
 * Alternative pieces cover circuits of up to 4 operations on 4 qubits; the 5-operation
   rules have none.
 * The search's model has no routing. On standard algorithm circuits (Section 12) the
-  alternative pieces make 52 of 180 longer on Kingston by turning hardware-friendly CX
+  alternative pieces make 53 of 180 longer on Kingston by turning hardware-friendly CX
   chains into fan-outs. Allowing only the input's couplings does not fix it (routing also
   depends on gate order); mapping each candidate and keeping the fastest does, at the cost
-  of the extra mappings (13 s per circuit on average). Rotations by angles other than
+  of the extra mappings (9 s per circuit on average). Rotations by angles other than
   multiples of π/4 are opaque to the rules.
 * Durations are modeled; the noise simulations of the report were not redone.
 * The population gains (Section 8) hold for the stated populations: every circuit of
@@ -884,7 +910,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/random_sim_check.py --workers 5` (after the three QCEC parts) | 40 min | `results/random_sim_check.json`, `.csv` |
 | `mqtbench_env/Scripts/python experiments/v2/suites_generate.py` (an environment with `mqt.bench==2.4.0`), then the same with `--qasmbench` | 10 min | `checkpoints/v2/suites/` |
 | `python experiments/v2/standard_suites.py --workers 4 --max-ops 3000` | 35 min | `results/standard_suites.json`, `.csv.gz` |
-| `python experiments/v2/search_mode.py --part couplings --per-size 20 --workers 4` (after `--part benchmarks` and `--part random`) | 10 min | `results/search_mode_couplings.json`, `.csv.gz` |
+| `python experiments/v2/search_mode.py --part couplings --per-size 20 --workers 4` (after `--part benchmarks` and `--part random`) | 9 min | `results/search_mode_couplings.json`, `.csv.gz` |
 | `python experiments/v2/large_circuits.py --device --workers 3` | 6 min | `results/large_circuits.json` |
 | `python experiments/v2/scaling.py --part universe` | 10 min | `results/scaling_universe.json` |
 | `python experiments/v2/scaling.py --part rules4` | 3 min | `results/scaling_rules4.json` |
@@ -896,11 +922,11 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/five_ops.py --part census --qubits 1 2 3 4 --workers 12` | 1 h | `results/five_ops_census.json` |
 | `python experiments/v2/five_ops.py --part direct --qubits 1 2 3 4 --workers 12` | 13 min | `results/population_direct.json` |
 | `python experiments/v2/population.py --part time --workers 12` | 2.2 h | `results/population_time.json`, `.csv.gz` |
-| `python experiments/v2/search_mode.py --part tune --workers 12` | 4 min | `results/search_mode_tune.json` |
+| `python experiments/v2/search_mode.py --part tune --workers 12` | 1 min | `results/search_mode_tune.json` |
 | `python experiments/v2/alternatives.py` | 20 min | `results/alternatives.json`, `checkpoints/v2/alternatives_clifford_t_4q.npz` |
-| `python experiments/v2/search_mode.py --part tune_alt --workers 12` (needs `alternatives.py`) | 16 min | `results/search_mode_tune_alt.json` |
+| `python experiments/v2/search_mode.py --part tune_alt --workers 12` (needs `alternatives.py`) | 10 min | `results/search_mode_tune_alt.json` |
 | `python experiments/v2/search_mode.py --part benchmarks --workers 12` | 1 min | `results/search_mode_benchmarks.csv`, `.json` |
-| `python experiments/v2/search_mode.py --part random --per-size 100 --workers 12` | 48 min | `results/search_mode_random.json`, `.csv.gz` |
+| `python experiments/v2/search_mode.py --part random --per-size 100 --workers 12` | 40 min | `results/search_mode_random.json`, `.csv.gz` |
 | `python experiments/v2/figures.py` | seconds | `figures/*.png` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

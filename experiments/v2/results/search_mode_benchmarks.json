@@ -22,9 +22,9 @@
     10,
     5
    ],
-   "mean_pass_ms": 115.4,
-   "median_pass_ms": 84.8,
-   "max_pass_ms": 410.9,
+   "mean_pass_ms": 48.7,
+   "median_pass_ms": 26.4,
+   "max_pass_ms": 256.6,
    "logical_mean_gain_pct": 20.08
   },
   "search": {
@@ -42,9 +42,9 @@
     12,
     0
    ],
-   "mean_pass_ms": 302.9,
-   "median_pass_ms": 114.7,
-   "max_pass_ms": 2043.9,
+   "mean_pass_ms": 199.9,
+   "median_pass_ms": 54.8,
+   "max_pass_ms": 1600.9,
    "logical_mean_gain_pct": 25.155
   },
   "search_no_beam": {
@@ -62,9 +62,9 @@
     13,
     1
    ],
-   "mean_pass_ms": 142.7,
-   "median_pass_ms": 78.6,
-   "max_pass_ms": 838.8,
+   "mean_pass_ms": 51.0,
+   "median_pass_ms": 26.3,
+   "max_pass_ms": 292.7,
    "logical_mean_gain_pct": 24.973
   },
   "search_alt": {
@@ -82,9 +82,9 @@
     6,
     1
    ],
-   "mean_pass_ms": 539.9,
-   "median_pass_ms": 358.6,
-   "max_pass_ms": 3084.8,
+   "mean_pass_ms": 292.4,
+   "median_pass_ms": 180.7,
+   "max_pass_ms": 1582.7,
    "logical_mean_gain_pct": 30.56
   }
  },
@@ -98,7 +98,7 @@
    "mean_extra_gain_pct": 4.994,
    "ci95_pct": 3.3,
    "total_duration_ratio": 0.9486,
-   "run_time_ratio": 2.62
+   "run_time_ratio": 4.11
   },
   "search_no_beam vs greedy5": {
    "shorter_same_longer": [
@@ -109,7 +109,7 @@
    "mean_extra_gain_pct": 4.542,
    "ci95_pct": 3.215,
    "total_duration_ratio": 0.9558,
-   "run_time_ratio": 1.24
+   "run_time_ratio": 1.05
   },
   "search_alt vs greedy5": {
    "shorter_same_longer": [
@@ -120,7 +120,7 @@
    "mean_extra_gain_pct": 10.177,
    "ci95_pct": 3.633,
    "total_duration_ratio": 0.8788,
-   "run_time_ratio": 4.68
+   "run_time_ratio": 6.01
   },
   "search_alt vs search": {
    "shorter_same_longer": [
@@ -131,7 +131,7 @@
    "mean_extra_gain_pct": 5.183,
    "ci95_pct": 1.935,
    "total_duration_ratio": 0.9264,
-   "run_time_ratio": 1.78
+   "run_time_ratio": 1.46
   },
   "best of greedy5 and search on the device": {
    "n": 100,
@@ -166,5 +166,5 @@
    "random_n4_d24_s105"
   ]
  },
- "seconds": 28.2
+ "seconds": 33.0
 }
