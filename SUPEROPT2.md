@@ -89,34 +89,39 @@ produced it.
   best circuits by the modeled Kingston *schedule* (the greedy matcher lowers the serial
   sum, which can lengthen the schedule). Every output is proved like the greedy ones. On
   the 100 benchmarks the Kingston duration drops 20.1% on average (greedy with the same
-  table: 15.1%), and no benchmark ends longer than Qiskit O3 (greedy: 5), at 2.6 times
-  greedy's run time (0.30 s against 0.12 s). On 1,400 random circuits from 2 to 156
-  qubits: 25.6% against 22.5% (+3.1 ± 0.5 points, above zero at every size up to 128
-  qubits), at 2.0 times the run time. Without the beam it keeps most of the gain (25.3%)
+  table: 15.1%), and no benchmark ends longer than Qiskit O3 (greedy: 5), at 4.1 times
+  greedy's run time (0.20 s against 0.05 s). On 1,400 random circuits from 2 to 156
+  qubits: 25.6% against 22.5% (+3.0 ± 0.5 points, above zero at every size up to 128
+  qubits), at 3.0 times the run time. Without the beam it keeps most of the gain (25.4%)
   and runs about as fast as greedy: the gain comes mainly from optimizing the schedule.
+  The search gives the same output on every run and on both machines tried (Windows and
+  Linux): candidate sets are enumerated in circuit order, not in Python's set order.
 * **Alternative equal pieces in the search.** The exact partition of all 15 million
   circuits of up to 4 operations on 4 qubits gives, for 248,421 pieces, members of their
   class besides the fastest one the table holds: members that finish some wires earlier
   or the whole piece sooner (317,795 alternatives; `alternatives.py`). The search may take
   one when it shortens the local schedule; typically a measurement moves past a CX, or a CX
   after a measurement becomes a conditional X, so the 2.3 µs measurement overlaps other
-  work. With them the benchmarks drop 25.3% (median 27.8%; 1 longer than O3) at 0.54 s
+  work. With them the benchmarks drop 25.3% (median 27.8%; 1 longer than O3) at 0.29 s
   per circuit, and the random circuits 40.7% (+15.1 ± 0.7 points over the search, above
-  zero at every size, growing with width to 55.9% at 156 qubits), at 9.6 times greedy's
-  run time (58 s per circuit at 156 qubits). Every output is proved like the others.
+  zero at every size, growing with width to 56.0% at 156 qubits), at 11 times greedy's
+  run time (37 s per circuit at 156 qubits). Every output is proved like the others; the
+  replay now also re-proves a rewritten set whose order in the circuit differs from the
+  search's, and drops the pass if its rule does not hold there (4 passes on the 1,400
+  circuits; before this check such a record stopped the run at the certificate check).
 * **Standard suites (MQT Bench, QASMBench).** On 180 circuits of 28 MQT Bench families and
   QASMBench (2 to 151 qubits, up to 3,000 instructions after O3; baseline O3 plus Qiskit's
   4 dynamic-circuit passes), the gains are small and uneven: greedy 2.5% on average,
   search 2.1%, median 0% for both (rotation-heavy circuits such as QFT and QAOA leave little
   to rewrite). Real gains on adders (CDKM 7 to 15%), Deutsch-Jozsa, and fully entangled VQE
   (48 to 87%). The alternative pieces help dynamic circuits (13.8%, dynamic GHZ up to 80%)
-  but make 52 of the 180 longer on Kingston: they turn CX chains, which the heavy-hex
+  but make 53 of the 180 longer on Kingston: they turn CX chains, which the heavy-hex
   lattice hosts directly, into fan-outs that routing has to repair (GHZ at 32 qubits:
   31 two-qubit gates on the device become 171). The search's model has no routing.
   Allowing only the input's qubit pairs (`keep_couplings`) is not enough (-0.2%, 33
   longer). Mapping O3's circuit, greedy's and the search-with-alternatives' outputs and
   keeping the fastest is: 7.3% ± 2.4% shorter than O3 plus the 4 passes, none longer,
-  5.5% shorter than O3 given the same 9 mapping tries, for 13 s more compile time per
+  5.5% shorter than O3 given the same 9 mapping tries, for 9 s more compile time per
   circuit. Section 12 of the experiments README.
 
 ## How to review
@@ -189,12 +194,12 @@ python experiments/v2/qcec_check.py --part large --timeout 60               # 40
 python experiments/v2/random_sim_check.py --workers 5                        # 40 min
 mqtbench_env/Scripts/python experiments/v2/suites_generate.py [--qasmbench]  # 10 min, mqt.bench 2.4.0
 python experiments/v2/standard_suites.py --workers 4 --max-ops 3000         # 35 min
-python experiments/v2/search_mode.py --part couplings --per-size 20 --workers 4  # 10 min
-python experiments/v2/search_mode.py --part tune --workers 12                # 4 min
+python experiments/v2/search_mode.py --part couplings --per-size 20 --workers 4  # 9 min
+python experiments/v2/search_mode.py --part tune --workers 12                # 1 min
 python experiments/v2/alternatives.py                                       # 20 min
-python experiments/v2/search_mode.py --part tune_alt --workers 12            # 16 min
+python experiments/v2/search_mode.py --part tune_alt --workers 12            # 10 min
 python experiments/v2/search_mode.py --part benchmarks --workers 12          # 1 min
-python experiments/v2/search_mode.py --part random --per-size 100 --workers 12   # 48 min
+python experiments/v2/search_mode.py --part random --per-size 100 --workers 12   # 40 min
 python experiments/v2/large_circuits.py --device --workers 3
 python experiments/v2/scaling.py --part universe
 python experiments/v2/scaling.py --part rules4
