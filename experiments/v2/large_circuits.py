@@ -174,6 +174,8 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--only", type=int, nargs="*", default=None)
     args = ap.parse_args()
+    import hardware
+    hardware.share_threads(args.workers)      # Qiskit's threads split between the workers
     idx = args.only if args.only is not None else list(range(len(suite())))
     rows = []
     t0 = time.time()

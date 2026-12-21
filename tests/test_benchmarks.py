@@ -47,7 +47,7 @@ def _plain_cnot(inputs, basis):
     return dist(qc)
 
 
-@pytest.mark.parametrize("n", [3, 5, 7])
+@pytest.mark.parametrize("n", [3, 5, pytest.param(7, marks=pytest.mark.slow)])
 def test_long_range_cnot_equals_a_plain_cnot(n):
     """For every input in {0,1,+,-}^2 and readout basis z/x/y, the control/target bits of the
     measurement-based gadget have exactly the distribution of a plain CNOT."""

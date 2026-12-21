@@ -112,6 +112,7 @@ def test_search_output_is_proved_and_the_same_channel(table, seed):
     assert s_out <= s_in
 
 
+@pytest.mark.slow
 def test_search_never_lengthens_the_schedule_where_greedy_does(table):
     """On random circuits, greedy (serial objective) sometimes lengthens the modeled
     schedule; the search never does, and it is shorter than greedy on average."""

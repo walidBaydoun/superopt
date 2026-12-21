@@ -256,6 +256,8 @@ def main():
     ap.add_argument("--mem-gb", type=float, default=2.0)
     ap.add_argument("--timeout-min", type=float, default=30)
     args = ap.parse_args()
+    import hardware
+    hardware.share_threads(args.workers)      # Qiskit's threads split between the workers
     t0 = time.time()
     try:
         import psutil

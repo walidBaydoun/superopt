@@ -83,22 +83,40 @@ def duration(circ, t_copy=None):
 
 def own_passes(mapped):
     """The 4 dynamic-circuit passes Qiskit ships but level 3 never runs."""
+    return _own_passes(mapped)[0]
+
+
+def _own_passes(mapped):
+    """own_passes and the duration of its result."""
     a = PassManager([RemoveResetInZeroState(), RemoveFinalReset(), OptimizeSwapBeforeMeasure()]).run(mapped)
     b = PassManager([ResetAfterMeasureSimplificationFixed()]).run(a)
-    return b if duration(b) < duration(a) else a
+    da, db = duration(a), duration(b)
+    return (b, db) if db < da else (a, da)
 
 
 def to_device(circ, with_own_passes=True):
     """Final step of EVERY pipeline: Qiskit level 3 onto Kingston (layout, routing, cz
-    basis), best of 3 seeds, then (except for the plain o3 row) Qiskit's 4 unused passes."""
-    best = None
+    basis), best of 3 seeds, then (except for the plain o3 row) Qiskit's 4 unused passes.
+    Each candidate's duration is computed once."""
+    best, best_d = None, None
     for s in SEEDS:
         out = transpile(circ, target=TARGET, optimization_level=3, seed_transpiler=s)
         if with_own_passes:
-            out = own_passes(out)
-        if best is None or duration(out) < duration(best):
-            best = out
+            out, d = _own_passes(out)
+        else:
+            d = duration(out)
+        if best is None or d < best_d:
+            best, best_d = out, d
     return best
+
+
+def share_threads(workers):
+    """Before starting `workers` processes that map circuits: give each process an equal share of
+    the CPU threads for Qiskit's Rust code (RAYON_NUM_THREADS; its default is every thread, in
+    every process). Qiskit's results do not depend on the number of threads. Leaves a value
+    set by the user alone."""
+    import os
+    os.environ.setdefault("RAYON_NUM_THREADS", str(max(1, (os.cpu_count() or 1) // max(1, workers))))
 
 
 def compact(mapped):

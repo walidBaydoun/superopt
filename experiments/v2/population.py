@@ -683,6 +683,8 @@ def main():
     ap.add_argument("--qubits", type=int, nargs="*", default=[1, 2, 3, 4])
     ap.add_argument("--label-sample", type=int, default=20000)
     args = ap.parse_args()
+    import hardware
+    hardware.share_threads(args.workers)      # Qiskit's threads split between the workers
     {"exhaustive": part_exhaustive, "random": part_random, "uniform": part_uniform,
      "time": part_time}[args.part](args)
 

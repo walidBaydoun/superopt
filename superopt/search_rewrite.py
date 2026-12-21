@@ -107,6 +107,9 @@ def _body_ps(circuit):
     return total
 
 
+_PLANS = {}                         # op -> its plan (a function of the op alone)
+
+
 def plan(item):
     """How an instruction is scheduled, following hardware.duration: (waits, updates, ps).
 
@@ -115,6 +118,16 @@ def plan(item):
     and leaves the bit alone; a copy sets only its target. A reset of a qubit that nothing
     has touched yet takes no time (advance): the mapping step removes it (the qubit starts
     in |0>, hardware.own_passes)."""
+    op = item.op
+    if op is None:
+        return _plan(item)
+    p = _PLANS.get(op)
+    if p is None:
+        p = _PLANS[op] = _plan(item)
+    return p
+
+
+def _plan(item):
     q = tuple(("q", x) for x in sorted(item.qubits))
     op = item.op
     if op is None:
@@ -257,12 +270,16 @@ class SearchRewriter(GraphRewriter):
         self.local_beam, self.children, self.max_depth = local_beam, children, max_depth
         self._next_id = 0
         self._opts = {}                    # tuple of ops of a candidate set -> table options
+        self._op_scores = {}               # op -> (serial duration, weight)
 
     # ----- per-instruction costs -----
     def _score_of(self, item):
         if item.op is None:
             return 0, 0
-        return self._score([item.op])
+        s = self._op_scores.get(item.op)
+        if s is None:
+            s = self._op_scores[item.op] = self._score([item.op])
+        return s
 
     def _fresh(self, item):
         e = _Entry(self._next_id, item, self)
@@ -359,7 +376,9 @@ class SearchRewriter(GraphRewriter):
         return out, new
 
     def _local_key(self, entries, ready0, wires):
-        _, ready = schedule([e.item for e in entries], ready0)
+        ready = dict(ready0)
+        for e in entries:                  # schedule(), from the plans the entries hold
+            advance(e.waits, e.upd, e.ps, ready)
         r = [ready.get(w, 0) for w in wires]
         serial = sum(e.serial for e in entries)
         weight = sum(e.weight for e in entries)

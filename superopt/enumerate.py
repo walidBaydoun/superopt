@@ -49,6 +49,7 @@ from .semantics import SIZE, op_channel
 PRIMARY = ("cx", "meas", "cond")          # two-qubit gates, mid-circuit measurements, conditional ops
 SECONDARY = ("oneq", "reset", "copy")     # single-qubit gates (h, s, x, t, tdg), resets, classical copies
 COST_KEYS = PRIMARY + SECONDARY
+CANON_CACHE_MAX = 300_000     # canonical forms cached per alphabet (cleared when full)
 
 
 # ---------- alphabet and costs ----------
@@ -129,6 +130,10 @@ class Alphabet:
                                for qp, cp in self.relabels], dtype=np.int64)
         self.cost = np.array([op_cost(op) for op in self.ops], dtype=np.int64)
         self.is_h = np.array([op[0] == "h" for op in self.ops], dtype=np.int64)
+        # for canonical(): the image of each bit under each relabeling, and the relabelings' order
+        self._bit_images = [np.array([cp[c] for _, cp in self.relabels], dtype=np.int64)
+                            for c in range(N_CLBITS)]
+        self._relabel_index = np.arange(len(self.relabels))
 
     def decode(self, row):
         return tuple(self.ops[int(i)] for i in row if i >= 0)
@@ -161,9 +166,48 @@ class Alphabet:
             best = np.minimum(best, self.keys(self.table[k][rows]))
         return own == best
 
+    def __getstate__(self):
+        state = dict(self.__dict__)
+        state.pop("_canon", None)                 # the cache is not part of the alphabet
+        return state
+
+    def __setstate__(self, state):
+        self.__dict__.update(state)
+
     def canonical(self, circuit, discard=None):
-        """Canonical (circuit, discard) of a circuit's relabeling orbit, and the relabeling used."""
+        """Canonical (circuit, discard) of a circuit's relabeling orbit, and the relabeling used.
+
+        The smallest relabeled row (rows compared as tuples, i.e. as base-n integers since they
+        have equal length), then the smallest discarded bit, then the first relabeling; results
+        are cached on the alphabet."""
+        key = (tuple(circuit), discard)
+        cache = self.__dict__.get("_canon")
+        if cache is None:
+            cache = self._canon = {}
+        hit = cache.get(key)
+        if hit is not None:
+            return hit
         row = self.encode(circuit)
+        if self.n ** len(row) < 2 ** 62:
+            rel = self.table[:, row]                                  # every relabeling of the row
+            keys = np.zeros(len(rel), dtype=np.int64)
+            for j in range(rel.shape[1]):
+                keys = keys * self.n + rel[:, j]
+            if discard is None:
+                k, d = int(np.argmin(keys)), None                     # argmin: the first smallest
+            else:
+                ds = self._bit_images[discard]
+                k = int(np.lexsort((self._relabel_index, ds, keys))[0])
+                d = int(ds[k])
+            out = (self.decode(rel[k]), d, self.relabels[k])
+        else:
+            out = self._canonical_loop(row, discard)
+        if len(cache) >= CANON_CACHE_MAX:
+            cache.clear()
+        cache[key] = out
+        return out
+
+    def _canonical_loop(self, row, discard):
         best = None
         for k, (qp, cp) in enumerate(self.relabels):
             r = tuple(int(x) for x in self.table[k][row])
@@ -173,6 +217,19 @@ class Alphabet:
                 best = (cand, k)
         (r, d), k = best
         return self.decode(r), (None if d < 0 else d), self.relabels[k]
+
+
+_SHARED = {}
+
+
+def shared_alphabet(n_qubits=N_QUBITS, gates=CLIFFORD_GATES):
+    """One Alphabet per (n_qubits, gates) in a process, so that every rewriter shares its cache of
+    canonical forms (a rule pass is often built anew for each circuit)."""
+    key = (n_qubits, gates if isinstance(gates, str) else tuple(gates))
+    a = _SHARED.get(key)
+    if a is None:
+        a = _SHARED[key] = Alphabet(n_qubits, gates)
+    return a
 
 
 # ---------- exact fingerprints ----------

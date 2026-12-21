@@ -543,6 +543,8 @@ def main():
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--per-size", type=int, default=100)
     args = ap.parse_args()
+    import hardware
+    hardware.share_threads(args.workers)      # Qiskit's threads split between the workers
     {"tune": part_tune, "tune_alt": part_tune_alt, "benchmarks": part_benchmarks,
      "random": part_random, "couplings": part_couplings}[args.part](args)
 

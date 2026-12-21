@@ -39,7 +39,7 @@ from qiskit.circuit import Clbit, IfElseOp
 from qiskit.converters import circuit_to_dag, dag_to_circuit
 from qiskit.transpiler.basepasses import TransformationPass
 
-from .enumerate import Alphabet
+from .enumerate import shared_alphabet
 
 MAX_OPS, MAX_QUBITS, MAX_CLBITS = 4, 3, 2
 MAX_SCAN = 64   # how far a window may look ahead past unrelated instructions
@@ -159,9 +159,9 @@ class Rewriter:
         if alpha is None:
             # canonical forms are taken in the alphabet the table was built with
             if self.max_qubits > MAX_QUBITS:
-                alpha = Alphabet(self.max_qubits, "clifford+t" if self.gates & T_GATES else "clifford")
+                alpha = shared_alphabet(self.max_qubits, "clifford+t" if self.gates & T_GATES else "clifford")
             else:
-                alpha = Alphabet(gates="clifford+t") if self.gates & T_GATES else Alphabet()
+                alpha = shared_alphabet(gates="clifford+t") if self.gates & T_GATES else shared_alphabet()
         self.alpha = alpha
         self.applied = 0
         self.log = []      # (local lhs, local rhs, local discarded bit or None) per rewrite
