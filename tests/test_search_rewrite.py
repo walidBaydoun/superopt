@@ -287,3 +287,33 @@ def test_search_with_alternatives_gives_the_same_output_whatever_the_hashes(tabl
                              alternatives=alternatives, alt_strict=True)
         runs.append((ops_of(out), cert["records"]))
     assert all(r == runs[0] for r in runs)
+
+
+def test_replay_drops_a_set_the_circuit_orders_so_that_the_rule_fails(table):
+    """The search's lists and the circuit place a right side differently around an
+    instruction it does not touch (here x = if_z(c1, q0)); a later set can then come in an
+    order in which its rule does not hold. The pattern of random_dynamic(156, 936, 7034) under
+    search_alt, on 4 qubits: the replay must reject it, not write a record certify rejects."""
+    from superopt.search_rewrite import ReplayError
+    rw = SearchRewriter(table, window=8, beam=1, local_beam=1, children=1)
+    # the circuit's order; the search's (time) order puts x after the two measurements into c0
+    items = [_item_from_op(op) for op in (("if_z", 1, 1), ("if_z", 1, 0), ("measure", 1, 0),
+                                          ("measure", 2, 0), ("measure", 3, 1))]
+    base = [rw._fresh(it) for it in items]
+    g1, x, m1, m2, m3 = base
+    # 1. {if_z(c1,q1), m(q1->c0), m(q2->c0)} -> copy(c1->c0), m(q1->c1), copy(c0->c1), m(q2->c0)
+    rhs1 = [("copy", 1, 0), ("measure", 1, 1), ("copy", 0, 1), ("measure", 2, 0)]
+    new1 = [rw._fresh(_item_from_op(op)) for op in rhs1]
+    # 2. in the search's list: m(q1->c1), copy(c0->c1), x, m(q3->c1) -> m(q1->c1), if_z(c0,q0), m(q3->c1);
+    #    in the circuit x comes first, and there the rule does not hold
+    rhs2 = [("measure", 1, 1), ("if_z", 0, 0), ("measure", 3, 1)]
+    new2 = [rw._fresh(_item_from_op(op)) for op in rhs2]
+    rewrites = [((g1.id, m1.id, m2.id), rhs1, tuple(new1), None, None),
+                ((new1[1].id, new1[2].id, x.id, m3.id), rhs2, tuple(new2), None, None)]
+    assert Checker().prove(*Checker()._local(
+        [("measure", 1, 1), ("copy", 0, 1), ("if_z", 1, 0), ("measure", 3, 1)], rhs2, None))
+    assert not Checker().prove(*Checker()._local(
+        [("if_z", 1, 0), ("measure", 1, 1), ("copy", 0, 1), ("measure", 3, 1)], rhs2, None))
+    with pytest.raises(ReplayError, match="circuit's order"):
+        rw._replay(list(items), base, rewrites, best=None)
+    assert len(rw.records) == 1                # the first rewrite holds in either order
