@@ -746,6 +746,49 @@ conditional gate in place of a CX lets a long measurement overlap work on other 
 wider circuits have more such work. Their run time grows with width as well, to
 37 s per circuit at 156 qubits.
 
+**Every circuit of up to 4 operations** (`census_search.py`, 11 min, 4 workers at low
+priority). The census of Section 9 (all 19,532,620 circuits of 1 to 4 operations on 1 to
+4 qubits and 2 bits), one circuit per relabeling orbit (991,245) counted with the
+orbit's size, each circuit rewritten alone by greedy, the search and the search with
+alternatives, all three with the same table (4-qubit ECC-K with the 5-operation rules).
+Durations under the device's rules (`search_rewrite.schedule`, the rules of
+`hardware.duration`: a conditional starts T_FF after its bit is ready and leaves the bit
+free), mean reduction per circuit and the share of circuits made longer:
+
+| qubits | circuits | greedy | search | search with alternatives | longer: greedy / search / alternatives |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 41,370 | 26.82% | 27.03% | 29.70% | 0.37% / 0 / 0 |
+| 2 | 637,420 | 14.92% | 15.85% | 19.54% | 4.12% / 0 / 0 |
+| 3 | 3,835,260 | 9.82% | 10.90% | 14.49% | 5.09% / 0 / 0 |
+| 4 | 15,018,570 | 7.04% | 8.12% | 11.46% | 5.21% / 0 / 0 |
+
+At 4 qubits the search with alternatives is shorter than greedy on 21.6% of circuits
+and longer on 0.07%; the search alone is shorter on 5.9% and longer on 0.001%. Greedy
+lowers the serial sum, which lengthens the schedule of up to 5% of circuits; the search
+lowers the schedule and lengthens none. Run time per circuit: greedy 0.11 to 0.14 ms,
+search 0.47 to 0.58 ms, with alternatives 0.51 to 1.05 ms.
+
+Under the census's own model of Section 9 (`population.schedule_ps`, in which a
+conditional holds its bit until it ends) greedy gives exactly the published 22.71%,
+13.94%, 10.04%, 7.81%, and the search is not better: 22.75%, 13.56%, 9.38%, 7.02%, and
+with alternatives 22.70%, 12.12%, 7.04%, 4.28% (longer on 1.4% to 6.2% of circuits). The
+two models differ only in classical bits and resets: on the device a conditional gate
+starts its feed-forward delay when its bit is ready (not when its qubit is) and leaves
+the bit free, a copy sets only its target, and a reset of an untouched qubit is free. Greedy's gain is about the same under both (7.0% and 7.8% at 4 qubits);
+the alternatives', which often put a conditional gate in place of a CX, depends on these
+rules (11.5% against 4.3%). The device's rules are the ones every mapped result in this
+README uses.
+
+Checks: 3,117,345 outputs of at most 5 operations lie in their input's exact class (step
+table of the 5-operation partition); of 96,102 longer outputs, 20,120 are proved with
+`kraus.py` (all at 1 and 2 qubits, 5% at 3 and 4). The orbit shortcut needs the result to
+be independent of the labels: on 79,904 relabeled circuits the device-rule duration equals
+its orbit's representative for greedy and the search in every case and for the search
+with alternatives in all but 1; under the census model the search's outputs differ on up
+to 189 of 20,000 (equal device-rule duration, different census duration), so the
+census-model numbers of the search are close but not exact (`label_mismatches` in
+`results/census_search.json`).
+
 ## 12. Standard suites: MQT Bench and QASMBench (`standard_suites.py`)
 
 The benchmarks and random circuits above are our own. This section runs the same three
@@ -1151,6 +1194,7 @@ From the repository root (times on the laptop used):
 | `mqtbench_env/Scripts/python experiments/v2/suites_generate.py` (an environment with `mqt.bench==2.4.0`), then the same with `--qasmbench` | 10 min | `checkpoints/v2/suites/` |
 | `python experiments/v2/standard_suites.py --workers 4 --max-ops 3000` | 35 min | `results/standard_suites.json`, `.csv.gz` |
 | `python experiments/v2/search_mode.py --part couplings --per-size 20 --workers 4` (after `--part benchmarks` and `--part random`) | 9 min | `results/search_mode_couplings.json`, `.csv.gz` |
+| `python experiments/v2/census_search.py --qubits 1 2 3 4 --workers 4` (after `five_ops.py --part census`, for the step tables) | 11 min | `results/census_search.json` |
 | `python experiments/v2/physical_search.py --part timeloss --workers 3` (Linux cloud, 4 cores; needs the suites, the packed 5-operation table and `alternatives.py`'s index) | 5 min | `checkpoints/v2/physical_timeloss.jsonl`, `checkpoints/v2/physical/pre/` |
 | `python experiments/v2/physical_search.py --part evaluate --workers 3` | 57 min | `checkpoints/v2/physical_evaluate.jsonl` |
 | `python experiments/v2/physical_search.py --part ablation --workers 3` | 41 min | `checkpoints/v2/physical_ablation.jsonl` |

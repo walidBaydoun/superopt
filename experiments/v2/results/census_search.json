@@ -1,0 +1,1930 @@
+{
+ "space": "n qubits, 2 classical bits, Clifford+T alphabet, every circuit of 1 to 4 operations",
+ "method": "one circuit per relabeling orbit (its canonical member), counted with the orbit's size",
+ "pipelines": {
+  "greedy5": "graph matcher",
+  "search": "search (search_mode.PIPELINES)",
+  "search_alt": "search with alternative equal pieces (search_mode.PIPELINES)",
+  "table": "complete 4-qubit Clifford+T ECC-K table + every minimal 5-operation rule"
+ },
+ "metrics": {
+  "census": "population.schedule_ps (ASAP, Kingston median gate times; a conditional holds its bit until it ends)",
+  "search_model": "search_rewrite.schedule (a conditional starts T_FF after its bit is ready and frees the bit): what the search lowers"
+ },
+ "checks": "outputs of <= 5 operations in their input's exact class (5-operation partition step table); longer outputs proved with kraus.py (all at 1-2 qubits, a sample at 3-4)",
+ "spaces": {
+  "1": {
+   "n_qubits": 1,
+   "orbits": 21462,
+   "circuits": 41370,
+   "seconds": 17.8,
+   "pass_ms_per_circuit": {
+    "greedy5": 0.144,
+    "search": 0.575,
+    "search_alt": 0.514
+   },
+   "outputs": {
+    "class_checked": 123213,
+    "longer_than_5": 885,
+    "longer_than_5_proved": 885,
+    "proof_probability_for_longer_outputs": 1.0
+   },
+   "label_sample": 19904,
+   "label_mismatches": {
+    "greedy5 sched": 0,
+    "greedy5 dev": 0,
+    "search sched": 0,
+    "search dev": 0,
+    "search_alt sched": 15,
+    "search_alt dev": 0
+   },
+   "rows": {
+    "L=1..4": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 41250,
+      "greedy5": {
+       "mean_gain_pct": 22.712,
+       "aggregate_gain_pct": 26.556,
+       "shorter_same_longer_pct": [
+        66.836,
+        32.995,
+        0.169
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 22.748,
+       "aggregate_gain_pct": 26.614,
+       "shorter_same_longer_pct": [
+        66.768,
+        33.145,
+        0.087
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 22.697,
+       "aggregate_gain_pct": 26.593,
+       "shorter_same_longer_pct": [
+        67.832,
+        30.805,
+        1.363
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 41210,
+      "greedy5": {
+       "mean_gain_pct": 26.817,
+       "aggregate_gain_pct": 34.729,
+       "shorter_same_longer_pct": [
+        56.635,
+        42.997,
+        0.367
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 27.032,
+       "aggregate_gain_pct": 34.962,
+       "shorter_same_longer_pct": [
+        56.998,
+        43.002,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 29.7,
+       "aggregate_gain_pct": 37.132,
+       "shorter_same_longer_pct": [
+        65.371,
+        34.629,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       1.049,
+       98.322,
+       0.628
+      ],
+      "search_alt": [
+       2.156,
+       95.765,
+       2.079
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       0.836,
+       99.164,
+       0.0
+      ],
+      "search_alt": [
+       9.751,
+       90.249,
+       0.0
+      ]
+     },
+     "best_of_three": {
+      "census_metric": {
+       "mean_gain_pct": 22.966,
+       "aggregate_gain_pct": 26.749,
+       "shorter_same_longer_pct": [
+        68.248,
+        31.665,
+        0.087
+       ]
+      },
+      "search_model": {
+       "mean_gain_pct": 29.701,
+       "aggregate_gain_pct": 37.132,
+       "shorter_same_longer_pct": [
+        65.371,
+        34.629,
+        0.0
+       ]
+      }
+     }
+    },
+    "L=1": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 11,
+      "greedy5": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 10,
+      "greedy5": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.0,
+       100.0,
+       0.0
+      ],
+      "search_alt": [
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       0.0,
+       100.0,
+       0.0
+      ],
+      "search_alt": [
+       0.0,
+       100.0,
+       0.0
+      ]
+     }
+    },
+    "L=2": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 187,
+      "greedy5": {
+       "mean_gain_pct": 9.344,
+       "aggregate_gain_pct": 11.344,
+       "shorter_same_longer_pct": [
+        22.959,
+        77.041,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 9.344,
+       "aggregate_gain_pct": 11.344,
+       "shorter_same_longer_pct": [
+        22.959,
+        77.041,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 9.344,
+       "aggregate_gain_pct": 11.344,
+       "shorter_same_longer_pct": [
+        22.959,
+        77.041,
+        0.0
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 184,
+      "greedy5": {
+       "mean_gain_pct": 12.135,
+       "aggregate_gain_pct": 17.263,
+       "shorter_same_longer_pct": [
+        18.878,
+        81.122,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 12.135,
+       "aggregate_gain_pct": 17.263,
+       "shorter_same_longer_pct": [
+        18.878,
+        81.122,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 14.998,
+       "aggregate_gain_pct": 21.251,
+       "shorter_same_longer_pct": [
+        25.51,
+        74.49,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.0,
+       100.0,
+       0.0
+      ],
+      "search_alt": [
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       0.0,
+       100.0,
+       0.0
+      ],
+      "search_alt": [
+       6.633,
+       93.367,
+       0.0
+      ]
+     }
+    },
+    "L=3": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 2717,
+      "greedy5": {
+       "mean_gain_pct": 16.55,
+       "aggregate_gain_pct": 19.963,
+       "shorter_same_longer_pct": [
+        48.141,
+        51.859,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 16.581,
+       "aggregate_gain_pct": 19.98,
+       "shorter_same_longer_pct": [
+        47.996,
+        52.004,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 16.571,
+       "aggregate_gain_pct": 20.001,
+       "shorter_same_longer_pct": [
+        49.162,
+        49.745,
+        1.093
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 2708,
+      "greedy5": {
+       "mean_gain_pct": 20.055,
+       "aggregate_gain_pct": 27.517,
+       "shorter_same_longer_pct": [
+        39.249,
+        60.678,
+        0.073
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 20.134,
+       "aggregate_gain_pct": 27.611,
+       "shorter_same_longer_pct": [
+        39.395,
+        60.605,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 23.52,
+       "aggregate_gain_pct": 30.995,
+       "shorter_same_longer_pct": [
+        48.87,
+        51.13,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.364,
+       99.271,
+       0.364
+      ],
+      "search_alt": [
+       1.531,
+       96.939,
+       1.531
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       0.219,
+       99.781,
+       0.0
+      ],
+      "search_alt": [
+       9.767,
+       90.233,
+       0.0
+      ]
+     }
+    },
+    "L=4": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 38335,
+      "greedy5": {
+       "mean_gain_pct": 23.221,
+       "aggregate_gain_pct": 26.952,
+       "shorter_same_longer_pct": [
+        68.419,
+        31.398,
+        0.182
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 23.257,
+       "aggregate_gain_pct": 27.013,
+       "shorter_same_longer_pct": [
+        68.357,
+        31.549,
+        0.094
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 23.202,
+       "aggregate_gain_pct": 26.989,
+       "shorter_same_longer_pct": [
+        69.419,
+        29.191,
+        1.39
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 38308,
+      "greedy5": {
+       "mean_gain_pct": 27.373,
+       "aggregate_gain_pct": 35.168,
+       "shorter_same_longer_pct": [
+        58.09,
+        41.519,
+        0.39
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 27.598,
+       "aggregate_gain_pct": 35.409,
+       "shorter_same_longer_pct": [
+        58.47,
+        41.53,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 30.215,
+       "aggregate_gain_pct": 37.508,
+       "shorter_same_longer_pct": [
+        66.777,
+        33.223,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       1.104,
+       98.246,
+       0.651
+      ],
+      "search_alt": [
+       2.213,
+       95.658,
+       2.129
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       0.885,
+       99.115,
+       0.0
+      ],
+      "search_alt": [
+       9.769,
+       90.231,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "2": {
+   "n_qubits": 2,
+   "orbits": 169705,
+   "circuits": 637420,
+   "seconds": 88.4,
+   "pass_ms_per_circuit": {
+    "greedy5": 0.13,
+    "search": 0.545,
+    "search_alt": 0.903
+   },
+   "outputs": {
+    "class_checked": 553925,
+    "longer_than_5": 15190,
+    "longer_than_5_proved": 15190,
+    "proof_probability_for_longer_outputs": 1.0
+   },
+   "label_sample": 20000,
+   "label_mismatches": {
+    "greedy5 sched": 0,
+    "greedy5 dev": 0,
+    "search sched": 20,
+    "search dev": 0,
+    "search_alt sched": 189,
+    "search_alt dev": 0
+   },
+   "rows": {
+    "L=1..4": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 635866,
+      "greedy5": {
+       "mean_gain_pct": 13.943,
+       "aggregate_gain_pct": 17.624,
+       "shorter_same_longer_pct": [
+        46.336,
+        52.006,
+        1.658
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 13.562,
+       "aggregate_gain_pct": 17.431,
+       "shorter_same_longer_pct": [
+        44.327,
+        55.048,
+        0.624
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 12.117,
+       "aggregate_gain_pct": 16.891,
+       "shorter_same_longer_pct": [
+        46.025,
+        48.916,
+        5.059
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 634764,
+      "greedy5": {
+       "mean_gain_pct": 14.916,
+       "aggregate_gain_pct": 21.623,
+       "shorter_same_longer_pct": [
+        37.443,
+        58.441,
+        4.116
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 15.85,
+       "aggregate_gain_pct": 22.243,
+       "shorter_same_longer_pct": [
+        38.092,
+        61.908,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 19.539,
+       "aggregate_gain_pct": 25.736,
+       "shorter_same_longer_pct": [
+        51.155,
+        48.845,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       2.118,
+       94.415,
+       3.467
+      ],
+      "search_alt": [
+       5.49,
+       86.427,
+       8.083
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       5.159,
+       94.841,
+       0.0
+      ],
+      "search_alt": [
+       19.896,
+       80.032,
+       0.072
+      ]
+     },
+     "best_of_three": {
+      "census_metric": {
+       "mean_gain_pct": 14.744,
+       "aggregate_gain_pct": 18.529,
+       "shorter_same_longer_pct": [
+        48.846,
+        50.614,
+        0.54
+       ]
+      },
+      "search_model": {
+       "mean_gain_pct": 19.551,
+       "aggregate_gain_pct": 25.754,
+       "shorter_same_longer_pct": [
+        51.158,
+        48.842,
+        0.0
+       ]
+      }
+     }
+    },
+    "L=1": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 22,
+      "greedy5": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 20,
+      "greedy5": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.0,
+       100.0,
+       0.0
+      ],
+      "search_alt": [
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       0.0,
+       100.0,
+       0.0
+      ],
+      "search_alt": [
+       0.0,
+       100.0,
+       0.0
+      ]
+     }
+    },
+    "L=2": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 748,
+      "greedy5": {
+       "mean_gain_pct": 5.159,
+       "aggregate_gain_pct": 6.72,
+       "shorter_same_longer_pct": [
+        13.52,
+        86.48,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 4.853,
+       "aggregate_gain_pct": 6.455,
+       "shorter_same_longer_pct": [
+        12.5,
+        87.5,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 3.979,
+       "aggregate_gain_pct": 6.004,
+       "shorter_same_longer_pct": [
+        12.5,
+        86.48,
+        1.02
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 728,
+      "greedy5": {
+       "mean_gain_pct": 6.345,
+       "aggregate_gain_pct": 9.811,
+       "shorter_same_longer_pct": [
+        10.459,
+        88.52,
+        1.02
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 6.58,
+       "aggregate_gain_pct": 9.935,
+       "shorter_same_longer_pct": [
+        10.459,
+        89.541,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 8.422,
+       "aggregate_gain_pct": 12.439,
+       "shorter_same_longer_pct": [
+        15.816,
+        84.184,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.0,
+       98.98,
+       1.02
+      ],
+      "search_alt": [
+       0.51,
+       97.449,
+       2.041
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       1.02,
+       98.98,
+       0.0
+      ],
+      "search_alt": [
+       6.888,
+       93.112,
+       0.0
+      ]
+     }
+    },
+    "L=3": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 21736,
+      "greedy5": {
+       "mean_gain_pct": 9.76,
+       "aggregate_gain_pct": 12.618,
+       "shorter_same_longer_pct": [
+        30.676,
+        68.686,
+        0.638
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 9.31,
+       "aggregate_gain_pct": 12.292,
+       "shorter_same_longer_pct": [
+        28.763,
+        71.055,
+        0.182
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 7.979,
+       "aggregate_gain_pct": 11.792,
+       "shorter_same_longer_pct": [
+        29.865,
+        66.946,
+        3.189
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 21592,
+      "greedy5": {
+       "mean_gain_pct": 10.942,
+       "aggregate_gain_pct": 16.483,
+       "shorter_same_longer_pct": [
+        23.898,
+        73.478,
+        2.624
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 11.479,
+       "aggregate_gain_pct": 16.792,
+       "shorter_same_longer_pct": [
+        24.062,
+        75.938,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 14.615,
+       "aggregate_gain_pct": 20.159,
+       "shorter_same_longer_pct": [
+        34.812,
+        65.188,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.674,
+       96.993,
+       2.332
+      ],
+      "search_alt": [
+       2.706,
+       91.937,
+       5.357
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       2.843,
+       97.157,
+       0.0
+      ],
+      "search_alt": [
+       14.395,
+       85.569,
+       0.036
+      ]
+     }
+    },
+    "L=4": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 613360,
+      "greedy5": {
+       "mean_gain_pct": 14.103,
+       "aggregate_gain_pct": 17.77,
+       "shorter_same_longer_pct": [
+        46.94,
+        51.364,
+        1.697
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 13.724,
+       "aggregate_gain_pct": 17.58,
+       "shorter_same_longer_pct": [
+        44.926,
+        54.433,
+        0.641
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 12.275,
+       "aggregate_gain_pct": 17.039,
+       "shorter_same_longer_pct": [
+        46.647,
+        48.222,
+        5.131
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 612424,
+      "greedy5": {
+       "mean_gain_pct": 15.067,
+       "aggregate_gain_pct": 21.772,
+       "shorter_same_longer_pct": [
+        37.963,
+        57.864,
+        4.173
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 16.016,
+       "aggregate_gain_pct": 22.401,
+       "shorter_same_longer_pct": [
+        38.63,
+        61.37,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 19.726,
+       "aggregate_gain_pct": 25.898,
+       "shorter_same_longer_pct": [
+        51.786,
+        48.214,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       2.173,
+       94.316,
+       3.511
+      ],
+      "search_alt": [
+       5.596,
+       86.215,
+       8.189
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       5.247,
+       94.753,
+       0.0
+      ],
+      "search_alt": [
+       20.11,
+       79.817,
+       0.073
+      ]
+     }
+    }
+   }
+  },
+  "3": {
+   "n_qubits": 3,
+   "orbits": 359191,
+   "circuits": 3835260,
+   "seconds": 187.4,
+   "pass_ms_per_circuit": {
+    "greedy5": 0.119,
+    "search": 0.502,
+    "search_alt": 1.049
+   },
+   "outputs": {
+    "class_checked": 1101359,
+    "longer_than_5": 36214,
+    "longer_than_5_proved": 1835,
+    "proof_probability_for_longer_outputs": 0.05
+   },
+   "label_sample": 20000,
+   "label_mismatches": {
+    "greedy5 sched": 0,
+    "greedy5 dev": 0,
+    "search sched": 11,
+    "search dev": 0,
+    "search_alt sched": 182,
+    "search_alt dev": 1
+   },
+   "rows": {
+    "L=1..4": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 3827880,
+      "greedy5": {
+       "mean_gain_pct": 10.036,
+       "aggregate_gain_pct": 13.168,
+       "shorter_same_longer_pct": [
+        35.801,
+        62.74,
+        1.459
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 9.379,
+       "aggregate_gain_pct": 12.749,
+       "shorter_same_longer_pct": [
+        32.643,
+        66.83,
+        0.528
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 7.036,
+       "aggregate_gain_pct": 11.832,
+       "shorter_same_longer_pct": [
+        34.539,
+        59.352,
+        6.109
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 3820476,
+      "greedy5": {
+       "mean_gain_pct": 9.817,
+       "aggregate_gain_pct": 15.399,
+       "shorter_same_longer_pct": [
+        27.609,
+        67.298,
+        5.093
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 10.896,
+       "aggregate_gain_pct": 16.047,
+       "shorter_same_longer_pct": [
+        28.076,
+        71.924,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 14.495,
+       "aggregate_gain_pct": 19.491,
+       "shorter_same_longer_pct": [
+        42.196,
+        57.804,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       1.728,
+       94.025,
+       4.246
+      ],
+      "search_alt": [
+       5.923,
+       84.317,
+       9.76
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       5.957,
+       94.042,
+       0.001
+      ],
+      "search_alt": [
+       21.861,
+       78.061,
+       0.079
+      ]
+     },
+     "best_of_three": {
+      "census_metric": {
+       "mean_gain_pct": 10.751,
+       "aggregate_gain_pct": 14.05,
+       "shorter_same_longer_pct": [
+        38.324,
+        61.25,
+        0.427
+       ]
+      },
+      "search_model": {
+       "mean_gain_pct": 14.506,
+       "aggregate_gain_pct": 19.51,
+       "shorter_same_longer_pct": [
+        42.2,
+        57.8,
+        0.0
+       ]
+      }
+     }
+    },
+    "L=1": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 35,
+      "greedy5": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 32,
+      "greedy5": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.0,
+       100.0,
+       0.0
+      ],
+      "search_alt": [
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       0.0,
+       100.0,
+       0.0
+      ],
+      "search_alt": [
+       0.0,
+       100.0,
+       0.0
+      ]
+     }
+    },
+    "L=2": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 1855,
+      "greedy5": {
+       "mean_gain_pct": 3.522,
+       "aggregate_gain_pct": 4.787,
+       "shorter_same_longer_pct": [
+        9.659,
+        90.341,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 3.153,
+       "aggregate_gain_pct": 4.442,
+       "shorter_same_longer_pct": [
+        8.419,
+        91.581,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 2.095,
+       "aggregate_gain_pct": 3.852,
+       "shorter_same_longer_pct": [
+        8.419,
+        90.341,
+        1.24
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 1804,
+      "greedy5": {
+       "mean_gain_pct": 4.079,
+       "aggregate_gain_pct": 6.65,
+       "shorter_same_longer_pct": [
+        7.18,
+        91.581,
+        1.24
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 4.364,
+       "aggregate_gain_pct": 6.813,
+       "shorter_same_longer_pct": [
+        7.18,
+        92.82,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 5.717,
+       "aggregate_gain_pct": 8.633,
+       "shorter_same_longer_pct": [
+        11.674,
+        88.326,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.0,
+       98.76,
+       1.24
+      ],
+      "search_alt": [
+       0.62,
+       96.901,
+       2.479
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       1.24,
+       98.76,
+       0.0
+      ],
+      "search_alt": [
+       6.353,
+       93.647,
+       0.0
+      ]
+     }
+    },
+    "L=3": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 84455,
+      "greedy5": {
+       "mean_gain_pct": 6.866,
+       "aggregate_gain_pct": 9.223,
+       "shorter_same_longer_pct": [
+        22.75,
+        76.757,
+        0.493
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 6.246,
+       "aggregate_gain_pct": 8.743,
+       "shorter_same_longer_pct": [
+        20.256,
+        79.603,
+        0.141
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 4.341,
+       "aggregate_gain_pct": 7.927,
+       "shorter_same_longer_pct": [
+        21.235,
+        75.095,
+        3.67
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 83828,
+      "greedy5": {
+       "mean_gain_pct": 7.145,
+       "aggregate_gain_pct": 11.517,
+       "shorter_same_longer_pct": [
+        16.995,
+        79.871,
+        3.134
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 7.789,
+       "aggregate_gain_pct": 11.873,
+       "shorter_same_longer_pct": [
+        17.108,
+        82.892,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 10.45,
+       "aggregate_gain_pct": 14.733,
+       "shorter_same_longer_pct": [
+        27.243,
+        72.757,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.5,
+       96.704,
+       2.796
+      ],
+      "search_alt": [
+       2.86,
+       90.907,
+       6.234
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       3.303,
+       96.697,
+       0.0
+      ],
+      "search_alt": [
+       14.573,
+       85.399,
+       0.028
+      ]
+     }
+    },
+    "L=4": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 3741535,
+      "greedy5": {
+       "mean_gain_pct": 10.11,
+       "aggregate_gain_pct": 13.24,
+       "shorter_same_longer_pct": [
+        36.112,
+        62.407,
+        1.481
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 9.453,
+       "aggregate_gain_pct": 12.823,
+       "shorter_same_longer_pct": [
+        32.937,
+        66.526,
+        0.537
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 7.1,
+       "aggregate_gain_pct": 11.903,
+       "shorter_same_longer_pct": [
+        34.856,
+        58.978,
+        6.167
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 3734812,
+      "greedy5": {
+       "mean_gain_pct": 9.88,
+       "aggregate_gain_pct": 15.47,
+       "shorter_same_longer_pct": [
+        27.861,
+        66.999,
+        5.14
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 10.969,
+       "aggregate_gain_pct": 16.123,
+       "shorter_same_longer_pct": [
+        28.336,
+        71.664,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 14.59,
+       "aggregate_gain_pct": 19.578,
+       "shorter_same_longer_pct": [
+        42.552,
+        57.448,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       1.757,
+       93.962,
+       4.281
+      ],
+      "search_alt": [
+       5.995,
+       84.16,
+       9.845
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       6.02,
+       93.98,
+       0.001
+      ],
+      "search_alt": [
+       22.035,
+       77.886,
+       0.08
+      ]
+     }
+    }
+   }
+  },
+  "4": {
+   "n_qubits": 4,
+   "orbits": 440887,
+   "circuits": 15018570,
+   "seconds": 362.2,
+   "pass_ms_per_circuit": {
+    "greedy5": 0.108,
+    "search": 0.471,
+    "search_alt": 1.02
+   },
+   "outputs": {
+    "class_checked": 1338848,
+    "longer_than_5": 43813,
+    "longer_than_5_proved": 2210,
+    "proof_probability_for_longer_outputs": 0.05
+   },
+   "label_sample": 20000,
+   "label_mismatches": {
+    "greedy5 sched": 0,
+    "greedy5 dev": 0,
+    "search sched": 12,
+    "search dev": 0,
+    "search_alt sched": 171,
+    "search_alt dev": 0
+   },
+   "rows": {
+    "L=1..4": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 14995950,
+      "greedy5": {
+       "mean_gain_pct": 7.807,
+       "aggregate_gain_pct": 10.5,
+       "shorter_same_longer_pct": [
+        29.236,
+        69.65,
+        1.114
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 7.024,
+       "aggregate_gain_pct": 9.954,
+       "shorter_same_longer_pct": [
+        25.645,
+        73.962,
+        0.394
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 4.283,
+       "aggregate_gain_pct": 8.811,
+       "shorter_same_longer_pct": [
+        27.553,
+        66.222,
+        6.225
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 14968586,
+      "greedy5": {
+       "mean_gain_pct": 7.035,
+       "aggregate_gain_pct": 11.8,
+       "shorter_same_longer_pct": [
+        21.651,
+        73.143,
+        5.206
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 8.115,
+       "aggregate_gain_pct": 12.42,
+       "shorter_same_longer_pct": [
+        21.976,
+        78.024,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 11.46,
+       "aggregate_gain_pct": 15.597,
+       "shorter_same_longer_pct": [
+        35.907,
+        64.093,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       1.311,
+       94.316,
+       4.372
+      ],
+      "search_alt": [
+       5.811,
+       84.208,
+       9.982
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       5.87,
+       94.129,
+       0.001
+      ],
+      "search_alt": [
+       21.643,
+       78.292,
+       0.065
+      ]
+     },
+     "best_of_three": {
+      "census_metric": {
+       "mean_gain_pct": 8.424,
+       "aggregate_gain_pct": 11.273,
+       "shorter_same_longer_pct": [
+        31.638,
+        68.05,
+        0.312
+       ]
+      },
+      "search_model": {
+       "mean_gain_pct": 11.47,
+       "aggregate_gain_pct": 15.613,
+       "shorter_same_longer_pct": [
+        35.91,
+        64.09,
+        0.0
+       ]
+      }
+     }
+    },
+    "L=1": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 50,
+      "greedy5": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 46,
+      "greedy5": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 0.0,
+       "aggregate_gain_pct": 0.0,
+       "shorter_same_longer_pct": [
+        0.0,
+        100.0,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.0,
+       100.0,
+       0.0
+      ],
+      "search_alt": [
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       0.0,
+       100.0,
+       0.0
+      ],
+      "search_alt": [
+       0.0,
+       100.0,
+       0.0
+      ]
+     }
+    },
+    "L=2": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 3700,
+      "greedy5": {
+       "mean_gain_pct": 2.642,
+       "aggregate_gain_pct": 3.72,
+       "shorter_same_longer_pct": [
+        7.492,
+        92.508,
+        0.0
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 2.271,
+       "aggregate_gain_pct": 3.35,
+       "shorter_same_longer_pct": [
+        6.243,
+        93.757,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 1.21,
+       "aggregate_gain_pct": 2.718,
+       "shorter_same_longer_pct": [
+        6.243,
+        92.508,
+        1.249
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 3604,
+      "greedy5": {
+       "mean_gain_pct": 2.9,
+       "aggregate_gain_pct": 4.928,
+       "shorter_same_longer_pct": [
+        5.411,
+        93.34,
+        1.249
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 3.185,
+       "aggregate_gain_pct": 5.103,
+       "shorter_same_longer_pct": [
+        5.411,
+        94.589,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 4.248,
+       "aggregate_gain_pct": 6.532,
+       "shorter_same_longer_pct": [
+        9.261,
+        90.739,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.0,
+       98.751,
+       1.249
+      ],
+      "search_alt": [
+       0.624,
+       96.878,
+       2.497
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       1.249,
+       98.751,
+       0.0
+      ],
+      "search_alt": [
+       5.723,
+       94.277,
+       0.0
+      ]
+     }
+    },
+    "L=3": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 236600,
+      "greedy5": {
+       "mean_gain_pct": 5.252,
+       "aggregate_gain_pct": 7.262,
+       "shorter_same_longer_pct": [
+        18.088,
+        81.56,
+        0.352
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 4.582,
+       "aggregate_gain_pct": 6.712,
+       "shorter_same_longer_pct": [
+        15.453,
+        84.447,
+        0.101
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 2.516,
+       "aggregate_gain_pct": 5.746,
+       "shorter_same_longer_pct": [
+        16.357,
+        79.987,
+        3.655
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 234920,
+      "greedy5": {
+       "mean_gain_pct": 5.096,
+       "aggregate_gain_pct": 8.706,
+       "shorter_same_longer_pct": [
+        13.046,
+        83.799,
+        3.155
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 5.748,
+       "aggregate_gain_pct": 9.069,
+       "shorter_same_longer_pct": [
+        13.123,
+        86.877,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 8.036,
+       "aggregate_gain_pct": 11.514,
+       "shorter_same_longer_pct": [
+        22.411,
+        77.589,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       0.359,
+       96.794,
+       2.846
+      ],
+      "search_alt": [
+       2.784,
+       90.952,
+       6.264
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       3.283,
+       96.717,
+       0.0
+      ],
+      "search_alt": [
+       13.813,
+       86.167,
+       0.02
+      ]
+     }
+    },
+    "L=4": {
+     "census_metric": {
+      "circuits_with_nonzero_duration": 14755600,
+      "greedy5": {
+       "mean_gain_pct": 7.849,
+       "aggregate_gain_pct": 10.542,
+       "shorter_same_longer_pct": [
+        29.421,
+        69.452,
+        1.127
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 7.065,
+       "aggregate_gain_pct": 9.996,
+       "shorter_same_longer_pct": [
+        25.814,
+        73.788,
+        0.398
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 4.312,
+       "aggregate_gain_pct": 8.851,
+       "shorter_same_longer_pct": [
+        27.739,
+        65.993,
+        6.267
+       ]
+      }
+     },
+     "search_model": {
+      "circuits_with_nonzero_duration": 14730016,
+      "greedy5": {
+       "mean_gain_pct": 7.067,
+       "aggregate_gain_pct": 11.84,
+       "shorter_same_longer_pct": [
+        21.794,
+        72.965,
+        5.24
+       ]
+      },
+      "search": {
+       "mean_gain_pct": 8.154,
+       "aggregate_gain_pct": 12.463,
+       "shorter_same_longer_pct": [
+        22.124,
+        77.876,
+        0.0
+       ]
+      },
+      "search_alt": {
+       "mean_gain_pct": 11.517,
+       "aggregate_gain_pct": 15.649,
+       "shorter_same_longer_pct": [
+        36.132,
+        63.868,
+        0.0
+       ]
+      }
+     },
+     "vs_greedy5_census_metric": {
+      "search": [
+       1.327,
+       94.275,
+       4.398
+      ],
+      "search_alt": [
+       5.861,
+       84.095,
+       10.044
+      ]
+     },
+     "vs_greedy5_search_model": {
+      "search": [
+       5.913,
+       94.086,
+       0.001
+      ],
+      "search_alt": [
+       21.774,
+       78.161,
+       0.065
+      ]
+     }
+    }
+   }
+  }
+ },
+ "seconds_total": 655.8
+}
