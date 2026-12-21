@@ -215,3 +215,37 @@ def test_a_pass_whose_rewrites_do_not_replay_is_dropped(table, monkeypatch):
     assert rp.rewriter.records == [] and rp.rewriter.log == []
     assert rp.rewriter.stats["replay_rejected"] >= 1
     assert Checker().check(pm.property_set["dynamic_rules_certificate"])
+
+
+def _pairs(qc):
+    return {frozenset(op[1:3]) for op in ops_of(qc) if op[0] == "cx"}
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_keep_couplings_adds_no_new_pair_and_is_proved(table, alternatives, seed):
+    """With keep_couplings every CX of the output joins a pair some CX of the input joins."""
+    rng = random.Random(700 + seed)
+    n, m = 4, 2
+    qc = circuit(random_ops(rng, n, m, 28), n, m)
+    out, log, cert = run(table, qc, "search", window=4, beam=3, alternatives=alternatives, keep_couplings=True)
+    assert _pairs(out) <= _pairs(qc)
+    assert check_windows(log)
+    assert Checker().check(cert)
+    rho = random_density_matrix(2 ** n, seed=seed).data
+    a, b = channel(qc, rho), channel(out, rho)
+    for k in set(a) | set(b):
+        assert np.allclose(a.get(k, 0), b.get(k, 0), atol=1e-9)
+
+
+def test_keep_couplings_removes_new_pairs(table, alternatives):
+    """Circuits on which the search with alternatives adds a CX on a new pair (found by
+    trying seeds 900 + i): with keep_couplings it adds none, and the output is proved."""
+    for seed in (905, 907, 929):
+        qc = circuit(random_ops(random.Random(seed), 3, 2, 16), 3, 2)
+        free, _, _ = run(table, qc, "search", window=4, beam=3, alternatives=alternatives)
+        assert not _pairs(free) <= _pairs(qc)            # the case the option is for
+        out, log, cert = run(table, qc, "search", window=4, beam=3, alternatives=alternatives,
+                             keep_couplings=True)
+        assert _pairs(out) <= _pairs(qc)
+        assert check_windows(log)
+        assert Checker().check(cert)

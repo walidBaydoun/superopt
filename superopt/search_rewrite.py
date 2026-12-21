@@ -51,6 +51,16 @@ when the piece itself does not dominate them. Such a move needs no serial gain; 
 judged by the schedule (with `alt_strict`, it is taken only when it shortens the local
 part). It is written to the certificate like any other rewrite.
 
+Keeping the input's couplings
+-----------------------------
+The schedule model has no routing: on the device, a CX between qubits the hardware does
+not couple costs SWAPs. With `keep_couplings`, a replacement may put a CX only on a pair
+of qubits that some CX of the input already joins, so the output's interaction graph is a
+subgraph of the input's (on GHZ and linear VQE circuits the alternative pieces otherwise
+turn CX chains into fan-outs that Kingston's lattice cannot host). Routing also depends on
+the order of the gates, so this does not guarantee a shorter mapped circuit
+(experiments/v2/README.md, Section 12).
+
 Certificate
 -----------
 The chosen circuit's rewrites are replayed, in order, on the input's dependency graph with
@@ -232,7 +242,7 @@ class SearchRewriter(GraphRewriter):
 
     def __init__(self, table, alpha=None, max_qubits=None, window=8, reopen=5, beam=4, local_beam=4,
                  children=3, max_depth=8, scan=512, max_passes=20, alternatives=None, alt_strict=False,
-                 check=False):
+                 keep_couplings=False, check=False):
         super().__init__(table, alpha, max_qubits, objective="duration", check=check)
         if isinstance(alternatives, str):
             alternatives = Alternatives(alternatives)
@@ -240,6 +250,8 @@ class SearchRewriter(GraphRewriter):
             assert alternatives.n_qubits == self.alpha.n_qubits, "alternatives and table alphabets differ"
         self.alternatives = alternatives   # None: table rewrites only
         self.alt_strict = alt_strict       # True: a move to an alternative must shorten the local part
+        self.keep_couplings = keep_couplings   # True: CX only on pairs the input already couples
+        self._pairs = None                 # those pairs, set per rewrite_items call
         self.window, self.reopen, self.beam, self.scan = window, reopen, beam, scan
         self.max_passes = max_passes
         self.local_beam, self.children, self.max_depth = local_beam, children, max_depth
@@ -322,6 +334,9 @@ class SearchRewriter(GraphRewriter):
                     if placed is None:
                         continue
                     new_ops, local_rhs = placed
+                    if self._pairs is not None and any(
+                            op[0] == "cx" and frozenset(op[1:3]) not in self._pairs for op in new_ops):
+                        continue                   # a coupling the input does not have
                     if tag is ALT:                 # judged by the schedule alone
                         if tuple(new_ops) == ops:
                             continue
@@ -485,6 +500,8 @@ class SearchRewriter(GraphRewriter):
         through two window orders (the list's own order and a schedule order) and two window
         offsets (0 and half a window), so a rewrite cut by one partition is seen in another."""
         W = max(1, self.window)
+        self._pairs = ({frozenset(it.op[1:3]) for it in items if it.op is not None and it.op[0] == "cx"}
+                       if self.keep_couplings else None)
         variants = [("list", 0), ("time", 0), ("list", W // 2), ("time", W // 2)]
         idle = 0
         for k in range(self.max_passes):

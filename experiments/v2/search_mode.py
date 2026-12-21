@@ -22,6 +22,9 @@ Parts
   --part random       random_dynamic(n, 6n, seed, m=2), seeds 7000 + i, i < --per-size,
                       n in population.TIME_POOL (2 to 156 qubits): the circuits of
                       population.py --part time
+  --part couplings    search_kc and search_alt_kc (two-qubit gates only on pairs the input
+                      already couples) on the 100 benchmarks and the first --per-size random
+                      circuits of each size, next to the two parts above
 
     python experiments/v2/search_mode.py --part benchmarks --workers 12
     python experiments/v2/search_mode.py --part random --per-size 100 --workers 12
@@ -54,7 +57,14 @@ PIPELINES = {   # label: (matcher, search options)
     # shorten the local part; one candidate (the setting chosen by --part tune_alt)
     "search_alt": ("search", {"alternatives": os.path.join(CKPT, "alternatives_clifford_t_4q.npz"),
                               "alt_strict": True, "beam": 1, "local_beam": 1, "children": 1}),
+    # the same two, with two-qubit gates only on pairs the input already couples (no new routing)
+    "search_kc": ("search", {"keep_couplings": True}),
+    "search_alt_kc": ("search", {"alternatives": os.path.join(CKPT, "alternatives_clifford_t_4q.npz"),
+                                 "alt_strict": True, "beam": 1, "local_beam": 1, "children": 1,
+                                 "keep_couplings": True}),
 }
+BASE = ("greedy5", "search", "search_no_beam", "search_alt")   # --part benchmarks and --part random
+_BASE_PIPES = {k: PIPELINES[k] for k in BASE}
 TUNE = {"w4_r3": {"window": 4, "reopen": 3}, "w4_r5": {"window": 4, "reopen": 5},
         "w8_r5": {"window": 8, "reopen": 5},
         "w8_r5_no_beam": {"window": 8, "reopen": 5, "beam": 1, "local_beam": 1, "children": 1},
@@ -228,7 +238,7 @@ def part_benchmarks(args):
     t0 = time.time()
     path = _table_path()
     results = {}
-    with get_context("spawn").Pool(args.workers, initializer=_init, initargs=(path, PIPELINES)) as pool:
+    with get_context("spawn").Pool(args.workers, initializer=_init, initargs=(path, _BASE_PIPES)) as pool:
         for i, rows in pool.imap_unordered(_bench_job, range(100)):
             results[i] = rows
             log(f"[{len(results):3}/100] {rows[0]['benchmark']}: "
@@ -241,7 +251,7 @@ def part_benchmarks(args):
     by = {}
     for r in rows:
         by.setdefault(r["benchmark"], {})[r["pipeline"]] = r
-    per, vs = _compare(by, list(PIPELINES))
+    per, vs = _compare(by, list(BASE))
     # the greedy rows must reproduce five_ops.py's run of the same pipeline
     earlier = {}
     with open(os.path.join(RESULTS, "five_ops_benchmarks.csv")) as fh:
@@ -250,7 +260,7 @@ def part_benchmarks(args):
                 earlier[r["benchmark"]] = float(r["duration_ns"])
     same = sum(abs(by[k]["greedy5"]["device_ns"] - earlier[k]) < 1e-3 for k in by)
     longer = {lab: [k for k in by if by[k][lab]["device_ns"] > by[k]["matched"]["device_ns"] + 1e-6]
-              for lab in PIPELINES}
+              for lab in BASE}
     summary = {"benchmarks": len(by),
                "table": "complete 4-qubit Clifford+T ECC-K table + every minimal 5-operation rule",
                "metric": "modeled Kingston duration of the mapped circuit (hardware.to_device, best of "
@@ -286,7 +296,7 @@ def part_random(args):
     from population import TIME_POOL, TIME_SEED0, _write_rows, interval
     t0 = time.time()
     path = _table_path()
-    ck = os.path.join(CKPT, f"search_mode_random_{args.per_size}_{len(PIPELINES)}pipelines.jsonl")
+    ck = os.path.join(CKPT, f"search_mode_random_{args.per_size}_{len(BASE)}pipelines.jsonl")
     done = {}
     if os.path.exists(ck):
         with open(ck) as fh:
@@ -297,7 +307,7 @@ def part_random(args):
             if (n, TIME_SEED0 + i) not in done]
     log(f"{len(done)} circuits from the checkpoint, {len(jobs)} to run")
     os.makedirs(CKPT, exist_ok=True)
-    with get_context("spawn").Pool(args.workers, initializer=_init, initargs=(path, PIPELINES)) as pool, \
+    with get_context("spawn").Pool(args.workers, initializer=_init, initargs=(path, _BASE_PIPES)) as pool, \
             open(ck, "a") as fh:
         for k, rows in enumerate(pool.imap_unordered(_random_job, jobs)):
             done[(rows[0]["qubits"], rows[0]["seed"])] = rows
@@ -323,10 +333,10 @@ def part_random(args):
                for n in by_n for s in by_n[n] if (n, s) in earlier)
     out = []
     for n in sorted(by_n):
-        per, vs = _compare(by_n[n], list(PIPELINES))
+        per, vs = _compare(by_n[n], list(BASE))
         out.append({"qubits": n, "circuits": len(by_n[n]), "pipelines": per, "comparisons": vs})
     allb = {(n, s): v for n in by_n for s, v in by_n[n].items()}
-    per, vs = _compare(allb, list(PIPELINES))
+    per, vs = _compare(allb, list(BASE))
     summary = {"pool": f"benchmarks.random_dynamic(n, 6n, seed, m=2), seeds {TIME_SEED0} + i, i < {args.per_size}, "
                        f"n in {list(TIME_POOL)}",
                "metric": "modeled Kingston duration after mapping (hardware.to_device, best of transpiler seeds "
@@ -343,6 +353,122 @@ def part_random(args):
         log(f"n={e['qubits']:3d}: greedy {e['pipelines']['greedy5']['mean_gain_pct']}%, "
             f"search {e['pipelines']['search']['mean_gain_pct']}%, search-greedy {c['mean_extra_gain_pct']}"
             f"+-{c['ci95_pct']} ({c['shorter_same_longer']}), time x{c['run_time_ratio']}")
+
+
+# ---------- keeping the input's couplings ----------
+
+COUPLINGS = ("search_kc", "search_alt_kc")
+
+
+def _init_low(path, pipelines):
+    try:
+        import psutil                              # leave the machine to its user first
+        psutil.Process().nice(psutil.BELOW_NORMAL_PRIORITY_CLASS if os.name == "nt" else 10)
+    except Exception:
+        pass
+    _init(path, pipelines)
+
+
+def _couplings_job(job):
+    if job[0] == "bench":
+        return job, _bench_job(job[1])[1]
+    return job, _random_job(job[1:])
+
+
+def _old_rows(path, key):
+    import csv
+    import gzip
+    opener = gzip.open if path.endswith(".gz") else open
+    out = {}
+    with opener(path, "rt") as fh:
+        for r in csv.DictReader(fh):
+            out.setdefault(key(r), {})[r["pipeline"]] = {
+                "device_ns": float(r["device_ns"]), "pass_ms": float(r["pass_ms"]),
+                "logical_ps": float(r["logical_ps"]), "ops": int(r["ops"])}
+    return out
+
+
+def part_couplings(args):
+    """search_kc and search_alt_kc (two-qubit gates only on pairs the input couples) on the 100
+    benchmarks and on the first --per-size random circuits of each size of --part random, next
+    to that part's rows for the other pipelines on the same circuits. The baseline is computed
+    again and must equal the stored one."""
+    from population import TIME_POOL, TIME_SEED0, _write_rows, interval
+    t0 = time.time()
+    old_b = _old_rows(os.path.join(RESULTS, "search_mode_benchmarks.csv"), lambda r: r["benchmark"])
+    old_r = _old_rows(os.path.join(RESULTS, "search_mode_random.csv.gz"), lambda r: (int(r["qubits"]), int(r["seed"])))
+    ck = os.path.join(CKPT, f"search_mode_couplings_{args.per_size}.jsonl")
+    done = {}
+    if os.path.exists(ck):
+        with open(ck) as fh:
+            for line in fh:
+                r = json.loads(line)
+                done.setdefault(tuple(r["job"]), []).append(r)
+    jobs = [("bench", i) for i in range(100)] + [
+        ("random", n, TIME_SEED0 + i) for n in sorted(TIME_POOL, reverse=True) for i in range(args.per_size)]
+    jobs = [j for j in jobs if j not in done]
+    log(f"{len(done)} circuits from the checkpoint, {len(jobs)} to run")
+    pipes = {k: PIPELINES[k] for k in COUPLINGS}
+    with get_context("spawn").Pool(args.workers, initializer=_init_low, initargs=(_table_path(), pipes)) as pool, \
+            open(ck, "a") as fh:
+        for k, (job, rows) in enumerate(pool.imap_unordered(_couplings_job, jobs)):
+            done[job] = [{"job": list(job), **r} for r in rows]
+            for r in done[job]:
+                fh.write(json.dumps(r) + "\n")
+            fh.flush()
+            if (k + 1) % 20 == 0 or k + 1 == len(jobs):
+                log(f"  {k + 1}/{len(jobs)} ({time.time() - t0:.0f}s)")
+    rows = [r for j in sorted(done, key=str) for r in done[j]]
+    _write_rows(rows, os.path.join(RESULTS, "search_mode_couplings.csv.gz"))
+    bench, by_n, changed = {}, {}, []
+    for job, rs in done.items():
+        new = {r["pipeline"]: r for r in rs}
+        if job[0] == "bench":
+            key, old, where = new["matched"]["benchmark"], old_b, bench
+        else:
+            key, old, where = (job[1], job[2]), old_r, by_n.setdefault(job[1], {})
+        o = old[key]
+        if abs(o["matched"]["device_ns"] - new["matched"]["device_ns"]) > 1e-6:
+            changed.append(str(key))
+        where[key] = {**o, **{k: new[k] for k in COUPLINGS}}
+    if changed:
+        raise RuntimeError(f"baseline differs from the stored run on {changed}")
+    labels = ["greedy5", "search", "search_alt", *COUPLINGS]
+    allr = {k: v for d in by_n.values() for k, v in d.items()}
+
+    def block(by):
+        per, vs = _compare(by, labels)
+        keys = sorted(by)
+        b = np.array([by[k]["matched"]["device_ns"] for k in keys])
+        for x, y in (("search_kc", "search"), ("search_alt_kc", "search_alt"), ("search_alt_kc", "search_kc")):
+            d, c = (np.array([by[k][lab]["device_ns"] for k in keys]) for lab in (x, y))
+            mean, half = interval((c - d) / b * 100)
+            vs[f"{x} vs {y}"] = {
+                "shorter_same_longer": [int(np.sum(d < c - 1e-6)), int(np.sum(abs(d - c) <= 1e-6)),
+                                        int(np.sum(d > c + 1e-6))],
+                "mean_extra_gain_pct": round(mean, 3), "ci95_pct": round(half, 3)}
+        return {"circuits": len(keys), "pipelines": per, "comparisons": vs,
+                "longer_than_o3": {lab: int(sum(by[k][lab]["device_ns"] > by[k]["matched"]["device_ns"] + 1e-6
+                                               for k in keys)) for lab in labels}}
+
+    summary = {"what": "search_kc / search_alt_kc: the search and the search with alternatives, with two-qubit "
+                       "gates only on pairs the input already couples; the other pipelines' rows are those of "
+                       "--part benchmarks and --part random on the same circuits (baseline checked equal)",
+               "random_circuits": f"random_dynamic(n, 6n, seed, m=2), seeds {TIME_SEED0} + i, i < {args.per_size}",
+               "all_certified": all(r["certified"] for r in rows),
+               "benchmark_outputs_match": all(r["output_match"] for r in rows if r["job"][0] == "bench"),
+               "run_time_note": "pass_ms of search_kc / search_alt_kc come from this run (4 workers, low "
+                                "priority), those of the other pipelines from the earlier runs",
+               "benchmarks": block(bench),
+               "random_all_sizes": block(allr),
+               "random_by_qubits": {str(n): block(by_n[n]) for n in sorted(by_n)},
+               "seconds_this_run": round(time.time() - t0, 1)}
+    with open(os.path.join(RESULTS, "search_mode_couplings.json"), "w") as fh:
+        json.dump(summary, fh, indent=1)
+    for name in ("benchmarks", "random_all_sizes"):
+        p_ = summary[name]["pipelines"]
+        log(name, {k: (p_[k]["mean_gain_pct"], p_[k]["mean_pass_ms"]) for k in labels},
+            summary[name]["longer_than_o3"])
 
 
 # ---------- tuning ----------
@@ -413,12 +539,12 @@ def part_tune_alt(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", required=True, choices=["tune", "tune_alt", "benchmarks", "random"])
+    ap.add_argument("--part", required=True, choices=["tune", "tune_alt", "benchmarks", "random", "couplings"])
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--per-size", type=int, default=100)
     args = ap.parse_args()
     {"tune": part_tune, "tune_alt": part_tune_alt, "benchmarks": part_benchmarks,
-     "random": part_random}[args.part](args)
+     "random": part_random, "couplings": part_couplings}[args.part](args)
 
 
 if __name__ == "__main__":

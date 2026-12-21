@@ -112,8 +112,12 @@ produced it.
   (48 to 87%). The alternative pieces help dynamic circuits (13.8%, dynamic GHZ up to 80%)
   but make 52 of the 180 longer on Kingston: they turn CX chains, which the heavy-hex
   lattice hosts directly, into fan-outs that routing has to repair (GHZ at 32 qubits:
-  31 two-qubit gates on the device become 171). The search's model has no routing; a
-  coupling-aware search is the next step. Section 12 of the experiments README.
+  31 two-qubit gates on the device become 171). The search's model has no routing.
+  Allowing only the input's qubit pairs (`keep_couplings`) is not enough (-0.2%, 33
+  longer). Mapping O3's circuit, greedy's and the search-with-alternatives' outputs and
+  keeping the fastest is: 7.3% ± 2.4% shorter than O3 plus the 4 passes, none longer,
+  5.5% shorter than O3 given the same 9 mapping tries, for 13 s more compile time per
+  circuit. Section 12 of the experiments README.
 
 ## How to review
 
@@ -152,7 +156,8 @@ produced it.
   on the device it is longer than greedy on 15 of the 100 benchmarks, 12 of them by
   mapping effects (Section 11 of the experiments README). The alternative pieces cover
   pieces of up to 4 operations on 4 qubits, and without a routing model they lengthen
-  chain-structured unitary circuits on the device (Section 12).
+  chain-structured unitary circuits on the device unless the fastest mapped candidate is
+  kept (Section 12).
 * The 58 published rules that do not lower the exact integer weight are left in the
   published database (they come from rounding the float weights); they are not in any
   ECC table and the graph matcher never applies them.
@@ -183,7 +188,8 @@ python experiments/v2/qcec_check.py --part random --per-size 5 --timeout 60  # 3
 python experiments/v2/qcec_check.py --part large --timeout 60               # 40 min
 python experiments/v2/random_sim_check.py --workers 5                        # 40 min
 mqtbench_env/Scripts/python experiments/v2/suites_generate.py [--qasmbench]  # 10 min, mqt.bench 2.4.0
-python experiments/v2/standard_suites.py --workers 4 --max-ops 3000         # 20 min
+python experiments/v2/standard_suites.py --workers 4 --max-ops 3000         # 35 min
+python experiments/v2/search_mode.py --part couplings --per-size 20 --workers 4  # 10 min
 python experiments/v2/search_mode.py --part tune --workers 12                # 4 min
 python experiments/v2/alternatives.py                                       # 20 min
 python experiments/v2/search_mode.py --part tune_alt --workers 12            # 16 min

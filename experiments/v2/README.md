@@ -748,7 +748,7 @@ Draper adders from 64 qubits, the larger multipliers, quantum walks and random c
 and so on); MQT Bench's Grover at 32 qubits made Qiskit's own O3 compile pass 2 GB
 (34 GB when unchecked) and is listed as stopped; two quantum-walk files of MQT Bench 2.4.0
 do not load in Qiskit 2.6.2. That leaves 180 circuits (125 MQT Bench, 55 QASMBench), run in
-about 20 minutes with 4 to 6 workers. Kingston duration, reduction against the baseline
+about 35 minutes with 4 workers at low priority. Kingston duration, reduction against the baseline
 (shorter / same / longer than the baseline), and mean run time in seconds:
 
 | circuits | n | greedy | search | search with alternatives | run time (s): greedy / search / alternatives |
@@ -785,9 +785,51 @@ average (dynamic GHZ up to 80%, QASMBench's cc 7 to 57%, qec9xz 26%), Bernstein-
 13 to 65% from 19 qubits up, and the circuits of 65 to 156 qubits 7.4% on average, but with 13 of 27 longer.
 On random circuits (Section 11) every coupling is random already, so routing is heavy
 before and after and the model's gain carries over to the device; on algorithm circuits
-it does not. A search that only allows two-qubit gates on pairs the input already couples,
-or one that runs after layout on Kingston's coupling map, would avoid this; neither is
-built yet.
+it does not.
+
+**Keeping the input's couplings is not enough.** With `keep_couplings` (pipelines
+`search_kc` and `search_alt_kc`) a replacement may put a CX only on a pair of qubits that
+some CX of the input already joins, so the output needs no coupling the input did not
+(tests: `test_keep_couplings_*`). It removes the fan-outs of GHZ and the linear VQE
+ansätze, but routing also depends on the order of the gates: QASMBench's kNN and swap
+tests get longer than without it (up to 72% longer than O3), and VQE with full entanglement, where every
+pair is coupled already, stays 81% longer at 32 qubits. Over the 180 circuits the
+search with alternatives goes from -4.4% to -0.2% (33 longer instead of 52). On our own
+circuits it costs gains: on the 100 benchmarks 20.2% instead of 25.3% for the search with
+alternatives (15.3% instead of 20.1% for the search), on 280 random circuits (20 per size,
+2 to 156 qubits, seeds 7000 + i, i < 20) 40.3% instead of 41.3%
+(`search_mode.py --part couplings`, `results/search_mode_couplings.json`).
+
+**Keeping the fastest after mapping.** What does work is to map the O3 circuit, greedy's
+output and the search's output with alternatives onto Kingston (3 seeds each, as for
+every pipeline) and keep the shortest: no circuit can be longer than with O3 or with
+greedy. Because this tries 9 mappings where the baseline tries 3, the control gives the O3
+circuit alone 9 mapping tries (seeds 0 to 8): more tries alone shorten it by 2.0% on
+average. Kingston duration, mean reduction (shorter / same / longer), and the mean extra
+compile time of the two pipelines and their mappings:
+
+| circuits | n | search with alternatives | the same, input's pairs only | keep the fastest | O3 with 9 mapping tries | keep the fastest vs those | extra time (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all | 180 | -4.4% (67 / 61 / 52) | -0.2% (52 / 95 / 33) | 7.3% (74 / 106 / 0) | 2.0% | 5.5% (64 / 78 / 38) | 13.1 |
+| MQT Bench | 125 | -5.7% (47 / 49 / 29) | 2.9% (42 / 66 / 17) | 7.4% (53 / 72 / 0) | 2.0% | 5.7% (47 / 54 / 24) | 10.9 |
+| QASMBench | 55 | -1.3% (20 / 12 / 23) | -7.3% (10 / 29 / 16) | 7.1% (21 / 34 / 0) | 1.9% | 5.2% (17 / 24 / 14) | 18.2 |
+| dynamic | 22 | 13.8% (16 / 5 / 1) | 8.9% (12 / 9 / 1) | 13.8% (16 / 6 / 0) | 1.6% | 13.1% (16 / 5 / 1) | 14.0 |
+| unitary | 158 | -6.9% (51 / 56 / 51) | -1.5% (40 / 86 / 32) | 6.4% (58 / 100 / 0) | 2.1% | 4.5% (48 / 73 / 37) | 13.0 |
+| 2-16 qubits | 90 | 0.5% (32 / 40 / 18) | 3.0% (31 / 49 / 10) | 4.5% (38 / 52 / 0) | 1.4% | 3.4% (31 / 39 / 20) | 1.2 |
+| 17-64 qubits | 63 | -16.3% (25 / 17 / 21) | -2.5% (16 / 33 / 14) | 8.1% (26 / 37 / 0) | 2.6% | 5.2% (23 / 27 / 13) | 11.6 |
+| 65-156 qubits | 27 | 7.4% (10 / 4 / 13) | -5.8% (5 / 13 / 9) | 15.0% (10 / 17 / 0) | 2.6% | 13.3% (10 / 12 / 5) | 56.5 |
+
+Kept this way, the circuits are 7.3% ± 2.4% shorter than with O3 plus the 4 passes (95%
+interval; aggregate 9.5%), against greedy's 2.5%: shorter than greedy's on 52 circuits and
+never longer. Against O3 given the same 9 mapping tries they are 5.5% ± 2.5% shorter, so
+most of the gain is the rewriting, not the extra tries; on single circuits either can
+win (64 shorter, 38 longer), because routing differs from seed to seed. Adding the
+search's output (12 tries) changes almost nothing (7.4%; 5.0% against 12 tries). The
+price is compile time: 13 s per circuit on average (8 s of it the search itself, 5 s the
+two extra mappings), 56 s at 65 to 156 qubits (`keep_fastest` in
+`results/standard_suites.json`). A search whose model
+includes Kingston's routing would avoid both the losses and the extra mappings; it is not
+built.
 
 ## 13. Limitations
 
@@ -810,9 +852,10 @@ built yet.
   rules have none.
 * The search's model has no routing. On standard algorithm circuits (Section 12) the
   alternative pieces make 52 of 180 longer on Kingston by turning hardware-friendly CX
-  chains into fan-outs; the search with alternatives suits circuits with mid-circuit
-  measurement and feed-forward, not chain-structured unitary circuits, until it is made
-  coupling-aware. Rotations by angles other than multiples of π/4 are opaque to the rules.
+  chains into fan-outs. Allowing only the input's couplings does not fix it (routing also
+  depends on gate order); mapping each candidate and keeping the fastest does, at the cost
+  of the extra mappings (13 s per circuit on average). Rotations by angles other than
+  multiples of π/4 are opaque to the rules.
 * Durations are modeled; the noise simulations of the report were not redone.
 * The population gains (Section 8) hold for the stated populations: every circuit of
   at most 4 operations on up to 4 qubits (exact), and the random and uniform pools
@@ -840,7 +883,8 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/qcec_check.py --part large --timeout 60` | 40 min | `results/qcec_large.json`, `.csv.gz` |
 | `python experiments/v2/random_sim_check.py --workers 5` (after the three QCEC parts) | 40 min | `results/random_sim_check.json`, `.csv` |
 | `mqtbench_env/Scripts/python experiments/v2/suites_generate.py` (an environment with `mqt.bench==2.4.0`), then the same with `--qasmbench` | 10 min | `checkpoints/v2/suites/` |
-| `python experiments/v2/standard_suites.py --workers 4 --max-ops 3000` | 20 min | `results/standard_suites.json`, `.csv.gz` |
+| `python experiments/v2/standard_suites.py --workers 4 --max-ops 3000` | 35 min | `results/standard_suites.json`, `.csv.gz` |
+| `python experiments/v2/search_mode.py --part couplings --per-size 20 --workers 4` (after `--part benchmarks` and `--part random`) | 10 min | `results/search_mode_couplings.json`, `.csv.gz` |
 | `python experiments/v2/large_circuits.py --device --workers 3` | 6 min | `results/large_circuits.json` |
 | `python experiments/v2/scaling.py --part universe` | 10 min | `results/scaling_universe.json` |
 | `python experiments/v2/scaling.py --part rules4` | 3 min | `results/scaling_rules4.json` |

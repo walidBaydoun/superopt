@@ -1,5 +1,9 @@
 """Greedy, search and search with alternative pieces on MQT Bench and QASMBench circuits.
 
+Also: the two searches with keep_couplings (search_kc, search_alt_kc), and keeping the
+fastest of the mapped O3 circuit and pipeline outputs (KEEP_FASTEST), against a control
+that gives the O3 circuit alone as many mapping tries (CONTROL_SEEDS).
+
 The random circuits and the 100 benchmarks are our own; this runs the same comparison on
 two standard suites that other work reports on:
 
@@ -25,7 +29,10 @@ which MQT Bench did not generate within 2 minutes, is not in the index.
 Each circuit runs in its own process, which is stopped if it holds more than --mem-gb of
 memory or runs longer than --timeout-min; the circuit is then listed with the reason.
 
-    python experiments/v2/standard_suites.py --workers 6 --max-ops 3000
+    python experiments/v2/standard_suites.py --workers 4 --max-ops 3000
+
+Pipelines added to LABELS later run on the circuits of the checkpoint without the others;
+the baseline is computed again and checked against the checkpoint's.
 """
 import os
 
@@ -48,7 +55,15 @@ import search_mode as SM  # noqa: E402
 
 RESULTS, CKPT = SM.RESULTS, SM.CKPT
 SUITES = os.path.join(CKPT, "suites")
-LABELS = ("greedy5", "search", "search_alt")
+LABELS = ("greedy5", "search", "search_alt", "search_kc", "search_alt_kc")
+# Keeping the fastest after mapping: the O3 circuit and the outputs of the pipelines below are
+# each mapped onto Kingston (3 seeds each) and the shortest is kept. The control gives the O3
+# circuit alone as many mapping tries (seeds 0 to 3 * len - 1), so that more tries alone do not
+# count as a gain.
+KEEP_FASTEST = {"O3, greedy, search with alternatives": ("greedy5", "search_alt"),
+                "O3, greedy, search, search with alternatives": ("greedy5", "search", "search_alt")}
+CONTROL_SEEDS = 12
+STOPPED = ("memory_limit", "timeout", "crashed")
 KINGSTON_QUBITS = 156
 
 
@@ -94,7 +109,7 @@ def _init(path, pipes):
 
 
 def _job(job):
-    suite, family, width, path, max_ops = job
+    suite, family, width, path, max_ops, labels = job
     from qiskit import transpile
     from large_circuits import CLIFFORD_T
     t = time.perf_counter()
@@ -110,8 +125,18 @@ def _job(job):
                            or _mid_measure(pre))}
     if pre.size() > max_ops:
         return [{**head, "pipeline": "skipped"}]
-    res = SM._run_pipelines(pre)
-    return [{**head, "pipeline": k, **v} for k, v in res.items()]
+    out = []
+    if any(k in SM.PIPELINES for k in labels):
+        out = [{**head, "pipeline": k, **v} for k, v in SM._run_pipelines(pre).items()]
+    if "o3_seeds" in labels:                           # the control: more mapping tries for O3
+        import hardware as hw
+        t = time.perf_counter()
+        ns = [round(hw.duration(hw.own_passes(transpile(pre, target=hw.TARGET, optimization_level=3,
+                                                         seed_transpiler=s))) * 1e9, 1)
+              for s in range(CONTROL_SEEDS)]
+        out.append({**head, "pipeline": "o3_seeds", "seed_ns": ns,
+                    "map_ms": round((time.perf_counter() - t) * 1000, 1)})
+    return out
 
 
 def _child(conn, job, path, pipes):
@@ -127,7 +152,7 @@ def _guarded(job, mem_gb, timeout_s):
     import psutil
     ctx = get_context("spawn")
     parent, child = ctx.Pipe(duplex=False)
-    pipes = {k: SM.PIPELINES[k] for k in LABELS}
+    pipes = {k: SM.PIPELINES[k] for k in job[5] if k in SM.PIPELINES}
     p = ctx.Process(target=_child, args=(child, job, SM._table_path(), pipes))
     p.start()
     child.close()
@@ -190,12 +215,37 @@ def _block(rows_by, keys):
                       "shorter_same_longer": [int(np.sum(d < b - 1e-6)), int(np.sum(abs(d - b) <= 1e-6)),
                                               int(np.sum(d > b + 1e-6))],
                       "mean_pass_s": round(float(np.mean([rows_by[k][label]["pass_ms"] for k in keys])) / 1000, 2)}
-    s = np.array([rows_by[k]["search"]["device_ns"] for k in keys])
-    a = np.array([rows_by[k]["search_alt"]["device_ns"] for k in keys])
-    gr = np.array([rows_by[k]["greedy5"]["device_ns"] for k in keys])
-    out["search_alt_vs_search"] = [int(np.sum(a < s - 1e-6)), int(np.sum(abs(a - s) <= 1e-6)), int(np.sum(a > s + 1e-6))]
-    out["search_alt_vs_greedy5"] = [int(np.sum(a < gr - 1e-6)), int(np.sum(abs(a - gr) <= 1e-6)),
-                                    int(np.sum(a > gr + 1e-6))]
+    dev = {label: np.array([rows_by[k][label]["device_ns"] for k in keys]) for label in LABELS}
+    for x, y in (("search_alt", "search"), ("search_alt", "greedy5"), ("search_kc", "search"),
+                 ("search_alt_kc", "search_alt"), ("search_alt_kc", "greedy5"), ("search_alt_kc", "search_kc")):
+        a, c = dev[x], dev[y]
+        out[f"{x}_vs_{y}"] = [int(np.sum(a < c - 1e-6)), int(np.sum(abs(a - c) <= 1e-6)), int(np.sum(a > c + 1e-6))]
+    return out
+
+
+def _keep_fastest(rows_by, keys):
+    """Keeping the shortest of the O3 circuit and the outputs of a set of pipelines after
+    mapping, against the baseline and against the O3 circuit with as many mapping tries."""
+    out = {}
+    if not keys or any("o3_seeds" not in rows_by[k] for k in keys):
+        return out
+    b = np.array([rows_by[k]["matched"]["device_ns"] for k in keys])
+    for name, labs in KEEP_FASTEST.items():
+        tries = 3 * (len(labs) + 1)
+        best = np.min([b] + [[rows_by[k][lab]["device_ns"] for k in keys] for lab in labs], axis=0)
+        ctrl = np.array([min(rows_by[k]["o3_seeds"]["seed_ns"][:tries]) for k in keys])
+        g, gc = (b - best) / b * 100, (b - ctrl) / b * 100
+        out[name] = {
+            "mapping_tries": tries,
+            "mean_gain_pct": round(float(g.mean()), 2), "median_gain_pct": round(float(np.median(g)), 2),
+            "aggregate_gain_pct": round(float((b.sum() - best.sum()) / b.sum() * 100), 2),
+            "shorter_same_longer": [int(np.sum(best < b - 1e-6)), int(np.sum(abs(best - b) <= 1e-6)), 0],
+            "control_mean_gain_pct": round(float(gc.mean()), 2),
+            "vs_control_shorter_same_longer": [int(np.sum(best < ctrl - 1e-6)), int(np.sum(abs(best - ctrl) <= 1e-6)),
+                                               int(np.sum(best > ctrl + 1e-6))],
+            "vs_control_mean_gain_pct": round(float(((ctrl - best) / ctrl * 100).mean()), 2),
+            "mean_extra_s": round(float(np.mean([sum(rows_by[k][lab]["pass_ms"] + rows_by[k][lab]["map_ms"]
+                                                     for lab in labs) for k in keys])) / 1000, 2)}
     return out
 
 
@@ -227,13 +277,22 @@ def main():
                 done.setdefault((r["suite"], r["family"], r["width"]), []).append(r)
     jobs, pre_skipped = [], []
     for suite, family, width, path in circuits():
-        if (suite, family, width) in done:
+        old = done.get((suite, family, width))
+        if old is not None:
+            have = {r["pipeline"] for r in old}
+            missing = [k for k in (*LABELS, "o3_seeds") if k not in have]
+            if "matched" in have and missing:              # run only the pipelines added since
+                jobs.append((suite, family, width, path, args.max_ops, missing))
             continue
         if suite == "mqt" and known.get((family, width), 0) > args.max_ops:
             pre_skipped.append({"suite": suite, "family": family, "width": width,
                                 "o3_ops": known[(family, width)], "pipeline": "skipped"})
             continue
-        jobs.append((suite, family, width, path, args.max_ops))
+        jobs.append((suite, family, width, path, args.max_ops, [*LABELS, "o3_seeds"]))
+    for rs in done.values():
+        for r in rs:
+            if isinstance(r.get("o3_ops"), int):
+                known.setdefault((r["family"], r["width"]), r["o3_ops"])
     jobs.sort(key=lambda j: -known.get((j[1], j[2]), 1000))           # long ones first
     log(f"{len(done)} circuits from the checkpoint, {len(jobs)} to run, {len(pre_skipped)} over the cap")
     from multiprocessing.pool import ThreadPool
@@ -244,7 +303,27 @@ def main():
         go = lambda j: _guarded(j, args.mem_gb, args.timeout_min * 60)[0]   # noqa: E731
         for k, rows in enumerate(pool.imap_unordered(go, jobs)):
             r0 = rows[0]
-            done[(r0["suite"], r0["family"], r0["width"])] = rows
+            key = (r0["suite"], r0["family"], r0["width"])
+            old = done.get(key)
+            if old is not None and r0["pipeline"] in STOPPED:   # stopped this time: keep what we had
+                log(f"  {key}: added pipelines stopped ({r0['pipeline']})")
+                continue
+            if old is not None:
+                # pipelines added to a circuit already run: the baseline is computed again and
+                # must equal the one in the checkpoint (the mapping is seeded)
+                b0 = next(r for r in old if r["pipeline"] == "matched")
+                for r in rows:
+                    same = r["o3_ops"] == b0["o3_ops"]
+                    if r["pipeline"] == "matched":
+                        same &= abs(r["device_ns"] - b0["device_ns"]) <= 1e-6
+                    if r["pipeline"] == "o3_seeds":
+                        same &= abs(min(r["seed_ns"][:3]) - b0["device_ns"]) <= 1e-6
+                    if not same:
+                        raise RuntimeError(f"{key}: baseline changed between runs")
+                rows = [r for r in rows if r["pipeline"] != "matched"]
+                done[key] = old + rows
+            else:
+                done[key] = rows
             for r in rows:
                 fh.write(json.dumps(r) + "\n")
             fh.flush()
@@ -265,7 +344,7 @@ def main():
     skipped = sorted(((k[0], k[1], k[2], v["skipped"]["o3_ops"]) for k, v in rows_by.items() if "skipped" in v))
     unreadable = sorted(((k[0], k[1], k[2], v["unreadable"]["error"]) for k, v in rows_by.items() if "unreadable" in v))
     stopped = sorted(((k[0], k[1], k[2], p, v[p]["peak_gb"], v[p]["seconds"]) for k, v in rows_by.items()
-                      for p in ("memory_limit", "timeout", "crashed") if p in v))
+                      for p in STOPPED if p in v))
     per_circuit = []
     for k in run:
         v = rows_by[k]
@@ -295,6 +374,10 @@ def main():
         "max_ops": args.max_ops,
         "all_certified": all(r.get("certified", True) for r in rows),
         "groups": {name: _block(rows_by, keys) for name, keys in groups.items()},
+        "keep_fastest": {"what": "the O3 circuit and each listed pipeline's output are mapped onto Kingston "
+                                 "(hardware.to_device, 3 seeds each) and the shortest is kept; control: the O3 "
+                                 "circuit alone with as many mapping tries (seeds 0 to 3 x candidates - 1)",
+                         "groups": {name: _keep_fastest(rows_by, keys) for name, keys in groups.items()}},
         "circuits": per_circuit,
         "left_out_over_cap": [{"suite": s, "family": f, "width": w, "o3_ops": o} for s, f, w, o in skipped],
         "unreadable": [{"suite": s, "family": f, "width": w, "error": e} for s, f, w, e in unreadable],
