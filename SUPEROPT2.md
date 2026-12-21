@@ -123,6 +123,27 @@ produced it.
   keeping the fastest is: 7.3% ± 2.4% shorter than O3 plus the 4 passes, none longer,
   5.5% shorter than O3 given the same 9 mapping tries, for 9 s more compile time per
   circuit. Section 12 of the experiments README.
+* **Search after routing (Kingston time only).** On the 180 standard-suite circuits,
+  Kingston's heavy-hex lattice costs 43% of all device time against an all-to-all device
+  with the same gate times (49% on unitary circuits), and the search's model had no
+  routing. A new pass (`superopt/physical_search.py`) runs the search inside Qiskit's O3
+  right after routing, on physical qubits: SWAPs written as 3 CX, CX only on Kingston's
+  couplers, each coupler's own CZ time, |0> used only on routing ancillas (never on the
+  program's qubits), every output proved as before. With the baseline's 3 mapping seeds
+  (same layout and routing), it shortens the circuits by 7.0% ± 1.2% on average, 126 of
+  180 shorter, for 4.2 s more compile time per circuit; keeping per seed the shorter of
+  with and without, none is longer. It gains 9.1% on the 111 unitary circuits where
+  routing added SWAPs (removing 20% of the time the lattice adds to them), nothing on the
+  47 that need none, and 11.2% on dynamic circuits. It gains where the logical pipelines
+  found little: QFT up to 16.5%, phase estimation up to 5.2%, the Draper and VBE adders up
+  to 7.6% and 11.0%, swap tests 12% to 21% (all 0% when keeping the fastest logical
+  pipeline), kNN 11% to 28%. At equal mapping tries (12 seeds each) it is 7.1% ± 1.3%
+  shorter than O3. Kept together with greedy's and the logical search's outputs, the
+  circuits are 12.1% ± 2.5% shorter (none longer; 21.7% on average at 65 to 156 qubits),
+  against 7.2% without the pass. The ablation separates a Qiskit artifact (expanding
+  SWAPs before translation, with no search, gives 1.4%). Run on the Linux cloud machine,
+  whose Qiskit mapping differs from the laptop's on 100 of the 180 circuits, so it is
+  compared only with its own baseline. Section 13 of the experiments README.
 
 ## How to review
 
@@ -132,12 +153,14 @@ produced it.
    `complete.py` (complete tables), `graph_rewrite.py` (matcher), `modular.py`
    (fingerprints mod p), `kraus.py` (exact certificates), `certify.py` (record checker),
    `modcheck.py` (whole-circuit check), `deferred.py` (deferred-measurement lowering for
-   MQT QCEC), `search_rewrite.py` (search mode, with optional alternative pieces).
+   MQT QCEC), `search_rewrite.py` (search mode, with optional alternative pieces),
+   `physical_search.py` (the search after routing, on the device's couplers).
 3. Changed modules: `circuit.py`, `semantics.py`, `verifier.py`, `enumerate.py`,
    `rules.py`, `ecc_dual.py`, `qiskit_io.py`, `rewrite_pass.py`, `reverify.py`. With
    the default arguments they behave as before (same 38-op alphabet in the same order,
    same rules, same window matcher).
-4. Tests: `python -m pytest -q` runs 654 tests (270 existing, 384 new) in about 6 minutes.
+4. Tests: `python -m pytest -q` runs 694 tests (270 existing, 424 new); about 3.5 minutes
+   with `-n 4` (pytest-xdist) on a 4-core machine.
    **One existing assertion changed**, in `tests/test_circuit.py`:
    `assert not is_valid_op(("t", 0))` became `assert not is_valid_op(("rz", 0))`,
    because T is now a valid op; the test still checks that an op outside the gate set
@@ -195,6 +218,12 @@ python experiments/v2/random_sim_check.py --workers 5                        # 4
 mqtbench_env/Scripts/python experiments/v2/suites_generate.py [--qasmbench]  # 10 min, mqt.bench 2.4.0
 python experiments/v2/standard_suites.py --workers 4 --max-ops 3000         # 35 min
 python experiments/v2/search_mode.py --part couplings --per-size 20 --workers 4  # 9 min
+python experiments/v2/physical_search.py --part timeloss --workers 3        # 5 min (Linux cloud, 4 cores)
+python experiments/v2/physical_search.py --part evaluate --workers 3        # 57 min
+python experiments/v2/physical_search.py --part ablation --workers 3        # 41 min
+python experiments/v2/physical_search.py --part mechanism --workers 3       # 5 min
+python experiments/v2/physical_search.py --part tries --workers 3           # 25 min
+python experiments/v2/physical_search.py --part summary
 python experiments/v2/search_mode.py --part tune --workers 12                # 1 min
 python experiments/v2/alternatives.py                                       # 20 min
 python experiments/v2/search_mode.py --part tune_alt --workers 12            # 10 min

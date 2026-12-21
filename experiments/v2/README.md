@@ -2,7 +2,8 @@
 
 Three extensions of the published system (report in `report/final/`), each with the
 code that produced its numbers. Everything here runs on a laptop (results below are
-from a 24-thread Windows machine with 16 GB of memory, Python 3.12). Nothing in the
+from a 24-thread Windows machine with 16 GB of memory, Python 3.12; Section 13 ran on a
+Linux cloud machine and is compared only with its own baseline). Nothing in the
 published pipeline changed behaviour: the window matcher is still the default, and the
 published 100-benchmark numbers are reproduced exactly (Section 4).
 
@@ -13,6 +14,7 @@ published 100-benchmark numbers are reproduced exactly (Section 4).
 | 3. Beyond 3 qubits | rules at 4 qubits with T; proofs that do not depend on the enumeration width; outputs proved equal at any width; a matcher that finds rules the window misses | `modular.py`, `kraus.py`, `certify.py`, `graph_rewrite.py` |
 | Checks | independent whole-circuit check of benchmark outputs | `modcheck.py` |
 | Search mode | beam search over window replacements on the modeled Kingston schedule, optionally with alternative equal pieces | `search_rewrite.py`, `alternatives.py` |
+| Search after routing | the search mode inside Qiskit's O3 after routing, on Kingston's couplers and per-coupler times | `physical_search.py` |
 
 ## 1. Exactness: what is proved and how
 
@@ -856,7 +858,243 @@ price is compile time: 9.1 s per circuit on average (4.7 s of it the two rule pa
 includes Kingston's routing would avoid both the losses and the extra mappings; it is not
 built.
 
-## 13. Limitations
+## 13. Search after routing (`physical_search.py`)
+
+Sections 11 and 12 optimize the logical circuit; Kingston's time is decided after layout
+and routing. This section measures where the device time goes on the 180 standard-suite
+circuits of Section 12, then runs the search mode where routing has already happened.
+
+**Machine.** Everything in this section ran in a Linux cloud container (4 cores), with the
+pinned packages. Qiskit's mapping differs between that machine and the Windows laptop of
+Sections 11 and 12 with the same seeds and packages: Section 12's baselines are reproduced
+exactly on 80 of the 180 circuits, and the cloud's are 0.6% longer on average (at most 9.2%
+apart). So every comparison here is against the baseline computed in the same run on the
+same machine, never against Section 12's numbers.
+
+**Where the time goes** (`--part timeloss`). For each circuit, the baseline (O3's circuit
+mapped by `hardware.to_device`'s steps: O3 onto Kingston, seeds 0-2, the 4 passes, the
+shortest kept) against the same O3 circuit mapped onto a device with a coupler between every pair of
+qubits and Kingston's median gate times (CZ 68 ns, SX 32 ns, measurement 2,280 ns, reset
+2,312 ns), so no routing is needed; and the baseline's critical path, split by what lies
+on it.
+
+
+Kingston against all-to-all, over the 180 circuits:
+
+| circuits | n | Kingston's lattice: share of all device time | critical path of the baseline, share of its time |
+|---|---:|---:|---|
+| all | 180 | 43.1% (mean per circuit 28.0%; median ratio Kingston / all-to-all 1.40) | (by kind below) |
+| unitary | 158 | 49.0% | CZ 57.8%, 1-qubit gates 33.3%, measurement 8.9% |
+| dynamic | 22 | 24.1% | measurement 49.5%, CZ 16.0%, feed-forward wait 12.2%, reset 11.2%, 1-qubit gates 9.4%, conditional bodies 1.7% |
+
+On unitary circuits the lattice costs about half of the device time, and two-qubit gates
+are most of the critical path. The largest ratios are Bernstein-Vazirani at 128 and 140
+qubits (5.5 times), QAOA at 32 (4.4) and the fully entangled VQE at 16 and 32 (3.9, 3.5),
+and among dynamic circuits QASMBench's cc at 151 (4.2): fan-outs from one qubit, or
+couplings between all pairs, that the lattice cannot host side by side. On
+dynamic circuits measurement, reset and the feed-forward wait are 72.9% of the critical
+path, and the lattice a quarter. The all-to-all reference uses median gate times, so on a
+few circuits whose layout picks qubits faster than the median (dynamic GHZ) it is the
+longer one. 47 of the 158 unitary circuits need no SWAP (the baseline has as many CZ as
+O3's circuit has CX): GHZ and W state up to 64 qubits (QASMBench's up to 127 and 118), QNN,
+the linear VQE ansätze, Ising, cat states, and a few 4- and 8-qubit circuits. Their chains
+of nearest-neighbour CX sit on the heavy-hex lattice as they are.
+
+**The method** (`superopt/physical_search.py`). `PhysicalSearchPass` runs the search mode
+of Section 11 inside Qiskit's level-3 pipeline at the `post_routing` hook: after layout
+and routing (SABRE), before translation into Kingston's gates and the final
+optimization loop. Four things differ from the logical search:
+
+* the qubits are physical qubits, and a rewrite may put a CX only on a pair a coupler
+  joins (`keep_couplings` given Kingston's 176 coupled pairs), so the output needs no
+  further routing; the pass asserts that every two-qubit gate of its output is on a
+  coupler;
+* every SWAP that routing inserted is written as its three CX first, so rules act on it
+  like on any other CX (a SWAP next to a CX of the program, a measurement next to a SWAP);
+* the schedule charges each CX its own coupler's CZ time (68 ns on 172 couplers, 80 ns on
+  3, 108 ns on 1) plus two SX, instead of the median;
+* each physical qubit that holds no qubit of the input circuit (Qiskit's ancillas, which
+  routing moves states through) gets an explicit reset at the start. The device starts
+  every qubit in |0>, so this changes nothing on the device; it lets rules see that the
+  qubit is in |0> (a SWAP with a qubit in |0> needs 2 CX, not 3). The program's own qubits
+  get none: the output equals the input for every state of the program's qubits, and no
+  rule can use the program's all-zero input (that would be close to known-value
+  propagation, which these experiments leave out). Resets still first on their qubit after
+  the search are removed again.
+
+The search uses the alternative pieces with `alt_strict` (a move to an alternative must
+shorten the local part) and beam 1, the setting of `search_alt` in Sections 11 and 12. Every
+output is proved like every other rule pass: each window re-proved exactly, the record replayed by
+`certify.Checker` (inside the pass; it raises if either fails). What Qiskit runs before
+and after the pass is the code the baseline runs; with an empty hook the staged pass manager
+gives the same circuit as `transpile` (checked on seeds 0-2). Tests:
+`tests/test_physical_search.py` (18: proofs, couplers only, a SWAP into an ancilla in |0>
+becomes 2 CX and stays 3 without the reset, per-coupler durations reach the schedule and are
+restored, the whole pipeline keeps the output distribution).
+
+**Results** (`--part evaluate`). Three inputs (O3's circuit, greedy's output, and the
+output of the search with alternatives: `greedy5` and `search_alt` of Sections 11 and 12,
+both proved) are each mapped with seeds 0-2 twice: plainly, by the baseline's steps, and
+with the search after routing; then the 4 passes, the shortest of the 3 seeds kept. With a
+given seed, the pass sees exactly the layout and routing that the plain mapping uses (the
+hook runs after them), so "with" and "without" differ only by the pass, not by extra
+mapping tries. Kingston duration per named family and width, reduction against the
+baseline in percent (negative: longer), each value one circuit, widths in the order
+listed:
+
+
+
+Read by family:
+
+* **Routed circuits gain where the logical rules found little.** QFT 5.2%, 16.5% and 3.7%
+  at 8, 16 and 32 qubits, phase estimation 0.8% to 5.2% (exact and inexact), amplitude
+  estimation 1.6% to 3.1%, the Draper adder 5.0% to 7.6% and QAOA 3.9% to 7.4% from 8
+  qubits, the VBE adder 6.5% to 11.0% from 10 qubits; QASMBench's kNN 10.9% to 27.8%, swap
+  test 11.9% to 20.5%, qugan 14.6% and 17.2%, qram 11.3%, square root 35.4%. Keeping the
+  fastest of the three logical pipelines (same run) gives 0% on QFT, phase and amplitude
+  estimation, the Draper and VBE adders, swap test and qram, at most 6.8% on QAOA, kNN and
+  qugan, and 17.3% on square root. These are rotation-heavy or controlled-SWAP circuits: the
+  logical rules see little to rewrite, but routing puts SWAP gates next to the program's CX.
+* **Greedy first, then the search after routing** adds up where both find something: CDKM
+  adder 18.0% to 24.4% from 8 qubits (keeping the fastest without the new pass: 6.8% to
+  19.4%), Deutsch-Jozsa 16.1% to 40.6% from 16 qubits, the modular adder 25.1% to 27.0%
+  from 32 qubits when the fastest is kept.
+* **Dynamic circuits.** Dynamic GHZ 12.8%, 25.0%, 42.1% and 32.0% at 16 to 128 qubits
+  (at 128, keeping the fastest with the logical alternatives reaches 80.8%); QASMBench's
+  cc 11.8% to 24.7% (61.4% at 151 qubits when the fastest is kept); iterative phase
+  estimation 3.6% to 4.1% from 8 qubits.
+* **Nothing to gain** on GHZ, QNN, the linear VQE ansätze, Ising and cat states, which need
+  no SWAP (above), and on dynamic QFT, which is a sequence of measurements and conditional
+  rotations with no two-qubit gate. The W state ends 0.3% to 1.1% longer with the pass
+  alone on 7 of its 10 circuits; keeping, per seed, the shorter of with and without removes
+  every such loss.
+* **More mapping tries can matter more** on some circuits: O3 with 12 seeds instead of 3
+  shortens QFT at 32 qubits by 21.6%, QASMBench's QFT by 14.7% and 22.4%, the Draper adder
+  at 32 by 15.3%, more than the pass does with 3 seeds; the control at equal tries is below.
+
+Over all circuits (mean reduction, then shorter / same / longer than the baseline):
+
+| circuits | n | search after routing | per seed, the shorter of with and without | greedy | greedy, then search after routing | keep the fastest (Section 12's method) | keep the fastest, with search after routing | O3 with 9 / 12 mapping tries |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 180 | 7.0% (126 / 45 / 9) | 7.0% (126 / 54 / 0) | 2.2% (32 / 137 / 11) | 9.2% (126 / 52 / 2) | 7.2% (72 / 108 / 0) | 12.1% (126 / 54 / 0) | 2.0% / 2.5% |
+| MQT Bench | 125 | 5.4% (88 / 32 / 5) | 5.4% (88 / 37 / 0) | 3.3% (28 / 91 / 6) | 8.9% (88 / 36 / 1) | 7.3% (50 / 75 / 0) | 10.7% (88 / 37 / 0) | 1.9% / 2.6% |
+| QASMBench | 55 | 10.6% (38 / 13 / 4) | 10.6% (38 / 17 / 0) | -0.2% (4 / 46 / 5) | 9.9% (38 / 16 / 1) | 7.2% (22 / 33 / 0) | 15.2% (38 / 17 / 0) | 2.0% / 2.4% |
+| dynamic | 22 | 11.2% (17 / 5 / 0) | 11.2% (17 / 5 / 0) | 0.9% (6 / 15 / 1) | 10.1% (17 / 5 / 0) | 14.5% (16 / 6 / 0) | 16.6% (17 / 5 / 0) | 1.5% / 1.6% |
+| unitary | 158 | 6.4% (109 / 40 / 9) | 6.4% (109 / 49 / 0) | 2.4% (26 / 122 / 10) | 9.1% (109 / 47 / 2) | 6.2% (56 / 102 / 0) | 11.5% (109 / 49 / 0) | 2.0% / 2.7% |
+| 2-16 qubits | 90 | 4.5% (65 / 21 / 4) | 4.5% (65 / 25 / 0) | 2.8% (16 / 69 / 5) | 6.8% (65 / 23 / 2) | 4.3% (35 / 55 / 0) | 7.5% (65 / 25 / 0) | 1.3% / 1.9% |
+| 17-64 qubits | 63 | 9.2% (42 / 17 / 4) | 9.3% (42 / 21 / 0) | 2.0% (12 / 47 / 4) | 11.4% (42 / 21 / 0) | 8.0% (27 / 36 / 0) | 14.6% (42 / 21 / 0) | 2.7% / 3.0% |
+| 65-156 qubits | 27 | 10.1% (19 / 7 / 1) | 10.2% (19 / 8 / 0) | 1.0% (4 / 21 / 2) | 12.1% (19 / 8 / 0) | 15.1% (10 / 17 / 0) | 21.7% (19 / 8 / 0) | 2.5% / 3.4% |
+
+The search after routing alone shortens the circuits by 7.0% ± 1.2% on average (95%
+interval; median 4.2%, aggregate 10.7%), 126 of 180 shorter, at 4.2 s more compile
+time per circuit (its three mappings against the baseline's three). With the per-seed check
+none is longer (8.1 s more, since each seed is then mapped both ways). That is about what keeping the fastest of Section 12 gives (7.2%, with 9
+mappings and two rule passes, 10.2 s more), but with 3 mappings, and spread over 126
+circuits instead of 72. Kept together (all three inputs, with and without the pass: 18
+mappings, 34.2 s more), the circuits are 12.1% ± 2.5% shorter (median 5.4%, aggregate 17.0%), none longer; that is
+10.4% ± 2.6% shorter than O3 given 9 mapping tries, and 5.3% ± 1.0% shorter than keeping
+the fastest without the pass (112 circuits shorter, none longer). The search with
+alternatives on the logical circuit, which made 57 of the 180 longer, makes 40 longer once
+the search after routing follows it (from -4.4% to 3.2% on average). Gains grow with width:
+4.5%, 9.2% and 10.1% for the pass alone at 2-16, 17-64 and 65-156 qubits; 7.5%, 14.6% and
+21.7% kept together.
+
+By whether routing added SWAP gates (the search after routing alone):
+
+| circuits | n | search after routing | keep the fastest, with search after routing |
+|---|---:|---:|---:|
+| unitary, routing added SWAPs | 111 | 9.1% (107 / 3 / 1) | 16.3% (107 / 4 / 0) |
+| unitary, no SWAP | 47 | 0.0% (2 / 37 / 8) | 0.1% (2 / 45 / 0) |
+| dynamic | 22 | 11.2% (17 / 5 / 0) | 16.6% (17 / 5 / 0) |
+
+On unitary circuits the pass gains only where routing added SWAP gates: 9.1% ± 1.3% on
+those 111 (median 8.7%; 107 shorter, 1 longer), which removes 20.0% of the time the lattice
+adds to them (Kingston minus all-to-all, summed), and nothing on the 47 that need no SWAP
+(2 shorter, 37 the same, 8 longer by at most 1.3%). Dynamic circuits gain whether routed or
+not (11.2% ± 5.8% on the 22; 17 shorter, none longer).
+
+**What each part adds** (`--part ablation`, O3's circuit, seeds 0-2, shortest kept, every
+output proved; mean reduction against the baseline, shorter / same / longer):
+
+| variant | mean (95% interval) | median | aggregate | shorter / same / longer |
+|---|---:|---:|---:|---:|
+| SWAP gates expanded into 3 CX, no search | 1.4% ± 0.3% | 0.6% | 1.8% | 103 / 70 / 7 |
+| search, no alternatives, no ancilla resets | 3.5% ± 0.6% | 2.5% | 5.4% | 118 / 53 / 9 |
+| search, no alternatives, ancilla resets | 3.7% ± 0.7% | 3.0% | 5.5% | 118 / 53 / 9 |
+| search with alternatives, no ancilla resets | 6.7% ± 1.1% | 4.2% | 10.4% | 126 / 45 / 9 |
+| **search with alternatives, ancilla resets (the method)** | 7.0% ± 1.2% | 4.2% | 10.7% | 126 / 45 / 9 |
+| excluded: search with alternatives, every qubit reset at the start | 13.3% ± 2.2% | 8.7% | 19.5% | 138 / 41 / 1 |
+
+Expanding the SWAP gates into three CX before Qiskit's translation, with no search at all,
+already shortens 103 circuits (1.4% on average): Qiskit translates and merges an expanded
+SWAP differently from its own SWAP. This is a property of Qiskit's pipeline, not of the
+rules, and is reported as its own control; against it the search after routing is 5.7% ±
+1.1% shorter (106 shorter, 8 longer). The rules on the routed circuit add 2.1 points, the
+alternative pieces 3.2 more, and the ancilla resets 0.2 to 0.3 points. Resetting every
+qubit at the start (the program's own qubits too) would give 13.3%, but that is the program
+simplified on its all-|0> input, which is close to known-value propagation and is left out
+of every other number: its extra gain over the method sits on the arithmetic circuits, whose
+inputs the benchmarks leave in |0> (20 adder, modular adder and qram circuits carry 62% of
+it; the modular adder at 8 qubits collapses from 9,632 ns to 2,280 ns, one measurement).
+
+**Where the saved time comes from** (`--part mechanism`: for each circuit, the seed where
+the pass gives the shortest circuit, mapped again with and without it; every duration
+reproduced exactly). Over the 180 circuits the pass removes 574 µs of device time. On the
+critical paths that is 262 µs of CZ time (46%), 236 µs of single-qubit gates (41%) and
+79 µs of resets (14%, all on QASMBench's square root, where the same 60 resets leave the
+critical path), less 7 µs of measurement added. Over all device circuits the CZ count drops
+3.7% (68,307 to 65,796) and the SX count 9.4% (144,261 to 130,671); `rz` rises (it is free
+on the device). The rules' classical copy (600 ns, an assumption, as everywhere here) appears
+in the 6 dynamic GHZ outputs (once each, twice at 128 qubits), each replacing a measurement.
+
+**At equal mapping tries** (`--part tries`): the pass with seeds 0-11 against O3's circuit
+mapped plainly with the same 12 seeds.
+
+| comparison | n | mean (95% interval) | median | aggregate | shorter / same / longer |
+|---|---:|---:|---:|---:|---:|
+| O3, 12 tries, against the baseline (3 tries) | 180 | 2.5% ± 0.7% | 0.0% | 3.1% | 78 / 102 / 0 |
+| search after routing, 12 tries, against the baseline | 180 | 9.4% ± 1.5% | 7.3% | 13.6% | 127 / 44 / 9 |
+| search after routing, 12 tries, against O3 with 12 tries | 180 | 7.1% ± 1.3% | 4.0% | 10.8% | 123 / 46 / 11 |
+| the same, unitary only | 158 | 6.5% ± 1.2% | 3.8% | 9.9% | 106 / 41 / 11 |
+| the same, dynamic only | 22 | 11.9% ± 6.1% | 4.4% | 13.8% | 17 / 5 / 0 |
+
+With 12 seeds each, the pass is still 7.1% ± 1.3% shorter than O3 (median 4.0%, aggregate
+10.8%; 123 shorter, 11 longer, each of those by at most 1.3%, seven of them W states): its
+gain does not shrink when both sides get more mapping tries (7.0% at 3). On the circuits
+where more tries helped O3 most, the pass still adds to them: QFT at 32 qubits 2.3%,
+QASMBench's QFT 1.2% and 9.3%, the Draper adder at 32 qubits 5.9%, at 12 tries each.
+
+**Related work.** Optimizing around routing is not new. Relaxed peephole optimization (RPO,
+arXiv 2012.07711, CGO 2021) uses single-qubit states the compiler can determine (basis
+states, known pure states) to replace gates by cheaper ones; NASSC (arXiv 2205.10596, HPCA
+2022) takes later optimizations into account while routing, so that SWAPs differ in cost,
+and decomposes the inserted SWAPs accordingly; permutation-aware synthesis (arXiv
+2305.02939) and mirror gates (MIRAGE, arXiv 2308.03874) fold SWAPs into synthesized or
+mirrored two-qubit blocks during mapping; GUOQ (arXiv 2411.04104) combines rewrite rules
+with resynthesis. What differs here: the rules are exact for dynamic circuits (measurement,
+reset, feed-forward, classical copy) and come from complete equivalence classes; the
+objective is the scheduled device duration with each coupler's own CZ time, not a gate
+count; |0> is used only on qubits that hold no program qubit; and every output carries a
+proof that is replayed exactly. The pass changes no layout or routing decision (it rewrites
+what SABRE produced), so it composes with routing improvements such as LightSABRE (arXiv
+2409.08368).
+
+**Limits of this section.** Durations are Kingston's calibrated gate times
+(qiskit-ibm-runtime 0.52.1's FakeKingston) on the ASAP schedule of `hardware.duration`, not
+runs on the device. All numbers are from the Linux cloud machine (see above). The pass
+cannot choose SWAPs, only rewrite them after SABRE has placed them; on the unitary circuits
+that need SWAPs it removes 20% of the time the lattice adds, and a search that routes and
+rewrites together might remove more (not built). Qiskit's stages after the pass
+(translation, single-qubit merging) work on its output without the search's schedule model,
+and 9 circuits end longer with the pass alone (by at most 1.3%); the per-seed check, or
+keeping the fastest, is the form to use. Kingston
+also offers `measure_2` (1,760 ns against 2,280 ns), which IBM's
+ConvertToMidCircuitMeasure pass uses for mid-circuit measurements; neither the baseline nor
+any pipeline here uses it, so measurement-bound dynamic circuits keep the 2,280 ns
+measurement. Compile time grows with width (10.2 s at 65 to 156 qubits for the
+pass alone).
+
+## 14. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
   for the duration objective only, on at most 4 qubits. The 5-operation sweep at 5
@@ -881,7 +1119,9 @@ built.
   chains into fan-outs. Allowing only the input's couplings does not fix it (routing also
   depends on gate order); mapping each candidate and keeping the fastest does, at the cost
   of the extra mappings (9 s per circuit on average). Rotations by angles other than
-  multiples of π/4 are opaque to the rules.
+  multiples of π/4 are opaque to the rules. The search after routing (Section 13) works on
+  the routed circuit but does not choose the SWAPs; its numbers are from the Linux cloud
+  machine, whose Qiskit mapping differs from the laptop's on 100 of the 180 circuits.
 * Durations are modeled; the noise simulations of the report were not redone.
 * The population gains (Section 8) hold for the stated populations: every circuit of
   at most 4 operations on up to 4 qubits (exact), and the random and uniform pools
@@ -889,7 +1129,7 @@ built.
 * The modular check fixes the classical input to 0 (as the circuits run) and, for 2
   circuits, also the quantum input; record replay covers all inputs.
 
-## 14. Reproducing
+## 15. Reproducing
 
 From the repository root (times on the laptop used):
 
@@ -911,6 +1151,12 @@ From the repository root (times on the laptop used):
 | `mqtbench_env/Scripts/python experiments/v2/suites_generate.py` (an environment with `mqt.bench==2.4.0`), then the same with `--qasmbench` | 10 min | `checkpoints/v2/suites/` |
 | `python experiments/v2/standard_suites.py --workers 4 --max-ops 3000` | 35 min | `results/standard_suites.json`, `.csv.gz` |
 | `python experiments/v2/search_mode.py --part couplings --per-size 20 --workers 4` (after `--part benchmarks` and `--part random`) | 9 min | `results/search_mode_couplings.json`, `.csv.gz` |
+| `python experiments/v2/physical_search.py --part timeloss --workers 3` (Linux cloud, 4 cores; needs the suites, the packed 5-operation table and `alternatives.py`'s index) | 5 min | `checkpoints/v2/physical_timeloss.jsonl`, `checkpoints/v2/physical/pre/` |
+| `python experiments/v2/physical_search.py --part evaluate --workers 3` | 57 min | `checkpoints/v2/physical_evaluate.jsonl` |
+| `python experiments/v2/physical_search.py --part ablation --workers 3` | 41 min | `checkpoints/v2/physical_ablation.jsonl` |
+| `python experiments/v2/physical_search.py --part mechanism --workers 3` (after `evaluate`) | 5 min | `checkpoints/v2/physical_mechanism.jsonl` |
+| `python experiments/v2/physical_search.py --part tries --workers 3` (after `evaluate`) | 25 min | `checkpoints/v2/physical_tries.jsonl` |
+| `python experiments/v2/physical_search.py --part summary` | seconds | `results/physical_search.json`, `.csv.gz`, `physical_search_rows.jsonl.gz` |
 | `python experiments/v2/large_circuits.py --device --workers 3` | 6 min | `results/large_circuits.json` |
 | `python experiments/v2/scaling.py --part universe` | 10 min | `results/scaling_universe.json` |
 | `python experiments/v2/scaling.py --part rules4` | 3 min | `results/scaling_rules4.json` |

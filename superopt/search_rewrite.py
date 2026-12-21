@@ -125,6 +125,7 @@ def _body_ps(circuit):
 
 
 _PLANS = {}                         # op -> its plan (a function of the op alone)
+_PAIR_PS = {}                       # frozenset({a, b}) -> duration of cx a b (ps); set by SearchRewriter(pair_ps=...)
 
 
 def plan(item):
@@ -163,6 +164,8 @@ def _plan(item):
         return ((("q", op[2]), 0), (("c", op[1]), T_FF)), (("q", op[2]),), DURATION_PS[name] - T_FF
     if name == "copy":
         return ((("c", op[1]), 0), (("c", op[2]), 0)), (("c", op[2]),), DURATION_PS[name]
+    if name == "cx" and _PAIR_PS:
+        return tuple((w, 0) for w in q), q, _PAIR_PS.get(frozenset(op[1:3]), DURATION_PS[name])
     return tuple((w, 0) for w in q), q, DURATION_PS[name]
 
 
@@ -272,7 +275,7 @@ class SearchRewriter(GraphRewriter):
 
     def __init__(self, table, alpha=None, max_qubits=None, window=8, reopen=5, beam=4, local_beam=4,
                  children=3, max_depth=8, scan=512, max_passes=20, alternatives=None, alt_strict=False,
-                 keep_couplings=False, check=False):
+                 keep_couplings=False, pair_ps=None, check=False):
         super().__init__(table, alpha, max_qubits, objective="duration", check=check)
         if isinstance(alternatives, str):
             alternatives = Alternatives(alternatives)
@@ -280,7 +283,10 @@ class SearchRewriter(GraphRewriter):
             assert alternatives.n_qubits == self.alpha.n_qubits, "alternatives and table alphabets differ"
         self.alternatives = alternatives   # None: table rewrites only
         self.alt_strict = alt_strict       # True: a move to an alternative must shorten the local part
-        self.keep_couplings = keep_couplings   # True: CX only on pairs the input already couples
+        # True: CX only on pairs the input already couples; a collection of pairs: CX only on those
+        # (physical_search.py passes the device's couplers, so the output needs no routing)
+        self.keep_couplings = keep_couplings
+        self.pair_ps = pair_ps             # {(a, b): ps} per-pair cx durations for the schedule (physical qubits)
         self._pairs = None                 # those pairs, set per rewrite_items call
         self.window, self.reopen, self.beam, self.scan = window, reopen, beam, scan
         self.max_passes = max_passes
@@ -536,8 +542,27 @@ class SearchRewriter(GraphRewriter):
         through two window orders (the list's own order and a schedule order) and two window
         offsets (0 and half a window), so a rewrite cut by one partition is seen in another."""
         W = max(1, self.window)
-        self._pairs = ({frozenset(it.op[1:3]) for it in items if it.op is not None and it.op[0] == "cx"}
-                       if self.keep_couplings else None)
+        if self.keep_couplings is True:
+            self._pairs = {frozenset(it.op[1:3]) for it in items if it.op is not None and it.op[0] == "cx"}
+        elif self.keep_couplings:
+            self._pairs = {frozenset(p) for p in self.keep_couplings}
+        else:
+            self._pairs = None
+        saved = dict(_PAIR_PS)
+        if self.pair_ps:
+            _PAIR_PS.clear()
+            _PAIR_PS.update({frozenset(p): ps for p, ps in self.pair_ps.items()})
+            _PLANS.clear()
+        try:
+            self._search_passes(items, allow_discard, W)
+        finally:
+            if self.pair_ps:
+                _PAIR_PS.clear()
+                _PAIR_PS.update(saved)
+                _PLANS.clear()
+        return items
+
+    def _search_passes(self, items, allow_discard, W):
         variants = [("list", 0), ("time", 0), ("list", W // 2), ("time", W // 2)]
         idle = 0
         for k in range(self.max_passes):
@@ -549,7 +574,6 @@ class SearchRewriter(GraphRewriter):
                 idle += 1
                 if idle >= len(variants):
                     break
-        return items
 
     @staticmethod
     def _time_order(items):
