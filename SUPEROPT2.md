@@ -104,6 +104,16 @@ produced it.
   per circuit, and the random circuits 40.7% (+15.1 ± 0.7 points over the search, above
   zero at every size, growing with width to 55.9% at 156 qubits), at 9.6 times greedy's
   run time (58 s per circuit at 156 qubits). Every output is proved like the others.
+* **Standard suites (MQT Bench, QASMBench).** On 180 circuits of 28 MQT Bench families and
+  QASMBench (2 to 151 qubits, up to 3,000 instructions after O3; baseline O3 plus Qiskit's
+  4 dynamic-circuit passes), the gains are small and uneven: greedy 2.5% on average,
+  search 2.1%, median 0% for both (rotation-heavy circuits such as QFT and QAOA leave little
+  to rewrite). Real gains on adders (CDKM 7 to 15%), Deutsch-Jozsa, and fully entangled VQE
+  (48 to 87%). The alternative pieces help dynamic circuits (13.8%, dynamic GHZ up to 80%)
+  but make 52 of the 180 longer on Kingston: they turn CX chains, which the heavy-hex
+  lattice hosts directly, into fan-outs that routing has to repair (GHZ at 32 qubits:
+  31 two-qubit gates on the device become 171). The search's model has no routing; a
+  coupling-aware search is the next step. Section 12 of the experiments README.
 
 ## How to review
 
@@ -141,7 +151,8 @@ produced it.
   objective is the modeled schedule of the logical circuit; routing is not modeled, so
   on the device it is longer than greedy on 15 of the 100 benchmarks, 12 of them by
   mapping effects (Section 11 of the experiments README). The alternative pieces cover
-  pieces of up to 4 operations on 4 qubits.
+  pieces of up to 4 operations on 4 qubits, and without a routing model they lengthen
+  chain-structured unitary circuits on the device (Section 12).
 * The 58 published rules that do not lower the exact integer weight are left in the
   published database (they come from rounding the float weights); they are not in any
   ECC table and the graph matcher never applies them.
@@ -171,6 +182,8 @@ python experiments/v2/qcec_check.py --part benchmarks --timeout 60          # 21
 python experiments/v2/qcec_check.py --part random --per-size 5 --timeout 60  # 36 min
 python experiments/v2/qcec_check.py --part large --timeout 60               # 40 min
 python experiments/v2/random_sim_check.py --workers 5                        # 40 min
+mqtbench_env/Scripts/python experiments/v2/suites_generate.py [--qasmbench]  # 10 min, mqt.bench 2.4.0
+python experiments/v2/standard_suites.py --workers 4 --max-ops 3000         # 20 min
 python experiments/v2/search_mode.py --part tune --workers 12                # 4 min
 python experiments/v2/alternatives.py                                       # 20 min
 python experiments/v2/search_mode.py --part tune_alt --workers 12            # 16 min

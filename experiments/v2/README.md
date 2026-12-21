@@ -720,7 +720,76 @@ conditional gate in place of a CX lets a long measurement overlap work on other 
 wider circuits have more such work. Their run time grows with width as well, to
 58 s per circuit at 156 qubits.
 
-## 12. Limitations
+## 12. Standard suites: MQT Bench and QASMBench (`standard_suites.py`)
+
+The benchmarks and random circuits above are our own. This section runs the same three
+pipelines on two standard suites. **MQT Bench 2.4.0** (`suites_generate.py`, run in its
+own environment because it needs mqt-core 4): 28 families at the algorithm level
+(textbook and state preparation: GHZ, graph state, W state, Bernstein-Vazirani,
+Deutsch-Jozsa; Fourier: QFT, entangled QFT, exact and inexact phase estimation,
+amplitude estimation; variational: QAOA, three VQE ansätze, QNN; arithmetic: CDKM, Draper
+and VBE adders, modular adder, three multipliers; Grover, quantum walk, random circuits;
+dynamic: dynamic GHZ, dynamic QFT, iterative phase estimation) at sizes 4, 8, 16, 32, 64
+and 128 (or the next size a family accepts), parameters from a fixed seed per circuit.
+**QASMBench** (github.com/pnnl/QASMBench at 357b942): its 59 medium and large circuits of
+at most 156 qubits (Kingston's size) and 250 kB of OpenQASM, from 11 to 151 qubits
+(`qasmbench_files.json`; larger files are far past the instruction cap below).
+
+Each circuit is compiled by Qiskit O3 into the Clifford+T basis (rotations by other
+angles stay `rz`, which the rules treat as opaque), then rewritten by each pipeline, then
+mapped by the step every experiment here uses (`hardware.to_device`: O3 onto Kingston,
+best of transpiler seeds 0-2, then Qiskit's 4 dynamic-circuit passes that O3 does not run:
+RemoveResetInZeroState, RemoveFinalReset, OptimizeSwapBeforeMeasure,
+ResetAfterMeasureSimplification). The baseline is the O3 circuit through the same mapping.
+Every output is proved as before (windows re-proved, records replayed). Each circuit runs
+in its own process, stopped above 2 GB or 30 minutes. 40 circuits whose O3 form exceeds
+3,000 instructions are left out and listed in the results (QFT, phase estimation, QAOA and
+Draper adders from 64 qubits, the larger multipliers, quantum walks and random circuits,
+and so on); MQT Bench's Grover at 32 qubits made Qiskit's own O3 compile pass 2 GB
+(34 GB when unchecked) and is listed as stopped; two quantum-walk files of MQT Bench 2.4.0
+do not load in Qiskit 2.6.2. That leaves 180 circuits (125 MQT Bench, 55 QASMBench), run in
+about 20 minutes with 4 to 6 workers. Kingston duration, reduction against the baseline
+(shorter / same / longer than the baseline), and mean run time in seconds:
+
+| circuits | n | greedy | search | search with alternatives | run time (s): greedy / search / alternatives |
+|---|---:|---:|---:|---:|---:|
+| all | 180 | 2.5% (37 / 134 / 9) | 2.1% (33 / 134 / 13) | -4.4% (67 / 61 / 52) | 0.22 / 1.33 / 8.07 |
+| MQT Bench | 125 | 3.5% (31 / 90 / 4) | 3.0% (27 / 90 / 8) | -5.7% (47 / 49 / 29) | 0.20 / 1.58 / 5.30 |
+| QASMBench | 55 | 0.2% (6 / 44 / 5) | 0.2% (6 / 44 / 5) | -1.3% (20 / 12 / 23) | 0.27 / 0.79 / 14.38 |
+| dynamic (mid-circuit measurement, reset or feed-forward) | 22 | 0.9% (6 / 15 / 1) | 1.1% (6 / 16 / 0) | 13.8% (16 / 5 / 1) | 0.29 / 0.50 / 5.55 |
+| unitary (measurements only at the end) | 158 | 2.7% (31 / 119 / 8) | 2.3% (27 / 118 / 13) | -6.9% (51 / 56 / 51) | 0.21 / 1.45 / 8.42 |
+| 2-16 qubits | 90 | 2.8% (19 / 66 / 5) | 2.9% (17 / 68 / 5) | 0.5% (32 / 40 / 18) | 0.09 / 0.43 / 0.69 |
+| 17-64 qubits | 63 | 2.5% (14 / 47 / 2) | 1.8% (11 / 46 / 6) | -16.3% (25 / 17 / 21) | 0.30 / 2.49 / 8.64 |
+| 65-156 qubits | 27 | 1.4% (4 / 21 / 2) | 0.3% (5 / 20 / 2) | 7.4% (10 / 4 / 13) | 0.48 / 1.67 / 31.34 |
+
+On these circuits the gains are small and uneven. The median is 0% for all three: on
+most circuits nothing changes, chiefly the rotation-heavy families (QFT, phase and
+amplitude estimation, QAOA, Draper adders, W state, Ising), where O3 leaves only
+arbitrary-angle `rz` between few rewritable gates. Greedy and the search gain where the
+Clifford+T structure has slack: the CDKM adder 7 to 15% from 8 qubits up, the modular
+adder up to 8%, Deutsch-Jozsa up to 17%, iterative phase estimation up to 4%, QASMBench's square root 7 to 9%,
+and VQE with full entanglement 48 to 87% (O3 keeps every CX of the ladders
+`cx 0 1; cx 0 2; cx 1 2`, which the rules turn into two CX: 84 CX become 21 at 8 qubits).
+
+**The alternative pieces hurt structured unitary circuits on the device.** In the
+search's own model (all-to-all, no routing) they shorten the schedule by 18.9% on average
+and lengthen no circuit; on Kingston they lengthen 52 of the 180, all of them circuits
+whose model schedule they shortened. The alternatives trade CX chains for fan-outs: on
+GHZ at 32 qubits the chain `cx 0 1; cx 1 2; ...` (every qubit talks to at most 2 others,
+which the heavy-hex lattice hosts directly) becomes 55 CX on 53 pairs with a qubit talking
+to 7; the model schedule drops from 6.4 to 3.5 µs, but routing turns 31 two-qubit gates
+into 171 and the device duration rises from 5.4 to 7.4 µs. The same happens to the linear
+VQE ansätze (up to 233% longer), QNN, cat and GHZ states, kNN and swap tests. Where the
+input's couplings are not a chain the alternatives help: dynamic circuits gain 13.8% on
+average (dynamic GHZ up to 80%, QASMBench's cc 7 to 57%, qec9xz 26%), Bernstein-Vazirani
+13 to 65% from 19 qubits up, and the circuits of 65 to 156 qubits 7.4% on average, but with 13 of 27 longer.
+On random circuits (Section 11) every coupling is random already, so routing is heavy
+before and after and the model's gain carries over to the device; on algorithm circuits
+it does not. A search that only allows two-qubit gates on pairs the input already couples,
+or one that runs after layout on Kingston's coupling map, would avoid this; neither is
+built yet.
+
+## 13. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
   for the duration objective only, on at most 4 qubits. The 5-operation sweep at 5
@@ -739,6 +808,11 @@ wider circuits have more such work. Their run time grows with width as well, to
   never correctness.
 * Alternative pieces cover circuits of up to 4 operations on 4 qubits; the 5-operation
   rules have none.
+* The search's model has no routing. On standard algorithm circuits (Section 12) the
+  alternative pieces make 52 of 180 longer on Kingston by turning hardware-friendly CX
+  chains into fan-outs; the search with alternatives suits circuits with mid-circuit
+  measurement and feed-forward, not chain-structured unitary circuits, until it is made
+  coupling-aware. Rotations by angles other than multiples of π/4 are opaque to the rules.
 * Durations are modeled; the noise simulations of the report were not redone.
 * The population gains (Section 8) hold for the stated populations: every circuit of
   at most 4 operations on up to 4 qubits (exact), and the random and uniform pools
@@ -746,7 +820,7 @@ wider circuits have more such work. Their run time grows with width as well, to
 * The modular check fixes the classical input to 0 (as the circuits run) and, for 2
   circuits, also the quantum input; record replay covers all inputs.
 
-## 13. Reproducing
+## 14. Reproducing
 
 From the repository root (times on the laptop used):
 
@@ -765,6 +839,8 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/qcec_check.py --part random --per-size 5 --timeout 60` | 36 min | `results/qcec_random.json`, `.csv.gz` |
 | `python experiments/v2/qcec_check.py --part large --timeout 60` | 40 min | `results/qcec_large.json`, `.csv.gz` |
 | `python experiments/v2/random_sim_check.py --workers 5` (after the three QCEC parts) | 40 min | `results/random_sim_check.json`, `.csv` |
+| `mqtbench_env/Scripts/python experiments/v2/suites_generate.py` (an environment with `mqt.bench==2.4.0`), then the same with `--qasmbench` | 10 min | `checkpoints/v2/suites/` |
+| `python experiments/v2/standard_suites.py --workers 4 --max-ops 3000` | 20 min | `results/standard_suites.json`, `.csv.gz` |
 | `python experiments/v2/large_circuits.py --device --workers 3` | 6 min | `results/large_circuits.json` |
 | `python experiments/v2/scaling.py --part universe` | 10 min | `results/scaling_universe.json` |
 | `python experiments/v2/scaling.py --part rules4` | 3 min | `results/scaling_rules4.json` |
