@@ -109,6 +109,14 @@ produced it.
   replay now also re-proves a rewritten set whose order in the circuit differs from the
   search's, and drops the pass if its rule does not hold there (4 passes on the 1,400
   circuits; before this check such a record stopped the run at the certificate check).
+* **The search on every circuit of up to 4 operations.** Over all 19.5 million circuits
+  of 1 to 4 operations on 1 to 4 qubits (one per relabeling orbit, 991,245, weighted by
+  orbit size), under the device's scheduling rules: at 4 qubits greedy 7.0%, the search
+  8.1%, with alternatives 11.5% (1 qubit: 26.8%, 27.0%, 29.7%). Greedy makes up to 5% of
+  circuits longer; the search none. Under the older census model (a conditional holds its
+  bit) greedy reproduces the published 7.81% exactly and the search is not better (7.0%,
+  with alternatives 4.3%): the alternatives' gain relies on the device's rules for
+  conditional gates and bits. Every output is class-checked or proved (11 min, 4 workers).
 * **Standard suites (MQT Bench, QASMBench).** On 180 circuits of 28 MQT Bench families and
   QASMBench (2 to 151 qubits, up to 3,000 instructions after O3; baseline O3 plus Qiskit's
   4 dynamic-circuit passes), the gains are small and uneven: greedy 2.5% on average,
@@ -195,6 +203,7 @@ python experiments/v2/random_sim_check.py --workers 5                        # 4
 mqtbench_env/Scripts/python experiments/v2/suites_generate.py [--qasmbench]  # 10 min, mqt.bench 2.4.0
 python experiments/v2/standard_suites.py --workers 4 --max-ops 3000         # 35 min
 python experiments/v2/search_mode.py --part couplings --per-size 20 --workers 4  # 9 min
+python experiments/v2/census_search.py --qubits 1 2 3 4 --workers 4           # 11 min
 python experiments/v2/search_mode.py --part tune --workers 12                # 1 min
 python experiments/v2/alternatives.py                                       # 20 min
 python experiments/v2/search_mode.py --part tune_alt --workers 12            # 10 min
