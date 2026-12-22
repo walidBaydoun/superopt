@@ -11,7 +11,8 @@ cost estimate is never used. The input is the one every arm of mapping_search.py
 Clifford+T circuit (physical_search.o3_circuit); qlin and quspect are also given the suite's own
 circuit ("orig"), in case O3's version hides what they look for.
 
-  quspect  maps by itself: transpile(level 3, its other defaults), one run per seed and input
+  quspect  maps by itself: transpile(level 3, its other defaults), one run per seed and input,
+           without the final measurements (put back afterwards), which gives it shorter circuits
   qlin     has no mapping, so its programs (tools_qlin.py) go through level 3 like the O3 arm. The
            arm is its search (opt); of its two programs per seed ("pre" and "orig") the fastest counts.
            Its fast paths (t = 0, with and without the Pauli sink) are measured for seed 0 only:
@@ -56,7 +57,7 @@ import mapping_search as M  # noqa: E402
 import physical_search as P  # noqa: E402
 
 TOOLS = os.path.join(P.CKPT, "tools")
-TIME_SEEDS, MAX_RUNS = 3, 300
+TIME_SEEDS, MAX_RUNS, SIM_QUBITS = 3, 300, 22
 IN_GATES = ["ccx", "cx", "cz", "cp", "swap", "rzz", "h", "x", "y", "z", "s", "sdg", "t", "tdg", "sx", "rx", "ry", "rz", "p", "u"]
 
 
@@ -99,31 +100,33 @@ def split_measures(circ):
 
 def quspect(circ, seed):
     """quspect's level 3 onto Kingston: (mapped circuit, duration in s, compile seconds, start
-    positions of the qubits). The measurements go last, because its router lets no gate pass one."""
+    positions of the qubits). It gets the circuit without the final measurements, which are put back
+    at the end positions it reports: with them its circuits are often longer."""
     import hardware as hw
     import quspect.transpiler as T
     from qiskit import QuantumCircuit, qasm2
     from quspect.ir import qasm2_loads
     unitary, measures = split_measures(circ)
-    ordered = QuantumCircuit(circ.num_qubits, circ.num_clbits)
-    ordered.compose(unitary, range(circ.num_qubits), inplace=True)
-    for q, c in measures:
-        ordered.measure(q, c)
     n = hw.TARGET.num_qubits
     target = T.CompilationTarget.from_coupling_map(n, sorted({tuple(sorted(e)) for e in hw.TARGET["cz"]}),
                                                    native_gates={"cz", "rz", "sx", "x", "measure", "barrier"})
-    source = qasm2_loads(qasm2.dumps(ordered))
+    source = qasm2_loads(qasm2.dumps(unitary))
     t = time.perf_counter()
     res = T.transpile(source, target, optimization_level=3, seed=seed)
     sec = time.perf_counter() - t
     out = QuantumCircuit(n, circ.num_clbits)
     for i in res.circuit.instructions:
-        if i.is_gate:
-            getattr(out, i.gate.name)(*map(float, i.gate.params), *i.qubits)
-        elif i.is_measure:
-            out.measure(i.qubits[0], i.clbits[0])
+        getattr(out, i.gate.name)(*map(float, i.gate.params), *i.qubits)
+    start, end = list(res.initial_layout), list(res.final_layout)
+    used = {out.find_bit(q).index for i in out.data for q in i.qubits} | set(start) | set(end)
+    spare = [q for q in range(n) if q not in used]
+    for _ in range(circ.num_qubits - len(start)):            # it drops qubits without gates at the end
+        start.append(spare[0])
+        end.append(spare.pop(0))
+    for q, c in measures:
+        out.measure(end[q], c)
     out, d = hw._own_passes(out)
-    return out, d, sec, list(res.initial_layout)
+    return out, d, sec, start
 
 
 # ---------- MIRAGE ----------
@@ -249,7 +252,7 @@ def legal(circ):
 
 
 def verify_job(key, path, seed):
-    """Every output on Kingston's gates and couplers, and, up to 16 qubits, the total variation distance
+    """Every output on Kingston's gates and couplers, and, up to SIM_QUBITS qubits, the total variation distance
     between the exact output distributions of the input and of the output: from the program's start,
     and for the tools without knowledge of it from a random product state."""
     import dynamic_pairs as D
@@ -270,7 +273,7 @@ def verify_job(key, path, seed):
                 out, _, _, start = mirage(f, pre, seed)
                 outs["mirage"] = (out, start)
     row["legal"] = {n: legal(o) for n, (o, _) in outs.items()}
-    if pre.num_qubits > 16:
+    if pre.num_qubits > SIM_QUBITS:
         return {**row, "too_wide": True}
     rng = np.random.default_rng(seed)
     angles = {i: rng.uniform(0, math.pi, 3) for i in range(pre.num_qubits)}
@@ -283,11 +286,12 @@ def verify_job(key, path, seed):
                 bits = list(range(pre.num_clbits))
                 row[name] = [D.distance(D.distribution(pre, bits), D.distribution(out, bits))]
             else:
-                a, b = M._exact_distribution(pre), M._exact_distribution(out)
+                a, b = (M._exact_distribution(c, limit=SIM_QUBITS) for c in (pre, out))
                 if b is None:
                     row[name] = None
                     continue
-                a2, b2 = M._exact_distribution(pre, angles), M._exact_distribution(out, {start[i]: v for i, v in angles.items()})
+                a2 = M._exact_distribution(pre, angles, SIM_QUBITS)
+                b2 = M._exact_distribution(out, {start[i]: v for i, v in angles.items()}, SIM_QUBITS)
                 assert a[0] == b[0] and a2[0] == b2[0]
                 row[name] = [float(0.5 * np.abs(a[1] - b[1]).sum()), float(0.5 * np.abs(a2[1] - b2[1]).sum())]
         except (D.TooLarge, KeyError, AttributeError) as e:

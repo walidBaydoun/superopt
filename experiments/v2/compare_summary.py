@@ -69,6 +69,7 @@ def _group(cs):
     if cs:
         out.update({k: _mean_ci([c[k] for c in cs]) for k in ("tool_cut", "ours_cut")})
         out["ours_over_tool_geomean"] = _ratio(cs)
+        out.update({"median_" + k: round(st.median(c[k] for c in cs), 2) for k in ("tool_cut", "ours_cut")})
         for r in ("win", "tie", "loss"):
             out[r] = sum(c["result"] == r for c in cs)
         for r in ("win", "loss"):
