@@ -24,10 +24,14 @@ circuit ("orig"), in case O3's version hides what they look for.
   time arms (first TIME_SEEDS seeds): the fastest of as many runs of the tool as fit in the joint
            search's compile time for that circuit and seed (both inputs, other seeds, at most 300)
 
-O3 and the joint search are the published rows of mapping_search.py (the same laptop). Part "check"
-recomputes O3 for every seed and the joint search for seed 0 and compares; it also counts CZ gates.
+O3 and the joint search are run again here (parts "check": O3 for every seed, the joint search for
+seed 0; "joint": the joint search for the other seeds), so that every arm gets the same input files.
+The published rows of mapping_search.py came from inputs built on the laptop, and these were built on
+Linux: 12 of the 120 circuits differ slightly between the two. The compile-time budget is the
+published joint_s.
 
   python experiments/v2/compare_tools.py --part check --workers 5
+  python experiments/v2/compare_tools.py --part joint --seeds 6 --workers 5
   python experiments/v2/compare_tools.py --part tools --seeds 6 --workers 5
   python experiments/v2/compare_tools.py --part mirage --workers 5       # after tools_mirage.py
   python experiments/v2/compare_tools.py --part verify --workers 5
@@ -190,14 +194,14 @@ def _cz(circ):
     return circ.count_ops().get("cz", 0)
 
 
+def joint_job(key, path, seed):
+    out, d, rep = M._joint(P.o3_circuit(key, path), seed)
+    return {"joint_ns": ns(d), "joint_cz": _cz(out), "joint_s": round(rep["seconds"], 2)}
+
+
 def check_job(key, path, seed):
-    pre = P.o3_circuit(key, path)
-    out, d, _ = P.plain(pre, seed)
-    row = {"o3_ns": ns(d), "o3_cz": _cz(out)}
-    if seed == 0:
-        out, d, rep = M._joint(pre, seed)
-        row.update(joint_ns=ns(d), joint_cz=_cz(out), joint_s=round(rep["seconds"], 2))
-    return row
+    out, d, _ = P.plain(P.o3_circuit(key, path), seed)
+    return {"o3_ns": ns(d), "o3_cz": _cz(out), **(joint_job(key, path, seed) if seed == 0 else {})}
 
 
 def tools_job(key, path, seed):
@@ -298,7 +302,7 @@ def _operations_in_branches(circ):
                for b in inst.operation.blocks if b is not None for i in b.data)
 
 
-JOBS = {"check": check_job, "tools": tools_job, "mirage": mirage_job, "verify": verify_job}
+JOBS = {"check": check_job, "joint": joint_job, "tools": tools_job, "mirage": mirage_job, "verify": verify_job}
 
 
 def _job(args):
@@ -349,7 +353,7 @@ def main():
         import compare_summary
         print(json.dumps(compare_summary.summary(), indent=1))
         return
-    seeds = range(1) if args.part == "verify" else range(args.seeds)
+    seeds = range(1) if args.part == "verify" else range(args.part == "joint", args.seeds)     # "check" has the joint search's seed 0
     run_part(args.part, seeds, args.workers, set(args.only) if args.only else None)
 
 

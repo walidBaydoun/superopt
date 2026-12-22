@@ -19,7 +19,7 @@ import physical_search as P
 from mapping_search import _mean_ci
 
 STORED = os.path.join(P.RESULTS, "compare_tools_rows.jsonl.gz")
-PARTS = ("check", "tools", "mirage", "verify")
+PARTS = ("check", "joint", "tools", "mirage", "verify")
 TIE = 0.05
 
 
@@ -88,7 +88,10 @@ def _arm(per_circuit, needs_swaps):
 
 
 def summary():
-    rows, joint = _all_rows(), C.joint_rows()
+    rows, published = _all_rows(), C.joint_rows()
+    joint = {(r["key"], r["seed"]): dict(r) for r in rows["check"]}            # O3 and the joint search, same inputs as the tools
+    for r in rows["joint"]:
+        joint[r["key"], r["seed"]].update(r)
     with open(os.path.join(P.RESULTS, "mapping_search.json")) as fh:
         swaps = {k: c["needs_swaps"] for k, c in json.load(fh)["per_circuit"].items()}
     held = {k for k, _ in C.held_out()} if os.path.isdir(P.CKPT) else {r["key"] for r in rows["tools"]}
@@ -96,13 +99,15 @@ def summary():
     for r in rows["tools"]:
         tools.setdefault(r["tool"], {}).setdefault(r["key"], {})[r["seed"]] = r
 
-    # the published rows of O3 and the joint search, recomputed
-    same = lambda r, a: abs(r[a] - joint[r["key"], r["seed"]][a]) <= 0.1                      # noqa: E731
-    chk = rows["check"]
-    res["check"] = {"o3_runs": len(chk), "o3_same": sum(same(r, "o3_ns") for r in chk),
-                    "joint_runs": sum("joint_ns" in r for r in chk), "joint_same": sum("joint_ns" in r and same(r, "joint_ns") for r in chk),
-                    "different": [[r["key"], r["seed"]] for r in chk if not same(r, "o3_ns") or ("joint_ns" in r and not same(r, "joint_ns"))]}
-    cz = {r["key"]: (r["o3_cz"], r["joint_cz"]) for r in chk if r["seed"] == 0}
+    # against the published rows, whose input files were built on another system
+    diff = lambda a: [[k, s, r[a], published[k, s][a]] for (k, s), r in sorted(joint.items())               # noqa: E731
+                      if a in r and abs(r[a] - published[k, s][a]) > 0.1]
+    mean = lambda rs: _mean_ci([st.mean(_cut(rs[k, s]["o3_ns"], rs[k, s]["joint_ns"]) for s in range(6) if "joint_ns" in joint.get((k, s), {}))  # noqa: E731
+                                for k in sorted(held)])
+    res["ours"] = {"runs": len(joint), "cut": mean(joint), "published_cut": mean(published), "o3_different": diff("o3_ns"),
+                   "joint_different": diff("joint_ns"),
+                   "compile_s_mean": [round(st.mean(rs[k]["joint_s"] for k in joint), 1) for rs in (joint, published)]}
+    cz = {r["key"]: (r["o3_cz"], r["joint_cz"]) for r in rows["check"] if r["seed"] == 0}
 
     def count(theirs):
         """Mean CZ gates with seed 0: {key: tool's} -> summary."""
