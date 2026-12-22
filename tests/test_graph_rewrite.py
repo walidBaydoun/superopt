@@ -180,6 +180,12 @@ def test_pass_reads_objective():
     assert DynamicRulesPass(ECC_W, matcher="graph").rewriter.objective == "weight"
     k = os.path.join(ROOT, "experiments", "rules", "copy_aware", "ecc_kingston_rules.json")
     assert DynamicRulesPass(k, matcher="graph").rewriter.objective == "duration"
+    # a gzipped table's path gives the same pass as its parsed rules
+    with gzip.open(ECC_K_T, "rt") as fh:
+        parsed = json.load(fh)
+    gz = DynamicRulesPass(ECC_K_T, matcher="graph")
+    assert gz.rewriter.objective == "duration"
+    assert gz.table == load_rules(ECC_K_T) == load_rules(parsed)
 
 
 def test_discard_rule_applied_when_bit_dead(pm_graph):
