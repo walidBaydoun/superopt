@@ -1309,7 +1309,9 @@ mapping with gate durations. († as in Section 13.)
   execution time, for unitary circuits.
 * *Dynamic circuits.* DynamiQ (arXiv 2609.08075) maps circuits with loops and conditionals,
   with a cost built from error-weighted distance and depth, and reports latency on Kingston.
-  It places qubits and SWAPs and does not rewrite the program.
+  It places qubits and SWAPs and does not rewrite the program. AC/DC (arXiv 2412.07969)
+  numerically synthesizes a dynamic circuit for a given unitary or state, to an error below
+  1e-8; it does not take a dynamic circuit as input.
 * *Rewriting and mapping together.* Quartz named this as future work.
 
 What differs here is the combination: the choice runs over several rewritten versions, each
