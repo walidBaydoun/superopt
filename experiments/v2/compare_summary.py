@@ -2,13 +2,15 @@
 
 All numbers are Kingston durations. A cut is (o3 - arm) / o3 in %, for one circuit and seed, against
 O3 with the same seed. Per circuit: mean over seeds. Per group: mean over circuits with its 95%
-interval (Student's t, over circuits). Win, tie, loss compare the joint search's mean duration on a
-circuit with the tool's; within 0.05% is a tie. "clear" ones have a 95% interval over the seeds that
+interval (Student's t, over circuits); ours over the tool's as a geometric mean of duration ratios.
+Win, tie, loss compare the joint search's mean duration on a circuit with the tool's; within 0.05%
+is a tie. "clear" ones have a 95% interval over the seeds that
 excludes zero. Same compile time: the tool's fastest run within the joint search's compile time, first
 3 seeds. Circuits a tool cannot run are listed and left out of its group, for every arm.
 """
 import gzip
 import json
+import math
 import os
 import statistics as st
 
@@ -52,10 +54,21 @@ def _versus(ours, theirs, o3):
             "clear": half is not None and abs(mean) > half}
 
 
+def _ratio(cs):
+    """Geometric mean of ours / tool over circuits, with its 95% interval."""
+    from scipy.stats import t
+    v = [math.log(c["ours_us"] / c["tool_us"]) for c in cs]
+    if len(v) < 2:
+        return [round(math.exp(v[0]), 3), None, None]
+    half = float(t.ppf(0.975, len(v) - 1)) * st.stdev(v) / math.sqrt(len(v))
+    return [round(math.exp(st.mean(v) + h), 3) for h in (0, -half, half)]
+
+
 def _group(cs):
     out = {"circuits": len(cs)}
     if cs:
-        out.update({k: _mean_ci([c[k] for c in cs]) for k in ("tool_cut", "ours_cut", "ours_shorter_than_tool")})
+        out.update({k: _mean_ci([c[k] for c in cs]) for k in ("tool_cut", "ours_cut")})
+        out["ours_over_tool_geomean"] = _ratio(cs)
         for r in ("win", "tie", "loss"):
             out[r] = sum(c["result"] == r for c in cs)
         for r in ("win", "loss"):
