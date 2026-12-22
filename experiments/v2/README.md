@@ -42,7 +42,11 @@ integer arithmetic:
   holds for circuits of at most 5 operations, the longest grouped here: each operation has
   at most one Hadamard, so 2⁵ times the difference of two channel entries is in Z[ω] and
   each of its four conjugates is at most 64 in size. Its norm is an integer of at most
-  64⁴ = 16,777,216 < p, and p would have to divide it. (The argument follows Lemma 4 of
+  64⁴ = 16,777,216 < p, and p would have to divide it. The bound of 64 holds because each
+  conjugate of a channel is again the channel of a real circuit, the same one with every S and T
+  replaced by one fixed odd power of itself (k = 1, 3, 5 or 7), so its entries have size at most 1
+  and two of them differ by at most 2. The same bound covers the contexts that discard a bit,
+  since a channel followed by forgetting a bit is still a channel. (The argument follows Lemma 4 of
   Chuklanov, arXiv 2611.12049; our version has not been checked by a second person. At 6
   operations the bound exceeds p, so a larger prime is needed.) Grouping only proposes:
   every rule taken from it is proved with kraus.py, so a collision could hide a rule but
