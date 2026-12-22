@@ -1271,7 +1271,89 @@ of our own with mirror gates (more CZ than SABRE on QFT-8), and a search before
 routing that charges each CX for its distance (large gains on adders, large losses on QAOA
 and phase estimation).
 
-## 15. Limitations
+## 15. Dynamic against normal versions of known circuits (`dynamic_pairs.py`)
+
+A dynamic version replaces two-qubit gates by mid-circuit measurements and feed-forward.
+Section 14 shortens some dynamic circuits a lot (dynamic GHZ at 64 qubits: 9.65 to 5.62 µs), to
+less than MQT Bench's normal GHZ (8.62 µs). This section tests whether that makes dynamic
+versions worth using on Kingston.
+
+**The test.** Seven tasks, 28 task sizes, 109 circuits: each task in several normal and dynamic
+constructions (listed in the script's docstring), because how a circuit is written changes the
+answer. The arms, seeds (6) and extra passes are Section 14's. All constructions of a task give the
+same output distribution at small sizes (exact simulation, 3 draws of random rotations where
+the task takes arbitrary data). Linux cloud, 4 cores.
+
+Kingston time in µs of the fastest normal and the fastest dynamic construction (mean over seeds;
+"O3 same time": the fastest of as many O3 runs as fit in the joint search's compile time, 3 seeds):
+
+| task | size | normal, O3 | normal, O3 same time | normal, joint | dynamic, O3 | dynamic, O3 same time | dynamic, joint |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GHZ state | 8 | 2.68 | 2.68 | 2.68 | 5.56 | 5.56 | 5.52 |
+| GHZ state | 16 | 2.88 | 2.88 | 2.88 | 5.56 | 5.56 | 5.56 |
+| GHZ state | 32 | 3.08 | 3.08 | 3.08 | 5.56 | 5.56 | 5.56 |
+| GHZ state | 64 | 3.35 | 3.35 | 3.35 | 5.56 | 5.56 | 5.56 |
+| GHZ state | 128 | 3.80 | 3.80 | 3.80 | 10.52 | 9.63 | 5.62 |
+| QFT | 8 | 8.74 | 8.10 | 7.03 | 22.70 | 22.70 | 22.70 |
+| QFT | 16 | 21.37 | 15.99 | 13.61 | 45.99 | 45.99 | 45.99 |
+| QFT | 32 | 49.40 | 32.56 | 33.33 | 92.58 | 92.58 | 92.58 |
+| phase estimation | 8 | 9.92 | 8.90 | 8.24 | 22.10 | 22.10 | 21.31 |
+| phase estimation | 16 | 25.58 | 20.18 | 17.61 | 47.51 | 47.51 | 45.66 |
+| phase estimation | 32 | 51.94 | 42.21 | 39.29 | 98.32 | 98.32 | 94.36 |
+| Bernstein-Vazirani | 8 | 2.58 | 2.58 | 2.55 | 5.42 | 5.42 | 5.42 |
+| Bernstein-Vazirani | 16 | 2.98 | 2.98 | 2.98 | 5.42 | 5.42 | 5.42 |
+| Bernstein-Vazirani | 32 | 3.35 | 3.35 | 3.35 | 5.42 | 5.42 | 5.42 |
+| Bernstein-Vazirani | 64 | 3.75 | 3.75 | 3.75 | 5.42 | 5.42 | 5.42 |
+| Bernstein-Vazirani | 128 | 4.37 | 4.37 | 4.37 | 377.51 | 377.51 | 287.89 |
+| fan-out | 8 | 3.01 | 3.01 | 3.01 | 5.56 | 5.56 | 5.56 |
+| fan-out | 16 | 3.44 | 3.44 | 3.44 | 5.56 | 5.56 | 5.56 |
+| fan-out | 32 | 3.81 | 3.81 | 3.81 | 5.56 | 5.56 | 5.56 |
+| fan-out | 48 | 4.01 | 4.01 | 4.01 | 16.43 | 12.65 | 9.43 |
+| parity rotation | 8 | 3.34 | 3.34 | 3.26 | 8.47 | 8.47 | 8.47 |
+| parity rotation | 16 | 4.14 | 4.14 | 4.00 | 8.47 | 8.47 | 8.47 |
+| parity rotation | 32 | 5.74 | 5.74 | 5.61 | 8.50 | 8.50 | 8.50 |
+| parity rotation | 48 | 7.38 | 7.38 | 7.21 | 19.03 | 15.56 | 12.39 |
+| n-controlled X | 4 | 4.84 | 4.20 | 4.13 | 10.35 | 9.60 | 9.59 |
+| n-controlled X | 8 | 6.56 | 5.69 | 5.86 | 14.90 | 13.64 | 13.52 |
+| n-controlled X | 16 | 9.92 | 8.07 | 8.26 | 20.54 | 18.79 | 18.16 |
+| n-controlled X | 32 | 14.97 | 12.32 | 12.14 | 28.03 | 25.40 | 24.73 |
+
+* **The best normal version is faster in all 28 cases, under every compiler.** With the joint
+  search the best dynamic version is between 1.4 times (Bernstein-Vazirani, 64) and 3.4 times (QFT,
+  16) as long; at 128 the constant-depth Bernstein-Vazirani does not fit on 156 qubits, and
+  reusing one qubit takes 288 µs.
+* **Why.** A dynamic circuit with one round of feed-forward and a final measurement needs at least
+  2.28 + 0.60 + 2.28 = 5.16 µs before any gate. The normal version pays one measurement, so
+  it wins whenever its gates take less than 2.88 µs. A CX tree along Kingston's couplers reaches
+  128 qubits in 1.5 µs. The semiclassical QFT and iterative phase estimation pay the 2.88 µs once per bit.
+* **The GHZ-64 gain comes from the order of the gates.** MQT Bench's dynamic GHZ lists its CX
+  gates so that each waits for the one before. The same gates in two layers take 5.56 µs with
+  plain O3. The joint search finds that by itself from MQT's version (5.56 to 5.62 µs at every size;
+  at 128 qubits it is shorter than from the layered version, 6.70 µs).
+* **A comparison with textbook versions only would say the opposite.** Against MQT's CX chain (8.62 µs)
+  the dynamic GHZ wins at 64 qubits, against a star of CX the dynamic fan-out wins at 32 (5.56
+  against 9.31 µs with O3). Grown along the couplers, the normal versions take 3.35 and 3.81 µs.
+* **What the joint search gains here.** Against O3 with the same seed: 12.2% ± 5.4% on the 41
+  dynamic circuits and 12.6% ± 3.8% on the 68 normal ones. Against O3 with the same compile time:
+  9.3% ± 5.1% and 8.7% ± 3.4%, and longer on 7 circuits (4 dynamic and 2 normal n-controlled
+  X, QFT-32). On the hand-tuned trees it finds nothing. No run is longer than O3's with the same seed.
+  These sets contain deliberately badly written circuits, so the averages are not a claim
+  about typical programs; Section 14's are (its 22 dynamic circuits: 19.1% ± 11.0%, and 17.5% ±
+  10.1% against the same compile time).
+
+**Independent check** (`--part verify`). For the 57 circuits small enough, mid-circuit operations included, the
+exact output distribution of the joint search's circuit was compared with the input's. All
+agree to 3·10⁻¹¹ or better except the normal QFT-16 (7·10⁻⁷; Section 14 found differences of this kind on
+16-qubit QFT circuits with plain O3 too). 42 of the 57 outputs were changed by rules.
+
+**Limits.** Modeled time only: a dynamic version can still be preferable for using fewer qubits or
+two-qubit gates, which is not measured here. All tasks end in a measurement of every output; a
+GHZ state that is used further without one was not tested. Kingston's snapshot also lists a
+shorter measurement (`measure_2`, 1.76 µs), which no compiler here uses; it would save 0.52 µs per
+round, not enough to change any of the one-round results (5.56 to 5.04 µs against 3.81 µs or less).
+The trees are written for Kingston's lattice; the compilers were not told the layout.
+
+## 16. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
   for the duration objective only, on at most 4 qubits. The 5-operation sweep at 5
@@ -1306,7 +1388,7 @@ and phase estimation).
 * The modular check fixes the classical input to 0 (as the circuits run) and, for 2
   circuits, also the quantum input; record replay covers all inputs.
 
-## 16. Reproducing
+## 17. Reproducing
 
 From the repository root (times on the laptop used):
 
@@ -1339,6 +1421,10 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/mapping_search.py --part seeds --seeds 6 --workers 5` (laptop) | about 3.5 h | `checkpoints/v2/mapping_seeds.jsonl` |
 | `python experiments/v2/mapping_search.py --part verify --workers 4` (Linux cloud, 4 cores) | 7 min | `checkpoints/v2/mapping_verify.jsonl` |
 | `python experiments/v2/mapping_search.py --part summary` | seconds | `results/mapping_search.json`, `mapping_search_rows.jsonl.gz` |
+| `python experiments/v2/dynamic_pairs.py --part check` | seconds | nothing (fails if constructions differ) |
+| `python experiments/v2/dynamic_pairs.py --part seeds --seeds 6 --workers 4` (Linux cloud, 4 cores; needs the same inputs as `mapping_search.py`) | about 2 h | `checkpoints/v2/dynamic_pairs_seeds.jsonl` |
+| `python experiments/v2/dynamic_pairs.py --part verify --workers 3` | 2 min | `checkpoints/v2/dynamic_pairs_verify.jsonl` |
+| `python experiments/v2/dynamic_pairs.py --part summary` | seconds | `results/dynamic_pairs.json`, `dynamic_pairs_rows.jsonl.gz` |
 | `python experiments/v2/large_circuits.py --device --workers 3` | 6 min | `results/large_circuits.json` |
 | `python experiments/v2/scaling.py --part universe` | 10 min | `results/scaling_universe.json` |
 | `python experiments/v2/scaling.py --part rules4` | 3 min | `results/scaling_rules4.json` |

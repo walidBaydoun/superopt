@@ -161,6 +161,11 @@ produced it.
   after routing alone. No run is longer than O3 with the same seed. Against O3 given the
   same compile time it is 11.8% shorter on average and longer on 5 circuits. It costs 39 s of
   compile time per circuit on average, against 0.8 s for O3. Section 14 of the experiments README.
+* **Dynamic against normal versions (Kingston time only).** Seven known tasks (GHZ, QFT, phase
+  estimation, Bernstein-Vazirani, fan-out, parity rotation, n-controlled X) in several normal and
+  dynamic constructions. The best normal version is faster in all 28 cases, with O3, with O3 at equal
+  compile time and with the joint search: one round of measurement and feed-forward costs
+  2.88 µs, more than the gates it replaces. Section 15 of the experiments README.
 
 ## How to review
 
