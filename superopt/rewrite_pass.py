@@ -32,6 +32,7 @@ Usage
     pm = PassManager([DynamicRulesPass("experiments/rules/rules.json")])
     optimized = pm.run(transpiled_circuit)
 """
+import gzip
 import json
 
 from qiskit import QuantumCircuit
@@ -67,11 +68,17 @@ def table_qubits(table):
     return max(best, MAX_QUBITS)
 
 
+def _read_table(path):
+    """Parsed JSON rule table at `path`, gzipped if the name ends in .gz."""
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt") as f:
+        return json.load(f)
+
+
 def load_rules(rules, kinds=("pure", "secondary", "trade"), use_discard=True):
     """Lookup table {(canonical lhs, discard): (rhs, weighted_rhs)} keeping the cheapest rhs."""
     if isinstance(rules, str):
-        with open(rules) as f:
-            rules = json.load(f)
+        rules = _read_table(rules)
     table = {}
     for r in rules:
         if r["kind"] not in kinds or (r["discard"] is not None and not use_discard):
@@ -363,8 +370,7 @@ class DynamicRulesPass(TransformationPass):
         super().__init__()
         # rules: a path, a list of rule dicts, or an already built lookup table (dict)
         if isinstance(rules, str):
-            with open(rules) as f:
-                rules = json.load(f)
+            rules = _read_table(rules)
         if objective is None and not isinstance(rules, dict):
             objective = rules_objective(rules)
         self.table = rules if isinstance(rules, dict) or hasattr(rules, "max_ops") \
