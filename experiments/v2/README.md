@@ -37,8 +37,16 @@ integer arithmetic:
 * **modular.py**: grouping by fingerprints computed modulo a prime p ≡ 1 (mod 8),
   where ω maps to an 8th root of unity mod p (a ring homomorphism, so equal channels
   never get different fingerprints). Different channels collide with probability at
-  most 2/p per probe (Schwartz–Zippel); 4 probes with p = 23,068,673. Grouping only
-  proposes: every rule taken from it is proved with kraus.py.
+  most 2/p per probe (Schwartz–Zippel), provided their difference is not 0 modulo p; 4
+  probes with p = 23,068,673 give (2/p)⁴, about 6·10⁻²⁹, per pair of channels. The proviso
+  holds for circuits of at most 5 operations, the longest grouped here: each operation has
+  at most one Hadamard, so 2⁵ times the difference of two channel entries is in Z[ω] and
+  each of its four conjugates is at most 64 in size. Its norm is an integer of at most
+  64⁴ = 16,777,216 < p, and p would have to divide it. (The argument follows Lemma 4 of
+  Chuklanov, arXiv 2611.12049; our version has not been checked by a second person. At 6
+  operations the bound exceeds p, so a larger prime is needed.) Grouping only proposes:
+  every rule taken from it is proved with kraus.py, so a collision could hide a rule but
+  not make a wrong one.
 * **certify.py**: the rewrite pass emits a record of its rewrites (positions, the moved
   instructions, the right side, the discarded bit). An independent checker replays it:
   the reordering may only exchange commuting instructions (same order on every qubit,
@@ -48,6 +56,17 @@ integer arithmetic:
   the replay must give exactly the output. This proves the output equal to the input at
   any width, T included, in time linear in the number of rewrites. Rewritten bodies of
   `if_else` blocks carry nested records.
+
+**Related work.** Neither finite-field evaluation nor a check attached to each output is
+new. Chuklanov evaluates Clifford+T circuits in a finite field to compare circuit
+generators at every size (no mid-circuit measurement, no rule discovery). Queso (arXiv
+2211.09691, PLDI 2023) groups circuits by one random evaluation with the same Schwartz–Zippel
+argument, over the complex numbers and for unitary circuits, and keeps the rules with that
+probabilistic guarantee; here each rule is then proved. AlchemQ (arXiv 2609.19160) attaches
+a recheckable certificate to each output, for unitary circuits. qlin (arXiv 2611.19618)
+checks each output for dynamic circuits, with a checker proved sound in Lean; the checker
+here has no machine-checked proof. What we did not find elsewhere is the exact replay of
+gate-level rewrites, T included, in dynamic circuits.
 
 ## 2. Extension 1: T and T†
 
@@ -89,6 +108,18 @@ gates, 0 ps. A fault-tolerant model (T-count first, then weight) is added in Sec
   published one; 58 published rules do not lower the exact integer weight (they trade a
   measurement for a reset, equal after rounding to 4 decimals). They are not in the
   ECC tables, and the graph matcher never applies them (it needs a strict integer gain).
+
+"Complete" means every circuit over the gate set up to the stated number of operations,
+qubits and bits. Where the grouping is modular, it also means up to the collision chance in
+Section 1.
+
+**Related work.** Taking rewrite rules from an exhaustive enumeration is not new. Quartz
+(PLDI 2022, doi 10.1145/3519939.3523433) generates every circuit up to a size, up to
+redundancy, and proves its rules with an SMT solver; Queso does it faster and adds rules with
+unknown gates between their parts; tzap (arXiv 2612.08014) builds exact Clifford+T tables.
+All three are for unitary circuits. To our knowledge, these are the first rewrite rules taken
+from a complete enumeration of short circuits that include measurement, reset, feed-forward
+and T. Quartz and Queso have rules for arbitrary rotation angles, which we do not.
 
 ## 4. The dependency-graph matcher (`graph_rewrite.py`)
 
@@ -1108,19 +1139,29 @@ gain does not shrink when both sides get more mapping tries (7.0% at 3). On the 
 where more tries helped O3 most, the pass still adds to them: QFT at 32 qubits 2.3%,
 QASMBench's QFT 1.2% and 9.3%, the Draper adder at 32 qubits 5.9%, at 12 tries each.
 
-**Related work.** Optimizing around routing is not new. Relaxed peephole optimization (RPO,
-arXiv 2012.07711, CGO 2021) uses single-qubit states the compiler can determine (basis
-states, known pure states) to replace gates by cheaper ones; NASSC (arXiv 2205.10596, HPCA
-2022) takes later optimizations into account while routing, so that SWAPs differ in cost,
-and decomposes the inserted SWAPs accordingly; permutation-aware synthesis (arXiv
-2305.02939) and mirror gates (MIRAGE, arXiv 2308.03874) fold SWAPs into synthesized or
-mirrored two-qubit blocks during mapping; GUOQ (arXiv 2411.04104) combines rewrite rules
-with resynthesis. What differs here: the rules are exact for dynamic circuits (measurement,
-reset, feed-forward, classical copy) and come from complete equivalence classes; the
-objective is the scheduled device duration with each coupler's own CZ time, not a gate
-count; |0> is used only on qubits that hold no program qubit; and every output carries a
-proof that is replayed exactly. The pass changes no layout or routing decision (it rewrites
-what SABRE produced), so it composes with routing improvements such as LightSABRE (arXiv
+**Related work.** Optimizing a circuit after routing is not new, and neither is running a
+rule-based superoptimizer there. (We have not read the papers marked † in full.)
+
+* *After routing.* QGo† (arXiv 2012.09835) resynthesizes blocks of the mapped circuit, Gao et
+  al.† (doi 10.3390/axioms12070687) match templates that respect the couplers, and SSR (arXiv
+  2503.03227) reorders SWAPs and CNOTs and replaces CNOT blocks with depth-optimal ones.
+  Quartz left an optimizer for mapped circuits as future work; quspect's authors (arXiv
+  2611.22315) have since run GUOQ† (arXiv 2411.04104), Queso and Quartz on Qiskit O3's routed
+  output, within its couplers. They cut two-qubit gates by 12%, 7% and 8% and made the
+  circuits 42% to 52% deeper. All of these are for unitary circuits and minimize gate count
+  or depth.
+* *During routing.* NASSC† (arXiv 2205.10596) lets later optimizations influence the choice
+  of SWAPs; permutation-aware synthesis† (arXiv 2305.02939) and mirror gates (MIRAGE, arXiv
+  2308.03874) fold SWAPs into two-qubit blocks.
+* *Known states.* Relaxed peephole optimization† (arXiv 2012.07711) uses single-qubit states
+  the compiler can determine to replace gates by cheaper ones.
+
+What differs here is the combination: exact rules for dynamic circuits (measurement, reset,
+feed-forward, classical copy), accepted by the scheduled device duration with each coupler's
+own CZ time, with every rewrite replayed exactly. |0> is used only on qubits that hold no
+program qubit. We did not run any of these tools on our circuits, so nothing here says the
+pass is better than they are. The pass changes no layout or routing decision (it rewrites
+what SABRE produced), so it composes with routing improvements such as LightSABRE† (arXiv
 2409.08368).
 
 **Limits of this section.** Durations are Kingston's calibrated gate times
@@ -1254,14 +1295,27 @@ small rotations (QFT, entangled QFT, both phase estimations, amplitude estimatio
 pass and appears in Qiskit's CommutativeCancellation; plain O3 shows the same
 size of difference on QFT-16 and entangled QFT-16 (1.3·10⁻⁵ and 1.5·10⁻⁵).
 
-**Related work.** Choosing among routing trials by something other than SWAP count is not
-new. MIRAGE (arXiv 2308.03874) picks trials by estimated depth, with mirror gates.
-quspect's compiler (arXiv 2611.22315, November 2026) ranks many routings by a cheap estimate,
-resynthesizes the best and keeps the one with the fewest two-qubit gates, which is close to
-the shortlist used here. What differs here: the measure is scheduled device time with each
-coupler's own CZ time; the choice runs over proved rewritten versions of the program as well
-as over mappings; the rewrites are exact rules, also for measurement, reset and
-feed-forward; and every rewrite's proof is replayed. We did not run either compiler.
+**Related work.** Choosing among mappings by estimated time is not new, and neither is
+mapping with gate durations. († as in Section 13.)
+
+* *Choosing among mappings.* MIRAGE (arXiv 2308.03874) keeps the routing trial with the
+  shortest weighted critical path, an estimate of duration with one cost per gate type.
+  quspect's compiler (arXiv 2611.22315) ranks many routings by a cheap estimate, resynthesizes
+  the best and keeps the one with the fewest two-qubit gates, which is close to the shortlist
+  used here. For small inputs it also compiles a second version, resynthesized before routing.
+* *Durations in the mapper.* Qmap† (doi 10.1109/TCAD.2021.3057583), CODAR† (doi
+  10.1109/DAC18072.2020.9218561) and TOQM† (doi 10.1145/3445814.3446706) map with gate
+  durations. SCOPE (arXiv 2611.21270) searches gate order, layout and routing together by
+  execution time, for unitary circuits.
+* *Dynamic circuits.* DynamiQ (arXiv 2609.08075) maps circuits with loops and conditionals,
+  with a cost built from error-weighted distance and depth, and reports latency on Kingston.
+  It places qubits and SWAPs and does not rewrite the program.
+* *Rewriting and mapping together.* Quartz named this as future work.
+
+What differs here is the combination: the choice runs over several rewritten versions, each
+proved equal to the input, as well as over mappings; the measure is scheduled device time
+with each coupler's own CZ time; and it handles measurement, reset and feed-forward. We did
+not run any of these compilers, so the gains above are against Qiskit O3 only.
 
 **Limits of this section.** Modeled device time on FakeKingston's gate times, not runs on the
 device. One machine (the Windows laptop), so the numbers are compared with their own O3
