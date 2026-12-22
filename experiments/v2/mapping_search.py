@@ -18,7 +18,6 @@ All end with the baseline's 4 extra passes (hardware._own_passes). Device time o
   python experiments/v2/mapping_search.py --part summary
 """
 import argparse
-import csv
 import gzip
 import json
 import math
@@ -189,6 +188,86 @@ def run_part(part, seeds, workers, mem_gb, only=None):
             fh.write(json.dumps(r) + "\n")
             fh.flush()
             print(f"{time.time() - t0:7.0f} s  {i}/{len(todo)}  {r['key']} {r['seed']}  {r.get('error', 'ok')}", flush=True)
+
+
+def _mean_ci(v):
+    """Mean and the half-width of its 95% confidence interval (Student's t)."""
+    from scipy.stats import t
+    if len(v) < 2:
+        return [round(v[0], 2), None]
+    return [round(st.mean(v), 2), round(float(t.ppf(0.975, len(v) - 1)) * st.stdev(v) / math.sqrt(len(v)), 2)]
+
+
+def summary():
+    """results/mapping_search.json. A cut is (o3 - arm) / o3 in %, for one circuit and seed. Per
+    circuit: mean over seeds, with the interval over seeds. Per group of circuits: mean of the
+    circuits' means, with the interval over circuits. held_out: circuits not in DEVELOP."""
+    stored = os.path.join(P.RESULTS, "mapping_search_rows.jsonl.gz")
+    runs = _rows("seeds")
+    if not runs:                                     # no checkpoint here: the published rows
+        with gzip.open(stored, "rt") as fh:
+            runs = [json.loads(line) for line in fh]
+    rows = {}
+    for r in runs:
+        rows.setdefault(r["key"], {})[r["seed"]] = r
+    arms = ("pass", "mapping", "joint")
+    cut = lambda r, arm: (r["o3_ns"] - r[arm + "_ns"]) / r["o3_ns"] * 100                       # noqa: E731
+    circuits = {}
+    for key, by_seed in sorted(rows.items()):
+        rs = list(by_seed.values())
+        c = {"seeds": len(rs), "needs_swaps": all(any(x[4] for x in r["candidates"] if x[1] == "qiskit") for r in rs),
+             "o3_us": round(st.mean(r["o3_ns"] for r in rs) / 1000, 2),
+             "joint_us": round(st.mean(r["joint_ns"] for r in rs) / 1000, 2), "develop": key in DEVELOP}
+        for arm in arms:
+            c[arm] = _mean_ci([cut(r, arm) for r in rs])
+        timed = [r for r in rs if "o3_time_ns" in r]
+        if timed:
+            c["joint_vs_o3_same_compile_time"] = _mean_ci([(r["o3_time_ns"] - r["joint_ns"]) / r["o3_time_ns"] * 100 for r in timed])
+            c["o3_tries"] = round(st.mean(r["o3_time_tries"] for r in timed), 1)
+        circuits[key] = c
+
+    def group(keys):
+        cs = [circuits[k] for k in keys]
+        out = {"circuits": len(cs)}
+        if not cs:
+            return out
+        for arm in arms:
+            out[arm] = _mean_ci([c[arm][0] for c in cs])
+        out["median_joint"] = round(st.median(c["joint"][0] for c in cs), 2)
+        out["joint_shorter"] = sum(c["joint"][0] > 0.05 for c in cs)
+        vs = [c["joint_vs_o3_same_compile_time"][0] for c in cs if "joint_vs_o3_same_compile_time" in c]
+        if vs:
+            out["joint_vs_o3_same_compile_time"] = _mean_ci(vs)
+            out["longer_than_o3_same_compile_time"] = sum(v < -0.05 for v in vs)
+        return out
+
+    families = {}
+    for k in circuits:
+        families.setdefault("_".join(P._split(k)[:2]), []).append(k)
+    every = [r for by in rows.values() for r in by.values()]
+    res = {"runs": len(every), "runs_longer_than_o3": sum(r["joint_ns"] > r["o3_ns"] for r in every),
+           "all": group(circuits), "held_out": group([k for k in circuits if not circuits[k]["develop"]]),
+           "held_out_needing_swaps": group([k for k, c in circuits.items() if not c["develop"] and c["needs_swaps"]]),
+           "held_out_without_swaps": group([k for k, c in circuits.items() if not c["develop"] and not c["needs_swaps"]]),
+           "develop": group([k for k in circuits if circuits[k]["develop"]]),
+           "families": {f: group(ks) for f, ks in sorted(families.items())}, "per_circuit": circuits,
+           "by_seed": {s: round(st.mean(cut(r, "joint") for r in every if r["seed"] == s), 2) for s in sorted({r["seed"] for r in every})},
+           # rows that ran on the laptop's slow cores (a background run Windows put there) are left out
+           "compile_s": {a: [round(f(r[a + "_s"] for r in every if not r.get("slow_cores")), 2) for f in (st.mean, st.median)] for a in ("o3", *arms)}}
+    out = os.path.join(P.RESULTS, "mapping_search.json")
+    checked = [r for r in _rows("verify") if "own" in r]
+    if checked:
+        res["verify"] = {"circuits": len(checked), "with_rules": sum(r["rules"] for r in checked),
+                         "distance": {r["key"]: max(r["own"], r["random"]) for r in checked}}
+    elif os.path.exists(out):
+        with open(out) as fh:
+            res["verify"] = json.load(fh).get("verify")
+    with open(out, "w") as fh:
+        json.dump(res, fh, indent=1)
+    with open(stored, "wb") as raw, gzip.GzipFile("", "wb", fileobj=raw, mtime=0) as fh:
+        for r in sorted(every, key=lambda r: (r["key"], r["seed"])):
+            fh.write((json.dumps(r) + "\n").encode())
+    return {k: v for k, v in res.items() if k != "per_circuit"}
 
 
 def main():

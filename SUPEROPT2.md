@@ -152,6 +152,15 @@ produced it.
   SWAPs before translation, with no search, gives 1.4%). Run on the Linux cloud machine,
   whose Qiskit mapping differs from the laptop's on 100 of the 180 circuits, so it is
   compared only with its own baseline. Section 13 of the experiments README.
+* **Joint search over versions and mappings (Kingston time only).** Qiskit keeps the mapping
+  with the fewest SWAPs; `superopt/mapping_search.py` ranks many of Qiskit's mappings of
+  several proved versions of the circuit by device time, finishes the best with the search
+  after routing, and keeps the fastest. On the 180 standard-suite circuits with 6 seeds
+  each it cuts time by 18.1% ± 2.8% against O3, 12.4% ± 2.9% on the 120 circuits not used to
+  design it (22.6% on the 62 of those that need SWAPs), against 6.3% for the search
+  after routing alone. No run is longer than O3 with the same seed. Against O3 given the
+  same compile time it is 11.8% shorter on average and longer on 5 circuits. It costs 39 s of
+  compile time per circuit on average, against 0.8 s for O3. Section 14 of the experiments README.
 
 ## How to review
 
@@ -162,12 +171,13 @@ produced it.
    (fingerprints mod p), `kraus.py` (exact certificates), `certify.py` (record checker),
    `modcheck.py` (whole-circuit check), `deferred.py` (deferred-measurement lowering for
    MQT QCEC), `search_rewrite.py` (search mode, with optional alternative pieces),
-   `physical_search.py` (the search after routing, on the device's couplers).
+   `physical_search.py` (the search after routing, on the device's couplers),
+   `mapping_search.py` (the joint search over versions and mappings).
 3. Changed modules: `circuit.py`, `semantics.py`, `verifier.py`, `enumerate.py`,
    `rules.py`, `ecc_dual.py`, `qiskit_io.py`, `rewrite_pass.py`, `reverify.py`. With
    the default arguments they behave as before (same 38-op alphabet in the same order,
    same rules, same window matcher).
-4. Tests: `python -m pytest -q` runs 694 tests (270 existing, 424 new); about 3.5 minutes
+4. Tests: `python -m pytest -q` runs 706 tests (270 existing, 436 new); about 3.5 minutes
    with `-n 4` (pytest-xdist) on a 4-core machine.
    **One existing assertion changed**, in `tests/test_circuit.py`:
    `assert not is_valid_op(("t", 0))` became `assert not is_valid_op(("rz", 0))`,
@@ -233,6 +243,9 @@ python experiments/v2/physical_search.py --part ablation --workers 3        # 41
 python experiments/v2/physical_search.py --part mechanism --workers 3       # 5 min
 python experiments/v2/physical_search.py --part tries --workers 3           # 25 min
 python experiments/v2/physical_search.py --part summary
+python experiments/v2/mapping_search.py --part seeds --seeds 6 --workers 5  # about 3.5 h (laptop)
+python experiments/v2/mapping_search.py --part verify --workers 4           # 7 min (Linux cloud, 4 cores)
+python experiments/v2/mapping_search.py --part summary
 python experiments/v2/search_mode.py --part tune --workers 12                # 1 min
 python experiments/v2/alternatives.py                                       # 20 min
 python experiments/v2/search_mode.py --part tune_alt --workers 12            # 10 min

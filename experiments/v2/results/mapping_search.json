@@ -1,0 +1,5690 @@
+{
+ "runs": 1080,
+ "runs_longer_than_o3": 0,
+ "all": {
+  "circuits": 180,
+  "pass": [
+   6.31,
+   1.07
+  ],
+  "mapping": [
+   7.06,
+   1.25
+  ],
+  "joint": [
+   18.1,
+   2.78
+  ],
+  "median_joint": 16.41,
+  "joint_shorter": 134,
+  "joint_vs_o3_same_compile_time": [
+   11.84,
+   2.52
+  ],
+  "longer_than_o3_same_compile_time": 5
+ },
+ "held_out": {
+  "circuits": 120,
+  "pass": [
+   4.83,
+   1.31
+  ],
+  "mapping": [
+   4.48,
+   1.19
+  ],
+  "joint": [
+   12.4,
+   2.91
+  ],
+  "median_joint": 4.19,
+  "joint_shorter": 74,
+  "joint_vs_o3_same_compile_time": [
+   7.82,
+   2.53
+  ],
+  "longer_than_o3_same_compile_time": 5
+ },
+ "held_out_needing_swaps": {
+  "circuits": 62,
+  "pass": [
+   8.24,
+   1.75
+  ],
+  "mapping": [
+   8.68,
+   1.74
+  ],
+  "joint": [
+   22.59,
+   4.06
+  ],
+  "median_joint": 20.88,
+  "joint_shorter": 61,
+  "joint_vs_o3_same_compile_time": [
+   13.81,
+   4.21
+  ],
+  "longer_than_o3_same_compile_time": 5
+ },
+ "held_out_without_swaps": {
+  "circuits": 58,
+  "pass": [
+   1.19,
+   1.5
+  ],
+  "mapping": [
+   0.0,
+   0.0
+  ],
+  "joint": [
+   1.51,
+   1.54
+  ],
+  "median_joint": 0.0,
+  "joint_shorter": 13,
+  "joint_vs_o3_same_compile_time": [
+   1.42,
+   1.52
+  ],
+  "longer_than_o3_same_compile_time": 0
+ },
+ "develop": {
+  "circuits": 60,
+  "pass": [
+   9.26,
+   1.63
+  ],
+  "mapping": [
+   12.22,
+   2.46
+  ],
+  "joint": [
+   29.49,
+   4.92
+  ],
+  "median_joint": 27.39,
+  "joint_shorter": 60,
+  "joint_vs_o3_same_compile_time": [
+   19.87,
+   5.13
+  ],
+  "longer_than_o3_same_compile_time": 0
+ },
+ "families": {
+  "mqt_ae": {
+   "circuits": 4,
+   "pass": [
+    2.27,
+    2.12
+   ],
+   "mapping": [
+    14.35,
+    16.37
+   ],
+   "joint": [
+    17.41,
+    18.11
+   ],
+   "median_joint": 17.16,
+   "joint_shorter": 4,
+   "joint_vs_o3_same_compile_time": [
+    4.0,
+    4.54
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_bv": {
+   "circuits": 6,
+   "pass": [
+    7.88,
+    7.13
+   ],
+   "mapping": [
+    5.46,
+    5.26
+   ],
+   "joint": [
+    32.57,
+    30.74
+   ],
+   "median_joint": 33.24,
+   "joint_shorter": 4,
+   "joint_vs_o3_same_compile_time": [
+    26.79,
+    28.91
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_cdkm_ripple_carry_adder": {
+   "circuits": 6,
+   "pass": [
+    5.19,
+    1.97
+   ],
+   "mapping": [
+    4.91,
+    5.37
+   ],
+   "joint": [
+    21.5,
+    11.82
+   ],
+   "median_joint": 23.84,
+   "joint_shorter": 6,
+   "joint_vs_o3_same_compile_time": [
+    16.54,
+    8.92
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_dj": {
+   "circuits": 6,
+   "pass": [
+    6.41,
+    3.53
+   ],
+   "mapping": [
+    4.43,
+    5.7
+   ],
+   "joint": [
+    25.89,
+    17.75
+   ],
+   "median_joint": 25.44,
+   "joint_shorter": 6,
+   "joint_vs_o3_same_compile_time": [
+    22.49,
+    15.94
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_draper_qft_adder": {
+   "circuits": 4,
+   "pass": [
+    4.65,
+    3.84
+   ],
+   "mapping": [
+    9.25,
+    12.38
+   ],
+   "joint": [
+    14.3,
+    15.83
+   ],
+   "median_joint": 14.55,
+   "joint_shorter": 4,
+   "joint_vs_o3_same_compile_time": [
+    2.39,
+    3.71
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_dynamic_qft": {
+   "circuits": 5,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "median_joint": 0.0,
+   "joint_shorter": 0,
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_ghz": {
+   "circuits": 6,
+   "pass": [
+    1.86,
+    4.78
+   ],
+   "mapping": [
+    3.52,
+    9.04
+   ],
+   "joint": [
+    4.34,
+    11.07
+   ],
+   "median_joint": 0.0,
+   "joint_shorter": 2,
+   "joint_vs_o3_same_compile_time": [
+    2.62,
+    6.73
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_ghz_dynamic": {
+   "circuits": 6,
+   "pass": [
+    19.02,
+    16.64
+   ],
+   "mapping": [
+    5.89,
+    15.15
+   ],
+   "joint": [
+    28.17,
+    32.81
+   ],
+   "median_joint": 18.95,
+   "joint_shorter": 6,
+   "joint_vs_o3_same_compile_time": [
+    26.9,
+    29.99
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_graphstate": {
+   "circuits": 6,
+   "pass": [
+    4.86,
+    4.52
+   ],
+   "mapping": [
+    14.27,
+    7.55
+   ],
+   "joint": [
+    22.1,
+    10.12
+   ],
+   "median_joint": 24.42,
+   "joint_shorter": 6,
+   "joint_vs_o3_same_compile_time": [
+    11.6,
+    8.71
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_grover": {
+   "circuits": 1,
+   "pass": [
+    2.67,
+    null
+   ],
+   "mapping": [
+    5.51,
+    null
+   ],
+   "joint": [
+    5.99,
+    null
+   ],
+   "median_joint": 5.99,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    -0.05,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_hrs_cumulative_multiplier": {
+   "circuits": 2,
+   "pass": [
+    7.03,
+    8.89
+   ],
+   "mapping": [
+    2.19,
+    6.86
+   ],
+   "joint": [
+    12.77,
+    18.61
+   ],
+   "median_joint": 12.77,
+   "joint_shorter": 2,
+   "joint_vs_o3_same_compile_time": [
+    10.6,
+    12.07
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_iqpe": {
+   "circuits": 5,
+   "pass": [
+    3.26,
+    1.78
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    3.26,
+    1.78
+   ],
+   "median_joint": 3.89,
+   "joint_shorter": 5,
+   "joint_vs_o3_same_compile_time": [
+    3.26,
+    1.78
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_modular_adder": {
+   "circuits": 6,
+   "pass": [
+    11.11,
+    1.45
+   ],
+   "mapping": [
+    5.96,
+    3.72
+   ],
+   "joint": [
+    27.07,
+    6.25
+   ],
+   "median_joint": 29.17,
+   "joint_shorter": 6,
+   "joint_vs_o3_same_compile_time": [
+    19.58,
+    3.08
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_multiplier": {
+   "circuits": 3,
+   "pass": [
+    5.04,
+    11.14
+   ],
+   "mapping": [
+    5.68,
+    12.77
+   ],
+   "joint": [
+    12.18,
+    26.79
+   ],
+   "median_joint": 16.04,
+   "joint_shorter": 2,
+   "joint_vs_o3_same_compile_time": [
+    4.86,
+    20.55
+   ],
+   "longer_than_o3_same_compile_time": 1
+  },
+  "mqt_qaoa": {
+   "circuits": 4,
+   "pass": [
+    4.94,
+    5.66
+   ],
+   "mapping": [
+    8.36,
+    9.73
+   ],
+   "joint": [
+    14.64,
+    15.91
+   ],
+   "median_joint": 18.58,
+   "joint_shorter": 3,
+   "joint_vs_o3_same_compile_time": [
+    4.88,
+    5.82
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_qft": {
+   "circuits": 4,
+   "pass": [
+    5.04,
+    6.37
+   ],
+   "mapping": [
+    18.55,
+    21.53
+   ],
+   "joint": [
+    22.71,
+    21.05
+   ],
+   "median_joint": 24.98,
+   "joint_shorter": 4,
+   "joint_vs_o3_same_compile_time": [
+    5.82,
+    12.76
+   ],
+   "longer_than_o3_same_compile_time": 1
+  },
+  "mqt_qftentangled": {
+   "circuits": 4,
+   "pass": [
+    0.57,
+    0.17
+   ],
+   "mapping": [
+    21.63,
+    23.41
+   ],
+   "joint": [
+    22.16,
+    22.57
+   ],
+   "median_joint": 24.53,
+   "joint_shorter": 4,
+   "joint_vs_o3_same_compile_time": [
+    7.08,
+    23.82
+   ],
+   "longer_than_o3_same_compile_time": 2
+  },
+  "mqt_qnn": {
+   "circuits": 6,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.57,
+    1.47
+   ],
+   "median_joint": 0.0,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    0.33,
+    0.84
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_qpeexact": {
+   "circuits": 4,
+   "pass": [
+    4.16,
+    3.12
+   ],
+   "mapping": [
+    14.36,
+    15.9
+   ],
+   "joint": [
+    18.73,
+    18.59
+   ],
+   "median_joint": 20.52,
+   "joint_shorter": 4,
+   "joint_vs_o3_same_compile_time": [
+    6.1,
+    6.84
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_qpeinexact": {
+   "circuits": 4,
+   "pass": [
+    3.89,
+    3.69
+   ],
+   "mapping": [
+    14.35,
+    15.56
+   ],
+   "joint": [
+    19.2,
+    17.54
+   ],
+   "median_joint": 20.1,
+   "joint_shorter": 4,
+   "joint_vs_o3_same_compile_time": [
+    6.54,
+    5.92
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_qwalk": {
+   "circuits": 1,
+   "pass": [
+    3.28,
+    null
+   ],
+   "mapping": [
+    1.02,
+    null
+   ],
+   "joint": [
+    3.34,
+    null
+   ],
+   "median_joint": 3.34,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    2.15,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_randomcircuit": {
+   "circuits": 3,
+   "pass": [
+    5.2,
+    2.31
+   ],
+   "mapping": [
+    8.08,
+    14.81
+   ],
+   "joint": [
+    13.46,
+    14.2
+   ],
+   "median_joint": 13.8,
+   "joint_shorter": 3,
+   "joint_vs_o3_same_compile_time": [
+    3.43,
+    1.68
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_rg_qft_multiplier": {
+   "circuits": 3,
+   "pass": [
+    4.78,
+    8.5
+   ],
+   "mapping": [
+    5.23,
+    11.97
+   ],
+   "joint": [
+    14.12,
+    28.59
+   ],
+   "median_joint": 17.23,
+   "joint_shorter": 3,
+   "joint_vs_o3_same_compile_time": [
+    7.18,
+    17.1
+   ],
+   "longer_than_o3_same_compile_time": 1
+  },
+  "mqt_vbe_ripple_carry_adder": {
+   "circuits": 6,
+   "pass": [
+    5.67,
+    2.41
+   ],
+   "mapping": [
+    7.47,
+    2.97
+   ],
+   "joint": [
+    12.86,
+    5.54
+   ],
+   "median_joint": 15.38,
+   "joint_shorter": 6,
+   "joint_vs_o3_same_compile_time": [
+    4.41,
+    2.06
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_vqe_real_amp": {
+   "circuits": 5,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "median_joint": 0.0,
+   "joint_shorter": 0,
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_vqe_su2": {
+   "circuits": 5,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "median_joint": 0.0,
+   "joint_shorter": 0,
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_vqe_two_local": {
+   "circuits": 4,
+   "pass": [
+    17.26,
+    8.22
+   ],
+   "mapping": [
+    18.29,
+    16.04
+   ],
+   "joint": [
+    75.02,
+    29.5
+   ],
+   "median_joint": 81.16,
+   "joint_shorter": 4,
+   "joint_vs_o3_same_compile_time": [
+    70.22,
+    28.0
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "mqt_wstate": {
+   "circuits": 6,
+   "pass": [
+    0.66,
+    1.69
+   ],
+   "mapping": [
+    2.92,
+    7.5
+   ],
+   "joint": [
+    3.37,
+    8.66
+   ],
+   "median_joint": 0.0,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    1.47,
+    3.78
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_adder": {
+   "circuits": 3,
+   "pass": [
+    8.43,
+    1.73
+   ],
+   "mapping": [
+    10.95,
+    8.44
+   ],
+   "joint": [
+    26.6,
+    8.93
+   ],
+   "median_joint": 26.39,
+   "joint_shorter": 3,
+   "joint_vs_o3_same_compile_time": [
+    15.04,
+    0.52
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_bigadder": {
+   "circuits": 1,
+   "pass": [
+    5.59,
+    null
+   ],
+   "mapping": [
+    8.97,
+    null
+   ],
+   "joint": [
+    28.93,
+    null
+   ],
+   "median_joint": 28.93,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    19.52,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_bv": {
+   "circuits": 5,
+   "pass": [
+    20.83,
+    3.96
+   ],
+   "mapping": [
+    5.78,
+    4.08
+   ],
+   "joint": [
+    48.26,
+    23.7
+   ],
+   "median_joint": 49.84,
+   "joint_shorter": 5,
+   "joint_vs_o3_same_compile_time": [
+    45.05,
+    23.14
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_cat": {
+   "circuits": 3,
+   "pass": [
+    4.93,
+    21.2
+   ],
+   "mapping": [
+    5.89,
+    25.34
+   ],
+   "joint": [
+    15.57,
+    63.09
+   ],
+   "median_joint": 1.84,
+   "joint_shorter": 2,
+   "joint_vs_o3_same_compile_time": [
+    13.39,
+    50.98
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_cat_state": {
+   "circuits": 1,
+   "pass": [
+    0.0,
+    null
+   ],
+   "mapping": [
+    0.0,
+    null
+   ],
+   "joint": [
+    0.0,
+    null
+   ],
+   "median_joint": 0.0,
+   "joint_shorter": 0,
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_cc": {
+   "circuits": 4,
+   "pass": [
+    13.66,
+    6.84
+   ],
+   "mapping": [
+    8.39,
+    14.41
+   ],
+   "joint": [
+    45.36,
+    28.43
+   ],
+   "median_joint": 48.14,
+   "joint_shorter": 4,
+   "joint_vs_o3_same_compile_time": [
+    41.68,
+    25.1
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_dnn": {
+   "circuits": 3,
+   "pass": [
+    11.24,
+    22.81
+   ],
+   "mapping": [
+    13.3,
+    8.58
+   ],
+   "joint": [
+    24.92,
+    29.44
+   ],
+   "median_joint": 29.34,
+   "joint_shorter": 3,
+   "joint_vs_o3_same_compile_time": [
+    13.6,
+    22.35
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_gcm": {
+   "circuits": 1,
+   "pass": [
+    2.2,
+    null
+   ],
+   "mapping": [
+    1.46,
+    null
+   ],
+   "joint": [
+    5.38,
+    null
+   ],
+   "median_joint": 5.38,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    2.78,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_ghz": {
+   "circuits": 3,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    4.33,
+    14.91
+   ],
+   "median_joint": 1.8,
+   "joint_shorter": 2,
+   "joint_vs_o3_same_compile_time": [
+    2.76,
+    11.89
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_ghz_state": {
+   "circuits": 1,
+   "pass": [
+    0.0,
+    null
+   ],
+   "mapping": [
+    0.0,
+    null
+   ],
+   "joint": [
+    0.0,
+    null
+   ],
+   "median_joint": 0.0,
+   "joint_shorter": 0,
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_ising": {
+   "circuits": 5,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "median_joint": 0.0,
+   "joint_shorter": 0,
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_knn": {
+   "circuits": 5,
+   "pass": [
+    16.49,
+    3.67
+   ],
+   "mapping": [
+    11.96,
+    5.35
+   ],
+   "joint": [
+    27.15,
+    7.09
+   ],
+   "median_joint": 28.82,
+   "joint_shorter": 5,
+   "joint_vs_o3_same_compile_time": [
+    13.53,
+    6.43
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_multiplier": {
+   "circuits": 1,
+   "pass": [
+    6.46,
+    null
+   ],
+   "mapping": [
+    3.53,
+    null
+   ],
+   "joint": [
+    17.06,
+    null
+   ],
+   "median_joint": 17.06,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    11.58,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_multiply": {
+   "circuits": 1,
+   "pass": [
+    5.96,
+    null
+   ],
+   "mapping": [
+    4.32,
+    null
+   ],
+   "joint": [
+    10.38,
+    null
+   ],
+   "median_joint": 10.38,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    1.19,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_qec9xz": {
+   "circuits": 1,
+   "pass": [
+    11.87,
+    null
+   ],
+   "mapping": [
+    8.29,
+    null
+   ],
+   "joint": [
+    39.41,
+    null
+   ],
+   "median_joint": 39.41,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    26.18,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_qf21": {
+   "circuits": 1,
+   "pass": [
+    5.07,
+    null
+   ],
+   "mapping": [
+    8.7,
+    null
+   ],
+   "joint": [
+    18.04,
+    null
+   ],
+   "median_joint": 18.04,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    10.42,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_qft": {
+   "circuits": 2,
+   "pass": [
+    4.99,
+    28.46
+   ],
+   "mapping": [
+    29.64,
+    77.76
+   ],
+   "joint": [
+    34.3,
+    48.35
+   ],
+   "median_joint": 34.3,
+   "joint_shorter": 2,
+   "joint_vs_o3_same_compile_time": [
+    6.4,
+    24.97
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_qram": {
+   "circuits": 1,
+   "pass": [
+    8.82,
+    null
+   ],
+   "mapping": [
+    7.76,
+    null
+   ],
+   "joint": [
+    19.25,
+    null
+   ],
+   "median_joint": 19.25,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    7.84,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_qugan": {
+   "circuits": 2,
+   "pass": [
+    13.4,
+    20.97
+   ],
+   "mapping": [
+    12.83,
+    53.37
+   ],
+   "joint": [
+    27.23,
+    41.99
+   ],
+   "median_joint": 27.23,
+   "joint_shorter": 2,
+   "joint_vs_o3_same_compile_time": [
+    14.81,
+    10.04
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_sat": {
+   "circuits": 1,
+   "pass": [
+    5.92,
+    null
+   ],
+   "mapping": [
+    2.09,
+    null
+   ],
+   "joint": [
+    9.05,
+    null
+   ],
+   "median_joint": 9.05,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    4.72,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_seca": {
+   "circuits": 1,
+   "pass": [
+    4.87,
+    null
+   ],
+   "mapping": [
+    5.97,
+    null
+   ],
+   "joint": [
+    9.31,
+    null
+   ],
+   "median_joint": 9.31,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    0.66,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_square_root": {
+   "circuits": 1,
+   "pass": [
+    32.2,
+    null
+   ],
+   "mapping": [
+    3.68,
+    null
+   ],
+   "joint": [
+    43.74,
+    null
+   ],
+   "median_joint": 43.74,
+   "joint_shorter": 1,
+   "joint_vs_o3_same_compile_time": [
+    38.84,
+    null
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_swap_test": {
+   "circuits": 4,
+   "pass": [
+    16.53,
+    3.87
+   ],
+   "mapping": [
+    11.41,
+    3.61
+   ],
+   "joint": [
+    25.88,
+    8.24
+   ],
+   "median_joint": 27.23,
+   "joint_shorter": 4,
+   "joint_vs_o3_same_compile_time": [
+    15.15,
+    11.75
+   ],
+   "longer_than_o3_same_compile_time": 0
+  },
+  "qasmbench_wstate": {
+   "circuits": 4,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "median_joint": 0.0,
+   "joint_shorter": 0,
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "longer_than_o3_same_compile_time": 0
+  }
+ },
+ "per_circuit": {
+  "mqt_ae_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 27.05,
+   "joint_us": 18.37,
+   "develop": true,
+   "pass": [
+    3.74,
+    1.44
+   ],
+   "mapping": [
+    28.26,
+    11.13
+   ],
+   "joint": [
+    31.02,
+    11.35
+   ],
+   "joint_vs_o3_same_compile_time": [
+    6.4,
+    3.7
+   ],
+   "o3_tries": 106.7
+  },
+  "mqt_ae_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 54.97,
+   "joint_us": 42.68,
+   "develop": false,
+   "pass": [
+    2.43,
+    1.92
+   ],
+   "mapping": [
+    15.19,
+    12.18
+   ],
+   "joint": [
+    21.1,
+    11.46
+   ],
+   "joint_vs_o3_same_compile_time": [
+    3.98,
+    9.55
+   ],
+   "o3_tries": 231.7
+  },
+  "mqt_ae_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 4.21,
+   "joint_us": 4.03,
+   "develop": false,
+   "pass": [
+    0.5,
+    0.4
+   ],
+   "mapping": [
+    4.28,
+    3.48
+   ],
+   "joint": [
+    4.28,
+    3.48
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 18
+  },
+  "mqt_ae_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 10.19,
+   "joint_us": 8.83,
+   "develop": true,
+   "pass": [
+    2.41,
+    1.31
+   ],
+   "mapping": [
+    9.65,
+    6.11
+   ],
+   "joint": [
+    13.22,
+    4.96
+   ],
+   "joint_vs_o3_same_compile_time": [
+    5.64,
+    18.01
+   ],
+   "o3_tries": 52.3
+  },
+  "mqt_bv_128": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 35.7,
+   "joint_us": 10.76,
+   "develop": true,
+   "pass": [
+    13.95,
+    5.67
+   ],
+   "mapping": [
+    4.86,
+    3.06
+   ],
+   "joint": [
+    69.81,
+    2.05
+   ],
+   "joint_vs_o3_same_compile_time": [
+    67.34,
+    3.74
+   ],
+   "o3_tries": 47.7
+  },
+  "mqt_bv_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 4.19,
+   "joint_us": 3.02,
+   "develop": false,
+   "pass": [
+    9.64,
+    3.09
+   ],
+   "mapping": [
+    12.95,
+    12.81
+   ],
+   "joint": [
+    27.09,
+    9.56
+   ],
+   "joint_vs_o3_same_compile_time": [
+    13.3,
+    12.16
+   ],
+   "o3_tries": 201
+  },
+  "mqt_bv_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 7.01,
+   "joint_us": 4.22,
+   "develop": true,
+   "pass": [
+    7.61,
+    11.3
+   ],
+   "mapping": [
+    6.63,
+    6.41
+   ],
+   "joint": [
+    39.39,
+    7.58
+   ],
+   "joint_vs_o3_same_compile_time": [
+    30.52,
+    3.03
+   ],
+   "o3_tries": 299.3
+  },
+  "mqt_bv_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.41,
+   "joint_us": 2.41,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 5.7
+  },
+  "mqt_bv_64": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 16.03,
+   "joint_us": 6.54,
+   "develop": false,
+   "pass": [
+    16.06,
+    5.48
+   ],
+   "mapping": [
+    8.34,
+    4.14
+   ],
+   "joint": [
+    59.13,
+    3.36
+   ],
+   "joint_vs_o3_same_compile_time": [
+    49.59,
+    1.87
+   ],
+   "o3_tries": 279.3
+  },
+  "mqt_bv_8": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.55,
+   "joint_us": 2.55,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 25.3
+  },
+  "mqt_cdkm_ripple_carry_adder_128": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 197.78,
+   "joint_us": 142.43,
+   "develop": false,
+   "pass": [
+    6.24,
+    0.32
+   ],
+   "mapping": [
+    8.39,
+    1.83
+   ],
+   "joint": [
+    27.96,
+    1.66
+   ],
+   "joint_vs_o3_same_compile_time": [
+    20.27,
+    2.65
+   ],
+   "o3_tries": 185.7
+  },
+  "mqt_cdkm_ripple_carry_adder_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 18.07,
+   "joint_us": 14.42,
+   "develop": true,
+   "pass": [
+    6.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    20.21,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    20.21,
+    0.0
+   ],
+   "o3_tries": 139.3
+  },
+  "mqt_cdkm_ripple_carry_adder_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 45.46,
+   "joint_us": 29.74,
+   "develop": false,
+   "pass": [
+    6.39,
+    0.6
+   ],
+   "mapping": [
+    12.61,
+    5.35
+   ],
+   "joint": [
+    34.42,
+    4.21
+   ],
+   "joint_vs_o3_same_compile_time": [
+    23.62,
+    7.7
+   ],
+   "o3_tries": 149.3
+  },
+  "mqt_cdkm_ripple_carry_adder_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 4.58,
+   "joint_us": 4.47,
+   "develop": false,
+   "pass": [
+    1.63,
+    0.75
+   ],
+   "mapping": [
+    0.93,
+    0.75
+   ],
+   "joint": [
+    2.44,
+    0.88
+   ],
+   "joint_vs_o3_same_compile_time": [
+    1.41,
+    0.0
+   ],
+   "o3_tries": 83.3
+  },
+  "mqt_cdkm_ripple_carry_adder_64": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 98.25,
+   "joint_us": 71.22,
+   "develop": true,
+   "pass": [
+    6.36,
+    0.48
+   ],
+   "mapping": [
+    6.65,
+    3.72
+   ],
+   "joint": [
+    27.46,
+    2.35
+   ],
+   "joint_vs_o3_same_compile_time": [
+    22.09,
+    0.46
+   ],
+   "o3_tries": 170.3
+  },
+  "mqt_cdkm_ripple_carry_adder_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 9.2,
+   "joint_us": 7.68,
+   "develop": false,
+   "pass": [
+    4.52,
+    1.24
+   ],
+   "mapping": [
+    0.85,
+    1.55
+   ],
+   "joint": [
+    16.52,
+    2.64
+   ],
+   "joint_vs_o3_same_compile_time": [
+    11.63,
+    8.3
+   ],
+   "o3_tries": 142
+  },
+  "mqt_dj_128": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 33.95,
+   "joint_us": 15.99,
+   "develop": true,
+   "pass": [
+    10.72,
+    1.86
+   ],
+   "mapping": [
+    13.75,
+    5.36
+   ],
+   "joint": [
+    52.72,
+    3.87
+   ],
+   "joint_vs_o3_same_compile_time": [
+    47.11,
+    3.8
+   ],
+   "o3_tries": 19
+  },
+  "mqt_dj_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 5.55,
+   "joint_us": 4.12,
+   "develop": false,
+   "pass": [
+    6.85,
+    1.55
+   ],
+   "mapping": [
+    8.24,
+    3.44
+   ],
+   "joint": [
+    25.84,
+    1.54
+   ],
+   "joint_vs_o3_same_compile_time": [
+    19.06,
+    6.5
+   ],
+   "o3_tries": 280
+  },
+  "mqt_dj_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 8.81,
+   "joint_us": 6.6,
+   "develop": true,
+   "pass": [
+    7.38,
+    0.57
+   ],
+   "mapping": [
+    0.8,
+    0.66
+   ],
+   "joint": [
+    25.04,
+    3.92
+   ],
+   "joint_vs_o3_same_compile_time": [
+    21.86,
+    5.97
+   ],
+   "o3_tries": 119
+  },
+  "mqt_dj_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.58,
+   "joint_us": 2.55,
+   "develop": false,
+   "pass": [
+    1.24,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    1.24,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    1.24,
+    0.0
+   ],
+   "o3_tries": 40
+  },
+  "mqt_dj_64": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 15.63,
+   "joint_us": 10.57,
+   "develop": false,
+   "pass": [
+    8.36,
+    0.11
+   ],
+   "mapping": [
+    2.28,
+    0.51
+   ],
+   "joint": [
+    32.4,
+    2.43
+   ],
+   "joint_vs_o3_same_compile_time": [
+    29.31,
+    5.19
+   ],
+   "o3_tries": 26
+  },
+  "mqt_dj_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 3.6,
+   "joint_us": 2.95,
+   "develop": false,
+   "pass": [
+    3.88,
+    1.5
+   ],
+   "mapping": [
+    1.49,
+    2.42
+   ],
+   "joint": [
+    18.13,
+    4.81
+   ],
+   "joint_vs_o3_same_compile_time": [
+    16.34,
+    12.38
+   ],
+   "o3_tries": 192
+  },
+  "mqt_draper_qft_adder_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 22.62,
+   "joint_us": 18.61,
+   "develop": true,
+   "pass": [
+    6.09,
+    1.52
+   ],
+   "mapping": [
+    9.84,
+    5.27
+   ],
+   "joint": [
+    17.48,
+    5.38
+   ],
+   "joint_vs_o3_same_compile_time": [
+    5.43,
+    7.21
+   ],
+   "o3_tries": 195.7
+  },
+  "mqt_draper_qft_adder_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 61.22,
+   "joint_us": 45.35,
+   "develop": false,
+   "pass": [
+    6.46,
+    1.13
+   ],
+   "mapping": [
+    19.89,
+    2.39
+   ],
+   "joint": [
+    25.87,
+    2.24
+   ],
+   "joint_vs_o3_same_compile_time": [
+    1.31,
+    7.04
+   ],
+   "o3_tries": 258.7
+  },
+  "mqt_draper_qft_adder_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 3.59,
+   "joint_us": 3.5,
+   "develop": false,
+   "pass": [
+    1.18,
+    2.63
+   ],
+   "mapping": [
+    2.1,
+    3.45
+   ],
+   "joint": [
+    2.22,
+    3.63
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 15
+  },
+  "mqt_draper_qft_adder_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 8.57,
+   "joint_us": 7.56,
+   "develop": true,
+   "pass": [
+    4.88,
+    2.57
+   ],
+   "mapping": [
+    5.15,
+    5.14
+   ],
+   "joint": [
+    11.62,
+    4.18
+   ],
+   "joint_vs_o3_same_compile_time": [
+    2.83,
+    11.7
+   ],
+   "o3_tries": 59
+  },
+  "mqt_dynamic_qft_16": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 45.99,
+   "joint_us": 45.99,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 5
+  },
+  "mqt_dynamic_qft_32": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 92.58,
+   "joint_us": 92.58,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 4
+  },
+  "mqt_dynamic_qft_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 11.05,
+   "joint_us": 11.05,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 3
+  },
+  "mqt_dynamic_qft_64": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 185.77,
+   "joint_us": 185.77,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 4
+  },
+  "mqt_dynamic_qft_8": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 22.7,
+   "joint_us": 22.7,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 3.7
+  },
+  "mqt_ghz_128": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 20.67,
+   "joint_us": 15.2,
+   "develop": true,
+   "pass": [
+    11.15,
+    3.14
+   ],
+   "mapping": [
+    21.11,
+    6.63
+   ],
+   "joint": [
+    25.87,
+    7.5
+   ],
+   "joint_vs_o3_same_compile_time": [
+    15.72,
+    11.09
+   ],
+   "o3_tries": 3.3
+  },
+  "mqt_ghz_16": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 3.81,
+   "joint_us": 3.81,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 67.3
+  },
+  "mqt_ghz_32": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 5.41,
+   "joint_us": 5.41,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 57.3
+  },
+  "mqt_ghz_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.61,
+   "joint_us": 2.61,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 22.3
+  },
+  "mqt_ghz_64": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 8.62,
+   "joint_us": 8.62,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 78.7
+  },
+  "mqt_ghz_8": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 3.01,
+   "joint_us": 3.01,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.18,
+    0.46
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 46
+  },
+  "mqt_ghz_dynamic_128": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 36.89,
+   "joint_us": 5.62,
+   "develop": true,
+   "pass": [
+    29.77,
+    2.38
+   ],
+   "mapping": [
+    35.35,
+    17.26
+   ],
+   "joint": [
+    84.15,
+    3.4
+   ],
+   "joint_vs_o3_same_compile_time": [
+    76.53,
+    6.2
+   ],
+   "o3_tries": 5.3
+  },
+  "mqt_ghz_dynamic_16": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 6.34,
+   "joint_us": 5.56,
+   "develop": false,
+   "pass": [
+    12.37,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    12.37,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    12.37,
+    0.0
+   ],
+   "o3_tries": 56
+  },
+  "mqt_ghz_dynamic_32": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 7.46,
+   "joint_us": 5.56,
+   "develop": true,
+   "pass": [
+    25.04,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    25.52,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    25.52,
+    0.0
+   ],
+   "o3_tries": 36.7
+  },
+  "mqt_ghz_dynamic_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 5.56,
+   "joint_us": 5.52,
+   "develop": false,
+   "pass": [
+    0.58,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.58,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.58,
+    0.0
+   ],
+   "o3_tries": 34.3
+  },
+  "mqt_ghz_dynamic_64": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 9.65,
+   "joint_us": 5.62,
+   "develop": false,
+   "pass": [
+    41.71,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    41.71,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    41.71,
+    0.0
+   ],
+   "o3_tries": 20.3
+  },
+  "mqt_ghz_dynamic_8": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 5.83,
+   "joint_us": 5.56,
+   "develop": false,
+   "pass": [
+    4.67,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    4.67,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    4.67,
+    0.0
+   ],
+   "o3_tries": 51
+  },
+  "mqt_graphstate_128": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 7.88,
+   "joint_us": 5.29,
+   "develop": true,
+   "pass": [
+    3.82,
+    6.27
+   ],
+   "mapping": [
+    15.24,
+    10.43
+   ],
+   "joint": [
+    32.14,
+    8.01
+   ],
+   "joint_vs_o3_same_compile_time": [
+    12.37,
+    1.49
+   ],
+   "o3_tries": 6
+  },
+  "mqt_graphstate_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 3.44,
+   "joint_us": 2.76,
+   "develop": false,
+   "pass": [
+    7.74,
+    4.65
+   ],
+   "mapping": [
+    9.63,
+    8.1
+   ],
+   "joint": [
+    19.56,
+    5.34
+   ],
+   "joint_vs_o3_same_compile_time": [
+    13.91,
+    6.03
+   ],
+   "o3_tries": 8
+  },
+  "mqt_graphstate_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 4.49,
+   "joint_us": 3.15,
+   "develop": true,
+   "pass": [
+    6.7,
+    3.28
+   ],
+   "mapping": [
+    24.55,
+    7.14
+   ],
+   "joint": [
+    29.28,
+    6.53
+   ],
+   "joint_vs_o3_same_compile_time": [
+    13.8,
+    12.95
+   ],
+   "o3_tries": 12
+  },
+  "mqt_graphstate_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 2.95,
+   "joint_us": 2.68,
+   "develop": false,
+   "pass": [
+    0.16,
+    1.73
+   ],
+   "mapping": [
+    8.08,
+    0.68
+   ],
+   "joint": [
+    9.17,
+    0.67
+   ],
+   "joint_vs_o3_same_compile_time": [
+    1.18,
+    0.0
+   ],
+   "o3_tries": 26.7
+  },
+  "mqt_graphstate_64": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 5.74,
+   "joint_us": 4.01,
+   "develop": false,
+   "pass": [
+    10.72,
+    6.16
+   ],
+   "mapping": [
+    20.86,
+    9.15
+   ],
+   "joint": [
+    29.49,
+    8.23
+   ],
+   "joint_vs_o3_same_compile_time": [
+    24.47,
+    13.64
+   ],
+   "o3_tries": 2.7
+  },
+  "mqt_graphstate_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 3.22,
+   "joint_us": 2.8,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    7.27,
+    3.84
+   ],
+   "joint": [
+    12.94,
+    3.3
+   ],
+   "joint_vs_o3_same_compile_time": [
+    3.89,
+    1.68
+   ],
+   "o3_tries": 42.7
+  },
+  "mqt_grover_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 11.19,
+   "joint_us": 10.51,
+   "develop": true,
+   "pass": [
+    2.67,
+    0.39
+   ],
+   "mapping": [
+    5.51,
+    2.91
+   ],
+   "joint": [
+    5.99,
+    3.02
+   ],
+   "joint_vs_o3_same_compile_time": [
+    -0.05,
+    6.41
+   ],
+   "o3_tries": 105.7
+  },
+  "mqt_hrs_cumulative_multiplier_5": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 19.72,
+   "joint_us": 17.49,
+   "develop": false,
+   "pass": [
+    6.33,
+    0.43
+   ],
+   "mapping": [
+    1.65,
+    1.44
+   ],
+   "joint": [
+    11.3,
+    1.36
+   ],
+   "joint_vs_o3_same_compile_time": [
+    9.65,
+    0.58
+   ],
+   "o3_tries": 271
+  },
+  "mqt_hrs_cumulative_multiplier_9": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 71.32,
+   "joint_us": 61.16,
+   "develop": true,
+   "pass": [
+    7.73,
+    0.28
+   ],
+   "mapping": [
+    2.73,
+    0.8
+   ],
+   "joint": [
+    14.23,
+    1.11
+   ],
+   "joint_vs_o3_same_compile_time": [
+    11.55,
+    1.52
+   ],
+   "o3_tries": 300
+  },
+  "mqt_iqpe_16": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 47.51,
+   "joint_us": 45.66,
+   "develop": true,
+   "pass": [
+    3.89,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    3.89,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    3.89,
+    0.0
+   ],
+   "o3_tries": 6.7
+  },
+  "mqt_iqpe_32": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 98.32,
+   "joint_us": 94.36,
+   "develop": true,
+   "pass": [
+    4.03,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    4.03,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    4.03,
+    0.0
+   ],
+   "o3_tries": 7
+  },
+  "mqt_iqpe_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 8.93,
+   "joint_us": 8.87,
+   "develop": false,
+   "pass": [
+    0.72,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.72,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.72,
+    0.0
+   ],
+   "o3_tries": 6
+  },
+  "mqt_iqpe_64": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 199.96,
+   "joint_us": 191.77,
+   "develop": false,
+   "pass": [
+    4.09,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    4.09,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    4.09,
+    0.0
+   ],
+   "o3_tries": 6.3
+  },
+  "mqt_iqpe_8": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 22.1,
+   "joint_us": 21.31,
+   "develop": false,
+   "pass": [
+    3.58,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    3.58,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    3.58,
+    0.0
+   ],
+   "o3_tries": 8
+  },
+  "mqt_modular_adder_128": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 307.83,
+   "joint_us": 205.48,
+   "develop": false,
+   "pass": [
+    11.49,
+    0.84
+   ],
+   "mapping": [
+    9.97,
+    2.54
+   ],
+   "joint": [
+    33.23,
+    1.71
+   ],
+   "joint_vs_o3_same_compile_time": [
+    23.99,
+    2.85
+   ],
+   "o3_tries": 300
+  },
+  "mqt_modular_adder_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 28.88,
+   "joint_us": 19.81,
+   "develop": true,
+   "pass": [
+    11.05,
+    2.65
+   ],
+   "mapping": [
+    9.13,
+    3.49
+   ],
+   "joint": [
+    31.39,
+    2.22
+   ],
+   "joint_vs_o3_same_compile_time": [
+    19.2,
+    4.01
+   ],
+   "o3_tries": 300
+  },
+  "mqt_modular_adder_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 62.64,
+   "joint_us": 45.14,
+   "develop": false,
+   "pass": [
+    12.54,
+    1.38
+   ],
+   "mapping": [
+    5.64,
+    3.53
+   ],
+   "joint": [
+    27.74,
+    4.92
+   ],
+   "joint_vs_o3_same_compile_time": [
+    18.43,
+    5.84
+   ],
+   "o3_tries": 300
+  },
+  "mqt_modular_adder_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 4.47,
+   "joint_us": 3.61,
+   "develop": false,
+   "pass": [
+    10.47,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    19.23,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    19.23,
+    0.0
+   ],
+   "o3_tries": 56.3
+  },
+  "mqt_modular_adder_64": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 137.15,
+   "joint_us": 94.98,
+   "develop": true,
+   "pass": [
+    12.32,
+    1.3
+   ],
+   "mapping": [
+    6.1,
+    3.51
+   ],
+   "joint": [
+    30.6,
+    4.09
+   ],
+   "joint_vs_o3_same_compile_time": [
+    21.39,
+    9.3
+   ],
+   "o3_tries": 300
+  },
+  "mqt_modular_adder_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 9.79,
+   "joint_us": 7.8,
+   "develop": false,
+   "pass": [
+    8.76,
+    4.24
+   ],
+   "mapping": [
+    4.89,
+    3.98
+   ],
+   "joint": [
+    20.26,
+    2.7
+   ],
+   "joint_vs_o3_same_compile_time": [
+    15.25,
+    1.37
+   ],
+   "o3_tries": 240.3
+  },
+  "mqt_multiplier_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 124.07,
+   "joint_us": 104.12,
+   "develop": false,
+   "pass": [
+    8.59,
+    1.51
+   ],
+   "mapping": [
+    7.04,
+    2.66
+   ],
+   "joint": [
+    16.04,
+    1.82
+   ],
+   "joint_vs_o3_same_compile_time": [
+    5.84,
+    2.11
+   ],
+   "o3_tries": 286.7
+  },
+  "mqt_multiplier_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 4.9,
+   "joint_us": 4.9,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    -3.86,
+    8.3
+   ],
+   "o3_tries": 21.3
+  },
+  "mqt_multiplier_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 20.97,
+   "joint_us": 16.66,
+   "develop": true,
+   "pass": [
+    6.53,
+    0.96
+   ],
+   "mapping": [
+    10.01,
+    2.65
+   ],
+   "joint": [
+    20.51,
+    3.27
+   ],
+   "joint_vs_o3_same_compile_time": [
+    12.6,
+    1.86
+   ],
+   "o3_tries": 127
+  },
+  "mqt_qaoa_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 26.79,
+   "joint_us": 21.0,
+   "develop": true,
+   "pass": [
+    7.89,
+    2.16
+   ],
+   "mapping": [
+    13.25,
+    7.12
+   ],
+   "joint": [
+    21.41,
+    5.81
+   ],
+   "joint_vs_o3_same_compile_time": [
+    5.22,
+    8.5
+   ],
+   "o3_tries": 300
+  },
+  "mqt_qaoa_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 77.6,
+   "joint_us": 61.47,
+   "develop": false,
+   "pass": [
+    7.14,
+    1.14
+   ],
+   "mapping": [
+    12.58,
+    4.56
+   ],
+   "joint": [
+    20.66,
+    4.21
+   ],
+   "joint_vs_o3_same_compile_time": [
+    5.45,
+    3.54
+   ],
+   "o3_tries": 300
+  },
+  "mqt_qaoa_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 3.27,
+   "joint_us": 3.27,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 4
+  },
+  "mqt_qaoa_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 10.09,
+   "joint_us": 8.42,
+   "develop": true,
+   "pass": [
+    4.74,
+    1.52
+   ],
+   "mapping": [
+    7.59,
+    1.24
+   ],
+   "joint": [
+    16.5,
+    2.63
+   ],
+   "joint_vs_o3_same_compile_time": [
+    8.86,
+    10.09
+   ],
+   "o3_tries": 153.7
+  },
+  "mqt_qft_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 21.35,
+   "joint_us": 13.62,
+   "develop": true,
+   "pass": [
+    10.03,
+    4.09
+   ],
+   "mapping": [
+    28.61,
+    13.08
+   ],
+   "joint": [
+    35.22,
+    11.3
+   ],
+   "joint_vs_o3_same_compile_time": [
+    12.77,
+    15.79
+   ],
+   "o3_tries": 278.7
+  },
+  "mqt_qft_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 49.37,
+   "joint_us": 33.47,
+   "develop": false,
+   "pass": [
+    3.79,
+    2.8
+   ],
+   "mapping": [
+    31.1,
+    11.28
+   ],
+   "joint": [
+    30.77,
+    10.65
+   ],
+   "joint_vs_o3_same_compile_time": [
+    -3.31,
+    6.57
+   ],
+   "o3_tries": 236
+  },
+  "mqt_qft_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 4.23,
+   "joint_us": 3.98,
+   "develop": false,
+   "pass": [
+    0.47,
+    0.76
+   ],
+   "mapping": [
+    3.07,
+    5.0
+   ],
+   "joint": [
+    5.65,
+    6.14
+   ],
+   "joint_vs_o3_same_compile_time": [
+    1.49,
+    0.0
+   ],
+   "o3_tries": 24
+  },
+  "mqt_qft_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 8.74,
+   "joint_us": 7.03,
+   "develop": true,
+   "pass": [
+    5.86,
+    1.17
+   ],
+   "mapping": [
+    11.4,
+    8.32
+   ],
+   "joint": [
+    19.2,
+    6.39
+   ],
+   "joint_vs_o3_same_compile_time": [
+    12.34,
+    3.44
+   ],
+   "o3_tries": 86
+  },
+  "mqt_qftentangled_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 22.63,
+   "joint_us": 14.58,
+   "develop": true,
+   "pass": [
+    0.45,
+    0.93
+   ],
+   "mapping": [
+    35.04,
+    7.53
+   ],
+   "joint": [
+    35.07,
+    7.54
+   ],
+   "joint_vs_o3_same_compile_time": [
+    13.87,
+    12.23
+   ],
+   "o3_tries": 113
+  },
+  "mqt_qftentangled_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 41.68,
+   "joint_us": 33.87,
+   "develop": false,
+   "pass": [
+    0.5,
+    0.94
+   ],
+   "mapping": [
+    16.65,
+    13.01
+   ],
+   "joint": [
+    16.96,
+    13.14
+   ],
+   "joint_vs_o3_same_compile_time": [
+    -5.32,
+    9.73
+   ],
+   "o3_tries": 180.7
+  },
+  "mqt_qftentangled_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 4.82,
+   "joint_us": 4.6,
+   "develop": false,
+   "pass": [
+    0.66,
+    0.02
+   ],
+   "mapping": [
+    3.11,
+    2.53
+   ],
+   "joint": [
+    4.52,
+    2.49
+   ],
+   "joint_vs_o3_same_compile_time": [
+    -5.22,
+    0.0
+   ],
+   "o3_tries": 20.3
+  },
+  "mqt_qftentangled_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 10.76,
+   "joint_us": 7.28,
+   "develop": true,
+   "pass": [
+    0.65,
+    0.62
+   ],
+   "mapping": [
+    31.71,
+    6.76
+   ],
+   "joint": [
+    32.09,
+    5.96
+   ],
+   "joint_vs_o3_same_compile_time": [
+    25.0,
+    8.6
+   ],
+   "o3_tries": 62.3
+  },
+  "mqt_qnn_128": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 15.14,
+   "joint_us": 14.62,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    3.44,
+    3.63
+   ],
+   "joint_vs_o3_same_compile_time": [
+    1.97,
+    4.24
+   ],
+   "o3_tries": 274.3
+  },
+  "mqt_qnn_16": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 3.88,
+   "joint_us": 3.88,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 109.3
+  },
+  "mqt_qnn_32": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 5.48,
+   "joint_us": 5.48,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 60.3
+  },
+  "mqt_qnn_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.68,
+   "joint_us": 2.68,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 5.3
+  },
+  "mqt_qnn_64": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 8.69,
+   "joint_us": 8.69,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 108
+  },
+  "mqt_qnn_8": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 3.08,
+   "joint_us": 3.08,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 59.3
+  },
+  "mqt_qpeexact_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 25.6,
+   "joint_us": 17.59,
+   "develop": true,
+   "pass": [
+    5.08,
+    2.04
+   ],
+   "mapping": [
+    27.4,
+    6.91
+   ],
+   "joint": [
+    30.58,
+    8.81
+   ],
+   "joint_vs_o3_same_compile_time": [
+    9.51,
+    7.25
+   ],
+   "o3_tries": 132.3
+  },
+  "mqt_qpeexact_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 51.93,
+   "joint_us": 39.26,
+   "develop": false,
+   "pass": [
+    5.79,
+    1.15
+   ],
+   "mapping": [
+    15.04,
+    7.88
+   ],
+   "joint": [
+    24.05,
+    5.55
+   ],
+   "joint_vs_o3_same_compile_time": [
+    6.2,
+    13.71
+   ],
+   "o3_tries": 231
+  },
+  "mqt_qpeexact_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 3.22,
+   "joint_us": 3.11,
+   "develop": false,
+   "pass": [
+    1.34,
+    2.53
+   ],
+   "mapping": [
+    3.31,
+    4.05
+   ],
+   "joint": [
+    3.31,
+    4.05
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 20.3
+  },
+  "mqt_qpeexact_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 9.96,
+   "joint_us": 8.24,
+   "develop": true,
+   "pass": [
+    4.41,
+    1.55
+   ],
+   "mapping": [
+    11.7,
+    7.08
+   ],
+   "joint": [
+    16.99,
+    6.57
+   ],
+   "joint_vs_o3_same_compile_time": [
+    8.68,
+    14.17
+   ],
+   "o3_tries": 90.7
+  },
+  "mqt_qpeinexact_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 25.75,
+   "joint_us": 17.55,
+   "develop": true,
+   "pass": [
+    5.01,
+    2.03
+   ],
+   "mapping": [
+    27.23,
+    6.88
+   ],
+   "joint": [
+    31.29,
+    7.15
+   ],
+   "joint_vs_o3_same_compile_time": [
+    10.29,
+    14.49
+   ],
+   "o3_tries": 110.3
+  },
+  "mqt_qpeinexact_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 52.05,
+   "joint_us": 39.6,
+   "develop": false,
+   "pass": [
+    5.72,
+    1.14
+   ],
+   "mapping": [
+    14.92,
+    7.96
+   ],
+   "joint": [
+    23.56,
+    5.48
+   ],
+   "joint_vs_o3_same_compile_time": [
+    5.94,
+    11.97
+   ],
+   "o3_tries": 229.3
+  },
+  "mqt_qpeinexact_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 4.06,
+   "joint_us": 3.84,
+   "develop": false,
+   "pass": [
+    0.52,
+    0.42
+   ],
+   "mapping": [
+    3.74,
+    3.04
+   ],
+   "joint": [
+    5.32,
+    2.99
+   ],
+   "joint_vs_o3_same_compile_time": [
+    1.64,
+    0.0
+   ],
+   "o3_tries": 30
+  },
+  "mqt_qpeinexact_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 10.07,
+   "joint_us": 8.37,
+   "develop": true,
+   "pass": [
+    4.3,
+    1.38
+   ],
+   "mapping": [
+    11.52,
+    6.95
+   ],
+   "joint": [
+    16.64,
+    6.29
+   ],
+   "joint_vs_o3_same_compile_time": [
+    8.28,
+    15.35
+   ],
+   "o3_tries": 91.7
+  },
+  "mqt_qwalk_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 21.57,
+   "joint_us": 20.85,
+   "develop": true,
+   "pass": [
+    3.28,
+    1.22
+   ],
+   "mapping": [
+    1.02,
+    0.6
+   ],
+   "joint": [
+    3.34,
+    0.63
+   ],
+   "joint_vs_o3_same_compile_time": [
+    2.15,
+    0.84
+   ],
+   "o3_tries": 125
+  },
+  "mqt_randomcircuit_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 114.02,
+   "joint_us": 98.16,
+   "develop": false,
+   "pass": [
+    5.83,
+    1.26
+   ],
+   "mapping": [
+    7.32,
+    4.04
+   ],
+   "joint": [
+    13.8,
+    4.18
+   ],
+   "joint_vs_o3_same_compile_time": [
+    3.37,
+    5.36
+   ],
+   "o3_tries": 300
+  },
+  "mqt_randomcircuit_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 11.16,
+   "joint_us": 10.31,
+   "develop": false,
+   "pass": [
+    4.13,
+    2.48
+   ],
+   "mapping": [
+    2.53,
+    1.66
+   ],
+   "joint": [
+    7.58,
+    1.24
+   ],
+   "joint_vs_o3_same_compile_time": [
+    4.14,
+    3.14
+   ],
+   "o3_tries": 114.7
+  },
+  "mqt_randomcircuit_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 36.93,
+   "joint_us": 29.89,
+   "develop": true,
+   "pass": [
+    5.63,
+    1.38
+   ],
+   "mapping": [
+    14.38,
+    3.42
+   ],
+   "joint": [
+    19.0,
+    2.87
+   ],
+   "joint_vs_o3_same_compile_time": [
+    2.79,
+    7.21
+   ],
+   "o3_tries": 300
+  },
+  "mqt_rg_qft_multiplier_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 101.05,
+   "joint_us": 83.53,
+   "develop": true,
+   "pass": [
+    8.21,
+    1.04
+   ],
+   "mapping": [
+    6.21,
+    2.4
+   ],
+   "joint": [
+    17.23,
+    4.06
+   ],
+   "joint_vs_o3_same_compile_time": [
+    8.85,
+    6.59
+   ],
+   "o3_tries": 300
+  },
+  "mqt_rg_qft_multiplier_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 4.67,
+   "joint_us": 4.6,
+   "develop": false,
+   "pass": [
+    1.37,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    1.37,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    -0.39,
+    5.99
+   ],
+   "o3_tries": 26
+  },
+  "mqt_rg_qft_multiplier_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 18.05,
+   "joint_us": 13.74,
+   "develop": true,
+   "pass": [
+    4.75,
+    1.5
+   ],
+   "mapping": [
+    9.49,
+    4.18
+   ],
+   "joint": [
+    23.75,
+    4.26
+   ],
+   "joint_vs_o3_same_compile_time": [
+    13.07,
+    1.69
+   ],
+   "o3_tries": 165.3
+  },
+  "mqt_vbe_ripple_carry_adder_10": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 10.3,
+   "joint_us": 9.15,
+   "develop": false,
+   "pass": [
+    6.38,
+    2.74
+   ],
+   "mapping": [
+    6.6,
+    6.87
+   ],
+   "joint": [
+    10.82,
+    6.59
+   ],
+   "joint_vs_o3_same_compile_time": [
+    3.49,
+    4.65
+   ],
+   "o3_tries": 128.3
+  },
+  "mqt_vbe_ripple_carry_adder_130": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 180.58,
+   "joint_us": 152.27,
+   "develop": false,
+   "pass": [
+    6.9,
+    0.71
+   ],
+   "mapping": [
+    9.24,
+    4.99
+   ],
+   "joint": [
+    15.52,
+    4.8
+   ],
+   "joint_vs_o3_same_compile_time": [
+    5.74,
+    2.55
+   ],
+   "o3_tries": 213.7
+  },
+  "mqt_vbe_ripple_carry_adder_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 17.88,
+   "joint_us": 15.12,
+   "develop": true,
+   "pass": [
+    6.02,
+    1.3
+   ],
+   "mapping": [
+    8.27,
+    4.87
+   ],
+   "joint": [
+    15.23,
+    4.58
+   ],
+   "joint_vs_o3_same_compile_time": [
+    5.32,
+    6.74
+   ],
+   "o3_tries": 250
+  },
+  "mqt_vbe_ripple_carry_adder_34": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 41.38,
+   "joint_us": 34.59,
+   "develop": false,
+   "pass": [
+    7.24,
+    0.79
+   ],
+   "mapping": [
+    8.96,
+    5.18
+   ],
+   "joint": [
+    16.33,
+    3.26
+   ],
+   "joint_vs_o3_same_compile_time": [
+    6.05,
+    7.32
+   ],
+   "o3_tries": 158.7
+  },
+  "mqt_vbe_ripple_carry_adder_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 3.96,
+   "joint_us": 3.84,
+   "develop": false,
+   "pass": [
+    1.07,
+    0.39
+   ],
+   "mapping": [
+    2.13,
+    3.46
+   ],
+   "joint": [
+    2.94,
+    3.43
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.83,
+    0.0
+   ],
+   "o3_tries": 25
+  },
+  "mqt_vbe_ripple_carry_adder_64": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 78.63,
+   "joint_us": 65.77,
+   "develop": true,
+   "pass": [
+    6.42,
+    0.65
+   ],
+   "mapping": [
+    9.63,
+    2.34
+   ],
+   "joint": [
+    16.31,
+    2.79
+   ],
+   "joint_vs_o3_same_compile_time": [
+    5.02,
+    4.93
+   ],
+   "o3_tries": 125.3
+  },
+  "mqt_vqe_real_amp_16": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 4.34,
+   "joint_us": 4.34,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 300
+  },
+  "mqt_vqe_real_amp_32": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 5.94,
+   "joint_us": 5.94,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 123
+  },
+  "mqt_vqe_real_amp_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 3.14,
+   "joint_us": 3.14,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 6.7
+  },
+  "mqt_vqe_real_amp_64": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 9.27,
+   "joint_us": 9.27,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 264.7
+  },
+  "mqt_vqe_real_amp_8": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 3.54,
+   "joint_us": 3.54,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 15.3
+  },
+  "mqt_vqe_su2_16": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 4.34,
+   "joint_us": 4.34,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 118.7
+  },
+  "mqt_vqe_su2_32": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 5.94,
+   "joint_us": 5.94,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 93
+  },
+  "mqt_vqe_su2_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 3.14,
+   "joint_us": 3.14,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 5
+  },
+  "mqt_vqe_su2_64": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 9.27,
+   "joint_us": 9.27,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 286.3
+  },
+  "mqt_vqe_su2_8": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 3.54,
+   "joint_us": 3.54,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 8.7
+  },
+  "mqt_vqe_two_local_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 30.83,
+   "joint_us": 4.34,
+   "develop": true,
+   "pass": [
+    19.21,
+    2.46
+   ],
+   "mapping": [
+    26.61,
+    14.19
+   ],
+   "joint": [
+    85.59,
+    2.75
+   ],
+   "joint_vs_o3_same_compile_time": [
+    79.45,
+    0.0
+   ],
+   "o3_tries": 300
+  },
+  "mqt_vqe_two_local_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 58.35,
+   "joint_us": 5.94,
+   "develop": false,
+   "pass": [
+    20.3,
+    4.84
+   ],
+   "mapping": [
+    23.93,
+    17.79
+   ],
+   "joint": [
+    89.39,
+    2.64
+   ],
+   "joint_vs_o3_same_compile_time": [
+    85.75,
+    0.13
+   ],
+   "o3_tries": 300
+  },
+  "mqt_vqe_two_local_4": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 6.09,
+   "joint_us": 3.14,
+   "develop": false,
+   "pass": [
+    9.54,
+    4.5
+   ],
+   "mapping": [
+    4.02,
+    2.85
+   ],
+   "joint": [
+    48.37,
+    1.74
+   ],
+   "joint_vs_o3_same_compile_time": [
+    45.67,
+    0.0
+   ],
+   "o3_tries": 74
+  },
+  "mqt_vqe_two_local_8": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 15.24,
+   "joint_us": 3.54,
+   "develop": true,
+   "pass": [
+    20.0,
+    3.71
+   ],
+   "mapping": [
+    18.6,
+    3.7
+   ],
+   "joint": [
+    76.72,
+    1.18
+   ],
+   "joint_vs_o3_same_compile_time": [
+    70.0,
+    1.47
+   ],
+   "o3_tries": 194.7
+  },
+  "mqt_wstate_128": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 25.87,
+   "joint_us": 20.26,
+   "develop": false,
+   "pass": [
+    3.94,
+    2.84
+   ],
+   "mapping": [
+    17.51,
+    12.15
+   ],
+   "joint": [
+    20.21,
+    11.38
+   ],
+   "joint_vs_o3_same_compile_time": [
+    8.82,
+    4.4
+   ],
+   "o3_tries": 6.3
+  },
+  "mqt_wstate_16": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 4.46,
+   "joint_us": 4.46,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 36.3
+  },
+  "mqt_wstate_32": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 6.57,
+   "joint_us": 6.57,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 18.3
+  },
+  "mqt_wstate_4": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.88,
+   "joint_us": 2.88,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 16
+  },
+  "mqt_wstate_64": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 10.81,
+   "joint_us": 10.81,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 24.7
+  },
+  "mqt_wstate_8": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 3.4,
+   "joint_us": 3.4,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 21
+  },
+  "qasmbench_adder_118": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 89.3,
+   "joint_us": 65.47,
+   "develop": false,
+   "pass": [
+    7.63,
+    0.77
+   ],
+   "mapping": [
+    9.28,
+    6.94
+   ],
+   "joint": [
+    26.39,
+    5.65
+   ],
+   "joint_vs_o3_same_compile_time": [
+    15.26,
+    11.01
+   ],
+   "o3_tries": 234
+  },
+  "qasmbench_adder_28": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 20.1,
+   "joint_us": 15.44,
+   "develop": false,
+   "pass": [
+    8.84,
+    0.96
+   ],
+   "mapping": [
+    8.71,
+    3.77
+   ],
+   "joint": [
+    23.11,
+    3.68
+   ],
+   "joint_vs_o3_same_compile_time": [
+    15.02,
+    5.08
+   ],
+   "o3_tries": 176
+  },
+  "qasmbench_adder_64": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 48.85,
+   "joint_us": 33.99,
+   "develop": true,
+   "pass": [
+    8.83,
+    0.87
+   ],
+   "mapping": [
+    14.86,
+    6.02
+   ],
+   "joint": [
+    30.29,
+    3.33
+   ],
+   "joint_vs_o3_same_compile_time": [
+    14.84,
+    4.75
+   ],
+   "o3_tries": 170
+  },
+  "qasmbench_bigadder_18": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 19.68,
+   "joint_us": 13.94,
+   "develop": true,
+   "pass": [
+    5.59,
+    2.92
+   ],
+   "mapping": [
+    8.97,
+    6.65
+   ],
+   "joint": [
+    28.93,
+    5.96
+   ],
+   "joint_vs_o3_same_compile_time": [
+    19.52,
+    4.46
+   ],
+   "o3_tries": 267.7
+  },
+  "qasmbench_bv_14": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 5.2,
+   "joint_us": 3.7,
+   "develop": false,
+   "pass": [
+    21.79,
+    0.4
+   ],
+   "mapping": [
+    1.59,
+    1.83
+   ],
+   "joint": [
+    28.79,
+    2.09
+   ],
+   "joint_vs_o3_same_compile_time": [
+    28.09,
+    0.0
+   ],
+   "o3_tries": 88
+  },
+  "qasmbench_bv_140": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 39.92,
+   "joint_us": 10.96,
+   "develop": true,
+   "pass": [
+    17.94,
+    3.38
+   ],
+   "mapping": [
+    8.85,
+    3.32
+   ],
+   "joint": [
+    72.54,
+    1.24
+   ],
+   "joint_vs_o3_same_compile_time": [
+    69.03,
+    2.82
+   ],
+   "o3_tries": 46.3
+  },
+  "qasmbench_bv_19": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 6.35,
+   "joint_us": 4.46,
+   "develop": false,
+   "pass": [
+    25.32,
+    1.7
+   ],
+   "mapping": [
+    5.32,
+    2.03
+   ],
+   "joint": [
+    29.8,
+    1.76
+   ],
+   "joint_vs_o3_same_compile_time": [
+    25.65,
+    11.57
+   ],
+   "o3_tries": 144.7
+  },
+  "qasmbench_bv_30": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 8.45,
+   "joint_us": 4.22,
+   "develop": true,
+   "pass": [
+    17.56,
+    7.49
+   ],
+   "mapping": [
+    9.29,
+    9.21
+   ],
+   "joint": [
+    49.84,
+    5.1
+   ],
+   "joint_vs_o3_same_compile_time": [
+    45.18,
+    5.67
+   ],
+   "o3_tries": 150.3
+  },
+  "qasmbench_bv_70": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 17.64,
+   "joint_us": 7.0,
+   "develop": false,
+   "pass": [
+    21.54,
+    1.89
+   ],
+   "mapping": [
+    3.86,
+    2.39
+   ],
+   "joint": [
+    60.32,
+    1.84
+   ],
+   "joint_vs_o3_same_compile_time": [
+    57.31,
+    1.09
+   ],
+   "o3_tries": 132
+  },
+  "qasmbench_cat_130": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 22.94,
+   "joint_us": 12.61,
+   "develop": true,
+   "pass": [
+    14.78,
+    1.93
+   ],
+   "mapping": [
+    17.67,
+    3.47
+   ],
+   "joint": [
+    44.88,
+    4.71
+   ],
+   "joint_vs_o3_same_compile_time": [
+    37.02,
+    14.91
+   ],
+   "o3_tries": 6.7
+  },
+  "qasmbench_cat_35": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 5.71,
+   "joint_us": 5.71,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 49.7
+  },
+  "qasmbench_cat_65": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 8.72,
+   "joint_us": 8.56,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    1.84,
+    2.48
+   ],
+   "joint_vs_o3_same_compile_time": [
+    3.16,
+    6.98
+   ],
+   "o3_tries": 84
+  },
+  "qasmbench_cat_state_22": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 4.41,
+   "joint_us": 4.41,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 97.7
+  },
+  "qasmbench_cc_12": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 8.44,
+   "joint_us": 6.63,
+   "develop": false,
+   "pass": [
+    9.2,
+    0.87
+   ],
+   "mapping": [
+    1.59,
+    2.59
+   ],
+   "joint": [
+    21.35,
+    1.97
+   ],
+   "joint_vs_o3_same_compile_time": [
+    19.81,
+    0.0
+   ],
+   "o3_tries": 38.7
+  },
+  "qasmbench_cc_151": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 70.15,
+   "joint_us": 24.9,
+   "develop": true,
+   "pass": [
+    16.34,
+    2.18
+   ],
+   "mapping": [
+    21.73,
+    10.51
+   ],
+   "joint": [
+    63.81,
+    7.8
+   ],
+   "joint_vs_o3_same_compile_time": [
+    56.62,
+    7.45
+   ],
+   "o3_tries": 44.3
+  },
+  "qasmbench_cc_32": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 17.83,
+   "joint_us": 8.61,
+   "develop": false,
+   "pass": [
+    10.88,
+    0.33
+   ],
+   "mapping": [
+    5.56,
+    4.88
+   ],
+   "joint": [
+    51.69,
+    2.41
+   ],
+   "joint_vs_o3_same_compile_time": [
+    48.38,
+    2.55
+   ],
+   "o3_tries": 26.7
+  },
+  "qasmbench_cc_64": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 22.24,
+   "joint_us": 12.3,
+   "develop": true,
+   "pass": [
+    18.21,
+    0.62
+   ],
+   "mapping": [
+    4.68,
+    3.6
+   ],
+   "joint": [
+    44.59,
+    4.09
+   ],
+   "joint_vs_o3_same_compile_time": [
+    41.9,
+    9.93
+   ],
+   "o3_tries": 11.3
+  },
+  "qasmbench_dnn_16": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 6.6,
+   "joint_us": 5.82,
+   "develop": false,
+   "pass": [
+    0.73,
+    1.5
+   ],
+   "mapping": [
+    10.56,
+    5.86
+   ],
+   "joint": [
+    11.49,
+    6.35
+   ],
+   "joint_vs_o3_same_compile_time": [
+    3.21,
+    10.21
+   ],
+   "o3_tries": 16.3
+  },
+  "qasmbench_dnn_33": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 22.04,
+   "joint_us": 15.54,
+   "develop": true,
+   "pass": [
+    17.71,
+    3.18
+   ],
+   "mapping": [
+    12.17,
+    6.61
+   ],
+   "joint": [
+    29.34,
+    4.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    18.84,
+    16.07
+   ],
+   "o3_tries": 225
+  },
+  "qasmbench_dnn_51": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 37.32,
+   "joint_us": 24.57,
+   "develop": false,
+   "pass": [
+    15.27,
+    1.83
+   ],
+   "mapping": [
+    17.18,
+    5.52
+   ],
+   "joint": [
+    33.92,
+    5.97
+   ],
+   "joint_vs_o3_same_compile_time": [
+    18.75,
+    7.82
+   ],
+   "o3_tries": 191
+  },
+  "qasmbench_gcm_13": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 86.81,
+   "joint_us": 82.13,
+   "develop": false,
+   "pass": [
+    2.2,
+    0.46
+   ],
+   "mapping": [
+    1.46,
+    0.88
+   ],
+   "joint": [
+    5.38,
+    0.68
+   ],
+   "joint_vs_o3_same_compile_time": [
+    2.78,
+    1.29
+   ],
+   "o3_tries": 173
+  },
+  "qasmbench_ghz_127": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 14.98,
+   "joint_us": 13.3,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    11.18,
+    4.04
+   ],
+   "joint_vs_o3_same_compile_time": [
+    8.29,
+    4.55
+   ],
+   "o3_tries": 246
+  },
+  "qasmbench_ghz_40": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 6.22,
+   "joint_us": 6.22,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 33
+  },
+  "qasmbench_ghz_78": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 10.06,
+   "joint_us": 9.88,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    1.8,
+    4.61
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 99.3
+  },
+  "qasmbench_ghz_state_23": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 4.51,
+   "joint_us": 4.51,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 93
+  },
+  "qasmbench_ising_26": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.81,
+   "joint_us": 2.81,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 3
+  },
+  "qasmbench_ising_34": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.81,
+   "joint_us": 2.81,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 3
+  },
+  "qasmbench_ising_42": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.83,
+   "joint_us": 2.83,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 3
+  },
+  "qasmbench_ising_66": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.83,
+   "joint_us": 2.83,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 3
+  },
+  "qasmbench_ising_98": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 2.89,
+   "joint_us": 2.89,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 3
+  },
+  "qasmbench_knn_129": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 96.4,
+   "joint_us": 73.42,
+   "develop": false,
+   "pass": [
+    16.81,
+    0.65
+   ],
+   "mapping": [
+    5.44,
+    2.59
+   ],
+   "joint": [
+    23.81,
+    1.79
+   ],
+   "joint_vs_o3_same_compile_time": [
+    17.44,
+    2.17
+   ],
+   "o3_tries": 300
+  },
+  "qasmbench_knn_25": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 14.03,
+   "joint_us": 11.3,
+   "develop": false,
+   "pass": [
+    11.54,
+    3.76
+   ],
+   "mapping": [
+    14.28,
+    5.58
+   ],
+   "joint": [
+    19.14,
+    5.25
+   ],
+   "joint_vs_o3_same_compile_time": [
+    5.7,
+    0.0
+   ],
+   "o3_tries": 103
+  },
+  "qasmbench_knn_31": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 21.68,
+   "joint_us": 14.34,
+   "develop": false,
+   "pass": [
+    19.29,
+    6.02
+   ],
+   "mapping": [
+    17.05,
+    6.28
+   ],
+   "joint": [
+    33.67,
+    4.45
+   ],
+   "joint_vs_o3_same_compile_time": [
+    10.71,
+    13.67
+   ],
+   "o3_tries": 299
+  },
+  "qasmbench_knn_41": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 30.16,
+   "joint_us": 20.99,
+   "develop": true,
+   "pass": [
+    18.02,
+    3.21
+   ],
+   "mapping": [
+    11.75,
+    6.05
+   ],
+   "joint": [
+    30.3,
+    4.55
+   ],
+   "joint_vs_o3_same_compile_time": [
+    17.01,
+    9.16
+   ],
+   "o3_tries": 291.3
+  },
+  "qasmbench_knn_67": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 52.1,
+   "joint_us": 36.92,
+   "develop": true,
+   "pass": [
+    16.78,
+    3.43
+   ],
+   "mapping": [
+    11.27,
+    6.39
+   ],
+   "joint": [
+    28.82,
+    6.56
+   ],
+   "joint_vs_o3_same_compile_time": [
+    16.78,
+    6.11
+   ],
+   "o3_tries": 300
+  },
+  "qasmbench_multiplier_15": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 28.89,
+   "joint_us": 23.95,
+   "develop": true,
+   "pass": [
+    6.46,
+    0.85
+   ],
+   "mapping": [
+    3.53,
+    2.78
+   ],
+   "joint": [
+    17.06,
+    2.06
+   ],
+   "joint_vs_o3_same_compile_time": [
+    11.58,
+    1.45
+   ],
+   "o3_tries": 300
+  },
+  "qasmbench_multiply_13": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 6.84,
+   "joint_us": 6.12,
+   "develop": true,
+   "pass": [
+    5.96,
+    4.09
+   ],
+   "mapping": [
+    4.32,
+    3.96
+   ],
+   "joint": [
+    10.38,
+    5.27
+   ],
+   "joint_vs_o3_same_compile_time": [
+    1.19,
+    5.19
+   ],
+   "o3_tries": 209.3
+  },
+  "qasmbench_qec9xz_17": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 6.15,
+   "joint_us": 3.68,
+   "develop": true,
+   "pass": [
+    11.87,
+    2.78
+   ],
+   "mapping": [
+    8.29,
+    11.44
+   ],
+   "joint": [
+    39.41,
+    8.55
+   ],
+   "joint_vs_o3_same_compile_time": [
+    26.18,
+    6.55
+   ],
+   "o3_tries": 253.3
+  },
+  "qasmbench_qf21_15": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 23.13,
+   "joint_us": 18.88,
+   "develop": true,
+   "pass": [
+    5.07,
+    1.82
+   ],
+   "mapping": [
+    8.7,
+    7.13
+   ],
+   "joint": [
+    18.04,
+    7.13
+   ],
+   "joint_vs_o3_same_compile_time": [
+    10.42,
+    8.92
+   ],
+   "o3_tries": 150.7
+  },
+  "qasmbench_qft_18": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 25.02,
+   "joint_us": 15.46,
+   "develop": true,
+   "pass": [
+    2.75,
+    1.3
+   ],
+   "mapping": [
+    35.76,
+    3.39
+   ],
+   "joint": [
+    38.1,
+    3.69
+   ],
+   "joint_vs_o3_same_compile_time": [
+    8.37,
+    8.38
+   ],
+   "o3_tries": 145
+  },
+  "qasmbench_qft_29": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 37.62,
+   "joint_us": 25.88,
+   "develop": false,
+   "pass": [
+    7.23,
+    2.58
+   ],
+   "mapping": [
+    23.52,
+    8.05
+   ],
+   "joint": [
+    30.49,
+    7.51
+   ],
+   "joint_vs_o3_same_compile_time": [
+    4.44,
+    13.28
+   ],
+   "o3_tries": 248.7
+  },
+  "qasmbench_qram_20": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 21.74,
+   "joint_us": 17.52,
+   "develop": true,
+   "pass": [
+    8.82,
+    0.95
+   ],
+   "mapping": [
+    7.76,
+    7.33
+   ],
+   "joint": [
+    19.25,
+    5.4
+   ],
+   "joint_vs_o3_same_compile_time": [
+    7.84,
+    9.84
+   ],
+   "o3_tries": 300
+  },
+  "qasmbench_qugan_39": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 27.49,
+   "joint_us": 19.02,
+   "develop": false,
+   "pass": [
+    15.05,
+    2.19
+   ],
+   "mapping": [
+    17.03,
+    4.7
+   ],
+   "joint": [
+    30.54,
+    6.31
+   ],
+   "joint_vs_o3_same_compile_time": [
+    14.02,
+    14.21
+   ],
+   "o3_tries": 172
+  },
+  "qasmbench_qugan_71": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 49.09,
+   "joint_us": 37.3,
+   "develop": false,
+   "pass": [
+    11.75,
+    2.0
+   ],
+   "mapping": [
+    8.63,
+    4.08
+   ],
+   "joint": [
+    23.93,
+    3.71
+   ],
+   "joint_vs_o3_same_compile_time": [
+    15.6,
+    9.54
+   ],
+   "o3_tries": 246.7
+  },
+  "qasmbench_sat_11": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 41.15,
+   "joint_us": 37.42,
+   "develop": true,
+   "pass": [
+    5.92,
+    0.43
+   ],
+   "mapping": [
+    2.09,
+    1.77
+   ],
+   "joint": [
+    9.05,
+    2.19
+   ],
+   "joint_vs_o3_same_compile_time": [
+    4.72,
+    0.58
+   ],
+   "o3_tries": 300
+  },
+  "qasmbench_seca_11": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 11.24,
+   "joint_us": 10.18,
+   "develop": true,
+   "pass": [
+    4.87,
+    0.83
+   ],
+   "mapping": [
+    5.97,
+    5.74
+   ],
+   "joint": [
+    9.31,
+    3.84
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.66,
+    5.52
+   ],
+   "o3_tries": 166.3
+  },
+  "qasmbench_square_root_18": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 312.32,
+   "joint_us": 175.73,
+   "develop": false,
+   "pass": [
+    32.2,
+    4.22
+   ],
+   "mapping": [
+    3.68,
+    1.27
+   ],
+   "joint": [
+    43.74,
+    1.8
+   ],
+   "joint_vs_o3_same_compile_time": [
+    38.84,
+    3.54
+   ],
+   "o3_tries": 300
+  },
+  "qasmbench_swap_test_115": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 87.21,
+   "joint_us": 63.47,
+   "develop": false,
+   "pass": [
+    16.87,
+    1.72
+   ],
+   "mapping": [
+    10.59,
+    4.02
+   ],
+   "joint": [
+    27.14,
+    4.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    19.14,
+    5.0
+   ],
+   "o3_tries": 300
+  },
+  "qasmbench_swap_test_25": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 14.04,
+   "joint_us": 11.4,
+   "develop": false,
+   "pass": [
+    13.13,
+    3.77
+   ],
+   "mapping": [
+    14.34,
+    5.62
+   ],
+   "joint": [
+    18.49,
+    5.89
+   ],
+   "joint_vs_o3_same_compile_time": [
+    4.15,
+    0.0
+   ],
+   "o3_tries": 167
+  },
+  "qasmbench_swap_test_41": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 30.18,
+   "joint_us": 20.91,
+   "develop": true,
+   "pass": [
+    18.91,
+    3.14
+   ],
+   "mapping": [
+    11.76,
+    6.05
+   ],
+   "joint": [
+    30.58,
+    5.09
+   ],
+   "joint_vs_o3_same_compile_time": [
+    17.61,
+    12.81
+   ],
+   "o3_tries": 283.7
+  },
+  "qasmbench_swap_test_83": {
+   "seeds": 6,
+   "needs_swaps": true,
+   "o3_us": 59.71,
+   "joint_us": 43.27,
+   "develop": true,
+   "pass": [
+    17.2,
+    2.47
+   ],
+   "mapping": [
+    8.94,
+    3.67
+   ],
+   "joint": [
+    27.33,
+    4.98
+   ],
+   "joint_vs_o3_same_compile_time": [
+    19.7,
+    2.51
+   ],
+   "o3_tries": 300
+  },
+  "qasmbench_wstate_118": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 17.99,
+   "joint_us": 17.99,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 61.7
+  },
+  "qasmbench_wstate_27": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 5.91,
+   "joint_us": 5.91,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 23.7
+  },
+  "qasmbench_wstate_36": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 7.1,
+   "joint_us": 7.1,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 16
+  },
+  "qasmbench_wstate_76": {
+   "seeds": 6,
+   "needs_swaps": false,
+   "o3_us": 12.43,
+   "joint_us": 12.43,
+   "develop": false,
+   "pass": [
+    0.0,
+    0.0
+   ],
+   "mapping": [
+    0.0,
+    0.0
+   ],
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "joint_vs_o3_same_compile_time": [
+    0.0,
+    0.0
+   ],
+   "o3_tries": 27.7
+  }
+ },
+ "by_seed": {
+  "0": 17.84,
+  "1": 18.33,
+  "2": 18.25,
+  "3": 18.27,
+  "4": 17.96,
+  "5": 17.93
+ },
+ "compile_s": {
+  "o3": [
+   0.83,
+   0.04
+  ],
+  "pass": [
+   2.09,
+   0.37
+  ],
+  "mapping": [
+   2.63,
+   0.27
+  ],
+  "joint": [
+   38.88,
+   6.55
+  ]
+ },
+ "verify": {
+  "circuits": 76,
+  "with_rules": 56,
+  "distance": {
+   "qasmbench_gcm_13": 8.890110869685941e-14,
+   "mqt_hrs_cumulative_multiplier_9": 3.6167412380966324e-14,
+   "mqt_ae_16": 1.578028912643916e-05,
+   "mqt_multiplier_16": 1.2056026614309587e-14,
+   "mqt_rg_qft_multiplier_16": 9.965479843784299e-15,
+   "mqt_randomcircuit_8": 1.1601574484608086e-14,
+   "qasmbench_sat_11": 1.2620113287731272e-14,
+   "mqt_qftentangled_16": 1.9285972414642944e-05,
+   "mqt_qft_16": 1.3439971164916926e-05,
+   "mqt_qpeinexact_16": 1.9029619208525797e-05,
+   "mqt_vqe_two_local_16": 1.1044657950951914e-14,
+   "mqt_qpeexact_16": 1.8152144495198447e-06,
+   "mqt_draper_qft_adder_16": 2.881551505873591e-15,
+   "mqt_vqe_su2_16": 2.0367454275264402e-14,
+   "mqt_vqe_real_amp_16": 1.1044657950951914e-14,
+   "mqt_qaoa_16": 1.1803621293263202e-14,
+   "mqt_ae_8": 7.58433936246211e-15,
+   "qasmbench_multiplier_15": 8.437694987151198e-15,
+   "mqt_hrs_cumulative_multiplier_5": 9.208345891353886e-15,
+   "mqt_qwalk_4": 5.6205040621648605e-15,
+   "mqt_multiplier_8": 2.798759488054081e-15,
+   "qasmbench_qf21_15": 3.120247116239483e-14,
+   "mqt_vqe_two_local_8": 5.950739153121274e-15,
+   "mqt_qnn_16": 8.299440010530069e-15,
+   "mqt_cdkm_ripple_carry_adder_16": 5.115807950872853e-15,
+   "mqt_wstate_16": 7.38983546664609e-15,
+   "mqt_vbe_ripple_carry_adder_16": 3.638582490861353e-15,
+   "mqt_rg_qft_multiplier_8": 3.620042633711851e-15,
+   "mqt_vqe_su2_8": 6.6764462509146406e-15,
+   "mqt_vqe_real_amp_8": 5.950739153121274e-15,
+   "mqt_grover_4": 3.57092827529826e-15,
+   "mqt_qaoa_8": 4.95465739155888e-15,
+   "mqt_randomcircuit_4": 4.085273785925383e-15,
+   "mqt_qftentangled_8": 4.4276827255673145e-15,
+   "mqt_qft_8": 5.829104560151066e-15,
+   "mqt_qpeinexact_8": 1.3397164372883422e-15,
+   "mqt_qpeexact_8": 1.658878028297289e-15,
+   "mqt_qnn_8": 4.6642337755657e-15,
+   "mqt_wstate_8": 3.4833247397614286e-15,
+   "mqt_vbe_ripple_carry_adder_10": 2.2325891135821507e-15,
+   "mqt_draper_qft_adder_8": 1.0856116353097356e-15,
+   "mqt_ae_4": 3.838726211902177e-15,
+   "mqt_cdkm_ripple_carry_adder_8": 1.8969201209806386e-15,
+   "mqt_vqe_two_local_4": 3.3649298625260116e-15,
+   "mqt_vqe_su2_4": 3.4182726094122984e-15,
+   "qasmbench_multiply_13": 1.5785983631388945e-15,
+   "mqt_vqe_real_amp_4": 3.3649298625260116e-15,
+   "mqt_modular_adder_8": 1.9438118649406366e-15,
+   "mqt_qnn_4": 2.263922556366982e-15,
+   "qasmbench_bv_14": 1.7038013855611053e-15,
+   "mqt_dj_16": 2.475187700413033e-15,
+   "mqt_wstate_4": 1.5895650045861143e-15,
+   "mqt_multiplier_4": 1.2476998600963185e-15,
+   "mqt_modular_adder_16": 3.613486175183629e-15,
+   "mqt_rg_qft_multiplier_4": 9.992007221626494e-16,
+   "mqt_graphstate_16": 1.3306944037830301e-15,
+   "mqt_qftentangled_4": 1.1245344933019662e-15,
+   "mqt_qaoa_4": 1.940721888749053e-15,
+   "mqt_dj_8": 1.2300570108379587e-15,
+   "mqt_qft_4": 1.1451343345791898e-15,
+   "mqt_bv_16": 1.234682730141986e-15,
+   "mqt_qpeinexact_4": 1.1921344987564364e-15,
+   "mqt_cdkm_ripple_carry_adder_4": 7.645793720367777e-16,
+   "mqt_draper_qft_adder_4": 5.915407053080912e-16,
+   "mqt_ghz_16": 3.210460512234113e-16,
+   "mqt_modular_adder_4": 7.190428807923865e-16,
+   "mqt_qpeexact_4": 7.980473378486896e-16,
+   "mqt_bv_8": 7.850169313862637e-16,
+   "mqt_vbe_ripple_carry_adder_4": 6.94323071259717e-16,
+   "mqt_graphstate_8": 6.883396305203127e-16,
+   "mqt_dj_4": 4.949382917396328e-16,
+   "mqt_ghz_8": 2.232490438612343e-16,
+   "mqt_graphstate_4": 2.5977484052752686e-16,
+   "mqt_bv_4": 5.037230821938439e-16,
+   "mqt_ghz_4": 1.6519344757121718e-16,
+   "mqt_randomcircuit_16": 5.3613793473610785e-14
+  }
+ }
+}

@@ -15,6 +15,7 @@ published 100-benchmark numbers are reproduced exactly (Section 4).
 | Checks | independent whole-circuit check of benchmark outputs | `modcheck.py` |
 | Search mode | beam search over window replacements on the modeled Kingston schedule, optionally with alternative equal pieces | `search_rewrite.py`, `alternatives.py` |
 | Search after routing | the search mode inside Qiskit's O3 after routing, on Kingston's couplers and per-coupler times | `physical_search.py` |
+| Joint search | proved versions of the circuit times many of Qiskit's mappings, ranked and kept by device time | `mapping_search.py` |
 
 ## 1. Exactness: what is proved and how
 
@@ -1137,7 +1138,140 @@ any pipeline here uses it, so measurement-bound dynamic circuits keep the 2,280 
 measurement. Compile time grows with width (10.2 s at 65 to 156 qubits for the
 pass alone).
 
-## 14. Limitations
+## 14. Joint search over versions and mappings (`mapping_search.py`)
+
+The search after routing (Section 13) rewrites the one routed circuit SABRE hands it. Here
+the mapping is chosen too, and by the same measure as the rewrites: device time.
+
+**The method** (`superopt/mapping_search.py`), for one seed:
+
+1. *Versions.* The input, greedy's output and the search with alternatives' output, each
+   proved equal to the input.
+2. *Mappings.* For each version, 100 runs of Qiskit's own SabreLayout (one random layout
+   each, 20 routing trials), scored by the scheduled time of the routed circuit with each
+   coupler's own CZ time. Level 3 instead keeps the run with the fewest SWAPs.
+3. *Finish.* The 3 fastest pairs of version and mapping (only those within 5% of the
+   fastest) go through the rest of level 3 with the search after routing. So does the input
+   on level 3's own mapping, with and without that search. The fastest finished circuit is
+   the output, so for a given seed it is never longer than level 3's.
+
+The search after routing also runs with a looser setting than in Section 13
+(`alt_strict=False`): a move to an equal piece may leave the local part's time unchanged or
+longer on the way to a shorter one. Proofs are as before: every rewrite is recorded and
+proved exactly; the mappings are Qiskit's.
+
+**The test.** All 180 circuits of Section 12, 6 seeds each. Every arm uses the same seeds and
+the same 4 extra passes. "Time cut" is (O3 − arm) / O3 for one circuit and seed; a circuit's
+value is its mean over seeds, and the intervals are 95% (over circuits here, over seeds in
+the family table). The design was chosen on 60 circuits (`DEVELOP` in the script) with other
+seeds (1000 and up); the other 120 were not used for it, though most are other widths of the
+same families. "Mapping alone" ranks mappings by time and uses no rules. The last column
+compares with the fastest of as many O3 runs as fit in the joint search's compile time (at
+most 300; first 3 seeds).
+
+| circuits | n | search after routing (Section 13) | mapping alone | joint search | median | joint, against O3 with the same compile time |
+|---|---:|---:|---:|---:|---:|---:|
+| all | 180 | 6.3% ± 1.1% | 7.1% ± 1.2% | **18.1% ± 2.8%** | 16.4% | 11.8% ± 2.5% |
+| not used for the design | 120 | 4.8% ± 1.3% | 4.5% ± 1.2% | **12.4% ± 2.9%** | 4.2% | 7.8% ± 2.5% |
+| … that need SWAPs | 62 | 8.2% ± 1.8% | 8.7% ± 1.7% | **22.6% ± 4.1%** | 20.9% | 13.8% ± 4.2% |
+| … that need none | 58 | 1.2% ± 1.5% | 0.0% ± 0.0% | **1.5% ± 1.5%** | 0.0% | 1.4% ± 1.5% |
+| used for the design | 60 | 9.3% ± 1.6% | 12.2% ± 2.5% | **29.5% ± 4.9%** | 27.4% | 19.9% ± 5.1% |
+
+* **18.1% on all 180, 12.4% on the 120 not used for the design.** The design set holds only
+  families that need SWAPs, plus dynamic ones; on the 62 other circuits that need SWAPs the
+  cut is 22.6%. On circuits that already fit the lattice there is almost nothing to gain.
+* **Steady over seeds.** The mean over the 180 circuits is between 17.8% and 18.3% for each
+  seed. No run of the 1,080 is longer than O3's (by construction); 6 are longer than the
+  search after routing.
+* **Both parts are needed.** Choosing the mapping by time gives 7.1% without any rule; the
+  rules on level 3's own mapping give 7.5%; together 18.1%.
+* **Against O3 with the same compile time** it is 11.8% shorter on average, and longer on 5
+  circuits: QFT-32 (3.3%), entangled QFT at 4 and 32 (5.2%, 5.3%), the 4-qubit multiplier
+  (3.9%) and the 4-qubit RG multiplier (0.4%). There, many plain O3 runs beat this search.
+* **Compile time**: mean 39 s per circuit and seed (median 6.5 s) against 0.8 s for O3 and 2.1 s for
+  the search after routing (laptop, 5 runs in parallel; 62 rows that Windows ran on the slow
+  cores are left out).
+
+Time cut in % per family (± 95% over 6 seeds; * marks widths used for the design):
+
+| family | widths | search after routing | joint search |
+|---|---|---|---|
+| mqt_ae | 4, 8*, 16*, 32 | 0.5 ± 0.4, 2.4 ± 1.3, 3.7 ± 1.4, 2.4 ± 1.9 | 4.3 ± 3.5, 13.2 ± 5.0, 31.0 ± 11.3, 21.1 ± 11.5 |
+| mqt_bv | 4, 8, 16, 32*, 64, 128* | 0.0 ± 0.0, 0.0 ± 0.0, 9.6 ± 3.1, 7.6 ± 11.3, 16.1 ± 5.5, 13.9 ± 5.7 | 0.0 ± 0.0, 0.0 ± 0.0, 27.1 ± 9.6, 39.4 ± 7.6, 59.1 ± 3.4, 69.8 ± 2.0 |
+| mqt_cdkm_ripple_carry_adder | 4, 8, 16*, 32, 64*, 128 | 1.6 ± 0.8, 4.5 ± 1.2, 6.0 ± 0.0, 6.4 ± 0.6, 6.4 ± 0.5, 6.2 ± 0.3 | 2.4 ± 0.9, 16.5 ± 2.6, 20.2 ± 0.0, 34.4 ± 4.2, 27.5 ± 2.4, 28.0 ± 1.7 |
+| mqt_dj | 4, 8, 16, 32*, 64, 128* | 1.2 ± 0.0, 3.9 ± 1.5, 6.8 ± 1.6, 7.4 ± 0.6, 8.4 ± 0.1, 10.7 ± 1.9 | 1.2 ± 0.0, 18.1 ± 4.8, 25.8 ± 1.5, 25.0 ± 3.9, 32.4 ± 2.4, 52.7 ± 3.9 |
+| mqt_draper_qft_adder | 4, 8*, 16*, 32 | 1.2 ± 2.6, 4.9 ± 2.6, 6.1 ± 1.5, 6.5 ± 1.1 | 2.2 ± 3.6, 11.6 ± 4.2, 17.5 ± 5.4, 25.9 ± 2.2 |
+| mqt_ghz | 4, 8, 16, 32, 64, 128* | 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 11.2 ± 3.1 | 0.0 ± 0.0, 0.2 ± 0.5, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 25.9 ± 7.5 |
+| mqt_ghz_dynamic | 4, 8, 16, 32*, 64, 128* | 0.6 ± 0.0, 4.7 ± 0.0, 12.4 ± 0.0, 25.0 ± 0.0, 41.7 ± 0.0, 29.8 ± 2.4 | 0.6 ± 0.0, 4.7 ± 0.0, 12.4 ± 0.0, 25.5 ± 0.0, 41.7 ± 0.0, 84.2 ± 3.4 |
+| mqt_graphstate | 4, 8, 16, 32*, 64, 128* | 0.2 ± 1.7, 0.0 ± 0.0, 7.7 ± 4.7, 6.7 ± 3.3, 10.7 ± 6.2, 3.8 ± 6.3 | 9.2 ± 0.7, 12.9 ± 3.3, 19.6 ± 5.3, 29.3 ± 6.5, 29.5 ± 8.2, 32.1 ± 8.0 |
+| mqt_grover | 4* | 2.7 ± 0.4 | 6.0 ± 3.0 |
+| mqt_hrs_cumulative_multiplier | 5, 9* | 6.3 ± 0.4, 7.7 ± 0.3 | 11.3 ± 1.4, 14.2 ± 1.1 |
+| mqt_iqpe | 4, 8, 16*, 32*, 64 | 0.7 ± 0.0, 3.6 ± 0.0, 3.9 ± 0.0, 4.0 ± 0.0, 4.1 ± 0.0 | 0.7 ± 0.0, 3.6 ± 0.0, 3.9 ± 0.0, 4.0 ± 0.0, 4.1 ± 0.0 |
+| mqt_modular_adder | 4, 8, 16*, 32, 64*, 128 | 10.5 ± 0.0, 8.8 ± 4.2, 11.1 ± 2.6, 12.5 ± 1.4, 12.3 ± 1.3, 11.5 ± 0.8 | 19.2 ± 0.0, 20.3 ± 2.7, 31.4 ± 2.2, 27.7 ± 4.9, 30.6 ± 4.1, 33.2 ± 1.7 |
+| mqt_multiplier | 4, 8*, 16 | 0.0 ± 0.0, 6.5 ± 1.0, 8.6 ± 1.5 | 0.0 ± 0.0, 20.5 ± 3.3, 16.0 ± 1.8 |
+| mqt_qaoa | 4, 8*, 16*, 32 | 0.0 ± 0.0, 4.7 ± 1.5, 7.9 ± 2.2, 7.1 ± 1.1 | 0.0 ± 0.0, 16.5 ± 2.6, 21.4 ± 5.8, 20.7 ± 4.2 |
+| mqt_qft | 4, 8*, 16*, 32 | 0.5 ± 0.8, 5.9 ± 1.2, 10.0 ± 4.1, 3.8 ± 2.8 | 5.7 ± 6.1, 19.2 ± 6.4, 35.2 ± 11.3, 30.8 ± 10.7 |
+| mqt_qftentangled | 4, 8*, 16*, 32 | 0.7 ± 0.0, 0.7 ± 0.6, 0.5 ± 0.9, 0.5 ± 0.9 | 4.5 ± 2.5, 32.1 ± 6.0, 35.1 ± 7.5, 17.0 ± 13.1 |
+| mqt_qnn | 4, 8, 16, 32, 64, 128 | 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0 | 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 3.4 ± 3.6 |
+| mqt_qpeexact | 4, 8*, 16*, 32 | 1.3 ± 2.5, 4.4 ± 1.6, 5.1 ± 2.0, 5.8 ± 1.1 | 3.3 ± 4.0, 17.0 ± 6.6, 30.6 ± 8.8, 24.1 ± 5.5 |
+| mqt_qpeinexact | 4, 8*, 16*, 32 | 0.5 ± 0.4, 4.3 ± 1.4, 5.0 ± 2.0, 5.7 ± 1.1 | 5.3 ± 3.0, 16.6 ± 6.3, 31.3 ± 7.2, 23.6 ± 5.5 |
+| mqt_qwalk | 4* | 3.3 ± 1.2 | 3.3 ± 0.6 |
+| mqt_randomcircuit | 4, 8*, 16 | 4.1 ± 2.5, 5.6 ± 1.4, 5.8 ± 1.3 | 7.6 ± 1.2, 19.0 ± 2.9, 13.8 ± 4.2 |
+| mqt_rg_qft_multiplier | 4, 8*, 16* | 1.4 ± 0.0, 4.8 ± 1.5, 8.2 ± 1.0 | 1.4 ± 0.0, 23.8 ± 4.3, 17.2 ± 4.1 |
+| mqt_vbe_ripple_carry_adder | 4, 10, 16*, 34, 64*, 130 | 1.1 ± 0.4, 6.4 ± 2.7, 6.0 ± 1.3, 7.2 ± 0.8, 6.4 ± 0.7, 6.9 ± 0.7 | 2.9 ± 3.4, 10.8 ± 6.6, 15.2 ± 4.6, 16.3 ± 3.3, 16.3 ± 2.8, 15.5 ± 4.8 |
+| mqt_vqe_two_local | 4, 8*, 16*, 32 | 9.5 ± 4.5, 20.0 ± 3.7, 19.2 ± 2.5, 20.3 ± 4.8 | 48.4 ± 1.7, 76.7 ± 1.2, 85.6 ± 2.8, 89.4 ± 2.6 |
+| mqt_wstate | 4, 8, 16, 32, 64, 128 | 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 3.9 ± 2.8 | 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0, 20.2 ± 11.4 |
+| qasmbench_adder | 28, 64*, 118 | 8.8 ± 1.0, 8.8 ± 0.9, 7.6 ± 0.8 | 23.1 ± 3.7, 30.3 ± 3.3, 26.4 ± 5.7 |
+| qasmbench_bigadder | 18* | 5.6 ± 2.9 | 28.9 ± 6.0 |
+| qasmbench_bv | 14, 19, 30*, 70, 140* | 21.8 ± 0.4, 25.3 ± 1.7, 17.6 ± 7.5, 21.5 ± 1.9, 17.9 ± 3.4 | 28.8 ± 2.1, 29.8 ± 1.8, 49.8 ± 5.1, 60.3 ± 1.8, 72.5 ± 1.2 |
+| qasmbench_cat | 35, 65, 130* | 0.0 ± 0.0, 0.0 ± 0.0, 14.8 ± 1.9 | 0.0 ± 0.0, 1.8 ± 2.5, 44.9 ± 4.7 |
+| qasmbench_cc | 12, 32, 64*, 151* | 9.2 ± 0.9, 10.9 ± 0.3, 18.2 ± 0.6, 16.3 ± 2.2 | 21.4 ± 2.0, 51.7 ± 2.4, 44.6 ± 4.1, 63.8 ± 7.8 |
+| qasmbench_dnn | 16, 33*, 51 | 0.7 ± 1.5, 17.7 ± 3.2, 15.3 ± 1.8 | 11.5 ± 6.3, 29.3 ± 4.0, 33.9 ± 6.0 |
+| qasmbench_gcm | 13 | 2.2 ± 0.5 | 5.4 ± 0.7 |
+| qasmbench_ghz | 40, 78, 127 | 0.0 ± 0.0, 0.0 ± 0.0, 0.0 ± 0.0 | 0.0 ± 0.0, 1.8 ± 4.6, 11.2 ± 4.0 |
+| qasmbench_knn | 25, 31, 41*, 67*, 129 | 11.5 ± 3.8, 19.3 ± 6.0, 18.0 ± 3.2, 16.8 ± 3.4, 16.8 ± 0.7 | 19.1 ± 5.2, 33.7 ± 4.5, 30.3 ± 4.5, 28.8 ± 6.6, 23.8 ± 1.8 |
+| qasmbench_multiplier | 15* | 6.5 ± 0.8 | 17.1 ± 2.1 |
+| qasmbench_multiply | 13* | 6.0 ± 4.1 | 10.4 ± 5.3 |
+| qasmbench_qec9xz | 17* | 11.9 ± 2.8 | 39.4 ± 8.6 |
+| qasmbench_qf21 | 15* | 5.1 ± 1.8 | 18.0 ± 7.1 |
+| qasmbench_qft | 18*, 29 | 2.8 ± 1.3, 7.2 ± 2.6 | 38.1 ± 3.7, 30.5 ± 7.5 |
+| qasmbench_qram | 20* | 8.8 ± 0.9 | 19.2 ± 5.4 |
+| qasmbench_qugan | 39, 71 | 15.1 ± 2.2, 11.8 ± 2.0 | 30.5 ± 6.3, 23.9 ± 3.7 |
+| qasmbench_sat | 11* | 5.9 ± 0.4 | 9.1 ± 2.2 |
+| qasmbench_seca | 11* | 4.9 ± 0.8 | 9.3 ± 3.8 |
+| qasmbench_square_root | 18 | 32.2 ± 4.2 | 43.7 ± 1.8 |
+| qasmbench_swap_test | 25, 41*, 83*, 115 | 13.1 ± 3.8, 18.9 ± 3.1, 17.2 ± 2.5, 16.9 ± 1.7 | 18.5 ± 5.9, 30.6 ± 5.1, 27.3 ± 5.0, 27.1 ± 4.0 |
+
+No gain at any width: mqt_dynamic_qft (4, 8, 16, 32, 64); mqt_vqe_real_amp (4, 8, 16, 32, 64); mqt_vqe_su2 (4, 8, 16, 32, 64); qasmbench_cat_state (22); qasmbench_ghz_state (23); qasmbench_ising (26, 34, 42, 66, 98); qasmbench_wstate (27, 36, 76, 118).
+
+**Independent check** (`--part verify`). For the 76 circuits whose input and output fit an exact
+simulation (at most 16 qubits, no mid-circuit operations), the output distribution of the joint search's
+circuit was compared with the input's, from the program's start and from a random product
+state on its qubits. This covers the choice of mapping and shares no code with the prover.
+71 agree to 10⁻¹² or better (total variation distance). Five 16-qubit circuits with very
+small rotations (QFT, entangled QFT, both phase estimations, amplitude estimation) differ by up to
+1.9·10⁻⁵. Traced pass by pass on phase estimation (inexact), the difference is 3·10⁻¹⁶ after our
+pass and appears in Qiskit's CommutativeCancellation; plain O3 shows the same
+size of difference on QFT-16 and entangled QFT-16 (1.3·10⁻⁵ and 1.5·10⁻⁵).
+
+**Related work.** Choosing among routing trials by something other than SWAP count is not
+new. MIRAGE (arXiv 2308.03874) picks trials by estimated depth, with mirror gates.
+quspect's compiler (arXiv 2611.22315, November 2026) ranks many routings by a cheap estimate,
+resynthesizes the best and keeps the one with the fewest two-qubit gates, which is close to
+the shortlist used here. What differs here: the measure is scheduled device time with each
+coupler's own CZ time; the choice runs over proved rewritten versions of the program as well
+as over mappings; the rewrites are exact rules, also for measurement, reset and
+feed-forward; and every rewrite's proof is replayed. We did not run either compiler.
+
+**Limits of this section.** Modeled device time on FakeKingston's gate times, not runs on the
+device. One machine (the Windows laptop), so the numbers are compared with their own O3
+baseline and not with Section 13's cloud numbers. The routing itself is Qiskit's: the search
+chooses between SABRE's results and does not place SWAPs. Also tried and not used: a router
+of our own with mirror gates (more CZ than SABRE on QFT-8), and a search before
+routing that charges each CX for its distance (large gains on adders, large losses on QAOA
+and phase estimation).
+
+## 15. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
   for the duration objective only, on at most 4 qubits. The 5-operation sweep at 5
@@ -1172,7 +1306,7 @@ pass alone).
 * The modular check fixes the classical input to 0 (as the circuits run) and, for 2
   circuits, also the quantum input; record replay covers all inputs.
 
-## 15. Reproducing
+## 16. Reproducing
 
 From the repository root (times on the laptop used):
 
@@ -1201,6 +1335,10 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/physical_search.py --part mechanism --workers 3` (after `evaluate`) | 5 min | `checkpoints/v2/physical_mechanism.jsonl` |
 | `python experiments/v2/physical_search.py --part tries --workers 3` (after `evaluate`) | 25 min | `checkpoints/v2/physical_tries.jsonl` |
 | `python experiments/v2/physical_search.py --part summary` | seconds | `results/physical_search.json`, `.csv.gz`, `physical_search_rows.jsonl.gz` |
+| `python experiments/v2/mapping_search.py --part develop --workers 2` (laptop) | 23 min | `checkpoints/v2/mapping_develop.jsonl` |
+| `python experiments/v2/mapping_search.py --part seeds --seeds 6 --workers 5` (laptop) | about 3.5 h | `checkpoints/v2/mapping_seeds.jsonl` |
+| `python experiments/v2/mapping_search.py --part verify --workers 4` (Linux cloud, 4 cores) | 7 min | `checkpoints/v2/mapping_verify.jsonl` |
+| `python experiments/v2/mapping_search.py --part summary` | seconds | `results/mapping_search.json`, `mapping_search_rows.jsonl.gz` |
 | `python experiments/v2/large_circuits.py --device --workers 3` | 6 min | `results/large_circuits.json` |
 | `python experiments/v2/scaling.py --part universe` | 10 min | `results/scaling_universe.json` |
 | `python experiments/v2/scaling.py --part rules4` | 3 min | `results/scaling_rules4.json` |
