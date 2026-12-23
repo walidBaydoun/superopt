@@ -565,7 +565,7 @@ The gap lies in arithmetic. On the 20 adders and multipliers quspect cuts 34.9\%
 
 \textbf{MIRAGE.} Our circuits are shorter on 51 circuits and longer on 13, with a mean ratio of 0.86. MIRAGE's mean cut is pulled down by three nearly linear circuits of 127 and 128 qubits; without them it is 4.3\%, against 12.0\% for ours.
 
-\textbf{qlin.} Nine circuits are too few for a conclusion. qlin wins clearly on the two dynamic QFT circuits (62\%) because it turns feed-forward back into quantum control, a whole-program method that we leave out, and narrowly on one phase-estimation circuit. Ours is shorter on the other six.
+\textbf{qlin.} Nine circuits are too few for a conclusion. qlin wins clearly on the two dynamic QFT circuits (62\%) because it replaces feed-forward by quantum-controlled gates before the measurement, a rewrite that our optimizer does not have, and narrowly on one phase-estimation circuit. Ours is shorter on the other six.
 
 Tables~\ref{tab:lossq}--\ref{tab:qlin} in the appendix list every circuit on which one of the tools beats us.
 
