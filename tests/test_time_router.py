@@ -3,13 +3,14 @@ routing passes its exact check and an independent simulation, the check rejects 
 output is never slower than level 3 with the same seed."""
 import numpy as np
 import pytest
-from qiskit import QuantumCircuit
+from qiskit import QuantumCircuit, transpile
 from qiskit.converters import circuit_to_dag
 from qiskit.quantum_info import Statevector
+from qiskit_ibm_runtime.fake_provider import FakeKingston
 
 from superopt.mapping_search import routed_time
 from superopt.physical_search import kingston_couplings
-from superopt.time_router import TWO, Device, Problem, Routed, items_of, search
+from superopt.time_router import TWO, Device, Problem, Routed, _line, _row, items_of, route, search
 from superopt.time_search import search_times
 from test_mapping_search import distribution, program, timed
 from test_physical_search import small_target
@@ -205,3 +206,28 @@ def test_an_unknown_instruction_is_reported():
     qc = QuantumCircuit(3)
     qc.ccx(0, 1, 2)
     assert not Problem(qc).known
+
+
+def test_the_swap_network_routes_a_qft_and_gives_up_on_a_sparse_circuit():
+    device, rng = Device(FakeKingston().target), np.random.default_rng(0)
+    qft = QuantumCircuit(24)
+    for a in range(24):
+        qft.h(a)
+        for b in range(a + 1, min(24, a + 16)):           # the smallest rotations are missing, as after Qiskit's level 3
+            qft.cp(np.pi / 2 ** (b - a), a, b)
+    sparse = QuantumCircuit(128)                          # nearly every pair may pass without a gate: far too many SWAPs
+    for a, b in rng.permutation(128).reshape(64, 2):
+        sparse.cz(int(a), int(b))
+    times = {}
+    for name, circuit in (("qft", transpile(qft, basis_gates=["cx", "rz", "h"], optimization_level=0)), ("sparse", sparse)):
+        problem = Problem(circuit)
+        for eager in (0, -2):
+            row = _row(rng, np.array([0.5, 1, 0.3, 0.05, 10, 0.5, 0, eager]))
+            layout = _line(problem, device, np.random.default_rng(1), True)
+            for k in range(2):
+                t, steps, end = route(problem.forward, layout, 0, device.cz, device.distance, device.near, row)
+                assert t < np.inf and len(steps) < 40 * len(problem.items)
+                assert Routed(problem, device, (t, len(steps), layout, row)).check()
+                times.setdefault((name, eager), t)
+                layout = end
+    assert times["qft", -2] < 0.7 * times["qft", 0]
