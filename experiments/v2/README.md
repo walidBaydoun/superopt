@@ -16,6 +16,7 @@ published 100-benchmark numbers are reproduced exactly (Section 4).
 | Search mode | beam search over window replacements on the modeled Kingston schedule, optionally with alternative equal pieces | `search_rewrite.py`, `alternatives.py` |
 | Search after routing | the search mode inside Qiskit's O3 after routing, on Kingston's couplers and per-coupler times | `physical_search.py` |
 | Joint search | proved versions of the circuit times many of Qiskit's mappings, ranked and kept by device time | `mapping_search.py` |
+| Time router | a router that places SWAPs by device time and rewrites while it routes, inside the joint search | `time_router.py`, `time_search.py` |
 
 ## 1. Exactness: what is proved and how
 
@@ -1717,6 +1718,97 @@ compile times may be slightly high.
 from a random product state, to within 4·10⁻¹⁴, except one of QFT-16 at 1.3·10⁻⁵. Plain O3 shows the same difference there:
 it drops rotations of about 5·10⁻⁵ rad. Larger outputs were not simulated.
 
+### 16.4 Routing by device time (`time_search.py`)
+
+**One seed (0), Linux cloud, all arms on the same machine and inputs.**
+
+**The method** (`superopt/time_router.py`, driver `superopt/time_search.py`, function `search_times`). The joint search of
+Section 14 lets Qiskit's SABRE place the SWAPs and keeps the fastest of 100 tries. SABRE counts SWAPs and keeps commuting
+gates in the order they were written. The new router works on the device's clock and changes the circuit while it routes:
+
+1. *Commuting gates have no order.* Consecutive gates that are diagonal on a qubit, or functions of X there, run in whatever
+   order is fastest, and `cx a b; phases on b; cx a b` moves as one gate.
+2. *A SWAP after a gate on the same pair is cheap*: one CZ more, or none after a block of three. The router prices this, and
+   on a line start it also tries a SWAP after every gate, which is how a QFT is best routed.
+3. *Gathering.* `cx x t; cx y t = cx x y; cx y t; cx x y` lets a parity travel through a neighbour, so many CX with a common
+   target (or control) become a tree on the lattice.
+
+The search tries many start layouts and weights, then improves the best routings locally, with fixed counts of steps, so a
+seed gives the same circuit on every run. The proved versions of the circuit, the rules after routing and O3 itself as a candidate stay as in
+Section 14, with the any-angle rules of Section 16.3. The parts are known:
+routing by gate durations (CODAR, arXiv 2002.10915; SlackQ, 2009.02346), SWAPs priced by what later optimization saves (2205.10596), and
+CX trees on a lattice (Steiner trees, 1904.00633, 1904.01972). What is measured here is all of them in one search by scheduled time, together with the rules.
+
+**Proof.** The compiled router is not trusted. Every routing that is finished is read back and proved equal to its input at any
+width (`Routed.check`): SWAPs are undone by tracking qubits, each gathering pair is removed by moving its first CX through the gates between,
+and what is left must be the input up to exchanges of commuting gates. During development the check stopped one circuit of the
+suite, where a gathered qubit was changed too early. The router was fixed and `test_overlapping_gatherings` covers it.
+
+**Device time**, 180 suite circuits, mean cut against O3 with the same seed, ± the 95% interval over circuits (not over seeds).
+"Joint" is the search of Section 14 with the any-angle rules and `fast=True`; "router alone" uses no rule:
+
+| circuits | n | joint | router alone | router and rules | gain in points |
+|---|---:|---:|---:|---:|---:|
+| all | 180 | 21.9% ± 3.1 | 26.2% ± 3.7 | **33.0% ± 3.8** | 11.1 ± 1.9 |
+| without conditionals | 160 | 20.0% ± 3.0 | 26.8% ± 3.8 | **32.1% ± 3.9** | 12.1 ± 2.0 |
+| with conditionals | 20 | 36.5% ± 13.7 | 21.1% ± 14.6 | **40.0% ± 15.0** | 3.5 ± 4.4 |
+| … with gates in place of feed-forward (Section 16.1) | 20 | 55.4% ± 8.6 | | **62.0% ± 8.6** | 6.6 |
+| not used for the joint search's design | 120 | 16.8% ± 3.7 | 18.0% ± 4.1 | **25.4% ± 4.5** | 8.6 ± 2.2 |
+| used for the design | 60 | 32.0% ± 4.7 | 42.6% ± 5.5 | **48.2% ± 5.3** | 16.2 ± 3.2 |
+
+* Against joint, 125 circuits are shorter, 11 longer and 44 the same. None is longer than O3 (by construction).
+* **Where it is longer than joint:** the QFT family at 32 qubits and more (entangled QFT-32 24.2%, dynamic QFT-64 20.2%, dynamic QFT-32
+  16.1%, exact QPE-32 15.3%, QFT-32 6.1%), dynamic GHZ-128 (11.9%), W-128 (2.6%), and 4 more by at most 2.8%. Taking the
+  faster of the two searches per circuit would give 33.3%.
+* The router's settings were chosen on design circuits and on QFT circuits made for that purpose. Results of the 120 others were seen while
+  bugs were fixed, and the QFT pattern was added because the large QFT circuits among them did badly in an earlier run. So the 120 are not a blind test.
+
+**How much is left, and is 10x possible?** Not on average. An output that measures cannot take less than one measurement, 2.28 µs.
+O3's circuit is at least 10 times that long for only 57 of the 180, and 5 times for 89. If every gate took no time at all, the mean cut
+would be 72.5%. If every pair of qubits had a coupler, so that no SWAP was needed, the same versions of the circuits would give about 43%
+(an estimate, not a bound: other rewrites may exist). Circuits by how many times faster than O3 they became:
+
+| | ≥1.5x | ≥2x | ≥3x | ≥5x | ≥10x |
+|---|---:|---:|---:|---:|---:|
+| circuits (of 180) | 83 | 48 | 21 | 6 | 1 |
+
+The largest are the 32-qubit two-local VQE (11.3x, which joint reaches too), Bernstein-Vazirani 140 (9.7x), counterfeit coin 151 (9.4x) and
+Bernstein-Vazirani 128 (8.9x). Mean cuts of some families, with the two references above:
+
+| family | joint | router and rules | no SWAPs needed | gates take no time |
+|---|---:|---:|---:|---:|
+| swap test (4) | 29.2% | 68.9% | 82.8% | 92.9% |
+| KNN (5) | 28.7% | 67.0% | 81.8% | 92.2% |
+| counterfeit coin (4) | 45.3% | 64.9% | 66.1% | 86.9% |
+| Bernstein-Vazirani (QASMBench) (5) | 48.5% | 63.1% | 67.4% | 75.0% |
+| modular adder (6) | 27.9% | 48.2% | 55.7% | 85.3% |
+| Deutsch-Jozsa (6) | 23.6% | 46.5% | 49.2% | 59.4% |
+| QAOA (4) | 20.0% | 43.0% | 53.0% | 74.0% |
+| CDKM adder (6) | 23.0% | 37.6% | 41.9% | 84.3% |
+| QFT (4) | 34.0% | 38.1% | 49.5% | 76.9% |
+| GHZ (6) | 3.4% | 15.8% | 33.8% | 49.4% |
+| W state (MQT) (6) | 2.1% | 1.7% | 2.6% | 56.1% |
+| VQE SU2 (5) | 0.0% | 0.2% | 10.9% | 49.5% |
+| Ising (5) | 0.2% | 0.4% | 0.9% | 19.5% |
+
+**Compile time** per circuit, 3 to 4 circuits at once on 4 cores, not in the same hour, so only roughly comparable:
+
+| | mean | median |
+|---|---:|---:|
+| O3 | 2.1 s | 0.1 s |
+| joint | 43.6 s | 8.5 s |
+| router alone | 8.1 s | 1.8 s |
+| router and rules | 52.5 s | 9.3 s |
+
+Of the 52.5 s, the router takes 11.2, the versions 6.2 and the search after routing 32.8. With gates in place of feed-forward the 20 circuits
+with conditionals take 154 s on average (joint 138 s). The first use after installation also compiles the router once (numba, a new dependency).
+
+**Checks.** 180 outputs of the three arms with the router, from 86 circuits with at most 16 qubits, were simulated from a random product
+state. They have the input's exact output distribution to within 10⁻⁹. Five exceptions, of QFT-16, entangled QFT-16 and AE-16, differ by at
+most 2.9·10⁻⁵. On QFT-16 plain O3 differs by 1.3·10⁻⁵ too, because it drops tiny rotations. On
+AE-16 the circuit is right to 3·10⁻¹⁴ after the router and the rules, and Qiskit's `CommutativeCancellation`, which runs after them, brings the
+difference in. Larger outputs, and IQPE-32, IQPE-64 and random circuit 16 (too heavy to simulate), were not simulated; their routing and rewrites are proved, Qiskit's own passes are not.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -1814,6 +1906,8 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/rule_length.py --part run --seeds 3 --workers 4` (Linux cloud, 4 cores), then `--part summary` | several hours | `results/rule_length.json`, `rule_length_rows.jsonl.gz` |
 | `python experiments/v2/any_angle.py --part run --seeds 1 --workers 7 --before DIR` (laptop; DIR a checkout of 1eb83ee) | about 1.6 h | `checkpoints/v2/any_angle.jsonl` |
 | `python experiments/v2/any_angle.py --part verify --workers 4`, then `--part summary` | not timed whole | `results/any_angle.json`, `any_angle_rows.jsonl.gz` |
+| `python experiments/v2/time_search.py --part run --seeds 1 --workers 3` (Linux cloud, 4 cores; needs the same inputs as `mapping_search.py`) | about 2.5 h | `checkpoints/v2/time_search.jsonl` |
+| `python experiments/v2/time_search.py --part room --workers 2`, `--part verify`, then `--part summary` | about 15 min + verify | `results/time_search.json`, `time_search_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
 an extra `objective` field; `DynamicRulesPass(path, matcher="graph")` reads them
