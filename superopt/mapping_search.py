@@ -41,7 +41,7 @@ import time
 
 import numpy as np
 from qiskit.circuit import IfElseOp, Instruction
-from qiskit.converters import circuit_to_dag
+from qiskit.converters import circuit_to_dag, dag_to_circuit
 from qiskit.transpiler import PassManager, PropertySet, generate_preset_pass_manager
 from qiskit.transpiler.basepasses import TransformationPass
 from qiskit.transpiler.passes import SabreLayout, VF2Layout, VF2PostLayout
@@ -58,7 +58,7 @@ GATE_FINISH = 2              # pairs of version and mapping finished for each su
 GATE_TRIES = 10             # mappings that score a form with gates in place of feed-forward
 VF2_MORE = 1000             # steps to look for a better layout once one without SWAPs is found, with vf2_calls
 SX_PS = DURATION_PS["h"]
-QUICK = {"fast": True, "mapper": "own", "screen": 1, "finish": 3, "vf2_calls": 50_000}
+QUICK = {"fast": True, "mapper": "own", "screen": 6, "finish": 1, "vf2_calls": 50_000, "last": {"max_passes": 6, "idle": 2}}
 
 
 def routed_time(dag, pair_ps):
@@ -191,6 +191,14 @@ def _placed(routing, given):
     return out, dict(given, **properties)
 
 
+class _Keep(TransformationPass):
+    """Leaves the routed dag and its layout in `mapping`."""
+
+    def run(self, dag):
+        self.mapping = Mapping(None, None, copy.deepcopy(dag), {"layout": self.property_set["layout"]})
+        return dag
+
+
 class UseMapping(TransformationPass):
     """In place of SabreLayout: a mapping found before."""
 
@@ -302,7 +310,7 @@ def gate_forms(circuit, target, seed, pair_ps, keep):
 def search_mappings(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS,
                     tries=100, finish=3, within=1.05, physical=True, prepend_resets="ancillas", check=True,
                     gates=0, fast=False, angles=False, mapper="qiskit", screen=0,
-                    vf2_calls=None, quick=False):
+                    vf2_calls=None, last=None, quick=False):
     """The joint search (module docstring) for one seed.
 
     measure(mapped circuit) -> (circuit, time) gives the finished circuit's device time and may
@@ -314,11 +322,13 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
     fast: cut compile time (module docstring); the mapping, and so the result, can differ a little.
     mapper: "own" takes the mappings to rank from mapper.py instead of SabreLayout, which is much faster and
     gives other mappings. Level 3 itself still runs with Qiskit's, so the output is never slower than it.
-    screen: finish the shortlisted pairs with only this many passes of the search after routing, then only the
-    best of them in full (0: all of them in full).
+    screen: this many pairs are compared by the modeled end of the circuit after one pass of the search after
+    routing (PhysicalSearchPass.estimate), together with the versions that fit without a SWAP and level 3's
+    own mapping, and the `finish` best of them are finished (0: no such comparison).
     vf2_calls: a limit on Qiskit's search for a layout without SWAPs, and no search for qubits with lower
     errors (_pass_manager), also in the level-3 run the search compares with. The output is then never
     slower than that shortened level 3, which can differ from the full one.
+    last: options for the search after routing (search_rewrite.SearchRewriter's), such as fewer passes.
     quick: the settings in QUICK, for the shortest compile time.
     check: prove the output: the rewrites of its version and those after routing (module docstring).
     Returns (circuit, time, report); report lists every finished candidate."""
@@ -328,12 +338,11 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
     pairs, pair_ps = kingston_couplings(target)
-    options = dict(SEARCH, alternatives=alternatives, alt_strict=False)
+    options = dict(SEARCH, alternatives=alternatives, alt_strict=False, **(last or {}))
     results, proofs, used = [], [{} for _ in range(gates + 1)], []        # used: the proofs behind each result
 
-    def run(name, version, label, mapping=None, layout_pass=None, rules=physical, group=0, passes=None):
-        opts = options if passes is None else dict(options, max_passes=passes)
-        after = PhysicalSearchPass(table, pairs, pair_ps, opts, prepend_resets, False, angles) if rules else None
+    def run(name, version, label, mapping=None, layout_pass=None, rules=physical, group=0, keep=None):
+        after = PhysicalSearchPass(table, pairs, pair_ps, options, prepend_resets, False, angles) if rules else keep
         if mapping is not None:
             layout_pass = UseMapping(mapping)
         t = time.perf_counter()
@@ -341,8 +350,12 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
         results.append((end, len(results), mapped, {
             "version": name, "mapping": label, "rules_after_routing": rules, "time": end,
             "routed_ps": getattr(mapping, "time", None), "seconds": time.perf_counter() - t}))
-        used.append([p for p in (proofs[group].get(name.split(", ")[-1]), after and after.proof) if p])
-        return end
+        used.append([p for p in (proofs[group].get(name.split(", ")[-1]), after and getattr(after, "proof", None)) if p])
+
+    def estimate(mapping):
+        search = PhysicalSearchPass(table, pairs, pair_ps, options, prepend_resets, False, angles)
+        search.property_set["layout"] = mapping.properties["layout"]
+        return search.estimate(dag_to_circuit(mapping.dag))
 
     t0 = time.perf_counter()
     candidates = [(name, version, 0) for name, version in circuit_versions(circuit, table, alternatives, versions, check, angles, proofs[0])]
@@ -353,27 +366,37 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
         candidates += [(f"{form}, {name}", version, g) for name, version in circuit_versions(c, table, alternatives, versions, check, angles, proofs[g])]
     t3 = time.perf_counter()
     ranked, ranking_s = [[] for _ in range(len(forms) + 1)], 0.0      # one list for the input, one for every form
+    screen = screen if physical else 0
+    screened = [[] for _ in ranked]                  # with screen: (modeled end, arguments of run)
     for i, (name, version, group) in enumerate(candidates):
-        rank = RankMappings(target, pair_ps, seed, tries, finish, close=fast or bool(group), mapper=mapper, close_own=bool(vf2_calls))
+        rank = RankMappings(target, pair_ps, seed, tries, max(finish, screen), close=fast or bool(group), mapper=mapper, close_own=bool(vf2_calls))
         if name == "input":
-            run(name, version, "qiskit", layout_pass=rank, rules=False)     # level 3 itself
+            keep = _Keep() if screen else None
+            run(name, version, "qiskit", layout_pass=rank, rules=False, keep=keep)     # level 3 itself
             results[0][3]["seconds"] -= rank.seconds
             if physical and not (fast and rank.found and rank.own.time > within * rank.found[0].time):
-                run(name, version, "qiskit", rank.own)
+                if screen:
+                    screened[0].append((estimate(keep.mapping), (name, version, "qiskit", rank.own)))
+                else:
+                    run(name, version, "qiskit", rank.own)
         else:
-            _up_to_layout(target, seed, rank, version, vf2_calls)
-            if not rank.found:                       # fits the couplers: one mapping, nothing to rank
+            placed = _up_to_layout(target, seed, rank, version, vf2_calls)
+            if not rank.found and screen:            # fits the couplers: one mapping, nothing to rank
+                fits = Mapping(None, 0, circuit_to_dag(placed), {"layout": placed.layout.initial_layout})
+                screened[group].append((estimate(fits), (name, version, "no swaps")))
+            elif not rank.found:
                 run(name, version, "no swaps", group=group)
         ranking_s += rank.seconds
         ranked[group].extend((m.time, i, k, name, version, m) for k, m in enumerate(rank.found))
     for g, pool in enumerate(ranked):
         pool.sort(key=lambda r: r[:3])
-        chosen = [c for c in pool[:finish if g == 0 else GATE_FINISH] if c[0] <= within * pool[0][0]]
-        if screen and len(chosen) > 1:
-            ends = [run(name, version, f"rank {k}, screened", m, group=g, passes=screen) for _, _, k, name, version, m in chosen]
-            chosen = [chosen[ends.index(min(ends))]]
-        for _, _, k, name, version, m in chosen:
-            run(name, version, f"rank {k}", m, group=g)
+        wanted = screen or (finish if g == 0 else GATE_FINISH)
+        chosen = [(name, version, f"rank {k}", m) for t, _, k, name, version, m in pool[:wanted] if t <= within * pool[0][0]]
+        if screen:
+            screened[g] += [(estimate(c[3]), c) for c in chosen]
+            chosen = [c for _, c in sorted(screened[g], key=lambda s: s[0])[:finish]]
+        for c in chosen:
+            run(*c, group=g)
     end, number, best, _ = min(results, key=lambda r: r[:2])
     t4 = time.perf_counter()
     if check:                                        # the output's proofs; the other candidates are dropped

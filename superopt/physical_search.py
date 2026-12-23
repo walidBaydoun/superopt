@@ -133,12 +133,20 @@ class PhysicalSearchPass(TransformationPass):
                 anc.add(p)
         return anc
 
+    def _pass(self):
+        opts = dict(self.search_options, keep_couplings=self.couplings, pair_ps=self.pair_ps)
+        return DynamicRulesPass(self.table, matcher="search", objective="duration", search_options=opts,
+                                angles=self.angles)
+
+    def estimate(self, circuit):
+        """The modeled end (ps) of a routed circuit after the first pass of the search, without rewriting it."""
+        used = {circuit.find_bit(q).index for inst in circuit.data for q in inst.qubits}
+        return self._pass().first_end(circuit, [("reset", q) for q in sorted(used & set(self._reset_qubits(circuit.num_qubits)))])
+
     def run(self, dag):
         circuit = dag_to_circuit(dag)
         work = _expand_swaps(circuit, self._reset_qubits(circuit.num_qubits))
-        opts = dict(self.search_options, keep_couplings=self.couplings, pair_ps=self.pair_ps)
-        rp = DynamicRulesPass(self.table, matcher="search", objective="duration", search_options=opts,
-                              angles=self.angles)
+        rp = self._pass()
         pm = PassManager([rp])
         res = pm.run(work)
         log = pm.property_set["dynamic_rules_log"] or []

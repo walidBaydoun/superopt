@@ -209,6 +209,18 @@ class _Graph:
         i = bisect_right(keys, kmax)
         return nodes[i] if i < len(nodes) else None
 
+    def kept(self, c, S):
+        """True if S (in order) writes bit c and the next other instruction on c is not a measurement into
+        it. That instruction depends on S, so it is what first_after finds if S is convex: this tells most
+        sets that cannot discard c without the search for their descendants."""
+        for s in S:
+            if c in s.writes:
+                nodes, i = self.wire["c", c][0], self._index(("c", c), s) + 1
+                while i < len(nodes) and nodes[i] in S:
+                    i += 1
+                return i == len(nodes) or nodes[i].op is None or nodes[i].op[0] != "measure"
+        return False
+
     def position(self, n):
         """Index of n in the current instruction list."""
         i = bisect_left(self.keys, n.key)
@@ -294,6 +306,7 @@ class GraphRewriter(Rewriter):
         self.max_ops = table.max_ops if hasattr(table, "max_ops") else max((len(lhs) for lhs, _ in table), default=0)
         self.check = check
         self._canon = {}
+        self._forms = {}                    # _shorter_forms' results
         self.stats = {}
         self.alternatives = alternatives   # search_rewrite.Alternatives; None: table rewrites only
         # _options' results, kept with the table: every pass of a compilation asks the same ones
@@ -427,49 +440,60 @@ class GraphRewriter(Rewriter):
                     stack.append((T, nq, nc))
         return out
 
+    def _shorter_forms(self, ops):
+        """What the table offers for a set, in its order in the circuit, that lowers the objective
+        lexicographically: [(gain, new ops, the rule's right side if the set has angles, discarded bit,
+        log entry)]. Most sets have nothing, and the same ones come back again and again."""
+        hit = self._forms.get(ops)
+        if hit is not None:
+            return hit
+        local, qmap, cmap = self._localize(ops)
+        local, out = tuple(local), []
+        turns = any(op[0] in ANGLE_ARGS for op in ops)
+        wire = {"q": list(qmap), "c": list(cmap)}
+        for local_rhs, lc, _ in self._options(local):
+            new_ops, rule = self._on(local_rhs, wire), None
+            if turns:
+                new_ops, rule = instantiate(ops, new_ops), new_ops
+            gain = self._gain(ops, new_ops)
+            if gain > (0,) * len(gain):
+                out.append((gain, new_ops, rule, None if lc is None else wire["c"][lc],
+                            (symbolic(local) if turns else local, local_rhs, lc)))
+        if len(self._forms) >= LOCAL_OPTIONS_MAX:
+            self._forms.clear()
+        self._forms[ops] = out
+        return out
+
     def _best(self, g, v, allow_discard):
         """Best rewrite (largest gain) among the candidates rooted at v, or None."""
         best = None
         st = self.stats
         for S in self._sets(g, v):
             st["candidates"] = st.get("candidates", 0) + 1
-            nodes = sorted(S, key=lambda n: n.key)
-            ops = [n.op for n in nodes]
-            local, qmap, cmap = self._localize(ops)
-            local = tuple(local)
-            options = self._options(local)
-            if not options:
+            nodes = sorted(S, key=_by_key)
+            ops = tuple([n.op for n in nodes])
+            shorter = self._shorter_forms(ops)
+            if shorter and not all(f[3] is None for f in shorter):
+                shorter = [f for f in shorter if f[3] is None or (allow_discard and not g.kept(f[3], nodes))]
+            if not shorter:
                 continue
             kmax = nodes[-1].key
             D = g.descendants_in_span(nodes, kmax, DFS_CAP)
             if D is None:
                 st["not_convex"] = st.get("not_convex", 0) + 1
                 continue
-            turns = any(op[0] in ANGLE_ARGS for op in ops)
-            wire = {"q": list(qmap), "c": list(cmap)}
-            for local_rhs, lc, _ in options:
-                if lc is not None:
-                    dead = wire["c"][lc]
-                    if not allow_discard:
-                        continue
+            for gain, new_ops, rule, dead, entry in shorter:
+                if dead is not None:
                     first = g.first_after(dead, D, kmax)
                     if not (first is not None and dead not in first.reads and first.op is not None
                             and first.op[0] == "measure" and first.op[2] == dead):
                         continue
-                new_ops, rule = self._on(local_rhs, wire), None
-                if turns:
-                    new_ops, rule = instantiate(ops, new_ops), new_ops
-                gain = self._gain(ops, new_ops)
-                if gain <= (0,) * len(gain):          # must lower the objective lexicographically
-                    st["not_improving"] = st.get("not_improving", 0) + 1
-                    continue
                 rank = (gain, len(S), tuple(-n.key for n in nodes))
                 if best is None or rank > best[0]:
-                    if turns and not angles_equivalent(symbolic(local), local_rhs, lc):
+                    if rule is not None and not angles_equivalent(*entry):
                         st["unproved"] = st.get("unproved", 0) + 1
                         continue
-                    best = (rank, nodes, D, new_ops, (symbolic(local) if turns else local, local_rhs, lc),
-                            None if lc is None else dead, rule)
+                    best = (rank, nodes, D, new_ops, entry, dead, rule)
         return best
 
     # ----- driver -----

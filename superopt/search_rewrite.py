@@ -345,7 +345,7 @@ class SearchRewriter(GraphRewriter):
     """
 
     def __init__(self, table, alpha=None, max_qubits=None, window=8, reopen=5, beam=4, local_beam=4,
-                 children=3, max_depth=8, scan=512, max_passes=20, alternatives=None, alt_strict=False,
+                 children=3, max_depth=8, scan=512, max_passes=20, idle=4, alternatives=None, alt_strict=False,
                  keep_couplings=False, pair_ps=None, check=False):
         if isinstance(alternatives, str):
             alternatives = Alternatives(alternatives)
@@ -357,9 +357,10 @@ class SearchRewriter(GraphRewriter):
         # (physical_search.py passes the device's couplers, so the output needs no routing)
         self.keep_couplings = keep_couplings
         self.pair_ps = pair_ps             # {(a, b): ps} per-pair cx durations for the schedule (physical qubits)
+        self._dry, self._end = False, None  # first_end
         self._pairs = None                 # those pairs, set per rewrite_items call
         self.window, self.reopen, self.beam, self.scan = window, reopen, beam, scan
-        self.max_passes = max_passes
+        self.max_passes, self.idle = max_passes, idle
         self.local_beam, self.children, self.max_depth = local_beam, children, max_depth
         self._next_id = 0
         self._opts = {}                    # codes of a candidate set's ops -> its moves
@@ -701,7 +702,7 @@ class SearchRewriter(GraphRewriter):
 
     # ----- driver -----
     def rewrite_items(self, items, allow_discard=True):
-        """Search passes until four in a row change nothing (or max_passes). The passes cycle
+        """Search passes until `idle` (4) in a row change nothing (or max_passes). The passes cycle
         through two window orders (the list's own order and a schedule order) and two window
         offsets (0 and half a window), so a rewrite cut by one partition is seen in another."""
         W = max(1, self.window)
@@ -748,7 +749,7 @@ class SearchRewriter(GraphRewriter):
                 idle = 0
             else:
                 idle += 1
-                if idle >= len(variants):
+                if idle >= self.idle:
                     break
 
     @staticmethod
@@ -829,7 +830,7 @@ class SearchRewriter(GraphRewriter):
 
     def _native_pass(self, items, base, seq, cuts):
         """The rest of _pass in compiled code."""
-        key, found, circuit = self._native.run(base, seq, cuts)
+        key, found, circuit = self._native.run(base, seq, cuts, not self._dry)
         if self._native.states:
             self.stats["local_states"] = self.stats.get("local_states", 0) + self._native.states
         if not self._shorter(key, items, base):
@@ -842,10 +843,21 @@ class SearchRewriter(GraphRewriter):
             rewrites.append((tuple([entry[i].id for i in old]), mv.ops, fresh, mv.entry, mv.dead, mv.rule))
         return self._apply_pass(items, base, rewrites, circuit)
 
-    @staticmethod
-    def _shorter(key, items, base):
+    def first_end(self, items):
+        """The modeled end (ps) after one pass over the items, which stay as they are: nothing is applied,
+        so nothing is proved either. For choosing between circuits (mapping_search.py)."""
+        passes, self.max_passes, self._dry = self.max_passes, 1, True
+        try:
+            self.rewrite_items(items)
+        finally:
+            self.max_passes, self._dry = passes, False
+        return self._end
+
+    def _shorter(self, key, items, base):
         """Whether (end, serial duration, weight) is below the input's."""
-        return key < (schedule(items)[0], sum(e.p.serial for e in base), sum(e.p.weight for e in base))
+        start = schedule(items)[0]
+        self._end = min(key[0], start)
+        return not self._dry and key < (start, sum(e.p.serial for e in base), sum(e.p.weight for e in base))
 
     def _apply_pass(self, items, base, rewrites, final):
         """Replay a pass's rewrites on the circuit; False, and the circuit as it was, if that fails."""

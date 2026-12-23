@@ -64,6 +64,8 @@ struct Mapper {
     vector<int> dist, coupler;          // n x n
     vector<Op> ops;
     Circuit way[2];                     // forwards, backwards
+    vector<i64> tail;                   // per op: the least time (ps) from its end to the circuit's
+    i64 cutoff = 0;                     // a recorded routing stops once it cannot end by then
     vector<Routed> found;
     double ahead = 0.5, decay = 0.001;
     int window = 20;
@@ -104,17 +106,18 @@ struct Mapper {
         used[a] = used[b] = 1;
     }
 
-    void op_time(const Op& op) {
-        if (op.kind == FREE) return;
+    // Moves the clocks of its wires; returns a time it ends at or after.
+    i64 op_time(const Op& op) {
+        if (op.kind == FREE) return 0;
         if (op.kind == CX || op.kind == CZ || op.kind == SWAP) {
             int a = at[op.q[0]], b = at[op.q[1]];
             int e = coupler[a * n + b];
-            if (op.kind == SWAP) { swap_time(e); return; }
+            if (op.kind == SWAP) { swap_time(e); return free_q[a]; }
             i64 side = op.kind == CX ? sx : 0;
             i64 end = std::max(free_q[a], free_q[b] + side) + cz[e];
             free_q[a] = end; free_q[b] = end + side;
             used[a] = used[b] = 1;
-            return;
+            return end;
         }
         bool cond = op.kind == CONDITIONAL;
         i64 t = 0;
@@ -123,11 +126,20 @@ struct Mapper {
         if (!(op.kind == RESET && !used[at[op.q[0]]])) t += op.ps;
         for (int q : op.q) { free_q[at[q]] = t; used[at[q]] = 1; }
         if (!cond) for (int c : op.c) free_c[c] = t;
+        return t;
+    }
+
+    void set_tail() {
+        i64 least = *std::min_element(cz.begin(), cz.end());
+        auto ps = [&](const Op& op) { return op.kind == CX || op.kind == CZ ? least : op.kind == SWAP ? 3 * least : op.kind == RESET ? 0 : op.ps; };
+        tail.assign(ops.size(), 0);
+        for (int i = (int)ops.size() - 1; i >= 0; i--)
+            for (int j : way[0].next[i]) tail[i] = std::max(tail[i], ps(ops[j]) + tail[j]);
     }
 
     // Route from the layout in at/holds, which becomes the final one. record: keep the steps and the time.
-    // Returns the number of swaps, or -1 when over `limit` swaps.
-    int route(const Circuit& w, Random& rng, bool record, int limit) {
+    // Returns the number of swaps, or -1 when it would end after `cutoff`.
+    int route(const Circuit& w, Random& rng, bool record) {
         int swaps = 0;
         waits = w.waits;
         ready.clear(); front.clear();
@@ -153,7 +165,7 @@ struct Mapper {
                     continue;
                 }
                 ran = true;
-                if (record) { steps.push_back(i); op_time(op); }
+                if (record) { steps.push_back(i); if (op_time(op) + tail[i] > cutoff) return -1; }
                 for (int j : w.next[i]) if (!--waits[j]) ready.push_back(j);
             }
             ready.clear();
@@ -209,7 +221,6 @@ struct Mapper {
             tired[a] += decay; tired[b] += decay;
             since++;
             swaps++;
-            if (swaps > limit) return -1;
             if (record) { steps.push_back(-1 - e); swap_time(e); }
             ready.swap(front);
             std::sort(ready.begin(), ready.end());
@@ -321,6 +332,7 @@ API int mapper_circuit(void* handle, int virt, int bits, const int* ops, const i
     h->seen.assign(m + 1, 0); h->visits = 0;
     h->link(h->way[0], false);
     h->link(h->way[1], true);
+    h->set_tail();
     h->found.clear();
     return 1;
 }
@@ -337,11 +349,14 @@ API int mapper_search(void* handle, u64 seed, int tries, int rounds, int finals,
         rng.next();
         h->start(rng, spread);
         for (int r = 0; r < rounds; r++)
-            for (int back = 0; back < 2; back++) { h->have_next = false; h->route(h->way[back], rng, false, 1 << 30); }
+            for (int back = 0; back < 2; back++) { h->have_next = false; h->route(h->way[back], rng, false); }
         vector<int> at = h->at, holds = h->holds;
         for (int f = 0; f < finals; f++) {
             h->at = at; h->holds = holds; h->have_next = false;
-            int swaps = h->route(h->way[0], rng, true, 1 << 30);
+            h->cutoff = (int)h->found.size() == most ? h->found.back().time : INT64_MAX / 2;
+            Random own = {rng.x + (u64)(f + 1) * 0x9fb21c651e98df25ull};
+            int swaps = h->route(h->way[0], own, true);
+            if (swaps < 0) continue;
             i64 end = 0;
             for (i64 x : h->free_q) end = std::max(end, x);
             for (i64 x : h->free_c) end = std::max(end, x);

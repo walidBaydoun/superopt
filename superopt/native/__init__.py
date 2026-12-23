@@ -294,10 +294,10 @@ class NativeSearch:
             self.moves[number] = mv
         return mv
 
-    def run(self, base, order, cuts):
+    def run(self, base, order, cuts, result=True):
         """One pass over the entries `base` taken in `order`, cut into windows. Returns (end, serial, weight),
         the rewrites as (ids of the set, move, ids of its right side), an id below len(base) being a position
-        in base, and the final circuit's _Protos."""
+        in base, and the final circuit's _Protos; the last two only with `result`."""
         numbers, used = [], set()
         for i, e in enumerate(base):
             p = e.p
@@ -314,6 +314,9 @@ class NativeSearch:
         n, out = len(base), (ctypes.c_int64 * 7)()
         if not self.lib.search_pass(self.handle, _ints([numbers[i] for i in order]), _ints(order), n, _ints(cuts), len(cuts), out):
             raise self.error
+        self.states = out[3]
+        if not result:
+            return (out[0], out[1], out[2]), None, None
         heads, ids, circuit = (ctypes.c_int * (3 * out[4]))(), (ctypes.c_int * out[5])(), (ctypes.c_int * out[6])()
         self.lib.search_result(self.handle, heads, ids, circuit)
         rewrites, at = [], 0
@@ -321,5 +324,4 @@ class NativeSearch:
             move, a, b = heads[3 * k:3 * k + 3]
             rewrites.append((ids[at:at + a], self._move(move), ids[at + a:at + a + b]))
             at += a + b
-        self.states = out[3]
         return (out[0], out[1], out[2]), rewrites, [self.ops[x] for x in circuit]
