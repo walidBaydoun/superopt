@@ -1739,8 +1739,8 @@ took 5.7 s on average. Plain level 3 alone takes 3.9 s on average (median 0.27 s
 layout searches on a few circuits of about 128 qubits. The iterative phase estimation circuits gain least, 2x to 3x.
 
 **Default settings: meant to give the same circuits, faster.** The search passes and the rule lookups run in C++
-(`superopt/native/`), compiled on first use with the machine's C++ compiler, or with `pip install ziglang`, which needs no
-other setup on Windows. Without either, the Python search gives the same circuits. Only the output is proved now, not the candidates
+(`superopt/native/`), compiled on first use with the machine's C++ compiler, or with `pip install ziglang`
+(meant for Windows, not tried yet). Without either, the Python search gives the same circuits. Only the output is proved now, not the candidates
 that lose. The proofs themselves are as before; the window check works on the window's own wires, and the check of moved
 instructions compares only pairs that change places. Both were compared with the versions they replace on random cases.
 

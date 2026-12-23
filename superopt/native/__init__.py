@@ -3,7 +3,7 @@ compiler is at hand.
 
 The library is compiled once, on first use, and kept in this folder (or the user's cache folder if this one
 cannot be written), named after the sources' hash. Compilers tried: $CXX, c++, g++, clang++, and `python -m
-ziglang c++` (`pip install ziglang`, which works on Windows without any setup). Without a compiler, or
+ziglang c++` (`pip install ziglang`, meant for Windows). Without a compiler, or
 with SUPEROPT_NATIVE=0, the search runs in Python and gives the same circuits, only slower, and Qiskit's
 SabreLayout maps in place of the mapper.
 """
