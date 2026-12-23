@@ -166,6 +166,12 @@ produced it.
   shorter than O3 (17.3% against 12.6% at the same compile time), mostly on adders and
   multipliers. The joint search beats MIRAGE (12.0% against 5.7% longer than O3, 101 circuits).
   qlin's search runs on 9 of the 15 dynamic circuits; the joint search wins 6 and loses 3.
+* **Gates in place of feed-forward (Kingston time only).** An option of the joint search
+  (`superopt/feedforward.py`, `gates=4`, off by default) also tries versions of a dynamic circuit whose
+  feed-forward is replaced, fully or in part, by quantum gates (deferred measurement). On the 15 held-out dynamic
+  circuits the mean cut against O3 goes from 12.6% to 51.9%, and it is ahead of qlin on all 9 circuits
+  qlin's search handles. O3 on the replaced circuits alone gets most of it, and it costs CZ gates and, on
+  IQPE, qubits. Section 16.1 of the experiments README.
 * **Dynamic against normal versions (Kingston time only).** Seven known tasks (GHZ, QFT, phase
   estimation, Bernstein-Vazirani, fan-out, parity rotation, n-controlled X) in several normal and
   dynamic constructions. The best normal version is faster in all 28 cases, with O3, with O3 at equal

@@ -18,6 +18,7 @@ Each arm's row has its time, CZs, conditionals and measurements. Where the state
 distribution of the `gates` circuit is compared with the input's (total variation distance).
 
   python experiments/v2/gates_for_feedforward.py --part run --seeds 6 --workers 4
+  python experiments/v2/gates_for_feedforward.py --part verify --seeds 6 --workers 4
   python experiments/v2/gates_for_feedforward.py --part summary
 """
 import argparse
@@ -78,6 +79,70 @@ def check(pre, out):
         return "too large"
 
 
+def verify(key, path, seed):
+    """As check, but from a random product state on the program's qubits (from |0...0> the measured QFT is
+    uniform whatever its rotations are), for every form as such and for the `gates` output after mapping."""
+    import dynamic_pairs as D
+    import hardware as hw
+    import numpy as np
+    from qiskit import QuantumCircuit
+    from superopt.feedforward import gate_versions
+    from superopt.mapping_search import search_mappings
+    pre = P.o3_circuit(key, path)
+    n, bits = pre.num_qubits, list(range(pre.num_clbits))
+    angles = np.random.default_rng(seed).uniform(0, math.pi, (n, 3))
+
+    def prepared(circ, where):
+        out = QuantumCircuit(circ.num_qubits)
+        out.add_bits(circ.clbits)
+        for reg in circ.cregs:
+            out.add_register(reg)
+        for q in range(n):
+            out.u(*angles[q], where[q])
+        for inst in circ.data:
+            out.append(inst.operation, [circ.find_bit(q).index for q in inst.qubits], [circ.find_bit(c).index for c in inst.clbits])
+        return out
+
+    def measure(mapped):
+        out, d = hw._own_passes(mapped)
+        out._layout = mapped._layout                # these passes keep the qubits but drop the layout
+        return out, d
+
+    want = D.distribution(prepared(pre, range(n)), bits)
+    row = {"key": key, "seed": seed}
+    for name, form in gate_versions(pre, hw.TARGET.num_qubits):
+        if form.num_qubits <= C.SIM_QUBITS:
+            try:
+                row[name] = D.distance(want, D.distribution(prepared(form, range(n)), bits))
+            except D.TooLarge:
+                row[name] = "too large"
+    g = P._setup()
+    out, _, rep = search_mappings(pre, hw.TARGET, seed, g["table"], g["alts"], measure=measure, gates=GATES)
+    where = out.layout.initial_index_layout(filter_ancillas=True)
+    row["output"] = D.distance(want, D.distribution(prepared(out, where), bits))
+    row["output_version"] = min(rep["candidates"], key=lambda c: c["time"])["version"]
+    return row
+
+
+VERIFY = ("mqt_dynamic_qft_4", "mqt_dynamic_qft_8", "mqt_iqpe_4", "mqt_iqpe_8", "mqt_ghz_dynamic_4", "mqt_ghz_dynamic_8")
+VERIFIED = os.path.join(P.RESULTS, "gates_for_feedforward_verify.json")
+
+
+def _verify(args):
+    return verify(*args)
+
+
+def verify_all(seeds, workers):
+    import multiprocessing as mp
+    paths = dict(circuits())
+    with mp.get_context("spawn").Pool(workers) as pool:
+        rows = pool.map(_verify, [(k, paths[k], s) for k in VERIFY for s in seeds], chunksize=1)
+    with open(VERIFIED, "w") as fh:
+        json.dump(rows, fh, indent=1)
+        fh.write("\n")
+    return rows
+
+
 def job(key, path, seed):
     import hardware as hw
     from superopt.feedforward import gate_versions
@@ -135,7 +200,8 @@ def run(seeds, workers, only):
 
 
 def summary():
-    """Per circuit: mean time over the seeds for each arm; over circuits: mean cut against level 3."""
+    """Per circuit: mean time over the seeds for each arm; over circuits: mean cut against level 3. Compile
+    times are from the first TIME_SEEDS seeds (part of the others ran while a second copy was running)."""
     with open(OUT) as fh:
         rows = {(r["key"], r["seed"]): r for r in map(json.loads, fh) if "error" not in r}
     rows = [rows[k] for k in sorted(rows)]
@@ -152,7 +218,7 @@ def summary():
             if arm in rs[0]:
                 e[arm] = {f: round(mean([r[arm][f] for r in rs]), 1) for f in ("ns", "cz", "if_else", "measure")}
                 e[arm]["cut_percent"] = round(mean([cut(r, arm) for r in rs]), 2)
-        e["joint"]["s"], e["gates"]["s"] = (round(mean([r[a]["s"] for r in rs]), 1) for a in ("joint", "gates"))
+        e["joint"]["s"], e["gates"]["s"] = (round(mean([r[a]["s"] for r in timed]), 1) for a in ("joint", "gates"))
         e["gates_vs_joint_percent"] = round(mean([cut(r, "gates", "joint") for r in rs]), 2)
         e["versions"] = sorted({r["gates"]["version"] for r in rs})
         for arm in ("o3_time", "qlin_time"):
@@ -165,6 +231,8 @@ def summary():
         per[key] = e
     longer = [[r["key"], r["seed"]] for r in rows if r["gates"]["ns"] > r["joint"]["ns"] or r["gates"]["ns"] > r["o3"]["ns"]]
     over = {arm: round(mean([e[arm]["cut_percent"] for e in per.values()]), 2) for arm in ("joint", "gates")}
+    changed = [e for e in per.values() if "forms_o3" in e]
+    over["with_a_form"] = {"circuits": len(changed), **{arm: round(mean([e[arm]["cut_percent"] for e in changed]), 2) for arm in ("joint", "gates", "forms_o3")}}
     q = [e for e in per.values() if "qlin" in e]
     out = {"runs": len(rows), "circuits": len(per), "mean_cut_percent": over,
            "qlin_circuits": {"count": len(q), **{arm: round(mean([e[arm]["cut_percent"] for e in q]), 2) for arm in ("qlin", "joint", "gates") if q}},
@@ -177,13 +245,15 @@ def summary():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", required=True, choices=["run", "summary"])
+    ap.add_argument("--part", required=True, choices=["run", "verify", "summary"])
     ap.add_argument("--seeds", type=int, default=6)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--only", nargs="*")
     args = ap.parse_args()
     if args.part == "run":
         run(range(args.seeds), args.workers, args.only)
+    elif args.part == "verify":
+        print(json.dumps(verify_all(range(args.seeds), args.workers), indent=1))
     else:
         print(json.dumps(summary(), indent=1))
 

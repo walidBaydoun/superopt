@@ -1465,7 +1465,7 @@ per circuit, by the mean over seeds; within 0.05% is a tie.
   run takes it longer than our search on 93 of the 101 circuits, so there is no same-compile-time row.
 * **qlin.** Nine circuits, so the averages say little. It wins on both dynamic QFTs (62%) and on iterative phase
   estimation at 4, because it turns feed-forward into quantum control (deferred measurement; all of it
-  on the dynamic QFTs, one of six conditionals on IQPE-4), a whole-program method our search does not use. Ours wins on the other 6. Its constant-depth fast paths
+  on the dynamic QFTs, one of six conditionals on IQPE-4), which the joint search of Section 14 does not do; Section 16.1 adds it. Ours wins on the other 6. Its constant-depth fast paths
   take 8.3 to 59.9 µs here: Kingston has no switch, so their case tables become nested ifs. The other 6
   dynamic circuits exceed its own limits: more than 65,536 branches (dynamic GHZ-64, dynamic
   QFT-32 and 64), too many candidates (dynamic QFT-16, IQPE-64), more than 12 qubits (square root).
@@ -1569,6 +1569,69 @@ accepts both). Seeds 1 to 5 were not checked.
 estimate of depth, not at Kingston's gate times. Seed 0 of quspect and qlin ran with 6 processes and the others
 with 3, which changes how many tries fit in the same-compile-time arm.
 
+### 16.1 Gates in place of feed-forward (`gates_for_feedforward.py`)
+
+qlin's wins above come from deferred measurement: a gate conditioned on a measured bit becomes a gate
+controlled by the qubit, before its measurement. `superopt/feedforward.py` gives the joint search such
+forms of a dynamic circuit as further candidates (`search_mappings(gates=4)`; off by default, so
+Sections 14 to 16 stand as they are). **With them the mean cut on the 15 dynamic circuits goes from
+12.6% to 51.9%, and the joint search is ahead of qlin on all 9 circuits qlin's search can handle.
+Most of the gain comes from the replacement itself, not from our rules.**
+
+**The forms.** All conditionals that can be replaced, or only those inside groups of 2, 4, 8, ...
+consecutive measurements, with feed-forward kept between the groups (on the measured QFT: a QFT on so many
+qubits at a time). A qubit that is measured, reset and used again goes on as a new qubit, or as a
+reused one of an earlier group. Conditionals on one bit, or X, Y, Z on a parity of bits, with bodies of X, Y, Z
+and Z rotations are replaced; others keep their feed-forward. Every form is scored on 10 mappings, the 4 best go
+through the whole joint search, and all candidates of the search without them are still finished, so for
+a given seed the output is never longer than before. The setting was chosen on IQPE-16, IQPE-32 and dynamic
+GHZ-32 and 128 with seeds 1000 and 1001, not on these 15; that qlin gains on the dynamic QFTs this way was
+known from the test above.
+
+6 seeds, all arms in one run on a Linux cloud machine (its O3 numbers differ slightly from the laptop's
+above). Times in µs, means over the seeds. "O3 on the forms": level 3 on every form, the fastest, without our rules or
+mapping search. Counts are O3 / joint / joint with gates. Compile times from the first 3 seeds.
+
+| circuit | O3 | O3 on the forms | qlin | joint | **joint with gates** | cut | conditionals | CZ | compile s, joint / with gates |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| mqt_dynamic_qft_4 | 11.05 | 4.14 | 4.14 | 11.05 | 3.64 | 67.0% | 6 / 6 / 0 | 0 / 0 / 13 | 0.1 / 0.9 |
+| mqt_dynamic_qft_8 | 22.70 | 8.63 | 8.58 | 22.70 | 6.97 | 69.3% | 28 / 28 / 0 | 0 / 0 / 83 | 0.1 / 4.4 |
+| mqt_dynamic_qft_16 | 45.99 | 21.27 | – | 45.99 | 13.34 | 71.0% | 120 / 120 / 0 | 0 / 0 / 362 | 0.4 / 55.8 |
+| mqt_dynamic_qft_32 | 92.58 | 46.17 | – | 92.58 | 30.67 | 66.9% | 496 / 496 / 0 | 0 / 0 / 1499 | 1.6 / 145.7 |
+| mqt_dynamic_qft_64 | 185.77 | 95.57 | – | 185.77 | 77.02 | 58.5% | 2016 / 2016 / 3 | 0 / 0 / 4194 | 8.9 / 370.2 |
+| mqt_iqpe_4 | 8.93 | 3.21 | 8.50 | 8.87 | 3.05 | 65.9% | 6 / 6 / 0 | 1 / 1 / 9 | 0.1 / 1.1 |
+| mqt_iqpe_8 | 22.10 | 11.05 | 21.47 | 21.31 | 9.30 | 57.9% | 28 / 28 / 11 | 13 / 7 / 54 | 0.3 / 5.9 |
+| mqt_iqpe_64 | 199.96 | 126.35 | – | 191.77 | 100.90 | 49.5% | 1950 / 1950 / 1830 | 125 / 63 / 549 | 14.9 / 174.9 |
+| mqt_ghz_dynamic_4 | 5.52 | 2.68 | 5.52 | 5.49 | 2.68 | 51.5% | 3 / 4 / 0 | 4 / 3 / 5 | 0.6 / 2.5 |
+| mqt_ghz_dynamic_8 | 5.80 | 4.46 | 5.83 | 5.56 | 3.25 | 43.9% | 7 / 8 / 0 | 10 / 9 / 24 | 1.3 / 9.3 |
+| mqt_ghz_dynamic_16 | 6.37 | 6.34 | 6.44 | 5.56 | 5.56 | 12.8% | 15 / 16 / 16 | 22 / 21 / 21 | 2.3 / 18.9 |
+| mqt_ghz_dynamic_64 | 9.71 | 9.71 | – | 5.62 | 5.57 | 42.6% | 63 / 64 / 47 | 94 / 93 / 94 | 9.5 / 140.2 |
+| qasmbench_cc_12 | 8.64 | – | 8.64 | 6.63 | 6.63 | 23.2% | 25 / 25 / 25 | 25 / 30 / 30 | 10.2 / 10.2 |
+| qasmbench_cc_32 | 18.70 | – | 18.70 | 8.60 | 8.60 | 54.0% | 65 / 65 / 65 | 62 / 137 / 137 | 32.4 / 32.4 |
+| qasmbench_square_root_18 | 315.42 | – | – | 175.28 | 175.28 | 44.4% | 0 / 0 / 0 | 2264 / 2042 / 2042 | 226.3 / 226.3 |
+
+* **Where the gain comes from.** On the 12 circuits with a form, the joint search alone cuts 5.7%, O3 on the
+  forms 41.9%, and the two together 54.7%. The paper should credit the QFT and IQPE gains to removing
+  feed-forward (a known method), and our search with choosing how much to remove and with the rest.
+* **It is not free.** The circuits use many more CZ gates (dynamic QFT-64: 4,194 against 0), and IQPE
+  and small GHZ more qubits: 50 instead of 2 for IQPE-64, 8 instead of 2 for IQPE-8, 12 instead of 8 for GHZ-8. That gives up what the dynamic versions are
+  for. In effect the measured QFT turns back into the ordinary QFT, which Section 15 already found faster.
+* **Partial replacement matters.** On IQPE-64 groups of 4 win. On dynamic GHZ-16 no form
+  helps, and on GHZ-64 one gains 1%. The cc circuits' conditionals read whole registers and
+  square root has none, so nothing changes there.
+* **Same compile time.** The search takes longer (table). O3 with as many tries as fit in that time (at
+  most 300, first 3 seeds) gains nothing on the 12 circuits with a form. qlin's programs with as many tries reach
+  3.97 and 7.94 µs on dynamic QFT-4 and 8, against 3.64 and 6.80 for ours on the same seeds.
+* **The feed-forward time matters.** All of this is at 0.6 µs per feed-forward; a longer one favors the forms
+  more.
+
+**Checks.** The replacement is exact by the argument in `feedforward.py`; it has no rewrite record that a checker
+replays, unlike the rules. `tests/test_feedforward.py` compares the full channels (all bits and qubits) on 150 random
+dynamic circuits, for 8 settings each where the result has at most 6 qubits. For dynamic QFT, IQPE and dynamic GHZ at 4 and 8, every form and the final mapped circuit
+have the input's output distribution from random start states, 6 seeds each, to within 9·10⁻¹⁵. The
+larger outputs with gates (dynamic QFT-16 and up, GHZ-64, IQPE-64) are too large to simulate and were **not** checked
+independently. No run is longer than the joint search or O3 with the same seed.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -1662,6 +1725,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/search_mode.py --part benchmarks --workers 12` | 1 min | `results/search_mode_benchmarks.csv`, `.json` |
 | `python experiments/v2/search_mode.py --part random --per-size 100 --workers 12` | 40 min | `results/search_mode_random.json`, `.csv.gz` |
 | `python experiments/v2/figures.py` | seconds | `figures/*.png` |
+| `python experiments/v2/gates_for_feedforward.py --part run --seeds 6 --workers 4`, then `--part verify`, `--part summary` | 80 min (4-core cloud machine) | `results/gates_for_feedforward*.json`, `gates_for_feedforward_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
 an extra `objective` field; `DynamicRulesPass(path, matcher="graph")` reads them
