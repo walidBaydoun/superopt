@@ -71,11 +71,17 @@ same in every topological order, and liveness is checked again during the replay
 """
 from .certify import Checker
 from .ecc_dual import D as DURATION_PS
-from .circuit import OP_ARGS
+from .angles import equivalent as angles_equivalent, instantiate, strip, symbolic
+from .circuit import ANGLE_ARGS
 from .graph_rewrite import GraphRewriter, _Graph, _item_from_op
 from .rewrite_pass import MAX_CLBITS
 
-LOCAL_OPTIONS_MAX = 500_000          # localized sets whose lookups are kept
+
+
+def _renumber(rule, at):
+    """A rule whose angles are over positions 0, 1, ..., with position i now at[i]."""
+    return [(*op[:-1], tuple(sorted((i if i < 0 else at[i], x) for i, x in op[-1]))) if op[0] in ANGLE_ARGS else op
+            for op in rule]
 
 
 class ReplayError(AssertionError):
@@ -162,7 +168,7 @@ def _plan(item):
     if name == "measure":
         w = (("q", op[1]), ("c", op[2]))
         return ((w[0], 0), (w[1], 0)), w, DURATION_PS[name]
-    if name in ("if_x", "if_z"):
+    if name in ("if_x", "if_z", "if_rz"):
         return ((("q", op[2]), 0), (("c", op[1]), T_FF)), (("q", op[2]),), DURATION_PS[name] - T_FF
     if name == "copy":
         return ((("c", op[1]), 0), (("c", op[2]), 0)), (("c", op[2]),), DURATION_PS[name]
@@ -294,11 +300,12 @@ class _Move:
     entry, the discarded bit (or None), whether it is an alternative, and the change of the serial
     duration and the weight."""
 
-    __slots__ = ("protos", "ops", "sig", "entry", "dead", "alt", "serial", "weight")
+    __slots__ = ("protos", "ops", "sig", "entry", "dead", "alt", "serial", "weight", "rule")
 
-    def __init__(self, protos, ops, entry, dead, alt, serial, weight):
+    def __init__(self, protos, ops, entry, dead, alt, serial, weight, rule):
         self.protos, self.ops, self.sig, self.entry = protos, ops, tuple(ops), entry
         self.dead, self.alt, self.serial, self.weight = dead, alt, serial, weight
+        self.rule = rule                   # with rotations: ops with angles over the set's positions
 
 
 class _Local:
@@ -339,12 +346,11 @@ class SearchRewriter(GraphRewriter):
     def __init__(self, table, alpha=None, max_qubits=None, window=8, reopen=5, beam=4, local_beam=4,
                  children=3, max_depth=8, scan=512, max_passes=20, alternatives=None, alt_strict=False,
                  keep_couplings=False, pair_ps=None, check=False):
-        super().__init__(table, alpha, max_qubits, objective="duration", check=check)
         if isinstance(alternatives, str):
             alternatives = Alternatives(alternatives)
+        super().__init__(table, alpha, max_qubits, objective="duration", check=check, alternatives=alternatives)
         if alternatives is not None:
             assert alternatives.n_qubits == self.alpha.n_qubits, "alternatives and table alphabets differ"
-        self.alternatives = alternatives   # None: table rewrites only
         self.alt_strict = alt_strict       # True: a move to an alternative must shorten the local part
         # True: CX only on pairs the input already couples; a collection of pairs: CX only on those
         # (physical_search.py passes the device's couplers, so the output needs no routing)
@@ -358,9 +364,6 @@ class SearchRewriter(GraphRewriter):
         self._opts = {}                    # codes of a candidate set's ops -> its moves
         self._protos = {}                  # op -> _Proto
         self._quiet = set()                # local searches that changed nothing (_local_search)
-        # _options' results, kept with the table: every search of a compilation asks the same ones
-        shared = getattr(table, "local_options", None)
-        self._local_options = {} if shared is None else shared.setdefault(id(alternatives), {})
 
     # ----- instructions -----
     def _proto(self, op):
@@ -379,47 +382,6 @@ class SearchRewriter(GraphRewriter):
         return self._fresh(_Proto(item, -1, (0, 0)) if item.op is None else self._proto(item.op))
 
     # ----- moves in a local part -----
-    def _options(self, local):
-        """What the table and the alternatives give for a set on local wires (_localize):
-        [(right side on local wires, discarded local bit or None, is an alternative)]."""
-        hit = self._local_options.get(local)
-        if hit is not None:
-            return hit
-        out = []
-
-        def add(rhs, perm, dead, alt):
-            q, c = {x: x for x in range(len(perm[0]))}, {x: x for x in range(len(perm[1]))}
-            nq, nc = self._used(local)
-            placed = self._place(rhs, *perm, {k: v for k, v in q.items() if k < nq}, {k: v for k, v in c.items() if k < nc})
-            if placed is not None:
-                out.append((placed[1], dead, alt))
-        canon, _, perm = self._canonical(local)
-        h = self.table.get((canon, None))
-        if h is not None:
-            add(h[0], perm, None, False)
-        if self.alternatives is not None:
-            for alt in self.alternatives.get(canon):
-                if h is None or tuple(alt) != tuple(h[0]):          # not the table's own move
-                    add(alt, perm, None, True)
-        for lc in range(self._used(local)[1]):
-            canon_d, d, perm_d = self._canonical(local, lc)
-            h = self.table.get((canon_d, d))
-            if h is not None:
-                add(h[0], perm_d, lc, False)
-        if len(self._local_options) >= LOCAL_OPTIONS_MAX:
-            self._local_options.clear()
-        self._local_options[local] = out
-        return out
-
-    @staticmethod
-    def _used(local):
-        """Numbers of qubits and bits of a localized set (its wires are 0, 1, ... of each kind)."""
-        n = {"q": 0, "c": 0}
-        for op in local:
-            for kind, x in zip(OP_ARGS[op[0]], op[1:]):
-                n[kind] = max(n[kind], x + 1)
-        return n["q"], n["c"]
-
     def _replacements(self, ops):
         """The moves a candidate set with these ops allows wherever it stands: placed on its wires, on
         allowed couplings only, and lowering the serial duration unless they are alternatives."""
@@ -430,9 +392,13 @@ class SearchRewriter(GraphRewriter):
             return ()
         out = []
         serial, weight = self._score(ops)
+        turns = any(op[0] in ANGLE_ARGS for op in ops)
+        lhs = symbolic(local) if turns else local
         wire = {"q": list(qmap), "c": list(cmap)}  # local index -> global (both maps number in order)
         for local_rhs, dead, alt in options:
-            new_ops = [(op[0], *[wire[kind][x] for kind, x in zip(OP_ARGS[op[0]], op[1:])]) for op in local_rhs]
+            new_ops, rule = self._on(local_rhs, wire), None
+            if turns:
+                new_ops, rule = instantiate(ops, new_ops), new_ops
             if self._pairs is not None and any(
                     op[0] == "cx" and frozenset(op[1:3]) not in self._pairs for op in new_ops):
                 continue                           # a coupling the input does not have
@@ -442,8 +408,8 @@ class SearchRewriter(GraphRewriter):
                     continue
             elif (s, w) >= (serial, weight):
                 continue
-            out.append(_Move(tuple([self._proto(op) for op in new_ops]), new_ops, (local, local_rhs, dead),
-                             None if dead is None else wire["c"][dead], alt, s - serial, w - weight))
+            out.append(_Move(tuple([self._proto(op) for op in new_ops]), new_ops, (lhs, local_rhs, dead),
+                             None if dead is None else wire["c"][dead], alt, s - serial, w - weight, rule))
         return out
 
     def _moves(self, protos, is_fresh, dead_after, allow_discard):
@@ -623,7 +589,7 @@ class SearchRewriter(GraphRewriter):
                     def make(es=es, S=S, D=D, A=A, mv=mv, lo=lo, hi=hi):
                         new = [self._fresh(p) for p in mv.protos]
                         return (es[:lo] + [es[i] for i in A] + new + [es[j] for j in D] + es[hi + 1:],
-                                (tuple(es[i].id for i in S), mv.ops, tuple(new), mv.entry, mv.dead))
+                                (tuple(es[i].id for i in S), mv.ops, tuple(new), mv.entry, mv.dead, mv.rule))
                     kids.append(_Local(key, s, parent.hist, make=make))
             if not kids:
                 break
@@ -858,7 +824,7 @@ class SearchRewriter(GraphRewriter):
             return False
         return True
 
-    def _same_window(self, nodes, order, new_ops, dead):
+    def _same_window(self, nodes, order, new_ops, dead, rule=None):
         """Whether the circuit's order of a rewritten set (nodes) still equals the right side:
         yes if it is the search's order up to swaps of commuting neighbours, otherwise decided
         by the exact proof certify.Checker makes of every record."""
@@ -866,6 +832,8 @@ class SearchRewriter(GraphRewriter):
             return True
         self.stats["reordered_windows"] = self.stats.get("reordered_windows", 0) + 1
         checker = self.__dict__.setdefault("_checker", Checker())
+        if rule is not None:
+            return angles_equivalent(*checker._local(symbolic(strip([n.op for n in nodes])), rule, dead))
         key = checker._local([n.op for n in nodes], [tuple(op) for op in new_ops], dead)
         if key not in checker.proved:
             checker.proved[key] = bool(checker.prove(*key))
@@ -875,10 +843,12 @@ class SearchRewriter(GraphRewriter):
         """Apply the chosen rewrites to the input's dependency graph, writing the record."""
         g = _Graph(items)
         node = {e.id: g.order[i] for i, e in enumerate(base)}
-        for S_ids, new_ops, new_entries, entry, dead in rewrites:
+        for S_ids, new_ops, new_entries, entry, dead, rule in rewrites:
             order = [node[i] for i in S_ids]                   # the set in the search's order
             nodes = sorted(order, key=lambda x: x.key)         # and in the circuit's
-            if not self._same_window(nodes, order, new_ops, dead):
+            if rule is not None and nodes != order:            # its angles are over the circuit's order
+                rule = _renumber(rule, [nodes.index(x) for x in order])
+            if not self._same_window(nodes, order, new_ops, dead, rule):
                 # the search's lists and the circuit can place a rewrite's right side differently
                 # around an instruction it does not touch; a later set can then come in another
                 # order here, and the rule found for the search's order need not hold in this one
@@ -895,6 +865,8 @@ class SearchRewriter(GraphRewriter):
             self.records.append({"S": [g.position(x) for x in nodes],
                                  "D": sorted(g.position(d) for d in D),
                                  "rhs": [list(op) for op in new_ops], "discard": dead})
+            if rule is not None:
+                self.records[-1]["rule"] = [list(op) for op in rule]
             new = g.replace(nodes, D, [_item_from_op(op) for op in new_ops])
             for e, x in zip(new_entries, new):
                 node[e.id] = x

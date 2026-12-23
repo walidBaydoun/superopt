@@ -40,11 +40,14 @@ from qiskit.circuit import Clbit, IfElseOp
 from qiskit.converters import circuit_to_dag, dag_to_circuit
 from qiskit.transpiler.basepasses import TransformationPass
 
+from .angles import CONSTANT, PI4, Angles
+from .circuit import ANGLE_ARGS
 from .enumerate import shared_alphabet
 
 MAX_OPS, MAX_QUBITS, MAX_CLBITS = 4, 3, 2
 MAX_SCAN = 64   # how far a window may look ahead past unrelated instructions
 _GATES = {"h", "s", "x", "cx", "measure", "reset"}
+_PHASES = {k: name for name, k in CONSTANT.items()}       # multiples of pi/4 with a gate of their own
 T_GATES = {"t", "tdg"}
 
 
@@ -119,7 +122,9 @@ def _is_bit_copy(op, circuit):
     return isinstance(lv, Clbit) and isinstance(rv, Clbit)
 
 
-def _to_item(inst, circuit, gates=_GATES):
+def _to_item(inst, circuit, gates=_GATES, angles=None):
+    """The item of a circuit instruction. angles (angles.Angles): rotations by any angle, and any phase
+    conditional on a bit, are matchable too."""
     op = inst.operation
     qs = [circuit.find_bit(q).index for q in inst.qubits]
     cs = [circuit.find_bit(c).index for c in inst.clbits]
@@ -131,6 +136,10 @@ def _to_item(inst, circuit, gates=_GATES):
         if op.name == "measure":
             return _Item(("measure", qs[0], cs[0]), qubits=qs, writes=cs)
         return _Item((op.name, *qs), qubits=qs)
+    if angles is not None and len(qs) == 1 and not cs:
+        new = angles.op(op, qs)
+        if new is not None:
+            return _item_from_op(new)
     if isinstance(op, IfElseOp):
         c = _condition_bit(op, circuit)
         body, other = op.blocks[0], (op.blocks[1] if len(op.blocks) > 1 else None)
@@ -139,13 +148,28 @@ def _to_item(inst, circuit, gates=_GATES):
             if b.operation.name in ("x", "z") and len(b.qubits) == 1 and not b.clbits:
                 q = qs[body.find_bit(b.qubits[0]).index]
                 return _Item(("if_" + b.operation.name, c, q), qubits=[q], reads=[c])
+            if angles is not None and len(b.qubits) == 1 and not b.clbits:
+                new = angles.op(b.operation, [qs[body.find_bit(b.qubits[0]).index]], c)
+                if new is None and b.operation.name in ("s", "t"):       # the table has these without a condition only
+                    new = ("if_rz", c, qs[0], ((PI4, float(CONSTANT[b.operation.name])),))
+                if new is not None:
+                    return _item_from_op(new)
         return _Item(inst=inst, qubits=qs, reads=cs)          # opaque control flow: reads its bits
     return _Item(inst=inst, qubits=qs, reads=cs, writes=cs)    # opaque: treat bits as read and written
 
 
-def _append(circuit, op):
+def _append(circuit, op, angles=None):
     name = op[0]
-    if name == "measure":
+    if name in ANGLE_ARGS:
+        form = op[-1]
+        named = _PHASES.get(form[0][1]) if len(form) == 1 and form[0][0] == PI4 else None
+        put = (lambda c: getattr(c, named)(op[-2])) if named else (lambda c: c.rz(angles.radians(form), op[-2]))
+        if name == "rz":
+            put(circuit)
+        else:
+            with circuit.if_test((circuit.clbits[op[1]], 1)):
+                put(circuit)
+    elif name == "measure":
         circuit.measure(op[1], op[2])
     elif name in ("if_x", "if_z"):
         with circuit.if_test((circuit.clbits[op[1]], 1)):
@@ -174,6 +198,7 @@ class Rewriter:
         self.log = []      # (local lhs, local rhs, local discarded bit or None) per rewrite
         self.records = []  # per rewrite: positions S and D, global rhs, global discarded bit (certify.py)
         self.certificate = None
+        self.angles = None # angles.Angles of the current circuit when rotations by any angle take part
 
     def _windows(self, items, i):
         """Grow a window from item i; returns the list of item indices in it."""
@@ -218,6 +243,9 @@ class Rewriter:
                 args = [qmap.setdefault(args[0], len(qmap)), cmap.setdefault(args[1], len(cmap))]
             elif name in ("if_x", "if_z"):
                 args = [cmap.setdefault(args[0], len(cmap)), qmap.setdefault(args[1], len(qmap))]
+            elif name in ANGLE_ARGS:             # without its angle
+                args = [(qmap if kind == "q" else cmap).setdefault(a, len(qmap if kind == "q" else cmap))
+                        for kind, a in zip(ANGLE_ARGS[name], args)]
             elif name == "copy":
                 args = [cmap.setdefault(a, len(cmap)) for a in args]
             else:
@@ -299,7 +327,7 @@ class Rewriter:
 
     def rewrite_circuit(self, circuit, allow_discard=True):
         """Rewrite a QuantumCircuit; self.certificate then holds the record (certify.py)."""
-        items = [_to_item(inst, circuit, self.gates) for inst in circuit.data]
+        items = [_to_item(inst, circuit, self.gates, self.angles) for inst in circuit.data]
         # recurse into the bodies of opaque if_else blocks (plain rules only)
         proofs = {}
         for it in items:
@@ -329,7 +357,7 @@ class Rewriter:
         out = circuit.copy_empty_like()
         for it in items:
             if it.op is not None:
-                _append(out, it.op)
+                _append(out, it.op, self.angles)
             else:
                 out.append(it.inst.operation, it.inst.qubits, it.inst.clbits)
         return out
@@ -339,10 +367,12 @@ def _item_from_op(op):
     name = op[0]
     if name == "measure":
         return _Item(op, qubits=[op[1]], writes=[op[2]])
-    if name in ("if_x", "if_z"):
+    if name in ("if_x", "if_z", "if_rz"):
         return _Item(op, qubits=[op[2]], reads=[op[1]])
     if name == "copy":
         return _Item(op, reads=[op[1]], writes=[op[2]])
+    if name == "rz":
+        return _Item(op, qubits=[op[1]])
     return _Item(op, qubits=op[1:])
 
 
@@ -363,10 +393,12 @@ class DynamicRulesPass(TransformationPass):
     rules' "objective" field when rules is a path or a list, else pass it explicitly.
     matcher="search" is the beam search over window replacements on the modeled schedule
     (search_rewrite.SearchRewriter; duration tables only); search_options go to it.
+    angles=True (graph and search only): rotations by any angle, also conditional on a bit, take part
+    in the rules (angles.py). property_set["dynamic_rules_angles"] then holds the angles' values.
     """
 
     def __init__(self, rules="experiments/rules/rules.json", kinds=("pure", "secondary", "trade"),
-                 use_discard=True, matcher="window", objective=None, search_options=None):
+                 use_discard=True, matcher="window", objective=None, search_options=None, angles=False):
         super().__init__()
         # rules: a path, a list of rule dicts, or an already built lookup table (dict)
         if isinstance(rules, str):
@@ -377,6 +409,9 @@ class DynamicRulesPass(TransformationPass):
             else load_rules(rules, kinds, use_discard)
         self.use_discard = use_discard
         self.matcher = matcher
+        self.angles = angles
+        if angles and matcher == "window":
+            raise ValueError("the window matcher has no rules for rotations by any angle")
         if matcher == "window":
             self.rewriter = Rewriter(self.table)
         elif matcher == "graph":
@@ -393,9 +428,11 @@ class DynamicRulesPass(TransformationPass):
     def run(self, dag):
         self.rewriter.applied = 0
         self.rewriter.log = []
+        self.rewriter.angles = Angles() if self.angles else None
         circuit = dag_to_circuit(dag)
         new = self.rewriter.rewrite_circuit(circuit, allow_discard=self.use_discard)
         self.property_set["dynamic_rules_applied"] = self.rewriter.applied
         self.property_set["dynamic_rules_log"] = list(self.rewriter.log)
         self.property_set["dynamic_rules_certificate"] = self.rewriter.certificate
+        self.property_set["dynamic_rules_angles"] = self.rewriter.angles and self.rewriter.angles.values
         return circuit_to_dag(new)

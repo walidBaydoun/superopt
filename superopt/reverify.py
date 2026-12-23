@@ -31,7 +31,13 @@ def check_windows(log):
     (from tables built on 4 qubits) the Kraus-Gram certificate, which works at any width.
     """
     from .kraus import _wires, equivalent as kraus_equivalent
+    from .angles import equivalent as angles_equivalent
+    from .circuit import ANGLE_ARGS
     for lhs, rhs, discard in log:
+        if any(op[0] in ANGLE_ARGS for op in (*lhs, *rhs)):
+            if not angles_equivalent(lhs, rhs, discard):
+                return False
+            continue
         qs, cs = _wires([tuple(map(tuple, lhs)), tuple(map(tuple, rhs))])
         if max(qs, default=0) < 3 and max(cs, default=0) < 2:
             ok = equivalent(lhs, rhs, discard)

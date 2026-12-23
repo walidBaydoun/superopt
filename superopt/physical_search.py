@@ -90,7 +90,8 @@ class PhysicalSearchPass(TransformationPass):
     """The search mode on a routed circuit (module docstring). Put it in a level-3 staged pass
     manager at post_routing (`with_physical_search`)."""
 
-    def __init__(self, table, couplings, pair_ps=None, search_options=None, prepend_resets=True, check=True):
+    def __init__(self, table, couplings, pair_ps=None, search_options=None, prepend_resets=True, check=True,
+                 angles=False):
         super().__init__()
         self.table = table
         self.couplings = list(couplings)
@@ -98,6 +99,7 @@ class PhysicalSearchPass(TransformationPass):
         self.search_options = dict(search_options or {})
         self.prepend_resets = prepend_resets
         self.check = check
+        self.angles = angles                   # rules for rotations by any angle (angles.py)
         self.stats = {}
 
     def _reset_qubits(self, n):
@@ -125,7 +127,8 @@ class PhysicalSearchPass(TransformationPass):
         circuit = dag_to_circuit(dag)
         work = _expand_swaps(circuit, self._reset_qubits(circuit.num_qubits))
         opts = dict(self.search_options, keep_couplings=self.couplings, pair_ps=self.pair_ps)
-        rp = DynamicRulesPass(self.table, matcher="search", objective="duration", search_options=opts)
+        rp = DynamicRulesPass(self.table, matcher="search", objective="duration", search_options=opts,
+                              angles=self.angles)
         pm = PassManager([rp])
         res = pm.run(work)
         log = pm.property_set["dynamic_rules_log"] or []
@@ -149,11 +152,11 @@ class PhysicalSearchPass(TransformationPass):
         return circuit_to_dag(res)
 
 
-def with_physical_search(target, seed, table, search_options=None, prepend_resets=True, check=True):
+def with_physical_search(target, seed, table, search_options=None, prepend_resets=True, check=True, angles=False):
     """Qiskit's level-3 pass manager for target with PhysicalSearchPass after routing."""
     from qiskit.transpiler import generate_preset_pass_manager
     pm = generate_preset_pass_manager(3, target=target, seed_transpiler=seed)
     pairs, ps = kingston_couplings(target)
-    sp = PhysicalSearchPass(table, pairs, ps, search_options, prepend_resets, check)
+    sp = PhysicalSearchPass(table, pairs, ps, search_options, prepend_resets, check, angles)
     pm.post_routing = PassManager([sp])
     return pm, sp

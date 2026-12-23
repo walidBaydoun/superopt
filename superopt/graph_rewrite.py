@@ -54,12 +54,15 @@ reverify.check_windows re-proves each one exactly.
 import heapq
 from bisect import bisect_left, bisect_right, insort
 
+from .angles import instantiate, options as angle_options, symbolic
+from .circuit import ALL_ARGS, ANGLE_ARGS
 from .ecc_dual import D as DURATION_PS, W as INT_WEIGHT
 from .enumerate import COST_KEYS, op_cost
 from .rewrite_pass import MAX_CLBITS, Rewriter, _Item
 
 DFS_CAP = 4096          # convexity search budget per candidate; above it the candidate is skipped
 RENUMBER_GAP = 1e-6     # smallest key gap before all keys are renumbered
+LOCAL_OPTIONS_MAX = 500_000      # localized sets whose lookups are kept
 
 
 _WEIGHT = {}
@@ -72,6 +75,8 @@ def _by_key(n):
 def op_weight(op):
     """Integer error weight of one op (10^4 x the Kingston weight, ecc_dual.W)."""
     w = _WEIGHT.get(op[0])
+    if w is None and op[0] in ANGLE_ARGS:            # like T, and like a conditional Z
+        w = _WEIGHT[op[0]] = op_weight(("t", 0) if op[0] == "rz" else ("if_z", 0, 0))
     if w is None:
         w = _WEIGHT[op[0]] = sum(INT_WEIGHT[k] * v for k, v in zip(COST_KEYS, op_cost(op)))
     return w
@@ -272,7 +277,7 @@ class GraphRewriter(Rewriter):
     every rewrite must lower it strictly (lexicographically).
     """
 
-    def __init__(self, table, alpha=None, max_qubits=None, objective="weight", check=False):
+    def __init__(self, table, alpha=None, max_qubits=None, objective="weight", check=False, alternatives=None):
         super().__init__(table, alpha, max_qubits)
         if objective not in ("weight", "duration", "tcount"):
             raise ValueError(objective)
@@ -281,6 +286,10 @@ class GraphRewriter(Rewriter):
         self.check = check
         self._canon = {}
         self.stats = {}
+        self.alternatives = alternatives   # search_rewrite.Alternatives; None: table rewrites only
+        # _options' results, kept with the table: every pass of a compilation asks the same ones
+        shared = getattr(table, "local_options", None)
+        self._local_options = {} if shared is None else shared.setdefault(id(alternatives), {})
 
     # ----- costs -----
     def _score(self, ops):
@@ -302,6 +311,60 @@ class GraphRewriter(Rewriter):
         if hit is None:
             hit = self._canon[key] = self.alpha.canonical(local, lc)
         return hit
+
+    def _options(self, local):
+        """What the table (and the alternatives, if any) give for a set on local wires (_localize):
+        [(right side on local wires, discarded local bit or None, is an alternative)]. Rotations by any
+        angle come without their angle, and the right side's angles are over positions (angles.py)."""
+        hit = self._local_options.get(local)
+        if hit is not None:
+            return hit
+        if len(self._local_options) >= LOCAL_OPTIONS_MAX:
+            self._local_options.clear()
+        if any(op[0] in ANGLE_ARGS for op in local):
+            out = self._local_options[local] = angle_options(local, self._options)
+            return out
+        out = []
+
+        def add(rhs, perm, dead, alt):
+            q, c = {x: x for x in range(len(perm[0]))}, {x: x for x in range(len(perm[1]))}
+            nq, nc = self._used(local)
+            placed = self._place(rhs, *perm, {k: v for k, v in q.items() if k < nq}, {k: v for k, v in c.items() if k < nc})
+            if placed is not None:
+                out.append((placed[1], dead, alt))
+        canon, _, perm = self._canonical(local)
+        h = self.table.get((canon, None))
+        if h is not None:
+            add(h[0], perm, None, False)
+        if self.alternatives is not None:
+            for alt in self.alternatives.get(canon):
+                if h is None or tuple(alt) != tuple(h[0]):          # not the table's own move
+                    add(alt, perm, None, True)
+        for lc in range(self._used(local)[1]):
+            canon_d, d, perm_d = self._canonical(local, lc)
+            h = self.table.get((canon_d, d))
+            if h is not None:
+                add(h[0], perm_d, lc, False)
+        self._local_options[local] = out
+        return out
+
+    @staticmethod
+    def _used(local):
+        """Numbers of qubits and bits of a localized set (its wires are 0, 1, ... of each kind)."""
+        n = {"q": 0, "c": 0}
+        for op in local:
+            for kind, x in zip(ALL_ARGS[op[0]], op[1:]):
+                n[kind] = max(n[kind], x + 1)
+        return n["q"], n["c"]
+
+    @staticmethod
+    def _on(rhs, wire):
+        """A right side on local wires put on global ones; wire: {"q": [...], "c": [...]}."""
+        out = []
+        for op in rhs:
+            kinds = ALL_ARGS[op[0]]
+            out.append((op[0], *[wire[kind][x] for kind, x in zip(kinds, op[1:])], *op[1 + len(kinds):]))
+        return out
 
     def _place(self, rhs, qp, cp, qmap, cmap):
         qinv = {qp[k]: k for k in range(len(qp))}
@@ -365,17 +428,7 @@ class GraphRewriter(Rewriter):
             ops = [n.op for n in nodes]
             local, qmap, cmap = self._localize(ops)
             local = tuple(local)
-            options = []
-            canon, _, perm = self._canonical(local)
-            hit = self.table.get((canon, None))
-            if hit is not None:
-                options.append((hit, perm, None))
-            if allow_discard:
-                for gc, lc in cmap.items():
-                    canon_d, d, perm_d = self._canonical(local, lc)
-                    hit_d = self.table.get((canon_d, d))
-                    if hit_d is not None:
-                        options.append((hit_d, perm_d, (gc, lc)))
+            options = self._options(local)
             if not options:
                 continue
             kmax = nodes[-1].key
@@ -383,24 +436,28 @@ class GraphRewriter(Rewriter):
             if D is None:
                 st["not_convex"] = st.get("not_convex", 0) + 1
                 continue
-            for (rhs, _), (qp, cp), dead in options:
-                if dead is not None:
-                    first = g.first_after(dead[0], D, kmax)
-                    if not (first is not None and dead[0] not in first.reads and first.op is not None
-                            and first.op[0] == "measure" and first.op[2] == dead[0]):
+            turns = any(op[0] in ANGLE_ARGS for op in ops)
+            wire = {"q": list(qmap), "c": list(cmap)}
+            for local_rhs, lc, _ in options:
+                if lc is not None:
+                    dead = wire["c"][lc]
+                    if not allow_discard:
                         continue
-                placed = self._place(rhs, qp, cp, qmap, cmap)
-                if placed is None:
-                    continue
-                new_ops, local_rhs = placed
+                    first = g.first_after(dead, D, kmax)
+                    if not (first is not None and dead not in first.reads and first.op is not None
+                            and first.op[0] == "measure" and first.op[2] == dead):
+                        continue
+                new_ops, rule = self._on(local_rhs, wire), None
+                if turns:
+                    new_ops, rule = instantiate(ops, new_ops), new_ops
                 gain = self._gain(ops, new_ops)
                 if gain <= (0,) * len(gain):          # must lower the objective lexicographically
                     st["not_improving"] = st.get("not_improving", 0) + 1
                     continue
                 rank = (gain, len(S), tuple(-n.key for n in nodes))
                 if best is None or rank > best[0]:
-                    best = (rank, nodes, D, new_ops, (local, local_rhs, None if dead is None else dead[1]),
-                            None if dead is None else dead[0])
+                    best = (rank, nodes, D, new_ops, (symbolic(local) if turns else local, local_rhs, lc),
+                            None if lc is None else dead, rule)
         return best
 
     # ----- driver -----
@@ -410,10 +467,12 @@ class GraphRewriter(Rewriter):
             n.queued = True
 
     def _apply(self, g, heap, found):
-        _, nodes, D, new_ops, entry, dead_bit = found
+        _, nodes, D, new_ops, entry, dead_bit, rule = found
         self.records.append({"S": [g.position(n) for n in nodes],
                              "D": sorted(g.position(d) for d in D),
                              "rhs": [list(op) for op in new_ops], "discard": dead_bit})
+        if rule is not None:
+            self.records[-1]["rule"] = [list(op) for op in rule]
         seeds = set(D)
         for s in nodes:
             seeds.update(g.neighbors(s))

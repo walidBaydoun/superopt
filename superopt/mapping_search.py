@@ -224,7 +224,7 @@ def _pass_manager(target, seed, layout_pass=None, after_routing=None, post_layou
     return pm
 
 
-def circuit_versions(circuit, table, alternatives=None, names=VERSIONS, check=True):
+def circuit_versions(circuit, table, alternatives=None, names=VERSIONS, check=True, angles=False):
     """[(name, circuit)]: the input and its proved rewrites, without repeats."""
     out = []
     for name in names:
@@ -234,7 +234,7 @@ def circuit_versions(circuit, table, alternatives=None, names=VERSIONS, check=Tr
             opts = {} if name == "greedy" else {
                 "matcher": "search",
                 "search_options": dict(SEARCH, alternatives=alternatives, alt_strict=True)}
-            rules = DynamicRulesPass(table, objective="duration", **({"matcher": "graph"} | opts))
+            rules = DynamicRulesPass(table, objective="duration", angles=angles, **({"matcher": "graph"} | opts))
             pm = PassManager([rules])
             res = pm.run(circuit.copy())
             if check:
@@ -268,7 +268,7 @@ def gate_forms(circuit, target, seed, pair_ps, keep):
 
 def search_mappings(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS,
                     tries=100, finish=3, within=1.05, physical=True, prepend_resets="ancillas", check=True,
-                    gates=0, fast=False):
+                    gates=0, fast=False, angles=False):
     """The joint search (module docstring) for one seed.
 
     measure(mapped circuit) -> (circuit, time) gives the finished circuit's device time and may
@@ -276,6 +276,7 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
     A shortlisted pair whose scheduled time is over `within` times the shortest is not finished.
     physical=False leaves out the search on the routed circuit (to measure what it adds).
     gates: how many forms with gates in place of feed-forward to try as well (module docstring).
+    angles: use rules for rotations by any angle (angles.py), before and after routing.
     fast: cut compile time (module docstring); the mapping, and so the result, can differ a little.
     Returns (circuit, time, report); report lists every finished candidate."""
     if measure is None:
@@ -285,7 +286,7 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
     results = []
 
     def run(name, version, label, mapping=None, layout_pass=None, rules=physical):
-        after = PhysicalSearchPass(table, pairs, pair_ps, options, prepend_resets, check) if rules else None
+        after = PhysicalSearchPass(table, pairs, pair_ps, options, prepend_resets, check, angles) if rules else None
         if mapping is not None:
             layout_pass = UseMapping(mapping)
         t = time.perf_counter()
@@ -295,12 +296,12 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
             "routed_ps": getattr(mapping, "time", None), "seconds": time.perf_counter() - t}))
 
     t0 = time.perf_counter()
-    candidates = [(name, version, 0) for name, version in circuit_versions(circuit, table, alternatives, versions, check)]
+    candidates = [(name, version, 0) for name, version in circuit_versions(circuit, table, alternatives, versions, check, angles)]
     t1 = time.perf_counter()
     forms = gate_forms(circuit, target, seed, pair_ps, gates) if gates else []
     t2 = time.perf_counter()
     for g, (form, c) in enumerate(forms, 1):
-        candidates += [(f"{form}, {name}", version, g) for name, version in circuit_versions(c, table, alternatives, versions, check)]
+        candidates += [(f"{form}, {name}", version, g) for name, version in circuit_versions(c, table, alternatives, versions, check, angles)]
     t3 = time.perf_counter()
     ranked, ranking_s = [[] for _ in range(len(forms) + 1)], 0.0      # one list for the input, one for every form
     for i, (name, version, group) in enumerate(candidates):
