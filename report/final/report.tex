@@ -78,7 +78,7 @@ Our main contributions are:
 \end{itemize}
 
 \section{Related Work}\label{sec:related}
-\textbf{Superoptimizers.} Quartz~\cite{xu2022quartz} and Queso~\cite{xu2023queso} enumerate short unitary circuits to discover rewrite rules. Quartz proves its rules with an SMT solver; Queso groups circuits by random evaluation, and its rules are correct with high probability. GUOQ~\cite{xu2025guoq} combines such rules with resynthesis, and tzap~\cite{albarghouthi2026tzap} uses exact Clifford+$T$ tables with a hash filter. We extend enumeration to circuits with measurement, reset and feed-forward, where equality is between channels and not unitaries. Quartz and Queso handle symbolic rotation angles; we do not.
+\textbf{Superoptimizers.} Quartz~\cite{xu2022quartz} and Queso~\cite{xu2023queso} enumerate short unitary circuits to discover rewrite rules. Quartz proves its rules with an SMT solver; Queso groups circuits by random evaluation, and its rules are correct with high probability. QSymb~\cite{qiang2026qsymb} synthesizes compact unitary rule sets that are complete up to a chosen size, with rules of up to five gates on at most three qubits, and adds symbolic rules that go beyond this bound. GUOQ~\cite{xu2025guoq} combines such rules with resynthesis, and tzap~\cite{albarghouthi2026tzap} uses exact Clifford+$T$ tables with a hash filter. We extend enumeration to circuits with measurement, reset and feed-forward, where equality is between channels and not unitaries. Quartz, Queso and QSymb handle symbolic rotation angles; we do not.
 
 \textbf{Dynamic circuits.} AC/DC~\cite{niu2024acdc} numerically synthesizes dynamic circuits for target states and unitaries; its outputs are circuits, not reusable proved rules. Chen et al.~\cite{chen2025reducing} remove mid-circuit measurements and resets using a probabilistic circuit model, and Chen~\cite{chen2025branch} exploits branch-specific opportunities through branch expansion. Fulginiti et al.~\cite{fulginiti2026simplification} use static analysis to simplify classically controlled operations, and Fulginiti and Chen~\cite{fulginiti2026bqcp} propagate known quantum and classical values across branches. MBUndo~\cite{yang2026mbundo} finds sound opportunities for measurement-based uncomputation. DynamiQ~\cite{benbetka2026dynamiq} maps circuits with loops and conditionals onto the device. The closest work is qlin~\cite{malarchick2026qlin}: it targets the latency of dynamic circuits with a small set of control-flow rewrites on the logical circuit and validates its outputs with a checker proved sound in Lean. Our rules come from enumeration and act on routed circuits as well, but our checker has no machine-checked proof.
 
@@ -241,7 +241,7 @@ Total & 2--11 logical qubits & 100\\
 
 \textbf{Random circuits.} Random dynamic circuits with $n$ qubits and depth parameter $6n$, at 14 sizes from 2 to 156 qubits.
 
-\textbf{Standard suites.} 180 circuits: 125 of MQT Bench~\cite{quetschlich2023mqtbench} and 55 of QASMBench~\cite{li2023qasmbench}, 4 to 151 qubits wide. Of these, 22 are dynamic and 158 measure only at the end. We left out 40 circuits with more than 3,000 instructions after Qiskit's logical optimization, two that could not be read back from their files, and one that reached the memory limit.
+\textbf{Standard suites.} 180 circuits: 125 of MQT Bench~\cite{quetschlich2023mqtbench} and 55 of QASMBench~\cite{li2023qasmbench}, 2 to 151 qubits wide. Of these, 22 are dynamic and 158 measure only at the end. We left out 40 circuits with more than 3,000 instructions after Qiskit's logical optimization, two that could not be read back from their files, and one that reached the memory limit.
 
 \subsection{Baselines}
 The first version compares seven pipelines:
@@ -495,7 +495,10 @@ Used for the design & 60 & 9.3 $\pm$ 1.6 & 12.2 $\pm$ 2.5 & 29.5 $\pm$ 4.9 & 27.
 \item Against O3 with the same compile time the cut is \cut{11.8}{2.5} on all circuits and \cut{7.8}{2.5} on the unseen ones. On five circuits the joint search is then longer: QFT at 32 qubits, the entangled QFT at 4 and 32, and two 4-qubit multipliers.
 \item The means of the six seeds lie between 17.8\% and 18.3\%. By construction, no run is longer than O3's with the same seed.
 \item It costs time: 39~s per circuit on average against 0.8~s for O3.
-\item On the 22 dynamic circuits the cut is \cut{19.1}{11.0}, and \cut{17.5}{10.1} at the same compile time.
+\item On the 22 dynamic circuits the cut is \cut{19.1}{11.0} with a median of only 4.4\%, and \cut{17.5}{10.1} at the same compile time. A few circuits gain a lot and many gain little.
+\item In families that the design never used, little is gained. Of the 120 circuits, 45 come from families of which no width was used for the design. Their cut is \cut{3.1}{2.7}, with a median of 0.0\%. Only 5 of them need SWAPs, so this group says little about routed circuits. Some are GHZ-like chains that the design set holds under another name.
+\item One family matters for the averages. Without the all-pairs variational family (\texttt{vqe\_two\_local}) the cuts are 16.8\% on all circuits, 11.4\% on the unseen ones and 6.8\% on those at the same compile time.
+\item Circuits of one family are not independent. Resampling whole families instead of circuits gives 95\% intervals of 13.6\% to 23.0\% on all circuits, 8.5\% to 17.0\% on the unseen ones and 4.6\% to 11.7\% on those at the same compile time.
 \end{itemize}
 The spread between families is wide (Table~\ref{tab:families}). The largest cut on an unseen circuit, 89.4\%, is on a 32-qubit variational circuit with entangling gates between all pairs. GHZ, QNN and similar chains that fit the lattice gain almost nothing, and the dynamic QFT, which has no two-qubit gate, gains nothing at all.
 
@@ -523,22 +526,24 @@ MIRAGE's published code counts costs but does not return circuits that compute t
 \caption{Joint Search Against Three Other Compilers on Circuits Not Used for Its Design}
 \label{tab:tools}
 \footnotesize\setlength{\tabcolsep}{7pt}
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Tool & $n$ & Tool's mean cut (\%) & Our mean cut (\%) & Our duration / tool's & Ours shorter / same / longer\\
+ & & \multicolumn{2}{c}{Tool's cut (\%)} & \multicolumn{2}{c}{Our cut (\%)} & Our duration / & Ours shorter /\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Tool & $n$ & Mean & Median & Mean & Median & tool's & same / longer\\
 \midrule
 % BEGIN tools
-quspect & 105 & 15.6 $\pm$ 3.7 & 12.4 $\pm$ 3.1 & 1.04 (0.98--1.11) & 55 / 12 / 38\\
-\quad need SWAPs & 59 & 28.2 $\pm$ 4.3 & 21.7 $\pm$ 4.1 & 1.09 (0.98--1.21) & 20 / 2 / 37\\
-\quad need none & 46 & $-$0.5 $\pm$ 0.3 & 0.4 $\pm$ 0.5 & 0.99 (0.98--1.00) & 35 / 10 / 1\\
-\quad same compile time & 105 & 17.3 $\pm$ 3.9 & 12.6 $\pm$ 3.1 & 1.07 (1.02--1.12) & 51 / 12 / 42\\
+quspect & 105 & 15.6 $\pm$ 3.7 & 10.5 & 12.4 $\pm$ 3.1 & 4.5 & 1.04 (0.98--1.11) & 55 / 12 / 38\\
+\quad need SWAPs & 59 & 28.2 $\pm$ 4.3 & 22.5 & 21.7 $\pm$ 4.1 & 20.3 & 1.09 (0.98--1.21) & 20 / 2 / 37\\
+\quad need none & 46 & $-$0.5 $\pm$ 0.3 & $-$0.4 & 0.4 $\pm$ 0.5 & 0.0 & 0.99 (0.98--1.00) & 35 / 10 / 1\\
+\quad same compile time & 105 & 17.3 $\pm$ 3.9 & 10.7 & 12.6 $\pm$ 3.1 & 4.5 & 1.07 (1.02--1.12) & 51 / 12 / 42\\
 \midrule
-MIRAGE & 101 & $-$5.7 $\pm$ 12.1 & 12.0 $\pm$ 3.2 & 0.86 (0.80--0.93) & 51 / 37 / 13\\
-\quad need SWAPs & 55 & 4.5 $\pm$ 7.5 & 21.8 $\pm$ 4.4 & 0.81 (0.73--0.89) & 42 / 1 / 12\\
-\quad need none & 46 & $-$17.9 $\pm$ 25.1 & 0.3 $\pm$ 0.4 & 0.93 (0.84--1.03) & 9 / 36 / 1\\
+MIRAGE & 101 & $-$5.7 $\pm$ 12.1 & 0.0 & 12.0 $\pm$ 3.2 & 4.0 & 0.86 (0.80--0.93) & 51 / 37 / 13\\
+\quad need SWAPs & 55 & 4.5 $\pm$ 7.5 & 6.3 & 21.8 $\pm$ 4.4 & 19.6 & 0.81 (0.73--0.89) & 42 / 1 / 12\\
+\quad need none & 46 & $-$17.9 $\pm$ 25.1 & 0.0 & 0.3 $\pm$ 0.4 & 0.0 & 0.93 (0.84--1.03) & 9 / 36 / 1\\
 \midrule
-qlin & 9 & 14.7 $\pm$ 20.8 & 10.6 $\pm$ 13.1 & 1.10 (0.72--1.68) & 6 / 0 / 3\\
-\quad same compile time & 9 & 15.7 $\pm$ 20.6 & 10.5 $\pm$ 13.0 & 1.11 (0.73--1.69) & 5 / 0 / 4\\
+qlin & 9 & 14.7 $\pm$ 20.8 & 0.6 & 10.6 $\pm$ 13.1 & 3.6 & 1.10 (0.72--1.68) & 6 / 0 / 3\\
+\quad same compile time & 9 & 15.7 $\pm$ 20.6 & 3.6 & 10.5 $\pm$ 13.0 & 3.6 & 1.11 (0.73--1.69) & 5 / 0 / 4\\
 % END tools
 \bottomrule
 \end{tabular}
@@ -554,7 +559,7 @@ qlin & 9 & 14.7 $\pm$ 20.8 & 10.6 $\pm$ 13.1 & 1.10 (0.72--1.68) & 6 / 0 / 3\\
 \label{fig:quspect}
 \end{figure}
 
-\textbf{quspect is ahead of us on average} (Table~\ref{tab:tools}, Fig.~\ref{fig:quspect}). It cuts \cut{15.6}{3.7} against our \cut{12.4}{3.1}. We are shorter on more circuits (55 against 38), but mostly by little: ours is more than 3\% shorter on 17 circuits, quspect's on 34. With one run each, the interval of the ratio still includes 1. At the same compile time it does not, and quspect is ahead. It is also faster, with 5.0~s per run against 44.2~s for ours on the same circuits, and it uses fewer CZ gates (35,468 in total, against 47,541 for ours and 45,829 for O3).
+\textbf{quspect is ahead of us on average} (Table~\ref{tab:tools}, Fig.~\ref{fig:quspect}). It cuts \cut{15.6}{3.7} against our \cut{12.4}{3.1}, with medians of 10.5\% and 4.5\%. We are shorter on more circuits (55 against 38), but mostly by little: ours is more than 3\% shorter on 17 circuits, quspect's on 34. With one run each, the interval of the ratio still includes 1. At the same compile time it does not, and quspect is ahead. It is also faster, with 5.0~s per run against 44.2~s for ours on the same circuits, and it uses fewer CZ gates (35,468 in total, against 47,541 for ours and 45,829 for O3).
 
 The gap lies in arithmetic. On the 20 adders and multipliers quspect cuts 34.9\% and we cut 16.8\%. On the other 85 circuits the two are level, 11.1\% and 11.3\%. Our side of that average leans on one 32-qubit variational circuit, on which we cut 89.4\% and quspect does not improve on O3. quspect resynthesizes blocks of the circuit numerically, while our rules see at most five operations at a time and are exact. Keeping the shorter of the two outputs for each circuit would cut 18.2\%, so the two methods find different savings, and starting our search from resynthesized versions is a natural next step.
 
@@ -572,7 +577,7 @@ Every output of the second version's rule passes and searches is proved by repla
 \item \textbf{Mapped circuits.} The proofs do not cover Qiskit's mapping. For the 76 joint-search outputs that fit an exact simulation we compared the exact output distribution of the final circuit with that of the input. They agree to $10^{-12}$ on 71. Five 16-qubit circuits with very small rotations differ by up to $1.9\cdot10^{-5}$. On the one that we traced, the difference arises in Qiskit's \texttt{CommutativeCancellation} pass, and plain O3 shows differences of the same size.
 \item \textbf{Other compilers.} All 329 outputs of the first seed use only allowed gates and couplers. We could simulate 161, and all are right. The other 168 are too large and were \emph{not} checked for equivalence.
 \end{itemize}
-The implementation has 706 automated tests.
+The implementation has 714 automated tests.
 
 \section{First Version: Rules and Whole-Program Methods}\label{sec:first}
 This section keeps the results of the first version, with its window matcher and Clifford rules. They matter for two reasons: the whole-program methods show how much of a gain needs assumptions that a rule does not make, and this is the only part of the work with simulated fidelity.
@@ -665,7 +670,7 @@ IBM does not publish the latency of a classical copy. Rescheduling the fixed cir
 \item \textbf{Angles.} Rotations that are not multiples of $\pi/4$ are opaque to the rules. Circuits such as the QFT gain mainly from the mapping.
 \item \textbf{Routing.} The joint search chooses among mappings that SABRE produces. It does not place SWAP gates itself.
 \item \textbf{Compile time.} The joint search is about 50 times slower than O3. At equal compile time its lead shrinks, and on a few circuits it is lost.
-\item \textbf{Seen families.} The 120 circuits not used for the design are mostly other widths of families that were. They are unseen circuits, not unseen kinds of circuits.
+\item \textbf{Seen families.} The 120 circuits not used for the design are mostly other widths of families that were. They are unseen circuits, not unseen kinds of circuits. On the 45 that come from other families the cut is 3.1\%.
 \item \textbf{Checker.} The certificate checker is exact but is itself ordinary code, without a machine-checked proof, unlike qlin's. The proof of Lemma~\ref{lem:fp} concerns completeness only: an error in it could hide a rule but not make one wrong.
 \item \textbf{Comparison.} The other compilers aim at other goals, such as fewer two-qubit gates or lower depth, and are judged here by our clock.
 \end{itemize}

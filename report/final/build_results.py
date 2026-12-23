@@ -227,6 +227,24 @@ def t_half(values):
     return float(t.ppf(0.975, n - 1) * st.stdev(values) / math.sqrt(n))
 
 
+def family(key):
+    """The suite and family of a circuit key such as mqt_qft_32."""
+    return key.rsplit("_", 1)[0]
+
+
+def family_interval(per_circuit, column, draws=100_000):
+    """95% bootstrap interval of the mean cut when whole families are resampled."""
+    import numpy as np
+    groups = {}
+    for key, v in per_circuit.items():
+        groups.setdefault(family(key), []).append(v[column][0])
+    total = np.array([sum(g) for g in groups.values()])
+    size = np.array([len(g) for g in groups.values()])
+    pick = np.random.default_rng(0).integers(len(total), size=(draws, len(total)))
+    low, high = np.percentile(total[pick].sum(1) / size[pick].sum(1), [2.5, 97.5])
+    return f"{low:.1f}\\% to {high:.1f}\\%"
+
+
 # ---------------------------------------------------------------- tables
 
 def table_joint(R):
@@ -257,8 +275,8 @@ def table_tools(R):
             continue
         name, g = r
         q = g["ours_over_tool_geomean"]
-        out.append(f"{name} & {g['circuits']} & {pm(g['tool_cut'])} & {pm(g['ours_cut'])} & "
-                   f"{q[0]:.2f} ({q[1]:.2f}--{q[2]:.2f}) & {g['win']} / {g['tie']} / {g['loss']}\\\\")
+        out.append(f"{name} & {g['circuits']} & {pm(g['tool_cut'])} & {pct(g['median_tool_cut'])} & "
+                   f"{pm(g['ours_cut'])} & {pct(g['median_ours_cut'])} & {q[0]:.2f} ({q[1]:.2f}--{q[2]:.2f}) & {g['win']} / {g['tie']} / {g['loss']}\\\\")
     return out
 
 
@@ -481,6 +499,23 @@ def claims(R):
     yield f"the cut is {cut(al['joint_vs_o3_same_compile_time'])} on all circuits and {cut(un['joint_vs_o3_same_compile_time'])} on the unseen ones"
     seeds = m["by_seed"].values()
     yield f"between {min(seeds):.1f}\\% and {max(seeds):.1f}\\%"
+    per, equal = m["per_circuit"], "joint_vs_o3_same_compile_time"
+    unseen = {k: v for k, v in per.items() if not v["develop"]}
+    designed = {family(k) for k, v in per.items() if v["develop"]}
+    new = {k: v for k, v in unseen.items() if family(k) not in designed}
+    cuts = [v["joint"][0] for v in new.values()]
+    yield (f"Of the 120 circuits, {len(new)} come from families of which no width was used for the design. Their cut is "
+           f"{cut((st.mean(cuts), t_half(cuts)))}, with a median of {st.median(cuts):.1f}\\%. Only {sum(v['needs_swaps'] for v in new.values())} of them")
+    yield f"On the {len(new)} that come from other families the cut is {st.mean(cuts):.1f}\\%"
+    without = lambda rows, column: st.mean(v[column][0] for k, v in rows.items() if "vqe_two_local" not in k)
+    yield (f"the cuts are {without(per, 'joint'):.1f}\\% on all circuits, {without(unseen, 'joint'):.1f}\\% on the unseen ones and "
+           f"{without(unseen, equal):.1f}\\% on those at the same compile time")
+    yield (f"95\\% intervals of {family_interval(per, 'joint')} on all circuits, {family_interval(unseen, 'joint')} on the unseen ones "
+           f"and {family_interval(unseen, equal)} on those at the same compile time")
+    suite = R["standard_suites"]["circuits"]
+    yield f"{min(x['qubits'] for x in suite)} to {max(x['qubits'] for x in suite)} qubits wide"
+    dynamic_keys = [f"{x['suite']}_{x['family']}_{x['width']}" for x in suite if x["dynamic"]]
+    yield f"with a median of only {st.median(per[k]['joint'][0] for k in dynamic_keys):.1f}\\%"
     yield f"{m['compile_s']['joint'][0]:.0f}~s per circuit on average against {m['compile_s']['o3'][0]:.1f}~s"
     yield f"cuts are {al['joint_vs_o3_same_compile_time'][0]:.1f}\\% and {un['joint_vs_o3_same_compile_time'][0]:.1f}\\%"
     top = max(v["joint"][0] for v in m["per_circuit"].values() if not v["develop"])
@@ -493,7 +528,7 @@ def claims(R):
     dynamic = [x["joint_cut"][0] for k, x in R["dynamic_pairs"]["per_circuit"].items() if "-dyn" in k]
     yield f"by {cut((st.mean(dynamic), t_half(dynamic)))} on {len(dynamic)} circuits"
     all_q = q["best"]["all"]
-    yield f"It cuts {cut(all_q['tool_cut'])} against our {cut(all_q['ours_cut'])}"
+    yield f"It cuts {cut(all_q['tool_cut'])} against our {cut(all_q['ours_cut'])}, with medians of {all_q['median_tool_cut']:.1f}\\% and {all_q['median_ours_cut']:.1f}\\%"
     yield f"more circuits ({all_q['win']} against {all_q['loss']})"
     yield (f"more than 3\\% shorter on {sum(x['ours_us'] < 0.97 * x['tool_us'] for x in tools.values())} circuits, quspect's on "
            f"{sum(x['tool_us'] < 0.97 * x['ours_us'] for x in tools.values())}")
