@@ -22,6 +22,12 @@ and feed-forward (feedforward.py): each form is scored on GATE_TRIES mappings, t
 through steps 1 to 3 as further inputs, with GATE_FINISH pairs finished for each. The candidates of the search without them are all still
 finished, so for a given seed the output is never slower than with gates=0.
 
+With `fast`, three steps that cost compile time and rarely change the result are cut: the search on
+level 3's own mapping when that mapping is more than `within` slower than the best one found, Qiskit's
+VF2PostLayout on the candidates (it moves a routed circuit to qubits with lower errors, which this
+search does not score), and SABRE's separate mapping of every one-qubit conditional (_Closed). Level 3
+itself still runs unchanged, so the output is never slower than it.
+
 Proof
 -----
 Every rewrite, before and after routing, is proved as in the other passes (certify.Checker and
@@ -38,7 +44,7 @@ from qiskit.circuit import IfElseOp, Instruction
 from qiskit.converters import circuit_to_dag
 from qiskit.transpiler import PassManager, PropertySet, generate_preset_pass_manager
 from qiskit.transpiler.basepasses import TransformationPass
-from qiskit.transpiler.passes import SabreLayout, VF2Layout
+from qiskit.transpiler.passes import SabreLayout, VF2Layout, VF2PostLayout
 
 from .feedforward import gate_versions
 from .physical_search import PhysicalSearchPass, kingston_couplings
@@ -129,7 +135,8 @@ class RankMappings(TransformationPass):
     sets it), which is left in self.own; with qiskit None, with the fastest. Nothing is found when the circuit fits the
     couplers without a SWAP: Qiskit's VF2Layout finds that first and SabreLayout does not run.
     close: hide conditionals on one qubit from SabreLayout (_Closed), which is much faster but can give
-    other mappings than Qiskit's own; used for the forms with gates in place of feed-forward."""
+    other mappings than Qiskit's own; used for the forms with gates in place of feed-forward, and
+    with `fast`."""
 
     def __init__(self, target, pair_ps, seed, tries, keep, close=False):
         super().__init__()
@@ -182,11 +189,19 @@ def _apply(layout_pass, mapping):
     return copy.deepcopy(mapping.dag)
 
 
-def _pass_manager(target, seed, layout_pass=None, after_routing=None):
+def _pass_manager(target, seed, layout_pass=None, after_routing=None, post_layout=True):
     """Qiskit's level 3, with layout_pass in place of SabreLayout and after_routing after routing.
     With a mapping already found, VF2Layout (which looks for a layout without SWAPs, up to 10 s on
-    a wide circuit) has failed on this circuit before, so it is left out."""
+    a wide circuit) has failed on this circuit before, so it is left out.
+    post_layout=False leaves out VF2PostLayout after routing."""
     pm = generate_preset_pass_manager(3, target=target, seed_transpiler=seed)
+    if not post_layout:
+        stage = PassManager()
+        for task in pm.routing._tasks:
+            for c in (task if isinstance(task, list) else [task]):
+                if not any(isinstance(t, VF2PostLayout) for t in getattr(c, "tasks", ())):
+                    stage.append(c)
+        pm.routing = stage
     if layout_pass is not None:
         stage, hits = PassManager(), 0
         for task in pm.layout._tasks:
@@ -253,7 +268,7 @@ def gate_forms(circuit, target, seed, pair_ps, keep):
 
 def search_mappings(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS,
                     tries=100, finish=3, within=1.05, physical=True, prepend_resets="ancillas", check=True,
-                    gates=0):
+                    gates=0, fast=False):
     """The joint search (module docstring) for one seed.
 
     measure(mapped circuit) -> (circuit, time) gives the finished circuit's device time and may
@@ -261,6 +276,7 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
     A shortlisted pair whose scheduled time is over `within` times the shortest is not finished.
     physical=False leaves out the search on the routed circuit (to measure what it adds).
     gates: how many forms with gates in place of feed-forward to try as well (module docstring).
+    fast: cut compile time (module docstring); the mapping, and so the result, can differ a little.
     Returns (circuit, time, report); report lists every finished candidate."""
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
@@ -273,7 +289,7 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
         if mapping is not None:
             layout_pass = UseMapping(mapping)
         t = time.perf_counter()
-        mapped, end = measure(_pass_manager(target, seed, layout_pass, after).run(version))
+        mapped, end = measure(_pass_manager(target, seed, layout_pass, after, mapping is None or not fast).run(version))
         results.append((end, len(results), mapped, {
             "version": name, "mapping": label, "rules_after_routing": rules, "time": end,
             "routed_ps": getattr(mapping, "time", None), "seconds": time.perf_counter() - t}))
@@ -288,11 +304,11 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
     t3 = time.perf_counter()
     ranked, ranking_s = [[] for _ in range(len(forms) + 1)], 0.0      # one list for the input, one for every form
     for i, (name, version, group) in enumerate(candidates):
-        rank = RankMappings(target, pair_ps, seed, tries, finish, close=bool(group))
+        rank = RankMappings(target, pair_ps, seed, tries, finish, close=fast or bool(group))
         if name == "input":
             run(name, version, "qiskit", layout_pass=rank, rules=False)     # level 3 itself
             results[0][3]["seconds"] -= rank.seconds
-            if physical:
+            if physical and not (fast and rank.found and rank.own.time > within * rank.found[0].time):
                 run(name, version, "qiskit", rank.own)
         else:
             _up_to_layout(target, seed, rank, version)

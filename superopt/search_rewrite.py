@@ -71,10 +71,11 @@ same in every topological order, and liveness is checked again during the replay
 """
 from .certify import Checker
 from .ecc_dual import D as DURATION_PS
+from .circuit import OP_ARGS
 from .graph_rewrite import GraphRewriter, _Graph, _item_from_op
 from .rewrite_pass import MAX_CLBITS
 
-ALT = "alternative"                 # tag of a move to an alternative equal piece (no serial gain needed)
+LOCAL_OPTIONS_MAX = 500_000          # localized sets whose lookups are kept
 
 
 class ReplayError(AssertionError):
@@ -356,6 +357,10 @@ class SearchRewriter(GraphRewriter):
         self._next_id = 0
         self._opts = {}                    # codes of a candidate set's ops -> its moves
         self._protos = {}                  # op -> _Proto
+        self._quiet = set()                # local searches that changed nothing (_local_search)
+        # _options' results, kept with the table: every search of a compilation asks the same ones
+        shared = getattr(table, "local_options", None)
+        self._local_options = {} if shared is None else shared.setdefault(id(alternatives), {})
 
     # ----- instructions -----
     def _proto(self, op):
@@ -374,50 +379,71 @@ class SearchRewriter(GraphRewriter):
         return self._fresh(_Proto(item, -1, (0, 0)) if item.op is None else self._proto(item.op))
 
     # ----- moves in a local part -----
-    def _options(self, ops):
-        """Table hits for a candidate set: [(rhs, tag), perm, None or (global bit, local bit), local, qmap, cmap)]."""
-        local, qmap, cmap = self._localize(ops)
-        local = tuple(local)
+    def _options(self, local):
+        """What the table and the alternatives give for a set on local wires (_localize):
+        [(right side on local wires, discarded local bit or None, is an alternative)]."""
+        hit = self._local_options.get(local)
+        if hit is not None:
+            return hit
         out = []
+
+        def add(rhs, perm, dead, alt):
+            q, c = {x: x for x in range(len(perm[0]))}, {x: x for x in range(len(perm[1]))}
+            nq, nc = self._used(local)
+            placed = self._place(rhs, *perm, {k: v for k, v in q.items() if k < nq}, {k: v for k, v in c.items() if k < nc})
+            if placed is not None:
+                out.append((placed[1], dead, alt))
         canon, _, perm = self._canonical(local)
         h = self.table.get((canon, None))
         if h is not None:
-            out.append((h, perm, None, local, qmap, cmap))
+            add(h[0], perm, None, False)
         if self.alternatives is not None:
             for alt in self.alternatives.get(canon):
                 if h is None or tuple(alt) != tuple(h[0]):          # not the table's own move
-                    out.append(((alt, ALT), perm, None, local, qmap, cmap))
-        for gc, lc in cmap.items():
+                    add(alt, perm, None, True)
+        for lc in range(self._used(local)[1]):
             canon_d, d, perm_d = self._canonical(local, lc)
             h = self.table.get((canon_d, d))
             if h is not None:
-                out.append((h, perm_d, (gc, lc), local, qmap, cmap))
+                add(h[0], perm_d, lc, False)
+        if len(self._local_options) >= LOCAL_OPTIONS_MAX:
+            self._local_options.clear()
+        self._local_options[local] = out
         return out
+
+    @staticmethod
+    def _used(local):
+        """Numbers of qubits and bits of a localized set (its wires are 0, 1, ... of each kind)."""
+        n = {"q": 0, "c": 0}
+        for op in local:
+            for kind, x in zip(OP_ARGS[op[0]], op[1:]):
+                n[kind] = max(n[kind], x + 1)
+        return n["q"], n["c"]
 
     def _replacements(self, ops):
         """The moves a candidate set with these ops allows wherever it stands: placed on its wires, on
         allowed couplings only, and lowering the serial duration unless they are alternatives."""
+        local, qmap, cmap = self._localize(ops)
+        local = tuple(local)
+        options = self._options(local)
+        if not options:
+            return ()
         out = []
         serial, weight = self._score(ops)
-        for (rhs, tag), (qp, cp), dead, local, qmap, cmap in self._options(ops):
-            placed = self._place(rhs, qp, cp, qmap, cmap)
-            if placed is None:
-                continue
-            new_ops, local_rhs = placed
+        wire = {"q": list(qmap), "c": list(cmap)}  # local index -> global (both maps number in order)
+        for local_rhs, dead, alt in options:
+            new_ops = [(op[0], *[wire[kind][x] for kind, x in zip(OP_ARGS[op[0]], op[1:])]) for op in local_rhs]
             if self._pairs is not None and any(
                     op[0] == "cx" and frozenset(op[1:3]) not in self._pairs for op in new_ops):
                 continue                           # a coupling the input does not have
-            if tag is ALT:                         # judged by the schedule alone
+            s, w = self._score(new_ops)
+            if alt:                                # judged by the schedule alone
                 if tuple(new_ops) == ops:
                     continue
-            else:
-                gain = self._gain(list(ops), new_ops)
-                if gain <= (0,) * len(gain):
-                    continue
-            s, w = self._score(new_ops)
-            out.append(_Move(tuple(self._proto(op) for op in new_ops), new_ops,
-                             (local, local_rhs, None if dead is None else dead[1]),
-                             None if dead is None else dead[0], tag is ALT, s - serial, w - weight))
+            elif (s, w) >= (serial, weight):
+                continue
+            out.append(_Move(tuple([self._proto(op) for op in new_ops]), new_ops, (local, local_rhs, dead),
+                             None if dead is None else wire["c"][dead], alt, s - serial, w - weight))
         return out
 
     def _moves(self, protos, is_fresh, dead_after, allow_discard):
@@ -540,12 +566,23 @@ class SearchRewriter(GraphRewriter):
             r = [ready.get(w, 0) for w in wires]
             return max(r, default=0), sum(r), serial, weight
 
+        memo = None
+        if self.children == 1:
+            # The same part seen before, with its wires ready at the same times up to a common shift, in
+            # a search that changed nothing: nothing changes now either (later passes meet many of these).
+            shift = min(ready0.values()) if len(ready0) == len(wires) else 0
+            opaque = {i: k for k, i in enumerate(sorted(e.id for e in entries if e.p.op is None))}
+            memo = (tuple([e.p.code if e.p.op is not None else (id(e.p.item.inst), opaque[e.id]) for e in entries]),
+                    tuple([e.id in fresh for e in entries]), tuple([ready0.get(w, -1) - shift for w in wires]),
+                    tuple([dead_after.get(w >> 1, False) for w in wires if w & 1]))
         # ties are broken by the circuit itself, not by the order moves were generated in
         ready = dict(ready0)
         for e in entries:
             _advance(e.p, ready)
         start = _Local(finish(ready, sum(e.p.serial for e in entries), sum(e.p.weight for e in entries)),
                        tuple(e.p.op if e.p.op is not None else ("@", e.id) for e in entries), (), entries)
+        if memo in self._quiet:
+            return [start]
         seen = {start.sig}
         results = [start]
         frontier = [start]
@@ -595,6 +632,8 @@ class SearchRewriter(GraphRewriter):
             results += kids
             self.stats["local_states"] = self.stats.get("local_states", 0) + len(kids)
         results.sort(key=lambda k: (k.key, k.sig))
+        if memo is not None and results[0] is start:
+            self._quiet.add(memo)
         return results[:self.children]
 
     # ----- one window for one state -----
@@ -708,7 +747,7 @@ class SearchRewriter(GraphRewriter):
             _PAIR_PS.clear()
             _PAIR_PS.update({frozenset(p): ps for p, ps in self.pair_ps.items()})
             _PLANS.clear()
-        self._opts, self._protos = {}, {}          # they depend on the couplings and their durations
+        self._opts, self._protos, self._quiet = {}, {}, set()          # they depend on the couplings and their durations
         try:
             self._search_passes(items, allow_discard, W)
         finally:
