@@ -161,6 +161,11 @@ produced it.
   after routing alone. No run is longer than O3 with the same seed. Against O3 given the
   same compile time it is 11.8% shorter on average and longer on 5 circuits. It costs 39 s of
   compile time per circuit on average, against 0.8 s for O3. Section 14 of the experiments README.
+* **Against other compilers (Kingston time only).** On the 120 circuits not used for the design
+  (Section 16): quspect beats the joint search on the 105 ordinary circuits, 15.6% against 12.4%
+  shorter than O3 (17.3% against 12.6% at the same compile time), mostly on adders and
+  multipliers. The joint search beats MIRAGE (12.0% against 5.7% longer than O3, 101 circuits).
+  qlin's search runs on 9 of the 15 dynamic circuits; the joint search wins 6 and loses 3.
 * **Dynamic against normal versions (Kingston time only).** Seven known tasks (GHZ, QFT, phase
   estimation, Bernstein-Vazirani, fan-out, parity rotation, n-controlled X) in several normal and
   dynamic constructions. The best normal version is faster in all 28 cases, with O3, with O3 at equal
