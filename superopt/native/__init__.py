@@ -3,7 +3,7 @@ compiler is at hand.
 
 The library is compiled once, on first use, and kept in this folder (or the user's cache folder if this one
 cannot be written), named after the sources' hash. Compilers tried: $CXX, c++, g++, clang++, and `python -m
-ziglang c++` (`pip install ziglang`, meant for Windows). Without a compiler, or
+ziglang c++` (`pip install ziglang`, tried on Windows). Without a compiler, or
 with SUPEROPT_NATIVE=0, the search runs in Python and gives the same circuits, only slower, and Qiskit's
 SabreLayout maps in place of the mapper.
 """
@@ -59,25 +59,26 @@ def _build():
     for folder in folders:
         try:
             os.makedirs(folder, exist_ok=True)
-            fd, tmp = tempfile.mkstemp(suffix=os.path.splitext(name)[1], dir=folder)
-            os.close(fd)
+            work = tempfile.mkdtemp(prefix="build-", dir=folder)          # some compilers leave more files beside the library
         except OSError:
             continue
-        flags = ["-O3", "-std=c++17", "-ffp-contract=off", "-shared", *_SOURCES, "-o", tmp] + ([] if os.name == "nt" else ["-fPIC"])
-        for compiler in _compilers():
-            try:
-                done = subprocess.run(compiler + flags, capture_output=True, timeout=300)
-            except (OSError, subprocess.TimeoutExpired):
-                continue
-            if done.returncode == 0:
-                path = os.path.join(folder, name)
+        try:
+            made, path = os.path.join(work, name), os.path.join(folder, name)
+            flags = ["-O3", "-std=c++17", "-ffp-contract=off", "-shared", *_SOURCES, "-o", made] + ([] if os.name == "nt" else ["-fPIC"])
+            for compiler in _compilers():
                 try:
-                    os.replace(tmp, path)          # another process may have been faster: same content
-                except OSError:
-                    os.remove(tmp)
-                return path if os.path.exists(path) else None
-        os.remove(tmp)
-        return None
+                    done = subprocess.run(compiler + flags, capture_output=True, timeout=300)
+                except (OSError, subprocess.TimeoutExpired):
+                    continue
+                if done.returncode == 0:
+                    try:
+                        os.replace(made, path)
+                    except OSError:                  # another process was faster and uses it: same content
+                        pass
+                    return path if os.path.exists(path) else None
+            return None
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
     return None
 
 

@@ -1740,7 +1740,7 @@ layout searches on a few circuits of about 128 qubits. The iterative phase estim
 
 **Default settings: meant to give the same circuits, faster.** The search passes and the rule lookups run in C++
 (`superopt/native/`), compiled on first use with the machine's C++ compiler, or with `pip install ziglang`
-(meant for Windows, not tried yet). Without either, the Python search gives the same circuits. Only the output is proved now, not the candidates
+(tried on Windows with version 0.17.1). Without either, the Python search gives the same circuits. Only the output is proved now, not the candidates
 that lose. The proofs themselves are as before; the window check works on the window's own wires, and the check of moved
 instructions compares only pairs that change places. Both were compared with the versions they replace on random cases.
 
@@ -1761,7 +1761,7 @@ of them held-out. One seed, so single circuits can move by several percent from 
 **Checks.** The 87 quick-mode outputs small enough to simulate (at most 16 qubits) have the input's output distribution from a
 random product state, to within 2·10⁻¹³, except QFT-16 (1.3·10⁻⁵) and AE-16 (2.9·10⁻⁵). For QFT-16 plain O3 shows the same difference.
 For AE-16 the circuit is exact until Qiskit's CommutativeCancellation, which drops a tiny rotation. Two circuits, IQPE-32 and IQPE-64, were
-left out because their simulation did not finish. The compiled library has only been built on Linux so far, not on Windows.
+left out because their simulation did not finish. On the Windows laptop the library was built and 21 of its tests pass; nothing was timed there yet.
 
 ## 17. Limitations
 
