@@ -1667,6 +1667,56 @@ authors measured 3.45 µs per block on ibm_kingston (95% interval 0.32 to 6.58).
 outputs have one block more than O3's, and at 4 to 32 qubits their gain (0.03 to 1.90 µs) is smaller than
 that.
 
+### 16.3 Rotations by any angle, and compile time (`any_angle.py`)
+
+**Preliminary: one seed (0).** These numbers are the summary printed on the laptop; the raw rows and two more seeds follow.
+
+**The rules** (`superopt/angles.py`, `search_mappings(..., angles=True)`, off by default). Until now `rz`, `sdg` and `z`
+were opaque to the rules: 26% of the suite's instructions, and 92% of the feed-forward blocks hold a conditional `rz`.
+Now such a rotation takes part in the table's rules with its angle as a symbol. Two rotations add up, two conditional
+rotations on the same bit and qubit add up, and a conditional rotation right after its measurement can become two CX and
+two half-angle rotations before the measurement. The last one is the known deferral of a measurement, found here
+locally by the search. Every rule that is applied is proved for all angles: an entry of the channel is a
+Laurent polynomial in e^(iθ) of bounded degree, so the exact prover at finitely many eighth roots of unity decides
+it. This finite check is known for unitary circuits (arXiv 2506.20985). The rewrite records carry the rule, and
+`certify.Checker` replays and proves them.
+
+**Speed.** The search's local part works on bit masks, shares its table lookups and skips repeated searches that
+changed nothing. `fast=True` (off by default) also leaves out work that seldom wins, which can change the output.
+
+**Device time**, 180 suite circuits, laptop, mean cut against O3 with the same seed, ± the 95% interval over circuits
+(not over seeds):
+
+| circuits | joint | with any-angle rules | gain in points |
+|---|---:|---:|---:|
+| all 180 | 17.8% ± 2.8 | 21.7% ± 3.1 | 3.9 ± 1.8 |
+| 160 without conditionals | 17.8% ± 2.9 | 19.9% ± 3.0 | 2.1 ± 0.7 |
+| 20 with conditionals | 17.6% ± 11.3 | 35.8% ± 13.6 | 18.2 ± 14.3 |
+| the 120 not used for the joint search's design | 12.4% ± 3.0 | 16.7% ± 3.7 | 4.2 ± 2.6 |
+
+Compared with the joint search without them, 66 circuits are shorter, 15 longer (at most 9.7%, `qasmbench_dnn_51`) and 99 the same;
+none is longer than O3. On the 20 circuits with conditionals, gates in place of feed-forward (Section 16.1) give 51.8%, and
+55.0% together with the any-angle rules. Some of the 120 circuits were among the 24 looked at while the rules were built.
+
+**Compile time** per circuit, each arm starting without cached lookups. "Before" is the code at 1eb83ee, run next to the
+others:
+
+| | mean | median | total against before | mean cut |
+|---|---:|---:|---:|---:|
+| before | 51.6 s | 8.8 s | | 17.8% |
+| joint | 20.3 s | 4.0 s | 2.55x faster | 17.8% |
+| any-angle rules | 33.0 s | 7.1 s | 1.57x faster | 21.7% |
+| fast | 17.1 s | 3.6 s | 3.02x faster | 17.7% |
+| any-angle rules, fast | 27.2 s | 5.9 s | 1.90x faster | 21.5% |
+
+`joint` gives the same device time as "before" for every candidate of all 180 circuits. With gates in place of feed-forward the
+20 circuits take 60.6 s on average, and 121.0 s with the any-angle rules. The laptop's memory was nearly full during part of the run, so a few
+compile times may be slightly high.
+
+**Checks.** 146 outputs of 69 circuits with at most 16 qubits (compiled on the Linux cloud machine, seed 0) have the input's exact output distribution
+from a random product state, to within 4·10⁻¹⁴, except one of QFT-16 at 1.3·10⁻⁵. Plain O3 shows the same difference there:
+it drops rotations of about 5·10⁻⁵ rad. Larger outputs were not simulated.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -1692,7 +1742,7 @@ that.
   chains into fan-outs. Allowing only the input's couplings does not fix it (routing also
   depends on gate order); mapping each candidate and keeping the fastest does, at the cost
   of the extra mappings (9 s per circuit on average). Rotations by angles other than
-  multiples of π/4 are opaque to the rules. The search after routing (Section 13) works on
+  multiples of π/4 are opaque to the rules unless `angles=True` (Section 16.3). The search after routing (Section 13) works on
   the routed circuit but does not choose the SWAPs; its numbers are from the Linux cloud
   machine, whose Qiskit mapping differs from the laptop's on 100 of the 180 circuits.
 * Durations are modeled; the noise simulations of the report were not redone.
@@ -1762,6 +1812,8 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/figures.py` | seconds | `figures/*.png` |
 | `python experiments/v2/gates_for_feedforward.py --part run --seeds 6 --workers 4`, then `--part verify`, `--part summary` | 80 min (4-core cloud machine) | `results/gates_for_feedforward*.json`, `gates_for_feedforward_rows.jsonl.gz` |
 | `python experiments/v2/rule_length.py --part run --seeds 3 --workers 4` (Linux cloud, 4 cores), then `--part summary` | several hours | `results/rule_length.json`, `rule_length_rows.jsonl.gz` |
+| `python experiments/v2/any_angle.py --part run --seeds 1 --workers 7 --before DIR` (laptop; DIR a checkout of 1eb83ee) | about 1.6 h | `checkpoints/v2/any_angle.jsonl` |
+| `python experiments/v2/any_angle.py --part verify --workers 4`, then `--part summary` | not timed whole | `results/any_angle.json`, `any_angle_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
 an extra `objective` field; `DynamicRulesPass(path, matcher="graph")` reads them
