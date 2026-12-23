@@ -71,9 +71,17 @@ same in every topological order, and liveness is checked again during the replay
 """
 from .certify import Checker
 from .ecc_dual import D as DURATION_PS
-from .graph_rewrite import DFS_CAP, GraphRewriter, _Graph, _item_from_op
+from .angles import equivalent as angles_equivalent, instantiate, strip, symbolic
+from .circuit import ANGLE_ARGS
+from .graph_rewrite import GraphRewriter, _Graph, _item_from_op
+from .rewrite_pass import MAX_CLBITS
 
-ALT = "alternative"                 # tag of a move to an alternative equal piece (no serial gain needed)
+
+
+def _renumber(rule, at):
+    """A rule whose angles are over positions 0, 1, ..., with position i now at[i]."""
+    return [(*op[:-1], tuple(sorted((i if i < 0 else at[i], x) for i, x in op[-1]))) if op[0] in ANGLE_ARGS else op
+            for op in rule]
 
 
 class ReplayError(AssertionError):
@@ -160,7 +168,7 @@ def _plan(item):
     if name == "measure":
         w = (("q", op[1]), ("c", op[2]))
         return ((w[0], 0), (w[1], 0)), w, DURATION_PS[name]
-    if name in ("if_x", "if_z"):
+    if name in ("if_x", "if_z", "if_rz"):
         return ((("q", op[2]), 0), (("c", op[1]), T_FF)), (("q", op[2]),), DURATION_PS[name] - T_FF
     if name == "copy":
         return ((("c", op[1]), 0), (("c", op[2]), 0)), (("c", op[2]),), DURATION_PS[name]
@@ -236,24 +244,86 @@ class Alternatives:
         return len(self._pos)
 
 
+class _Proto:
+    """What the search needs to know about an instruction: a function of the op alone, so equal
+    ops share one. Wires are integers here: 2q for qubit q, 2c + 1 for bit c."""
+
+    __slots__ = ("item", "op", "code", "wires", "qmask", "cmask", "reads", "writes", "waits", "upd", "ps",
+                 "serial", "weight", "is_reset")
+
+    def __init__(self, item, code, score):
+        self.item, self.op, self.code = item, item.op, code
+        self.reads = frozenset(item.reads)
+        self.writes = frozenset(item.writes)
+        if item.op is None:                        # opaque: every bit it touches is read and written
+            self.reads = self.writes = self.reads | self.writes
+        self.wires = tuple(2 * q for q in sorted(item.qubits)) + \
+            tuple(2 * c + 1 for c in sorted(self.reads | self.writes))
+        self.qmask = sum(1 << q for q in item.qubits)
+        self.cmask = sum(1 << c for c in self.reads | self.writes)
+        waits, upd, self.ps = plan(item)
+        self.waits = tuple((_wire(w), x) for w, x in waits)
+        self.upd = tuple(_wire(w) for w in upd)
+        self.is_reset = self.ps == RESET_PS and len(upd) == 1 and len(waits) == 1
+        self.serial, self.weight = score
+
+
+def _wire(w):
+    return 2 * w[1] + (w[0] == "c")
+
+
+def _advance(p, ready):
+    """`advance` for a _Proto."""
+    t = 0
+    for w, x in p.waits:
+        v = ready.get(w, 0) + x
+        if v > t:
+            t = v
+    if not (p.is_reset and p.upd[0] not in ready):   # a reset of an untouched qubit is removed
+        t += p.ps
+    for w in p.upd:
+        ready[w] = t
+    return t
+
+
 class _Entry:
     """An instruction of a search state; ids are unique across the whole search."""
 
-    __slots__ = ("id", "item", "wires", "waits", "upd", "ps", "serial", "weight", "fin")
+    __slots__ = ("id", "p", "fin")
 
-    def __init__(self, id_, item, rw):
-        self.id, self.item = id_, item
-        self.wires = item_wires(item)              # every wire it touches (dependencies)
-        self.waits, self.upd, self.ps = plan(item)
-        self.fin = 0
-        self.serial, self.weight = rw._score_of(item)
+    def __init__(self, id_, p, fin=0):
+        self.id, self.p, self.fin = id_, p, fin
 
-    def at(self, fin):
-        e = _Entry.__new__(_Entry)
-        e.id, e.item, e.wires, e.waits, e.upd, e.ps, e.serial, e.weight = (
-            self.id, self.item, self.wires, self.waits, self.upd, self.ps, self.serial, self.weight)
-        e.fin = fin
-        return e
+
+class _Move:
+    """A replacement for a candidate set, ready to apply: the right side's protos and ops, the log
+    entry, the discarded bit (or None), whether it is an alternative, and the change of the serial
+    duration and the weight."""
+
+    __slots__ = ("protos", "ops", "sig", "entry", "dead", "alt", "serial", "weight", "rule")
+
+    def __init__(self, protos, ops, entry, dead, alt, serial, weight, rule):
+        self.protos, self.ops, self.sig, self.entry = protos, ops, tuple(ops), entry
+        self.dead, self.alt, self.serial, self.weight = dead, alt, serial, weight
+        self.rule = rule                   # with rotations: ops with angles over the set's positions
+
+
+class _Local:
+    """A state of the local search: its key, signature and rewrites; the entries are built only
+    when they are needed (most states are never expanded or kept)."""
+
+    __slots__ = ("key", "sig", "hist", "_entries", "_make")
+
+    def __init__(self, key, sig, hist, entries=None, make=None):
+        self.key, self.sig, self.hist, self._entries, self._make = key, sig, hist, entries, make
+
+    @property
+    def entries(self):
+        if self._entries is None:
+            self._entries, rec = self._make()
+            self.hist = self.hist + (rec,)
+            self._make = None
+        return self._entries
 
 
 class _State:
@@ -276,12 +346,11 @@ class SearchRewriter(GraphRewriter):
     def __init__(self, table, alpha=None, max_qubits=None, window=8, reopen=5, beam=4, local_beam=4,
                  children=3, max_depth=8, scan=512, max_passes=20, alternatives=None, alt_strict=False,
                  keep_couplings=False, pair_ps=None, check=False):
-        super().__init__(table, alpha, max_qubits, objective="duration", check=check)
         if isinstance(alternatives, str):
             alternatives = Alternatives(alternatives)
+        super().__init__(table, alpha, max_qubits, objective="duration", check=check, alternatives=alternatives)
         if alternatives is not None:
             assert alternatives.n_qubits == self.alpha.n_qubits, "alternatives and table alphabets differ"
-        self.alternatives = alternatives   # None: table rewrites only
         self.alt_strict = alt_strict       # True: a move to an alternative must shorten the local part
         # True: CX only on pairs the input already couples; a collection of pairs: CX only on those
         # (physical_search.py passes the device's couplers, so the output needs no routing)
@@ -292,155 +361,245 @@ class SearchRewriter(GraphRewriter):
         self.max_passes = max_passes
         self.local_beam, self.children, self.max_depth = local_beam, children, max_depth
         self._next_id = 0
-        self._opts = {}                    # tuple of ops of a candidate set -> table options
-        self._op_scores = {}               # op -> (serial duration, weight)
+        self._opts = {}                    # codes of a candidate set's ops -> its moves
+        self._protos = {}                  # op -> _Proto
+        self._quiet = set()                # local searches that changed nothing (_local_search)
 
-    # ----- per-instruction costs -----
-    def _score_of(self, item):
-        if item.op is None:
-            return 0, 0
-        s = self._op_scores.get(item.op)
-        if s is None:
-            s = self._op_scores[item.op] = self._score([item.op])
-        return s
+    # ----- instructions -----
+    def _proto(self, op):
+        p = self._protos.get(op)
+        if p is None:
+            p = self._protos[op] = _Proto(_item_from_op(op), len(self._protos), self._score([op]))
+        return p
 
-    def _fresh(self, item):
-        e = _Entry(self._next_id, item, self)
+    def _fresh(self, p, fin=0):
+        e = _Entry(self._next_id, p, fin)
         self._next_id += 1
         return e
 
+    def _entry(self, item):
+        """The entry of an instruction of the input list."""
+        return self._fresh(_Proto(item, -1, (0, 0)) if item.op is None else self._proto(item.op))
+
     # ----- moves in a local part -----
-    def _options(self, ops):
-        """Table hits for a candidate set: [(rhs, perm, None or (global bit, local bit), local, qmap, cmap)]."""
-        hit = self._opts.get(ops)
-        if hit is not None:
-            return hit
+    def _replacements(self, ops):
+        """The moves a candidate set with these ops allows wherever it stands: placed on its wires, on
+        allowed couplings only, and lowering the serial duration unless they are alternatives."""
         local, qmap, cmap = self._localize(ops)
         local = tuple(local)
+        options = self._options(local)
+        if not options:
+            return ()
         out = []
-        canon, _, perm = self._canonical(local)
-        h = self.table.get((canon, None))
-        if h is not None:
-            out.append((h, perm, None, local, qmap, cmap))
-        if self.alternatives is not None:
-            for alt in self.alternatives.get(canon):
-                if h is None or tuple(alt) != tuple(h[0]):          # not the table's own move
-                    out.append(((alt, ALT), perm, None, local, qmap, cmap))
-        for gc, lc in cmap.items():
-            canon_d, d, perm_d = self._canonical(local, lc)
-            h = self.table.get((canon_d, d))
-            if h is not None:
-                out.append((h, perm_d, (gc, lc), local, qmap, cmap))
-        self._opts[ops] = out
+        serial, weight = self._score(ops)
+        turns = any(op[0] in ANGLE_ARGS for op in ops)
+        lhs = symbolic(local) if turns else local
+        wire = {"q": list(qmap), "c": list(cmap)}  # local index -> global (both maps number in order)
+        for local_rhs, dead, alt in options:
+            new_ops, rule = self._on(local_rhs, wire), None
+            if turns:
+                new_ops, rule = instantiate(ops, new_ops), new_ops
+            if self._pairs is not None and any(
+                    op[0] == "cx" and frozenset(op[1:3]) not in self._pairs for op in new_ops):
+                continue                           # a coupling the input does not have
+            s, w = self._score(new_ops)
+            if alt:                                # judged by the schedule alone
+                if tuple(new_ops) == ops:
+                    continue
+            elif (s, w) >= (serial, weight):
+                continue
+            out.append(_Move(tuple([self._proto(op) for op in new_ops]), new_ops, (lhs, local_rhs, dead),
+                             None if dead is None else wire["c"][dead], alt, s - serial, w - weight, rule))
         return out
 
-    def _moves(self, entries, fresh, dead_after, allow_discard):
-        """Every table rewrite in a local list of entries that touches a fresh id.
+    def _moves(self, protos, is_fresh, dead_after, allow_discard):
+        """Every table rewrite in a local list of instructions that touches a fresh position
+        (is_fresh: their bit mask). Yields (positions S, positions D, move).
 
-        Returns [(positions S, positions D, rhs ops, log entry, global discarded bit)]."""
-        g = _Graph([e.item for e in entries])
-        nodes = g.order
-        pos = {n: i for i, n in enumerate(nodes)}
-        is_fresh = [e.id in fresh for e in entries]
-        out = []
-        for v in nodes:
-            if v.op is None:
+        The same candidates, in the same order, as GraphRewriter._sets and _Graph give on this list
+        (connected, convex sets rooted at their first instruction), with positions as bits of an int."""
+        n = len(protos)
+        on = {}                                    # wire -> positions on it
+        for i, p in enumerate(protos):
+            for w in p.wires:
+                on.setdefault(w, []).append(i)
+        # neighbours on a wire, in the order of the instruction's wires (previous, next)
+        near = []
+        spot = dict.fromkeys(on, 0)
+        for i, p in enumerate(protos):
+            lst = []
+            for w in p.wires:
+                nodes, k = on[w], spot[w]
+                if k > 0:
+                    q = protos[nodes[k - 1]]
+                    if q.op is not None:
+                        lst.append((1 << nodes[k - 1], q.qmask, q.cmask))
+                if k + 1 < len(nodes):
+                    q = protos[nodes[k + 1]]
+                    if q.op is not None:
+                        lst.append((1 << nodes[k + 1], q.qmask, q.cmask))
+                spot[w] = k + 1
+            near.append(lst)
+        # masks of everything that depends on a position, and of everything it depends on
+        after, before = [0] * n, [0] * n
+        write, reads = {}, {}                      # wire -> after-mask of the next write (or qubit use), of the reads before it
+        for i in range(n - 1, -1, -1):
+            p, m = protos[i], 0
+            for w in p.wires:
+                m |= write.get(w, 0)
+                if not w & 1 or w >> 1 in p.writes:
+                    m |= reads.get(w, 0)
+            after[i] = m
+            m |= 1 << i
+            for w in p.wires:
+                if not w & 1 or w >> 1 in p.writes:
+                    write[w], reads[w] = m, 0
+                else:
+                    reads[w] = reads.get(w, 0) | m
+        for i in range(n):
+            m, b = after[i], 1 << i
+            while m:
+                low = m & -m
+                before[low.bit_length() - 1] |= b
+                m ^= low
+        touch = {w: sum(1 << i for i in nodes) for w, nodes in on.items() if w & 1}
+        max_ops, max_qubits, opts = self.max_ops, self.max_qubits, self._opts
+        for v, pv in enumerate(protos):
+            if pv.op is None:
                 continue
-            for S in self._sets(g, v):
-                if not any(is_fresh[pos[n]] for n in S):
+            root = 1 << v
+            seen = set()
+            stack = [(root, (v,), pv.qmask, pv.cmask)]
+            while stack:
+                S, pos, qs, cs = stack.pop()
+                k = len(pos)
+                if k < max_ops:
+                    for u in pos:
+                        for b, q, c in near[u]:
+                            if b & S or b < root:
+                                continue
+                            T = S | b
+                            if T in seen:
+                                continue
+                            nq, nc = qs | q, cs | c
+                            if nq.bit_count() > max_qubits or nc.bit_count() > MAX_CLBITS:
+                                continue
+                            seen.add(T)
+                            i = b.bit_length() - 1
+                            j = k
+                            while pos[j - 1] > i:
+                                j -= 1
+                            stack.append((T, pos[:j] + (i,) + pos[j:], nq, nc))
+                if k < 2 or not S & is_fresh:
                     continue
-                Sn = sorted(S, key=lambda n: n.key)
-                ops = tuple(n.op for n in Sn)
-                opts = self._options(ops)
-                if not opts:
+                key = tuple([protos[i].code for i in pos])
+                moves = opts.get(key)
+                if moves is None:
+                    moves = opts[key] = self._replacements(tuple([protos[i].op for i in pos]))
+                if not moves:
                     continue
-                kmax = Sn[-1].key
-                Dn = g.descendants_in_span(Sn, kmax, DFS_CAP)
-                if Dn is None:
-                    continue
-                for (rhs, tag), (qp, cp), dead, local, qmap, cmap in opts:
-                    if dead is not None:
-                        if not allow_discard or not any(dead[0] in n.writes for n in Sn):
+                down = up = 0
+                for i in pos:
+                    down |= after[i]
+                    up |= before[i]
+                if down & up & ~S:
+                    continue                       # not convex
+                hi = pos[-1]
+                D = down & ~S & ((1 << hi) - 1)
+                dpos = None
+                for mv in moves:
+                    if mv.dead is not None:
+                        c = mv.dead
+                        if not allow_discard or not any(c in protos[i].writes for i in pos):
                             continue
-                        first = g.first_after(dead[0], Dn, kmax)
-                        if first is None:
-                            ok = dead_after.get(dead[0], False)
+                        t = touch[2 * c + 1]
+                        t = t & D or t >> (hi + 1) << (hi + 1)
+                        if not t:
+                            ok = dead_after.get(c, False)
                         else:
-                            ok = (dead[0] not in first.reads and first.op is not None
-                                  and first.op[0] == "measure" and first.op[2] == dead[0])
+                            first = protos[(t & -t).bit_length() - 1]
+                            ok = (c not in first.reads and first.op is not None
+                                  and first.op[0] == "measure" and first.op[2] == c)
                         if not ok:
                             continue
-                    placed = self._place(rhs, qp, cp, qmap, cmap)
-                    if placed is None:
-                        continue
-                    new_ops, local_rhs = placed
-                    if self._pairs is not None and any(
-                            op[0] == "cx" and frozenset(op[1:3]) not in self._pairs for op in new_ops):
-                        continue                   # a coupling the input does not have
-                    if tag is ALT:                 # judged by the schedule alone
-                        if tuple(new_ops) == ops:
-                            continue
-                    else:
-                        gain = self._gain(list(ops), new_ops)
-                        if gain <= (0,) * len(gain):
-                            continue
-                    out.append(([pos[n] for n in Sn], sorted(pos[d] for d in Dn), new_ops,
-                                (local, local_rhs, None if dead is None else dead[1]),
-                                None if dead is None else dead[0], tag is ALT))
-        return out
-
-    def _apply_local(self, entries, move):
-        S, D, new_ops = move[:3]
-        lo, hi = S[0], S[-1]
-        Sset, Dset = set(S), set(D)
-        A = [entries[i] for i in range(lo, hi) if i not in Sset and i not in Dset]
-        new = [self._fresh(_item_from_op(op)) for op in new_ops]
-        out = entries[:lo] + A + new + [entries[j] for j in D] + entries[hi + 1:]
-        return out, new
-
-    def _local_key(self, entries, ready0, wires):
-        ready = dict(ready0)
-        for e in entries:                  # schedule(), from the plans the entries hold
-            advance(e.waits, e.upd, e.ps, ready)
-        r = [ready.get(w, 0) for w in wires]
-        serial = sum(e.serial for e in entries)
-        weight = sum(e.weight for e in entries)
-        return (max(r, default=0), sum(r), serial, weight)
+                    if dpos is None:
+                        dpos = [i for i in range(pos[0], hi) if D >> i & 1] if D else []
+                    yield pos, dpos, mv
 
     def _local_search(self, entries, ready0, wires, fresh, dead_after, allow_discard):
-        """Local beam search; returns up to self.children (key, entries, rewrites) results."""
-        def sig(es):
-            return tuple(e.item.op if e.item.op is not None else ("@", e.id) for e in es)
+        """Local beam search; returns up to self.children _Local results."""
+        def finish(ready, serial, weight):
+            r = [ready.get(w, 0) for w in wires]
+            return max(r, default=0), sum(r), serial, weight
 
+        memo = None
+        if self.children == 1:
+            # The same part seen before, with its wires ready at the same times up to a common shift, in
+            # a search that changed nothing: nothing changes now either (later passes meet many of these).
+            shift = min(ready0.values()) if len(ready0) == len(wires) else 0
+            opaque = {i: k for k, i in enumerate(sorted(e.id for e in entries if e.p.op is None))}
+            memo = (tuple([e.p.code if e.p.op is not None else (id(e.p.item.inst), opaque[e.id]) for e in entries]),
+                    tuple([e.id in fresh for e in entries]), tuple([ready0.get(w, -1) - shift for w in wires]),
+                    tuple([dead_after.get(w >> 1, False) for w in wires if w & 1]))
         # ties are broken by the circuit itself, not by the order moves were generated in
-        # (which follows set iteration over objects and changes from run to run)
-        start = (self._local_key(entries, ready0, wires), entries, (), sig(entries))
-        seen = {start[3]}
+        ready = dict(ready0)
+        for e in entries:
+            _advance(e.p, ready)
+        start = _Local(finish(ready, sum(e.p.serial for e in entries), sum(e.p.weight for e in entries)),
+                       tuple(e.p.op if e.p.op is not None else ("@", e.id) for e in entries), (), entries)
+        if memo in self._quiet:
+            return [start]
+        seen = {start.sig}
         results = [start]
         frontier = [start]
         for _ in range(self.max_depth):
             kids = []
-            for pkey, es, hist, _ in frontier:
-                fr = fresh | {e.id for h in hist for e in h[2]}
-                for mv in self._moves(es, fr, dead_after, allow_discard):
-                    child, new = self._apply_local(es, mv)
-                    s = sig(child)
+            for parent in frontier:
+                es, sig, pkey = parent.entries, parent.sig, parent.key
+                fr = fresh | {e.id for h in parent.hist for e in h[2]}
+                protos = [e.p for e in es]
+                mask = sum(1 << i for i, e in enumerate(es) if e.id in fr)
+                at, ready = [], dict(ready0)       # ready times before each position
+                for p in protos:
+                    at.append(ready.copy())
+                    _advance(p, ready)
+                for S, D, mv in self._moves(protos, mask, dead_after, allow_discard):
+                    lo, hi = S[0], S[-1]
+                    if hi - lo + 1 == len(S):
+                        A = ()
+                    else:
+                        A = [i for i in range(lo, hi) if i not in S and i not in D]
+                    s = (sig[:lo] + tuple([sig[i] for i in A]) + mv.sig + tuple([sig[j] for j in D]) + sig[hi + 1:])
                     if s in seen:
                         continue
                     seen.add(s)
-                    key = self._local_key(child, ready0, wires)
-                    if mv[5] and self.alt_strict and not key < pkey:
+                    ready = at[lo].copy()
+                    for i in A:
+                        _advance(protos[i], ready)
+                    for p in mv.protos:
+                        _advance(p, ready)
+                    for j in D:
+                        _advance(protos[j], ready)
+                    for p in protos[hi + 1:]:
+                        _advance(p, ready)
+                    key = finish(ready, pkey[2] + mv.serial, pkey[3] + mv.weight)
+                    if mv.alt and self.alt_strict and not key < pkey:
                         continue
-                    S_ids = tuple(es[i].id for i in mv[0])
-                    rec = (S_ids, mv[2], tuple(new), mv[3], mv[4])
-                    kids.append((key, child, hist + (rec,), s))
+
+                    def make(es=es, S=S, D=D, A=A, mv=mv, lo=lo, hi=hi):
+                        new = [self._fresh(p) for p in mv.protos]
+                        return (es[:lo] + [es[i] for i in A] + new + [es[j] for j in D] + es[hi + 1:],
+                                (tuple(es[i].id for i in S), mv.ops, tuple(new), mv.entry, mv.dead, mv.rule))
+                    kids.append(_Local(key, s, parent.hist, make=make))
             if not kids:
                 break
-            kids.sort(key=lambda k: (k[0], k[3]))
+            kids.sort(key=lambda k: (k.key, k.sig))
             frontier = kids[:self.local_beam]
             results += kids
             self.stats["local_states"] = self.stats.get("local_states", 0) + len(kids)
-        results.sort(key=lambda k: (k[0], k[3]))
+        results.sort(key=lambda k: (k.key, k.sig))
+        if memo is not None and results[0] is start:
+            self._quiet.add(memo)
         return results[:self.children]
 
     # ----- one window for one state -----
@@ -460,11 +619,11 @@ class SearchRewriter(GraphRewriter):
             if reach <= blocked:
                 break
             e = prefix[i]
-            ws = e.wires
+            ws = e.p.wires
             if not any(w in reach for w in ws):
                 continue
             reach.update(ws)
-            if (e.item.op is not None and not any(w in blocked for w in ws)
+            if (e.p.op is not None and not any(w in blocked for w in ws)
                     and all(depth.get(w, 0) < self.reopen for w in ws)):
                 taken.append(i)
                 for w in ws:
@@ -478,12 +637,12 @@ class SearchRewriter(GraphRewriter):
         prefix = state.prefix
         wwires = set()
         for e in window_items:
-            wwires.update(e.wires)
+            wwires.update(e.p.wires)
         taken = self._reopen(prefix, wwires)
         R = [prefix[i] for i in taken]
         local_wires = set(wwires)
         for e in R:
-            local_wires.update(e.wires)
+            local_wires.update(e.p.wires)
         # instructions after the first reopened one that depend on a reopened one: they do
         # not reach the local part, so they move after it (and are scheduled again)
         rest, desc, dwires = (prefix[:taken[0]], [], set()) if taken else (list(prefix), [], set())
@@ -492,26 +651,26 @@ class SearchRewriter(GraphRewriter):
             for i in range(taken[0], len(prefix)):
                 e = prefix[i]
                 if i in tset:
-                    dwires.update(e.wires)
-                elif any(w in dwires for w in e.wires):
+                    dwires.update(e.p.wires)
+                elif any(w in dwires for w in e.p.wires):
                     desc.append(e)
-                    dwires.update(e.wires)
+                    dwires.update(e.p.wires)
                 else:
                     rest.append(e)
         dead = dict(dead_after)
         for e in desc:
-            for w in e.wires:
-                if w[0] == "c":
-                    dead[w[1]] = False          # the bit's next use may be among them
+            for w in e.p.wires:
+                if w & 1:
+                    dead[w >> 1] = False          # the bit's next use may be among them
         # ready time of every wire the local part or the moved instructions touch
         need = set(local_wires)
         for e in desc:
-            need.update(e.wires)
+            need.update(e.p.wires)
         ready0, left = {}, set(need)
         for e in reversed(rest):
             if not left:
                 break
-            for w in e.upd:
+            for w in e.p.upd:
                 if w in left:
                     ready0[w] = e.fin
                     left.discard(w)
@@ -520,18 +679,19 @@ class SearchRewriter(GraphRewriter):
         wires = sorted(local_wires)
         local_ready0 = {w: ready0[w] for w in local_wires if w in ready0}
         out = []
-        for key, es, hist, _ in self._local_search(entries, local_ready0, wires, fresh, dead, allow_discard):
+        for found in self._local_search(entries, local_ready0, wires, fresh, dead, allow_discard):
+            es, hist = found.entries, found.hist
             ready = dict(ready0)
             placed = []
             for e in es + desc:
-                placed.append(e.at(advance(e.waits, e.upd, e.ps, ready)))
+                placed.append(_Entry(e.id, e.p, _advance(e.p, ready)))
             new_ready = dict(state.ready)
             for w in need:
                 if w in ready:
                     new_ready[w] = ready[w]
             # the prefix's totals lose the reopened tail and gain the rewritten local part
-            serial = state.serial - sum(e.serial for e in R) + sum(e.serial for e in es)
-            weight = state.weight - sum(e.weight for e in R) + sum(e.weight for e in es)
+            serial = state.serial - sum(e.p.serial for e in R) + sum(e.p.serial for e in es)
+            weight = state.weight - sum(e.p.weight for e in R) + sum(e.p.weight for e in es)
             out.append(_State(rest + placed, new_ready, serial, weight,
                               (state.hist, hist) if hist else state.hist))
         return out
@@ -553,6 +713,7 @@ class SearchRewriter(GraphRewriter):
             _PAIR_PS.clear()
             _PAIR_PS.update({frozenset(p): ps for p, ps in self.pair_ps.items()})
             _PLANS.clear()
+        self._opts, self._protos, self._quiet = {}, {}, set()          # they depend on the couplings and their durations
         try:
             self._search_passes(items, allow_discard, W)
         finally:
@@ -609,7 +770,7 @@ class SearchRewriter(GraphRewriter):
         return out
 
     def _pass(self, items, allow_discard, offset, order="list"):
-        base = [self._fresh(it) for it in items]           # in the list's order (for the replay)
+        base = [self._entry(it) for it in items]           # in the list's order (for the replay)
         seq = self._time_order(items) if order == "time" else range(len(items))
         ordered = [base[i] for i in seq]
         n = len(ordered)
@@ -621,15 +782,15 @@ class SearchRewriter(GraphRewriter):
         for k in range(len(windows) - 1, -1, -1):
             dead_after[k] = dict(nxt)
             for e in reversed(windows[k]):
-                for c in e.item.reads | e.item.writes:
-                    op = e.item.op
-                    nxt[c] = (op is not None and op[0] == "measure" and op[2] == c and c not in e.item.reads)
+                for c in e.p.item.reads | e.p.item.writes:
+                    op = e.p.op
+                    nxt[c] = (op is not None and op[0] == "measure" and op[2] == c and c not in e.p.item.reads)
         beam = [_State([], {}, 0, 0, None)]
         for k, win in enumerate(windows):
             kids, seen = [], set()
             for st in beam:
                 for child in self._expand(st, win, dead_after[k], allow_discard):
-                    s = tuple(e.item.op if e.item.op is not None else ("@", e.id) for e in child.prefix)
+                    s = tuple(e.p.op if e.p.op is not None else ("@", e.id) for e in child.prefix)
                     if s in seen:
                         continue
                     seen.add(s)
@@ -637,11 +798,11 @@ class SearchRewriter(GraphRewriter):
             kids.sort(key=lambda k: k[:2])
             kids = [k[2] for k in kids]
             beam = kids[:self.beam]
-            self._opts.clear() if len(self._opts) > 200000 else None
+            self._opts.clear() if len(self._opts) > 500000 else None
         best = min(beam, key=lambda s: (s.key[0], s.key[2], s.key[3]))
         in_end, _ = schedule(items)
-        in_serial = sum(e.serial for e in base)
-        in_weight = sum(e.weight for e in base)
+        in_serial = sum(e.p.serial for e in base)
+        in_weight = sum(e.p.weight for e in base)
         if (best.key[0], best.key[2], best.key[3]) >= (in_end, in_serial, in_weight):
             return False
         rewrites = []
@@ -663,14 +824,17 @@ class SearchRewriter(GraphRewriter):
             return False
         return True
 
-    def _same_window(self, nodes, order, new_ops, dead):
+    def _same_window(self, nodes, order, new_ops, dead, rule=None):
         """Whether the circuit's order of a rewritten set (nodes) still equals the right side:
         yes if it is the search's order up to swaps of commuting neighbours, otherwise decided
-        by the exact proof certify.Checker makes of every record."""
+        by the exact proof certify.Checker makes of every record. A rule with angles was only a
+        candidate so far (angles.assign) and is always proved here."""
+        checker = self.__dict__.setdefault("_checker", Checker())
+        if rule is not None:
+            return angles_equivalent(*checker._local(symbolic(strip([n.op for n in nodes])), rule, dead))
         if nodes == order or _wire_orders(nodes) == _wire_orders(order):
             return True
         self.stats["reordered_windows"] = self.stats.get("reordered_windows", 0) + 1
-        checker = self.__dict__.setdefault("_checker", Checker())
         key = checker._local([n.op for n in nodes], [tuple(op) for op in new_ops], dead)
         if key not in checker.proved:
             checker.proved[key] = bool(checker.prove(*key))
@@ -680,10 +844,12 @@ class SearchRewriter(GraphRewriter):
         """Apply the chosen rewrites to the input's dependency graph, writing the record."""
         g = _Graph(items)
         node = {e.id: g.order[i] for i, e in enumerate(base)}
-        for S_ids, new_ops, new_entries, entry, dead in rewrites:
+        for S_ids, new_ops, new_entries, entry, dead, rule in rewrites:
             order = [node[i] for i in S_ids]                   # the set in the search's order
             nodes = sorted(order, key=lambda x: x.key)         # and in the circuit's
-            if not self._same_window(nodes, order, new_ops, dead):
+            if rule is not None and nodes != order:            # its angles are over the circuit's order
+                rule = _renumber(rule, [nodes.index(x) for x in order])
+            if not self._same_window(nodes, order, new_ops, dead, rule):
                 # the search's lists and the circuit can place a rewrite's right side differently
                 # around an instruction it does not touch; a later set can then come in another
                 # order here, and the rule found for the search's order need not hold in this one
@@ -700,6 +866,8 @@ class SearchRewriter(GraphRewriter):
             self.records.append({"S": [g.position(x) for x in nodes],
                                  "D": sorted(g.position(d) for d in D),
                                  "rhs": [list(op) for op in new_ops], "discard": dead})
+            if rule is not None:
+                self.records[-1]["rule"] = [list(op) for op in rule]
             new = g.replace(nodes, D, [_item_from_op(op) for op in new_ops])
             for e, x in zip(new_entries, new):
                 node[e.id] = x
@@ -709,7 +877,7 @@ class SearchRewriter(GraphRewriter):
             g.check()
         out = [x.item() for x in g.order]
         final = sorted(map(repr, (it.op if it.op is not None else id(it.inst) for it in out)))
-        want = sorted(map(repr, (e.item.op if e.item.op is not None else id(e.item.inst) for e in best.prefix)))
+        want = sorted(map(repr, (e.p.op if e.p.op is not None else id(e.p.item.inst) for e in best.prefix)))
         if final != want:
             raise ReplayError("search: replay does not give the searched circuit")
         self.stats["rewrites"] = self.stats.get("rewrites", 0) + len(rewrites)

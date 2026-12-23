@@ -37,6 +37,10 @@ OP_ARGS = {
     "if_z": ("c", "q"),
     "copy": ("c", "c"),
 }
+# rotations by any angle (angles.py): the wires, then the angle. They are not in any alphabet.
+ANGLE_ARGS = {"rz": ("q",), "if_rz": ("c", "q")}
+# "phase" and "if_phase" are the same at a multiple of pi/4, for the exact prover (kraus.py)
+ALL_ARGS = OP_ARGS | ANGLE_ARGS | {"phase": ("q",), "if_phase": ("c", "q")}
 
 
 def gate_set(gates):

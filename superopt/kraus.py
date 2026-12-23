@@ -35,7 +35,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from .circuit import OP_ARGS
+from .circuit import ALL_ARGS
 
 # 2x2 gates over Z[w] as 4-tuples (a0, a1, a2, a3) = a0 + a1 w + a2 w^2 + a3 w^3
 _0, _1, _M1 = (0, 0, 0, 0), (1, 0, 0, 0), (-1, 0, 0, 0)
@@ -86,6 +86,17 @@ def _add(x, y):
     return x + y
 
 
+def _phase(K, q, j, k):
+    """diag(1, w^j) on qubit q: multiplying by w moves the coefficients of 1, w, w^2, w^3 up by one,
+    and w^4 = -1."""
+    on = _rows(k, q, 1)
+    out = K.copy()
+    for i in range(4):
+        n = i + j
+        out[n % 4][on] = K[i][on] * (-1 if (n // 4) % 2 else 1)
+    return out
+
+
 def _rows(k, q, bit):
     r = np.arange(1 << k)
     return ((r >> q) & 1) == bit
@@ -129,6 +140,11 @@ def branches(circuit, a, k, m):
             elif name in ("if_x", "if_z"):
                 c, q = op[1], op[2]
                 new.append((b, _gate(K, GATES[name[3:]], q, k) if (b >> c) & 1 else K))
+            elif name == "phase":
+                new.append((b, _phase(K, op[1], op[2], k)))
+            elif name == "if_phase":
+                c, q, j = op[1:]
+                new.append((b, _phase(K, q, j, k) if (b >> c) & 1 else K))
             elif name == "copy":
                 src, dst = op[1], op[2]
                 new.append(((b & ~(1 << dst)) | (((b >> src) & 1) << dst), K))
@@ -201,7 +217,7 @@ def _wires(circuits):
     qs, cs = [], []
     for c in circuits:
         for op in c:
-            for kind, x in zip(OP_ARGS[op[0]], op[1:]):
+            for kind, x in zip(ALL_ARGS[op[0]], op[1:]):
                 (qs if kind == "q" else cs).append(x)
     return sorted(set(qs)), sorted(set(cs))
 
@@ -209,7 +225,8 @@ def _wires(circuits):
 def relabel(circuit, qmap, cmap):
     out = []
     for op in circuit:
-        out.append((op[0], *[(qmap if kind == "q" else cmap)[x] for kind, x in zip(OP_ARGS[op[0]], op[1:])]))
+        kinds = ALL_ARGS[op[0]]                      # an op's angle, if any, follows its wires
+        out.append((op[0], *[(qmap if kind == "q" else cmap)[x] for kind, x in zip(kinds, op[1:])], *op[1 + len(kinds):]))
     return tuple(out)
 
 

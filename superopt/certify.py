@@ -19,6 +19,9 @@ are replaced by rhs; the instructions at positions D (all between min S and max 
 are moved after it. The new list is A + rhs + B with A = the positions below max S
 that are in neither S nor D, B = D followed by everything after max S.
 
+A rewrite with rotations by any angle (angles.py) also has "rule": the right side with angles
+over the positions of S. The listing gives each rotation's angle as a sum of the input's angles.
+
 What the checker proves for every rewrite
 -----------------------------------------
 1. A + S + D is a reordering of L[0 .. max S] that only exchanges commuting
@@ -28,14 +31,17 @@ What the checker proves for every rewrite
 3. window == rhs exactly, as channels on their own wires (kraus.equivalent, an
    implementation independent of the rule tables, the enumerator and space.py); with
    a discarded bit c, equal after c is discarded, and the first instruction of B that
-   touches c is a measurement into c (c is overwritten before it is read).
+   touches c is a measurement into c (c is overwritten before it is read). With rotations: rhs is
+   the rule with the window's angles put in, and window == rule for every value of the angles
+   (angles.equivalent, which asks the same prover at finitely many angles).
 4. Applying the record to the input gives exactly the output.
 By locality, 1-3 make every step an exact identity of the whole circuit, so the output
 is equivalent to the input. Bodies of opaque if_else blocks that the pass rewrote carry
 their own nested record and are checked recursively.
 """
 from .kraus import equivalent as kraus_equivalent, relabel
-from .circuit import OP_ARGS
+from .angles import equivalent as angles_equivalent, instantiate, symbolic
+from .circuit import ALL_ARGS, ANGLE_ARGS
 
 
 def op_wires(instr, opaque):
@@ -47,10 +53,12 @@ def op_wires(instr, opaque):
     name = instr[0]
     if name == "measure":
         return frozenset((instr[1],)), frozenset(), frozenset((instr[2],))
-    if name in ("if_x", "if_z"):
+    if name in ("if_x", "if_z", "if_rz"):
         return frozenset((instr[2],)), frozenset((instr[1],)), frozenset()
     if name == "copy":
         return frozenset(), frozenset((instr[1],)), frozenset((instr[2],))
+    if name == "rz":
+        return frozenset((instr[1],)), frozenset(), frozenset()
     return frozenset(instr[1:]), frozenset(), frozenset()
 
 
@@ -69,6 +77,11 @@ def _signature(seq, wires):
     return sig
 
 
+def _op(x):
+    """An instruction of a record as a tuple, also after a round trip through JSON."""
+    return (*x[:-1], tuple((s, float(k)) for s, k in x[-1])) if x[0] in ANGLE_ARGS else tuple(x)
+
+
 class CertificateError(AssertionError):
     pass
 
@@ -82,7 +95,7 @@ class Checker:
     def _local(self, window, rhs, discard):
         qmap, cmap = {}, {}
         for op in list(window) + list(rhs):
-            for kind, x in zip(OP_ARGS[op[0]], op[1:]):
+            for kind, x in zip(ALL_ARGS[op[0]], op[1:]):
                 (qmap if kind == "q" else cmap).setdefault(x, len(qmap if kind == "q" else cmap))
         return (relabel(window, qmap, cmap), relabel(rhs, qmap, cmap),
                 None if discard is None else cmap.get(discard))
@@ -94,16 +107,16 @@ class Checker:
             for block in o.get("blocks") or []:
                 if block is not None:
                     self.check(block)
-        L = [tuple(x) for x in cert["initial"]]
+        L = [_op(x) for x in cert["initial"]]
         for n, rec in enumerate(cert["records"]):
             L = self._step(L, rec, opaque, n)
-        if L != [tuple(x) for x in cert["final"]]:
+        if L != [_op(x) for x in cert["final"]]:
             raise CertificateError("replaying the record does not give the output")
         return True
 
     def _step(self, L, rec, opaque, n):
         S, D = sorted(rec["S"]), sorted(rec["D"])
-        rhs = [tuple(op) for op in rec["rhs"]]
+        rhs = [_op(op) for op in rec["rhs"]]
         c = rec["discard"]
         if not S or len(set(S)) != len(S) or set(S) & set(D) or S[-1] >= len(L):
             raise CertificateError(f"record {n}: bad positions")
@@ -144,9 +157,19 @@ class Checker:
                     break
             if first is None or first[0] != "measure" or first[2] != c:
                 raise CertificateError(f"record {n}: discarded bit c{c} is read (or kept) after the window")
-        key = self._local(window, rhs, c)
+        if rec.get("rule") is not None:
+            # a rule with angles: rhs is the rule with the window's angles put in, and the rule holds
+            # for every value of them
+            rule = [_op(op) for op in rec["rule"]]
+            if instantiate(window, rule) != rhs:
+                raise CertificateError(f"record {n}: the right side is not the rule's")
+            key, prove = self._local(symbolic([op[:-1] if op[0] in ANGLE_ARGS else op for op in window]), rule, c), angles_equivalent
+        else:
+            if any(op[0] in ANGLE_ARGS for op in window + rhs):
+                raise CertificateError(f"record {n}: rotations without a rule")
+            key, prove = self._local(window, rhs, c), self.prove
         if key not in self.proved:
-            self.proved[key] = bool(self.prove(*key))
+            self.proved[key] = bool(prove(*key))
         if not self.proved[key]:
             raise CertificateError(f"record {n}: window {window} is not equivalent to {rhs}")
         self.steps += 1
