@@ -35,7 +35,7 @@ Department of Electrical and Computer Engineering, American University of Beirut
 
 
 \begin{abstract}
-Dynamic circuits measure qubits in the middle of a computation and use the results to decide later operations. On IBM hardware a measurement or a reset takes over 2~$\mu$s, more than 30 times as long as a two-qubit gate, so removing or overlapping even one of them matters. We build a \emph{superoptimizer} for such circuits: it lists every short circuit made of Clifford and $T$ gates, measurement, reset, feed-forward and classical copy, finds which of them are exactly the same quantum channel, and turns the classes into rewrite rules. The complete tables cover all 15,018,571 circuits of up to four operations on four qubits and two bits, extended by every minimal five-operation rule found among 931,151,403 circuits. Every rule is proved in exact arithmetic, and every optimized circuit carries a record of its rewrites that a separate checker replays and proves, at any width. Qiskit 2.6.2 at its highest level misses 87.4\% of the reducible Clifford circuits and 78.4\% of those of the Clifford+$T$ set. We apply the rules with a dependency-graph matcher, a search on the scheduled duration, a search after routing, and a joint search over proved circuit versions and qubit mappings. On 180 circuits of MQT Bench and QASMBench, compiled for the 156-qubit IBM Kingston processor, the joint search shortens the modeled duration by 18.1\% on average against Qiskit with the same seed, by 12.4\% on the 120 circuits that played no part in its design, and by 7.8\% on those when Qiskit gets the same compile time. We also compare with three recent compilers. The joint search gives shorter circuits than MIRAGE on average, but quspect gives shorter ones than ours, mostly on adders and multipliers. All durations are computed from calibrated gate times; none was measured on the machine.
+Dynamic circuits measure qubits in the middle of a computation and use the results to decide later operations. On IBM hardware a measurement or a reset takes over 2~$\mu$s, more than 30 times as long as a two-qubit gate, so removing or overlapping even one of them matters. We build a \emph{superoptimizer} for such circuits: it lists every short circuit made of Clifford and $T$ gates, measurement, reset, feed-forward and classical copy, finds which of them are exactly the same quantum channel, and turns the classes into rewrite rules. The complete tables cover all 15,018,571 circuits of up to four operations on four qubits and two bits, extended by every minimal five-operation rule found among 931,151,403 circuits. Every rule is proved in exact arithmetic, and every optimized circuit carries a record of its rewrites that a separate checker replays and proves, at any width. Qiskit 2.6.2 at its highest level misses 87.4\% of the reducible Clifford circuits and 78.4\% of those of the Clifford+$T$ set. We apply the rules with a dependency-graph matcher, a search on the scheduled duration, a search after routing, and a joint search over proved circuit versions and qubit mappings. On 180 circuits of MQT Bench and QASMBench, compiled for the 156-qubit IBM Kingston processor, the joint search shortens the modeled duration by 18.1\% on average against Qiskit with the same seed, by 12.4\% on the 120 circuits that played no part in its design, and by 7.8\% on those when Qiskit gets the same compile time. We also compare with three recent compilers. The joint search gives shorter circuits than MIRAGE on average, but quspect gives shorter ones than ours, mostly on adders and multipliers. An option that also replaces feed-forward by quantum gates, a known method, raises the mean cut on the 15 dynamic circuits of the comparison from 12.6\% to 51.9\%, at the price of many more two-qubit gates. All durations are computed from calibrated gate times; none was measured on the machine.
 \end{abstract}
 \begin{IEEEkeywords}
 Dynamic quantum circuits, superoptimization, circuit equivalence checking, equivalence classes, quantum compilation, qubit mapping, mid-circuit measurement.
@@ -211,7 +211,7 @@ The search after routing improves the one routed circuit that it is given. The j
 Since level~3's own result is among the candidates, the output is never longer than O3's for the same seed.
 
 \subsection{Whole-Program Methods (First Version Only)}\label{sec:whole}
-Some optimizations use information beyond a short window. They assume that the program starts in $\ket{0}^n$ with all bits zero and that only its classical output matters. Known-value propagation simplifies operations conditioned on known values. Dead-code removal drops operations that reach no observed bit. Pauli-correction deferral moves conditional $X$ and $Z$ corrections through later Clifford gates into classical post-processing. A repeated measurement of an untouched qubit becomes a copy. These are known techniques, namely constant propagation~\cite{fulginiti2026bqcp} and Pauli-frame tracking~\cite{knill2005noisy,malarchick2026qlin}. The first version uses them as a control. No result of the second version uses them, except the row of Table~\ref{tab:rerun} that repeats the first version's combination.
+Some optimizations use information beyond a short window. They assume that the program starts in $\ket{0}^n$ with all bits zero and that only its classical output matters. Known-value propagation simplifies operations conditioned on known values. Dead-code removal drops operations that reach no observed bit. Pauli-correction deferral moves conditional $X$ and $Z$ corrections through later Clifford gates into classical post-processing. A repeated measurement of an untouched qubit becomes a copy. These are known techniques, namely constant propagation~\cite{fulginiti2026bqcp} and Pauli-frame tracking~\cite{knill2005noisy,malarchick2026qlin}. The first version uses them as a control. No result of the second version uses them, except the row of Table~\ref{tab:rerun} that repeats the first version's combination. The replacement of feed-forward by quantum gates in Section~\ref{sec:gates} is a different method: it assumes nothing about the input.
 
 \section{Evaluation Setup}\label{sec:setup}
 \subsection{Circuits}
@@ -500,9 +500,9 @@ Used for the design & 60 & 9.3 $\pm$ 1.6 & 12.2 $\pm$ 2.5 & 29.5 $\pm$ 4.9 & 27.
 \item One family matters for the averages. Without the all-pairs variational family (\texttt{vqe\_two\_local}) the cuts are 16.8\% on all circuits, 11.4\% on the unseen ones and 6.8\% on those at the same compile time.
 \item Circuits of one family are not independent. Resampling whole families instead of circuits gives 95\% intervals of 13.6\% to 23.0\% on all circuits, 8.5\% to 17.0\% on the unseen ones and 4.6\% to 11.7\% on those at the same compile time.
 \end{itemize}
-The spread between families is wide (Table~\ref{tab:families}). The largest cut on an unseen circuit, 89.4\%, is on a 32-qubit variational circuit with entangling gates between all pairs. GHZ, QNN and similar chains that fit the lattice gain almost nothing, and the dynamic QFT, which has no two-qubit gate, gains nothing at all.
+The spread between families is wide (Table~\ref{tab:families}). The largest cut on an unseen circuit, 89.4\%, is on a 32-qubit variational circuit with entangling gates between all pairs. GHZ, QNN and similar chains that fit the lattice gain almost nothing, and the dynamic QFT, which has no two-qubit gate, gains nothing at all without the option of Section~\ref{sec:gates}.
 
-\subsection{Dynamic Against Normal Versions}
+\subsection{Dynamic Against Normal Versions}\label{sec:dynamic}
 Do shorter dynamic circuits make it worthwhile to replace two-qubit gates by measurement and feed-forward? We built several normal and several dynamic versions of seven known tasks at 28 task sizes, 109 circuits in all, and compiled each with every method. The answer on this device is no (Fig.~\ref{fig:dynamic}): the best normal version is faster in all 28 cases, under every compiler. One round of measurement and feed-forward costs at least 2.88~$\mu$s, while a tree of CX gates along the couplers reaches 128 qubits in 1.5~$\mu$s. The joint search does shorten the dynamic versions themselves, by \cut{12.2}{5.4} on 41 circuits.
 
 The choice of the versions decides the outcome. Compared only with the textbook CX chain, the dynamic GHZ state looks better at 64 qubits; a normal version grown along the couplers takes 3.35~$\mu$s against its 5.56~$\mu$s. We measured time only. Dynamic versions can still save qubits or two-qubit gates.
@@ -565,19 +565,68 @@ The gap lies in arithmetic. On the 20 adders and multipliers quspect cuts 34.9\%
 
 \textbf{MIRAGE.} Our circuits are shorter on 51 circuits and longer on 13, with a mean ratio of 0.86. MIRAGE's mean cut is pulled down by three nearly linear circuits of 127 and 128 qubits; without them it is 4.3\%, against 12.0\% for ours.
 
-\textbf{qlin.} Nine circuits are too few for a conclusion. qlin wins clearly on the two dynamic QFT circuits (62\%) because it replaces feed-forward by quantum-controlled gates before the measurement, a rewrite that our optimizer does not have, and narrowly on one phase-estimation circuit. Ours is shorter on the other six.
+\textbf{qlin.} Nine circuits are too few for a conclusion. qlin wins clearly on the two dynamic QFT circuits (62\%) because it replaces feed-forward by quantum-controlled gates before the measurement, which the joint search does not do here, and narrowly on one phase-estimation circuit. Ours is shorter on the other six. Section~\ref{sec:gates} adds this replacement to our search.
 
 Tables~\ref{tab:lossq}--\ref{tab:qlin} in the appendix list every circuit on which one of the tools beats us.
 
+\subsection{Gates in Place of Feed-Forward}\label{sec:gates}
+qlin's result on the dynamic QFT led us to add its idea as an option of the joint search. By the principle of deferred measurement~\cite{nielsen2010}, a gate conditioned on a measured bit equals the same gate controlled by the qubit, placed before the measurement. The option adds forms of the circuit in which all such conditionals are replaced, or only those within groups of 2, 4, 8, \dots\ consecutive measurements. Each form is scored on 10 mappings, and the four best go through the whole joint search. All candidates of the search without the option stay, so a run is never longer than without it. Every other result in this report was made without the option.
+
+Table~\ref{tab:gates} gives the 15 dynamic circuits of the comparison, with six seeds. All its arms ran again on another machine, on which Qiskit's mappings differ slightly, so its times are not to be mixed with those of Tables~\ref{tab:tools} and~\ref{tab:qlin}. The settings were chosen on four other circuits, but the idea came from qlin's result on these ones, so this is not a blind test.
+
+\begin{table*}[t]
+\centering
+\caption{Joint Search With and Without Gates in Place of Feed-Forward: Durations in $\mu$s on the 15 Dynamic Circuits, Mean over Six Seeds}
+\label{tab:gates}
+\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & O3 on & & Joint & Joint search & Cut against & Conditionals, & CZ gates,\\
+Circuit & O3 & the forms & qlin & search & with gates & O3 (\%) & O3 / with gates & O3 / with gates\\
+\midrule
+% BEGIN gates
+dynamic\_qft\_4 & 11.05 & 4.14 & 4.14 & 11.05 & 3.64 & 67.0 & 6 / 0 & 0 / 13\\
+dynamic\_qft\_8 & 22.70 & 8.63 & 8.58 & 22.70 & 6.97 & 69.3 & 28 / 0 & 0 / 83\\
+dynamic\_qft\_16 & 45.99 & 21.27 & -- & 45.99 & 13.34 & 71.0 & 120 / 0 & 0 / 362\\
+dynamic\_qft\_32 & 92.58 & 46.17 & -- & 92.58 & 30.67 & 66.9 & 496 / 0 & 0 / 1,499\\
+dynamic\_qft\_64 & 185.77 & 95.57 & -- & 185.77 & 77.02 & 58.5 & 2,016 / 3 & 0 / 4,194\\
+iqpe\_4 & 8.93 & 3.21 & 8.50 & 8.87 & 3.05 & 65.9 & 6 / 0 & 1 / 9\\
+iqpe\_8 & 22.10 & 11.05 & 21.47 & 21.31 & 9.30 & 57.9 & 28 / 11 & 13 / 54\\
+iqpe\_64 & 199.96 & 126.35 & -- & 191.77 & 100.90 & 49.5 & 1,950 / 1,830 & 125 / 549\\
+ghz\_dynamic\_4 & 5.52 & 2.68 & 5.52 & 5.49 & 2.68 & 51.5 & 3 / 0 & 4 / 5\\
+ghz\_dynamic\_8 & 5.80 & 4.46 & 5.83 & 5.56 & 3.25 & 43.9 & 7 / 0 & 10 / 24\\
+ghz\_dynamic\_16 & 6.37 & 6.34 & 6.44 & 5.56 & 5.56 & 12.8 & 15 / 16 & 22 / 21\\
+ghz\_dynamic\_64 & 9.71 & 9.71 & -- & 5.62 & 5.57 & 42.6 & 63 / 47 & 94 / 94\\
+cc\_12 & 8.64 & -- & 8.64 & 6.63 & 6.63 & 23.2 & 25 / 25 & 25 / 30\\
+cc\_32 & 18.70 & -- & 18.70 & 8.60 & 8.60 & 54.0 & 65 / 65 & 62 / 137\\
+square\_root\_18 & 315.42 & -- & -- & 175.28 & 175.28 & 44.4 & 0 / 0 & 2,264 / 2,042\\
+% END gates
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{0.92\textwidth}{\scriptsize ``O3 on the forms'' is the fastest result of plain level~3 over all forms, without our rules or our choice of mapping. A dash means that no conditional can be replaced, or that qlin's search does not run. Counts are means over the seeds, rounded.}
+\end{table*}
+
+\begin{itemize}
+\item \textbf{Result.} The mean cut on the 15 circuits rises from \cut{12.6}{10.5} to \cut{51.9}{9.3}. On the nine circuits that qlin can handle the option cuts 49.5\% and qlin 14.5\%, and ours is shorter on each of the nine. It also stays ahead when qlin gets the same compile time.
+\item \textbf{Most of the gain is not from our rules.} It comes from removing feed-forward, which is a known method. On the 12 circuits that have such a form, plain O3 on the forms already cuts 41.9\%. The joint search without them cuts 5.7\%, and both together 54.7\%. Our part is the choice of how much to replace, and the mapping and rewriting afterwards.
+\item \textbf{It has a price.} The dynamic QFT on 64 qubits goes from no CZ gate to 4,194. Phase estimation gives up the reuse of its qubit: at size 64 the form that wins has 49 qubits before mapping, where the input has 2. The dynamic QFT turns back into the ordinary QFT, of which it is the measured form~\cite{griffiths1996semiclassical}. This agrees with Section~\ref{sec:dynamic}, where the normal versions are faster.
+\item \textbf{Replacing a part can be best.} Phase estimation at size 64 is fastest with groups of four. On dynamic GHZ states of 16 and 64 qubits the option gains 0.0\% and 0.9\% over the joint search, and on the last three circuits of the table no conditional can be replaced.
+\item \textbf{Compile time} grows, for the 64-qubit dynamic QFT from 9 to 370~s. O3 with the same compile time gains nothing on the 12 circuits.
+\end{itemize}
+The replacement is exact by the commutation of a measurement with controls and diagonal gates on its qubit, but it leaves no record that our checker replays. The rewrites before and after it are proved as always. Section~\ref{sec:checks} says which outputs were checked in another way.
+
 \section{Checks of Correctness}\label{sec:checks}
-Every output of the second version's rule passes and searches is proved by replaying its record (Section~\ref{sec:apply}). The largest circuit in a separate stress test has 156 qubits and 3,356 instructions, and its longest check took 0.96~s. We also looked for errors with methods that share no code with the proofs:
+Every rewrite by a rule in the second version's passes and searches is proved by replaying its record (Section~\ref{sec:apply}). The largest circuit in a separate stress test has 156 qubits and 3,356 instructions, and its longest check took 0.96~s. We also looked for errors with methods that share no code with the proofs:
 \begin{itemize}
 \item \textbf{QCEC}~\cite{burgholzer2021advanced}. We rewrote dynamic circuits into purely unitary ones, in a form where equality of the output probabilities is the same as equality of the channels. Of 314 distinct changed outputs on the 100 benchmarks QCEC proves 203 equal; it proves 32 of 181 on random circuits and 21 of 199 on large ones. It ran out of time or gave no verdict on the rest and found none unequal. When we added one $X$ gate to an output that it had proved, it reported the difference every time.
 \item \textbf{Simulation on random inputs}, exact modulo a prime. It decides 200 of the 438 outputs that QCEC left open, 149 of them for every input and 51 for the all-zero input on which the circuits run. This includes all 111 benchmark outputs. None is unequal. The other 238 outputs, on 16 or more qubits, rest on their replayed proofs.
 \item \textbf{Mapped circuits.} The proofs do not cover Qiskit's mapping. For the 76 joint-search outputs that fit an exact simulation we compared the exact output distribution of the final circuit with that of the input. They agree to $10^{-12}$ on 71. Five 16-qubit circuits with very small rotations differ by up to $1.9\cdot10^{-5}$. On the one that we traced, the difference arises in Qiskit's \texttt{CommutativeCancellation} pass, and plain O3 shows differences of the same size.
 \item \textbf{Other compilers.} All 329 outputs of the first seed use only allowed gates and couplers. We could simulate 161, and all are right. The other 168 are too large and were \emph{not} checked for equivalence.
+\item \textbf{Gates in place of feed-forward.} Tests compare the full channels of 150 random dynamic circuits before and after the replacement, for all forms of at most six qubits. For the dynamic QFT, phase estimation and the dynamic GHZ state at 4 and 8 qubits, every form and the final mapped circuit have the output distribution of the input, from a random product state for each of six seeds, to within $10^{-14}$. The outputs for the dynamic QFT from 16 qubits, the dynamic GHZ state on 64 qubits and phase estimation at size 64 are too large to simulate and were \emph{not} checked independently.
 \end{itemize}
-The implementation has 714 automated tests.
+The implementation has 872 automated tests, and all pass.
 
 \section{First Version: Rules and Whole-Program Methods}\label{sec:first}
 This section keeps the results of the first version, with its window matcher and Clifford rules. They matter for two reasons: the whole-program methods show how much of a gain needs assumptions that a rule does not make, and this is the only part of the work with simulated fidelity.
@@ -665,7 +714,7 @@ IBM does not publish the latency of a classical copy. Rescheduling the fixed cir
 
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
-\item \textbf{Modeled time.} All durations come from calibrated gate times of one snapshot and an assumed feed-forward delay. Nothing was run on the processor. For the second version we report time only and make no claim about errors or fidelity.
+\item \textbf{Modeled time.} All durations come from calibrated gate times of one snapshot and an assumed feed-forward delay. The gain in Section~\ref{sec:gates} depends on that delay most directly. Nothing was run on the processor. For the second version we report time only and make no claim about errors or fidelity.
 \item \textbf{Short rules.} Rules have at most five operations on four qubits, and those of five are the minimal ones for the duration objective. Longer patterns are found only as chains of short rules, which is where resynthesis does better.
 \item \textbf{Angles.} Rotations that are not multiples of $\pi/4$ are opaque to the rules. Circuits such as the QFT gain mainly from the mapping.
 \item \textbf{Routing.} The joint search chooses among mappings that SABRE produces. It does not place SWAP gates itself.
@@ -678,7 +727,7 @@ IBM does not publish the latency of a classical copy. Rescheduling the fixed cir
 \section{Conclusion}\label{sec:conc}
 Short dynamic circuits can be enumerated completely, sorted into exact classes and turned into proved rewrite rules, with $T$ gates and on four qubits. A production compiler misses most of these rewrites. How they are applied matters as much as having them: matching on the dependency graph about doubles the gain of the window matcher, and searching on the schedule removes the slowdowns of greedy rewriting on every circuit of up to four operations.
 
-On named benchmark circuits, about half of the device time of unitary circuits comes from the limited connections of the chip, and rules applied before mapping do little. Applying them after routing, and choosing the circuit version and the mapping together by scheduled time, cuts the modeled duration by 18.1\% on 180 circuits and by 12.4\% on those not used for the design, with every rewrite proved. At equal compile time the cuts are 11.8\% and 7.8\%. The method is not the best available on ordinary circuits: quspect is ahead on average, because of arithmetic circuits. The two save time in different places, so combining numerical resynthesis with exact dynamic rules and scheduled time is the most promising next step, followed by a run on the real device.
+On named benchmark circuits, about half of the device time of unitary circuits comes from the limited connections of the chip, and rules applied before mapping do little. Applying them after routing, and choosing the circuit version and the mapping together by scheduled time, cuts the modeled duration by 18.1\% on 180 circuits and by 12.4\% on those not used for the design, with every rewrite proved. At equal compile time the cuts are 11.8\% and 7.8\%. The method is not the best available on ordinary circuits: quspect is ahead on average, because of arithmetic circuits. On dynamic circuits the largest savings come from a known step, the replacement of feed-forward by quantum gates, which costs two-qubit gates and qubits. quspect and our search save time in different places, so combining numerical resynthesis with exact dynamic rules and scheduled time is the most promising next step, followed by a run on the real device.
 
 \section*{Author Contributions}
 \emph{First version.} Al Waleed Baydoun developed the semantics, exact verifier, enumerator, rule extraction, rewrite pass, whole-program optimization and device model. Rayen Tabet developed the Qiskit interface, baseline and census experiments, copy-aware ECC grouping, rule-family classification, hardware-aware representative selection and extended benchmark evaluation. Both authors analyzed the results and prepared the report. \emph{Second version.} Al Waleed Baydoun set the goals, the rules of the evaluation and the choice of methods, and directed the work, which was carried out with the AI tools named below.

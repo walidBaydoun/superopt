@@ -182,7 +182,7 @@ produced it.
    `rules.py`, `ecc_dual.py`, `qiskit_io.py`, `rewrite_pass.py`, `reverify.py`. With
    the default arguments they behave as before (same 38-op alphabet in the same order,
    same rules, same window matcher).
-4. Tests: `python -m pytest -q` runs 714 tests (270 existing, 444 new); about 3.5 minutes
+4. Tests: `python -m pytest -q` runs 872 tests (270 existing, 602 new); about 6 minutes
    with `-n 4` (pytest-xdist) on a 4-core machine.
    **One existing assertion changed**, in `tests/test_circuit.py`:
    `assert not is_valid_op(("t", 0))` became `assert not is_valid_op(("rz", 0))`,

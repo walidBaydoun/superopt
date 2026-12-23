@@ -296,6 +296,18 @@ def table_qlin(R):
             for k, v in c["best"]["per_circuit"].items()]
 
 
+def table_gates(R):
+    per = R["gates_for_feedforward"]["per_circuit"]
+    order = [f"mqt_{f}_{w}" for f, widths in (("dynamic_qft", (4, 8, 16, 32, 64)), ("iqpe", (4, 8, 64)), ("ghz_dynamic", (4, 8, 16, 64)))
+             for w in widths] + ["qasmbench_cc_12", "qasmbench_cc_32", "qasmbench_square_root_18"]
+    if set(order) != set(per):
+        raise SystemExit("gates_for_feedforward.json: the circuits have changed")
+    us = lambda v, arm: f"{v[arm]['ns'] / 1000:.2f}" if arm in v else "--"
+    pair = lambda v, what: f"{v['o3'][what]:,.0f} / {v['gates'][what]:,.0f}"
+    return [f"{tex_name(k)} & {us(v, 'o3')} & {us(v, 'forms_o3')} & {us(v, 'qlin')} & {us(v, 'joint')} & {us(v, 'gates')} & "
+            f"{pct(v['gates']['cut_percent'])} & {pair(v, 'if_else')} & {pair(v, 'cz')}\\\\" for k, v in ((k, per[k]) for k in order)]
+
+
 def table_families(R):
     """Mean cut per circuit family, over its widths (each width is the mean over 6 seeds)."""
     per, fam = R["mapping_search"]["per_circuit"], {}
@@ -380,12 +392,13 @@ def table_rerun(R):
 
 TABLES = {"census": table_census, "rerun": table_rerun, "joint": table_joint, "tools": table_tools, "losses_quspect": lambda R: table_losses(R, "quspect"),
           "losses_mirage": lambda R: table_losses(R, "mirage"), "qlin": table_qlin, "families": table_families,
-          "population": table_population, "benchmarks": table_benchmarks, "suites": table_suites, "after": table_after}
+          "population": table_population, "benchmarks": table_benchmarks, "suites": table_suites, "after": table_after,
+          "gates": table_gates}
 RESULTS = ("mapping_search", "compare_tools", "dynamic_pairs", "population_time", "search_mode_random", "search_mode_benchmarks",
            "five_ops_benchmarks_summary", "census_search", "physical_search", "standard_suites", "coverage_clifford",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford", "census_clifford_t", "five_ops_census",
            "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "matcher_reach", "rerun_100_summary",
-           "verify_outputs_summary", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives")
+           "gates_for_feedforward", "gates_for_feedforward_verify", "verify_outputs_summary", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives")
 
 
 def fill(tex, name, rows):
@@ -542,6 +555,28 @@ def claims(R):
     yield f"shorter on {g['win']} circuits and longer on {g['loss']}, with a mean ratio of {g['ours_over_tool_geomean'][0]:.2f}"
     rest = sorted(c["mirage"]["per_circuit"].values(), key=lambda x: x["tool_cut"])[3:]
     yield f"without them it is {avg(rest, 'tool_cut'):.1f}\\%, against {avg(rest, 'ours_cut'):.1f}\\% for ours"
+    gf = R["gates_for_feedforward"]
+    per, forms = gf["per_circuit"], gf["mean_cut_percent"]["with_a_form"]
+    arm = lambda a: cut((st.mean(v[a]["cut_percent"] for v in per.values()), t_half([v[a]["cut_percent"] for v in per.values()])))
+    yield f"The mean cut on the {len(per)} circuits rises from {arm('joint')} to {arm('gates')}"
+    yield (f"on the {len(per)} dynamic circuits of the comparison from {gf['mean_cut_percent']['joint']:.1f}\\% to "
+           f"{gf['mean_cut_percent']['gates']:.1f}\\%")
+    yield f"the option cuts {gf['qlin_circuits']['gates']:.1f}\\% and qlin {gf['qlin_circuits']['qlin']:.1f}\\%"
+    ql = [v for v in per.values() if "qlin" in v]
+    if len(ql) == 9 and all(v["gates"]["ns"] < v["qlin"]["ns"] for v in ql):
+        yield "ours is shorter on each of the nine"
+    if all(v["qlin_time"]["gates_ns_same_seeds"] < v["qlin_time"]["ns"] for v in ql):
+        yield "It also stays ahead when qlin gets the same compile time"
+    yield (f"On the {forms['circuits']} circuits that have such a form, plain O3 on the forms already cuts {forms['forms_o3']:.1f}\\%. The joint "
+           f"search without them cuts {forms['joint']:.1f}\\%, and both together {forms['gates']:.1f}\\%")
+    q64, g16, g64 = per["mqt_dynamic_qft_64"], per["mqt_ghz_dynamic_16"], per["mqt_ghz_dynamic_64"]
+    yield f"goes from no CZ gate to {q64['gates']['cz']:,.0f}"
+    yield f"gains {g16['gates_vs_joint_percent']:.1f}\\% and {g64['gates_vs_joint_percent']:.1f}\\% over the joint search"
+    yield f"for the 64-qubit dynamic QFT from {q64['joint']['s']:.0f} to {q64['gates']['s']:.0f}~s"
+    if all(v["o3_time"]["ns"] >= v["o3"]["ns"] for v in per.values() if "forms_o3" in v):
+        yield f"O3 with the same compile time gains nothing on the {forms['circuits']} circuits"
+    if max(x for r in R["gates_for_feedforward_verify"] for x in r.values() if isinstance(x, float)) < 1e-14:
+        yield "from a random product state for each of six seeds, to within $10^{-14}$"
     d = [R[f]["distinct_changed"] for f in ("qcec_benchmarks", "qcec_random", "qcec_large")]
     yield (f"Of {d[0]['outputs']} distinct changed outputs on the 100 benchmarks QCEC proves {d[0]['qcec_equivalent']} equal; it proves "
            f"{d[1]['qcec_equivalent']} of {d[1]['outputs']} on random circuits and {d[2]['qcec_equivalent']} of {d[2]['outputs']} on large ones")
