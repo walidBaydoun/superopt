@@ -1,0 +1,5073 @@
+{
+ "runs": 180,
+ "all": {
+  "circuits": 180,
+  "joint": [
+   21.87,
+   3.07
+  ],
+  "router": [
+   26.2,
+   3.71
+  ],
+  "time": [
+   33.01,
+   3.79
+  ],
+  "cut_if_measure": [
+   72.48,
+   3.68
+  ],
+  "cut_if_no_swap": [
+   43.35,
+   4.26
+  ],
+  "gain_points": [
+   11.14,
+   1.85
+  ],
+  "shorter": 125,
+  "longer": 11,
+  "times_faster": {
+   "1.5x": 83,
+   "2x": 48,
+   "3x": 21,
+   "5x": 6,
+   "10x": 1
+  },
+  "most": 11.25
+ },
+ "held_out": {
+  "circuits": 120,
+  "joint": [
+   16.8,
+   3.69
+  ],
+  "router": [
+   17.98,
+   4.13
+  ],
+  "time": [
+   25.42,
+   4.49
+  ],
+  "cut_if_measure": [
+   65.47,
+   4.92
+  ],
+  "cut_if_no_swap": [
+   35.92,
+   5.38
+  ],
+  "gain_points": [
+   8.61,
+   2.15
+  ],
+  "shorter": 72,
+  "longer": 9,
+  "times_faster": {
+   "1.5x": 39,
+   "2x": 25,
+   "3x": 9,
+   "5x": 1,
+   "10x": 1
+  },
+  "most": 11.25
+ },
+ "develop": {
+  "circuits": 60,
+  "joint": [
+   31.99,
+   4.67
+  ],
+  "router": [
+   42.63,
+   5.54
+  ],
+  "time": [
+   48.2,
+   5.3
+  ],
+  "cut_if_measure": [
+   86.52,
+   2.66
+  ],
+  "cut_if_no_swap": [
+   58.21,
+   5.31
+  ],
+  "gain_points": [
+   16.21,
+   3.23
+  ],
+  "shorter": 53,
+  "longer": 2,
+  "times_faster": {
+   "1.5x": 44,
+   "2x": 23,
+   "3x": 12,
+   "5x": 5,
+   "10x": 0
+  },
+  "most": 9.65
+ },
+ "dynamic": {
+  "circuits": 20,
+  "joint": [
+   36.49,
+   13.72
+  ],
+  "router": [
+   21.11,
+   14.6
+  ],
+  "time": [
+   40.02,
+   15.02
+  ],
+  "joint_gates": [
+   55.4,
+   8.61
+  ],
+  "time_gates": [
+   62.0,
+   8.63
+  ],
+  "cut_if_measure": [
+   84.29,
+   6.33
+  ],
+  "cut_if_no_swap": [
+   42.51,
+   16.9
+  ],
+  "gain_points": [
+   3.53,
+   4.37
+  ],
+  "shorter": 9,
+  "longer": 3,
+  "times_faster": {
+   "1.5x": 10,
+   "2x": 9,
+   "3x": 6,
+   "5x": 1,
+   "10x": 0
+  },
+  "most": 9.36
+ },
+ "ordinary": {
+  "circuits": 160,
+  "joint": [
+   20.04,
+   2.95
+  ],
+  "router": [
+   26.84,
+   3.81
+  ],
+  "time": [
+   32.13,
+   3.88
+  ],
+  "cut_if_measure": [
+   71.01,
+   4.02
+  ],
+  "cut_if_no_swap": [
+   43.45,
+   4.38
+  ],
+  "gain_points": [
+   12.1,
+   1.97
+  ],
+  "shorter": 116,
+  "longer": 8,
+  "times_faster": {
+   "1.5x": 73,
+   "2x": 39,
+   "3x": 15,
+   "5x": 5,
+   "10x": 1
+  },
+  "most": 11.25
+ },
+ "held_out_dynamic": {
+  "circuits": 14,
+  "joint": [
+   35.71,
+   17.47
+  ],
+  "router": [
+   11.1,
+   11.86
+  ],
+  "time": [
+   36.99,
+   17.64
+  ],
+  "joint_gates": [
+   54.77,
+   10.91
+  ],
+  "time_gates": [
+   58.73,
+   9.42
+  ],
+  "cut_if_measure": [
+   81.73,
+   8.18
+  ],
+  "cut_if_no_swap": [
+   40.79,
+   20.66
+  ],
+  "gain_points": [
+   1.28,
+   3.04
+  ],
+  "shorter": 7,
+  "longer": 2,
+  "times_faster": {
+   "1.5x": 7,
+   "2x": 6,
+   "3x": 3,
+   "5x": 0,
+   "10x": 0
+  },
+  "most": 4.39
+ },
+ "held_out_ordinary": {
+  "circuits": 106,
+  "joint": [
+   14.31,
+   3.36
+  ],
+  "router": [
+   18.89,
+   4.45
+  ],
+  "time": [
+   23.89,
+   4.57
+  ],
+  "cut_if_measure": [
+   63.32,
+   5.36
+  ],
+  "cut_if_no_swap": [
+   35.27,
+   5.58
+  ],
+  "gain_points": [
+   9.58,
+   2.35
+  ],
+  "shorter": 65,
+  "longer": 7,
+  "times_faster": {
+   "1.5x": 32,
+   "2x": 19,
+   "3x": 6,
+   "5x": 1,
+   "10x": 1
+  },
+  "most": 11.25
+ },
+ "o3_over_measure": {
+  "2x": 142,
+  "5x": 89,
+  "10x": 57
+ },
+ "families": {
+  "mqt_ae": {
+   "circuits": 4,
+   "joint": [
+    18.06,
+    9.25
+   ],
+   "router": [
+    19.74,
+    14.18
+   ],
+   "time": [
+    21.93,
+    14.07
+   ],
+   "cut_if_measure": [
+    77.76,
+    34.21
+   ],
+   "cut_if_no_swap": [
+    37.2,
+    26.32
+   ],
+   "gain_points": [
+    3.86,
+    5.17
+   ],
+   "shorter": 3,
+   "longer": 1,
+   "times_faster": {
+    "1.5x": 0,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.38
+  },
+  "mqt_bv": {
+   "circuits": 6,
+   "joint": [
+    32.91,
+    31.03
+   ],
+   "router": [
+    42.04,
+    39.97
+   ],
+   "time": [
+    42.27,
+    39.72
+   ],
+   "cut_if_measure": [
+    51.34,
+    39.15
+   ],
+   "cut_if_no_swap": [
+    43.77,
+    40.75
+   ],
+   "gain_points": [
+    9.37,
+    9.1
+   ],
+   "shorter": 4,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 3,
+    "2x": 3,
+    "3x": 2,
+    "5x": 1,
+    "10x": 0
+   },
+   "most": 8.93
+  },
+  "mqt_cdkm_ripple_carry_adder": {
+   "circuits": 6,
+   "joint": [
+    22.96,
+    12.19
+   ],
+   "router": [
+    31.31,
+    11.47
+   ],
+   "time": [
+    37.59,
+    15.76
+   ],
+   "cut_if_measure": [
+    84.26,
+    19.59
+   ],
+   "cut_if_no_swap": [
+    41.87,
+    18.67
+   ],
+   "gain_points": [
+    14.63,
+    6.9
+   ],
+   "shorter": 6,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 3,
+    "2x": 1,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 2.11
+  },
+  "mqt_dj": {
+   "circuits": 6,
+   "joint": [
+    23.57,
+    17.15
+   ],
+   "router": [
+    46.14,
+    32.97
+   ],
+   "time": [
+    46.45,
+    33.25
+   ],
+   "cut_if_measure": [
+    59.35,
+    32.74
+   ],
+   "cut_if_no_swap": [
+    49.17,
+    35.43
+   ],
+   "gain_points": [
+    22.88,
+    19.54
+   ],
+   "shorter": 5,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 4,
+    "2x": 3,
+    "3x": 2,
+    "5x": 1,
+    "10x": 0
+   },
+   "most": 6.25
+  },
+  "mqt_draper_qft_adder": {
+   "circuits": 4,
+   "joint": [
+    23.36,
+    21.54
+   ],
+   "router": [
+    25.06,
+    24.94
+   ],
+   "time": [
+    31.24,
+    24.04
+   ],
+   "cut_if_measure": [
+    74.23,
+    43.87
+   ],
+   "cut_if_no_swap": [
+    46.97,
+    40.8
+   ],
+   "gain_points": [
+    7.88,
+    5.66
+   ],
+   "shorter": 4,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 2,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.74
+  },
+  "mqt_dynamic_qft": {
+   "circuits": 5,
+   "joint": [
+    69.87,
+    6.83
+   ],
+   "router": [
+    0.0,
+    0.0
+   ],
+   "time": [
+    68.56,
+    11.84
+   ],
+   "joint_gates": [
+    70.1,
+    6.65
+   ],
+   "time_gates": [
+    71.06,
+    6.99
+   ],
+   "cut_if_measure": [
+    92.13,
+    9.81
+   ],
+   "cut_if_no_swap": [
+    80.37,
+    6.13
+   ],
+   "gain_points": [
+    -1.31,
+    5.8
+   ],
+   "shorter": 3,
+   "longer": 2,
+   "times_faster": {
+    "1.5x": 5,
+    "2x": 5,
+    "3x": 3,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 4.39
+  },
+  "mqt_ghz": {
+   "circuits": 6,
+   "joint": [
+    3.41,
+    8.77
+   ],
+   "router": [
+    2.38,
+    6.12
+   ],
+   "time": [
+    15.79,
+    16.49
+   ],
+   "cut_if_measure": [
+    49.39,
+    30.36
+   ],
+   "cut_if_no_swap": [
+    33.84,
+    32.61
+   ],
+   "gain_points": [
+    12.38,
+    11.84
+   ],
+   "shorter": 4,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 1,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.64
+  },
+  "mqt_ghz_dynamic": {
+   "circuits": 6,
+   "joint": [
+    27.65,
+    31.62
+   ],
+   "router": [
+    27.17,
+    30.89
+   ],
+   "time": [
+    27.41,
+    30.72
+   ],
+   "joint_gates": [
+    43.15,
+    24.48
+   ],
+   "time_gates": [
+    45.27,
+    20.1
+   ],
+   "cut_if_measure": [
+    70.3,
+    13.13
+   ],
+   "cut_if_no_swap": [
+    27.64,
+    31.67
+   ],
+   "gain_points": [
+    -0.24,
+    1.08
+   ],
+   "shorter": 2,
+   "longer": 1,
+   "times_faster": {
+    "1.5x": 2,
+    "2x": 1,
+    "3x": 1,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 4.64
+  },
+  "mqt_graphstate": {
+   "circuits": 6,
+   "joint": [
+    24.18,
+    12.68
+   ],
+   "router": [
+    29.6,
+    21.82
+   ],
+   "time": [
+    31.89,
+    21.74
+   ],
+   "cut_if_measure": [
+    45.47,
+    21.22
+   ],
+   "cut_if_no_swap": [
+    39.82,
+    23.42
+   ],
+   "gain_points": [
+    7.72,
+    9.33
+   ],
+   "shorter": 4,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 3,
+    "2x": 2,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 2.54
+  },
+  "mqt_iqpe": {
+   "circuits": 5,
+   "joint": [
+    6.68,
+    3.15
+   ],
+   "router": [
+    0.0,
+    0.0
+   ],
+   "time": [
+    6.68,
+    3.15
+   ],
+   "joint_gates": [
+    63.48,
+    2.96
+   ],
+   "time_gates": [
+    70.69,
+    8.34
+   ],
+   "cut_if_measure": [
+    91.18,
+    12.4
+   ],
+   "cut_if_no_swap": [
+    3.61,
+    1.0
+   ],
+   "gain_points": [
+    0.0,
+    0.0
+   ],
+   "shorter": 0,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 0,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.09
+  },
+  "mqt_modular_adder": {
+   "circuits": 6,
+   "joint": [
+    27.94,
+    7.15
+   ],
+   "router": [
+    44.4,
+    19.4
+   ],
+   "time": [
+    48.22,
+    20.26
+   ],
+   "cut_if_measure": [
+    85.35,
+    20.55
+   ],
+   "cut_if_no_swap": [
+    55.69,
+    24.16
+   ],
+   "gain_points": [
+    20.28,
+    13.55
+   ],
+   "shorter": 5,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 4,
+    "2x": 3,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 2.89
+  },
+  "mqt_qaoa": {
+   "circuits": 4,
+   "joint": [
+    20.03,
+    21.31
+   ],
+   "router": [
+    39.26,
+    42.71
+   ],
+   "time": [
+    42.99,
+    39.33
+   ],
+   "cut_if_measure": [
+    73.99,
+    48.19
+   ],
+   "cut_if_no_swap": [
+    52.98,
+    59.76
+   ],
+   "gain_points": [
+    22.96,
+    19.2
+   ],
+   "shorter": 4,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 3,
+    "2x": 2,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 2.64
+  },
+  "mqt_qft": {
+   "circuits": 4,
+   "joint": [
+    33.97,
+    29.52
+   ],
+   "router": [
+    35.13,
+    22.08
+   ],
+   "time": [
+    38.1,
+    23.61
+   ],
+   "cut_if_measure": [
+    76.87,
+    32.39
+   ],
+   "cut_if_no_swap": [
+    49.51,
+    27.73
+   ],
+   "gain_points": [
+    4.12,
+    8.31
+   ],
+   "shorter": 3,
+   "longer": 1,
+   "times_faster": {
+    "1.5x": 2,
+    "2x": 1,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 2.26
+  },
+  "mqt_qftentangled": {
+   "circuits": 4,
+   "joint": [
+    35.8,
+    16.62
+   ],
+   "router": [
+    27.44,
+    31.82
+   ],
+   "time": [
+    32.71,
+    29.22
+   ],
+   "cut_if_measure": [
+    78.93,
+    29.12
+   ],
+   "cut_if_no_swap": [
+    49.37,
+    19.44
+   ],
+   "gain_points": [
+    -3.09,
+    15.49
+   ],
+   "shorter": 2,
+   "longer": 2,
+   "times_faster": {
+    "1.5x": 2,
+    "2x": 1,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 2.15
+  },
+  "mqt_qnn": {
+   "circuits": 6,
+   "joint": [
+    0.13,
+    0.34
+   ],
+   "router": [
+    0.0,
+    0.0
+   ],
+   "time": [
+    7.49,
+    7.26
+   ],
+   "cut_if_measure": [
+    49.82,
+    28.75
+   ],
+   "cut_if_no_swap": [
+    31.97,
+    30.6
+   ],
+   "gain_points": [
+    7.36,
+    7.17
+   ],
+   "shorter": 4,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 0,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.18
+  },
+  "mqt_qpeexact": {
+   "circuits": 4,
+   "joint": [
+    24.38,
+    17.61
+   ],
+   "router": [
+    19.6,
+    12.62
+   ],
+   "time": [
+    23.98,
+    15.58
+   ],
+   "cut_if_measure": [
+    73.98,
+    45.6
+   ],
+   "cut_if_no_swap": [
+    46.79,
+    38.86
+   ],
+   "gain_points": [
+    -0.4,
+    11.86
+   ],
+   "shorter": 1,
+   "longer": 2,
+   "times_faster": {
+    "1.5x": 0,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.47
+  },
+  "mqt_qpeinexact": {
+   "circuits": 4,
+   "joint": [
+    27.7,
+    14.75
+   ],
+   "router": [
+    37.85,
+    29.3
+   ],
+   "time": [
+    40.41,
+    30.28
+   ],
+   "cut_if_measure": [
+    77.33,
+    35.78
+   ],
+   "cut_if_no_swap": [
+    50.9,
+    33.79
+   ],
+   "gain_points": [
+    12.71,
+    16.43
+   ],
+   "shorter": 3,
+   "longer": 1,
+   "times_faster": {
+    "1.5x": 3,
+    "2x": 1,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 2.25
+  },
+  "mqt_vbe_ripple_carry_adder": {
+   "circuits": 6,
+   "joint": [
+    13.57,
+    8.47
+   ],
+   "router": [
+    31.52,
+    14.47
+   ],
+   "time": [
+    33.72,
+    15.46
+   ],
+   "cut_if_measure": [
+    82.96,
+    22.83
+   ],
+   "cut_if_no_swap": [
+    42.07,
+    18.36
+   ],
+   "gain_points": [
+    20.14,
+    9.25
+   ],
+   "shorter": 6,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 4,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.81
+  },
+  "mqt_vqe_real_amp": {
+   "circuits": 5,
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "router": [
+    0.0,
+    0.0
+   ],
+   "time": [
+    0.16,
+    0.46
+   ],
+   "cut_if_measure": [
+    49.5,
+    24.08
+   ],
+   "cut_if_no_swap": [
+    7.69,
+    21.35
+   ],
+   "gain_points": [
+    0.16,
+    0.46
+   ],
+   "shorter": 1,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 0,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.01
+  },
+  "mqt_vqe_su2": {
+   "circuits": 5,
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "router": [
+    0.0,
+    0.0
+   ],
+   "time": [
+    0.21,
+    0.58
+   ],
+   "cut_if_measure": [
+    49.5,
+    24.08
+   ],
+   "cut_if_no_swap": [
+    10.95,
+    21.0
+   ],
+   "gain_points": [
+    0.21,
+    0.58
+   ],
+   "shorter": 1,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 0,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.01
+  },
+  "mqt_vqe_two_local": {
+   "circuits": 4,
+   "joint": [
+    75.84,
+    30.7
+   ],
+   "router": [
+    32.04,
+    35.05
+   ],
+   "time": [
+    75.84,
+    30.7
+   ],
+   "cut_if_measure": [
+    84.35,
+    24.46
+   ],
+   "cut_if_no_swap": [
+    74.96,
+    32.08
+   ],
+   "gain_points": [
+    0.0,
+    0.0
+   ],
+   "shorter": 0,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 4,
+    "2x": 3,
+    "3x": 3,
+    "5x": 2,
+    "10x": 1
+   },
+   "most": 11.25
+  },
+  "mqt_wstate": {
+   "circuits": 6,
+   "joint": [
+    2.08,
+    5.36
+   ],
+   "router": [
+    0.57,
+    1.46
+   ],
+   "time": [
+    1.71,
+    4.39
+   ],
+   "cut_if_measure": [
+    56.14,
+    28.12
+   ],
+   "cut_if_no_swap": [
+    2.62,
+    6.68
+   ],
+   "gain_points": [
+    -0.38,
+    0.97
+   ],
+   "shorter": 0,
+   "longer": 1,
+   "times_faster": {
+    "1.5x": 0,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.11
+  },
+  "qasmbench_bv": {
+   "circuits": 5,
+   "joint": [
+    48.48,
+    25.66
+   ],
+   "router": [
+    62.92,
+    27.28
+   ],
+   "time": [
+    63.08,
+    27.08
+   ],
+   "cut_if_measure": [
+    75.01,
+    20.23
+   ],
+   "cut_if_no_swap": [
+    67.43,
+    24.88
+   ],
+   "gain_points": [
+    14.6,
+    6.63
+   ],
+   "shorter": 5,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 5,
+    "2x": 3,
+    "3x": 2,
+    "5x": 1,
+    "10x": 0
+   },
+   "most": 9.65
+  },
+  "qasmbench_cc": {
+   "circuits": 4,
+   "joint": [
+    45.29,
+    26.87
+   ],
+   "router": [
+    64.78,
+    39.43
+   ],
+   "time": [
+    64.92,
+    39.16
+   ],
+   "joint_gates": [
+    45.29,
+    26.87
+   ],
+   "time_gates": [
+    64.92,
+    39.16
+   ],
+   "cut_if_measure": [
+    86.89,
+    15.79
+   ],
+   "cut_if_no_swap": [
+    66.12,
+    39.19
+   ],
+   "gain_points": [
+    19.63,
+    14.79
+   ],
+   "shorter": 4,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 3,
+    "2x": 3,
+    "3x": 2,
+    "5x": 1,
+    "10x": 0
+   },
+   "most": 9.36
+  },
+  "qasmbench_ising": {
+   "circuits": 5,
+   "joint": [
+    0.22,
+    0.62
+   ],
+   "router": [
+    0.0,
+    0.0
+   ],
+   "time": [
+    0.39,
+    0.68
+   ],
+   "cut_if_measure": [
+    19.53,
+    1.14
+   ],
+   "cut_if_no_swap": [
+    0.89,
+    1.41
+   ],
+   "gain_points": [
+    0.17,
+    0.47
+   ],
+   "shorter": 1,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 0,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.01
+  },
+  "qasmbench_knn": {
+   "circuits": 5,
+   "joint": [
+    28.69,
+    5.97
+   ],
+   "router": [
+    65.12,
+    11.68
+   ],
+   "time": [
+    66.97,
+    11.76
+   ],
+   "cut_if_measure": [
+    92.16,
+    6.02
+   ],
+   "cut_if_no_swap": [
+    81.81,
+    9.54
+   ],
+   "gain_points": [
+    38.28,
+    15.79
+   ],
+   "shorter": 5,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 5,
+    "2x": 5,
+    "3x": 3,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 4.03
+  },
+  "qasmbench_swap_test": {
+   "circuits": 4,
+   "joint": [
+    29.25,
+    9.49
+   ],
+   "router": [
+    67.14,
+    17.07
+   ],
+   "time": [
+    68.91,
+    16.74
+   ],
+   "cut_if_measure": [
+    92.89,
+    8.6
+   ],
+   "cut_if_no_swap": [
+    82.75,
+    13.45
+   ],
+   "gain_points": [
+    39.66,
+    16.06
+   ],
+   "shorter": 4,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 4,
+    "2x": 4,
+    "3x": 3,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 4.46
+  },
+  "qasmbench_wstate": {
+   "circuits": 4,
+   "joint": [
+    0.0,
+    0.0
+   ],
+   "router": [
+    0.0,
+    0.0
+   ],
+   "time": [
+    0.0,
+    0.0
+   ],
+   "cut_if_measure": [
+    74.58,
+    19.05
+   ],
+   "cut_if_no_swap": [
+    0.2,
+    0.36
+   ],
+   "gain_points": [
+    0.0,
+    0.0
+   ],
+   "shorter": 0,
+   "longer": 0,
+   "times_faster": {
+    "1.5x": 0,
+    "2x": 0,
+    "3x": 0,
+    "5x": 0,
+    "10x": 0
+   },
+   "most": 1.0
+  }
+ },
+ "longer_than_o3": 0,
+ "compile": {
+  "mean_s": {
+   "o3": 2.08,
+   "joint": 43.57,
+   "router": 8.08,
+   "time": 15.27,
+   "joint_gates": 138.17,
+   "time_gates": 64.37
+  },
+  "median_s": {
+   "o3": 0.14,
+   "joint": 8.47,
+   "router": 1.84,
+   "time": 4.92,
+   "joint_gates": 33.79,
+   "time_gates": 17.53
+  },
+  "time_by_step_mean_s": {
+   "o3": 1.92,
+   "versions": 0.9,
+   "routing": 9.57,
+   "finish": 2.69,
+   "proof": 0.15
+  }
+ },
+ "verify": {
+  "circuits": 86,
+  "outputs": 180,
+  "max_distance": 2.9407029149574124e-05,
+  "above_1e-9": {
+   "mqt_ae_16 time": 2.9407029149574124e-05,
+   "mqt_qft_16 router": 1.3447649311672966e-05,
+   "mqt_qft_16 time": 2.051746576916677e-06,
+   "mqt_qftentangled_16 router": 1.3408605899444164e-05,
+   "mqt_qftentangled_16 time": 1.9636439368202976e-05
+  }
+ },
+ "per_circuit": {
+  "mqt_ae_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_ae",
+   "o3_us": 21.87,
+   "joint": 21.4,
+   "router": 24.23,
+   "time": 26.44,
+   "time_vs_joint": 6.42,
+   "s": {
+    "o3": 0.32,
+    "joint": 23.13,
+    "router": 2.4,
+    "time": 3.42
+   },
+   "cut_if_measure": 89.58,
+   "cut_if_no_swap": 44.11,
+   "best": 26.44
+  },
+  "mqt_ae_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_ae",
+   "o3_us": 49.03,
+   "joint": 20.84,
+   "router": 21.77,
+   "time": 24.68,
+   "time_vs_joint": 4.85,
+   "s": {
+    "o3": 0.38,
+    "joint": 90.06,
+    "router": 17.61,
+    "time": 22.86
+   },
+   "cut_if_measure": 95.35,
+   "cut_if_no_swap": 51.4,
+   "best": 24.68
+  },
+  "mqt_ae_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_ae",
+   "o3_us": 4.32,
+   "joint": 9.36,
+   "router": 6.67,
+   "time": 8.8,
+   "time_vs_joint": -0.61,
+   "s": {
+    "o3": 0.05,
+    "joint": 1.02,
+    "router": 0.42,
+    "time": 0.64
+   },
+   "cut_if_measure": 47.17,
+   "cut_if_no_swap": 13.44,
+   "best": 8.8
+  },
+  "mqt_ae_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_ae",
+   "o3_us": 10.83,
+   "joint": 20.65,
+   "router": 26.3,
+   "time": 27.78,
+   "time_vs_joint": 8.99,
+   "s": {
+    "o3": 0.06,
+    "joint": 3.07,
+    "router": 0.66,
+    "time": 1.02
+   },
+   "cut_if_measure": 78.94,
+   "cut_if_no_swap": 39.86,
+   "best": 27.78
+  },
+  "mqt_bv_128": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_bv",
+   "o3_us": 36.45,
+   "joint": 71.46,
+   "router": 88.68,
+   "time": 88.8,
+   "time_vs_joint": 60.75,
+   "s": {
+    "o3": 0.17,
+    "joint": 46.66,
+    "router": 7.84,
+    "time": 26.45
+   },
+   "cut_if_measure": 93.75,
+   "cut_if_no_swap": 90.62,
+   "best": 88.8
+  },
+  "mqt_bv_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_bv",
+   "o3_us": 4.12,
+   "joint": 26.72,
+   "router": 31.68,
+   "time": 31.68,
+   "time_vs_joint": 6.76,
+   "s": {
+    "o3": 0.05,
+    "joint": 2.12,
+    "router": 0.52,
+    "time": 1.21
+   },
+   "cut_if_measure": 44.61,
+   "cut_if_no_swap": 34.01,
+   "best": 31.68
+  },
+  "mqt_bv_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_bv",
+   "o3_us": 6.82,
+   "joint": 38.01,
+   "router": 53.84,
+   "time": 53.84,
+   "time_vs_joint": 25.54,
+   "s": {
+    "o3": 0.05,
+    "joint": 4.89,
+    "router": 0.65,
+    "time": 2.26
+   },
+   "cut_if_measure": 66.57,
+   "cut_if_no_swap": 55.84,
+   "best": 53.84
+  },
+  "mqt_bv_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_bv",
+   "o3_us": 2.41,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.07,
+    "joint": 1.07,
+    "router": 8.52,
+    "time": 0.79
+   },
+   "cut_if_measure": 5.47,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_bv_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_bv",
+   "o3_us": 16.32,
+   "joint": 60.01,
+   "router": 78.04,
+   "time": 78.07,
+   "time_vs_joint": 45.16,
+   "s": {
+    "o3": 0.12,
+    "joint": 8.98,
+    "router": 1.77,
+    "time": 6.26
+   },
+   "cut_if_measure": 86.03,
+   "cut_if_no_swap": 80.89,
+   "best": 78.07
+  },
+  "mqt_bv_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_bv",
+   "o3_us": 2.58,
+   "joint": 1.24,
+   "router": 0.0,
+   "time": 1.24,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.6,
+    "router": 0.42,
+    "time": 1.14
+   },
+   "cut_if_measure": 11.63,
+   "cut_if_no_swap": 1.24,
+   "best": 1.24
+  },
+  "mqt_cdkm_ripple_carry_adder_128": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_cdkm_ripple_carry_adder",
+   "o3_us": 204.93,
+   "joint": 31.03,
+   "router": 40.47,
+   "time": 52.52,
+   "time_vs_joint": 31.16,
+   "s": {
+    "o3": 0.87,
+    "joint": 67.96,
+    "router": 8.26,
+    "time": 23.19
+   },
+   "cut_if_measure": 98.89,
+   "cut_if_no_swap": 61.52,
+   "best": 52.52
+  },
+  "mqt_cdkm_ripple_carry_adder_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_cdkm_ripple_carry_adder",
+   "o3_us": 18.8,
+   "joint": 24.21,
+   "router": 28.25,
+   "time": 32.7,
+   "time_vs_joint": 11.2,
+   "s": {
+    "o3": 0.08,
+    "joint": 5.41,
+    "router": 2.12,
+    "time": 5.67
+   },
+   "cut_if_measure": 87.87,
+   "cut_if_no_swap": 36.84,
+   "best": 32.7
+  },
+  "mqt_cdkm_ripple_carry_adder_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_cdkm_ripple_carry_adder",
+   "o3_us": 47.27,
+   "joint": 36.34,
+   "router": 39.95,
+   "time": 48.93,
+   "time_vs_joint": 19.78,
+   "s": {
+    "o3": 0.19,
+    "joint": 16.72,
+    "router": 3.19,
+    "time": 9.09
+   },
+   "cut_if_measure": 95.18,
+   "cut_if_no_swap": 52.4,
+   "best": 48.93
+  },
+  "mqt_cdkm_ripple_carry_adder_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_cdkm_ripple_carry_adder",
+   "o3_us": 4.6,
+   "joint": 3.48,
+   "router": 15.9,
+   "time": 16.59,
+   "time_vs_joint": 13.59,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.43,
+    "router": 0.46,
+    "time": 0.95
+   },
+   "cut_if_measure": 50.48,
+   "cut_if_no_swap": 15.12,
+   "best": 16.59
+  },
+  "mqt_cdkm_ripple_carry_adder_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_cdkm_ripple_carry_adder",
+   "o3_us": 95.52,
+   "joint": 26.05,
+   "router": 41.43,
+   "time": 49.87,
+   "time_vs_joint": 32.21,
+   "s": {
+    "o3": 0.6,
+    "joint": 44.85,
+    "router": 7.7,
+    "time": 11.77
+   },
+   "cut_if_measure": 97.61,
+   "cut_if_no_swap": 55.78,
+   "best": 49.87
+  },
+  "mqt_cdkm_ripple_carry_adder_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_cdkm_ripple_carry_adder",
+   "o3_us": 9.32,
+   "joint": 16.65,
+   "router": 21.85,
+   "time": 24.94,
+   "time_vs_joint": 9.94,
+   "s": {
+    "o3": 0.07,
+    "joint": 3.04,
+    "router": 0.67,
+    "time": 1.98
+   },
+   "cut_if_measure": 75.54,
+   "cut_if_no_swap": 29.57,
+   "best": 24.94
+  },
+  "mqt_dj_128": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_dj",
+   "o3_us": 31.8,
+   "joint": 49.38,
+   "router": 83.56,
+   "time": 84.01,
+   "time_vs_joint": 68.41,
+   "s": {
+    "o3": 30.67,
+    "joint": 143.64,
+    "router": 64.91,
+    "time": 111.39
+   },
+   "cut_if_measure": 92.83,
+   "cut_if_no_swap": 88.2,
+   "best": 84.01
+  },
+  "mqt_dj_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_dj",
+   "o3_us": 5.55,
+   "joint": 23.49,
+   "router": 43.3,
+   "time": 43.3,
+   "time_vs_joint": 25.89,
+   "s": {
+    "o3": 0.06,
+    "joint": 4.53,
+    "router": 0.64,
+    "time": 1.71
+   },
+   "cut_if_measure": 58.93,
+   "cut_if_no_swap": 45.68,
+   "best": 43.3
+  },
+  "mqt_dj_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_dj",
+   "o3_us": 8.31,
+   "joint": 17.56,
+   "router": 56.11,
+   "time": 56.88,
+   "time_vs_joint": 47.69,
+   "s": {
+    "o3": 0.33,
+    "joint": 11.83,
+    "router": 1.51,
+    "time": 5.32
+   },
+   "cut_if_measure": 72.57,
+   "cut_if_no_swap": 62.03,
+   "best": 56.88
+  },
+  "mqt_dj_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_dj",
+   "o3_us": 2.55,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.72,
+    "router": 0.41,
+    "time": 1.09
+   },
+   "cut_if_measure": 10.52,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_dj_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_dj",
+   "o3_us": 15.15,
+   "joint": 31.41,
+   "router": 72.41,
+   "time": 73.05,
+   "time_vs_joint": 60.7,
+   "s": {
+    "o3": 3.69,
+    "joint": 35.2,
+    "router": 8.58,
+    "time": 22.12
+   },
+   "cut_if_measure": 84.95,
+   "cut_if_no_swap": 77.64,
+   "best": 73.05
+  },
+  "mqt_dj_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_dj",
+   "o3_us": 3.58,
+   "joint": 19.55,
+   "router": 21.45,
+   "time": 21.45,
+   "time_vs_joint": 2.36,
+   "s": {
+    "o3": 0.05,
+    "joint": 2.09,
+    "router": 0.46,
+    "time": 1.39
+   },
+   "cut_if_measure": 36.31,
+   "cut_if_no_swap": 21.45,
+   "best": 21.45
+  },
+  "mqt_draper_qft_adder_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_draper_qft_adder",
+   "o3_us": 22.84,
+   "joint": 26.94,
+   "router": 33.19,
+   "time": 39.93,
+   "time_vs_joint": 17.79,
+   "s": {
+    "o3": 0.1,
+    "joint": 32.93,
+    "router": 3.34,
+    "time": 5.98
+   },
+   "cut_if_measure": 90.02,
+   "cut_if_no_swap": 59.54,
+   "best": 39.93
+  },
+  "mqt_draper_qft_adder_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_draper_qft_adder",
+   "o3_us": 63.14,
+   "joint": 34.88,
+   "router": 38.37,
+   "time": 42.48,
+   "time_vs_joint": 11.67,
+   "s": {
+    "o3": 0.79,
+    "joint": 214.28,
+    "router": 5.64,
+    "time": 19.18
+   },
+   "cut_if_measure": 96.39,
+   "cut_if_no_swap": 70.39,
+   "best": 42.48
+  },
+  "mqt_draper_qft_adder_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_draper_qft_adder",
+   "o3_us": 3.51,
+   "joint": 3.76,
+   "router": 2.85,
+   "time": 9.35,
+   "time_vs_joint": 5.81,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.0,
+    "router": 0.44,
+    "time": 0.86
+   },
+   "cut_if_measure": 35.01,
+   "cut_if_no_swap": 11.4,
+   "best": 9.35
+  },
+  "mqt_draper_qft_adder_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_draper_qft_adder",
+   "o3_us": 9.3,
+   "joint": 27.86,
+   "router": 25.84,
+   "time": 33.19,
+   "time_vs_joint": 7.39,
+   "s": {
+    "o3": 0.05,
+    "joint": 3.53,
+    "router": 0.7,
+    "time": 1.61
+   },
+   "cut_if_measure": 75.49,
+   "cut_if_no_swap": 46.56,
+   "best": 33.19
+  },
+  "mqt_dynamic_qft_16": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_dynamic_qft",
+   "o3_us": 45.99,
+   "joint": 75.62,
+   "router": 0.0,
+   "time": 77.21,
+   "joint_gates": 75.62,
+   "time_gates": 77.21,
+   "time_vs_joint": 6.53,
+   "s": {
+    "o3": 0.12,
+    "joint": 27.21,
+    "router": 0.76,
+    "time": 7.48,
+    "joint_gates": 158.25,
+    "time_gates": 11.12
+   },
+   "cut_if_measure": 95.04,
+   "cut_if_no_swap": 82.68,
+   "best": 77.21
+  },
+  "mqt_dynamic_qft_32": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_dynamic_qft",
+   "o3_us": 92.58,
+   "joint": 70.92,
+   "router": 0.0,
+   "time": 66.24,
+   "joint_gates": 71.59,
+   "time_gates": 68.53,
+   "time_vs_joint": -16.09,
+   "s": {
+    "o3": 0.3,
+    "joint": 62.14,
+    "router": 2.45,
+    "time": 22.85,
+    "joint_gates": 489.24,
+    "time_gates": 97.87
+   },
+   "cut_if_measure": 97.54,
+   "cut_if_no_swap": 83.21,
+   "best": 68.53
+  },
+  "mqt_dynamic_qft_4": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_dynamic_qft",
+   "o3_us": 11.05,
+   "joint": 68.03,
+   "router": 0.0,
+   "time": 69.44,
+   "joint_gates": 68.03,
+   "time_gates": 69.44,
+   "time_vs_joint": 4.42,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.52,
+    "router": 0.41,
+    "time": 1.26,
+    "joint_gates": 2.97,
+    "time_gates": 1.53
+   },
+   "cut_if_measure": 79.36,
+   "cut_if_no_swap": 71.83,
+   "best": 69.44
+  },
+  "mqt_dynamic_qft_64": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_dynamic_qft",
+   "o3_us": 185.77,
+   "joint": 61.42,
+   "router": 0.0,
+   "time": 53.63,
+   "joint_gates": 61.91,
+   "time_gates": 63.82,
+   "time_vs_joint": -20.19,
+   "s": {
+    "o3": 2.49,
+    "joint": 297.2,
+    "router": 6.68,
+    "time": 96.58,
+    "joint_gates": 1039.4,
+    "time_gates": 169.91
+   },
+   "cut_if_measure": 98.77,
+   "cut_if_no_swap": 83.73,
+   "best": 63.82
+  },
+  "mqt_dynamic_qft_8": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_dynamic_qft",
+   "o3_us": 22.7,
+   "joint": 73.37,
+   "router": 0.0,
+   "time": 76.3,
+   "joint_gates": 73.37,
+   "time_gates": 76.3,
+   "time_vs_joint": 10.99,
+   "s": {
+    "o3": 0.07,
+    "joint": 7.06,
+    "router": 0.47,
+    "time": 2.75,
+    "joint_gates": 16.72,
+    "time_gates": 4.29
+   },
+   "cut_if_measure": 89.95,
+   "cut_if_no_swap": 80.42,
+   "best": 76.3
+  },
+  "mqt_ghz_128": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_ghz",
+   "o3_us": 18.58,
+   "joint": 20.47,
+   "router": 14.29,
+   "time": 38.95,
+   "time_vs_joint": 23.23,
+   "s": {
+    "o3": 53.38,
+    "joint": 77.9,
+    "router": 60.69,
+    "time": 85.83
+   },
+   "cut_if_measure": 87.73,
+   "cut_if_no_swap": 78.92,
+   "best": 38.95
+  },
+  "mqt_ghz_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_ghz",
+   "o3_us": 3.81,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 8.71,
+   "time_vs_joint": 8.71,
+   "s": {
+    "o3": 0.05,
+    "joint": 1.11,
+    "router": 0.51,
+    "time": 1.14
+   },
+   "cut_if_measure": 40.19,
+   "cut_if_no_swap": 21.83,
+   "best": 8.71
+  },
+  "mqt_ghz_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_ghz",
+   "o3_us": 5.41,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 19.66,
+   "time_vs_joint": 19.66,
+   "s": {
+    "o3": 0.2,
+    "joint": 2.9,
+    "router": 0.87,
+    "time": 2.77
+   },
+   "cut_if_measure": 57.87,
+   "cut_if_no_swap": 39.39,
+   "best": 19.66
+  },
+  "mqt_ghz_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_ghz",
+   "o3_us": 2.61,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.06,
+    "joint": 1.27,
+    "router": 8.51,
+    "time": 0.78
+   },
+   "cut_if_measure": 12.71,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_ghz_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_ghz",
+   "o3_us": 8.62,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 27.41,
+   "time_vs_joint": 27.41,
+   "s": {
+    "o3": 0.41,
+    "joint": 12.7,
+    "router": 1.63,
+    "time": 10.06
+   },
+   "cut_if_measure": 73.56,
+   "cut_if_no_swap": 58.49,
+   "best": 27.41
+  },
+  "mqt_ghz_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_ghz",
+   "o3_us": 3.01,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.8,
+    "router": 8.48,
+    "time": 0.73
+   },
+   "cut_if_measure": 24.3,
+   "cut_if_no_swap": 4.38,
+   "best": 0.0
+  },
+  "mqt_ghz_dynamic_128": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": true,
+   "family": "mqt_ghz_dynamic",
+   "o3_us": 29.22,
+   "joint": 80.75,
+   "router": 78.46,
+   "time": 78.46,
+   "joint_gates": 80.75,
+   "time_gates": 78.46,
+   "time_vs_joint": -11.88,
+   "s": {
+    "o3": 38.53,
+    "joint": 47.33,
+    "router": 67.63,
+    "time": 73.81,
+    "joint_gates": 274.79,
+    "time_gates": 231.95
+   },
+   "cut_if_measure": 92.2,
+   "cut_if_no_swap": 80.86,
+   "best": 78.46
+  },
+  "mqt_ghz_dynamic_16": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_ghz_dynamic",
+   "o3_us": 6.37,
+   "joint": 12.81,
+   "router": 12.81,
+   "time": 12.81,
+   "joint_gates": 12.81,
+   "time_gates": 28.06,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.09,
+    "joint": 1.5,
+    "router": 0.63,
+    "time": 1.4,
+    "joint_gates": 11.78,
+    "time_gates": 10.79
+   },
+   "cut_if_measure": 64.22,
+   "cut_if_no_swap": 12.24,
+   "best": 28.06
+  },
+  "mqt_ghz_dynamic_32": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": true,
+   "family": "mqt_ghz_dynamic",
+   "o3_us": 7.46,
+   "joint": 25.52,
+   "router": 25.52,
+   "time": 25.52,
+   "joint_gates": 25.52,
+   "time_gates": 25.52,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.28,
+    "joint": 3.86,
+    "router": 1.72,
+    "time": 3.34,
+    "joint_gates": 32.29,
+    "time_gates": 25.36
+   },
+   "cut_if_measure": 69.44,
+   "cut_if_no_swap": 25.04,
+   "best": 25.52
+  },
+  "mqt_ghz_dynamic_4": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_ghz_dynamic",
+   "o3_us": 5.52,
+   "joint": 0.58,
+   "router": 0.0,
+   "time": 0.58,
+   "joint_gates": 51.48,
+   "time_gates": 51.48,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.76,
+    "router": 0.41,
+    "time": 0.98,
+    "joint_gates": 1.47,
+    "time_gates": 1.56
+   },
+   "cut_if_measure": 58.73,
+   "cut_if_no_swap": 0.58,
+   "best": 51.48
+  },
+  "mqt_ghz_dynamic_64": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_ghz_dynamic",
+   "o3_us": 9.71,
+   "joint": 42.09,
+   "router": 42.09,
+   "time": 42.42,
+   "joint_gates": 42.63,
+   "time_gates": 42.42,
+   "time_vs_joint": 0.57,
+   "s": {
+    "o3": 0.55,
+    "joint": 6.54,
+    "router": 4.97,
+    "time": 9.82,
+    "joint_gates": 97.22,
+    "time_gates": 109.94
+   },
+   "cut_if_measure": 76.52,
+   "cut_if_no_swap": 42.42,
+   "best": 42.42
+  },
+  "mqt_ghz_dynamic_8": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_ghz_dynamic",
+   "o3_us": 5.8,
+   "joint": 4.14,
+   "router": 4.14,
+   "time": 4.69,
+   "joint_gates": 45.69,
+   "time_gates": 45.69,
+   "time_vs_joint": 0.58,
+   "s": {
+    "o3": 0.05,
+    "joint": 1.07,
+    "router": 0.47,
+    "time": 1.05,
+    "joint_gates": 5.29,
+    "time_gates": 2.51
+   },
+   "cut_if_measure": 60.66,
+   "cut_if_no_swap": 4.69,
+   "best": 45.69
+  },
+  "mqt_graphstate_128": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_graphstate",
+   "o3_us": 9.08,
+   "joint": 39.63,
+   "router": 58.39,
+   "time": 60.59,
+   "time_vs_joint": 34.72,
+   "s": {
+    "o3": 41.81,
+    "joint": 155.78,
+    "router": 71.01,
+    "time": 86.42
+   },
+   "cut_if_measure": 74.9,
+   "cut_if_no_swap": 72.3,
+   "best": 60.59
+  },
+  "mqt_graphstate_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_graphstate",
+   "o3_us": 3.38,
+   "joint": 16.8,
+   "router": 16.8,
+   "time": 19.76,
+   "time_vs_joint": 3.56,
+   "s": {
+    "o3": 0.17,
+    "joint": 2.69,
+    "router": 0.89,
+    "time": 2.23
+   },
+   "cut_if_measure": 32.54,
+   "cut_if_no_swap": 25.56,
+   "best": 19.76
+  },
+  "mqt_graphstate_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_graphstate",
+   "o3_us": 4.42,
+   "joint": 29.53,
+   "router": 32.52,
+   "time": 35.51,
+   "time_vs_joint": 8.48,
+   "s": {
+    "o3": 2.84,
+    "joint": 8.01,
+    "router": 4.83,
+    "time": 6.17
+   },
+   "cut_if_measure": 48.37,
+   "cut_if_no_swap": 43.03,
+   "best": 35.51
+  },
+  "mqt_graphstate_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_graphstate",
+   "o3_us": 3.04,
+   "joint": 11.73,
+   "router": 11.73,
+   "time": 11.73,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.07,
+    "joint": 1.33,
+    "router": 8.41,
+    "time": 0.55
+   },
+   "cut_if_measure": 24.9,
+   "cut_if_no_swap": 17.13,
+   "best": 11.73
+  },
+  "mqt_graphstate_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_graphstate",
+   "o3_us": 6.17,
+   "joint": 34.93,
+   "router": 49.58,
+   "time": 51.33,
+   "time_vs_joint": 25.2,
+   "s": {
+    "o3": 23.79,
+    "joint": 39.74,
+    "router": 32.71,
+    "time": 39.95
+   },
+   "cut_if_measure": 63.06,
+   "cut_if_no_swap": 59.24,
+   "best": 51.33
+  },
+  "mqt_graphstate_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_graphstate",
+   "o3_us": 3.21,
+   "joint": 12.45,
+   "router": 8.59,
+   "time": 12.45,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.06,
+    "joint": 1.25,
+    "router": 0.47,
+    "time": 0.82
+   },
+   "cut_if_measure": 29.02,
+   "cut_if_no_swap": 21.67,
+   "best": 12.45
+  },
+  "mqt_grover_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_grover",
+   "o3_us": 11.62,
+   "joint": 12.98,
+   "router": 27.71,
+   "time": 29.6,
+   "time_vs_joint": 19.11,
+   "s": {
+    "o3": 0.06,
+    "joint": 3.17,
+    "router": 0.6,
+    "time": 1.62
+   },
+   "cut_if_measure": 80.38,
+   "cut_if_no_swap": 29.05,
+   "best": 29.6
+  },
+  "mqt_hrs_cumulative_multiplier_5": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_hrs_cumulative_multiplier",
+   "o3_us": 19.89,
+   "joint": 18.9,
+   "router": 23.59,
+   "time": 24.63,
+   "time_vs_joint": 7.07,
+   "s": {
+    "o3": 0.06,
+    "joint": 7.85,
+    "router": 0.88,
+    "time": 2.38
+   },
+   "cut_if_measure": 88.54,
+   "cut_if_no_swap": 30.57,
+   "best": 24.63
+  },
+  "mqt_hrs_cumulative_multiplier_9": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_hrs_cumulative_multiplier",
+   "o3_us": 72.71,
+   "joint": 21.05,
+   "router": 23.69,
+   "time": 27.4,
+   "time_vs_joint": 8.04,
+   "s": {
+    "o3": 0.13,
+    "joint": 46.8,
+    "router": 1.05,
+    "time": 4.06
+   },
+   "cut_if_measure": 96.86,
+   "cut_if_no_swap": 32.21,
+   "best": 27.4
+  },
+  "mqt_iqpe_16": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": true,
+   "family": "mqt_iqpe",
+   "o3_us": 47.51,
+   "joint": 7.78,
+   "router": 0.0,
+   "time": 7.78,
+   "joint_gates": 63.96,
+   "time_gates": 76.65,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.14,
+    "joint": 2.06,
+    "router": 1.09,
+    "time": 2.35,
+    "joint_gates": 35.29,
+    "time_gates": 23.95
+   },
+   "cut_if_measure": 95.2,
+   "cut_if_no_swap": 3.96,
+   "best": 76.65
+  },
+  "mqt_iqpe_32": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": true,
+   "family": "mqt_iqpe",
+   "o3_us": 98.32,
+   "joint": 8.06,
+   "router": 0.0,
+   "time": 8.06,
+   "joint_gates": 63.25,
+   "time_gates": 74.41,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.31,
+    "joint": 5.05,
+    "router": 2.06,
+    "time": 6.95,
+    "joint_gates": 65.62,
+    "time_gates": 53.12
+   },
+   "cut_if_measure": 97.68,
+   "cut_if_no_swap": 4.06,
+   "best": 74.41
+  },
+  "mqt_iqpe_4": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_iqpe",
+   "o3_us": 8.93,
+   "joint": 2.19,
+   "router": 0.0,
+   "time": 2.19,
+   "joint_gates": 66.32,
+   "time_gates": 66.68,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.66,
+    "router": 0.39,
+    "time": 0.99,
+    "joint_gates": 2.71,
+    "time_gates": 2.85
+   },
+   "cut_if_measure": 74.47,
+   "cut_if_no_swap": 2.19,
+   "best": 66.68
+  },
+  "mqt_iqpe_64": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_iqpe",
+   "o3_us": 199.96,
+   "joint": 8.19,
+   "router": 0.0,
+   "time": 8.19,
+   "joint_gates": 59.74,
+   "time_gates": 60.82,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 1.82,
+    "joint": 24.64,
+    "router": 6.51,
+    "time": 21.91,
+    "joint_gates": 358.83,
+    "time_gates": 386.17
+   },
+   "cut_if_measure": 98.86,
+   "cut_if_no_swap": 4.11,
+   "best": 60.82
+  },
+  "mqt_iqpe_8": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "mqt_iqpe",
+   "o3_us": 22.1,
+   "joint": 7.17,
+   "router": 0.0,
+   "time": 7.17,
+   "joint_gates": 64.14,
+   "time_gates": 74.91,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.06,
+    "joint": 1.01,
+    "router": 0.46,
+    "time": 1.43,
+    "joint_gates": 15.52,
+    "time_gates": 6.46
+   },
+   "cut_if_measure": 89.68,
+   "cut_if_no_swap": 3.73,
+   "best": 74.91
+  },
+  "mqt_modular_adder_128": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_modular_adder",
+   "o3_us": 311.68,
+   "joint": 33.8,
+   "router": 62.26,
+   "time": 65.36,
+   "time_vs_joint": 47.67,
+   "s": {
+    "o3": 0.46,
+    "joint": 718.37,
+    "router": 11.82,
+    "time": 67.14
+   },
+   "cut_if_measure": 99.27,
+   "cut_if_no_swap": 75.83,
+   "best": 65.36
+  },
+  "mqt_modular_adder_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_modular_adder",
+   "o3_us": 27.91,
+   "joint": 28.5,
+   "router": 46.33,
+   "time": 49.0,
+   "time_vs_joint": 28.66,
+   "s": {
+    "o3": 0.1,
+    "joint": 12.05,
+    "router": 1.58,
+    "time": 5.42
+   },
+   "cut_if_measure": 91.83,
+   "cut_if_no_swap": 60.85,
+   "best": 49.0
+  },
+  "mqt_modular_adder_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_modular_adder",
+   "o3_us": 63.97,
+   "joint": 28.84,
+   "router": 54.2,
+   "time": 59.78,
+   "time_vs_joint": 43.48,
+   "s": {
+    "o3": 0.13,
+    "joint": 99.97,
+    "router": 2.6,
+    "time": 11.45
+   },
+   "cut_if_measure": 96.44,
+   "cut_if_no_swap": 68.29,
+   "best": 59.78
+  },
+  "mqt_modular_adder_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_modular_adder",
+   "o3_us": 4.47,
+   "joint": 19.23,
+   "router": 14.94,
+   "time": 19.23,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.32,
+    "router": 0.42,
+    "time": 1.07
+   },
+   "cut_if_measure": 49.02,
+   "cut_if_no_swap": 17.98,
+   "best": 19.23
+  },
+  "mqt_modular_adder_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_modular_adder",
+   "o3_us": 146.42,
+   "joint": 36.38,
+   "router": 58.84,
+   "time": 65.2,
+   "time_vs_joint": 45.3,
+   "s": {
+    "o3": 0.21,
+    "joint": 256.96,
+    "router": 6.32,
+    "time": 25.03
+   },
+   "cut_if_measure": 98.44,
+   "cut_if_no_swap": 73.42,
+   "best": 65.2
+  },
+  "mqt_modular_adder_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_modular_adder",
+   "o3_us": 9.96,
+   "joint": 20.88,
+   "router": 29.8,
+   "time": 30.72,
+   "time_vs_joint": 12.44,
+   "s": {
+    "o3": 0.05,
+    "joint": 3.48,
+    "router": 0.65,
+    "time": 1.85
+   },
+   "cut_if_measure": 77.11,
+   "cut_if_no_swap": 37.75,
+   "best": 30.72
+  },
+  "mqt_multiplier_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_multiplier",
+   "o3_us": 123.48,
+   "joint": 15.9,
+   "router": 43.99,
+   "time": 46.7,
+   "time_vs_joint": 36.63,
+   "s": {
+    "o3": 0.25,
+    "joint": 121.01,
+    "router": 2.86,
+    "time": 17.69
+   },
+   "cut_if_measure": 98.15,
+   "cut_if_no_swap": 76.43,
+   "best": 46.7
+  },
+  "mqt_multiplier_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_multiplier",
+   "o3_us": 4.9,
+   "joint": 1.31,
+   "router": 12.16,
+   "time": 17.55,
+   "time_vs_joint": 16.46,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.14,
+    "router": 0.42,
+    "time": 0.94
+   },
+   "cut_if_measure": 53.47,
+   "cut_if_no_swap": 29.06,
+   "best": 17.55
+  },
+  "mqt_multiplier_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_multiplier",
+   "o3_us": 21.46,
+   "joint": 21.44,
+   "router": 42.03,
+   "time": 45.91,
+   "time_vs_joint": 31.15,
+   "s": {
+    "o3": 0.07,
+    "joint": 7.3,
+    "router": 1.32,
+    "time": 3.85
+   },
+   "cut_if_measure": 89.38,
+   "cut_if_no_swap": 62.27,
+   "best": 45.91
+  },
+  "mqt_qaoa_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qaoa",
+   "o3_us": 26.71,
+   "joint": 28.03,
+   "router": 52.5,
+   "time": 55.8,
+   "time_vs_joint": 38.58,
+   "s": {
+    "o3": 0.18,
+    "joint": 59.79,
+    "router": 7.0,
+    "time": 15.97
+   },
+   "cut_if_measure": 91.46,
+   "cut_if_no_swap": 72.06,
+   "best": 55.8
+  },
+  "mqt_qaoa_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qaoa",
+   "o3_us": 75.43,
+   "joint": 26.48,
+   "router": 59.55,
+   "time": 62.06,
+   "time_vs_joint": 48.39,
+   "s": {
+    "o3": 0.64,
+    "joint": 383.6,
+    "router": 22.0,
+    "time": 55.42
+   },
+   "cut_if_measure": 96.98,
+   "cut_if_no_swap": 85.52,
+   "best": 62.06
+  },
+  "mqt_qaoa_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qaoa",
+   "o3_us": 3.27,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 7.09,
+   "time_vs_joint": 7.09,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.52,
+    "router": 0.38,
+    "time": 0.64
+   },
+   "cut_if_measure": 30.32,
+   "cut_if_no_swap": 0.0,
+   "best": 7.09
+  },
+  "mqt_qaoa_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qaoa",
+   "o3_us": 10.0,
+   "joint": 25.6,
+   "router": 45.0,
+   "time": 47.0,
+   "time_vs_joint": 28.76,
+   "s": {
+    "o3": 0.06,
+    "joint": 5.14,
+    "router": 0.68,
+    "time": 2.09
+   },
+   "cut_if_measure": 77.2,
+   "cut_if_no_swap": 54.32,
+   "best": 47.0
+  },
+  "mqt_qft_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qft",
+   "o3_us": 19.33,
+   "joint": 38.53,
+   "router": 39.27,
+   "time": 43.91,
+   "time_vs_joint": 8.75,
+   "s": {
+    "o3": 0.14,
+    "joint": 33.81,
+    "router": 2.84,
+    "time": 3.81
+   },
+   "cut_if_measure": 88.21,
+   "cut_if_no_swap": 52.87,
+   "best": 43.91
+  },
+  "mqt_qft_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qft",
+   "o3_us": 65.38,
+   "joint": 58.3,
+   "router": 52.8,
+   "time": 55.76,
+   "time_vs_joint": -6.07,
+   "s": {
+    "o3": 0.38,
+    "joint": 159.43,
+    "router": 13.06,
+    "time": 17.6
+   },
+   "cut_if_measure": 96.51,
+   "cut_if_no_swap": 72.3,
+   "best": 55.76
+  },
+  "mqt_qft_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qft",
+   "o3_us": 4.58,
+   "joint": 18.34,
+   "router": 21.92,
+   "time": 21.92,
+   "time_vs_joint": 4.39,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.24,
+    "router": 0.44,
+    "time": 0.68
+   },
+   "cut_if_measure": 50.22,
+   "cut_if_no_swap": 32.05,
+   "best": 21.92
+  },
+  "mqt_qft_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qft",
+   "o3_us": 8.3,
+   "joint": 20.72,
+   "router": 26.55,
+   "time": 30.8,
+   "time_vs_joint": 12.71,
+   "s": {
+    "o3": 0.06,
+    "joint": 5.65,
+    "router": 0.8,
+    "time": 1.29
+   },
+   "cut_if_measure": 72.53,
+   "cut_if_no_swap": 40.82,
+   "best": 30.8
+  },
+  "mqt_qftentangled_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qftentangled",
+   "o3_us": 23.19,
+   "joint": 49.18,
+   "router": 49.51,
+   "time": 53.51,
+   "time_vs_joint": 8.52,
+   "s": {
+    "o3": 0.17,
+    "joint": 12.01,
+    "router": 3.35,
+    "time": 7.68
+   },
+   "cut_if_measure": 90.17,
+   "cut_if_no_swap": 61.31,
+   "best": 53.51
+  },
+  "mqt_qftentangled_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qftentangled",
+   "o3_us": 37.67,
+   "joint": 28.21,
+   "router": 3.82,
+   "time": 10.85,
+   "time_vs_joint": -24.19,
+   "s": {
+    "o3": 0.49,
+    "joint": 124.72,
+    "router": 23.48,
+    "time": 27.12
+   },
+   "cut_if_measure": 93.95,
+   "cut_if_no_swap": 51.39,
+   "best": 10.85
+  },
+  "mqt_qftentangled_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qftentangled",
+   "o3_us": 4.89,
+   "joint": 26.82,
+   "router": 19.46,
+   "time": 26.17,
+   "time_vs_joint": -0.89,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.58,
+    "router": 0.45,
+    "time": 1.2
+   },
+   "cut_if_measure": 53.39,
+   "cut_if_no_swap": 32.3,
+   "best": 26.17
+  },
+  "mqt_qftentangled_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qftentangled",
+   "o3_us": 10.46,
+   "joint": 38.99,
+   "router": 36.96,
+   "time": 40.33,
+   "time_vs_joint": 2.19,
+   "s": {
+    "o3": 0.06,
+    "joint": 6.39,
+    "router": 0.92,
+    "time": 2.12
+   },
+   "cut_if_measure": 78.21,
+   "cut_if_no_swap": 52.48,
+   "best": 40.33
+  },
+  "mqt_qnn_128": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qnn",
+   "o3_us": 15.14,
+   "joint": 0.79,
+   "router": 0.0,
+   "time": 11.57,
+   "time_vs_joint": 10.87,
+   "s": {
+    "o3": 0.42,
+    "joint": 88.86,
+    "router": 8.32,
+    "time": 40.8
+   },
+   "cut_if_measure": 84.94,
+   "cut_if_no_swap": 73.08,
+   "best": 11.57
+  },
+  "mqt_qnn_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qnn",
+   "o3_us": 3.88,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.06,
+    "joint": 3.62,
+    "router": 0.58,
+    "time": 1.26
+   },
+   "cut_if_measure": 41.18,
+   "cut_if_no_swap": 17.23,
+   "best": 0.0
+  },
+  "mqt_qnn_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qnn",
+   "o3_us": 5.48,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 15.19,
+   "time_vs_joint": 15.19,
+   "s": {
+    "o3": 0.46,
+    "joint": 8.72,
+    "router": 1.26,
+    "time": 3.69
+   },
+   "cut_if_measure": 58.36,
+   "cut_if_no_swap": 37.76,
+   "best": 15.19
+  },
+  "mqt_qnn_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qnn",
+   "o3_us": 2.68,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.41,
+    "router": 0.43,
+    "time": 0.55
+   },
+   "cut_if_measure": 14.8,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_qnn_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qnn",
+   "o3_us": 8.69,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 13.9,
+   "time_vs_joint": 13.9,
+   "s": {
+    "o3": 0.4,
+    "joint": 31.43,
+    "router": 1.91,
+    "time": 10.64
+   },
+   "cut_if_measure": 73.76,
+   "cut_if_no_swap": 57.27,
+   "best": 13.9
+  },
+  "mqt_qnn_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qnn",
+   "o3_us": 3.08,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 4.29,
+   "time_vs_joint": 4.29,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.68,
+    "router": 0.43,
+    "time": 0.84
+   },
+   "cut_if_measure": 25.88,
+   "cut_if_no_swap": 6.5,
+   "best": 4.29
+  },
+  "mqt_qpeexact_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qpeexact",
+   "o3_us": 20.61,
+   "joint": 28.14,
+   "router": 22.74,
+   "time": 27.87,
+   "time_vs_joint": -0.38,
+   "s": {
+    "o3": 0.11,
+    "joint": 31.51,
+    "router": 5.17,
+    "time": 10.98
+   },
+   "cut_if_measure": 88.94,
+   "cut_if_no_swap": 55.56,
+   "best": 27.87
+  },
+  "mqt_qpeexact_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qpeexact",
+   "o3_us": 58.12,
+   "joint": 36.12,
+   "router": 19.42,
+   "time": 26.33,
+   "time_vs_joint": -15.32,
+   "s": {
+    "o3": 0.86,
+    "joint": 161.04,
+    "router": 21.02,
+    "time": 45.73
+   },
+   "cut_if_measure": 96.08,
+   "cut_if_no_swap": 70.14,
+   "best": 26.33
+  },
+  "mqt_qpeexact_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qpeexact",
+   "o3_us": 3.37,
+   "joint": 9.73,
+   "router": 8.78,
+   "time": 9.73,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.85,
+    "router": 0.38,
+    "time": 0.67
+   },
+   "cut_if_measure": 32.38,
+   "cut_if_no_swap": 12.69,
+   "best": 9.73
+  },
+  "mqt_qpeexact_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qpeexact",
+   "o3_us": 10.61,
+   "joint": 23.53,
+   "router": 27.45,
+   "time": 31.98,
+   "time_vs_joint": 11.05,
+   "s": {
+    "o3": 0.05,
+    "joint": 5.38,
+    "router": 1.0,
+    "time": 1.97
+   },
+   "cut_if_measure": 78.51,
+   "cut_if_no_swap": 48.76,
+   "best": 31.98
+  },
+  "mqt_qpeinexact_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qpeinexact",
+   "o3_us": 20.78,
+   "joint": 27.92,
+   "router": 43.34,
+   "time": 47.96,
+   "time_vs_joint": 27.8,
+   "s": {
+    "o3": 0.32,
+    "joint": 29.35,
+    "router": 3.04,
+    "time": 8.25
+   },
+   "cut_if_measure": 89.03,
+   "cut_if_no_swap": 57.68,
+   "best": 47.96
+  },
+  "mqt_qpeinexact_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qpeinexact",
+   "o3_us": 58.22,
+   "joint": 36.92,
+   "router": 53.36,
+   "time": 55.46,
+   "time_vs_joint": 29.39,
+   "s": {
+    "o3": 0.76,
+    "joint": 169.32,
+    "router": 14.88,
+    "time": 35.32
+   },
+   "cut_if_measure": 96.08,
+   "cut_if_no_swap": 71.87,
+   "best": 55.46
+  },
+  "mqt_qpeinexact_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_qpeinexact",
+   "o3_us": 4.17,
+   "joint": 14.97,
+   "router": 11.13,
+   "time": 12.57,
+   "time_vs_joint": -2.82,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.45,
+    "router": 0.46,
+    "time": 0.94
+   },
+   "cut_if_measure": 45.3,
+   "cut_if_no_swap": 21.5,
+   "best": 12.57
+  },
+  "mqt_qpeinexact_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qpeinexact",
+   "o3_us": 10.8,
+   "joint": 30.99,
+   "router": 43.58,
+   "time": 45.65,
+   "time_vs_joint": 21.24,
+   "s": {
+    "o3": 0.06,
+    "joint": 6.1,
+    "router": 0.62,
+    "time": 2.22
+   },
+   "cut_if_measure": 78.9,
+   "cut_if_no_swap": 52.54,
+   "best": 45.65
+  },
+  "mqt_qwalk_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_qwalk",
+   "o3_us": 21.36,
+   "joint": 6.91,
+   "router": 11.39,
+   "time": 14.08,
+   "time_vs_joint": 7.7,
+   "s": {
+    "o3": 0.06,
+    "joint": 4.07,
+    "router": 0.91,
+    "time": 2.94
+   },
+   "cut_if_measure": 89.33,
+   "cut_if_no_swap": 33.5,
+   "best": 14.08
+  },
+  "mqt_randomcircuit_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_randomcircuit",
+   "o3_us": 107.24,
+   "joint": 9.85,
+   "router": 10.14,
+   "time": 22.04,
+   "time_vs_joint": 13.53,
+   "s": {
+    "o3": 0.7,
+    "joint": 351.03,
+    "router": 10.0,
+    "time": 28.46
+   },
+   "cut_if_measure": 97.87,
+   "cut_if_no_swap": 72.4,
+   "best": 22.04
+  },
+  "mqt_randomcircuit_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_randomcircuit",
+   "o3_us": 11.13,
+   "joint": 8.16,
+   "router": 16.25,
+   "time": 20.96,
+   "time_vs_joint": 13.93,
+   "s": {
+    "o3": 0.05,
+    "joint": 2.92,
+    "router": 0.6,
+    "time": 1.62
+   },
+   "cut_if_measure": 79.51,
+   "cut_if_no_swap": 34.18,
+   "best": 20.96
+  },
+  "mqt_randomcircuit_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_randomcircuit",
+   "o3_us": 36.91,
+   "joint": 25.4,
+   "router": 30.71,
+   "time": 36.9,
+   "time_vs_joint": 15.41,
+   "s": {
+    "o3": 0.12,
+    "joint": 23.7,
+    "router": 3.27,
+    "time": 6.97
+   },
+   "cut_if_measure": 93.82,
+   "cut_if_no_swap": 58.12,
+   "best": 36.9
+  },
+  "mqt_rg_qft_multiplier_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_rg_qft_multiplier",
+   "o3_us": 106.85,
+   "joint": 28.63,
+   "router": 58.11,
+   "time": 61.55,
+   "time_vs_joint": 46.13,
+   "s": {
+    "o3": 0.37,
+    "joint": 97.19,
+    "router": 3.84,
+    "time": 14.88
+   },
+   "cut_if_measure": 97.87,
+   "cut_if_no_swap": 84.98,
+   "best": 61.55
+  },
+  "mqt_rg_qft_multiplier_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_rg_qft_multiplier",
+   "o3_us": 4.67,
+   "joint": 1.37,
+   "router": 11.4,
+   "time": 15.51,
+   "time_vs_joint": 14.34,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.14,
+    "router": 0.41,
+    "time": 0.97
+   },
+   "cut_if_measure": 51.16,
+   "cut_if_no_swap": 28.45,
+   "best": 15.51
+  },
+  "mqt_rg_qft_multiplier_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_rg_qft_multiplier",
+   "o3_us": 16.82,
+   "joint": 22.16,
+   "router": 38.71,
+   "time": 46.08,
+   "time_vs_joint": 30.73,
+   "s": {
+    "o3": 0.07,
+    "joint": 10.0,
+    "router": 1.49,
+    "time": 5.01
+   },
+   "cut_if_measure": 86.45,
+   "cut_if_no_swap": 64.38,
+   "best": 46.08
+  },
+  "mqt_vbe_ripple_carry_adder_10": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vbe_ripple_carry_adder",
+   "o3_us": 9.94,
+   "joint": 8.13,
+   "router": 22.01,
+   "time": 24.63,
+   "time_vs_joint": 17.96,
+   "s": {
+    "o3": 0.05,
+    "joint": 3.25,
+    "router": 0.76,
+    "time": 2.12
+   },
+   "cut_if_measure": 77.06,
+   "cut_if_no_swap": 30.02,
+   "best": 24.63
+  },
+  "mqt_vbe_ripple_carry_adder_130": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vbe_ripple_carry_adder",
+   "o3_us": 172.62,
+   "joint": 10.39,
+   "router": 39.2,
+   "time": 42.58,
+   "time_vs_joint": 35.92,
+   "s": {
+    "o3": 12.58,
+    "joint": 118.29,
+    "router": 22.12,
+    "time": 33.99
+   },
+   "cut_if_measure": 98.68,
+   "cut_if_no_swap": 59.31,
+   "best": 42.58
+  },
+  "mqt_vbe_ripple_carry_adder_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_vbe_ripple_carry_adder",
+   "o3_us": 19.64,
+   "joint": 21.65,
+   "router": 38.57,
+   "time": 40.41,
+   "time_vs_joint": 23.94,
+   "s": {
+    "o3": 0.09,
+    "joint": 5.32,
+    "router": 1.91,
+    "time": 2.85
+   },
+   "cut_if_measure": 88.39,
+   "cut_if_no_swap": 45.85,
+   "best": 40.41
+  },
+  "mqt_vbe_ripple_carry_adder_34": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vbe_ripple_carry_adder",
+   "o3_us": 43.58,
+   "joint": 20.33,
+   "router": 42.1,
+   "time": 44.73,
+   "time_vs_joint": 30.62,
+   "s": {
+    "o3": 0.13,
+    "joint": 19.47,
+    "router": 2.07,
+    "time": 4.82
+   },
+   "cut_if_measure": 94.77,
+   "cut_if_no_swap": 51.07,
+   "best": 44.73
+  },
+  "mqt_vbe_ripple_carry_adder_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vbe_ripple_carry_adder",
+   "o3_us": 3.9,
+   "joint": 1.64,
+   "router": 7.58,
+   "time": 7.58,
+   "time_vs_joint": 6.04,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.75,
+    "router": 0.44,
+    "time": 0.54
+   },
+   "cut_if_measure": 41.6,
+   "cut_if_no_swap": 12.7,
+   "best": 7.58
+  },
+  "mqt_vbe_ripple_carry_adder_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_vbe_ripple_carry_adder",
+   "o3_us": 82.77,
+   "joint": 19.3,
+   "router": 39.68,
+   "time": 42.38,
+   "time_vs_joint": 28.6,
+   "s": {
+    "o3": 0.7,
+    "joint": 37.52,
+    "router": 7.01,
+    "time": 12.43
+   },
+   "cut_if_measure": 97.25,
+   "cut_if_no_swap": 53.49,
+   "best": 42.38
+  },
+  "mqt_vqe_real_amp_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_real_amp",
+   "o3_us": 4.34,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.07,
+    "joint": 1.19,
+    "router": 0.73,
+    "time": 1.23
+   },
+   "cut_if_measure": 47.47,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_vqe_real_amp_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_real_amp",
+   "o3_us": 5.94,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.31,
+    "joint": 3.61,
+    "router": 1.74,
+    "time": 2.66
+   },
+   "cut_if_measure": 61.62,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_vqe_real_amp_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_real_amp",
+   "o3_us": 3.14,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.45,
+    "router": 0.43,
+    "time": 0.9
+   },
+   "cut_if_measure": 27.39,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_vqe_real_amp_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_real_amp",
+   "o3_us": 9.27,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.82,
+   "time_vs_joint": 0.82,
+   "s": {
+    "o3": 0.42,
+    "joint": 108.07,
+    "router": 2.54,
+    "time": 11.81
+   },
+   "cut_if_measure": 75.41,
+   "cut_if_no_swap": 38.44,
+   "best": 0.82
+  },
+  "mqt_vqe_real_amp_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_real_amp",
+   "o3_us": 3.54,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.05,
+    "joint": 0.67,
+    "router": 0.56,
+    "time": 1.08
+   },
+   "cut_if_measure": 35.59,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_vqe_su2_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_su2",
+   "o3_us": 4.34,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.06,
+    "joint": 1.32,
+    "router": 0.86,
+    "time": 1.28
+   },
+   "cut_if_measure": 47.47,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_vqe_su2_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_su2",
+   "o3_us": 5.94,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.25,
+    "joint": 16.64,
+    "router": 2.05,
+    "time": 7.28
+   },
+   "cut_if_measure": 61.62,
+   "cut_if_no_swap": 16.3,
+   "best": 0.0
+  },
+  "mqt_vqe_su2_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_su2",
+   "o3_us": 3.14,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.43,
+    "router": 0.41,
+    "time": 0.7
+   },
+   "cut_if_measure": 27.39,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_vqe_su2_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_su2",
+   "o3_us": 9.27,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 1.04,
+   "time_vs_joint": 1.04,
+   "s": {
+    "o3": 0.4,
+    "joint": 120.6,
+    "router": 2.2,
+    "time": 12.86
+   },
+   "cut_if_measure": 75.41,
+   "cut_if_no_swap": 38.44,
+   "best": 1.04
+  },
+  "mqt_vqe_su2_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_su2",
+   "o3_us": 3.54,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.05,
+    "joint": 0.58,
+    "router": 0.5,
+    "time": 0.68
+   },
+   "cut_if_measure": 35.59,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_vqe_two_local_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_vqe_two_local",
+   "o3_us": 32.2,
+   "joint": 86.52,
+   "router": 49.09,
+   "time": 86.52,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.26,
+    "joint": 19.41,
+    "router": 3.26,
+    "time": 6.93
+   },
+   "cut_if_measure": 92.92,
+   "cut_if_no_swap": 86.13,
+   "best": 86.52
+  },
+  "mqt_vqe_two_local_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_two_local",
+   "o3_us": 66.84,
+   "joint": 91.11,
+   "router": 0.0,
+   "time": 91.11,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 1.44,
+    "joint": 429.1,
+    "router": 30.73,
+    "time": 35.85
+   },
+   "cut_if_measure": 96.59,
+   "cut_if_no_swap": 90.92,
+   "best": 91.11
+  },
+  "mqt_vqe_two_local_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_vqe_two_local",
+   "o3_us": 6.06,
+   "joint": 48.15,
+   "router": 35.93,
+   "time": 48.15,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 1.86,
+    "router": 0.55,
+    "time": 0.87
+   },
+   "cut_if_measure": 62.35,
+   "cut_if_no_swap": 46.04,
+   "best": 48.15
+  },
+  "mqt_vqe_two_local_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "mqt_vqe_two_local",
+   "o3_us": 15.78,
+   "joint": 77.57,
+   "router": 43.14,
+   "time": 77.57,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.07,
+    "joint": 4.15,
+    "router": 1.47,
+    "time": 2.95
+   },
+   "cut_if_measure": 85.55,
+   "cut_if_no_swap": 76.76,
+   "best": 77.57
+  },
+  "mqt_wstate_128": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_wstate",
+   "o3_us": 22.8,
+   "joint": 12.51,
+   "router": 3.4,
+   "time": 10.24,
+   "time_vs_joint": -2.59,
+   "s": {
+    "o3": 52.77,
+    "joint": 193.83,
+    "router": 58.91,
+    "time": 65.01
+   },
+   "cut_if_measure": 90.0,
+   "cut_if_no_swap": 15.61,
+   "best": 10.24
+  },
+  "mqt_wstate_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_wstate",
+   "o3_us": 4.46,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.06,
+    "joint": 1.78,
+    "router": 0.6,
+    "time": 1.49
+   },
+   "cut_if_measure": 48.88,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_wstate_32": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_wstate",
+   "o3_us": 6.57,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.51,
+    "joint": 9.01,
+    "router": 1.29,
+    "time": 3.5
+   },
+   "cut_if_measure": 65.31,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_wstate_4": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_wstate",
+   "o3_us": 2.88,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.65,
+    "router": 0.38,
+    "time": 0.93
+   },
+   "cut_if_measure": 20.72,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "mqt_wstate_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_wstate",
+   "o3_us": 10.81,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.59,
+    "joint": 14.59,
+    "router": 2.76,
+    "time": 6.81
+   },
+   "cut_if_measure": 78.9,
+   "cut_if_no_swap": 0.11,
+   "best": 0.0
+  },
+  "mqt_wstate_8": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "mqt_wstate",
+   "o3_us": 3.4,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.04,
+    "joint": 0.95,
+    "router": 0.49,
+    "time": 1.1
+   },
+   "cut_if_measure": 33.02,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "qasmbench_adder_118": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_adder",
+   "o3_us": 82.82,
+   "joint": 22.59,
+   "router": 44.0,
+   "time": 50.34,
+   "time_vs_joint": 35.85,
+   "s": {
+    "o3": 1.04,
+    "joint": 213.83,
+    "router": 5.75,
+    "time": 27.81
+   },
+   "cut_if_measure": 97.25,
+   "cut_if_no_swap": 52.92,
+   "best": 50.34
+  },
+  "qasmbench_adder_28": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_adder",
+   "o3_us": 19.64,
+   "joint": 20.9,
+   "router": 22.32,
+   "time": 33.4,
+   "time_vs_joint": 15.81,
+   "s": {
+    "o3": 0.26,
+    "joint": 16.61,
+    "router": 3.24,
+    "time": 7.24
+   },
+   "cut_if_measure": 88.39,
+   "cut_if_no_swap": 32.26,
+   "best": 33.4
+  },
+  "qasmbench_adder_64": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_adder",
+   "o3_us": 51.77,
+   "joint": 34.26,
+   "router": 47.07,
+   "time": 52.92,
+   "time_vs_joint": 28.39,
+   "s": {
+    "o3": 0.93,
+    "joint": 51.01,
+    "router": 4.3,
+    "time": 13.51
+   },
+   "cut_if_measure": 95.6,
+   "cut_if_no_swap": 53.97,
+   "best": 52.92
+  },
+  "qasmbench_bigadder_18": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_bigadder",
+   "o3_us": 18.35,
+   "joint": 21.45,
+   "router": 27.71,
+   "time": 38.48,
+   "time_vs_joint": 21.68,
+   "s": {
+    "o3": 0.09,
+    "joint": 9.48,
+    "router": 1.32,
+    "time": 6.32
+   },
+   "cut_if_measure": 87.57,
+   "cut_if_no_swap": 41.6,
+   "best": 38.48
+  },
+  "qasmbench_bv_14": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_bv",
+   "o3_us": 5.06,
+   "joint": 27.29,
+   "router": 36.47,
+   "time": 37.1,
+   "time_vs_joint": 13.49,
+   "s": {
+    "o3": 0.06,
+    "joint": 2.14,
+    "router": 0.59,
+    "time": 1.44
+   },
+   "cut_if_measure": 54.91,
+   "cut_if_no_swap": 43.04,
+   "best": 37.1
+  },
+  "qasmbench_bv_140": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_bv",
+   "o3_us": 41.99,
+   "joint": 72.63,
+   "router": 89.64,
+   "time": 89.64,
+   "time_vs_joint": 62.16,
+   "s": {
+    "o3": 0.27,
+    "joint": 39.82,
+    "router": 16.86,
+    "time": 35.21
+   },
+   "cut_if_measure": 94.57,
+   "cut_if_no_swap": 91.86,
+   "best": 89.64
+  },
+  "qasmbench_bv_19": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_bv",
+   "o3_us": 6.35,
+   "joint": 26.84,
+   "router": 47.26,
+   "time": 47.26,
+   "time_vs_joint": 27.91,
+   "s": {
+    "o3": 0.07,
+    "joint": 3.2,
+    "router": 0.67,
+    "time": 1.93
+   },
+   "cut_if_measure": 64.08,
+   "cut_if_no_swap": 53.56,
+   "best": 47.26
+  },
+  "qasmbench_bv_30": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_bv",
+   "o3_us": 8.78,
+   "joint": 53.76,
+   "router": 61.87,
+   "time": 61.87,
+   "time_vs_joint": 17.54,
+   "s": {
+    "o3": 0.06,
+    "joint": 3.19,
+    "router": 1.03,
+    "time": 2.01
+   },
+   "cut_if_measure": 74.03,
+   "cut_if_no_swap": 66.42,
+   "best": 61.87
+  },
+  "qasmbench_bv_70": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_bv",
+   "o3_us": 18.16,
+   "joint": 61.88,
+   "router": 79.37,
+   "time": 79.54,
+   "time_vs_joint": 46.33,
+   "s": {
+    "o3": 0.1,
+    "joint": 8.22,
+    "router": 2.2,
+    "time": 7.66
+   },
+   "cut_if_measure": 87.45,
+   "cut_if_no_swap": 82.29,
+   "best": 79.54
+  },
+  "qasmbench_cat_130": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_cat",
+   "o3_us": 21.76,
+   "joint": 44.99,
+   "router": 23.75,
+   "time": 49.81,
+   "time_vs_joint": 8.76,
+   "s": {
+    "o3": 51.86,
+    "joint": 116.23,
+    "router": 57.65,
+    "time": 88.68
+   },
+   "cut_if_measure": 89.52,
+   "cut_if_no_swap": 81.71,
+   "best": 49.81
+  },
+  "qasmbench_cat_35": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_cat",
+   "o3_us": 5.71,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 16.88,
+   "time_vs_joint": 16.88,
+   "s": {
+    "o3": 0.25,
+    "joint": 4.24,
+    "router": 1.05,
+    "time": 3.4
+   },
+   "cut_if_measure": 60.08,
+   "cut_if_no_swap": 42.58,
+   "best": 16.88
+  },
+  "qasmbench_cat_65": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_cat",
+   "o3_us": 8.72,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 22.38,
+   "time_vs_joint": 22.38,
+   "s": {
+    "o3": 0.47,
+    "joint": 15.6,
+    "router": 1.99,
+    "time": 11.17
+   },
+   "cut_if_measure": 73.87,
+   "cut_if_no_swap": 59.33,
+   "best": 22.38
+  },
+  "qasmbench_cat_state_22": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_cat_state",
+   "o3_us": 4.41,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 14.32,
+   "time_vs_joint": 14.32,
+   "s": {
+    "o3": 0.08,
+    "joint": 2.44,
+    "router": 0.59,
+    "time": 1.84
+   },
+   "cut_if_measure": 48.32,
+   "cut_if_no_swap": 27.92,
+   "best": 14.32
+  },
+  "qasmbench_cc_12": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "qasmbench_cc",
+   "o3_us": 8.49,
+   "joint": 21.62,
+   "router": 30.66,
+   "time": 31.04,
+   "joint_gates": 21.62,
+   "time_gates": 31.04,
+   "time_vs_joint": 12.02,
+   "s": {
+    "o3": 0.27,
+    "joint": 2.8,
+    "router": 0.8,
+    "time": 1.53,
+    "joint_gates": 2.86,
+    "time_gates": 1.44
+   },
+   "cut_if_measure": 73.15,
+   "cut_if_no_swap": 32.22,
+   "best": 31.04
+  },
+  "qasmbench_cc_151": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": true,
+   "family": "qasmbench_cc",
+   "o3_us": 66.05,
+   "joint": 61.14,
+   "router": 89.32,
+   "time": 89.32,
+   "joint_gates": 61.14,
+   "time_gates": 89.32,
+   "time_vs_joint": 72.51,
+   "s": {
+    "o3": 7.04,
+    "joint": 108.01,
+    "router": 57.14,
+    "time": 108.75,
+    "joint_gates": 98.43,
+    "time_gates": 109.86
+   },
+   "cut_if_measure": 96.55,
+   "cut_if_no_swap": 90.53,
+   "best": 89.32
+  },
+  "qasmbench_cc_32": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": false,
+   "family": "qasmbench_cc",
+   "o3_us": 17.96,
+   "joint": 51.77,
+   "router": 65.72,
+   "time": 65.89,
+   "joint_gates": 51.77,
+   "time_gates": 65.89,
+   "time_vs_joint": 29.28,
+   "s": {
+    "o3": 1.68,
+    "joint": 18.12,
+    "router": 3.89,
+    "time": 6.36,
+    "joint_gates": 16.66,
+    "time_gates": 6.86
+   },
+   "cut_if_measure": 87.3,
+   "cut_if_no_swap": 67.01,
+   "best": 65.89
+  },
+  "qasmbench_cc_64": {
+   "seeds": 1,
+   "dynamic": true,
+   "develop": true,
+   "family": "qasmbench_cc",
+   "o3_us": 24.1,
+   "joint": 46.64,
+   "router": 73.44,
+   "time": 73.44,
+   "joint_gates": 46.64,
+   "time_gates": 73.44,
+   "time_vs_joint": 50.23,
+   "s": {
+    "o3": 7.59,
+    "joint": 30.95,
+    "router": 20.98,
+    "time": 29.95,
+    "joint_gates": 38.11,
+    "time_gates": 29.86
+   },
+   "cut_if_measure": 90.54,
+   "cut_if_no_swap": 74.74,
+   "best": 73.44
+  },
+  "qasmbench_dnn_16": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_dnn",
+   "o3_us": 6.41,
+   "joint": 13.85,
+   "router": 21.09,
+   "time": 21.09,
+   "time_vs_joint": 8.4,
+   "s": {
+    "o3": 0.1,
+    "joint": 3.01,
+    "router": 1.12,
+    "time": 2.96
+   },
+   "cut_if_measure": 64.44,
+   "cut_if_no_swap": 37.49,
+   "best": 21.09
+  },
+  "qasmbench_dnn_33": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_dnn",
+   "o3_us": 20.71,
+   "joint": 17.34,
+   "router": 34.59,
+   "time": 39.42,
+   "time_vs_joint": 26.71,
+   "s": {
+    "o3": 0.39,
+    "joint": 20.02,
+    "router": 8.63,
+    "time": 27.49
+   },
+   "cut_if_measure": 88.99,
+   "cut_if_no_swap": 59.0,
+   "best": 39.42
+  },
+  "qasmbench_dnn_51": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_dnn",
+   "o3_us": 37.81,
+   "joint": 33.38,
+   "router": 51.21,
+   "time": 54.49,
+   "time_vs_joint": 31.68,
+   "s": {
+    "o3": 0.36,
+    "joint": 34.27,
+    "router": 15.72,
+    "time": 45.9
+   },
+   "cut_if_measure": 93.97,
+   "cut_if_no_swap": 70.81,
+   "best": 54.49
+  },
+  "qasmbench_gcm_13": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_gcm",
+   "o3_us": 87.29,
+   "joint": 8.83,
+   "router": 13.07,
+   "time": 18.95,
+   "time_vs_joint": 11.1,
+   "s": {
+    "o3": 0.2,
+    "joint": 53.55,
+    "router": 2.03,
+    "time": 7.17
+   },
+   "cut_if_measure": 97.39,
+   "cut_if_no_swap": 24.19,
+   "best": 18.95
+  },
+  "qasmbench_ghz_127": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_ghz",
+   "o3_us": 14.98,
+   "joint": 9.88,
+   "router": 0.0,
+   "time": 22.14,
+   "time_vs_joint": 13.6,
+   "s": {
+    "o3": 0.48,
+    "joint": 38.26,
+    "router": 4.0,
+    "time": 34.17
+   },
+   "cut_if_measure": 84.78,
+   "cut_if_no_swap": 73.42,
+   "best": 22.14
+  },
+  "qasmbench_ghz_40": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_ghz",
+   "o3_us": 6.22,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 18.89,
+   "time_vs_joint": 18.89,
+   "s": {
+    "o3": 0.32,
+    "joint": 3.71,
+    "router": 1.29,
+    "time": 4.06
+   },
+   "cut_if_measure": 63.37,
+   "cut_if_no_swap": 45.69,
+   "best": 18.89
+  },
+  "qasmbench_ghz_78": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_ghz",
+   "o3_us": 10.06,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 14.71,
+   "time_vs_joint": 14.71,
+   "s": {
+    "o3": 0.66,
+    "joint": 19.08,
+    "router": 2.03,
+    "time": 21.53
+   },
+   "cut_if_measure": 77.34,
+   "cut_if_no_swap": 63.43,
+   "best": 14.71
+  },
+  "qasmbench_ghz_state_23": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_ghz_state",
+   "o3_us": 4.51,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 10.99,
+   "time_vs_joint": 10.99,
+   "s": {
+    "o3": 0.08,
+    "joint": 2.16,
+    "router": 0.58,
+    "time": 1.67
+   },
+   "cut_if_measure": 49.47,
+   "cut_if_no_swap": 29.52,
+   "best": 10.99
+  },
+  "qasmbench_ising_26": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_ising",
+   "o3_us": 2.81,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.14,
+    "joint": 1.85,
+    "router": 0.96,
+    "time": 1.33
+   },
+   "cut_if_measure": 18.8,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "qasmbench_ising_34": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_ising",
+   "o3_us": 2.81,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.28,
+    "joint": 2.58,
+    "router": 1.51,
+    "time": 2.69
+   },
+   "cut_if_measure": 18.8,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "qasmbench_ising_42": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_ising",
+   "o3_us": 2.83,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.85,
+   "time_vs_joint": 0.85,
+   "s": {
+    "o3": 0.34,
+    "joint": 3.61,
+    "router": 1.77,
+    "time": 3.26
+   },
+   "cut_if_measure": 19.49,
+   "cut_if_no_swap": 0.85,
+   "best": 0.85
+  },
+  "qasmbench_ising_66": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_ising",
+   "o3_us": 2.83,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.72,
+    "joint": 6.36,
+    "router": 4.74,
+    "time": 5.11
+   },
+   "cut_if_measure": 19.49,
+   "cut_if_no_swap": 0.85,
+   "best": 0.0
+  },
+  "qasmbench_ising_98": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_ising",
+   "o3_us": 2.89,
+   "joint": 1.11,
+   "router": 0.0,
+   "time": 1.11,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.55,
+    "joint": 6.86,
+    "router": 12.31,
+    "time": 14.0
+   },
+   "cut_if_measure": 21.05,
+   "cut_if_no_swap": 2.77,
+   "best": 1.11
+  },
+  "qasmbench_knn_129": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_knn",
+   "o3_us": 94.78,
+   "joint": 22.0,
+   "router": 73.67,
+   "time": 75.19,
+   "time_vs_joint": 68.19,
+   "s": {
+    "o3": 0.67,
+    "joint": 211.9,
+    "router": 129.35,
+    "time": 162.33
+   },
+   "cut_if_measure": 97.59,
+   "cut_if_no_swap": 90.49,
+   "best": 75.19
+  },
+  "qasmbench_knn_25": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_knn",
+   "o3_us": 15.55,
+   "joint": 29.94,
+   "router": 50.46,
+   "time": 51.72,
+   "time_vs_joint": 31.09,
+   "s": {
+    "o3": 0.14,
+    "joint": 12.42,
+    "router": 6.55,
+    "time": 11.31
+   },
+   "cut_if_measure": 85.34,
+   "cut_if_no_swap": 70.52,
+   "best": 51.72
+  },
+  "qasmbench_knn_31": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_knn",
+   "o3_us": 21.94,
+   "joint": 33.38,
+   "router": 61.98,
+   "time": 64.86,
+   "time_vs_joint": 47.25,
+   "s": {
+    "o3": 0.13,
+    "joint": 28.42,
+    "router": 10.84,
+    "time": 18.06
+   },
+   "cut_if_measure": 89.61,
+   "cut_if_no_swap": 78.4,
+   "best": 64.86
+  },
+  "qasmbench_knn_41": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_knn",
+   "o3_us": 31.48,
+   "joint": 32.52,
+   "router": 67.18,
+   "time": 69.03,
+   "time_vs_joint": 54.11,
+   "s": {
+    "o3": 0.35,
+    "joint": 52.23,
+    "router": 18.61,
+    "time": 31.65
+   },
+   "cut_if_measure": 92.76,
+   "cut_if_no_swap": 83.44,
+   "best": 69.03
+  },
+  "qasmbench_knn_67": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_knn",
+   "o3_us": 50.63,
+   "joint": 25.62,
+   "router": 72.31,
+   "time": 74.06,
+   "time_vs_joint": 65.13,
+   "s": {
+    "o3": 0.21,
+    "joint": 78.18,
+    "router": 33.74,
+    "time": 51.17
+   },
+   "cut_if_measure": 95.5,
+   "cut_if_no_swap": 86.18,
+   "best": 74.06
+  },
+  "qasmbench_multiplier_15": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_multiplier",
+   "o3_us": 30.69,
+   "joint": 23.84,
+   "router": 26.8,
+   "time": 32.7,
+   "time_vs_joint": 11.64,
+   "s": {
+    "o3": 0.26,
+    "joint": 22.33,
+    "router": 2.76,
+    "time": 6.78
+   },
+   "cut_if_measure": 92.57,
+   "cut_if_no_swap": 46.53,
+   "best": 32.7
+  },
+  "qasmbench_multiply_13": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_multiply",
+   "o3_us": 7.46,
+   "joint": 17.69,
+   "router": 32.44,
+   "time": 33.35,
+   "time_vs_joint": 19.02,
+   "s": {
+    "o3": 0.06,
+    "joint": 4.37,
+    "router": 1.04,
+    "time": 2.25
+   },
+   "cut_if_measure": 69.44,
+   "cut_if_no_swap": 51.58,
+   "best": 33.35
+  },
+  "qasmbench_qec9xz_17": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_qec9xz",
+   "o3_us": 5.55,
+   "joint": 32.44,
+   "router": 23.5,
+   "time": 40.23,
+   "time_vs_joint": 11.53,
+   "s": {
+    "o3": 0.08,
+    "joint": 4.22,
+    "router": 1.09,
+    "time": 3.32
+   },
+   "cut_if_measure": 58.9,
+   "cut_if_no_swap": 48.59,
+   "best": 40.23
+  },
+  "qasmbench_qf21_15": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_qf21",
+   "o3_us": 21.9,
+   "joint": 35.46,
+   "router": 62.93,
+   "time": 65.89,
+   "time_vs_joint": 47.16,
+   "s": {
+    "o3": 0.07,
+    "joint": 8.14,
+    "router": 1.51,
+    "time": 5.19
+   },
+   "cut_if_measure": 89.59,
+   "cut_if_no_swap": 68.8,
+   "best": 65.89
+  },
+  "qasmbench_qft_18": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_qft",
+   "o3_us": 26.34,
+   "joint": 49.7,
+   "router": 51.4,
+   "time": 55.16,
+   "time_vs_joint": 10.87,
+   "s": {
+    "o3": 0.2,
+    "joint": 22.06,
+    "router": 3.19,
+    "time": 4.46
+   },
+   "cut_if_measure": 91.35,
+   "cut_if_no_swap": 63.26,
+   "best": 55.16
+  },
+  "qasmbench_qft_29": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_qft",
+   "o3_us": 38.5,
+   "joint": 41.61,
+   "router": 40.0,
+   "time": 43.16,
+   "time_vs_joint": 2.65,
+   "s": {
+    "o3": 0.95,
+    "joint": 94.4,
+    "router": 7.43,
+    "time": 10.39
+   },
+   "cut_if_measure": 94.08,
+   "cut_if_no_swap": 61.41,
+   "best": 43.16
+  },
+  "qasmbench_qram_20": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_qram",
+   "o3_us": 21.58,
+   "joint": 18.08,
+   "router": 34.61,
+   "time": 43.53,
+   "time_vs_joint": 31.07,
+   "s": {
+    "o3": 0.12,
+    "joint": 12.67,
+    "router": 3.38,
+    "time": 8.1
+   },
+   "cut_if_measure": 89.43,
+   "cut_if_no_swap": 57.36,
+   "best": 43.53
+  },
+  "qasmbench_qugan_39": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_qugan",
+   "o3_us": 30.39,
+   "joint": 39.51,
+   "router": 43.75,
+   "time": 46.84,
+   "time_vs_joint": 12.12,
+   "s": {
+    "o3": 0.2,
+    "joint": 26.34,
+    "router": 12.93,
+    "time": 31.51
+   },
+   "cut_if_measure": 92.5,
+   "cut_if_no_swap": 71.33,
+   "best": 46.84
+  },
+  "qasmbench_qugan_71": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_qugan",
+   "o3_us": 47.32,
+   "joint": 18.97,
+   "router": 40.84,
+   "time": 45.6,
+   "time_vs_joint": 32.87,
+   "s": {
+    "o3": 0.53,
+    "joint": 48.17,
+    "router": 37.63,
+    "time": 74.66
+   },
+   "cut_if_measure": 95.18,
+   "cut_if_no_swap": 70.25,
+   "best": 45.6
+  },
+  "qasmbench_sat_11": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_sat",
+   "o3_us": 42.65,
+   "joint": 13.34,
+   "router": 23.04,
+   "time": 28.05,
+   "time_vs_joint": 16.98,
+   "s": {
+    "o3": 0.21,
+    "joint": 26.44,
+    "router": 1.59,
+    "time": 5.32
+   },
+   "cut_if_measure": 94.65,
+   "cut_if_no_swap": 38.44,
+   "best": 28.05
+  },
+  "qasmbench_seca_11": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_seca",
+   "o3_us": 10.68,
+   "joint": 7.15,
+   "router": 10.11,
+   "time": 14.68,
+   "time_vs_joint": 8.1,
+   "s": {
+    "o3": 0.06,
+    "joint": 3.99,
+    "router": 0.94,
+    "time": 2.73
+   },
+   "cut_if_measure": 78.66,
+   "cut_if_no_swap": 21.83,
+   "best": 14.68
+  },
+  "qasmbench_square_root_18": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_square_root",
+   "o3_us": 316.14,
+   "joint": 41.63,
+   "router": 48.55,
+   "time": 54.7,
+   "time_vs_joint": 22.4,
+   "s": {
+    "o3": 0.34,
+    "joint": 134.42,
+    "router": 4.88,
+    "time": 20.92
+   },
+   "cut_if_measure": 99.28,
+   "cut_if_no_swap": 66.68,
+   "best": 54.7
+  },
+  "qasmbench_swap_test_115": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_swap_test",
+   "o3_us": 91.19,
+   "joint": 34.53,
+   "router": 76.3,
+   "time": 77.56,
+   "time_vs_joint": 65.73,
+   "s": {
+    "o3": 2.88,
+    "joint": 181.42,
+    "router": 82.06,
+    "time": 127.36
+   },
+   "cut_if_measure": 97.5,
+   "cut_if_no_swap": 90.0,
+   "best": 77.56
+  },
+  "qasmbench_swap_test_25": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_swap_test",
+   "o3_us": 15.55,
+   "joint": 26.62,
+   "router": 51.72,
+   "time": 53.63,
+   "time_vs_joint": 36.8,
+   "s": {
+    "o3": 0.16,
+    "joint": 13.88,
+    "router": 6.84,
+    "time": 13.48
+   },
+   "cut_if_measure": 85.34,
+   "cut_if_no_swap": 70.96,
+   "best": 53.63
+  },
+  "qasmbench_swap_test_41": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_swap_test",
+   "o3_us": 31.54,
+   "joint": 33.79,
+   "router": 68.82,
+   "time": 71.32,
+   "time_vs_joint": 56.67,
+   "s": {
+    "o3": 0.24,
+    "joint": 43.98,
+    "router": 13.79,
+    "time": 25.27
+   },
+   "cut_if_measure": 92.77,
+   "cut_if_no_swap": 82.53,
+   "best": 71.32
+  },
+  "qasmbench_swap_test_83": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": true,
+   "family": "qasmbench_swap_test",
+   "o3_us": 56.36,
+   "joint": 22.08,
+   "router": 71.71,
+   "time": 73.13,
+   "time_vs_joint": 65.52,
+   "s": {
+    "o3": 0.44,
+    "joint": 101.51,
+    "router": 48.38,
+    "time": 75.64
+   },
+   "cut_if_measure": 95.95,
+   "cut_if_no_swap": 87.52,
+   "best": 73.13
+  },
+  "qasmbench_wstate_118": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_wstate",
+   "o3_us": 17.99,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.71,
+    "joint": 53.8,
+    "router": 4.47,
+    "time": 10.6
+   },
+   "cut_if_measure": 87.32,
+   "cut_if_no_swap": 0.36,
+   "best": 0.0
+  },
+  "qasmbench_wstate_27": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_wstate",
+   "o3_us": 5.91,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.14,
+    "joint": 3.7,
+    "router": 0.93,
+    "time": 2.45
+   },
+   "cut_if_measure": 61.43,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "qasmbench_wstate_36": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_wstate",
+   "o3_us": 7.1,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.38,
+    "joint": 13.82,
+    "router": 1.54,
+    "time": 4.84
+   },
+   "cut_if_measure": 67.89,
+   "cut_if_no_swap": 0.0,
+   "best": 0.0
+  },
+  "qasmbench_wstate_76": {
+   "seeds": 1,
+   "dynamic": false,
+   "develop": false,
+   "family": "qasmbench_wstate",
+   "o3_us": 12.43,
+   "joint": 0.0,
+   "router": 0.0,
+   "time": 0.0,
+   "time_vs_joint": 0.0,
+   "s": {
+    "o3": 0.46,
+    "joint": 16.48,
+    "router": 3.08,
+    "time": 6.11
+   },
+   "cut_if_measure": 81.66,
+   "cut_if_no_swap": 0.42,
+   "best": 0.0
+  }
+ }
+}
