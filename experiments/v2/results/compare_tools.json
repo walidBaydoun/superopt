@@ -9545,9 +9545,9 @@
  },
  "verify": {
   "quspect.pre": {
-   "outputs": 104,
-   "on_kingston": 104,
-   "simulated": 48,
+   "outputs": 105,
+   "on_kingston": 105,
+   "simulated": 49,
    "largest_distance": 3.818039790305216e-12,
    "different": {},
    "not_simulated": [
@@ -9610,9 +9610,9 @@
    ]
   },
   "quspect.orig": {
-   "outputs": 104,
-   "on_kingston": 104,
-   "simulated": 48,
+   "outputs": 105,
+   "on_kingston": 105,
+   "simulated": 49,
    "largest_distance": 5.193536573022683e-13,
    "different": {},
    "not_simulated": [
@@ -9675,9 +9675,9 @@
    ]
   },
   "mirage": {
-   "outputs": 100,
-   "on_kingston": 100,
-   "simulated": 48,
+   "outputs": 101,
+   "on_kingston": 101,
+   "simulated": 49,
    "largest_distance": 1.1625924778423449e-13,
    "different": {},
    "not_simulated": [
