@@ -34,6 +34,7 @@ Usage
 """
 import gzip
 import json
+from functools import lru_cache
 
 from qiskit import QuantumCircuit
 from qiskit.circuit import Clbit, IfElseOp
@@ -363,7 +364,9 @@ class Rewriter:
         return out
 
 
+@lru_cache(maxsize=1 << 18)
 def _item_from_op(op):
+    """The item of an op. Equal ops share one: nothing changes the item of a matchable instruction."""
     name = op[0]
     if name == "measure":
         return _Item(op, qubits=[op[1]], writes=[op[2]])

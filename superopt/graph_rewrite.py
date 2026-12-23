@@ -58,7 +58,7 @@ from .angles import equivalent as angles_equivalent, instantiate, options as ang
 from .circuit import ALL_ARGS, ANGLE_ARGS
 from .ecc_dual import D as DURATION_PS, W as INT_WEIGHT
 from .enumerate import COST_KEYS, op_cost
-from .rewrite_pass import MAX_CLBITS, Rewriter, _Item
+from .rewrite_pass import MAX_CLBITS, Rewriter, _Item, _item_from_op
 
 DFS_CAP = 4096          # convexity search budget per candidate; above it the candidate is skipped
 RENUMBER_GAP = 1e-6     # smallest key gap before all keys are renumbered
@@ -87,19 +87,28 @@ def op_duration(op):
     return DURATION_PS[op[0]]
 
 
+def _wires(item):
+    return tuple(("q", q) for q in sorted(item.qubits)) + tuple(("c", c) for c in sorted(item.reads | item.writes))
+
+
+_SHARED = {}                        # op -> qubits, reads, writes and wires of its nodes
+
+
 class _Node:
     __slots__ = ("op", "inst", "qubits", "reads", "writes", "wires", "key", "alive", "queued", "uid")
 
     def __init__(self, item, key, uid):
         self.op, self.inst = item.op, item.inst
-        self.qubits = frozenset(item.qubits)
         if item.op is None:                       # opaque: every bit it touches is read and written
-            bits = frozenset(item.reads | item.writes)
-            self.reads = self.writes = bits
-        else:
-            self.reads, self.writes = frozenset(item.reads), frozenset(item.writes)
-        self.wires = tuple(("q", q) for q in sorted(self.qubits)) + \
-            tuple(("c", c) for c in sorted(self.reads | self.writes))
+            self.qubits, self.wires = frozenset(item.qubits), _wires(item)
+            self.reads = self.writes = frozenset(item.reads | item.writes)
+        else:                                     # a function of the op: equal ops share it
+            shared = _SHARED.get(item.op)
+            if shared is None:
+                if len(_SHARED) > 200_000:
+                    _SHARED.clear()
+                shared = _SHARED[item.op] = (frozenset(item.qubits), frozenset(item.reads), frozenset(item.writes), _wires(item))
+            self.qubits, self.reads, self.writes, self.wires = shared
         self.key, self.alive, self.queued, self.uid = key, True, False, uid
 
     @property
@@ -109,7 +118,7 @@ class _Node:
     def item(self):
         if self.op is None:
             return _Item(inst=self.inst, qubits=self.qubits, reads=self.reads, writes=self.writes)
-        return _Item(self.op, qubits=self.qubits, reads=self.reads, writes=self.writes)
+        return _item_from_op(self.op)
 
 
 class _Graph:
@@ -532,7 +541,3 @@ class GraphRewriter(Rewriter):
         items[:] = [n.item() for n in g.order]
         return items
 
-
-def _item_from_op(op):
-    from .rewrite_pass import _item_from_op as f
-    return f(op)
