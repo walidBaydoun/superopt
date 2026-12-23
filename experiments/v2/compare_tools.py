@@ -20,7 +20,8 @@ circuit ("orig"), in case O3's version hides what they look for.
            feed-forward each
   MIRAGE   maps by itself (tools_mirage.py, in its authors' environment, CNOT basis, its default
            numbers of trials); level 3's translation and optimization stages, without a new
-           mapping, then turn its two-qubit blocks into Kingston's gates. One seed
+           mapping, then turn its two-qubit blocks into Kingston's gates. 2 seeds; its routed circuits
+           are in results/compare_mirage_routes.tgz (unpack into checkpoints/v2/tools/mirage)
 
   time arms (first TIME_SEEDS seeds): the fastest of as many runs of the tool as fit in the joint
            search's compile time for that circuit and seed (both inputs, other seeds, at most 300)
