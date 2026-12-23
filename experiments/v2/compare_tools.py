@@ -243,11 +243,11 @@ def mirage_job(key, path, seed):
 
 
 def legal(circ):
-    """Every gate is one Kingston has, on qubits that have it."""
+    """Every gate is one Kingston has, on qubits that have it. A store is a classical copy, on no qubit."""
     import hardware as hw
     for inst in circ.data:
         name, qs = inst.operation.name, tuple(circ.find_bit(q).index for q in inst.qubits)
-        if name not in ("barrier", "if_else") and qs not in hw.TARGET[name]:
+        if name not in ("barrier", "if_else", "store") and qs not in hw.TARGET[name]:
             return False
     return True
 
