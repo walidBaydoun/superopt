@@ -827,13 +827,14 @@ class SearchRewriter(GraphRewriter):
     def _same_window(self, nodes, order, new_ops, dead, rule=None):
         """Whether the circuit's order of a rewritten set (nodes) still equals the right side:
         yes if it is the search's order up to swaps of commuting neighbours, otherwise decided
-        by the exact proof certify.Checker makes of every record."""
-        if nodes == order or _wire_orders(nodes) == _wire_orders(order):
-            return True
-        self.stats["reordered_windows"] = self.stats.get("reordered_windows", 0) + 1
+        by the exact proof certify.Checker makes of every record. A rule with angles was only a
+        candidate so far (angles.assign) and is always proved here."""
         checker = self.__dict__.setdefault("_checker", Checker())
         if rule is not None:
             return angles_equivalent(*checker._local(symbolic(strip([n.op for n in nodes])), rule, dead))
+        if nodes == order or _wire_orders(nodes) == _wire_orders(order):
+            return True
+        self.stats["reordered_windows"] = self.stats.get("reordered_windows", 0) + 1
         key = checker._local([n.op for n in nodes], [tuple(op) for op in new_ops], dead)
         if key not in checker.proved:
             checker.proved[key] = bool(checker.prove(*key))

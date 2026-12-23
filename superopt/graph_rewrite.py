@@ -54,7 +54,7 @@ reverify.check_windows re-proves each one exactly.
 import heapq
 from bisect import bisect_left, bisect_right, insort
 
-from .angles import instantiate, options as angle_options, symbolic
+from .angles import equivalent as angles_equivalent, instantiate, options as angle_options, symbolic
 from .circuit import ALL_ARGS, ANGLE_ARGS
 from .ecc_dual import D as DURATION_PS, W as INT_WEIGHT
 from .enumerate import COST_KEYS, op_cost
@@ -456,6 +456,9 @@ class GraphRewriter(Rewriter):
                     continue
                 rank = (gain, len(S), tuple(-n.key for n in nodes))
                 if best is None or rank > best[0]:
+                    if turns and not angles_equivalent(symbolic(local), local_rhs, lc):
+                        st["unproved"] = st.get("unproved", 0) + 1
+                        continue
                     best = (rank, nodes, D, new_ops, (symbolic(local) if turns else local, local_rhs, lc),
                             None if lc is None else dead, rule)
         return best

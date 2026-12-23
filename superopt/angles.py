@@ -21,7 +21,7 @@ Where the rules come from
    piece up, and try to put the symbols back into the phases of what the table gives: every symbol
    goes to one phase, with sign + or -, or is dropped, and a constant makes up the rest. T T = S gives
    rz(a) rz(b) = rz(a + b) this way, and a rotation in front of a measurement goes away. Assignments
-   that hold only at the angles of T are rejected by the proof (`assign`).
+   that hold only at the angles of T are rejected (`assign`).
 2. Two rules with conditional rotations that no table entry can suggest (`_templates`): two of
    them on the same bit and qubit add up, and
        measure q -> c; if c: rz(a) r   =   rz(a/2) r; cx q r; rz(-a/2) r; cx q r; measure q -> c.
@@ -38,8 +38,11 @@ exact prover of kraus.py. No numerical angle is used. The finite check is known 
 (Miller-Bakewell 2020; arXiv 2506.20985); the argument above is the same for channels, because
 measurement, reset and feed-forward do not depend on the angle.
 """
+import functools
 import itertools
 import math
+
+import numpy as np
 
 from .circuit import ALL_ARGS, ANGLE_ARGS
 from .kraus import equivalent as kraus_equivalent
@@ -160,16 +163,102 @@ def _equivalent(a, b, discard):
                for p in itertools.product(*points))
 
 
+# ---------- numerical filter ----------
+# Most ways to put symbols back are wrong, and most lookups are never applied. One evaluation in floating
+# point at fixed generic angles picks the candidates; the optimizers prove a rule exactly the first time
+# they apply it (graph_rewrite.py: _best, search_rewrite.py: _same_window) and never apply an unproved one.
+
+_GENERIC = (0.7390851332, 1.9034827115, 2.8167530927, 0.3183098862)     # radians, no simple relations
+
+
+def _numbers(n):
+    """A fixed input state and a fixed observable on n qubits."""
+    rng = np.random.default_rng(n)
+    psi = rng.normal(size=1 << n) + 1j * rng.normal(size=1 << n)
+    m = rng.normal(size=(1 << n, 1 << n)) + 1j * rng.normal(size=(1 << n, 1 << n))
+    return psi / np.linalg.norm(psi), m + m.conj().T
+
+
+@functools.lru_cache(maxsize=None)
+def _tables(n):
+    index = np.arange(1 << n)
+    ones = [(index >> q & 1).astype(bool) for q in range(n)]
+    return _numbers(n), index, ones
+
+
+def _fingerprint(circuit, n, m, discard):
+    """Expectation of a fixed observable for every (bits before, bits after) at the generic angles."""
+    (psi, observable), index, ones = _tables(n)
+    out = {}
+    for start in range(1 << m):
+        runs = [(start, psi)]
+        for op in circuit:
+            name, new = op[0], []
+            for bits, v in runs:
+                if name in ("rz", "t", "tdg", "s"):
+                    v = np.where(ones[op[1]], v * _turn(op), v)
+                elif name in ("if_rz", "if_z"):
+                    if bits >> op[1] & 1:
+                        v = np.where(ones[op[2]], v * _turn(op), v)
+                elif name == "x" or name == "if_x":
+                    if name == "x" or bits >> op[1] & 1:
+                        v = v[index ^ (1 << op[-1])]
+                elif name == "cx":
+                    v = np.where(ones[op[1]], v[index ^ (1 << op[2])], v)
+                elif name == "h":
+                    w = v[index ^ (1 << op[1])]
+                    v = np.where(ones[op[1]], w - v, v + w) * _HALF
+                elif name == "measure":
+                    q, c = op[1:]
+                    new.append((bits & ~(1 << c), np.where(ones[q], 0, v)))
+                    bits, v = bits | 1 << c, np.where(ones[q], v, 0)
+                elif name == "reset":
+                    new.append((bits, np.where(ones[op[1]], 0, v)))
+                    v = np.where(ones[op[1]], 0, v[index ^ (1 << op[1])])
+                elif name == "copy":
+                    a, b = op[1:]
+                    bits = bits & ~(1 << b) | (bits >> a & 1) << b
+                else:
+                    raise ValueError(op)
+                new.append((bits, v))
+            runs = new
+        for bits, v in runs:
+            key = (start, bits if discard is None else bits & ~(1 << discard))
+            out[key] = out.get(key, 0.0) + np.vdot(v, observable @ v).real
+    return out
+
+
+_HALF = math.sqrt(0.5)
+
+
+def _turn(op):
+    if op[0] in ANGLE_ARGS:
+        a = sum(c * (math.pi / 4 if s == PI4 else _GENERIC[s % len(_GENERIC)] + s) for s, c in op[-1])
+    else:
+        a = math.pi / 4 * (4 if op[0] == "if_z" else UNIT[op[0]])
+    return complex(math.cos(a), math.sin(a))
+
+
+def _close(x, y):
+    return all(abs(x.get(k, 0.0) - y.get(k, 0.0)) < 1e-7 for k in x.keys() | y.keys())
+
+
 # ---------- rules ----------
 
 def assign(lhs, rhs, discard=None):
     """The table's right side rhs with the symbols of lhs (`symbolic`) put into its phases, or None.
 
-    rhs equals lhs with T (or Z on a conditional) in place of the rotations."""
+    rhs equals lhs with T (or Z on a conditional) in place of the rotations. The result is a candidate:
+    it passed the numerical filter, and whoever applies it must prove it first (`equivalent`)."""
     symbols = [(i, op[0]) for i, op in enumerate(lhs) if op[0] in ANGLE_ARGS]
     phases = [i for i, op in enumerate(rhs) if op[0] in UNIT]
     flips = [i for i, op in enumerate(rhs) if op[0] == "if_z"]
     choices = [[(p, x) for p in (phases if name == "rz" else flips) for x in (1.0, -1.0)] + [None] for _, name in symbols]
+    size = {"q": 0, "c": 0}
+    for op in (*lhs, *rhs):
+        for kind, x in wires(op):
+            size[kind] = max(size[kind], x + 1)
+    want = _fingerprint(lhs, size["q"], size["c"], discard)
     # dropped symbols last: a rotation seldom vanishes
     for choice in sorted(itertools.product(*choices), key=lambda c: sum(x is None for x in c)):
         put = {}
@@ -184,7 +273,7 @@ def assign(lhs, rhs, discard=None):
                 rest = (total - unit * sum(x for _, x in put[i])) % 8
                 op = (name, *op[1:], tuple(sorted(put[i] + ([(PI4, float(rest))] if rest else []))))
             out.append(op)
-        if equivalent(lhs, out, discard):
+        if _close(want, _fingerprint(out, size["q"], size["c"], discard)):
             return tuple(out)
     return None
 
