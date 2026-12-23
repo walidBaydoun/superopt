@@ -1,0 +1,694 @@
+[
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.007,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.003,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.003,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.004,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.004,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.004,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.007,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.005,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.005,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.006,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.004,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.006,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_16",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 1.412,
+  "qubits": 18,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_16",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.013,
+  "qubits": 16,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_16",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.008,
+  "qubits": 16,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_16",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 1.352,
+  "qubits": 18,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_16",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.009,
+  "qubits": 16,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_16",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.015,
+  "qubits": 16,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "mqt_ghz_dynamic_64",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 6.163,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_ghz_dynamic_64",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 5.844,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_ghz_dynamic_64",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 4.941,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_ghz_dynamic_64",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 6.082,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_ghz_dynamic_64",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 5.771,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_ghz_dynamic_64",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 6.804,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.006,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.004,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.003,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.007,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.004,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.003,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.03,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.004,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.007,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.04,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.006,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.009,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_dynamic_qft_16",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 3.694,
+  "error": "120 candidates is too many"
+ },
+ {
+  "key": "mqt_dynamic_qft_16",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 2.416,
+  "qubits": 16,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "mqt_dynamic_qft_16",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 2.432,
+  "qubits": 16,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "mqt_dynamic_qft_16",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 2.79,
+  "error": "120 candidates is too many"
+ },
+ {
+  "key": "mqt_dynamic_qft_16",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 2.856,
+  "qubits": 16,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "mqt_dynamic_qft_16",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 2.065,
+  "qubits": 16,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "mqt_dynamic_qft_32",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.936,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_32",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.808,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_32",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.758,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_32",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.961,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_32",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.879,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_32",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.759,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_64",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 2.059,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_64",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 1.911,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_64",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 2.044,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_64",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 2.192,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_64",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 2.164,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_dynamic_qft_64",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 2.14,
+  "error": "run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.005,
+  "qubits": 3,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.006,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.003,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.007,
+  "qubits": 3,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.004,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.008,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.408,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.002,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.002,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.37,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.007,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.003,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "mqt_iqpe_64",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.024,
+  "error": "1950 candidates is too many"
+ },
+ {
+  "key": "mqt_iqpe_64",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.247,
+  "qubits": 2,
+  "check": "simulation failed: run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_iqpe_64",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.143,
+  "qubits": 2,
+  "check": "simulation failed: run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_iqpe_64",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.019,
+  "error": "1950 candidates is too many"
+ },
+ {
+  "key": "mqt_iqpe_64",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.28,
+  "qubits": 2,
+  "check": "simulation failed: run has more than 65536 branches"
+ },
+ {
+  "key": "mqt_iqpe_64",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.155,
+  "qubits": 2,
+  "check": "simulation failed: run has more than 65536 branches"
+ },
+ {
+  "key": "qasmbench_cc_32",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.008,
+  "qubits": 32,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "qasmbench_cc_32",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.009,
+  "qubits": 32,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "qasmbench_cc_32",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.012,
+  "qubits": 32,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "qasmbench_cc_32",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.008,
+  "qubits": 32,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "qasmbench_cc_32",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.006,
+  "qubits": 32,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "qasmbench_cc_32",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.008,
+  "qubits": 32,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "qasmbench_cc_12",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.006,
+  "qubits": 12,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "qasmbench_cc_12",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.004,
+  "qubits": 12,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "qasmbench_cc_12",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.008,
+  "qubits": 12,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "qasmbench_cc_12",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.007,
+  "qubits": 12,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "qasmbench_cc_12",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.003,
+  "qubits": 12,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "qasmbench_cc_12",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.006,
+  "qubits": 12,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "qasmbench_square_root_18",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.009,
+  "error": "18 qubits is more than the limit of 12"
+ },
+ {
+  "key": "qasmbench_square_root_18",
+  "input": "pre",
+  "variant": "fast0",
+  "seconds": 0.008,
+  "error": "18 qubits is more than the limit of 12"
+ },
+ {
+  "key": "qasmbench_square_root_18",
+  "input": "pre",
+  "variant": "fast0s",
+  "seconds": 0.008,
+  "error": "18 qubits is more than the limit of 12"
+ },
+ {
+  "key": "qasmbench_square_root_18",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.004,
+  "error": "18 qubits is more than the limit of 12"
+ },
+ {
+  "key": "qasmbench_square_root_18",
+  "input": "orig",
+  "variant": "fast0",
+  "seconds": 0.004,
+  "error": "18 qubits is more than the limit of 12"
+ },
+ {
+  "key": "qasmbench_square_root_18",
+  "input": "orig",
+  "variant": "fast0s",
+  "seconds": 0.004,
+  "error": "18 qubits is more than the limit of 12"
+ }
+]

@@ -1,0 +1,362 @@
+[
+ {
+  "key": "mqt_dynamic_qft_4",
+  "seed": 0,
+  "gates all": 1.0538445116559103e-16,
+  "gates 2": 1.5048726154098802e-16,
+  "output": 6.999609225566417e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "seed": 1,
+  "gates all": 1.7124973314408543e-16,
+  "gates 2": 1.240327285323417e-16,
+  "output": 6.067195357228883e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "seed": 2,
+  "gates all": 2.3332030751888055e-16,
+  "gates 2": 1.726049858596923e-16,
+  "output": 1.0061396160665481e-15,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "seed": 3,
+  "gates all": 1.7607443281164592e-16,
+  "gates 2": 5.2909066017292616e-17,
+  "output": 5.516420653606247e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "seed": 4,
+  "gates all": 9.085614205428527e-17,
+  "gates 2": 1.4690939437178585e-16,
+  "output": 7.853960537484994e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "seed": 5,
+  "gates all": 2.381992172950653e-16,
+  "gates 2": 8.51098705401121e-17,
+  "output": 8.022011874220247e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "seed": 0,
+  "gates all": 3.5596263146830433e-16,
+  "gates 2": 2.299453047405458e-16,
+  "gates 4": 2.519450797213449e-16,
+  "output": 8.955666010550798e-15,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "seed": 1,
+  "gates all": 3.2402885408210676e-16,
+  "gates 2": 2.2109881323008308e-16,
+  "gates 4": 2.1526394736358302e-16,
+  "output": 2.0320465459022882e-15,
+  "output_version": "gates all, input"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "seed": 2,
+  "gates all": 3.5450786561628487e-16,
+  "gates 2": 1.797491661393005e-16,
+  "gates 4": 2.9928563202937956e-16,
+  "output": 3.2024293709221322e-15,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "seed": 3,
+  "gates all": 3.4643647542700884e-16,
+  "gates 2": 2.867663924247324e-16,
+  "gates 4": 3.2112882502894485e-16,
+  "output": 2.421541835323851e-15,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "seed": 4,
+  "gates all": 2.319190503263259e-16,
+  "gates 2": 1.9695314645186418e-16,
+  "gates 4": 2.1385432572067426e-16,
+  "output": 1.499436821175545e-15,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_dynamic_qft_8",
+  "seed": 5,
+  "gates all": 3.2560089429265154e-16,
+  "gates 2": 2.2171595614149664e-16,
+  "gates 4": 2.181355478734527e-16,
+  "output": 2.2370988758120102e-15,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "seed": 0,
+  "gates all": 1.5612511283791264e-16,
+  "gates all reuse": 1.5612511283791264e-16,
+  "gates 2": 2.983724378680108e-16,
+  "gates 2 reuse": 2.983724378680108e-16,
+  "output": 4.615855224085474e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "seed": 1,
+  "gates all": 2.502338614096544e-16,
+  "gates all reuse": 2.502338614096544e-16,
+  "gates 2": 1.0798653637955624e-16,
+  "gates 2 reuse": 1.0798653637955624e-16,
+  "output": 3.89011739487799e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "seed": 2,
+  "gates all": 7.892991815694472e-17,
+  "gates all reuse": 7.892991815694472e-17,
+  "gates 2": 2.6020852139652106e-18,
+  "gates 2 reuse": 2.6020852139652106e-18,
+  "output": 2.8362728832220796e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "seed": 3,
+  "gates all": 1.6805133673525319e-16,
+  "gates all reuse": 1.6805133673525319e-16,
+  "gates 2": 1.6783449630075609e-16,
+  "gates 2 reuse": 1.6783449630075609e-16,
+  "output": 3.8467493079785697e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "seed": 4,
+  "gates all": 1.8041124150158794e-16,
+  "gates all reuse": 1.8041124150158794e-16,
+  "gates 2": 0.0,
+  "gates 2 reuse": 0.0,
+  "output": 8.40473524110763e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_iqpe_4",
+  "seed": 5,
+  "gates all": 1.9081958235744878e-16,
+  "gates all reuse": 1.9081958235744878e-16,
+  "gates 2": 1.1796119636642288e-16,
+  "gates 2 reuse": 1.1796119636642288e-16,
+  "output": 4.961309141293668e-16,
+  "output_version": "gates all, greedy"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "seed": 0,
+  "gates all": 3.5128813456509366e-16,
+  "gates all reuse": 3.5128813456509366e-16,
+  "gates 2": 1.9751262494841545e-16,
+  "gates 2 reuse": 1.9751262494841545e-16,
+  "gates 4": 2.3044220867811865e-16,
+  "gates 4 reuse": 2.3044220867811865e-16,
+  "output": 1.32926465290671e-15,
+  "output_version": "gates all reuse, greedy"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "seed": 1,
+  "gates all": 6.106444746422279e-16,
+  "gates all reuse": 6.106444746422279e-16,
+  "gates 2": 1.462785665843182e-16,
+  "gates 2 reuse": 1.462785665843182e-16,
+  "gates 4": 1.3368906294971834e-16,
+  "gates 4 reuse": 1.3368906294971834e-16,
+  "output": 1.5913945957521836e-15,
+  "output_version": "gates 4, search"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "seed": 2,
+  "gates all": 6.710649758962124e-16,
+  "gates all reuse": 6.710649758962124e-16,
+  "gates 2": 3.5225982693938215e-18,
+  "gates 2 reuse": 3.5225982693938215e-18,
+  "gates 4": 1.186666159928081e-16,
+  "gates 4 reuse": 1.186666159928081e-16,
+  "output": 1.5022948823931485e-15,
+  "output_version": "gates 4, search"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "seed": 3,
+  "gates all": 1.4327032907214456e-16,
+  "gates all reuse": 1.4327032907214456e-16,
+  "gates 2": 5.691743768193678e-17,
+  "gates 2 reuse": 5.691743768193678e-17,
+  "gates 4": 1.4211127036294546e-16,
+  "gates 4 reuse": 1.4211127036294546e-16,
+  "output": 6.802245254900244e-16,
+  "output_version": "gates 4, search"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "seed": 4,
+  "gates all": 2.439048312277703e-16,
+  "gates all reuse": 2.439048312277703e-16,
+  "gates 2": 2.589629594475836e-16,
+  "gates 2 reuse": 2.589629594475836e-16,
+  "gates 4": 1.339082856643796e-16,
+  "gates 4 reuse": 1.339082856643796e-16,
+  "output": 1.9548076231454183e-15,
+  "output_version": "gates 4, greedy"
+ },
+ {
+  "key": "mqt_iqpe_8",
+  "seed": 5,
+  "gates all": 5.269188676961661e-16,
+  "gates all reuse": 5.269188676961661e-16,
+  "gates 2": 1.0511001249068064e-16,
+  "gates 2 reuse": 1.0511001249068064e-16,
+  "gates 4": 3.632483853641122e-16,
+  "gates 4 reuse": 3.632483853641122e-16,
+  "output": 1.9662921193607658e-15,
+  "output_version": "gates 4, greedy"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "seed": 0,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "output": 1.414941539213115e-16,
+  "output_version": "gates all, input"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "seed": 1,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "output": 1.2077553281684675e-16,
+  "output_version": "gates all, input"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "seed": 2,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "output": 1.0993810029003015e-16,
+  "output_version": "gates all, input"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "seed": 3,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "output": 8.738669510233166e-17,
+  "output_version": "gates all, input"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "seed": 4,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "output": 1.684850176042474e-16,
+  "output_version": "gates all, input"
+ },
+ {
+  "key": "mqt_ghz_dynamic_4",
+  "seed": 5,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "output": 1.1969631109882943e-16,
+  "output_version": "gates all, input"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "seed": 0,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "gates 4 reuse": 0.0,
+  "gates 8": 0.0,
+  "gates 8 reuse": 0.0,
+  "output": 4.256906004205235e-16,
+  "output_version": "gates all, search"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "seed": 1,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "gates 4 reuse": 0.0,
+  "gates 8": 0.0,
+  "gates 8 reuse": 0.0,
+  "output": 5.551520103128117e-16,
+  "output_version": "gates all, search"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "seed": 2,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "gates 4 reuse": 0.0,
+  "gates 8": 0.0,
+  "gates 8 reuse": 0.0,
+  "output": 2.700008575414912e-16,
+  "output_version": "gates all, search"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "seed": 3,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "gates 4 reuse": 0.0,
+  "gates 8": 0.0,
+  "gates 8 reuse": 0.0,
+  "output": 2.0855181686912336e-16,
+  "output_version": "gates all, search"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "seed": 4,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "gates 4 reuse": 0.0,
+  "gates 8": 0.0,
+  "gates 8 reuse": 0.0,
+  "output": 4.771606715984309e-16,
+  "output_version": "gates all, search"
+ },
+ {
+  "key": "mqt_ghz_dynamic_8",
+  "seed": 5,
+  "gates all": 0.0,
+  "gates all reuse": 0.0,
+  "gates 4": 0.0,
+  "gates 4 reuse": 0.0,
+  "gates 8": 0.0,
+  "gates 8 reuse": 0.0,
+  "output": 2.2920997644373106e-16,
+  "output_version": "gates all, search"
+ }
+]

@@ -17,27 +17,38 @@ This module searches both choices together, for one seed:
    measured on the finished circuit (`measure`), is the output, so for a given seed the output
    is never slower than level 3 with the same seed.
 
+With `gates` > 0, a dynamic circuit also competes in forms with quantum gates in place of measurement
+and feed-forward (feedforward.py): each form is scored on GATE_TRIES mappings, the `gates` best go
+through steps 1 to 3 as further inputs, with GATE_FINISH pairs finished for each. The candidates of the search without them are all still
+finished, so for a given seed the output is never slower than with gates=0.
+
 Proof
 -----
 Every rewrite, before and after routing, is proved as in the other passes (certify.Checker and
 reverify.check_windows). The mappings come from Qiskit's SabreLayout, unchanged; this module
-only chooses between them. The choice uses the circuit and the device's gate times, nothing
+only chooses between them. The forms with gates in place of feed-forward are exact by the argument
+in feedforward.py. The choice uses the circuit and the device's gate times, nothing
 about the circuit's input state.
 """
 import copy
 import time
 
 import numpy as np
+from qiskit.circuit import IfElseOp, Instruction
+from qiskit.converters import circuit_to_dag
 from qiskit.transpiler import PassManager, PropertySet, generate_preset_pass_manager
 from qiskit.transpiler.basepasses import TransformationPass
 from qiskit.transpiler.passes import SabreLayout, VF2Layout
 
+from .feedforward import gate_versions
 from .physical_search import PhysicalSearchPass, kingston_couplings
 from .rewrite_pass import DynamicRulesPass
 from .search_rewrite import DURATION_PS, T_FF, _VIRTUAL, _body_ps, _gate_ps
 
 VERSIONS = ("input", "greedy", "search")
 SEARCH = {"beam": 1, "local_beam": 1, "children": 1}      # both searches: one state, one child
+GATE_FINISH = 2              # pairs of version and mapping finished for each such form
+GATE_TRIES = 10             # mappings that score a form with gates in place of feed-forward
 SX_PS = DURATION_PS["h"]
 
 
@@ -87,16 +98,42 @@ class Mapping:
         self.time, self.swaps, self.dag, self.properties = time, swaps, dag, properties
 
 
+class _Closed(Instruction):
+    """A conditional on one qubit, closed for SabreLayout: to it, an instruction on that qubit and the
+    bits it reads. Such a conditional never needs a SWAP, but SABRE maps every branch by itself, which
+    makes it 20 to 25 times slower on a circuit with hundreds of them."""
+
+    def __init__(self, op):
+        super().__init__("conditional", op.num_qubits, op.num_clbits, [])
+        self.op, self.blocks = op, op.blocks
+
+
+def _close(dag):
+    out = copy.deepcopy(dag)
+    for node in out.op_nodes(IfElseOp):
+        if len(node.qargs) == 1:
+            out.substitute_node(node, _Closed(node.op))
+    return out
+
+
+def _open(dag):
+    for node in dag.op_nodes(_Closed):
+        dag.substitute_node(node, node.op.op)
+
+
 class RankMappings(TransformationPass):
     """In place of SabreLayout: `tries` runs of it, one random layout each. The `keep` fastest
     different ones (time or number of SWAPs differs) are left in self.found, fastest first.
 
     The pass continues with the mapping of `qiskit`, level 3's own SabreLayout (_pass_manager
     sets it), which is left in self.own; with qiskit None, with the fastest. Nothing is found when the circuit fits the
-    couplers without a SWAP: Qiskit's VF2Layout finds that first and SabreLayout does not run."""
+    couplers without a SWAP: Qiskit's VF2Layout finds that first and SabreLayout does not run.
+    close: hide conditionals on one qubit from SabreLayout (_Closed), which is much faster but can give
+    other mappings than Qiskit's own; used for the forms with gates in place of feed-forward."""
 
-    def __init__(self, target, pair_ps, seed, tries, keep):
+    def __init__(self, target, pair_ps, seed, tries, keep, close=False):
         super().__init__()
+        self.close = close
         self.target, self.pair_ps, self.tries, self.keep = target, pair_ps, tries, keep
         self.seeds = [int(x) for x in np.random.default_rng(seed).integers(2**31 - 1, size=tries)]
         self.qiskit, self.own, self.found, self.seconds = None, None, [], 0.0
@@ -111,6 +148,8 @@ class RankMappings(TransformationPass):
         if self.qiskit is not None:
             self.own = self._map(self.qiskit, dag, given)
         t, best = time.perf_counter(), {}
+        if self.close:
+            dag = _close(dag)
         for s in self.seeds:
             m = self._map(SabreLayout(self.target, max_iterations=4, seed=s, swap_trials=20, layout_trials=1), dag, given)
             if (m.time, m.swaps) not in best:
@@ -118,6 +157,9 @@ class RankMappings(TransformationPass):
                 if len(best) > self.keep:
                     del best[max(best)]
         self.found = [best[k] for k in sorted(best)]
+        if self.close:
+            for m in self.found:
+                _open(m.dag)
         self.seconds = time.perf_counter() - t
         return _apply(self, self.own or self.found[0])
 
@@ -191,14 +233,34 @@ def circuit_versions(circuit, table, alternatives=None, names=VERSIONS, check=Tr
     return out
 
 
+def _up_to_layout(target, seed, rank, circuit):
+    """Level 3's stages up to the layout, with rank in place of SabreLayout."""
+    pm = _pass_manager(target, seed, rank)
+    rank.qiskit = None
+    return PassManager([pm.init.to_flow_controller(), pm.layout.to_flow_controller()]).run(circuit)
+
+
+def gate_forms(circuit, target, seed, pair_ps, keep):
+    """The `keep` forms of feedforward.gate_versions that map to the shortest scheduled time."""
+    scored = []
+    for i, (name, form) in enumerate(gate_versions(circuit, target.num_qubits)):
+        rank = RankMappings(target, pair_ps, seed, GATE_TRIES, 1, close=True)
+        placed = _up_to_layout(target, seed, rank, form)
+        ps = rank.found[0].time if rank.found else routed_time(circuit_to_dag(placed), pair_ps)
+        scored.append((ps, i, name, form))
+    return [(name, form) for _, _, name, form in sorted(scored, key=lambda s: s[:2])[:keep]]
+
+
 def search_mappings(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS,
-                    tries=100, finish=3, within=1.05, physical=True, prepend_resets="ancillas", check=True):
+                    tries=100, finish=3, within=1.05, physical=True, prepend_resets="ancillas", check=True,
+                    gates=0):
     """The joint search (module docstring) for one seed.
 
     measure(mapped circuit) -> (circuit, time) gives the finished circuit's device time and may
     clean it up first (benchmarks/hardware._own_passes); by default Qiskit's estimate_duration.
     A shortlisted pair whose scheduled time is over `within` times the shortest is not finished.
     physical=False leaves out the search on the routed circuit (to measure what it adds).
+    gates: how many forms with gates in place of feed-forward to try as well (module docstring).
     Returns (circuit, time, report); report lists every finished candidate."""
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
@@ -217,29 +279,33 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
             "routed_ps": getattr(mapping, "time", None), "seconds": time.perf_counter() - t}))
 
     t0 = time.perf_counter()
-    candidates = circuit_versions(circuit, table, alternatives, versions, check)
+    candidates = [(name, version, 0) for name, version in circuit_versions(circuit, table, alternatives, versions, check)]
     t1 = time.perf_counter()
-    ranked, ranking_s = [], 0.0
-    for i, (name, version) in enumerate(candidates):
-        rank = RankMappings(target, pair_ps, seed, tries, finish)
+    forms = gate_forms(circuit, target, seed, pair_ps, gates) if gates else []
+    t2 = time.perf_counter()
+    for g, (form, c) in enumerate(forms, 1):
+        candidates += [(f"{form}, {name}", version, g) for name, version in circuit_versions(c, table, alternatives, versions, check)]
+    t3 = time.perf_counter()
+    ranked, ranking_s = [[] for _ in range(len(forms) + 1)], 0.0      # one list for the input, one for every form
+    for i, (name, version, group) in enumerate(candidates):
+        rank = RankMappings(target, pair_ps, seed, tries, finish, close=bool(group))
         if name == "input":
             run(name, version, "qiskit", layout_pass=rank, rules=False)     # level 3 itself
             results[0][3]["seconds"] -= rank.seconds
             if physical:
                 run(name, version, "qiskit", rank.own)
         else:
-            pm = _pass_manager(target, seed, rank)                          # up to the layout
-            rank.qiskit = None
-            PassManager([pm.init.to_flow_controller(), pm.layout.to_flow_controller()]).run(version)
+            _up_to_layout(target, seed, rank, version)
             if not rank.found:                       # fits the couplers: one mapping, nothing to rank
                 run(name, version, "no swaps")
         ranking_s += rank.seconds
-        ranked += [(m.time, i, k, name, version, m) for k, m in enumerate(rank.found)]
-    ranked.sort(key=lambda r: r[:3])
-    for routed, _, k, name, version, m in ranked[:finish]:
-        if routed <= within * ranked[0][0]:
-            run(name, version, f"rank {k}", m)
+        ranked[group].extend((m.time, i, k, name, version, m) for k, m in enumerate(rank.found))
+    for g, pool in enumerate(ranked):
+        pool.sort(key=lambda r: r[:3])
+        for routed, _, k, name, version, m in pool[:finish if g == 0 else GATE_FINISH]:
+            if routed <= within * pool[0][0]:
+                run(name, version, f"rank {k}", m)
     end, _, best, _ = min(results, key=lambda r: r[:2])
-    report = {"candidates": [r[3] for r in results], "versions": [n for n, _ in candidates],
-              "versions_s": t1 - t0, "ranking_s": ranking_s, "seconds": time.perf_counter() - t0}
+    report = {"candidates": [r[3] for r in results], "versions": [n for n, _, _ in candidates],
+              "versions_s": t1 - t0 + t3 - t2, "forms_s": t2 - t1, "ranking_s": ranking_s, "seconds": time.perf_counter() - t0}
     return best, end, report

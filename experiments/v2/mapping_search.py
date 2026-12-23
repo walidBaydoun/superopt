@@ -81,14 +81,14 @@ def compare(key, path, seed, with_time):
     return row
 
 
-def _exact_distribution(circ, start=None):
+def _exact_distribution(circ, start=None, limit=18):
     """(bits, probabilities) of the final measurements, or None when the circuit has mid-circuit
-    operations or more than 18 qubits. start: {qubit: angles of a 1-qubit gate put first}."""
+    operations or more than `limit` qubits. start: {qubit: angles of a 1-qubit gate put first}."""
     import hardware as hw
     from qiskit import QuantumCircuit
     from qiskit.quantum_info import Statevector
     c, used = hw.compact(circ)
-    if c.num_qubits > 18:
+    if c.num_qubits > limit:
         return None
     pos = {p: i for i, p in enumerate(used)}
     u, measured = QuantumCircuit(c.num_qubits), {}
