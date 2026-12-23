@@ -1356,23 +1356,24 @@
    "o3": 2.08,
    "joint": 43.57,
    "router": 8.08,
-   "time": 52.54,
+   "time": 15.27,
    "joint_gates": 138.17,
-   "time_gates": 154.09
+   "time_gates": 64.37
   },
   "median_s": {
    "o3": 0.14,
    "joint": 8.47,
    "router": 1.84,
-   "time": 9.31,
+   "time": 4.92,
    "joint_gates": 33.79,
-   "time_gates": 29.71
+   "time_gates": 17.53
   },
   "time_by_step_mean_s": {
-   "o3": 2.28,
-   "versions": 6.2,
-   "routing": 11.22,
-   "finish": 32.76
+   "o3": 1.92,
+   "versions": 0.9,
+   "routing": 9.57,
+   "finish": 2.69,
+   "proof": 0.15
   }
  },
  "verify": {
@@ -1402,7 +1403,7 @@
     "o3": 0.32,
     "joint": 23.13,
     "router": 2.4,
-    "time": 6.39
+    "time": 3.42
    },
    "cut_if_measure": 89.58,
    "cut_if_no_swap": 44.11,
@@ -1422,7 +1423,7 @@
     "o3": 0.38,
     "joint": 90.06,
     "router": 17.61,
-    "time": 189.24
+    "time": 22.86
    },
    "cut_if_measure": 95.35,
    "cut_if_no_swap": 51.4,
@@ -1442,7 +1443,7 @@
     "o3": 0.05,
     "joint": 1.02,
     "router": 0.42,
-    "time": 1.06
+    "time": 0.64
    },
    "cut_if_measure": 47.17,
    "cut_if_no_swap": 13.44,
@@ -1462,7 +1463,7 @@
     "o3": 0.06,
     "joint": 3.07,
     "router": 0.66,
-    "time": 2.57
+    "time": 1.02
    },
    "cut_if_measure": 78.94,
    "cut_if_no_swap": 39.86,
@@ -1482,7 +1483,7 @@
     "o3": 0.17,
     "joint": 46.66,
     "router": 7.84,
-    "time": 44.23
+    "time": 26.45
    },
    "cut_if_measure": 93.75,
    "cut_if_no_swap": 90.62,
@@ -1502,7 +1503,7 @@
     "o3": 0.05,
     "joint": 2.12,
     "router": 0.52,
-    "time": 2.39
+    "time": 1.21
    },
    "cut_if_measure": 44.61,
    "cut_if_no_swap": 34.01,
@@ -1522,7 +1523,7 @@
     "o3": 0.05,
     "joint": 4.89,
     "router": 0.65,
-    "time": 4.76
+    "time": 2.26
    },
    "cut_if_measure": 66.57,
    "cut_if_no_swap": 55.84,
@@ -1542,7 +1543,7 @@
     "o3": 0.07,
     "joint": 1.07,
     "router": 8.52,
-    "time": 0.88
+    "time": 0.79
    },
    "cut_if_measure": 5.47,
    "cut_if_no_swap": 0.0,
@@ -1562,7 +1563,7 @@
     "o3": 0.12,
     "joint": 8.98,
     "router": 1.77,
-    "time": 10.69
+    "time": 6.26
    },
    "cut_if_measure": 86.03,
    "cut_if_no_swap": 80.89,
@@ -1582,7 +1583,7 @@
     "o3": 0.04,
     "joint": 0.6,
     "router": 0.42,
-    "time": 1.44
+    "time": 1.14
    },
    "cut_if_measure": 11.63,
    "cut_if_no_swap": 1.24,
@@ -1602,7 +1603,7 @@
     "o3": 0.87,
     "joint": 67.96,
     "router": 8.26,
-    "time": 179.42
+    "time": 23.19
    },
    "cut_if_measure": 98.89,
    "cut_if_no_swap": 61.52,
@@ -1622,7 +1623,7 @@
     "o3": 0.08,
     "joint": 5.41,
     "router": 2.12,
-    "time": 8.14
+    "time": 5.67
    },
    "cut_if_measure": 87.87,
    "cut_if_no_swap": 36.84,
@@ -1642,7 +1643,7 @@
     "o3": 0.19,
     "joint": 16.72,
     "router": 3.19,
-    "time": 47.66
+    "time": 9.09
    },
    "cut_if_measure": 95.18,
    "cut_if_no_swap": 52.4,
@@ -1662,7 +1663,7 @@
     "o3": 0.04,
     "joint": 1.43,
     "router": 0.46,
-    "time": 1.67
+    "time": 0.95
    },
    "cut_if_measure": 50.48,
    "cut_if_no_swap": 15.12,
@@ -1682,7 +1683,7 @@
     "o3": 0.6,
     "joint": 44.85,
     "router": 7.7,
-    "time": 36.5
+    "time": 11.77
    },
    "cut_if_measure": 97.61,
    "cut_if_no_swap": 55.78,
@@ -1702,7 +1703,7 @@
     "o3": 0.07,
     "joint": 3.04,
     "router": 0.67,
-    "time": 3.19
+    "time": 1.98
    },
    "cut_if_measure": 75.54,
    "cut_if_no_swap": 29.57,
@@ -1722,7 +1723,7 @@
     "o3": 30.67,
     "joint": 143.64,
     "router": 64.91,
-    "time": 194.91
+    "time": 111.39
    },
    "cut_if_measure": 92.83,
    "cut_if_no_swap": 88.2,
@@ -1742,7 +1743,7 @@
     "o3": 0.06,
     "joint": 4.53,
     "router": 0.64,
-    "time": 4.15
+    "time": 1.71
    },
    "cut_if_measure": 58.93,
    "cut_if_no_swap": 45.68,
@@ -1762,7 +1763,7 @@
     "o3": 0.33,
     "joint": 11.83,
     "router": 1.51,
-    "time": 11.14
+    "time": 5.32
    },
    "cut_if_measure": 72.57,
    "cut_if_no_swap": 62.03,
@@ -1782,7 +1783,7 @@
     "o3": 0.04,
     "joint": 0.72,
     "router": 0.41,
-    "time": 1.44
+    "time": 1.09
    },
    "cut_if_measure": 10.52,
    "cut_if_no_swap": 0.0,
@@ -1802,7 +1803,7 @@
     "o3": 3.69,
     "joint": 35.2,
     "router": 8.58,
-    "time": 42.86
+    "time": 22.12
    },
    "cut_if_measure": 84.95,
    "cut_if_no_swap": 77.64,
@@ -1822,7 +1823,7 @@
     "o3": 0.05,
     "joint": 2.09,
     "router": 0.46,
-    "time": 2.16
+    "time": 1.39
    },
    "cut_if_measure": 36.31,
    "cut_if_no_swap": 21.45,
@@ -1842,7 +1843,7 @@
     "o3": 0.1,
     "joint": 32.93,
     "router": 3.34,
-    "time": 18.75
+    "time": 5.98
    },
    "cut_if_measure": 90.02,
    "cut_if_no_swap": 59.54,
@@ -1862,7 +1863,7 @@
     "o3": 0.79,
     "joint": 214.28,
     "router": 5.64,
-    "time": 78.06
+    "time": 19.18
    },
    "cut_if_measure": 96.39,
    "cut_if_no_swap": 70.39,
@@ -1882,7 +1883,7 @@
     "o3": 0.04,
     "joint": 1.0,
     "router": 0.44,
-    "time": 1.25
+    "time": 0.86
    },
    "cut_if_measure": 35.01,
    "cut_if_no_swap": 11.4,
@@ -1902,7 +1903,7 @@
     "o3": 0.05,
     "joint": 3.53,
     "router": 0.7,
-    "time": 3.05
+    "time": 1.61
    },
    "cut_if_measure": 75.49,
    "cut_if_no_swap": 46.56,
@@ -1924,9 +1925,9 @@
     "o3": 0.12,
     "joint": 27.21,
     "router": 0.76,
-    "time": 22.84,
+    "time": 7.48,
     "joint_gates": 158.25,
-    "time_gates": 28.65
+    "time_gates": 11.12
    },
    "cut_if_measure": 95.04,
    "cut_if_no_swap": 82.68,
@@ -1948,9 +1949,9 @@
     "o3": 0.3,
     "joint": 62.14,
     "router": 2.45,
-    "time": 87.92,
+    "time": 22.85,
     "joint_gates": 489.24,
-    "time_gates": 304.2
+    "time_gates": 97.87
    },
    "cut_if_measure": 97.54,
    "cut_if_no_swap": 83.21,
@@ -1972,9 +1973,9 @@
     "o3": 0.04,
     "joint": 1.52,
     "router": 0.41,
-    "time": 2.01,
+    "time": 1.26,
     "joint_gates": 2.97,
-    "time_gates": 2.02
+    "time_gates": 1.53
    },
    "cut_if_measure": 79.36,
    "cut_if_no_swap": 71.83,
@@ -1996,9 +1997,9 @@
     "o3": 2.49,
     "joint": 297.2,
     "router": 6.68,
-    "time": 442.3,
+    "time": 96.58,
     "joint_gates": 1039.4,
-    "time_gates": 552.27
+    "time_gates": 169.91
    },
    "cut_if_measure": 98.77,
    "cut_if_no_swap": 83.73,
@@ -2020,9 +2021,9 @@
     "o3": 0.07,
     "joint": 7.06,
     "router": 0.47,
-    "time": 8.92,
+    "time": 2.75,
     "joint_gates": 16.72,
-    "time_gates": 9.65
+    "time_gates": 4.29
    },
    "cut_if_measure": 89.95,
    "cut_if_no_swap": 80.42,
@@ -2042,7 +2043,7 @@
     "o3": 53.38,
     "joint": 77.9,
     "router": 60.69,
-    "time": 218.6
+    "time": 85.83
    },
    "cut_if_measure": 87.73,
    "cut_if_no_swap": 78.92,
@@ -2062,7 +2063,7 @@
     "o3": 0.05,
     "joint": 1.11,
     "router": 0.51,
-    "time": 2.17
+    "time": 1.14
    },
    "cut_if_measure": 40.19,
    "cut_if_no_swap": 21.83,
@@ -2082,7 +2083,7 @@
     "o3": 0.2,
     "joint": 2.9,
     "router": 0.87,
-    "time": 5.06
+    "time": 2.77
    },
    "cut_if_measure": 57.87,
    "cut_if_no_swap": 39.39,
@@ -2102,7 +2103,7 @@
     "o3": 0.06,
     "joint": 1.27,
     "router": 8.51,
-    "time": 0.81
+    "time": 0.78
    },
    "cut_if_measure": 12.71,
    "cut_if_no_swap": 0.0,
@@ -2122,7 +2123,7 @@
     "o3": 0.41,
     "joint": 12.7,
     "router": 1.63,
-    "time": 26.21
+    "time": 10.06
    },
    "cut_if_measure": 73.56,
    "cut_if_no_swap": 58.49,
@@ -2142,7 +2143,7 @@
     "o3": 0.04,
     "joint": 0.8,
     "router": 8.48,
-    "time": 1.04
+    "time": 0.73
    },
    "cut_if_measure": 24.3,
    "cut_if_no_swap": 4.38,
@@ -2164,9 +2165,9 @@
     "o3": 38.53,
     "joint": 47.33,
     "router": 67.63,
-    "time": 108.03,
+    "time": 73.81,
     "joint_gates": 274.79,
-    "time_gates": 292.61
+    "time_gates": 231.95
    },
    "cut_if_measure": 92.2,
    "cut_if_no_swap": 80.86,
@@ -2188,9 +2189,9 @@
     "o3": 0.09,
     "joint": 1.5,
     "router": 0.63,
-    "time": 2.6,
+    "time": 1.4,
     "joint_gates": 11.78,
-    "time_gates": 19.54
+    "time_gates": 10.79
    },
    "cut_if_measure": 64.22,
    "cut_if_no_swap": 12.24,
@@ -2212,9 +2213,9 @@
     "o3": 0.28,
     "joint": 3.86,
     "router": 1.72,
-    "time": 6.02,
+    "time": 3.34,
     "joint_gates": 32.29,
-    "time_gates": 39.09
+    "time_gates": 25.36
    },
    "cut_if_measure": 69.44,
    "cut_if_no_swap": 25.04,
@@ -2236,9 +2237,9 @@
     "o3": 0.04,
     "joint": 0.76,
     "router": 0.41,
-    "time": 1.15,
+    "time": 0.98,
     "joint_gates": 1.47,
-    "time_gates": 2.05
+    "time_gates": 1.56
    },
    "cut_if_measure": 58.73,
    "cut_if_no_swap": 0.58,
@@ -2260,9 +2261,9 @@
     "o3": 0.55,
     "joint": 6.54,
     "router": 4.97,
-    "time": 13.71,
+    "time": 9.82,
     "joint_gates": 97.22,
-    "time_gates": 147.18
+    "time_gates": 109.94
    },
    "cut_if_measure": 76.52,
    "cut_if_no_swap": 42.42,
@@ -2284,9 +2285,9 @@
     "o3": 0.05,
     "joint": 1.07,
     "router": 0.47,
-    "time": 1.77,
+    "time": 1.05,
     "joint_gates": 5.29,
-    "time_gates": 3.14
+    "time_gates": 2.51
    },
    "cut_if_measure": 60.66,
    "cut_if_no_swap": 4.69,
@@ -2306,7 +2307,7 @@
     "o3": 41.81,
     "joint": 155.78,
     "router": 71.01,
-    "time": 120.01
+    "time": 86.42
    },
    "cut_if_measure": 74.9,
    "cut_if_no_swap": 72.3,
@@ -2326,7 +2327,7 @@
     "o3": 0.17,
     "joint": 2.69,
     "router": 0.89,
-    "time": 2.82
+    "time": 2.23
    },
    "cut_if_measure": 32.54,
    "cut_if_no_swap": 25.56,
@@ -2346,7 +2347,7 @@
     "o3": 2.84,
     "joint": 8.01,
     "router": 4.83,
-    "time": 8.43
+    "time": 6.17
    },
    "cut_if_measure": 48.37,
    "cut_if_no_swap": 43.03,
@@ -2366,7 +2367,7 @@
     "o3": 0.07,
     "joint": 1.33,
     "router": 8.41,
-    "time": 0.85
+    "time": 0.55
    },
    "cut_if_measure": 24.9,
    "cut_if_no_swap": 17.13,
@@ -2386,7 +2387,7 @@
     "o3": 23.79,
     "joint": 39.74,
     "router": 32.71,
-    "time": 38.26
+    "time": 39.95
    },
    "cut_if_measure": 63.06,
    "cut_if_no_swap": 59.24,
@@ -2406,7 +2407,7 @@
     "o3": 0.06,
     "joint": 1.25,
     "router": 0.47,
-    "time": 1.31
+    "time": 0.82
    },
    "cut_if_measure": 29.02,
    "cut_if_no_swap": 21.67,
@@ -2426,7 +2427,7 @@
     "o3": 0.06,
     "joint": 3.17,
     "router": 0.6,
-    "time": 2.92
+    "time": 1.62
    },
    "cut_if_measure": 80.38,
    "cut_if_no_swap": 29.05,
@@ -2446,7 +2447,7 @@
     "o3": 0.06,
     "joint": 7.85,
     "router": 0.88,
-    "time": 5.59
+    "time": 2.38
    },
    "cut_if_measure": 88.54,
    "cut_if_no_swap": 30.57,
@@ -2466,7 +2467,7 @@
     "o3": 0.13,
     "joint": 46.8,
     "router": 1.05,
-    "time": 17.19
+    "time": 4.06
    },
    "cut_if_measure": 96.86,
    "cut_if_no_swap": 32.21,
@@ -2488,9 +2489,9 @@
     "o3": 0.14,
     "joint": 2.06,
     "router": 1.09,
-    "time": 3.94,
+    "time": 2.35,
     "joint_gates": 35.29,
-    "time_gates": 30.77
+    "time_gates": 23.95
    },
    "cut_if_measure": 95.2,
    "cut_if_no_swap": 3.96,
@@ -2512,9 +2513,9 @@
     "o3": 0.31,
     "joint": 5.05,
     "router": 2.06,
-    "time": 13.03,
+    "time": 6.95,
     "joint_gates": 65.62,
-    "time_gates": 123.4
+    "time_gates": 53.12
    },
    "cut_if_measure": 97.68,
    "cut_if_no_swap": 4.06,
@@ -2536,9 +2537,9 @@
     "o3": 0.04,
     "joint": 0.66,
     "router": 0.39,
-    "time": 1.43,
+    "time": 0.99,
     "joint_gates": 2.71,
-    "time_gates": 3.15
+    "time_gates": 2.85
    },
    "cut_if_measure": 74.47,
    "cut_if_no_swap": 2.19,
@@ -2560,9 +2561,9 @@
     "o3": 1.82,
     "joint": 24.64,
     "router": 6.51,
-    "time": 31.19,
+    "time": 21.91,
     "joint_gates": 358.83,
-    "time_gates": 1316.87
+    "time_gates": 386.17
    },
    "cut_if_measure": 98.86,
    "cut_if_no_swap": 4.11,
@@ -2584,9 +2585,9 @@
     "o3": 0.06,
     "joint": 1.01,
     "router": 0.46,
-    "time": 2.08,
+    "time": 1.43,
     "joint_gates": 15.52,
-    "time_gates": 11.08
+    "time_gates": 6.46
    },
    "cut_if_measure": 89.68,
    "cut_if_no_swap": 3.73,
@@ -2606,7 +2607,7 @@
     "o3": 0.46,
     "joint": 718.37,
     "router": 11.82,
-    "time": 454.74
+    "time": 67.14
    },
    "cut_if_measure": 99.27,
    "cut_if_no_swap": 75.83,
@@ -2626,7 +2627,7 @@
     "o3": 0.1,
     "joint": 12.05,
     "router": 1.58,
-    "time": 15.11
+    "time": 5.42
    },
    "cut_if_measure": 91.83,
    "cut_if_no_swap": 60.85,
@@ -2646,7 +2647,7 @@
     "o3": 0.13,
     "joint": 99.97,
     "router": 2.6,
-    "time": 47.92
+    "time": 11.45
    },
    "cut_if_measure": 96.44,
    "cut_if_no_swap": 68.29,
@@ -2666,7 +2667,7 @@
     "o3": 0.04,
     "joint": 1.32,
     "router": 0.42,
-    "time": 1.46
+    "time": 1.07
    },
    "cut_if_measure": 49.02,
    "cut_if_no_swap": 17.98,
@@ -2686,7 +2687,7 @@
     "o3": 0.21,
     "joint": 256.96,
     "router": 6.32,
-    "time": 82.6
+    "time": 25.03
    },
    "cut_if_measure": 98.44,
    "cut_if_no_swap": 73.42,
@@ -2706,7 +2707,7 @@
     "o3": 0.05,
     "joint": 3.48,
     "router": 0.65,
-    "time": 3.37
+    "time": 1.85
    },
    "cut_if_measure": 77.11,
    "cut_if_no_swap": 37.75,
@@ -2726,7 +2727,7 @@
     "o3": 0.25,
     "joint": 121.01,
     "router": 2.86,
-    "time": 129.17
+    "time": 17.69
    },
    "cut_if_measure": 98.15,
    "cut_if_no_swap": 76.43,
@@ -2746,7 +2747,7 @@
     "o3": 0.04,
     "joint": 1.14,
     "router": 0.42,
-    "time": 1.47
+    "time": 0.94
    },
    "cut_if_measure": 53.47,
    "cut_if_no_swap": 29.06,
@@ -2766,7 +2767,7 @@
     "o3": 0.07,
     "joint": 7.3,
     "router": 1.32,
-    "time": 11.49
+    "time": 3.85
    },
    "cut_if_measure": 89.38,
    "cut_if_no_swap": 62.27,
@@ -2786,7 +2787,7 @@
     "o3": 0.18,
     "joint": 59.79,
     "router": 7.0,
-    "time": 59.61
+    "time": 15.97
    },
    "cut_if_measure": 91.46,
    "cut_if_no_swap": 72.06,
@@ -2806,7 +2807,7 @@
     "o3": 0.64,
     "joint": 383.6,
     "router": 22.0,
-    "time": 226.13
+    "time": 55.42
    },
    "cut_if_measure": 96.98,
    "cut_if_no_swap": 85.52,
@@ -2826,7 +2827,7 @@
     "o3": 0.04,
     "joint": 0.52,
     "router": 0.38,
-    "time": 1.28
+    "time": 0.64
    },
    "cut_if_measure": 30.32,
    "cut_if_no_swap": 0.0,
@@ -2846,7 +2847,7 @@
     "o3": 0.06,
     "joint": 5.14,
     "router": 0.68,
-    "time": 4.64
+    "time": 2.09
    },
    "cut_if_measure": 77.2,
    "cut_if_no_swap": 54.32,
@@ -2866,7 +2867,7 @@
     "o3": 0.14,
     "joint": 33.81,
     "router": 2.84,
-    "time": 9.15
+    "time": 3.81
    },
    "cut_if_measure": 88.21,
    "cut_if_no_swap": 52.87,
@@ -2886,7 +2887,7 @@
     "o3": 0.38,
     "joint": 159.43,
     "router": 13.06,
-    "time": 104.71
+    "time": 17.6
    },
    "cut_if_measure": 96.51,
    "cut_if_no_swap": 72.3,
@@ -2906,7 +2907,7 @@
     "o3": 0.04,
     "joint": 1.24,
     "router": 0.44,
-    "time": 1.32
+    "time": 0.68
    },
    "cut_if_measure": 50.22,
    "cut_if_no_swap": 32.05,
@@ -2926,7 +2927,7 @@
     "o3": 0.06,
     "joint": 5.65,
     "router": 0.8,
-    "time": 3.57
+    "time": 1.29
    },
    "cut_if_measure": 72.53,
    "cut_if_no_swap": 40.82,
@@ -2946,7 +2947,7 @@
     "o3": 0.17,
     "joint": 12.01,
     "router": 3.35,
-    "time": 17.95
+    "time": 7.68
    },
    "cut_if_measure": 90.17,
    "cut_if_no_swap": 61.31,
@@ -2966,7 +2967,7 @@
     "o3": 0.49,
     "joint": 124.72,
     "router": 23.48,
-    "time": 196.92
+    "time": 27.12
    },
    "cut_if_measure": 93.95,
    "cut_if_no_swap": 51.39,
@@ -2986,7 +2987,7 @@
     "o3": 0.04,
     "joint": 1.58,
     "router": 0.45,
-    "time": 1.68
+    "time": 1.2
    },
    "cut_if_measure": 53.39,
    "cut_if_no_swap": 32.3,
@@ -3006,7 +3007,7 @@
     "o3": 0.06,
     "joint": 6.39,
     "router": 0.92,
-    "time": 4.79
+    "time": 2.12
    },
    "cut_if_measure": 78.21,
    "cut_if_no_swap": 52.48,
@@ -3026,7 +3027,7 @@
     "o3": 0.42,
     "joint": 88.86,
     "router": 8.32,
-    "time": 259.01
+    "time": 40.8
    },
    "cut_if_measure": 84.94,
    "cut_if_no_swap": 73.08,
@@ -3046,7 +3047,7 @@
     "o3": 0.06,
     "joint": 3.62,
     "router": 0.58,
-    "time": 2.36
+    "time": 1.26
    },
    "cut_if_measure": 41.18,
    "cut_if_no_swap": 17.23,
@@ -3066,7 +3067,7 @@
     "o3": 0.46,
     "joint": 8.72,
     "router": 1.26,
-    "time": 12.51
+    "time": 3.69
    },
    "cut_if_measure": 58.36,
    "cut_if_no_swap": 37.76,
@@ -3086,7 +3087,7 @@
     "o3": 0.04,
     "joint": 0.41,
     "router": 0.43,
-    "time": 0.77
+    "time": 0.55
    },
    "cut_if_measure": 14.8,
    "cut_if_no_swap": 0.0,
@@ -3106,7 +3107,7 @@
     "o3": 0.4,
     "joint": 31.43,
     "router": 1.91,
-    "time": 36.91
+    "time": 10.64
    },
    "cut_if_measure": 73.76,
    "cut_if_no_swap": 57.27,
@@ -3126,7 +3127,7 @@
     "o3": 0.04,
     "joint": 1.68,
     "router": 0.43,
-    "time": 1.87
+    "time": 0.84
    },
    "cut_if_measure": 25.88,
    "cut_if_no_swap": 6.5,
@@ -3146,7 +3147,7 @@
     "o3": 0.11,
     "joint": 31.51,
     "router": 5.17,
-    "time": 22.36
+    "time": 10.98
    },
    "cut_if_measure": 88.94,
    "cut_if_no_swap": 55.56,
@@ -3166,7 +3167,7 @@
     "o3": 0.86,
     "joint": 161.04,
     "router": 21.02,
-    "time": 218.09
+    "time": 45.73
    },
    "cut_if_measure": 96.08,
    "cut_if_no_swap": 70.14,
@@ -3186,7 +3187,7 @@
     "o3": 0.04,
     "joint": 0.85,
     "router": 0.38,
-    "time": 0.97
+    "time": 0.67
    },
    "cut_if_measure": 32.38,
    "cut_if_no_swap": 12.69,
@@ -3206,7 +3207,7 @@
     "o3": 0.05,
     "joint": 5.38,
     "router": 1.0,
-    "time": 4.8
+    "time": 1.97
    },
    "cut_if_measure": 78.51,
    "cut_if_no_swap": 48.76,
@@ -3226,7 +3227,7 @@
     "o3": 0.32,
     "joint": 29.35,
     "router": 3.04,
-    "time": 19.3
+    "time": 8.25
    },
    "cut_if_measure": 89.03,
    "cut_if_no_swap": 57.68,
@@ -3246,7 +3247,7 @@
     "o3": 0.76,
     "joint": 169.32,
     "router": 14.88,
-    "time": 123.29
+    "time": 35.32
    },
    "cut_if_measure": 96.08,
    "cut_if_no_swap": 71.87,
@@ -3266,7 +3267,7 @@
     "o3": 0.04,
     "joint": 1.45,
     "router": 0.46,
-    "time": 1.71
+    "time": 0.94
    },
    "cut_if_measure": 45.3,
    "cut_if_no_swap": 21.5,
@@ -3286,7 +3287,7 @@
     "o3": 0.06,
     "joint": 6.1,
     "router": 0.62,
-    "time": 4.54
+    "time": 2.22
    },
    "cut_if_measure": 78.9,
    "cut_if_no_swap": 52.54,
@@ -3306,7 +3307,7 @@
     "o3": 0.06,
     "joint": 4.07,
     "router": 0.91,
-    "time": 4.45
+    "time": 2.94
    },
    "cut_if_measure": 89.33,
    "cut_if_no_swap": 33.5,
@@ -3326,7 +3327,7 @@
     "o3": 0.7,
     "joint": 351.03,
     "router": 10.0,
-    "time": 225.21
+    "time": 28.46
    },
    "cut_if_measure": 97.87,
    "cut_if_no_swap": 72.4,
@@ -3346,7 +3347,7 @@
     "o3": 0.05,
     "joint": 2.92,
     "router": 0.6,
-    "time": 3.37
+    "time": 1.62
    },
    "cut_if_measure": 79.51,
    "cut_if_no_swap": 34.18,
@@ -3366,7 +3367,7 @@
     "o3": 0.12,
     "joint": 23.7,
     "router": 3.27,
-    "time": 25.63
+    "time": 6.97
    },
    "cut_if_measure": 93.82,
    "cut_if_no_swap": 58.12,
@@ -3386,7 +3387,7 @@
     "o3": 0.37,
     "joint": 97.19,
     "router": 3.84,
-    "time": 86.62
+    "time": 14.88
    },
    "cut_if_measure": 97.87,
    "cut_if_no_swap": 84.98,
@@ -3406,7 +3407,7 @@
     "o3": 0.04,
     "joint": 1.14,
     "router": 0.41,
-    "time": 1.2
+    "time": 0.97
    },
    "cut_if_measure": 51.16,
    "cut_if_no_swap": 28.45,
@@ -3426,7 +3427,7 @@
     "o3": 0.07,
     "joint": 10.0,
     "router": 1.49,
-    "time": 9.51
+    "time": 5.01
    },
    "cut_if_measure": 86.45,
    "cut_if_no_swap": 64.38,
@@ -3446,7 +3447,7 @@
     "o3": 0.05,
     "joint": 3.25,
     "router": 0.76,
-    "time": 2.94
+    "time": 2.12
    },
    "cut_if_measure": 77.06,
    "cut_if_no_swap": 30.02,
@@ -3466,7 +3467,7 @@
     "o3": 12.58,
     "joint": 118.29,
     "router": 22.12,
-    "time": 265.25
+    "time": 33.99
    },
    "cut_if_measure": 98.68,
    "cut_if_no_swap": 59.31,
@@ -3486,7 +3487,7 @@
     "o3": 0.09,
     "joint": 5.32,
     "router": 1.91,
-    "time": 4.52
+    "time": 2.85
    },
    "cut_if_measure": 88.39,
    "cut_if_no_swap": 45.85,
@@ -3506,7 +3507,7 @@
     "o3": 0.13,
     "joint": 19.47,
     "router": 2.07,
-    "time": 13.97
+    "time": 4.82
    },
    "cut_if_measure": 94.77,
    "cut_if_no_swap": 51.07,
@@ -3526,7 +3527,7 @@
     "o3": 0.04,
     "joint": 0.75,
     "router": 0.44,
-    "time": 0.98
+    "time": 0.54
    },
    "cut_if_measure": 41.6,
    "cut_if_no_swap": 12.7,
@@ -3546,7 +3547,7 @@
     "o3": 0.7,
     "joint": 37.52,
     "router": 7.01,
-    "time": 79.91
+    "time": 12.43
    },
    "cut_if_measure": 97.25,
    "cut_if_no_swap": 53.49,
@@ -3566,7 +3567,7 @@
     "o3": 0.07,
     "joint": 1.19,
     "router": 0.73,
-    "time": 2.53
+    "time": 1.23
    },
    "cut_if_measure": 47.47,
    "cut_if_no_swap": 0.0,
@@ -3586,7 +3587,7 @@
     "o3": 0.31,
     "joint": 3.61,
     "router": 1.74,
-    "time": 6.16
+    "time": 2.66
    },
    "cut_if_measure": 61.62,
    "cut_if_no_swap": 0.0,
@@ -3606,7 +3607,7 @@
     "o3": 0.04,
     "joint": 0.45,
     "router": 0.43,
-    "time": 1.03
+    "time": 0.9
    },
    "cut_if_measure": 27.39,
    "cut_if_no_swap": 0.0,
@@ -3626,7 +3627,7 @@
     "o3": 0.42,
     "joint": 108.07,
     "router": 2.54,
-    "time": 59.82
+    "time": 11.81
    },
    "cut_if_measure": 75.41,
    "cut_if_no_swap": 38.44,
@@ -3646,7 +3647,7 @@
     "o3": 0.05,
     "joint": 0.67,
     "router": 0.56,
-    "time": 1.4
+    "time": 1.08
    },
    "cut_if_measure": 35.59,
    "cut_if_no_swap": 0.0,
@@ -3666,7 +3667,7 @@
     "o3": 0.06,
     "joint": 1.32,
     "router": 0.86,
-    "time": 2.58
+    "time": 1.28
    },
    "cut_if_measure": 47.47,
    "cut_if_no_swap": 0.0,
@@ -3686,7 +3687,7 @@
     "o3": 0.25,
     "joint": 16.64,
     "router": 2.05,
-    "time": 21.03
+    "time": 7.28
    },
    "cut_if_measure": 61.62,
    "cut_if_no_swap": 16.3,
@@ -3706,7 +3707,7 @@
     "o3": 0.04,
     "joint": 0.43,
     "router": 0.41,
-    "time": 1.01
+    "time": 0.7
    },
    "cut_if_measure": 27.39,
    "cut_if_no_swap": 0.0,
@@ -3726,7 +3727,7 @@
     "o3": 0.4,
     "joint": 120.6,
     "router": 2.2,
-    "time": 52.93
+    "time": 12.86
    },
    "cut_if_measure": 75.41,
    "cut_if_no_swap": 38.44,
@@ -3746,7 +3747,7 @@
     "o3": 0.05,
     "joint": 0.58,
     "router": 0.5,
-    "time": 1.35
+    "time": 0.68
    },
    "cut_if_measure": 35.59,
    "cut_if_no_swap": 0.0,
@@ -3766,7 +3767,7 @@
     "o3": 0.26,
     "joint": 19.41,
     "router": 3.26,
-    "time": 14.5
+    "time": 6.93
    },
    "cut_if_measure": 92.92,
    "cut_if_no_swap": 86.13,
@@ -3786,7 +3787,7 @@
     "o3": 1.44,
     "joint": 429.1,
     "router": 30.73,
-    "time": 99.55
+    "time": 35.85
    },
    "cut_if_measure": 96.59,
    "cut_if_no_swap": 90.92,
@@ -3806,7 +3807,7 @@
     "o3": 0.04,
     "joint": 1.86,
     "router": 0.55,
-    "time": 1.44
+    "time": 0.87
    },
    "cut_if_measure": 62.35,
    "cut_if_no_swap": 46.04,
@@ -3826,7 +3827,7 @@
     "o3": 0.07,
     "joint": 4.15,
     "router": 1.47,
-    "time": 3.81
+    "time": 2.95
    },
    "cut_if_measure": 85.55,
    "cut_if_no_swap": 76.76,
@@ -3846,7 +3847,7 @@
     "o3": 52.77,
     "joint": 193.83,
     "router": 58.91,
-    "time": 145.68
+    "time": 65.01
    },
    "cut_if_measure": 90.0,
    "cut_if_no_swap": 15.61,
@@ -3866,7 +3867,7 @@
     "o3": 0.06,
     "joint": 1.78,
     "router": 0.6,
-    "time": 2.98
+    "time": 1.49
    },
    "cut_if_measure": 48.88,
    "cut_if_no_swap": 0.0,
@@ -3886,7 +3887,7 @@
     "o3": 0.51,
     "joint": 9.01,
     "router": 1.29,
-    "time": 7.01
+    "time": 3.5
    },
    "cut_if_measure": 65.31,
    "cut_if_no_swap": 0.0,
@@ -3906,7 +3907,7 @@
     "o3": 0.04,
     "joint": 0.65,
     "router": 0.38,
-    "time": 1.44
+    "time": 0.93
    },
    "cut_if_measure": 20.72,
    "cut_if_no_swap": 0.0,
@@ -3926,7 +3927,7 @@
     "o3": 0.59,
     "joint": 14.59,
     "router": 2.76,
-    "time": 23.4
+    "time": 6.81
    },
    "cut_if_measure": 78.9,
    "cut_if_no_swap": 0.11,
@@ -3946,7 +3947,7 @@
     "o3": 0.04,
     "joint": 0.95,
     "router": 0.49,
-    "time": 2.65
+    "time": 1.1
    },
    "cut_if_measure": 33.02,
    "cut_if_no_swap": 0.0,
@@ -3966,7 +3967,7 @@
     "o3": 1.04,
     "joint": 213.83,
     "router": 5.75,
-    "time": 191.12
+    "time": 27.81
    },
    "cut_if_measure": 97.25,
    "cut_if_no_swap": 52.92,
@@ -3986,7 +3987,7 @@
     "o3": 0.26,
     "joint": 16.61,
     "router": 3.24,
-    "time": 15.87
+    "time": 7.24
    },
    "cut_if_measure": 88.39,
    "cut_if_no_swap": 32.26,
@@ -4006,7 +4007,7 @@
     "o3": 0.93,
     "joint": 51.01,
     "router": 4.3,
-    "time": 42.78
+    "time": 13.51
    },
    "cut_if_measure": 95.6,
    "cut_if_no_swap": 53.97,
@@ -4026,7 +4027,7 @@
     "o3": 0.09,
     "joint": 9.48,
     "router": 1.32,
-    "time": 8.7
+    "time": 6.32
    },
    "cut_if_measure": 87.57,
    "cut_if_no_swap": 41.6,
@@ -4046,7 +4047,7 @@
     "o3": 0.06,
     "joint": 2.14,
     "router": 0.59,
-    "time": 2.09
+    "time": 1.44
    },
    "cut_if_measure": 54.91,
    "cut_if_no_swap": 43.04,
@@ -4066,7 +4067,7 @@
     "o3": 0.27,
     "joint": 39.82,
     "router": 16.86,
-    "time": 52.61
+    "time": 35.21
    },
    "cut_if_measure": 94.57,
    "cut_if_no_swap": 91.86,
@@ -4086,7 +4087,7 @@
     "o3": 0.07,
     "joint": 3.2,
     "router": 0.67,
-    "time": 2.48
+    "time": 1.93
    },
    "cut_if_measure": 64.08,
    "cut_if_no_swap": 53.56,
@@ -4106,7 +4107,7 @@
     "o3": 0.06,
     "joint": 3.19,
     "router": 1.03,
-    "time": 2.75
+    "time": 2.01
    },
    "cut_if_measure": 74.03,
    "cut_if_no_swap": 66.42,
@@ -4126,7 +4127,7 @@
     "o3": 0.1,
     "joint": 8.22,
     "router": 2.2,
-    "time": 8.24
+    "time": 7.66
    },
    "cut_if_measure": 87.45,
    "cut_if_no_swap": 82.29,
@@ -4146,7 +4147,7 @@
     "o3": 51.86,
     "joint": 116.23,
     "router": 57.65,
-    "time": 174.06
+    "time": 88.68
    },
    "cut_if_measure": 89.52,
    "cut_if_no_swap": 81.71,
@@ -4166,7 +4167,7 @@
     "o3": 0.25,
     "joint": 4.24,
     "router": 1.05,
-    "time": 7.12
+    "time": 3.4
    },
    "cut_if_measure": 60.08,
    "cut_if_no_swap": 42.58,
@@ -4186,7 +4187,7 @@
     "o3": 0.47,
     "joint": 15.6,
     "router": 1.99,
-    "time": 24.54
+    "time": 11.17
    },
    "cut_if_measure": 73.87,
    "cut_if_no_swap": 59.33,
@@ -4206,7 +4207,7 @@
     "o3": 0.08,
     "joint": 2.44,
     "router": 0.59,
-    "time": 2.65
+    "time": 1.84
    },
    "cut_if_measure": 48.32,
    "cut_if_no_swap": 27.92,
@@ -4228,9 +4229,9 @@
     "o3": 0.27,
     "joint": 2.8,
     "router": 0.8,
-    "time": 2.78,
+    "time": 1.53,
     "joint_gates": 2.86,
-    "time_gates": 1.79
+    "time_gates": 1.44
    },
    "cut_if_measure": 73.15,
    "cut_if_no_swap": 32.22,
@@ -4252,9 +4253,9 @@
     "o3": 7.04,
     "joint": 108.01,
     "router": 57.14,
-    "time": 130.75,
+    "time": 108.75,
     "joint_gates": 98.43,
-    "time_gates": 136.97
+    "time_gates": 109.86
    },
    "cut_if_measure": 96.55,
    "cut_if_no_swap": 90.53,
@@ -4276,9 +4277,9 @@
     "o3": 1.68,
     "joint": 18.12,
     "router": 3.89,
-    "time": 9.97,
+    "time": 6.36,
     "joint_gates": 16.66,
-    "time_gates": 9.38
+    "time_gates": 6.86
    },
    "cut_if_measure": 87.3,
    "cut_if_no_swap": 67.01,
@@ -4300,9 +4301,9 @@
     "o3": 7.59,
     "joint": 30.95,
     "router": 20.98,
-    "time": 36.74,
+    "time": 29.95,
     "joint_gates": 38.11,
-    "time_gates": 47.89
+    "time_gates": 29.86
    },
    "cut_if_measure": 90.54,
    "cut_if_no_swap": 74.74,
@@ -4322,7 +4323,7 @@
     "o3": 0.1,
     "joint": 3.01,
     "router": 1.12,
-    "time": 5.2
+    "time": 2.96
    },
    "cut_if_measure": 64.44,
    "cut_if_no_swap": 37.49,
@@ -4342,7 +4343,7 @@
     "o3": 0.39,
     "joint": 20.02,
     "router": 8.63,
-    "time": 52.41
+    "time": 27.49
    },
    "cut_if_measure": 88.99,
    "cut_if_no_swap": 59.0,
@@ -4362,7 +4363,7 @@
     "o3": 0.36,
     "joint": 34.27,
     "router": 15.72,
-    "time": 128.63
+    "time": 45.9
    },
    "cut_if_measure": 93.97,
    "cut_if_no_swap": 70.81,
@@ -4382,7 +4383,7 @@
     "o3": 0.2,
     "joint": 53.55,
     "router": 2.03,
-    "time": 53.61
+    "time": 7.17
    },
    "cut_if_measure": 97.39,
    "cut_if_no_swap": 24.19,
@@ -4402,7 +4403,7 @@
     "o3": 0.48,
     "joint": 38.26,
     "router": 4.0,
-    "time": 106.95
+    "time": 34.17
    },
    "cut_if_measure": 84.78,
    "cut_if_no_swap": 73.42,
@@ -4422,7 +4423,7 @@
     "o3": 0.32,
     "joint": 3.71,
     "router": 1.29,
-    "time": 9.26
+    "time": 4.06
    },
    "cut_if_measure": 63.37,
    "cut_if_no_swap": 45.69,
@@ -4442,7 +4443,7 @@
     "o3": 0.66,
     "joint": 19.08,
     "router": 2.03,
-    "time": 73.98
+    "time": 21.53
    },
    "cut_if_measure": 77.34,
    "cut_if_no_swap": 63.43,
@@ -4462,7 +4463,7 @@
     "o3": 0.08,
     "joint": 2.16,
     "router": 0.58,
-    "time": 3.08
+    "time": 1.67
    },
    "cut_if_measure": 49.47,
    "cut_if_no_swap": 29.52,
@@ -4482,7 +4483,7 @@
     "o3": 0.14,
     "joint": 1.85,
     "router": 0.96,
-    "time": 3.69
+    "time": 1.33
    },
    "cut_if_measure": 18.8,
    "cut_if_no_swap": 0.0,
@@ -4502,7 +4503,7 @@
     "o3": 0.28,
     "joint": 2.58,
     "router": 1.51,
-    "time": 4.74
+    "time": 2.69
    },
    "cut_if_measure": 18.8,
    "cut_if_no_swap": 0.0,
@@ -4522,7 +4523,7 @@
     "o3": 0.34,
     "joint": 3.61,
     "router": 1.77,
-    "time": 6.15
+    "time": 3.26
    },
    "cut_if_measure": 19.49,
    "cut_if_no_swap": 0.85,
@@ -4542,7 +4543,7 @@
     "o3": 0.72,
     "joint": 6.36,
     "router": 4.74,
-    "time": 12.73
+    "time": 5.11
    },
    "cut_if_measure": 19.49,
    "cut_if_no_swap": 0.85,
@@ -4562,7 +4563,7 @@
     "o3": 0.55,
     "joint": 6.86,
     "router": 12.31,
-    "time": 25.16
+    "time": 14.0
    },
    "cut_if_measure": 21.05,
    "cut_if_no_swap": 2.77,
@@ -4582,7 +4583,7 @@
     "o3": 0.67,
     "joint": 211.9,
     "router": 129.35,
-    "time": 854.65
+    "time": 162.33
    },
    "cut_if_measure": 97.59,
    "cut_if_no_swap": 90.49,
@@ -4602,7 +4603,7 @@
     "o3": 0.14,
     "joint": 12.42,
     "router": 6.55,
-    "time": 45.86
+    "time": 11.31
    },
    "cut_if_measure": 85.34,
    "cut_if_no_swap": 70.52,
@@ -4622,7 +4623,7 @@
     "o3": 0.13,
     "joint": 28.42,
     "router": 10.84,
-    "time": 58.55
+    "time": 18.06
    },
    "cut_if_measure": 89.61,
    "cut_if_no_swap": 78.4,
@@ -4642,7 +4643,7 @@
     "o3": 0.35,
     "joint": 52.23,
     "router": 18.61,
-    "time": 99.06
+    "time": 31.65
    },
    "cut_if_measure": 92.76,
    "cut_if_no_swap": 83.44,
@@ -4662,7 +4663,7 @@
     "o3": 0.21,
     "joint": 78.18,
     "router": 33.74,
-    "time": 169.64
+    "time": 51.17
    },
    "cut_if_measure": 95.5,
    "cut_if_no_swap": 86.18,
@@ -4682,7 +4683,7 @@
     "o3": 0.26,
     "joint": 22.33,
     "router": 2.76,
-    "time": 33.61
+    "time": 6.78
    },
    "cut_if_measure": 92.57,
    "cut_if_no_swap": 46.53,
@@ -4702,7 +4703,7 @@
     "o3": 0.06,
     "joint": 4.37,
     "router": 1.04,
-    "time": 4.89
+    "time": 2.25
    },
    "cut_if_measure": 69.44,
    "cut_if_no_swap": 51.58,
@@ -4722,7 +4723,7 @@
     "o3": 0.08,
     "joint": 4.22,
     "router": 1.09,
-    "time": 4.15
+    "time": 3.32
    },
    "cut_if_measure": 58.9,
    "cut_if_no_swap": 48.59,
@@ -4742,7 +4743,7 @@
     "o3": 0.07,
     "joint": 8.14,
     "router": 1.51,
-    "time": 7.67
+    "time": 5.19
    },
    "cut_if_measure": 89.59,
    "cut_if_no_swap": 68.8,
@@ -4762,7 +4763,7 @@
     "o3": 0.2,
     "joint": 22.06,
     "router": 3.19,
-    "time": 8.38
+    "time": 4.46
    },
    "cut_if_measure": 91.35,
    "cut_if_no_swap": 63.26,
@@ -4782,7 +4783,7 @@
     "o3": 0.95,
     "joint": 94.4,
     "router": 7.43,
-    "time": 27.52
+    "time": 10.39
    },
    "cut_if_measure": 94.08,
    "cut_if_no_swap": 61.41,
@@ -4802,7 +4803,7 @@
     "o3": 0.12,
     "joint": 12.67,
     "router": 3.38,
-    "time": 20.13
+    "time": 8.1
    },
    "cut_if_measure": 89.43,
    "cut_if_no_swap": 57.36,
@@ -4822,7 +4823,7 @@
     "o3": 0.2,
     "joint": 26.34,
     "router": 12.93,
-    "time": 64.66
+    "time": 31.51
    },
    "cut_if_measure": 92.5,
    "cut_if_no_swap": 71.33,
@@ -4842,7 +4843,7 @@
     "o3": 0.53,
     "joint": 48.17,
     "router": 37.63,
-    "time": 233.26
+    "time": 74.66
    },
    "cut_if_measure": 95.18,
    "cut_if_no_swap": 70.25,
@@ -4862,7 +4863,7 @@
     "o3": 0.21,
     "joint": 26.44,
     "router": 1.59,
-    "time": 25.09
+    "time": 5.32
    },
    "cut_if_measure": 94.65,
    "cut_if_no_swap": 38.44,
@@ -4882,7 +4883,7 @@
     "o3": 0.06,
     "joint": 3.99,
     "router": 0.94,
-    "time": 6.54
+    "time": 2.73
    },
    "cut_if_measure": 78.66,
    "cut_if_no_swap": 21.83,
@@ -4902,7 +4903,7 @@
     "o3": 0.34,
     "joint": 134.42,
     "router": 4.88,
-    "time": 176.95
+    "time": 20.92
    },
    "cut_if_measure": 99.28,
    "cut_if_no_swap": 66.68,
@@ -4922,7 +4923,7 @@
     "o3": 2.88,
     "joint": 181.42,
     "router": 82.06,
-    "time": 503.25
+    "time": 127.36
    },
    "cut_if_measure": 97.5,
    "cut_if_no_swap": 90.0,
@@ -4942,7 +4943,7 @@
     "o3": 0.16,
     "joint": 13.88,
     "router": 6.84,
-    "time": 47.3
+    "time": 13.48
    },
    "cut_if_measure": 85.34,
    "cut_if_no_swap": 70.96,
@@ -4962,7 +4963,7 @@
     "o3": 0.24,
     "joint": 43.98,
     "router": 13.79,
-    "time": 102.2
+    "time": 25.27
    },
    "cut_if_measure": 92.77,
    "cut_if_no_swap": 82.53,
@@ -4982,7 +4983,7 @@
     "o3": 0.44,
     "joint": 101.51,
     "router": 48.38,
-    "time": 316.27
+    "time": 75.64
    },
    "cut_if_measure": 95.95,
    "cut_if_no_swap": 87.52,
@@ -5002,7 +5003,7 @@
     "o3": 0.71,
     "joint": 53.8,
     "router": 4.47,
-    "time": 49.85
+    "time": 10.6
    },
    "cut_if_measure": 87.32,
    "cut_if_no_swap": 0.36,
@@ -5022,7 +5023,7 @@
     "o3": 0.14,
     "joint": 3.7,
     "router": 0.93,
-    "time": 6.25
+    "time": 2.45
    },
    "cut_if_measure": 61.43,
    "cut_if_no_swap": 0.0,
@@ -5042,7 +5043,7 @@
     "o3": 0.38,
     "joint": 13.82,
     "router": 1.54,
-    "time": 9.36
+    "time": 4.84
    },
    "cut_if_measure": 67.89,
    "cut_if_no_swap": 0.0,
@@ -5062,7 +5063,7 @@
     "o3": 0.46,
     "joint": 16.48,
     "router": 3.08,
-    "time": 19.74
+    "time": 6.11
    },
    "cut_if_measure": 81.66,
    "cut_if_no_swap": 0.42,

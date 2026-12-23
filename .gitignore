@@ -33,3 +33,5 @@ experiments/final_100/regenerated/
 *.lot
 # Keep experiment logs
 !experiments/census/results/*.log
+superopt/native/*.so
+superopt/native/*.dll

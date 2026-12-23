@@ -63,6 +63,8 @@ def attach_condition_bits(circ):
 
 class AttachConditionBits(TransformationPass):
     def run(self, dag):
+        if not dag.op_nodes(IfElseOp):
+            return dag                                   # nothing to attach
         return circuit_to_dag(attach_condition_bits(dag_to_circuit(dag)))
 
 
@@ -71,6 +73,8 @@ class ResetAfterMeasureSimplificationFixed(TransformationPass):
 
     def run(self, dag):
         dag = ResetAfterMeasureSimplification().run(dag)
+        if not dag.op_nodes(IfElseOp):
+            return dag
         return circuit_to_dag(attach_condition_bits(dag_to_circuit(dag)))
 
 

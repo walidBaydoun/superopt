@@ -315,5 +315,5 @@ def test_replay_drops_a_set_the_circuit_orders_so_that_the_rule_fails(table):
     assert not Checker().prove(*Checker()._local(
         [("if_z", 1, 0), ("measure", 1, 1), ("copy", 0, 1), ("measure", 3, 1)], rhs2, None))
     with pytest.raises(ReplayError, match="circuit's order"):
-        rw._replay(list(items), base, rewrites, best=None)
+        rw._replay(list(items), base, rewrites, circuit=None)
     assert len(rw.records) == 1                # the first rewrite holds in either order

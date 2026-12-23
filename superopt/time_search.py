@@ -15,7 +15,7 @@ With `gates` > 0, a dynamic circuit also competes in forms with quantum gates in
 feed-forward (feedforward.py). Every form is routed with little effort, and the `gates` fastest go through
 steps 1 to 3 as further inputs.
 
-Proof: the rewrites as before; every routing that is finished is proved equal to its version, at any
+Proof: the output's rewrites as in search_mappings; every routing that is finished is proved equal to its version, at any
 width, by time_router.Routed.check. A circuit with an instruction the router does not know falls back
 to search_mappings.
 """
@@ -24,7 +24,7 @@ import time
 from qiskit.transpiler import PassManager
 
 from .feedforward import gate_versions
-from .mapping_search import SEARCH, VERSIONS, UseMapping, _pass_manager, circuit_versions, search_mappings
+from .mapping_search import SEARCH, VERSIONS, UseMapping, _pass_manager, check_proof, circuit_versions, search_mappings
 from .physical_search import PhysicalSearchPass, kingston_couplings
 from .time_router import Device, Problem, Routed, search
 
@@ -49,22 +49,24 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     pairs, pair_ps = kingston_couplings(target)
     options = dict(SEARCH, alternatives=alternatives, alt_strict=False)
     names = versions if rules else ("input",)
-    results, seconds = [], {"o3": 0.0, "versions": 0.0, "routing": 0.0, "finish": 0.0}
+    results, seconds = [], {"o3": 0.0, "versions": 0.0, "routing": 0.0, "finish": 0.0, "proof": 0.0}
+    used = []                                        # the proofs behind each result
 
     def clock(name, start):
         seconds[name] += time.perf_counter() - start
 
-    def finished(label, version, mapping=None, after=None, routed=None):
+    def finished(label, version, mapping=None, after=None, routed=None, proof=None):
         t = time.perf_counter()
         pm = _pass_manager(target, seed, mapping and UseMapping(mapping), after, mapping is None)
         out, end = measure(pm.run(version))
         clock("o3" if mapping is None else "finish", t)
         results.append((end, len(results), out, {**label, "time": end, "routed": routed}))
+        used.append([p for p in (proof, getattr(after, "proof", None)) if p])
 
     def candidates(form, source, keep):
         """Steps 1 to 3 for one input."""
-        t = time.perf_counter()
-        found = circuit_versions(source, table, alternatives, names, check, angles)
+        t, proofs = time.perf_counter(), {}
+        found = circuit_versions(source, table, alternatives, names, check, angles, proofs)
         clock("versions", t)
         t, pool = time.perf_counter(), []
         for i, (name, version) in enumerate(found):
@@ -84,10 +86,10 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
             clock("routing", t)
             label = {"form": form, "version": name, "rank": k}
             if n == 0:
-                finished({**label, "rules_after_routing": False}, version, mapping, None, ns)
+                finished({**label, "rules_after_routing": False}, version, mapping, None, ns, proofs.get(name))
             if rules:
-                after = PhysicalSearchPass(table, pairs, pair_ps, options, prepend_resets, check, angles)
-                finished({**label, "rules_after_routing": True}, version, mapping, after, ns)
+                after = PhysicalSearchPass(table, pairs, pair_ps, options, prepend_resets, False, angles)
+                finished({**label, "rules_after_routing": True}, version, mapping, after, ns, proofs.get(name))
         return bool(pool)
 
     start = time.perf_counter()
@@ -108,6 +110,11 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         for ns, _, name, form in forms[:gates]:
             if ns <= FORM_WITHIN * forms[0][0]:
                 candidates(name, form, 2)
-    end, _, best, label = min(results, key=lambda r: r[:2])
+    end, number, best, label = min(results, key=lambda r: r[:2])
+    t = time.perf_counter()
+    if check:                                        # the output's rewrites; the other candidates are dropped
+        for proof in used[number]:
+            check_proof(*proof)
+    clock("proof", t)
     return best, end, {"candidates": [r[3] for r in results], "best": label, "seconds": time.perf_counter() - start,
                        "seconds_by_step": {k: round(v, 3) for k, v in seconds.items()}}

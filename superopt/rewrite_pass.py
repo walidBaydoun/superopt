@@ -34,6 +34,7 @@ Usage
 """
 import gzip
 import json
+from functools import lru_cache
 
 from qiskit import QuantumCircuit
 from qiskit.circuit import Clbit, IfElseOp
@@ -363,7 +364,9 @@ class Rewriter:
         return out
 
 
+@lru_cache(maxsize=1 << 18)
 def _item_from_op(op):
+    """The item of an op. Equal ops share one: nothing changes the item of a matchable instruction."""
     name = op[0]
     if name == "measure":
         return _Item(op, qubits=[op[1]], writes=[op[2]])
@@ -424,6 +427,22 @@ class DynamicRulesPass(TransformationPass):
             self.rewriter = SearchRewriter(self.table, **(search_options or {}))
         else:
             raise ValueError(matcher)
+
+    def first_end(self, circuit, first=()):
+        """SearchRewriter.first_end (matcher="search") of a routed circuit with the ops `first` before it and
+        every SWAP as three cx."""
+        rewriter = self.rewriter
+        rewriter.angles = Angles() if self.angles else None
+        items, at = [_item_from_op(op) for op in first], {q: i for i, q in enumerate(circuit.qubits)}
+        for inst in circuit.data:
+            name = inst.operation.name
+            if name in ("cx", "swap") and not inst.clbits:
+                a, b = at[inst.qubits[0]], at[inst.qubits[1]]
+                there = _item_from_op(("cx", a, b))
+                items += [there] if name == "cx" else [there, _item_from_op(("cx", b, a)), there]
+            else:
+                items.append(_to_item(inst, circuit, rewriter.gates, rewriter.angles))
+        return rewriter.first_end(items)
 
     def run(self, dag):
         self.rewriter.applied = 0

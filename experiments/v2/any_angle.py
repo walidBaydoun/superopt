@@ -67,8 +67,10 @@ print("RESULT" + json.dumps({"ns": round(d * 1e9, 1), "s": round(rep["seconds"],
 
 
 def _forget():
-    from superopt import angles
+    from superopt import angles, certify, reverify
     angles._PROVED.clear()
+    certify._PROVED.clear()
+    reverify._CHECKED.clear()
     P._setup()["table"].local_options.clear()
 
 

@@ -16,11 +16,12 @@ A circuit passes when (1) holds for every window and either QCEC confirms
 equivalence or every Aer comparison passes. The report says which check
 confirmed each circuit.
 """
-import numpy as np
-from qiskit import QuantumCircuit, transpile
-from qiskit_aer import AerSimulator
-from scipy.stats import chi2_contingency
+from functools import lru_cache
 
+import numpy as np
+
+from . import zeta8
+from .space import get_space
 from .verifier import equivalent
 
 
@@ -29,8 +30,9 @@ def check_windows(log):
 
     Windows on at most 3 qubits and 2 bits use the exact channel verifier; wider ones
     (from tables built on 4 qubits) the Kraus-Gram certificate, which works at any width.
+    A window that is another one with its wires renamed is checked once per process.
     """
-    from .kraus import _wires, equivalent as kraus_equivalent
+    from .kraus import equivalent as kraus_equivalent
     from .angles import equivalent as angles_equivalent
     from .circuit import ANGLE_ARGS
     for lhs, rhs, discard in log:
@@ -38,14 +40,50 @@ def check_windows(log):
             if not angles_equivalent(lhs, rhs, discard):
                 return False
             continue
-        qs, cs = _wires([tuple(map(tuple, lhs)), tuple(map(tuple, rhs))])
-        if max(qs, default=0) < 3 and max(cs, default=0) < 2:
-            ok = equivalent(lhs, rhs, discard)
-        else:
-            ok = kraus_equivalent(lhs, rhs, discard)
+        window, n_qubits, n_bits = _own_wires(lhs, rhs, discard)
+        ok = _CHECKED.get(window)
+        if ok is None:
+            if len(_CHECKED) > 1_000_000:
+                _CHECKED.clear()
+            check = equal_on_own_wires if n_qubits <= 3 and n_bits <= 2 else (lambda a, b, d, *_: kraus_equivalent(a, b, d))
+            ok = _CHECKED[window] = check(*window, n_qubits, n_bits)
         if not ok:
             return False
     return True
+
+
+_CHECKED = {}                       # (lhs, rhs, discard) with wires numbered by first appearance -> verdict
+
+
+def _own_wires(lhs, rhs, discard):
+    """((lhs, rhs, discard) with the wires numbered 0, 1, ... as they appear, qubits, bits)."""
+    from .circuit import ALL_ARGS
+    maps = {"q": {}, "c": {}}
+    sides = [tuple([(op[0], *[maps[k].setdefault(x, len(maps[k])) for k, x in zip(ALL_ARGS[op[0]], op[1:])]) for op in side])
+             for side in (lhs, rhs)]
+    return (*sides, maps["c"].get(discard)), len(maps["q"]), len(maps["c"])
+
+
+def equal_on_own_wires(lhs, rhs, discard, n_qubits, n_bits):
+    """verifier.equivalent on the wires the two circuits use: the other wires carry the identity on both
+    sides, so the channels are equal on 3 qubits and 2 bits exactly when they are equal here."""
+    if n_qubits == 3 and n_bits > 0:
+        return equivalent(lhs, rhs, discard)             # large and sparse
+    space = get_space(max(n_qubits, 1), n_bits)
+    pairs = []
+    for circuit in (lhs, rhs):
+        m = (np.eye(space.size, dtype=complex), None)
+        for op in circuit:
+            m = zeta8.pair_matmul(_dense(space, op), m)
+        if discard is not None:
+            m = tuple(None if x is None else space.discard_matrix(discard) @ x for x in m)
+        pairs += [m, sum(space.op_scale(op) for op in circuit)]
+    return zeta8.pair_equal(*pairs)
+
+
+@lru_cache(maxsize=None)
+def _dense(space, op):
+    return tuple(None if x is None else x.toarray() for x in space.op_pair(op))
 
 
 def qcec_verdict(a, b, timeout=60):
@@ -130,6 +168,7 @@ def qcec_lowered_hard(a, b, mode="channel", deadline=60):
 
 
 def _with_random_input(circuit, rng):
+    from qiskit import QuantumCircuit
     prep = QuantumCircuit(circuit.num_qubits, circuit.num_clbits)
     for q in range(circuit.num_qubits):
         prep.u(*rng.uniform(0, 2 * np.pi, size=3), q)
@@ -140,6 +179,9 @@ def aer_pvalues(a, b, n_inputs=5, shots=20_000, seed=435):
     """p-values of a chi-square test between a's and b's output counts, per random input."""
     # enable_truncation=False: Aer 0.18.4 fails ("unordered_map::at") on some dynamic
     # circuits with idle qubits when it truncates them.
+    from qiskit import transpile              # imported here: slow to load, and check_windows needs none of it
+    from qiskit_aer import AerSimulator
+    from scipy.stats import chi2_contingency
     sim = AerSimulator(seed_simulator=seed, enable_truncation=False)
     out = []
     for k in range(n_inputs):

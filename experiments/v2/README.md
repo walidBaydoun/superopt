@@ -1718,7 +1718,53 @@ compile times may be slightly high.
 from a random product state, to within 4·10⁻¹⁴, except one of QFT-16 at 1.3·10⁻⁵. Plain O3 shows the same difference there:
 it drops rotations of about 5·10⁻⁵ rad. Larger outputs were not simulated.
 
-### 16.4 Routing by device time (`time_search.py`)
+### 16.4 Compiled search and the quick mode (`compile_time.py`)
+
+Any-angle rules on, seed 0, Linux cloud machine (4 cores, 4 circuits at once, one thread each), CPU time per
+circuit. "Before" is c3c378c. These times are not comparable with Section 16.3's, which are the laptop's.
+
+| circuits | | mean | median | total time | typical circuit | mean cut against O3 |
+|---|---|---:|---:|---:|---:|---:|
+| all 180 | before | 76.7 s | 15.9 s |  |  | 22.0% ± 3.1 |
+|  | now, default settings | 31.9 s | 6.7 s | 2.4x | 2.4x | 22.0% ± 3.1 |
+|  | now, quick mode | 5.2 s | 1.4 s | 14.7x | 8.9x | 22.8% ± 3.2 |
+| the 120 held-out | before | 83.7 s | 8.0 s |  |  | 16.9% ± 3.7 |
+|  | now, default settings | 29.2 s | 4.3 s | 2.9x | 2.4x | 16.9% ± 3.7 |
+|  | now, quick mode | 5.7 s | 1.0 s | 14.7x | 8.2x | 17.3% ± 3.9 |
+
+"Total time" is the ratio of the sums, "typical" the geometric mean of the circuits' ratios. The default settings gave the same
+device time as before on all 180 circuits. With quick mode 62 circuits are shorter than before, 78 longer (at most
+24%, `qasmbench_qft_29`) and 40 the same; on average they are 1.1% ± 1.2 shorter. CPU times on this machine
+move by some 25%: 36 circuits of "before", run again, took 24% longer in total than the first time, and an earlier full run of quick mode
+took 5.7 s on average. Plain level 3 alone takes 3.9 s on average (median 0.27 s), nearly all of it Qiskit's VF2
+layout searches on a few circuits of about 128 qubits. The iterative phase estimation circuits gain least, 2x to 3x.
+
+**Default settings: meant to give the same circuits, faster.** The search passes and the rule lookups run in C++
+(`superopt/native/`), compiled on first use with the machine's C++ compiler, or with `pip install ziglang`
+(tried on Windows with version 0.17.1). Without either, the Python search gives the same circuits. Only the output is proved now, not the candidates
+that lose. The proofs themselves are as before; the window check works on the window's own wires, and the check of moved
+instructions compares only pairs that change places. Both were compared with the versions they replace on random cases.
+
+**Quick mode (`quick=True`, off by default): other circuits.** On top of `fast=True`:
+
+* *Own mapper* (`superopt/mapper.py`): SABRE's search in C++, 100 random layouts, with the time at which a SWAP can start in the
+  score, and the best routing by scheduled time. Undoing the SWAPs of every mapping used must give back the input; this is
+  checked in Python.
+* *Estimate instead of finishing*: the six best pairs of version and mapping are compared by the modeled end after one search
+  pass, and one is finished.
+* *Fewer passes after routing*: at most six, and two without a change end the search.
+* *Limits on Qiskit's VF2 layout searches*, which take one to two minutes on some 128-qubit circuits. This also shortens the level 3
+  run that quick mode compares with, so its output can be slower than the full level 3: 19 circuits are, by at most 2.0%.
+
+The choices were made on the 60 design circuits. The mapper's weights are the exception: chosen from six settings on 24 circuits, some
+of them held-out. One seed, so single circuits can move by several percent from the mapper's random choices alone.
+
+**Checks.** The 87 quick-mode outputs small enough to simulate (at most 16 qubits) have the input's output distribution from a
+random product state, to within 2·10⁻¹³, except QFT-16 (1.3·10⁻⁵) and AE-16 (2.9·10⁻⁵). For QFT-16 plain O3 shows the same difference.
+For AE-16 the circuit is exact until Qiskit's CommutativeCancellation, which drops a tiny rotation. Two circuits, IQPE-32 and IQPE-64, were
+left out because their simulation did not finish. On the Windows laptop the library was built and 21 of its tests pass; nothing was timed there yet.
+
+### 16.5 Routing by device time (`time_search.py`)
 
 **One seed (0), Linux cloud, all arms on the same machine and inputs.**
 
@@ -1791,23 +1837,27 @@ Bernstein-Vazirani 128 (8.9x). Mean cuts of some families, with the two referenc
 | VQE SU2 (5) | 0.0% | 0.2% | 10.9% | 49.5% |
 | Ising (5) | 0.2% | 0.4% | 0.9% | 19.5% |
 
-**Compile time** per circuit, 3 to 4 circuits at once on 4 cores, not in the same hour, so only roughly comparable:
+**Compile time.** CPU time per circuit on the code with Section 16.4's compiled search, 4 circuits at once on the 4-core cloud machine; the
+rows for the joint search are Section 16.4's, from another run on the same kind of machine:
 
-| | mean | median |
-|---|---:|---:|
-| O3 | 2.1 s | 0.1 s |
-| joint | 43.6 s | 8.5 s |
-| router alone | 8.1 s | 1.8 s |
-| router and rules | 52.5 s | 9.3 s |
+| | mean | median | mean cut against O3 |
+|---|---:|---:|---:|
+| joint, default settings | 31.9 s | 6.7 s | 22.0% |
+| joint, quick mode | 5.2 s | 1.4 s | 22.8% |
+| router and rules | 15.2 s | 4.9 s | 33.0% |
 
-Of the 52.5 s, the router takes 11.2, the versions 6.2 and the search after routing 32.8. With gates in place of feed-forward the 20 circuits
-with conditionals take 154 s on average (joint 138 s). The first use after installation also compiles the router once (numba, a new dependency).
+Of the router's 15.2 s, 9.6 are the routing, 2.7 the search after routing, 0.9 the versions and 1.9 O3 itself. With gates in place of
+feed-forward the 20 circuits with conditionals take 64 s on average. The circuits were first compiled before Section 16.4 was merged; compiled
+again after it, all 180 have the same device time. The published rows hold the `time` arms' seconds from the second run, and those of
+`joint` and `router` from the first, before the speed-up. The first use after installation also compiles the router once (numba, a
+new dependency).
 
 **Checks.** 180 outputs of the three arms with the router, from 86 circuits with at most 16 qubits, were simulated from a random product
 state. They have the input's exact output distribution to within 10⁻⁹. Five exceptions, of QFT-16, entangled QFT-16 and AE-16, differ by at
 most 2.9·10⁻⁵. On QFT-16 plain O3 differs by 1.3·10⁻⁵ too, because it drops tiny rotations. On
 AE-16 the circuit is right to 3·10⁻¹⁴ after the router and the rules, and Qiskit's `CommutativeCancellation`, which runs after them, brings the
 difference in. Larger outputs, and IQPE-32, IQPE-64 and random circuit 16 (too heavy to simulate), were not simulated; their routing and rewrites are proved, Qiskit's own passes are not.
+
 
 ## 17. Limitations
 
@@ -1908,6 +1958,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/any_angle.py --part verify --workers 4`, then `--part summary` | not timed whole | `results/any_angle.json`, `any_angle_rows.jsonl.gz` |
 | `python experiments/v2/time_search.py --part run --seeds 1 --workers 3` (Linux cloud, 4 cores; needs the same inputs as `mapping_search.py`) | about 2.5 h | `checkpoints/v2/time_search.jsonl` |
 | `python experiments/v2/time_search.py --part room --workers 2`, `--part verify`, then `--part summary` | about 15 min + verify | `results/time_search.json`, `time_search_rows.jsonl.gz` |
+| `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
 an extra `objective` field; `DynamicRulesPass(path, matcher="graph")` reads them

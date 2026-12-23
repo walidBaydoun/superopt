@@ -86,6 +86,15 @@ def drop_initial_resets(circuit):
     return out
 
 
+def check_proof(name, log, certificate):
+    """Prove a rule pass's rewrites (module docstring); raises if anything fails."""
+    from .certify import Checker
+    from .reverify import check_windows
+    if not check_windows(log or []):
+        raise AssertionError(name + ": a rewrite window failed exact re-verification")
+    Checker().check(certificate)
+
+
 class PhysicalSearchPass(TransformationPass):
     """The search mode on a routed circuit (module docstring). Put it in a level-3 staged pass
     manager at post_routing (`with_physical_search`)."""
@@ -101,6 +110,7 @@ class PhysicalSearchPass(TransformationPass):
         self.check = check
         self.angles = angles                   # rules for rotations by any angle (angles.py)
         self.stats = {}
+        self.proof = None                      # what check_proof takes, after run
 
     def _reset_qubits(self, n):
         """Physical qubits that get an explicit reset first: every qubit (True), none (False), or
@@ -123,22 +133,27 @@ class PhysicalSearchPass(TransformationPass):
                 anc.add(p)
         return anc
 
+    def _pass(self):
+        opts = dict(self.search_options, keep_couplings=self.couplings, pair_ps=self.pair_ps)
+        return DynamicRulesPass(self.table, matcher="search", objective="duration", search_options=opts,
+                                angles=self.angles)
+
+    def estimate(self, circuit):
+        """The modeled end (ps) of a routed circuit after the first pass of the search, without rewriting it."""
+        used = {circuit.find_bit(q).index for inst in circuit.data for q in inst.qubits}
+        return self._pass().first_end(circuit, [("reset", q) for q in sorted(used & set(self._reset_qubits(circuit.num_qubits)))])
+
     def run(self, dag):
         circuit = dag_to_circuit(dag)
         work = _expand_swaps(circuit, self._reset_qubits(circuit.num_qubits))
-        opts = dict(self.search_options, keep_couplings=self.couplings, pair_ps=self.pair_ps)
-        rp = DynamicRulesPass(self.table, matcher="search", objective="duration", search_options=opts,
-                              angles=self.angles)
+        rp = self._pass()
         pm = PassManager([rp])
         res = pm.run(work)
         log = pm.property_set["dynamic_rules_log"] or []
         cert = pm.property_set["dynamic_rules_certificate"]
+        self.proof = ("physical search", log, cert)
         if self.check:
-            from .certify import Checker
-            from .reverify import check_windows
-            if not check_windows(log):
-                raise AssertionError("physical search: a rewrite window failed exact re-verification")
-            Checker().check(cert)
+            check_proof(*self.proof)
         pairs = {frozenset(p) for p in self.couplings}
         for inst in res.data:
             if len(inst.qubits) == 2 and frozenset(res.find_bit(q).index for q in inst.qubits) not in pairs:

@@ -74,6 +74,7 @@ from .ecc_dual import D as DURATION_PS
 from .angles import equivalent as angles_equivalent, instantiate, strip, symbolic
 from .circuit import ANGLE_ARGS
 from .graph_rewrite import GraphRewriter, _Graph, _item_from_op
+from .native import NativeSearch, library
 from .rewrite_pass import MAX_CLBITS
 
 
@@ -91,7 +92,7 @@ class ReplayError(AssertionError):
 def _wire_orders(nodes):
     """Per wire, the order of the nodes on it: a qubit's nodes, a bit's writes, and each read of
     a bit with the number of writes before it. Two orders of the same nodes give the same value
-    exactly when one is the other with neighbours that commute swapped (certify._signature)."""
+    exactly when one is the other with neighbours that commute swapped (as certify._exchanges_commute)."""
     sig, writes = {}, {}
     for n in nodes:
         for q in n.qubits:
@@ -344,7 +345,7 @@ class SearchRewriter(GraphRewriter):
     """
 
     def __init__(self, table, alpha=None, max_qubits=None, window=8, reopen=5, beam=4, local_beam=4,
-                 children=3, max_depth=8, scan=512, max_passes=20, alternatives=None, alt_strict=False,
+                 children=3, max_depth=8, scan=512, max_passes=20, idle=4, alternatives=None, alt_strict=False,
                  keep_couplings=False, pair_ps=None, check=False):
         if isinstance(alternatives, str):
             alternatives = Alternatives(alternatives)
@@ -356,14 +357,16 @@ class SearchRewriter(GraphRewriter):
         # (physical_search.py passes the device's couplers, so the output needs no routing)
         self.keep_couplings = keep_couplings
         self.pair_ps = pair_ps             # {(a, b): ps} per-pair cx durations for the schedule (physical qubits)
+        self._dry, self._end = False, None  # first_end
         self._pairs = None                 # those pairs, set per rewrite_items call
         self.window, self.reopen, self.beam, self.scan = window, reopen, beam, scan
-        self.max_passes = max_passes
+        self.max_passes, self.idle = max_passes, idle
         self.local_beam, self.children, self.max_depth = local_beam, children, max_depth
         self._next_id = 0
         self._opts = {}                    # codes of a candidate set's ops -> its moves
         self._protos = {}                  # op -> _Proto
         self._quiet = set()                # local searches that changed nothing (_local_search)
+        self._native = None                # the compiled pass (native/), when it can run these settings
 
     # ----- instructions -----
     def _proto(self, op):
@@ -382,9 +385,10 @@ class SearchRewriter(GraphRewriter):
         return self._fresh(_Proto(item, -1, (0, 0)) if item.op is None else self._proto(item.op))
 
     # ----- moves in a local part -----
-    def _replacements(self, ops):
+    def _replacements(self, ops, only=None):
         """The moves a candidate set with these ops allows wherever it stands: placed on its wires, on
-        allowed couplings only, and lowering the serial duration unless they are alternatives."""
+        allowed couplings only, and lowering the serial duration unless they are alternatives.
+        only: just the one from this position of _options."""
         local, qmap, cmap = self._localize(ops)
         local = tuple(local)
         options = self._options(local)
@@ -395,7 +399,7 @@ class SearchRewriter(GraphRewriter):
         turns = any(op[0] in ANGLE_ARGS for op in ops)
         lhs = symbolic(local) if turns else local
         wire = {"q": list(qmap), "c": list(cmap)}  # local index -> global (both maps number in order)
-        for local_rhs, dead, alt in options:
+        for local_rhs, dead, alt in options if only is None else [options[only]]:
             new_ops, rule = self._on(local_rhs, wire), None
             if turns:
                 new_ops, rule = instantiate(ops, new_ops), new_ops
@@ -698,7 +702,7 @@ class SearchRewriter(GraphRewriter):
 
     # ----- driver -----
     def rewrite_items(self, items, allow_discard=True):
-        """Search passes until four in a row change nothing (or max_passes). The passes cycle
+        """Search passes until `idle` (4) in a row change nothing (or max_passes). The passes cycle
         through two window orders (the list's own order and a schedule order) and two window
         offsets (0 and half a window), so a rewrite cut by one partition is seen in another."""
         W = max(1, self.window)
@@ -714,14 +718,26 @@ class SearchRewriter(GraphRewriter):
             _PAIR_PS.update({frozenset(p): ps for p, ps in self.pair_ps.items()})
             _PLANS.clear()
         self._opts, self._protos, self._quiet = {}, {}, set()          # they depend on the couplings and their durations
+        self._native = self._compiled() if allow_discard else None
         try:
             self._search_passes(items, allow_discard, W)
         finally:
+            if self._native is not None:
+                self._native.close()
+                self._native = None
             if self.pair_ps:
                 _PAIR_PS.clear()
                 _PAIR_PS.update(saved)
                 _PLANS.clear()
         return items
+
+    def _compiled(self):
+        """The compiled pass, or None: it covers a beam, a local beam and children of one."""
+        if (self.beam, self.local_beam, self.children) != (1, 1, 1):
+            return None
+        lib = library()
+        native = lib and NativeSearch(lib, self, MAX_CLBITS)
+        return native if native and native.handle else None
 
     def _search_passes(self, items, allow_discard, W):
         variants = [("list", 0), ("time", 0), ("list", W // 2), ("time", W // 2)]
@@ -733,7 +749,7 @@ class SearchRewriter(GraphRewriter):
                 idle = 0
             else:
                 idle += 1
-                if idle >= len(variants):
+                if idle >= self.idle:
                     break
 
     @staticmethod
@@ -776,6 +792,8 @@ class SearchRewriter(GraphRewriter):
         n = len(ordered)
         W = max(1, self.window)
         cuts = ([0, offset] if offset else [0]) + list(range(offset + W, n, W))
+        if self._native is not None:
+            return self._native_pass(items, base, list(seq), [a for a, b in zip(cuts, cuts[1:] + [n]) if b > a] + [n])
         windows = [ordered[a:b] for a, b in zip(cuts, cuts[1:] + [n]) if b > a]
         # dead_after[k][c]: the first instruction on bit c after window k is a measurement into c
         nxt, dead_after = {}, [None] * len(windows)
@@ -800,10 +818,7 @@ class SearchRewriter(GraphRewriter):
             beam = kids[:self.beam]
             self._opts.clear() if len(self._opts) > 500000 else None
         best = min(beam, key=lambda s: (s.key[0], s.key[2], s.key[3]))
-        in_end, _ = schedule(items)
-        in_serial = sum(e.p.serial for e in base)
-        in_weight = sum(e.p.weight for e in base)
-        if (best.key[0], best.key[2], best.key[3]) >= (in_end, in_serial, in_weight):
+        if not self._shorter((best.key[0], best.key[2], best.key[3]), items, base):
             return False
         rewrites = []
         h = best.hist
@@ -811,9 +826,44 @@ class SearchRewriter(GraphRewriter):
             h, local = h
             rewrites.extend(reversed(local))
         rewrites.reverse()
+        return self._apply_pass(items, base, rewrites, [e.p for e in best.prefix])
+
+    def _native_pass(self, items, base, seq, cuts):
+        """The rest of _pass in compiled code."""
+        key, found, circuit = self._native.run(base, seq, cuts, not self._dry)
+        if self._native.states:
+            self.stats["local_states"] = self.stats.get("local_states", 0) + self._native.states
+        if not self._shorter(key, items, base):
+            return False
+        entry = dict(enumerate(base))
+        rewrites = []
+        for old, mv, new in found:
+            fresh = tuple([self._fresh(p) for p in mv.protos])
+            entry.update(zip(new, fresh))
+            rewrites.append((tuple([entry[i].id for i in old]), mv.ops, fresh, mv.entry, mv.dead, mv.rule))
+        return self._apply_pass(items, base, rewrites, circuit)
+
+    def first_end(self, items):
+        """The modeled end (ps) after one pass over the items, which stay as they are: nothing is applied,
+        so nothing is proved either. For choosing between circuits (mapping_search.py)."""
+        passes, self.max_passes, self._dry = self.max_passes, 1, True
+        try:
+            self.rewrite_items(items)
+        finally:
+            self.max_passes, self._dry = passes, False
+        return self._end
+
+    def _shorter(self, key, items, base):
+        """Whether (end, serial duration, weight) is below the input's."""
+        start = schedule(items)[0]
+        self._end = min(key[0], start)
+        return not self._dry and key < (start, sum(e.p.serial for e in base), sum(e.p.weight for e in base))
+
+    def _apply_pass(self, items, base, rewrites, final):
+        """Replay a pass's rewrites on the circuit; False, and the circuit as it was, if that fails."""
         n_rec, n_log, n_app = len(self.records), len(self.log), self.applied
         try:
-            self._replay(items, base, rewrites, best)
+            self._replay(items, base, rewrites, final)
         except ReplayError:
             # the search's local view admitted a set that is not convex in the whole circuit:
             # drop this pass (its input stays) rather than emit anything unproved
@@ -840,7 +890,7 @@ class SearchRewriter(GraphRewriter):
             checker.proved[key] = bool(checker.prove(*key))
         return checker.proved[key]
 
-    def _replay(self, items, base, rewrites, best):
+    def _replay(self, items, base, rewrites, circuit):
         """Apply the chosen rewrites to the input's dependency graph, writing the record."""
         g = _Graph(items)
         node = {e.id: g.order[i] for i, e in enumerate(base)}
@@ -877,7 +927,7 @@ class SearchRewriter(GraphRewriter):
             g.check()
         out = [x.item() for x in g.order]
         final = sorted(map(repr, (it.op if it.op is not None else id(it.inst) for it in out)))
-        want = sorted(map(repr, (e.p.op if e.p.op is not None else id(e.p.item.inst) for e in best.prefix)))
+        want = sorted(map(repr, (p.op if p.op is not None else id(p.item.inst) for p in circuit)))
         if final != want:
             raise ReplayError("search: replay does not give the searched circuit")
         self.stats["rewrites"] = self.stats.get("rewrites", 0) + len(rewrites)
