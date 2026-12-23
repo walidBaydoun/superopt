@@ -382,6 +382,8 @@ def route(arrays, layout, n_bits, CZ, D, NEAR, plan):
     """One routing pass from `layout`: (time in ns, steps, final layout); time is inf if it gave up.
 
     plan: rows (first step, seed, weights): the weights and random numbers from that step on.
+    network (eager -2): the start layout is a line. Neighbours on it change places once they have no gate left
+    with each other, also if they never had one, so every pair meets once per round, as in a QFT.
     steps: an item, -1 - (1000 a + b) for a SWAP of physical a and b, or GATHER + 1000 x + y for a
     gathering `cx x y` of program qubits, which UNDO + 1000 x + y undoes later."""
     q0, ty, ns, cz, kinds, tail, waits0, first, flat, first_bit, flat_bits = arrays
@@ -416,13 +418,28 @@ def route(arrays, layout, n_bits, CZ, D, NEAR, plan):
         if waits[i] == 0:
             stack[top] = i
             top += 1
+    # swap network: slot k of the start line is the coupler line[k], line[k + 1]; pending[u, v] counts gates left on a pair
+    network, way, idle = eager <= -2, 1, 0
+    pending, left = np.zeros((n, n) if network else (0, 0), np.int64), np.zeros(n, np.int64)
+    line = layout.copy()
+    slot = np.full(P, -5, np.int64)
+    if network:
+        for v in range(n):
+            slot[line[v]] = v
+        for i in range(N):
+            if kinds[i] == TWO:
+                u, v = q[i, 0], q[i, 1]
+                pending[u, v] += 1
+                pending[v, u] += 1
+                left[u] += 1
+                left[v] += 1
     while True:
         if k_steps >= change:
             row += 1
             w_next, w_time, w_urgent, noise, size, fade, gather, eager = plan[row, 2:]
             np.random.seed(int(plan[row, 1]))
             change = plan[row + 1, 0] if row + 1 < len(plan) else np.inf
-            stale = True
+            stale, network = True, network and eager <= -2
 
         # 1. everything that needs no SWAP
         while True:
@@ -438,7 +455,7 @@ def route(arrays, layout, n_bits, CZ, D, NEAR, plan):
                     n_late += 1
                     continue
             else:
-                if gather > 0 and since < 8:
+                if gather > 0 and since < 8 and not network:
                     best, bx, bj, bs, bv, bg = -np.inf, -1, -1, 0, -1, -1
                     for x in range(nf):
                         i = front[x]
@@ -480,6 +497,39 @@ def route(arrays, layout, n_bits, CZ, D, NEAR, plan):
                         steps[k_steps] = GATHER + 1000 * q[i, 0] + q[i, 1]
                         k_steps += 1
                         stale, last_swap = True, -1
+                        continue
+                if k_steps > 20 * N:                      # mostly SWAPs without a gate: not a circuit for this
+                    network = False
+                if network:                               # SWAP two neighbours on the line that still have to pass and have no gate left
+                    best, bx = np.inf, -1
+                    for turn in range(2):
+                        passed = True
+                        for k in range(n - 1):
+                            a, b = line[k], line[k + 1]
+                            u, v = who[a], who[b]
+                            if D[a, b] != 1 or u < 0 or v < 0 or (v - u) * way < 0:
+                                continue
+                            passed = False
+                            if pending[u, v] == 0 and left[u] + left[v] > 0:
+                                start = max(ready[a], ready[b])
+                                if start < best:
+                                    best, bx = start, k
+                        if not passed or idle > n * n:
+                            break
+                        way = -way                        # all have passed: the next round goes the other way
+                    pa = -1
+                    first_gate = np.inf
+                    for x in range(nf):
+                        a, b = at[q[front[x], 0]], at[q[front[x], 1]]
+                        if D[a, b] == 1:
+                            first_gate = min(first_gate, max(ready[a], ready[b]))
+                    if bx >= 0 and best <= first_gate and idle <= n * n:
+                        a, b = line[bx], line[bx + 1]
+                        _swap(a, b, ready, ends_h, last, held, touched, at, who, CZ)
+                        steps[k_steps] = -1 - (1000 * a + b)
+                        k_steps += 1
+                        idle += 1
+                        stale = True
                         continue
                 if pa >= 0:                               # a SWAP right after the gate on this pair is cheap: take it if it helps
                     a, b = pa, pb
@@ -525,7 +575,7 @@ def route(arrays, layout, n_bits, CZ, D, NEAR, plan):
                 i = front[bx]
                 nf -= 1
                 front[bx] = front[nf]
-                since, last_swap = 0, -1
+                since, last_swap, idle = 0, -1, 0
             kind, stale = kinds[i], True
             if kind in (ONE, MEASURE, CONDITIONAL, RESET) and lock[q[i, 0]] > 0:
                 held_back[n_back] = i
@@ -541,6 +591,12 @@ def route(arrays, layout, n_bits, CZ, D, NEAR, plan):
                             ready[p] = max(ready[p], bit_ready[c] + FEED_FORWARD)
                 _gate(a, b, ty[i, 0], ty[i, 1], cz[i], ready, ends_h, last, held, CZ)
                 touched[a] = touched[b] = True
+                if network and parent[i] < 0:
+                    u, v = q[i, 0], q[i, 1]
+                    pending[u, v] -= 1
+                    pending[v, u] -= 1
+                    left[u] -= 1
+                    left[v] -= 1
                 if eager != 0:
                     pa, pb = a, b
             elif kind == COPY:
@@ -636,6 +692,7 @@ def route(arrays, layout, n_bits, CZ, D, NEAR, plan):
                 a = p
             since = 0
             continue
+        network = False                                   # the line does not fit this circuit: go on without it
         nc = 0                                            # candidates: the couplers of the front's qubits
         for x in range(nf):
             for end in range(2):
@@ -815,7 +872,8 @@ def _line(problem, device, rng, by_index=False):
 
 def _weights(rng):
     """Random weights for route: look-ahead, time, urgency, noise, look-ahead size, its fading, gathering,
-    eager SWAPs (how readily a gate is followed by a SWAP on its pair; negative: always)."""
+    eager SWAPs (how readily a gate is followed by a SWAP on its pair; -1: always;
+    -2: a swap network, route's `network`)."""
     between = lambda a, b: math.exp(rng.uniform(math.log(a), math.log(b)))                      # noqa: E731
     return np.array([between(0.1, 2), between(0.3, 6), between(0.05, 2), between(0.01, 0.3), rng.choice([5, 10, 20, 40]),
                      rng.choice([0.0, 0.5, 1.0]), 0.0 if rng.random() < 0.4 else between(0.3, 3),
@@ -847,7 +905,7 @@ def search(problem, device, seed, effort=1.0, keep=3, pool_size=8):
     for r in range(restarts):
         weights = _weights(rng)
         if r % 3 == 1 and rng.random() < 0.4:             # along a line, a SWAP after every gate: how a QFT is best routed
-            layout, weights[-1] = _line(problem, device, rng, True), -1
+            layout, weights[-1] = _line(problem, device, rng, True), -1 - (rng.random() < 0.5)
         else:
             layout = (_grown, _line, _patch)[r % 3](problem, device, rng)
         for k in range(3):

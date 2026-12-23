@@ -1775,7 +1775,7 @@ gates in the order they were written. The new router works on the device's clock
 1. *Commuting gates have no order.* Consecutive gates that are diagonal on a qubit, or functions of X there, run in whatever
    order is fastest, and `cx a b; phases on b; cx a b` moves as one gate.
 2. *A SWAP after a gate on the same pair is cheap*: one CZ more, or none after a block of three. The router prices this, and
-   on a line start it also tries a SWAP after every gate, which is how a QFT is best routed.
+   from a line start it also tries a SWAP after every gate, and a swap network, which is how a QFT is best routed.
 3. *Gathering.* `cx x t; cx y t = cx x y; cx y t; cx x y` lets a parity travel through a neighbour, so many CX with a common
    target (or control) become a tree on the lattice.
 
@@ -1795,19 +1795,23 @@ suite, where a gathered qubit was changed too early. The router was fixed and `t
 
 | circuits | n | joint | router alone | router and rules | gain in points |
 |---|---:|---:|---:|---:|---:|
-| all | 180 | 21.9% ± 3.1 | 26.2% ± 3.7 | **33.0% ± 3.8** | 11.1 ± 1.9 |
-| without conditionals | 160 | 20.0% ± 3.0 | 26.8% ± 3.8 | **32.1% ± 3.9** | 12.1 ± 2.0 |
-| with conditionals | 20 | 36.5% ± 13.7 | 21.1% ± 14.6 | **40.0% ± 15.0** | 3.5 ± 4.4 |
-| … with gates in place of feed-forward (Section 16.1) | 20 | 55.4% ± 8.6 | | **62.0% ± 8.6** | 6.6 |
-| not used for the joint search's design | 120 | 16.8% ± 3.7 | 18.0% ± 4.1 | **25.4% ± 4.5** | 8.6 ± 2.2 |
+| all | 180 | 21.9% ± 3.1 | 26.6% ± 3.7 | **33.8% ± 3.8** | 11.9 ± 1.8 |
+| without conditionals | 160 | 20.0% ± 3.0 | 27.4% ± 3.9 | **32.8% ± 3.9** | 12.7 ± 1.9 |
+| with conditionals | 20 | 36.5% ± 13.7 | 20.6% ± 14.2 | **41.7% ± 15.7** | 5.2 ± 4.2 |
+| … with gates in place of feed-forward (Section 16.1) | 20 | 55.4% ± 8.6 | | **62.8% ± 9.4** | 7.4 |
+| not used for the joint search's design | 120 | 16.8% ± 3.7 | 18.6% ± 4.2 | **26.5% ± 4.6** | 9.7 ± 2.1 |
 | used for the design | 60 | 32.0% ± 4.7 | 42.6% ± 5.5 | **48.2% ± 5.3** | 16.2 ± 3.2 |
 
-* Against joint, 125 circuits are shorter, 11 longer and 44 the same. None is longer than O3 (by construction).
-* **Where it is longer than joint:** the QFT family at 32 qubits and more (entangled QFT-32 24.2%, dynamic QFT-64 20.2%, dynamic QFT-32
-  16.1%, exact QPE-32 15.3%, QFT-32 6.1%), dynamic GHZ-128 (11.9%), W-128 (2.6%), and 4 more by at most 2.8%. Taking the
-  faster of the two searches per circuit would give 33.3%.
+* Against joint, 129 circuits are shorter, 7 longer and 44 the same. None is longer than O3 (by construction).
+* **Where it is longer than joint:** dynamic GHZ-128 (20.3%), exact QPE-32 (15.3%), W-128 (2.6%), and 4 more by at most 0.9%. Taking the
+  faster of the two searches per circuit would give 33.9%.
+* **The swap network** (point 2) is why large QFTs are now fast. In a QFT on a line, every pair of qubits meets once if neighbours swap after
+  each gate. Level 3 deletes the smallest rotations, so some pairs have no gate, and a router that only swaps after gates loses the pattern there.
+  With the network, neighbours that have no gate left with each other swap anyway. Against the router without it (one seed each, the first
+  version of this section): dynamic QFT-64 is 48.9% shorter, entangled QFT-32 36.0%, dynamic QFT-32 35.5%, QFT-32 26.1%; the mean over the 180 went from 33.0%
+  to 33.8%. Single circuits moved both ways by up to 17% from the changed random choices.
 * The router's settings were chosen on design circuits and on QFT circuits made for that purpose. Results of the 120 others were seen while
-  bugs were fixed, and the QFT pattern was added because the large QFT circuits among them did badly in an earlier run. So the 120 are not a blind test.
+  bugs were fixed, and the QFT pattern was added, and later the swap network, because the large QFT circuits among them did badly in earlier runs. So the 120 are not a blind test.
 
 **How much is left, and is 10x possible?** Not on average. An output that measures cannot take less than one measurement, 2.28 µs.
 O3's circuit is at least 10 times that long for only 57 of the 180, and 5 times for 89. If every gate took no time at all, the mean cut
@@ -1816,25 +1820,29 @@ would be 72.5%. If every pair of qubits had a coupler, so that no SWAP was neede
 
 | | ≥1.5x | ≥2x | ≥3x | ≥5x | ≥10x |
 |---|---:|---:|---:|---:|---:|
-| circuits (of 180) | 83 | 48 | 21 | 6 | 1 |
+| circuits (of 180) | 85 | 48 | 24 | 6 | 1 |
 
 The largest are the 32-qubit two-local VQE (11.3x, which joint reaches too), Bernstein-Vazirani 140 (9.7x), counterfeit coin 151 (9.4x) and
 Bernstein-Vazirani 128 (8.9x). Mean cuts of some families, with the two references above:
 
 | family | joint | router and rules | no SWAPs needed | gates take no time |
 |---|---:|---:|---:|---:|
-| swap test (4) | 29.2% | 68.9% | 82.8% | 92.9% |
-| KNN (5) | 28.7% | 67.0% | 81.8% | 92.2% |
+| swap test (4) | 29.2% | 69.2% | 82.8% | 92.9% |
+| KNN (5) | 28.7% | 67.7% | 81.8% | 92.2% |
+| dynamic QFT (5) | 69.9% | 75.6% | 80.4% | 92.1% |
 | counterfeit coin (4) | 45.3% | 64.9% | 66.1% | 86.9% |
 | Bernstein-Vazirani (QASMBench) (5) | 48.5% | 63.1% | 67.4% | 75.0% |
-| modular adder (6) | 27.9% | 48.2% | 55.7% | 85.3% |
+| modular adder (6) | 27.9% | 47.9% | 55.7% | 85.3% |
 | Deutsch-Jozsa (6) | 23.6% | 46.5% | 49.2% | 59.4% |
-| QAOA (4) | 20.0% | 43.0% | 53.0% | 74.0% |
+| inexact QPE (4) | 27.7% | 42.5% | 50.9% | 77.3% |
+| QAOA (4) | 20.0% | 41.8% | 53.0% | 74.0% |
+| QFT (4) | 34.0% | 40.9% | 49.5% | 76.9% |
+| entangled QFT (4) | 35.8% | 40.7% | 49.4% | 78.9% |
 | CDKM adder (6) | 23.0% | 37.6% | 41.9% | 84.3% |
-| QFT (4) | 34.0% | 38.1% | 49.5% | 76.9% |
-| GHZ (6) | 3.4% | 15.8% | 33.8% | 49.4% |
+| exact QPE (4) | 24.4% | 23.9% | 46.8% | 74.0% |
+| GHZ (6) | 3.4% | 15.5% | 33.8% | 49.4% |
 | W state (MQT) (6) | 2.1% | 1.7% | 2.6% | 56.1% |
-| VQE SU2 (5) | 0.0% | 0.2% | 10.9% | 49.5% |
+| VQE SU2 (5) | 0.0% | 0.0% | 10.9% | 49.5% |
 | Ising (5) | 0.2% | 0.4% | 0.9% | 19.5% |
 
 **Compile time.** CPU time per circuit on the code with Section 16.4's compiled search, 4 circuits at once on the 4-core cloud machine; the
@@ -1844,19 +1852,18 @@ rows for the joint search are Section 16.4's, from another run on the same kind 
 |---|---:|---:|---:|
 | joint, default settings | 31.9 s | 6.7 s | 22.0% |
 | joint, quick mode | 5.2 s | 1.4 s | 22.8% |
-| router and rules | 15.2 s | 4.9 s | 33.0% |
+| router and rules | 12.4 s | 3.8 s | 33.8% |
 
-Of the router's 15.2 s, 9.6 are the routing, 2.7 the search after routing, 0.9 the versions and 1.9 O3 itself. With gates in place of
-feed-forward the 20 circuits with conditionals take 64 s on average. The circuits were first compiled before Section 16.4 was merged; compiled
-again after it, all 180 have the same device time. The published rows hold the `time` arms' seconds from the second run, and those of
-`joint` and `router` from the first, before the speed-up. The first use after installation also compiles the router once (numba, a
+Of the router's 12.4 s, 7.8 are the routing, 2.1 the search after routing, 0.8 the versions and 1.8 O3 itself. With gates in place of
+feed-forward the 20 circuits with conditionals take 52 s on average. In the published rows the `joint` seconds are from before the
+speed-up of Section 16.4. The first use after installation also compiles the router once (numba, a
 new dependency).
 
-**Checks.** 180 outputs of the three arms with the router, from 86 circuits with at most 16 qubits, were simulated from a random product
-state. They have the input's exact output distribution to within 10⁻⁹. Five exceptions, of QFT-16, entangled QFT-16 and AE-16, differ by at
+**Checks.** 176 outputs of the three arms with the router, from 84 circuits with at most 16 qubits, were simulated from a random product
+state. They have the input's exact output distribution to within 10⁻⁹. Three exceptions, one each of QFT-16, entangled QFT-16 and AE-16, differ by at
 most 2.9·10⁻⁵. On QFT-16 plain O3 differs by 1.3·10⁻⁵ too, because it drops tiny rotations. On
 AE-16 the circuit is right to 3·10⁻¹⁴ after the router and the rules, and Qiskit's `CommutativeCancellation`, which runs after them, brings the
-difference in. Larger outputs, and IQPE-32, IQPE-64 and random circuit 16 (too heavy to simulate), were not simulated; their routing and rewrites are proved, Qiskit's own passes are not.
+difference in. Larger outputs, and IQPE-32, IQPE-64, QAOA-16 and random circuit 16 (too heavy to simulate), were not simulated; their routing and rewrites are proved, Qiskit's own passes are not.
 
 
 ## 17. Limitations
