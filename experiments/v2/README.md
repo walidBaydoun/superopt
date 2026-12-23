@@ -1632,6 +1632,41 @@ have the input's output distribution from random start states, 6 seeds each, to 
 larger outputs with gates (dynamic QFT-16 and up, GHZ-64, IQPE-64) are too large to simulate and were **not** checked
 independently. No run is longer than the joint search or O3 with the same seed.
 
+### 16.2 Rule lengths and a slower feed-forward (`rule_length.py`)
+
+**Rule length.** The joint search of Section 14 (no gates in place of feed-forward) with smaller tables, on the 180
+suite circuits. Mean cut against O3 with the same seed; brackets are 95% intervals from resampling whole
+families. 3 seeds on 153 circuits and 1 seed on the 27 slowest, on a Linux cloud machine, so the full search
+gives 18.3% here and not the 18.1% of Section 14.
+
+| rules | all 180 | the 120 not used for the design | the 22 dynamic |
+|---|---:|---:|---:|
+| no rules, mapping by time only | 7.0% [5.1, 9.0] | 4.5% | 2.5% |
+| up to 2 operations | 11.6% [8.7, 14.5] | 7.6% | 13.3% |
+| up to 3 | 16.1% [11.8, 21.0] | 10.7% | 17.7% |
+| up to 4 | 17.3% [12.8, 22.2] | 11.7% | 18.8% |
+| up to 5 (everything) | 18.3% [13.7, 23.2] | 12.5% | 19.0% |
+| up to 5, no alternatives | 11.7% [8.5, 15.9] | 7.9% | 5.3% |
+
+Five-operation rules add 0.95 points over four on all circuits and 0.19 on the dynamic ones. The alternative equal
+pieces add 6.5 points, more than the four- and five-operation rules together. In the rows with shorter rules
+the alternatives are cut to the same length; they have at most 4 operations.
+
+**Slower feed-forward.** The outputs for the 22 dynamic circuits, scheduled again with a longer delay and not optimized
+again. Mean cut (median).
+
+| feed-forward (µs) | joint, 22 | with gates, 22 | joint, 15 not used for the design | with gates, 15 |
+|---:|---:|---:|---:|---:|
+| 0.6 | 19.0% (4.1%) | 50.2% (53.0%) | 12.4% | 51.7% |
+| 1.0 | 18.5% (3.8%) | 51.8% (54.8%) | 12.0% | 53.8% |
+| 2.0 | 17.7% (3.1%) | 54.4% (59.7%) | 11.2% | 57.4% |
+| 3.45 | 16.7% (2.5%) | 56.5% (63.1%) | 10.3% | 60.4% |
+
+No circuit becomes longer than O3's on average over its seeds. A cost per conditional block is not modeled. qlin's
+authors measured 3.45 µs per block on ibm_kingston (95% interval 0.32 to 6.58). The joint search's dynamic GHZ
+outputs have one block more than O3's, and at 4 to 32 qubits their gain (0.03 to 1.90 µs) is smaller than
+that.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -1726,6 +1761,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/search_mode.py --part random --per-size 100 --workers 12` | 40 min | `results/search_mode_random.json`, `.csv.gz` |
 | `python experiments/v2/figures.py` | seconds | `figures/*.png` |
 | `python experiments/v2/gates_for_feedforward.py --part run --seeds 6 --workers 4`, then `--part verify`, `--part summary` | 80 min (4-core cloud machine) | `results/gates_for_feedforward*.json`, `gates_for_feedforward_rows.jsonl.gz` |
+| `python experiments/v2/rule_length.py --part run --seeds 3 --workers 4` (Linux cloud, 4 cores), then `--part summary` | several hours | `results/rule_length.json`, `rule_length_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
 an extra `objective` field; `DynamicRulesPass(path, matcher="graph")` reads them
