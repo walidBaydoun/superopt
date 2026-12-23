@@ -39,9 +39,15 @@ By locality, 1-3 make every step an exact identity of the whole circuit, so the 
 is equivalent to the input. Bodies of opaque if_else blocks that the pass rewrote carry
 their own nested record and are checked recursively.
 """
+import itertools
+from functools import lru_cache
+
 from .kraus import equivalent as kraus_equivalent, relabel
 from .angles import equivalent as angles_equivalent, instantiate, symbolic
 from .circuit import ALL_ARGS, ANGLE_ARGS
+
+
+_PROVED = {}                        # kraus.equivalent's verdicts, shared by the Checkers of a process
 
 
 def op_wires(instr, opaque):
@@ -50,6 +56,11 @@ def op_wires(instr, opaque):
         o = opaque[instr[1]]
         bits = frozenset(o["clbits"])
         return frozenset(o["qubits"]), bits, bits
+    return _wires_of(instr)
+
+
+@lru_cache(maxsize=1 << 18)
+def _wires_of(instr):
     name = instr[0]
     if name == "measure":
         return frozenset((instr[1],)), frozenset(), frozenset((instr[2],))
@@ -62,19 +73,21 @@ def op_wires(instr, opaque):
     return frozenset(instr[1:]), frozenset(), frozenset()
 
 
-def _signature(seq, wires):
-    """Per wire: qubit -> order of instructions; bit -> writes in order, and each read's epoch."""
-    sig = {}
-    epoch = {}
-    for x, (qs, rd, wr) in zip(seq, wires):
-        for q in qs:
-            sig.setdefault(("q", q), []).append(x)
-        for c in wr:
-            sig.setdefault(("w", c), []).append(x)
-            epoch[c] = epoch.get(c, 0) + 1
-        for c in rd - wr:
-            sig.setdefault(("r", c), set()).add((x, epoch.get(c, 0)))
-    return sig
+def _exchanges_commute(span, group, opaque):
+    """Whether a span of instructions may be put in the order: group 0, then 1, then 2 (each in its own
+    order). Exactly the pairs with a later group first change places, and each must commute: no common
+    qubit, and no common bit that one of the two writes."""
+    qubits, bits, written = [set(), set()], [set(), set()], [set(), set()]     # touched so far by groups 1 (or 2), and by 2
+    for x, g in zip(span, group):
+        q, r, w = op_wires(x, opaque)
+        if g < 2:                                                  # moves before every group above its own so far
+            if not (qubits[g].isdisjoint(q) and bits[g].isdisjoint(w) and written[g].isdisjoint(r)):
+                return False
+        for k in range(g):
+            qubits[k] |= q
+            bits[k] |= r | w
+            written[k] |= w
+    return True
 
 
 def _op(x):
@@ -89,7 +102,9 @@ class CertificateError(AssertionError):
 class Checker:
     def __init__(self, prove=kraus_equivalent):
         self.prove = prove
-        self.proved = {}                 # local (window, rhs, discard) -> verdict
+        if len(_PROVED) > 1_000_000:
+            _PROVED.clear()
+        self.proved = _PROVED if prove is kraus_equivalent else {}      # local (window, rhs, discard) -> verdict
         self.steps = 0
 
     def _local(self, window, rhs, discard):
@@ -109,12 +124,13 @@ class Checker:
                     self.check(block)
         L = [_op(x) for x in cert["initial"]]
         for n, rec in enumerate(cert["records"]):
-            L = self._step(L, rec, opaque, n)
+            self._step(L, rec, opaque, n)
         if L != [_op(x) for x in cert["final"]]:
             raise CertificateError("replaying the record does not give the output")
         return True
 
     def _step(self, L, rec, opaque, n):
+        """Check a record on the list L and apply it."""
         S, D = sorted(rec["S"]), sorted(rec["D"])
         rhs = [_op(op) for op in rec["rhs"]]
         c = rec["discard"]
@@ -129,10 +145,8 @@ class Checker:
         Sset, Dset = set(S), set(D)
         A = [i for i in range(lo, hi) if i not in Sset and i not in Dset]
         # 1. the reordering of the span exchanges only commuting instructions
-        before = list(range(lo, hi + 1))
-        after = A + S + D
-        w = {i: op_wires(L[i], opaque) for i in before}
-        if _signature(before, [w[i] for i in before]) != _signature(after, [w[i] for i in after]):
+        if (A or D) and not _exchanges_commute([L[i] for i in range(lo, hi + 1)],
+                                               [1 if i in Sset else 2 if i in Dset else 0 for i in range(lo, hi + 1)], opaque):
             raise CertificateError(f"record {n}: reordering exchanges dependent instructions")
         # 2. rhs acts only on the window's wires
         wq, wc = set(), set()
@@ -145,12 +159,11 @@ class Checker:
             if not q <= wq or not (r | wr) <= wc:
                 raise CertificateError(f"record {n}: right side uses a wire outside the window")
         # 3. exact equivalence of window and rhs (and liveness for a discarded bit)
-        B = D + list(range(hi + 1, len(L)))
         if c is not None:
             if c not in wc:
                 raise CertificateError(f"record {n}: discarded bit not in the window")
             first = None
-            for j in B:
+            for j in itertools.chain(D, range(hi + 1, len(L))):
                 _, r, wr = op_wires(L[j], opaque)
                 if c in r or c in wr:
                     first = L[j]
@@ -173,7 +186,7 @@ class Checker:
         if not self.proved[key]:
             raise CertificateError(f"record {n}: window {window} is not equivalent to {rhs}")
         self.steps += 1
-        return L[:lo] + [L[i] for i in A] + rhs + [L[j] for j in B]
+        L[lo:hi + 1] = [L[i] for i in A] + rhs + [L[j] for j in D]
 
 
 def check_certificate(cert, checker=None):

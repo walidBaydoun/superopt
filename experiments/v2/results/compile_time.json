@@ -1,0 +1,149 @@
+{
+ "runs": 180,
+ "all": {
+  "runs": 180,
+  "before": {
+   "mean_s": 76.65,
+   "median_s": 15.91,
+   "cut_vs_o3_percent": [
+    22.03,
+    3.08
+   ]
+  },
+  "default": {
+   "mean_s": 31.9,
+   "median_s": 6.66,
+   "cut_vs_o3_percent": [
+    22.03,
+    3.08
+   ],
+   "times_faster_total": 2.4,
+   "times_faster_typical": 2.4,
+   "circuit_time_vs_before_percent": [
+    0.0,
+    0.0
+   ],
+   "shorter": 0,
+   "longer": 0,
+   "longest_percent": 0.0,
+   "same_time": 180
+  },
+  "quick": {
+   "mean_s": 5.21,
+   "median_s": 1.44,
+   "cut_vs_o3_percent": [
+    22.78,
+    3.25
+   ],
+   "times_faster_total": 14.72,
+   "times_faster_typical": 8.93,
+   "circuit_time_vs_before_percent": [
+    -1.13,
+    1.22
+   ],
+   "shorter": 62,
+   "longer": 78,
+   "longest_percent": 24.0,
+   "same_time": 40
+  }
+ },
+ "held_out": {
+  "runs": 120,
+  "before": {
+   "mean_s": 83.7,
+   "median_s": 8.0,
+   "cut_vs_o3_percent": [
+    16.85,
+    3.7
+   ]
+  },
+  "default": {
+   "mean_s": 29.23,
+   "median_s": 4.3,
+   "cut_vs_o3_percent": [
+    16.85,
+    3.7
+   ],
+   "times_faster_total": 2.86,
+   "times_faster_typical": 2.39,
+   "circuit_time_vs_before_percent": [
+    0.0,
+    0.0
+   ],
+   "shorter": 0,
+   "longer": 0,
+   "longest_percent": 0.0,
+   "same_time": 120
+  },
+  "quick": {
+   "mean_s": 5.69,
+   "median_s": 0.97,
+   "cut_vs_o3_percent": [
+    17.32,
+    3.86
+   ],
+   "times_faster_total": 14.7,
+   "times_faster_typical": 8.16,
+   "circuit_time_vs_before_percent": [
+    -0.63,
+    1.27
+   ],
+   "shorter": 32,
+   "longer": 54,
+   "longest_percent": 24.0,
+   "same_time": 34
+  }
+ },
+ "develop": {
+  "runs": 60,
+  "before": {
+   "mean_s": 62.55,
+   "median_s": 31.45,
+   "cut_vs_o3_percent": [
+    32.37,
+    4.67
+   ]
+  },
+  "default": {
+   "mean_s": 37.24,
+   "median_s": 9.93,
+   "cut_vs_o3_percent": [
+    32.37,
+    4.67
+   ],
+   "times_faster_total": 1.68,
+   "times_faster_typical": 2.41,
+   "circuit_time_vs_before_percent": [
+    0.0,
+    0.0
+   ],
+   "shorter": 0,
+   "longer": 0,
+   "longest_percent": 0.0,
+   "same_time": 60
+  },
+  "quick": {
+   "mean_s": 4.24,
+   "median_s": 2.99,
+   "cut_vs_o3_percent": [
+    33.69,
+    5.01
+   ],
+   "times_faster_total": 14.77,
+   "times_faster_typical": 10.69,
+   "circuit_time_vs_before_percent": [
+    -2.13,
+    2.69
+   ],
+   "shorter": 30,
+   "longer": 24,
+   "longest_percent": 21.7,
+   "same_time": 6
+  }
+ },
+ "verify": {
+  "outputs": 87,
+  "max_distance": 2.9407029144752663e-05,
+  "over_1e-9": 2
+ }
+}

@@ -1717,6 +1717,52 @@ compile times may be slightly high.
 from a random product state, to within 4·10⁻¹⁴, except one of QFT-16 at 1.3·10⁻⁵. Plain O3 shows the same difference there:
 it drops rotations of about 5·10⁻⁵ rad. Larger outputs were not simulated.
 
+### 16.4 Compiled search and the quick mode (`compile_time.py`)
+
+Any-angle rules on, seed 0, Linux cloud machine (4 cores, 4 circuits at once, one thread each), CPU time per
+circuit. "Before" is c3c378c. These times are not comparable with Section 16.3's, which are the laptop's.
+
+| circuits | | mean | median | total time | typical circuit | mean cut against O3 |
+|---|---|---:|---:|---:|---:|---:|
+| all 180 | before | 76.7 s | 15.9 s |  |  | 22.0% ± 3.1 |
+|  | now, default settings | 31.9 s | 6.7 s | 2.4x | 2.4x | 22.0% ± 3.1 |
+|  | now, quick mode | 5.2 s | 1.4 s | 14.7x | 8.9x | 22.8% ± 3.2 |
+| the 120 held-out | before | 83.7 s | 8.0 s |  |  | 16.9% ± 3.7 |
+|  | now, default settings | 29.2 s | 4.3 s | 2.9x | 2.4x | 16.9% ± 3.7 |
+|  | now, quick mode | 5.7 s | 1.0 s | 14.7x | 8.2x | 17.3% ± 3.9 |
+
+"Total time" is the ratio of the sums, "typical" the geometric mean of the circuits' ratios. The default settings gave the same
+device time as before on all 180 circuits. With quick mode 62 circuits are shorter than before, 78 longer (at most
+24%, `qasmbench_qft_29`) and 40 the same; on average they are 1.1% ± 1.2 shorter. CPU times on this machine
+move by some 25%: 36 circuits of "before", run again, took 24% longer in total than the first time, and an earlier full run of quick mode
+took 5.7 s on average. Plain level 3 alone takes 3.9 s on average (median 0.27 s), nearly all of it Qiskit's VF2
+layout searches on a few circuits of about 128 qubits. The iterative phase estimation circuits gain least, 2x to 3x.
+
+**Default settings: meant to give the same circuits, faster.** The search passes and the rule lookups run in C++
+(`superopt/native/`), compiled on first use with the machine's C++ compiler, or with `pip install ziglang`
+(tried on Windows with version 0.17.1). Without either, the Python search gives the same circuits. Only the output is proved now, not the candidates
+that lose. The proofs themselves are as before; the window check works on the window's own wires, and the check of moved
+instructions compares only pairs that change places. Both were compared with the versions they replace on random cases.
+
+**Quick mode (`quick=True`, off by default): other circuits.** On top of `fast=True`:
+
+* *Own mapper* (`superopt/mapper.py`): SABRE's search in C++, 100 random layouts, with the time at which a SWAP can start in the
+  score, and the best routing by scheduled time. Undoing the SWAPs of every mapping used must give back the input; this is
+  checked in Python.
+* *Estimate instead of finishing*: the six best pairs of version and mapping are compared by the modeled end after one search
+  pass, and one is finished.
+* *Fewer passes after routing*: at most six, and two without a change end the search.
+* *Limits on Qiskit's VF2 layout searches*, which take one to two minutes on some 128-qubit circuits. This also shortens the level 3
+  run that quick mode compares with, so its output can be slower than the full level 3: 19 circuits are, by at most 2.0%.
+
+The choices were made on the 60 design circuits. The mapper's weights are the exception: chosen from six settings on 24 circuits, some
+of them held-out. One seed, so single circuits can move by several percent from the mapper's random choices alone.
+
+**Checks.** The 87 quick-mode outputs small enough to simulate (at most 16 qubits) have the input's output distribution from a
+random product state, to within 2·10⁻¹³, except QFT-16 (1.3·10⁻⁵) and AE-16 (2.9·10⁻⁵). For QFT-16 plain O3 shows the same difference.
+For AE-16 the circuit is exact until Qiskit's CommutativeCancellation, which drops a tiny rotation. Two circuits, IQPE-32 and IQPE-64, were
+left out because their simulation did not finish. On the Windows laptop the library was built and 21 of its tests pass; nothing was timed there yet.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -1814,6 +1860,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/rule_length.py --part run --seeds 3 --workers 4` (Linux cloud, 4 cores), then `--part summary` | several hours | `results/rule_length.json`, `rule_length_rows.jsonl.gz` |
 | `python experiments/v2/any_angle.py --part run --seeds 1 --workers 7 --before DIR` (laptop; DIR a checkout of 1eb83ee) | about 1.6 h | `checkpoints/v2/any_angle.jsonl` |
 | `python experiments/v2/any_angle.py --part verify --workers 4`, then `--part summary` | not timed whole | `results/any_angle.json`, `any_angle_rows.jsonl.gz` |
+| `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
 an extra `objective` field; `DynamicRulesPass(path, matcher="graph")` reads them

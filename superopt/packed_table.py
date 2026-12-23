@@ -29,6 +29,7 @@ class PackedTable:
         self._d = dict(zip(self.keys.tolist(), self.values.tolist()))
         self.n_qubits = n_qubits
         self.local_options = {}              # search_rewrite's lookups, per alternatives index
+        self.native_rules = None             # native.Rules
         from .rewrite_pass import _GATES, T_GATES
         self.gate_names = _GATES | T_GATES if gates == "clifford+t" else set(_GATES)
         self.max_lhs_qubits = n_qubits        # canonical forms live in Alphabet(n_qubits)

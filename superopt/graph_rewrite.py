@@ -58,7 +58,7 @@ from .angles import equivalent as angles_equivalent, instantiate, options as ang
 from .circuit import ALL_ARGS, ANGLE_ARGS
 from .ecc_dual import D as DURATION_PS, W as INT_WEIGHT
 from .enumerate import COST_KEYS, op_cost
-from .rewrite_pass import MAX_CLBITS, Rewriter, _Item
+from .rewrite_pass import MAX_CLBITS, Rewriter, _Item, _item_from_op
 
 DFS_CAP = 4096          # convexity search budget per candidate; above it the candidate is skipped
 RENUMBER_GAP = 1e-6     # smallest key gap before all keys are renumbered
@@ -87,20 +87,30 @@ def op_duration(op):
     return DURATION_PS[op[0]]
 
 
+def _wires(item):
+    return tuple(("q", q) for q in sorted(item.qubits)) + tuple(("c", c) for c in sorted(item.reads | item.writes))
+
+
+_SHARED = {}                        # op -> qubits, reads, writes and wires of its nodes
+
+
 class _Node:
-    __slots__ = ("op", "inst", "qubits", "reads", "writes", "wires", "key", "alive", "queued", "uid")
+    __slots__ = ("op", "inst", "qubits", "reads", "writes", "wires", "key", "alive", "queued", "uid", "idle")
 
     def __init__(self, item, key, uid):
         self.op, self.inst = item.op, item.inst
-        self.qubits = frozenset(item.qubits)
         if item.op is None:                       # opaque: every bit it touches is read and written
-            bits = frozenset(item.reads | item.writes)
-            self.reads = self.writes = bits
-        else:
-            self.reads, self.writes = frozenset(item.reads), frozenset(item.writes)
-        self.wires = tuple(("q", q) for q in sorted(self.qubits)) + \
-            tuple(("c", c) for c in sorted(self.reads | self.writes))
+            self.qubits, self.wires = frozenset(item.qubits), _wires(item)
+            self.reads = self.writes = frozenset(item.reads | item.writes)
+        else:                                     # a function of the op: equal ops share it
+            shared = _SHARED.get(item.op)
+            if shared is None:
+                if len(_SHARED) > 200_000:
+                    _SHARED.clear()
+                shared = _SHARED[item.op] = (frozenset(item.qubits), frozenset(item.reads), frozenset(item.writes), _wires(item))
+            self.qubits, self.reads, self.writes, self.wires = shared
         self.key, self.alive, self.queued, self.uid = key, True, False, uid
+        self.idle = False                         # no set rooted here has a shorter form (GraphRewriter._best)
 
     @property
     def clbits(self):
@@ -109,7 +119,7 @@ class _Node:
     def item(self):
         if self.op is None:
             return _Item(inst=self.inst, qubits=self.qubits, reads=self.reads, writes=self.writes)
-        return _Item(self.op, qubits=self.qubits, reads=self.reads, writes=self.writes)
+        return _item_from_op(self.op)
 
 
 class _Graph:
@@ -200,6 +210,18 @@ class _Graph:
         i = bisect_right(keys, kmax)
         return nodes[i] if i < len(nodes) else None
 
+    def kept(self, c, S):
+        """True if S (in order) writes bit c and the next other instruction on c is not a measurement into
+        it. That instruction depends on S, so it is what first_after finds if S is convex: this tells most
+        sets that cannot discard c without the search for their descendants."""
+        for s in S:
+            if c in s.writes:
+                nodes, i = self.wire["c", c][0], self._index(("c", c), s) + 1
+                while i < len(nodes) and nodes[i] in S:
+                    i += 1
+                return i == len(nodes) or nodes[i].op is None or nodes[i].op[0] != "measure"
+        return False
+
     def position(self, n):
         """Index of n in the current instruction list."""
         i = bisect_left(self.keys, n.key)
@@ -285,6 +307,7 @@ class GraphRewriter(Rewriter):
         self.max_ops = table.max_ops if hasattr(table, "max_ops") else max((len(lhs) for lhs, _ in table), default=0)
         self.check = check
         self._canon = {}
+        self._forms = {}                    # _shorter_forms' results
         self.stats = {}
         self.alternatives = alternatives   # search_rewrite.Alternatives; None: table rewrites only
         # _options' results, kept with the table: every pass of a compilation asks the same ones
@@ -396,20 +419,23 @@ class GraphRewriter(Rewriter):
         its nodes in key order. (Iterating the frozenset itself follows the nodes' hashes,
         i.e. their memory addresses, and the search mode's results depend on the order of
         its moves, so they changed from run to run.)"""
-        out, seen = [], set()
+        out, seen, near, first, most, wide = [], set(), {}, v.key, self.max_ops, self.max_qubits
         stack = [(frozenset((v,)), v.qubits, v.clbits)]
         while stack:
             S, qs, cs = stack.pop()
             if len(S) >= 2:
                 out.append(S)
-            if len(S) >= self.max_ops:
+            if len(S) >= most:
                 continue
             for u in sorted(S, key=_by_key):
-                for nb in g.neighbors(u):
-                    if nb in S or nb.op is None or nb.key <= v.key:
+                around = near.get(u)
+                if around is None:
+                    around = near[u] = [(nb, nb.qubits, nb.clbits) for nb in g.neighbors(u) if nb.op is not None and nb.key > first]
+                for nb, q, c in around:
+                    if nb in S:
                         continue
-                    nq, nc = qs | nb.qubits, cs | nb.clbits
-                    if len(nq) > self.max_qubits or len(nc) > MAX_CLBITS:
+                    nq, nc = qs | q, cs | c
+                    if len(nq) > wide or len(nc) > MAX_CLBITS:
                         continue
                     T = S | {nb}
                     if T in seen:
@@ -418,56 +444,70 @@ class GraphRewriter(Rewriter):
                     stack.append((T, nq, nc))
         return out
 
+    def _shorter_forms(self, ops):
+        """What the table offers for a set, in its order in the circuit, that lowers the objective
+        lexicographically: [(gain, new ops, the rule's right side if the set has angles, discarded bit,
+        log entry)]. Most sets have nothing, and the same ones come back again and again."""
+        hit = self._forms.get(ops)
+        if hit is not None:
+            return hit
+        local, qmap, cmap = self._localize(ops)
+        local, out = tuple(local), []
+        turns = any(op[0] in ANGLE_ARGS for op in ops)
+        wire = {"q": list(qmap), "c": list(cmap)}
+        for local_rhs, lc, _ in self._options(local):
+            new_ops, rule = self._on(local_rhs, wire), None
+            if turns:
+                new_ops, rule = instantiate(ops, new_ops), new_ops
+            gain = self._gain(ops, new_ops)
+            if gain > (0,) * len(gain):
+                out.append((gain, new_ops, rule, None if lc is None else wire["c"][lc],
+                            (symbolic(local) if turns else local, local_rhs, lc)))
+        if len(self._forms) >= LOCAL_OPTIONS_MAX:
+            self._forms.clear()
+        self._forms[ops] = out
+        return out
+
     def _best(self, g, v, allow_discard):
         """Best rewrite (largest gain) among the candidates rooted at v, or None."""
         best = None
         st = self.stats
+        v.idle = True
         for S in self._sets(g, v):
             st["candidates"] = st.get("candidates", 0) + 1
-            nodes = sorted(S, key=lambda n: n.key)
-            ops = [n.op for n in nodes]
-            local, qmap, cmap = self._localize(ops)
-            local = tuple(local)
-            options = self._options(local)
-            if not options:
+            nodes = sorted(S, key=_by_key)
+            ops = tuple([n.op for n in nodes])
+            shorter = self._shorter_forms(ops)
+            if shorter:
+                v.idle = False
+            if shorter and not all(f[3] is None for f in shorter):
+                shorter = [f for f in shorter if f[3] is None or (allow_discard and not g.kept(f[3], nodes))]
+            if not shorter:
                 continue
             kmax = nodes[-1].key
             D = g.descendants_in_span(nodes, kmax, DFS_CAP)
             if D is None:
                 st["not_convex"] = st.get("not_convex", 0) + 1
                 continue
-            turns = any(op[0] in ANGLE_ARGS for op in ops)
-            wire = {"q": list(qmap), "c": list(cmap)}
-            for local_rhs, lc, _ in options:
-                if lc is not None:
-                    dead = wire["c"][lc]
-                    if not allow_discard:
-                        continue
+            for gain, new_ops, rule, dead, entry in shorter:
+                if dead is not None:
                     first = g.first_after(dead, D, kmax)
                     if not (first is not None and dead not in first.reads and first.op is not None
                             and first.op[0] == "measure" and first.op[2] == dead):
                         continue
-                new_ops, rule = self._on(local_rhs, wire), None
-                if turns:
-                    new_ops, rule = instantiate(ops, new_ops), new_ops
-                gain = self._gain(ops, new_ops)
-                if gain <= (0,) * len(gain):          # must lower the objective lexicographically
-                    st["not_improving"] = st.get("not_improving", 0) + 1
-                    continue
                 rank = (gain, len(S), tuple(-n.key for n in nodes))
                 if best is None or rank > best[0]:
-                    if turns and not angles_equivalent(symbolic(local), local_rhs, lc):
+                    if rule is not None and not angles_equivalent(*entry):
                         st["unproved"] = st.get("unproved", 0) + 1
                         continue
-                    best = (rank, nodes, D, new_ops, (symbolic(local) if turns else local, local_rhs, lc),
-                            None if lc is None else dead, rule)
+                    best = (rank, nodes, D, new_ops, entry, dead, rule)
         return best
 
     # ----- driver -----
     def _push(self, heap, n):
         if n.alive and n.op is not None:
             heapq.heappush(heap, (n.key, n.uid, n))
-            n.queued = True
+            n.queued, n.idle = True, False
 
     def _apply(self, g, heap, found):
         _, nodes, D, new_ops, entry, dead_bit, rule = found
@@ -517,10 +557,11 @@ class GraphRewriter(Rewriter):
                 found = self._best(g, n, allow_discard)
                 if found is not None:
                     self._apply(g, heap, found)
-            # full sweep: stop only when no node anywhere has a rewrite
+            # full sweep: stop only when no node anywhere has a rewrite. An edit queues every node whose sets it
+            # can change, so a node that had no set with a shorter form (idle) still has none
             sweeps += 1
             for n in list(g.order):
-                if n.alive and n.op is not None and not n.queued:
+                if n.alive and n.op is not None and not n.queued and not n.idle:
                     found = self._best(g, n, allow_discard)
                     if found is not None:
                         self._apply(g, heap, found)
@@ -532,7 +573,3 @@ class GraphRewriter(Rewriter):
         items[:] = [n.item() for n in g.order]
         return items
 
-
-def _item_from_op(op):
-    from .rewrite_pass import _item_from_op as f
-    return f(op)
