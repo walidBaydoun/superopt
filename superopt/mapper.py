@@ -25,8 +25,8 @@ PLAIN, FREE, CX, CZ, SWAP, CONDITIONAL, RESET = range(7)             # mapper.cp
 _KIND = {"cx": CX, "cz": CZ, "swap": SWAP, "reset": RESET}
 ROUNDS, FINALS = 2, 4                # refinements of a layout; routings of the refined layout
 # weight and number of the gates after the front ones, SABRE's decay, weight of the time (per ps), 1: random
-# layouts over the whole device, 0: over a random patch of it. Tuned on the circuits of
-# experiments/v2/mapping_search.py's DEVELOP, by routed_time.
+# layouts over the whole device, 0: over a random patch of it. Chosen from six settings by routed_time on 24
+# suite circuits (experiments/v2/README.md, Section 16.4).
 OPTIONS = (0.5, 20, 0.001, 1e-6, 0)
 
 

@@ -95,7 +95,7 @@ _SHARED = {}                        # op -> qubits, reads, writes and wires of i
 
 
 class _Node:
-    __slots__ = ("op", "inst", "qubits", "reads", "writes", "wires", "key", "alive", "queued", "uid")
+    __slots__ = ("op", "inst", "qubits", "reads", "writes", "wires", "key", "alive", "queued", "uid", "idle")
 
     def __init__(self, item, key, uid):
         self.op, self.inst = item.op, item.inst
@@ -110,6 +110,7 @@ class _Node:
                 shared = _SHARED[item.op] = (frozenset(item.qubits), frozenset(item.reads), frozenset(item.writes), _wires(item))
             self.qubits, self.reads, self.writes, self.wires = shared
         self.key, self.alive, self.queued, self.uid = key, True, False, uid
+        self.idle = False                         # no set rooted here has a shorter form (GraphRewriter._best)
 
     @property
     def clbits(self):
@@ -418,20 +419,23 @@ class GraphRewriter(Rewriter):
         its nodes in key order. (Iterating the frozenset itself follows the nodes' hashes,
         i.e. their memory addresses, and the search mode's results depend on the order of
         its moves, so they changed from run to run.)"""
-        out, seen = [], set()
+        out, seen, near, first, most, wide = [], set(), {}, v.key, self.max_ops, self.max_qubits
         stack = [(frozenset((v,)), v.qubits, v.clbits)]
         while stack:
             S, qs, cs = stack.pop()
             if len(S) >= 2:
                 out.append(S)
-            if len(S) >= self.max_ops:
+            if len(S) >= most:
                 continue
             for u in sorted(S, key=_by_key):
-                for nb in g.neighbors(u):
-                    if nb in S or nb.op is None or nb.key <= v.key:
+                around = near.get(u)
+                if around is None:
+                    around = near[u] = [(nb, nb.qubits, nb.clbits) for nb in g.neighbors(u) if nb.op is not None and nb.key > first]
+                for nb, q, c in around:
+                    if nb in S:
                         continue
-                    nq, nc = qs | nb.qubits, cs | nb.clbits
-                    if len(nq) > self.max_qubits or len(nc) > MAX_CLBITS:
+                    nq, nc = qs | q, cs | c
+                    if len(nq) > wide or len(nc) > MAX_CLBITS:
                         continue
                     T = S | {nb}
                     if T in seen:
@@ -468,11 +472,14 @@ class GraphRewriter(Rewriter):
         """Best rewrite (largest gain) among the candidates rooted at v, or None."""
         best = None
         st = self.stats
+        v.idle = True
         for S in self._sets(g, v):
             st["candidates"] = st.get("candidates", 0) + 1
             nodes = sorted(S, key=_by_key)
             ops = tuple([n.op for n in nodes])
             shorter = self._shorter_forms(ops)
+            if shorter:
+                v.idle = False
             if shorter and not all(f[3] is None for f in shorter):
                 shorter = [f for f in shorter if f[3] is None or (allow_discard and not g.kept(f[3], nodes))]
             if not shorter:
@@ -500,7 +507,7 @@ class GraphRewriter(Rewriter):
     def _push(self, heap, n):
         if n.alive and n.op is not None:
             heapq.heappush(heap, (n.key, n.uid, n))
-            n.queued = True
+            n.queued, n.idle = True, False
 
     def _apply(self, g, heap, found):
         _, nodes, D, new_ops, entry, dead_bit, rule = found
@@ -550,10 +557,11 @@ class GraphRewriter(Rewriter):
                 found = self._best(g, n, allow_discard)
                 if found is not None:
                     self._apply(g, heap, found)
-            # full sweep: stop only when no node anywhere has a rewrite
+            # full sweep: stop only when no node anywhere has a rewrite. An edit queues every node whose sets it
+            # can change, so a node that had no set with a shorter form (idle) still has none
             sweeps += 1
             for n in list(g.order):
-                if n.alive and n.op is not None and not n.queued:
+                if n.alive and n.op is not None and not n.queued and not n.idle:
                     found = self._best(g, n, allow_discard)
                     if found is not None:
                         self._apply(g, heap, found)
