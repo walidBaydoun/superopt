@@ -308,8 +308,8 @@ def test_replay_drops_a_set_the_circuit_orders_so_that_the_rule_fails(table):
     #    in the circuit x comes first, and there the rule does not hold
     rhs2 = [("measure", 1, 1), ("if_z", 0, 0), ("measure", 3, 1)]
     new2 = [rw._fresh(_item_from_op(op)) for op in rhs2]
-    rewrites = [((g1.id, m1.id, m2.id), rhs1, tuple(new1), None, None),
-                ((new1[1].id, new1[2].id, x.id, m3.id), rhs2, tuple(new2), None, None)]
+    rewrites = [((g1.id, m1.id, m2.id), rhs1, tuple(new1), None, None, None),
+                ((new1[1].id, new1[2].id, x.id, m3.id), rhs2, tuple(new2), None, None, None)]
     assert Checker().prove(*Checker()._local(
         [("measure", 1, 1), ("copy", 0, 1), ("if_z", 1, 0), ("measure", 3, 1)], rhs2, None))
     assert not Checker().prove(*Checker()._local(
