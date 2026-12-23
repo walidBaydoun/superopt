@@ -172,6 +172,11 @@ produced it.
   circuits the mean cut against O3 goes from 12.6% to 51.9%, and it is ahead of qlin on all 9 circuits
   qlin's search handles. O3 on the replaced circuits alone gets most of it, and it costs CZ gates and, on
   IQPE, qubits. Section 16.1 of the experiments README.
+* **Rule lengths and a slower feed-forward (Kingston time only).** With rules of up to 2, 3, 4 and 5 operations
+  the joint search cuts 11.6%, 16.1%, 17.3% and 18.3% on the 180 suite circuits (7.0% with no rules, 11.7%
+  without alternative pieces). With a feed-forward of 3.45 µs in place of 0.6 µs its cut on the 22 dynamic circuits
+  goes from 19.0% to 16.7%, and with gates in place of feed-forward from 50.2% to 56.5%. Section 16.2 of the
+  experiments README.
 * **Dynamic against normal versions (Kingston time only).** Seven known tasks (GHZ, QFT, phase
   estimation, Bernstein-Vazirani, fan-out, parity rotation, n-controlled X) in several normal and
   dynamic constructions. The best normal version is faster in all 28 cases, with O3, with O3 at equal

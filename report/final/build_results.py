@@ -308,6 +308,20 @@ def table_gates(R):
             f"{pct(v['gates']['cut_percent'])} & {pair(v, 'if_else')} & {pair(v, 'cz')}\\\\" for k, v in ((k, per[k]) for k in order)]
 
 
+def table_length(R):
+    d = R["rule_length"]["rule_length"]
+    rows = [("None: mapping by time only", "none"), ("Up to 2 operations", "le2"), ("Up to 3", "le3"), ("Up to 4", "le4"),
+            ("Up to 5: the full search", "le5"), ("Up to 5, no alternatives", "noalt")]
+    return [f"{name} & {pct(d['all'][k]['mean'])} & {d['all'][k]['ci95_families'][0]:.1f} to {d['all'][k]['ci95_families'][1]:.1f} & "
+            f"{pct(d['held_out'][k]['mean'])} & {pct(d['dynamic'][k]['mean'])}\\\\" for name, k in rows]
+
+
+def table_delay(R):
+    d = R["rule_length"]["feed_forward"]["all"]
+    return [f"{float(us):.2f} & {pct(d['le5'][us]['mean'])} & {pct(d['le5'][us]['median'])} & "
+            f"{pct(d['gates4'][us]['mean'])} & {pct(d['gates4'][us]['median'])}\\\\" for us in d["le5"]]
+
+
 def table_families(R):
     """Mean cut per circuit family, over its widths (each width is the mean over 6 seeds)."""
     per, fam = R["mapping_search"]["per_circuit"], {}
@@ -393,12 +407,12 @@ def table_rerun(R):
 TABLES = {"census": table_census, "rerun": table_rerun, "joint": table_joint, "tools": table_tools, "losses_quspect": lambda R: table_losses(R, "quspect"),
           "losses_mirage": lambda R: table_losses(R, "mirage"), "qlin": table_qlin, "families": table_families,
           "population": table_population, "benchmarks": table_benchmarks, "suites": table_suites, "after": table_after,
-          "gates": table_gates}
+          "gates": table_gates, "length": table_length, "delay": table_delay}
 RESULTS = ("mapping_search", "compare_tools", "dynamic_pairs", "population_time", "search_mode_random", "search_mode_benchmarks",
            "five_ops_benchmarks_summary", "census_search", "physical_search", "standard_suites", "coverage_clifford",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford", "census_clifford_t", "five_ops_census",
            "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "matcher_reach", "rerun_100_summary",
-           "gates_for_feedforward", "gates_for_feedforward_verify", "verify_outputs_summary", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives")
+           "rule_length", "gates_for_feedforward", "gates_for_feedforward_verify", "verify_outputs_summary", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives")
 
 
 def fill(tex, name, rows):
@@ -555,6 +569,24 @@ def claims(R):
     yield f"shorter on {g['win']} circuits and longer on {g['loss']}, with a mean ratio of {g['ours_over_tool_geomean'][0]:.2f}"
     rest = sorted(c["mirage"]["per_circuit"].values(), key=lambda x: x["tool_cut"])[3:]
     yield f"without them it is {avg(rest, 'tool_cut'):.1f}\\%, against {avg(rest, 'ours_cut'):.1f}\\% for ours"
+    rl = R["rule_length"]["rule_length"]
+    step = lambda group, name: rl[group]["steps"][name]["mean"]
+    span = lambda name, d=1: " to ".join(f"{x:.{d}f}" for x in rl["all"]["steps"][name]["ci95_families"])
+    yield (f"Rules of four operations add {step('all', 'le4-le3'):.2f} points ({step('held_out', 'le4-le3'):.2f} on the unseen circuits), and those "
+           f"of five add {step('all', 'le5-le4'):.2f} points ({step('held_out', 'le5-le4'):.2f}), with a 95\\% interval of {span('le5-le4', 2)} on all circuits")
+    yield f"On the 22 dynamic circuits the five-operation rules add only {step('dynamic', 'le5-le4'):.1f} points"
+    yield f"without them the cut falls by {step('all', 'le5-noalt'):.1f} points, with an interval of {span('le5-noalt')}"
+    seeds = R["rule_length"]["seeds_per_circuit"]
+    yield (f"(three on {seeds['3']} circuits, one on the {seeds['1']} slowest), so the full search gives {rl['all']['le5']['mean']:.1f}\\% here "
+           f"and {m['all']['joint'][0]:.1f}\\% there")
+    ff = R["rule_length"]["feed_forward"]["all"]
+    yield f"from {ff['le5']['0.6']['mean']:.1f}\\% to {ff['le5']['3.45']['mean']:.1f}\\% at 3.45~$\\mu$s"
+    if not any(x["better_same_worse"][2] for arm in ff.values() for x in arm.values()):
+        yield "No circuit becomes longer than O3's on average over its seeds"
+    blocks, gain = R["rule_length"]["conditional_blocks_seed_0"], R["rule_length"]["dynamic_gain_us_seed_0"]
+    if all(v["le5"] == v["o3"] + 1 for k, v in blocks.items() if "ghz_dynamic" in k):
+        yield "leaves one conditional block more than O3 in the dynamic GHZ circuits"
+    yield f"At 4 to 32 qubits its gain there is {gain['mqt_ghz_dynamic_4']:.2f} to {gain['mqt_ghz_dynamic_32']:.2f}~$\\mu$s"
     gf = R["gates_for_feedforward"]
     per, forms = gf["per_circuit"], gf["mean_cut_percent"]["with_a_form"]
     arm = lambda a: cut((st.mean(v[a]["cut_percent"] for v in per.values()), t_half([v[a]["cut_percent"] for v in per.values()])))
