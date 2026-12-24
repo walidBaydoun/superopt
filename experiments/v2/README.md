@@ -2220,6 +2220,8 @@ question again on circuits of many kinds.
   gives the same final state, and the arithmetic ones turn classical inputs into classical outputs.
 * **Known limits.** qlin simulates every program, so the circuits have at most 12 qubits or are Clifford circuits. 10 of the 50 have mid-circuit measurements or
   resets but no conditional gate, and there qlin has little to work on. No circuit has a measurement inside a conditional block.
+* **What to expect.** 21 of the 50 circuits are long-range gates, teleportation and measurement patterns. In the blind test qlin was much shorter than our normal version on
+  the circuits of that kind (fan-out, CNOT ladder, long-range CNOT and an MBQC chain: ours took 1.4 to 4.3 times as long), so the claim may well fail. The six groups are reported one by one to show where each tool is ahead.
 * **Changed before anything ran.** A second claim, about ours on top of qlin's programs, was planned here for a short time and became the test of Section 16.11.
 
 | group | circuits (qubits) |
