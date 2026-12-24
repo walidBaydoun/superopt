@@ -9,8 +9,8 @@ This folder holds the data behind the results in `../../report/final/report.pdf`
   accepted-rewrite-window logs (`log_ecc_weight.json`, `log_ecc_kingston.json`).
 - `analysis/`: summary CSVs from
   `python experiments/analyze_final_100.py --out experiments/final_100/analysis --no-plots`,
-  and figures 01, 08, 10, 11, 14 and 16 from `python experiments/plot_final_100.py`.
-  They show the first version; the report no longer uses them.
+  except `duration_fidelity_tradeoff.csv` and `per_benchmark_fidelity_gain.csv`, which came from the
+  plotting script `experiments/plot_final_100.py`. That script and its figures are in the tag `v1.0`.
 
 Seven pipelines: O3, enhanced O3, matched enhanced O3, error-weighted ECC, duration-selected ECC,
 whole-program only, and duration-selected ECC plus whole-program. There are 8 teleportation,

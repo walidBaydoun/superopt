@@ -2220,6 +2220,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/complete_coverage.py --gates clifford+t` | 6 min | `results/coverage_clifford_t.json`, `rules/clifford_t/` |
 | `python experiments/v2/complete_coverage.py --gates clifford+t --n-qubits 4` | 7 min | `results/coverage_clifford_t_4q.json`, `rules/clifford_t_4q/` |
 | `python experiments/v2/independent_check.py --gates clifford` (and `clifford+t`) | 5 s each | `results/independent_check_*.json` |
+| `python experiments/v2/verify_tables.py --workers 8` (proves the 3-qubit tables of up to 4 operations again with the exact verifier) | not timed | `results/verify_tables.json` (not in the repository) |
 | `python experiments/v2/census_full.py --gates clifford+t` (and `clifford`) | 7 min | `results/census_*.json`, `.csv.gz` |
 | `python experiments/v2/audit_published.py` | 22 min | `results/audit_published.json` |
 | `python experiments/v2/matcher_reach.py` | 1 min | `results/matcher_reach.json` |
@@ -2271,7 +2272,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/gates_for_feedforward.py --part run --seeds 6 --workers 4`, then `--part verify`, `--part summary` | 80 min (4-core cloud machine) | `results/gates_for_feedforward*.json`, `gates_for_feedforward_rows.jsonl.gz` |
 | `python experiments/v2/rule_length.py --part run --seeds 3 --workers 4` (Linux cloud, 4 cores), then `--part summary` | several hours | `results/rule_length.json`, `rule_length_rows.jsonl.gz` |
 | `python experiments/v2/any_angle.py --part run --seeds 1 --workers 7 --before DIR` (laptop; DIR a checkout of 1eb83ee) | about 1.6 h | `checkpoints/v2/any_angle.jsonl` |
-| `python experiments/v2/any_angle.py --part verify --workers 4`, then `--part summary` | not timed whole | `results/any_angle.json`, `any_angle_rows.jsonl.gz` |
+| `python experiments/v2/any_angle.py --part verify --workers 4`, then `--part summary` | not timed whole | `results/any_angle.json`, `any_angle_rows.jsonl.gz` (not in the repository, see Section 16.3) |
 | `python experiments/v2/time_search.py --part run --seeds 1 --workers 3` (Linux cloud, 4 cores; needs the same inputs as `mapping_search.py`) | about 2.5 h | `checkpoints/v2/time_search.jsonl` |
 | `python experiments/v2/time_search.py --part room --workers 2`, `--part verify`, then `--part summary` | about 15 min + verify | `results/time_search.json`, `time_search_rows.jsonl.gz` |
 | `python experiments/v2/final_compare.py --part run --seeds 10 --workers 4`, `--part mirage` (laptop; needs `quspect==0.6.4`, qlin's programs, MIRAGE's routes in `results/compare_mirage_routes*.tgz`), then `final_compare_summary.py` | about 4 h | `results/final_compare.json`, `final_compare_rows.jsonl.gz` |
