@@ -282,6 +282,53 @@
    "both": 54.35
   }
  },
+ "wide_test_quspect": {
+  "circuits": 100,
+  "seeds": [
+   10
+  ],
+  "cut_against_o3": {
+   "ours": 37.25,
+   "tool": 27.32,
+   "best_of_both": 39.26
+  },
+  "cut_smaller_mean": 39.08,
+  "control": {
+   "cut_against_o3": {
+    "ours_more_tries": 38.55,
+    "tool_more_tries": 29.01
+   },
+   "ours_tries_mean": 3.99,
+   "circuits_at_most_tries": 2,
+   "best_over_ours_more_tries": [
+    0.9863,
+    0.9648,
+    1.0042
+   ],
+   "best_over_tool_more_tries": [
+    0.8137,
+    0.7436,
+    0.8794
+   ]
+  },
+  "best_over_ours": [
+   0.9641,
+   0.9434,
+   0.9816
+  ],
+  "best_over_tool": [
+   0.7933,
+   0.7243,
+   0.8587
+  ],
+  "circuits_where_the_tool_helps_ours": 41,
+  "circuits_where_ours_helps_the_tool": 86,
+  "compile_s": {
+   "ours": 12.08,
+   "tool": 21.29,
+   "both": 33.37
+  }
+ },
  "dynamic_test_qlin": {
   "circuits": 50,
   "seeds": [
