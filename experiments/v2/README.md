@@ -1961,6 +1961,175 @@ those jobs were run again.
 
 **Limits.** Modeled time on FakeKingston, one laptop. The 120 circuits are not a blind test for this version: their results were seen while the router was built (Section 16.5).
 
+### 16.7 A blind test on 97 new circuits (`blind_test.py`)
+
+The 120 circuits of Section 16.6 had been seen while the router was built. This test runs the same version, with no change to the search, on circuits
+that were never used in this project. **It beats O3 clearly (27.7% ± 3.5 shorter) and qlin on average, but not quspect: quspect's circuits are shorter
+on 48 of 72, by about 5% on average. Its lead comes from the small reversible circuits of RevLib, where it wins all 25; on the other 47 the two are close.** So
+"shorter than quspect" holds for the suite of Section 16.6 and not in general.
+
+**The circuits.** The list was fixed by a rule and committed (15871c3) before any compiler ran on it: four public sources, at most 25 circuits each in the order of a hash,
+leaving out every algorithm that is in the 180-circuit suite, and at most 156 qubits and 3,000 operations. Feynman (reversible and arithmetic, 25), RevLib (25), VeriQBench (25,
+3 of them dynamic) and qlin's own benchmarks (22, all dynamic). quspect got the 72 ordinary circuits, qlin the 25 dynamic ones. MIRAGE was not run.
+
+**The test.** As in Section 16.6, 10 seeds. 93 circuits ran on the laptop and 4 (`qec_repetition9_0`, `9_1`, `11_0`, `11_1`) on the cloud machine; all arms of a circuit ran on the same machine.
+
+**Against O3 with the same seed:**
+
+| circuits | n | our cut |
+|---|---:|---:|
+| all | 97 | 27.7% ± 3.5 |
+| Feynman | 25 | 31.6% ± 4.1 |
+| RevLib | 25 | 40.0% ± 4.7 |
+| VeriQBench | 25 | 15.0% ± 7.3 |
+| qlin's benchmarks | 22 | 23.6% ± 8.1 |
+| ordinary | 72 | 30.1% ± 3.8 |
+| dynamic | 25 | 20.8% ± 7.8 |
+| … with gates in place of feed-forward | 25 | 27.1% ± 7.3 |
+
+The mean over the 97 lies between 27.2% and 28.2% for each seed. No output is longer than O3's (by construction).
+
+**Against each tool** (cuts are against O3; a ratio below 1 means ours is shorter; wins are ours):
+
+| against | n | its cut | our cut | medians, its / ours | ours / its | win / tie / loss |
+|---|---:|---:|---:|---:|---:|---:|
+| O3, same compile time | 97 | 7.2% ± 1.6 | 27.8% ± 3.5 | 5.2% / 28.8% | 0.76 (0.73 to 0.79) | 85 / 12 / 0 |
+| quspect | 72 | 32.8% ± 4.3 | 30.1% ± 3.8 | 30.5% / 33.1% | 1.05 (1.01 to 1.10) | 20 / 4 / 48 |
+| … RevLib | 25 | 51.3% ± 4.4 | 40.0% ± 4.7 | 55.9% / 43.1% | 1.24 (1.19 to 1.29) | 0 / 0 / 25 |
+| … Feynman | 25 | 30.1% ± 3.2 | 31.6% ± 4.1 | 29.5% / 32.0% | 0.97 (0.92 to 1.03) | 11 / 0 / 14 |
+| … VeriQBench | 22 | 14.9% ± 6.0 | 17.0% ± 7.9 | 13.2% / 13.0% | 0.96 (0.89 to 1.05) | 9 / 4 / 9 |
+| quspect, same compile time | 72 | 32.1% ± 4.3 | 30.3% ± 3.8 | 31.4% / 34.2% | 1.04 (0.99 to 1.09) | 20 / 5 / 47 |
+| qlin | 25 | 10.8% ± 8.6 | 20.8% ± 7.8 | 0.0% / 17.9% | 0.90 (0.73 to 1.09) | 18 / 2 / 5 |
+| … without the 11 circuits below | 14 | 17.1% ± 14.7 | 16.9% ± 12.3 | 3.7% / 10.0% | 1.03 (0.74 to 1.42) | 8 / 2 / 4 |
+| qlin, same compile time | 25 | 16.6% ± 8.4 | 20.5% ± 7.6 | 9.5% / 17.5% | 0.96 (0.81 to 1.16) | 18 / 2 / 5 |
+| qlin, ours with gates in place of feed-forward | 25 | 10.8% ± 8.6 | 27.1% ± 7.3 | 0.0% / 19.9% | 0.82 (0.69 to 0.98) | 23 / 0 / 2 |
+
+* **quspect.** On Feynman and VeriQBench the intervals of the ratio include 1, so neither is clearly ahead; our medians are higher on all 72 together, but it wins more circuits. Its outputs use
+  fewer CZ gates: 271 on average, against 423 for ours and 452 for O3. Ours does best on GF(2^n) multipliers, the supremacy circuits and quantum volume.
+* **qlin.** The interval of the ratio includes 1, although ours wins 18 of 25: on 5 circuits, mostly fan-outs and `mbqc_chain4`, its replacement of feed-forward by gates is much better. With our
+  option that does the same, ours is ahead (23 of 25). These are qlin's own benchmark circuits.
+* **Compile time**, mean per circuit: ours 8.1 s against quspect's 27.2 s for both inputs; ours 51.4 s against qlin's 2.1 s. Machines were loaded, so single times are rough.
+
+**A check of ours was corrected during the test.** On 11 dynamic circuits (`qec_repetition7`, `9`, `11`, `qec_surface3` and `dynamarq_repetition5`, both versions of each, and `dynamarq_fanout4`) the last
+device check stopped every run: it took a conditional block with one-qubit gates on two distant qubits for a two-qubit gate. The check now looks at the gates inside the block (72ca22f); the search
+was not changed. Those 11 were then run again, all arms. Without them the cut against O3 is 27.9% ± 3.8, and against qlin the two are about even (table).
+
+**Checks.** All 1,220 of our outputs use only Kingston's gates and couplers. 520 were small enough to simulate exactly; all agree with the input to within 10⁻⁹ except
+`veriq_HFVQE_hf_10_2_5` (at most 1.7·10⁻⁶), where O3 alone also differs (2.2·10⁻⁷ for seed 0) because Qiskit drops very small rotations. The tools' outputs for seed 0 were
+checked too (`blind_test_verify.py`): all use only Kingston's gates and couplers, and 86 of the 97 circuits
+were small enough to simulate (61 of quspect's 72, all 25 of RevLib among them, and all 25 of qlin's). They are right, with the same exception (6.8·10⁻⁸). So quspect's lead is real.
+
+**Every circuit where quspect is shorter** (µs, mean over 10 seeds):
+
+| circuit | O3 | quspect | ours | ours against quspect's |
+|---|---:|---:|---:|---:|
+| revlib_miller_11 | 7.22 | 3.28 | 5.30 | +61.8% |
+| revlib_sf_274 | 83.19 | 30.12 | 46.99 | +56.0% |
+| revlib_mod8_10_177 | 47.75 | 20.58 | 28.30 | +37.5% |
+| revlib_4gt12_v0_86 | 27.10 | 11.27 | 14.96 | +32.7% |
+| revlib_ex3_229 | 43.09 | 18.61 | 24.47 | +31.5% |
+| revlib_hwb4_49 | 24.92 | 11.59 | 15.04 | +29.8% |
+| revlib_3_17_13 | 5.42 | 3.30 | 4.29 | +29.7% |
+| revlib_sym6_316 | 27.12 | 11.68 | 15.01 | +28.4% |
+| revlib_4gt11_82 | 4.87 | 3.08 | 3.86 | +25.6% |
+| veriq_QCNN_qcnn_16 | 15.19 | 9.55 | 11.96 | +25.3% |
+| revlib_4gt4_v0_72 | 27.91 | 11.63 | 14.44 | +24.2% |
+| revlib_alu_v4_36 | 12.98 | 6.70 | 8.30 | +23.8% |
+| veriq_QCNN_qcnn_4 | 5.66 | 4.12 | 5.06 | +22.9% |
+| feynman_mod5_4 | 7.49 | 4.12 | 5.05 | +22.4% |
+| revlib_rd53_311 | 27.51 | 11.73 | 14.32 | +22.0% |
+| revlib_decod24_v2_43 | 7.03 | 4.20 | 5.09 | +21.1% |
+| revlib_cnt3_5_180 | 41.49 | 19.96 | 24.15 | +21.0% |
+| revlib_dc1_220 | 200.86 | 78.55 | 94.94 | +20.9% |
+| revlib_4_49_16 | 24.05 | 11.21 | 13.50 | +20.4% |
+| feynman_barenco_tof_10 | 34.26 | 18.32 | 22.00 | +20.1% |
+| revlib_pm1_249 | 188.68 | 75.10 | 89.43 | +19.1% |
+| revlib_cm152a_212 | 130.81 | 52.95 | 62.24 | +17.6% |
+| revlib_con1_216 | 101.44 | 41.02 | 48.20 | +17.5% |
+| revlib_mini_alu_305 | 15.62 | 7.64 | 8.97 | +17.4% |
+| feynman_ham15_med | 97.46 | 54.89 | 64.15 | +16.9% |
+| revlib_majority_239 | 64.80 | 27.10 | 31.28 | +15.4% |
+| veriq_HFVQE_hf_12_1_3 | 4.99 | 4.42 | 4.99 | +13.1% |
+| veriq_HFVQE_hf_10_1_3 | 4.26 | 3.77 | 4.26 | +13.0% |
+| veriq_qubit_mapping_Tokyo_20QBT_16CYC_32GN_1_0P2_0 | 3.24 | 2.76 | 3.09 | +12.0% |
+| veriq_HFVQE_hf_8_1_3 | 4.00 | 3.58 | 4.00 | +11.9% |
+| revlib_z4_268 | 329.47 | 145.34 | 161.84 | +11.3% |
+| veriq_HFVQE_hf_10_2_5 | 4.26 | 3.88 | 4.25 | +9.4% |
+| feynman_hwb6 | 21.08 | 14.40 | 15.74 | +9.4% |
+| revlib_4mod5_v1_22 | 4.15 | 3.04 | 3.32 | +9.3% |
+| feynman_barenco_tof_5 | 12.82 | 8.80 | 9.47 | +7.6% |
+| feynman_barenco_tof_4 | 9.38 | 6.91 | 7.39 | +7.1% |
+| revlib_ham3_102 | 4.02 | 3.04 | 3.26 | +7.0% |
+| feynman_qcla_com_7 | 14.41 | 9.00 | 9.54 | +6.0% |
+| feynman_tof_5 | 8.37 | 6.11 | 6.43 | +5.3% |
+| revlib_one_two_three_v2_100 | 8.99 | 5.35 | 5.62 | +5.0% |
+| feynman_mod_mult_55 | 7.87 | 6.36 | 6.68 | +4.9% |
+| veriq_QCNN_qcnn_8 | 9.25 | 7.39 | 7.74 | +4.8% |
+| feynman_barenco_tof_3 | 5.99 | 4.73 | 4.88 | +3.2% |
+| feynman_tof_4 | 6.73 | 5.16 | 5.30 | +2.9% |
+| veriq_qubit_mapping_Rochester_53QBT_8CYC_16GN_1_0P2_0 | 2.58 | 2.51 | 2.58 | +2.7% |
+| feynman_tof_3 | 4.92 | 4.14 | 4.24 | +2.3% |
+| feynman_qcla_mod_7 | 34.13 | 22.82 | 23.10 | +1.3% |
+| feynman_tof_10 | 18.91 | 12.32 | 12.37 | +0.4% |
+
+**Every circuit where ours is shorter:**
+
+| circuit | O3 | quspect | ours | ours against quspect's |
+|---|---:|---:|---:|---:|
+| veriq_qv_quantum_volume_n10_d15_i0 | 22.33 | 23.58 | 12.88 | -45.4% |
+| feynman_gf2_5_mult | 24.08 | 17.84 | 12.91 | -27.7% |
+| veriq_supre_circuit_inst_7x7_10_0 | 11.05 | 8.93 | 6.58 | -26.3% |
+| veriq_supre_circuit_inst_10x10_10_0 | 12.33 | 9.20 | 6.86 | -25.4% |
+| veriq_supre_circuit_inst_12x12_10_0 | 16.77 | 11.71 | 8.81 | -24.8% |
+| feynman_gf2_8_mult | 55.22 | 39.86 | 30.84 | -22.6% |
+| feynman_gf2_7_mult | 42.16 | 28.52 | 22.62 | -20.7% |
+| feynman_gf2_6_mult | 33.53 | 21.31 | 17.06 | -19.9% |
+| feynman_gf2_9_mult | 58.02 | 41.74 | 34.35 | -17.7% |
+| feynman_gf2_10_mult | 69.95 | 49.66 | 41.00 | -17.4% |
+| feynman_ham15_low | 48.51 | 31.08 | 27.07 | -12.9% |
+| veriq_rand_cliff_rand_cliff_13_GD | 20.47 | 14.52 | 13.16 | -9.4% |
+| veriq_qv_quantum_volume_n13_d5_i0 | 7.58 | 6.29 | 5.71 | -9.1% |
+| feynman_qcla_adder_10 | 14.73 | 11.89 | 10.83 | -9.0% |
+| veriq_qv_quantum_volume_n7_d5_i0 | 6.52 | 5.80 | 5.32 | -8.4% |
+| veriq_rand_cliff_rand_cliff_9_GD | 9.40 | 6.81 | 6.38 | -6.3% |
+| feynman_csla_mux_3 | 11.09 | 7.99 | 7.73 | -3.2% |
+| veriq_rand_cliff_rand_cliff_10_AG | 18.94 | 10.80 | 10.46 | -3.2% |
+| feynman_csum_mux_9 | 14.31 | 10.03 | 9.98 | -0.5% |
+| feynman_mod_red_21 | 18.56 | 13.04 | 13.01 | -0.2% |
+
+**All of qlin's circuits** (µs, mean over 10 seeds):
+
+| circuit | O3 | qlin | ours | ours with gates in place of feed-forward |
+|---|---:|---:|---:|---:|
+| qlin_dynamarq_cnot_ladder4 | 5.42 | 3.00 | 5.42 | 2.80 |
+| qlin_dynamarq_fanout4 | 5.76 | 4.03 | 5.67 | 5.66 |
+| qlin_dynamarq_five_qubit_code | 20.51 | 18.41 | 9.01 | 8.54 |
+| qlin_dynamarq_long_range_cnot3 | 5.46 | 2.83 | 5.39 | 2.51 |
+| qlin_dynamarq_repetition3_0 | 6.03 | 6.03 | 5.32 | 5.32 |
+| qlin_dynamarq_repetition3_1 | 6.68 | 6.68 | 5.56 | 5.56 |
+| qlin_dynamarq_repetition5_0 | 6.88 | 6.88 | 5.55 | 5.55 |
+| qlin_dynamarq_repetition5_1 | 8.69 | 8.69 | 5.98 | 5.98 |
+| qlin_dynamarq_steane | 22.32 | 22.25 | 10.37 | 10.37 |
+| qlin_hand_decode_reset | 8.31 | 8.31 | 7.62 | 7.62 |
+| qlin_hand_mbqc_chain4 | 15.74 | 3.68 | 15.74 | 15.74 |
+| qlin_hand_repetition3 | 3.75 | 3.75 | 3.04 | 3.04 |
+| qlin_hand_teleportation | 3.14 | 2.92 | 2.58 | 2.58 |
+| qlin_jeff_teleportation | 5.46 | 2.95 | 2.58 | 2.58 |
+| qlin_qec_repetition11_0 | 36.22 | 36.22 | 30.74 | 30.74 |
+| qlin_qec_repetition11_1 | 39.64 | 39.64 | 33.38 | 33.38 |
+| qlin_qec_repetition7_0 | 8.80 | 8.80 | 6.93 | 6.93 |
+| qlin_qec_repetition7_1 | 12.00 | 12.00 | 7.78 | 7.78 |
+| qlin_qec_repetition9_0 | 14.36 | 14.36 | 11.59 | 11.59 |
+| qlin_qec_repetition9_1 | 18.02 | 18.02 | 12.88 | 12.88 |
+| qlin_qec_surface3_0 | 16.41 | 16.40 | 7.50 | 7.50 |
+| qlin_qec_surface3_1 | 17.78 | 17.78 | 10.03 | 10.03 |
+| veriq_dqc_state_injection_S | 3.01 | 3.01 | 3.01 | 2.41 |
+| veriq_dqc_state_injection_T | 3.01 | 3.01 | 3.01 | 2.41 |
+| veriq_dqc_teleportation | 3.14 | 2.91 | 3.11 | 2.68 |
+
+**Limits.** Modeled time on FakeKingston. The average depends on which circuits are chosen: about two thirds of the 72 ordinary ones are small reversible or arithmetic circuits. The larger outputs
+were not simulated. Any later change made because of these results means that these circuits are no longer blind.
+
 
 ## 17. Limitations
 
@@ -2062,6 +2231,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/time_search.py --part run --seeds 1 --workers 3` (Linux cloud, 4 cores; needs the same inputs as `mapping_search.py`) | about 2.5 h | `checkpoints/v2/time_search.jsonl` |
 | `python experiments/v2/time_search.py --part room --workers 2`, `--part verify`, then `--part summary` | about 15 min + verify | `results/time_search.json`, `time_search_rows.jsonl.gz` |
 | `python experiments/v2/final_compare.py --part run --seeds 10 --workers 4`, `--part mirage` (laptop; needs `quspect==0.6.4`, qlin's programs, MIRAGE's routes in `results/compare_mirage_routes*.tgz`), then `final_compare_summary.py` | about 4 h | `results/final_compare.json`, `final_compare_rows.jsonl.gz` |
+| `python experiments/v2/blind_test.py --part unpack`, then `--part run --seeds 10 --workers 4` (laptop; needs `quspect==0.6.4`), then `blind_test_summary.py`, `blind_test_verify.py` | about 3 h | `results/blind_test.json`, `blind_test_rows.jsonl.gz`, `blind_test_verify.json` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

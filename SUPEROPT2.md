@@ -181,6 +181,10 @@ produced it.
   rules, 10 seeds (MIRAGE 6): 33.5% shorter than O3 on the 180 suite circuits, 26.0% on the 120 not used for the design.
   On the circuits each tool handles: quspect 15.5% against our 24.0% (105 circuits; even on adders and multipliers), MIRAGE 5.9%
   longer than O3 against our 23.1% shorter (103), qlin 14.6% against 30.2% (9). Section 16.6 of the experiments README.
+* **A blind test on 97 circuits never used before (Kingston time only).** The same version, unchanged, 10 seeds: 27.7% shorter than O3.
+  quspect is slightly ahead on the 72 ordinary circuits (32.8% against our 30.1%; we win 20, tie 4, lose 48), because of RevLib's small reversible
+  circuits, where it wins all 25; on the other 47 the two are close. qlin 10.8% against our 20.8% on its 25 dynamic circuits. So being ahead of
+  quspect depends on the circuits. Section 16.7 of the experiments README.
 * **Dynamic against normal versions (Kingston time only).** Seven known tasks (GHZ, QFT, phase
   estimation, Bernstein-Vazirani, fan-out, parity rotation, n-controlled X) in several normal and
   dynamic constructions. The best normal version is faster in all 28 cases, with O3, with O3 at equal
