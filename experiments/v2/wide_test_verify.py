@@ -1,9 +1,9 @@
 """Check the outputs of the wide test (README Section 16.9) by simulation, seed 0: ours and quspect's, on the circuits with up to 22 qubits.
 
 The exact distribution of the measured bits of the input and of the output are compared, from |0...0> and from a random product state on the program's
-qubits (mapping_search._exact_distribution: a statevector, no code shared with the rule prover). Every output is compiled again here.
-Ours may measure a control early and turn its last gates into conditional ones. For the simulation these are controlled by the qubit again and
-all measurements go last (deferred measurement, `deferred`), which is exact when a measured qubit only has gates that are diagonal on it afterwards.
+qubits (Qiskit Aer's statevector in double precision, no code shared with the rule prover). Every output is compiled again here.
+Ours may measure a control early, turn its last gates into conditional ones, or use a measured qubit again. For the simulation the circuits are rewritten
+with all measurements last (`deferred`), which gives the same distribution.
 
   python experiments/v2/wide_test_verify.py --workers 3      # needs wide_test.py --part unpack; writes results/wide_test_verify.json
 """
@@ -15,45 +15,93 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import final_compare  # noqa: F401  first: sets the paths
 import numpy as np
+from qiskit import transpile
+from qiskit.circuit import Clbit
 
 import any_angle as A
 import compare_tools as C
 import hardware as hw
-import mapping_search as M
 import physical_search as P
 import time_search as T
 from superopt.time_search import search_times
 
-LIMIT = 24                                                       # qubits of an output, those it is only routed through included
+LIMIT = 26                                                       # qubits of an output, those it is only routed through included
+DIAGONAL = {"rz", "cz", "rzz", "z", "s", "sdg", "t", "tdg", "p"}
 ORIG = os.path.join(P.CKPT, "wide", "orig")
 ROWS, OUT = os.path.join(P.CKPT, "wide_test_verify.jsonl"), os.path.join(P.RESULTS, "wide_test_verify.json")
 
 
+def distribution(circ, start):
+    """(bits, probabilities) of the measurements, which are all at the end, or None above LIMIT qubits. start: {qubit: angles of a gate put first}."""
+    from qiskit import QuantumCircuit
+    from qiskit_aer import AerSimulator
+    from qiskit.quantum_info import Statevector
+    c, used = hw.compact(circ)
+    if c.num_qubits > LIMIT:
+        return None
+    u, measured, place = QuantumCircuit(c.num_qubits), {}, {q: i for i, q in enumerate(used)}
+    for q, angles in start.items():
+        if q in place:
+            u.u(*angles, place[q])
+    for inst in c.data:
+        qs = [c.find_bit(q).index for q in inst.qubits]
+        if inst.operation.name == "measure":
+            measured[c.find_bit(inst.clbits[0]).index] = qs[0]
+        elif any(q in measured.values() for q in qs):
+            raise ValueError("a gate after a measurement")
+        else:
+            u.append(inst.operation, qs)
+    sim, bits = AerSimulator(method="statevector", max_parallel_threads=1), sorted(measured)
+    u = transpile(u, basis_gates=["u", "rz", "sx", "x", "h", "cx", "cz"], optimization_level=0)
+    u.save_statevector()
+    state = Statevector(np.asarray(sim.run(u).result().get_statevector()))
+    return bits, state.probabilities([measured[b] for b in bits])
+
+
 def deferred(circ):
-    """circ without conditionals and with its measurements last, or None where that is not exact."""
-    out, held = circ.copy_empty_like(), {}                         # held: classical bit -> the measured qubit
-    for inst in circ.data:
-        op, qs = inst.operation, list(inst.qubits)
-        if op.name in ("barrier", "delay"):
-            continue
-        if op.name == "measure":
-            if inst.clbits[0] in held or qs[0] in held.values():
-                return None
-            held[inst.clbits[0]] = qs[0]
-        elif op.name == "if_else":
+    """circ without conditionals and with its measurements last (deferred measurement), or None for what is not handled. A measured qubit that has other than
+    diagonal gates later is copied by a CX to a new qubit, which keeps the bit; a reset qubit goes on as a new one."""
+    from qiskit import QuantumCircuit
+    ops, touched, copy = [], set(), set()                           # copy: positions of the measurements that need a new qubit
+    index = lambda qs: [circ.find_bit(q).index for q in qs]         # noqa: E731
+    for i, inst in enumerate(circ.data):
+        op, qs = inst.operation, index(inst.qubits)
+        if op.name == "if_else":
             cond, blocks = op.condition, [b for b in op.blocks if b is not None]
             bit, want = cond if isinstance(cond, tuple) else (getattr(cond, "var", None), 1)
-            if bit not in held or len(blocks) != 1 or any(i.clbits or i.operation.name in ("reset", "if_else") for i in blocks[0].data):
+            if not isinstance(bit, Clbit) or len(blocks) != 1 or any(j.clbits or j.operation.name in ("reset", "if_else") for j in blocks[0].data):
                 return None
-            for i in blocks[0].data:
-                on = [qs[blocks[0].find_bit(q).index] for q in i.qubits]
-                if any(q in held.values() for q in on):
-                    return None
-                out.append(i.operation.control(1, ctrl_state=int(want)), [held[bit], *on])
-        elif op.name == "reset" or any(q in held.values() for q in qs) and op.name not in ("rz", "cz", "rzz", "z", "s", "sdg", "t", "tdg", "p"):
-            return None
+            for j in blocks[0].data:
+                ops.append((i, j.operation, [qs[blocks[0].find_bit(q).index] for q in j.qubits], bit, int(want)))
+        elif op.name not in ("barrier", "delay"):
+            ops.append((i, op, qs, inst.clbits[0] if inst.clbits else None, None))
+    for i, op, qs, *_ in reversed(ops):
+        if op.name == "measure":
+            if qs[0] in touched:
+                copy.add(i)
+            touched.add(qs[0])                                      # a wire keeps one bit only
+        elif op.name not in DIAGONAL:
+            touched.update(qs)
+    n = circ.num_qubits + len(copy) + sum(op.name == "reset" for _, op, *_ in ops)
+    out, held, fresh, wire = QuantumCircuit(n), {}, circ.num_qubits, list(range(circ.num_qubits))
+    out.add_bits(circ.clbits)
+    for i, op, qs, bit, want in ops:
+        on = [wire[q] for q in qs]
+        if op.name == "measure":
+            if bit in held:
+                return None
+            held[bit] = on[0]
+            if i in copy:
+                out.cx(on[0], fresh)
+                held[bit], fresh = fresh, fresh + 1
+        elif op.name == "reset":
+            wire[qs[0]], fresh = fresh, fresh + 1
+        elif want is not None:
+            if bit not in held:
+                return None
+            out.append(op.control(1, ctrl_state=want), [held[bit], *on])
         else:
-            out.append(op, qs)
+            out.append(op, on)
     for bit, q in held.items():
         out.measure(q, bit)
     return out
@@ -70,10 +118,11 @@ def job(key):
         outs["quspect." + name] = (o, start)
     rng, row = np.random.default_rng(0), {"legal": {n: C.legal(o) for n, (o, _) in outs.items()}}
     angles = {i: rng.uniform(0, math.pi, 3) for i in range(pre.num_qubits)}
-    want = [M._exact_distribution(pre, a, LIMIT) for a in ({}, angles)]
+    flat = deferred(pre)
+    want = [None] if flat is None else [distribution(flat, a) for a in ({}, angles)]
     for name, (o, start) in outs.items():
         o = deferred(o)
-        got = [None] if o is None else [M._exact_distribution(o, a, LIMIT) for a in ({}, {start[i]: v for i, v in angles.items()})]
+        got = [None] if o is None else [distribution(o, a) for a in ({}, {start[i]: v for i, v in angles.items()})]
         if None in want or None in got:
             row[name] = "not simulated"
         elif any(a[0] != b[0] for a, b in zip(want, got)):
@@ -93,7 +142,7 @@ def main():
             done = dict(map(json.loads, fh))
     with open(os.path.join(P.RESULTS, "wide_test_circuits.json")) as fh:
         found = json.load(fh)
-    small = [c["key"] for c in (found["circuits"] if isinstance(found, dict) else found) if c["qubits"] <= 22]
+    small = [c["key"] for c in sorted(found["circuits"], key=lambda c: c["ops"]) if c["qubits"] <= 22]
     with ProcessPoolExecutor(args.workers) as pool, open(ROWS, "a") as fh:
         for f in as_completed([pool.submit(job, k) for k in small if k not in done]):
             key, row = f.result()

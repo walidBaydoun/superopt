@@ -2193,7 +2193,11 @@ down first: claim, verdict and circuits were committed before any compiler ran o
 * Mean cut against O3: ours 37.3% ± 4.5, quspect 27.3% ± 4.3. 1,000 runs, no error, every output on Kingston's gates and couplers.
 * **Worst losses:** `multiplier_qft_r17_20` (ours 49% longer), `adder_ripple_v95` with 20 and 50 (48% and 44%), Qualtran's adders and subtractors (up to 28%).
 * **Largest wins:** `iqp_embedding_50` (88% shorter), TKET's Pauli-gadget circuits (71 to 79%). They pull the mean ratio, so it should be quoted with the wins.
-* **Checked by simulation:** WIDE_VERIFY
+* **Checked by simulation** (`wide_test_verify.py`, seed 0, compiled again on the cloud machine): the 45 circuits with up to 22 qubits, from |0> and from a random product state.
+  All 90 quspect outputs and 42 of our 45 were simulated; three of ours use too many wires. 40 of our 42 agree with the input to better than 1e-12 (total variation). `copula_20` differs
+  by 2.5e-5 and `hhl_20` by 2.2e-5 from a random state (1e-8 from |0>); one quspect output of `hhl_20` differs by 1.2e-5. Our part is exact there: the circuits before and after our
+  rules agree to 1e-14. The difference comes in with Qiskit's level 3 passes that run after them, which round off rotations of about 1e-4 and less. The 55 wider circuits were not
+  simulated.
 
 **The plan, as committed before the run:**
 
@@ -2322,7 +2326,7 @@ at least the compile time of both (ours: the mean shortest of k of the ten seeds
 | dynamic test, qlin, normal version | 50 | 19.7% | 18.7% | 29.5% | 20.1% | 0.861 (0.769 to 0.955) | 0.945 (0.889 to 0.995) |
 
 * **With quspect** both together are shorter than ours with more tries on the suite and on the blind test. On the wide test the interval just includes 1.
-* **With qlin** this is not shown once ours has its gates option: the intervals include 1. The normal version of ours does gain from qlin.
+* **With qlin** this is not shown once ours has its gates option: no interval lies below 1. The normal version of ours does gain from qlin.
 * Against the other tool alone, both together are clearly shorter in every test.
 
 
