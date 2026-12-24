@@ -186,7 +186,7 @@ def out_file(part):
     return os.path.join(P.CKPT, f"blind_test_{part}.jsonl")
 
 
-def run(part, seeds, workers):
+def run(part, seeds, workers, only=None):
     import hardware
     hardware.share_threads(workers)
     F.stay_awake()
@@ -195,7 +195,7 @@ def run(part, seeds, workers):
         with open(out_file(part)) as fh:
             done = {(r["key"], r["seed"]) for r in map(json.loads, fh) if "error" not in r or r["error"] == "crashed"}
     todo = [("run", c["key"], os.path.join(ORIG, c["key"] + ".qpy"), s) for s in range(seeds)
-            for c in sorted(circuits(part), key=lambda c: -c["ops"]) if (c["key"], s) not in done]
+            for c in sorted(circuits(part), key=lambda c: -c["ops"]) if (c["key"], s) not in done and (not only or c["key"] in only)]
     total, finished, t0 = len(todo), 0, time.time()
     print(f"{part}: {total} jobs, {workers} at once", flush=True)
     with open(out_file(part), "a") as fh:
@@ -221,6 +221,7 @@ def main():
         ap.add_argument("--" + s)
     ap.add_argument("--seeds", type=int, default=10)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--only", nargs="*", help="keys, to split the run over machines; every arm of a circuit runs on one machine")
     a = ap.parse_args()
     if a.part == "select":
         roots = {s: os.path.abspath(getattr(a, s)) for s in ("feynman", "revlib", "veriq", "qlin")}
@@ -232,7 +233,7 @@ def main():
         with tarfile.open(INPUTS) as tar:
             tar.extractall(P.CKPT, filter="data")
     else:
-        run(a.part, 1 if a.part == "trial" else a.seeds, a.workers)
+        run(a.part, 1 if a.part == "trial" else a.seeds, a.workers, a.only)
 
 
 if __name__ == "__main__":
