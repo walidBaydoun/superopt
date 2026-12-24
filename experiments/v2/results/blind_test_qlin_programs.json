@@ -1,0 +1,418 @@
+[
+ {
+  "key": "blind_veriq_dqc_teleportation",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 3,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_veriq_dqc_teleportation",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 3,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_veriq_dqc_state_injection_T",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_veriq_dqc_state_injection_T",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_veriq_dqc_state_injection_S",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_veriq_dqc_state_injection_S",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.001,
+  "qubits": 2,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_veriq_dqc_bitflip_code",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 6,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_veriq_dqc_bitflip_code",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 6,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition11_0",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.062,
+  "qubits": 21,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition11_0",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.044,
+  "qubits": 21,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_hand_teleportation",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 3,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_hand_teleportation",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 3,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_qec_surface3_0",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 18,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_surface3_0",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 18,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_hand_mbqc_chain4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.004,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_hand_mbqc_chain4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.004,
+  "qubits": 4,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_long_range_cnot3",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_long_range_cnot3",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_cnot_ladder4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 7,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_cnot_ladder4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 7,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_five_qubit_code",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.196,
+  "qubits": 11,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_five_qubit_code",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.199,
+  "qubits": 11,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_fanout4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_fanout4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_steane",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 14,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_steane",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 14,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_hand_decode_reset",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_hand_decode_reset",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition7_1",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 13,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition7_1",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 13,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_jeff_teleportation",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 3,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_jeff_teleportation",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 3,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_qec_surface3_1",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.005,
+  "qubits": 18,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_surface3_1",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.005,
+  "qubits": 18,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition3_1",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition3_1",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition3_0",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition3_0",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition9_1",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.01,
+  "qubits": 17,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition9_1",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.008,
+  "qubits": 17,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition9_0",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.008,
+  "qubits": 17,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition9_0",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.01,
+  "qubits": 17,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition7_0",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 13,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition7_0",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 13,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition11_1",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.056,
+  "qubits": 21,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_qec_repetition11_1",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.066,
+  "qubits": 21,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "blind_qlin_hand_repetition3",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_hand_repetition3",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition5_0",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition5_0",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition5_1",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition5_1",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ }
+]
