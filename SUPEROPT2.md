@@ -177,6 +177,10 @@ produced it.
   without alternative pieces). With a feed-forward of 3.45 µs in place of 0.6 µs its cut on the 22 dynamic circuits
   goes from 19.0% to 16.7%, and with gates in place of feed-forward from 50.2% to 56.5%. Section 16.2 of the
   experiments README.
+* **The best version against O3 and the other compilers (Kingston time only).** The router by device time with the any-angle
+  rules, 10 seeds (MIRAGE 6): 33.5% shorter than O3 on the 180 suite circuits, 26.0% on the 120 not used for the design.
+  On the circuits each tool handles: quspect 15.5% against our 24.0% (105 circuits; even on adders and multipliers), MIRAGE 5.9%
+  longer than O3 against our 23.1% shorter (103), qlin 14.6% against 30.2% (9). Section 16.6 of the experiments README.
 * **Dynamic against normal versions (Kingston time only).** Seven known tasks (GHZ, QFT, phase
   estimation, Bernstein-Vazirani, fan-out, parity rotation, n-controlled X) in several normal and
   dynamic constructions. The best normal version is faster in all 28 cases, with O3, with O3 at equal

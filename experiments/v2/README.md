@@ -1418,7 +1418,8 @@ The trees are written for Kingston's lattice; the compilers were not told the la
 
 Section 14 compares with Qiskit O3 only. This one runs three other compilers with public code on the
 120 circuits not used for the joint search's design. **quspect gives shorter circuits than our joint
-search on average; ours are shorter than MIRAGE's; against qlin it depends on the circuit.**
+search on average; ours are shorter than MIRAGE's; against qlin it depends on the circuit.** Section 16.6 repeats the test
+with the current version, which is ahead of all three on average.
 
 | tool | version | circuits it is run on |
 |---|---|---|
@@ -1670,7 +1671,7 @@ that.
 
 ### 16.3 Rotations by any angle, and compile time (`any_angle.py`)
 
-**Preliminary: one seed (0).** These numbers are the summary printed on the laptop; the raw rows and two more seeds follow.
+**One seed (0).** These numbers are the summary printed on the laptop; the raw rows are not in the repository. Section 16.6 runs the current version, which includes these rules, with 10 seeds.
 
 **The rules** (`superopt/angles.py`, `search_mappings(..., angles=True)`, off by default). Until now `rz`, `sdg` and `z`
 were opaque to the rules: 26% of the suite's instructions, and 92% of the feed-forward blocks hold a conditional `rz`.
@@ -1865,6 +1866,101 @@ most 2.9·10⁻⁵. On QFT-16 plain O3 differs by 1.3·10⁻⁵ too, because it 
 AE-16 the circuit is right to 3·10⁻¹⁴ after the router and the rules, and Qiskit's `CommutativeCancellation`, which runs after them, brings the
 difference in. Larger outputs, and IQPE-32, IQPE-64, QAOA-16 and random circuit 16 (too heavy to simulate), were not simulated; their routing and rewrites are proved, Qiskit's own passes are not.
 
+### 16.6 The best version against O3, quspect, MIRAGE and qlin (`final_compare.py`)
+
+Section 16 compared the older joint search. This is the same test with the current best version, `search_times` (Section 16.5: router by
+device time, any-angle rules) at its default settings, on all 180 circuits. **Its circuits are shorter on average than those of all four; on adders and
+multipliers it is only even with quspect, which wins 11 of 20.**
+
+**The test.** As in Section 16: same input files, only Kingston's gates and couplers, the same 4 extra passes, one calculator for every arm, and
+for quspect and qlin the faster of two inputs. 10 seeds for every arm; MIRAGE 6 (its routing runs only on Linux, so it was done on the cloud machine,
+and its circuits were timed on the laptop). Everything else ran in one night on the laptop, 4 circuits at once. "Same compile time" is the
+fastest of as many runs of the tool as fit in our time (at least 1, at most 300; first 5 seeds). Per circuit the mean over seeds, per group the mean over circuits ± the 95%
+interval over circuits.
+
+**Against O3 with the same seed:**
+
+| circuits | n | our cut |
+|---|---:|---:|
+| all | 180 | 33.5% ± 3.8 |
+| not used for the joint search's design | 120 | 26.0% ± 4.5 |
+| used for the design | 60 | 48.5% ± 5.2 |
+| with conditionals | 20 | 41.8% ± 15.7 |
+| … with gates in place of feed-forward (Section 16.1) | 20 | 63.3% ± 9.1 |
+
+The mean over the 180 circuits lies between 33.3% and 33.7% for each of the 10 seeds, so the seed hardly matters; the choice of circuits does. No output is longer than O3's (O3 is a
+candidate, so by construction), and 24 circuits gain nothing.
+
+**Against each tool** (the tools ran only on the 120 circuits not used for the design; cuts are against O3; a ratio below 1 means ours is shorter; wins are ours):
+
+| against | n | its cut | our cut | medians, its / ours | ours / its | win / tie / loss |
+|---|---:|---:|---:|---:|---:|---:|
+| O3, same compile time | 180 | 6.8% ± 1.1 | 33.5% ± 3.8 | 5.3% / 29.6% | 0.64 (0.60 to 0.69) | 156 / 24 / 0 |
+| quspect | 105 | 15.5% ± 3.7 | 24.0% ± 4.5 | 9.8% / 19.2% | 0.87 (0.81 to 0.93) | 73 / 11 / 21 |
+| … adders and multipliers | 20 | 34.6% ± 7.9 | 33.9% ± 7.9 | 31.6% / 31.2% | 1.01 (0.88 to 1.16) | 9 / 0 / 11 |
+| … the others | 85 | 11.0% ± 3.6 | 21.6% ± 5.2 | 0.0% / 15.9% | 0.83 (0.77 to 0.91) | 64 / 11 / 10 |
+| quspect, same compile time | 105 | 15.4% ± 3.7 | 24.1% ± 4.5 | 9.7% / 18.2% | 0.86 (0.81 to 0.93) | 76 / 11 / 18 |
+| MIRAGE | 103 | -5.9% ± 11.5 | 23.1% ± 4.4 | 0.0% / 18.1% | 0.72 (0.66 to 0.79) | 82 / 20 / 1 |
+| … adders and multipliers | 20 | 4.6% ± 3.2 | 34.0% ± 7.9 | 4.6% / 31.5% | 0.67 (0.59 to 0.76) | 20 / 0 / 0 |
+| qlin | 9 | 14.6% ± 20.6 | 30.2% ± 24.4 | 0.6% / 12.4% | 0.77 (0.59 to 1.00) | 8 / 0 / 1 |
+| qlin, same compile time | 9 | 16.0% ± 21.2 | 30.0% ± 24.4 | 4.0% / 12.4% | 0.79 (0.61 to 1.01) | 8 / 0 / 1 |
+| qlin, ours with gates in place of feed-forward | 9 | 14.6% ± 20.6 | 56.4% ± 14.4 | 0.6% / 65.4% | 0.50 (0.37 to 0.68) | 9 / 0 / 0 |
+
+* **quspect.** The older joint search was behind it (ratio 1.04, 38 losses); the new version is ahead (0.87, 21 losses). On the 20 adders and multipliers the two
+  are even in the mean. Ours is more than 3% shorter on 50 circuits, quspect's on 15. Its outputs use fewer CZ gates: 341 on average, against 598 for ours and 430 for O3.
+* **MIRAGE.** Its mean is pulled down by three circuits (GHZ-127, QNN-128, W-state-128) that come out 2.7 to 5 times as long as O3's. Without them its cut is 3.6% and
+  ours 23.2%, so the conclusion does not depend on them. Our one loss is Ising-98, by 0.1%. Its own code stops with an error on 2 of the 105 circuits for every seed and on 3 more for some seeds.
+* **qlin.** Its search handles 9 circuits, so the averages say little. It wins on IQPE-4; with gates in place of feed-forward ours is shorter on all 9.
+* **Compile time**, mean per circuit: ours 8.9 s (median 2.7) and O3 1.0 s on the 180; quspect 9.8 s for both inputs against our 7.8 s on its 105;
+  qlin 0.3 s against 1.1 s on its 9; MIRAGE's published Python 178 s for the routing alone, on the cloud machine. The laptop was running 4 circuits at once, so single times are rough.
+
+**Every circuit where quspect is shorter** (µs, mean over 10 seeds):
+
+| circuit | O3 | quspect | ours | ours longer by |
+|---|---:|---:|---:|---:|
+| qasmbench_gcm_13 | 86.60 | 31.48 | 72.98 | 131.9% |
+| mqt_multiplier_16 | 125.10 | 43.58 | 67.60 | 55.1% |
+| mqt_randomcircuit_4 | 11.11 | 5.75 | 8.70 | 51.4% |
+| mqt_vbe_ripple_carry_adder_34 | 40.65 | 16.29 | 24.10 | 47.9% |
+| mqt_vbe_ripple_carry_adder_130 | 178.96 | 67.22 | 97.51 | 45.1% |
+| mqt_vbe_ripple_carry_adder_10 | 10.15 | 6.01 | 7.53 | 25.3% |
+| mqt_hrs_cumulative_multiplier_5 | 19.79 | 12.66 | 15.01 | 18.5% |
+| mqt_vbe_ripple_carry_adder_4 | 3.98 | 3.10 | 3.61 | 16.4% |
+| mqt_cdkm_ripple_carry_adder_32 | 45.55 | 22.02 | 24.53 | 11.4% |
+| mqt_cdkm_ripple_carry_adder_8 | 9.24 | 6.32 | 6.94 | 9.8% |
+| mqt_ae_4 | 4.26 | 3.66 | 3.94 | 7.7% |
+| mqt_cdkm_ripple_carry_adder_4 | 4.58 | 3.60 | 3.84 | 6.5% |
+| mqt_wstate_128 | 25.63 | 19.31 | 20.36 | 5.4% |
+| qasmbench_adder_28 | 19.95 | 12.77 | 13.29 | 4.1% |
+| mqt_qftentangled_4 | 4.74 | 3.48 | 3.60 | 3.6% |
+| mqt_multiplier_4 | 4.90 | 3.94 | 4.04 | 2.5% |
+| mqt_qpeinexact_4 | 4.09 | 3.55 | 3.61 | 1.6% |
+| mqt_qpeexact_4 | 3.23 | 2.98 | 3.02 | 1.5% |
+| mqt_qpeexact_32 | 52.73 | 41.74 | 42.25 | 1.2% |
+| mqt_qft_4 | 4.27 | 3.56 | 3.58 | 0.6% |
+| mqt_qaoa_4 | 3.27 | 3.10 | 3.12 | 0.5% |
+
+**All of qlin's circuits** (µs, mean over 10 seeds):
+
+| circuit | O3 | qlin | ours | ours with gates in place of feed-forward |
+|---|---:|---:|---:|---:|
+| mqt_dynamic_qft_4 | 11.05 | 4.18 | 3.29 | 3.29 |
+| mqt_dynamic_qft_8 | 22.70 | 8.77 | 5.43 | 5.43 |
+| mqt_ghz_dynamic_16 | 6.34 | 6.37 | 5.56 | 4.76 |
+| mqt_ghz_dynamic_4 | 5.56 | 5.56 | 5.50 | 2.71 |
+| mqt_ghz_dynamic_8 | 5.83 | 5.80 | 5.55 | 3.19 |
+| mqt_iqpe_4 | 8.93 | 8.50 | 8.74 | 2.97 |
+| mqt_iqpe_8 | 22.10 | 21.47 | 20.52 | 5.50 |
+| qasmbench_cc_12 | 8.74 | 8.74 | 5.86 | 5.86 |
+| qasmbench_cc_32 | 17.74 | 17.74 | 6.12 | 6.12 |
+
+**Checks.** All 2,000 of our outputs use only Kingston's gates and couplers. The 600 small enough (at most 10 qubits and 12 bits) were simulated from a random product state and have the
+input's exact output distribution to within 7·10⁻¹⁴. The larger ones were not simulated; their routing and rewrites are proved, Qiskit's own passes are not. The tools' outputs were not
+checked again here (Section 16 did, for seed 0). The device check first stopped 24 jobs on dynamic GHZ circuits because it did not know the classical copy of a bit; it was corrected and
+those jobs were run again.
+
+**Limits.** Modeled time on FakeKingston, one laptop. The 120 circuits are not a blind test for this version: their results were seen while the router was built (Section 16.5).
+
 
 ## 17. Limitations
 
@@ -1965,6 +2061,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/any_angle.py --part verify --workers 4`, then `--part summary` | not timed whole | `results/any_angle.json`, `any_angle_rows.jsonl.gz` |
 | `python experiments/v2/time_search.py --part run --seeds 1 --workers 3` (Linux cloud, 4 cores; needs the same inputs as `mapping_search.py`) | about 2.5 h | `checkpoints/v2/time_search.jsonl` |
 | `python experiments/v2/time_search.py --part room --workers 2`, `--part verify`, then `--part summary` | about 15 min + verify | `results/time_search.json`, `time_search_rows.jsonl.gz` |
+| `python experiments/v2/final_compare.py --part run --seeds 10 --workers 4`, `--part mirage` (laptop; needs `quspect==0.6.4`, qlin's programs, MIRAGE's routes in `results/compare_mirage_routes*.tgz`), then `final_compare_summary.py` | about 4 h | `results/final_compare.json`, `final_compare_rows.jsonl.gz` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
