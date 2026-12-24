@@ -6,6 +6,10 @@ circuits are committed first; superopt/ stays as it is.
 
 THE CLAIM   On circuits that use 17 to 156 qubits, ours is shorter on Kingston than quspect's (its level 3, the faster of two inputs).
 
+            The first list, of 50 circuits (804ee3c), was enlarged to 100 before anything had run on any of them, for a clearer answer. More
+            sizes of the same families would hardly help, so Qualtran and PennyLane were added for new families. Claim, measure and
+            verdict were not changed.
+
 MEASURE     For a circuit x = mean over the seeds of ln(ours / quspect's). The ratio R = exp of the mean of x, every circuit
             counting the same. Its 95% interval comes from 20,000 resamples of whole families, drawn within each of the two
             halves below. A circuit is won if the mean over seeds of ours is shorter by more than 0.05%, as in the earlier tests.
@@ -19,7 +23,7 @@ CIRCUITS    Two halves of HALF circuits each, so that quspect's strong side is n
             logic   reversible Boolean circuits: adders, multipliers, comparators, Toffoli chains, hwb and the like. quspect won most of
                     the ripple-carry adders and multipliers and all Toffoli chains and RevLib circuits of the earlier tests.
             other   everything else: simulation, variational, feature maps, codes, linear and Clifford circuits
-            CATALOGUE lists the families of each half: files of public benchmarks and the builders of MQT Bench and Qiskit. A family
+            CATALOGUE lists the families of each half: files of public benchmarks and the builders of MQT Bench, Qiskit, Qualtran and PennyLane (wide_test_export.py). A family
             of the earlier tests is left out, because its result is known, unless quspect was the better one there (adders,
             multipliers, Toffoli chains): those are in, at new widths. That choice works against us.
             Every family is tried at WIDTHS qubits or with its files, in the order of a hash. The families of a half take turns, also in
@@ -30,7 +34,8 @@ CIRCUITS    Two halves of HALF circuits each, so that quspect's strong side is n
             are far over MAX_OPS at 17 qubits already: MQT Bench's Shor and Qiskit's greedy integer comparator.
 
   python experiments/v2/wide_test.py --part mqt --out DIR             # in an environment with mqt.bench==2.4.0
-  python experiments/v2/wide_test.py --part select --mqt DIR --veriq DIR --feynman DIR --tket DIR --benchpress DIR
+  python experiments/v2/wide_test_export.py ...                       # the same for Qualtran and PennyLane
+  python experiments/v2/wide_test.py --part select --mqt DIR --qualtran DIR --pennylane DIR --veriq DIR --feynman DIR --tket DIR --benchpress DIR
   python experiments/v2/wide_test.py --part unpack                    # the committed inputs, on the test machine
   python experiments/v2/wide_test.py --part trial --workers 4         # two circuits of the earlier blind test, to see that the machine is ready
   python experiments/v2/wide_test.py --part run --seeds 10 --workers 4
@@ -46,8 +51,9 @@ import sys
 import tarfile
 import zlib
 
-HALF, WIDTHS, MAX_OPS, MIN_QUBITS, MAX_QUBITS, MIN_PAIRS = 25, (20, 50, 100), 3000, 17, 156, 17
-SOURCES = ("mqt", "veriq", "feynman", "tket", "benchpress")
+HALF, WIDTHS, MAX_OPS, MIN_QUBITS, MAX_QUBITS, MIN_PAIRS = 50, (20, 50, 100), 3000, 17, 156, 17
+SOURCES = ("mqt", "qualtran", "pennylane", "veriq", "feynman", "tket", "benchpress")
+LIBRARIES = {"mqt": "mqt.bench 2.4.0", "qualtran": "qualtran 0.7.0", "pennylane": "pennylane 0.45.1"}
 TRIAL = ("blind_feynman_tof_10", "blind_veriq_supre_circuit_inst_7x7_10_0")          # known results
 MQT = {"logic": ["full_adder", "half_adder"],
        "other": ["bmw_quark_cardinality", "bmw_quark_copula", "hhl", "mlqae", "quantum_metropolis", "seven_qubit_steane_code",
@@ -282,6 +288,9 @@ def candidates(roots):
         d = os.path.join(roots[source], folder)
         out[half][family] = [(source, f[:-5], lambda p=os.path.join(d, f): from_qasm(p))
                              for f in sorted(os.listdir(d)) if f.endswith(".qasm") and re.match(pattern, f)]
+    for half, source in (("logic", "qualtran"), ("other", "pennylane")):
+        for f in sorted(os.listdir(roots[source])):
+            out[half].setdefault(source + "_" + f.rsplit("_", 1)[0], []).append((source, f[:-5], lambda p=os.path.join(roots[source], f): from_qasm(p)))
     for fams in out.values():
         for circs in fams.values():
             circs.sort(key=lambda c: digest(c[0] + "/" + c[1]))
@@ -301,7 +310,7 @@ def select(roots):
     from qiskit import qasm2, qpy, transpile
     from quspect.ir import qasm2_loads
     commits = {s: subprocess.run(["git", "-C", r, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-               for s, r in roots.items() if s != "mqt"}
+               for s, r in roots.items() if s not in LIBRARIES}
     os.makedirs(ORIG, exist_ok=True)
     os.makedirs(P.PRE, exist_ok=True)
     seen, chosen, left_out = earlier(), [], []
@@ -341,7 +350,7 @@ def select(roots):
                     taken += 1
                     break
     with open(LIST, "w") as fh:
-        json.dump({"commits": commits, "mqt.bench": "2.4.0", "circuits": chosen, "left_out": left_out}, fh, indent=1)
+        json.dump({"commits": commits, "libraries": LIBRARIES, "circuits": chosen, "left_out": left_out}, fh, indent=1)
         fh.write("\n")
     with tarfile.open(INPUTS, "w:gz") as tar:
         keys = {c["key"] for c in chosen}

@@ -5,7 +5,11 @@
   "tket": "1582c70bdf8284f8885f7ea454fed750f41b8b32",
   "benchpress": "4c04b38a53fc231a89f1a6bc9541c1b641ed6dcf"
  },
- "mqt.bench": "2.4.0",
+ "libraries": {
+  "mqt": "mqt.bench 2.4.0",
+  "qualtran": "qualtran 0.7.0",
+  "pennylane": "pennylane 0.45.1"
+ },
  "circuits": [
   {
    "key": "wide_qiskit_adder_ripple_v95_50",
@@ -15,6 +19,15 @@
    "qubits": 51,
    "ops": 883,
    "two_qubit": 381
+  },
+  {
+   "key": "wide_qualtran_qrom_20",
+   "half": "logic",
+   "family": "qualtran_qrom",
+   "source": "qualtran",
+   "qubits": 20,
+   "ops": 748,
+   "two_qubit": 378
   },
   {
    "key": "wide_qiskit_mcx_n_clean_m15_20",
@@ -44,6 +57,15 @@
    "two_qubit": 99
   },
   {
+   "key": "wide_qualtran_multi_and_20",
+   "half": "logic",
+   "family": "qualtran_multi_and",
+   "source": "qualtran",
+   "qubits": 21,
+   "ops": 171,
+   "two_qubit": 60
+  },
+  {
    "key": "wide_qiskit_adder_ripple_c04_50",
    "half": "logic",
    "family": "adder_ripple_c04",
@@ -60,6 +82,24 @@
    "qubits": 18,
    "ops": 2815,
    "two_qubit": 1174
+  },
+  {
+   "key": "wide_qualtran_less_than_constant_20",
+   "half": "logic",
+   "family": "qualtran_less_than_constant",
+   "source": "qualtran",
+   "qubits": 20,
+   "ops": 415,
+   "two_qubit": 120
+  },
+  {
+   "key": "wide_qualtran_controlled_greater_than_20",
+   "half": "logic",
+   "family": "qualtran_controlled_greater_than",
+   "source": "qualtran",
+   "qubits": 21,
+   "ops": 261,
+   "two_qubit": 116
   },
   {
    "key": "wide_qiskit_mcx_2_dirty_kg24_50",
@@ -98,6 +138,15 @@
    "two_qubit": 230
   },
   {
+   "key": "wide_qualtran_add_50",
+   "half": "logic",
+   "family": "qualtran_add",
+   "source": "qualtran",
+   "qubits": 50,
+   "ops": 605,
+   "two_qubit": 283
+  },
+  {
    "key": "wide_qiskit_multiplier_cumulative_h18_20",
    "half": "logic",
    "family": "multiplier_cumulative_h18",
@@ -105,6 +154,24 @@
    "qubits": 20,
    "ops": 2916,
    "two_qubit": 1264
+  },
+  {
+   "key": "wide_qualtran_comparator_20",
+   "half": "logic",
+   "family": "qualtran_comparator",
+   "source": "qualtran",
+   "qubits": 20,
+   "ops": 342,
+   "two_qubit": 157
+  },
+  {
+   "key": "wide_qualtran_hamming_weight_100",
+   "half": "logic",
+   "family": "qualtran_hamming_weight",
+   "source": "qualtran",
+   "qubits": 100,
+   "ops": 1022,
+   "two_qubit": 508
   },
   {
    "key": "wide_qiskit_mcx_1_dirty_kg24_20",
@@ -123,6 +190,15 @@
    "qubits": 51,
    "ops": 556,
    "two_qubit": 202
+  },
+  {
+   "key": "wide_qualtran_subtract_from_100",
+   "half": "logic",
+   "family": "qualtran_subtract_from",
+   "source": "qualtran",
+   "qubits": 101,
+   "ops": 1317,
+   "two_qubit": 589
   },
   {
    "key": "wide_qiskit_integer_comparator_2s_100",
@@ -170,6 +246,42 @@
    "two_qubit": 785
   },
   {
+   "key": "wide_qualtran_greater_than_100",
+   "half": "logic",
+   "family": "qualtran_greater_than",
+   "source": "qualtran",
+   "qubits": 102,
+   "ops": 867,
+   "two_qubit": 366
+  },
+  {
+   "key": "wide_qualtran_subtract_50",
+   "half": "logic",
+   "family": "qualtran_subtract",
+   "source": "qualtran",
+   "qubits": 50,
+   "ops": 656,
+   "two_qubit": 283
+  },
+  {
+   "key": "wide_qualtran_controlled_add_100",
+   "half": "logic",
+   "family": "qualtran_controlled_add",
+   "source": "qualtran",
+   "qubits": 100,
+   "ops": 1636,
+   "two_qubit": 727
+  },
+  {
+   "key": "wide_qualtran_less_than_equal_50",
+   "half": "logic",
+   "family": "qualtran_less_than_equal",
+   "source": "qualtran",
+   "qubits": 50,
+   "ops": 752,
+   "two_qubit": 357
+  },
+  {
    "key": "wide_qiskit_mcx_2_clean_kg24_20",
    "half": "logic",
    "family": "mcx_2_clean_kg24",
@@ -177,6 +289,15 @@
    "qubits": 20,
    "ops": 331,
    "two_qubit": 96
+  },
+  {
+   "key": "wide_qualtran_out_of_place_adder_50",
+   "half": "logic",
+   "family": "qualtran_out_of_place_adder",
+   "source": "qualtran",
+   "qubits": 52,
+   "ops": 392,
+   "two_qubit": 187
   },
   {
    "key": "wide_qiskit_mcx_1_clean_b95_50",
@@ -195,6 +316,15 @@
    "qubits": 21,
    "ops": 2857,
    "two_qubit": 1162
+  },
+  {
+   "key": "wide_qualtran_add_constant_50",
+   "half": "logic",
+   "family": "qualtran_add_constant",
+   "source": "qualtran",
+   "qubits": 50,
+   "ops": 623,
+   "two_qubit": 283
   },
   {
    "key": "wide_qiskit_mcx_n_dirty_m15_20",
@@ -233,6 +363,123 @@
    "two_qubit": 579
   },
   {
+   "key": "wide_qualtran_multi_and_50",
+   "half": "logic",
+   "family": "qualtran_multi_and",
+   "source": "qualtran",
+   "qubits": 51,
+   "ops": 426,
+   "two_qubit": 150
+  },
+  {
+   "key": "wide_qiskit_adder_ripple_c04_20",
+   "half": "logic",
+   "family": "adder_ripple_c04",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 318,
+   "two_qubit": 145
+  },
+  {
+   "key": "wide_veriq_hwb13ps",
+   "half": "logic",
+   "family": "hwb_ps",
+   "source": "veriq",
+   "qubits": 17,
+   "ops": 2695,
+   "two_qubit": 1127
+  },
+  {
+   "key": "wide_qualtran_less_than_constant_100",
+   "half": "logic",
+   "family": "qualtran_less_than_constant",
+   "source": "qualtran",
+   "qubits": 100,
+   "ops": 2312,
+   "two_qubit": 659
+  },
+  {
+   "key": "wide_qualtran_controlled_greater_than_50",
+   "half": "logic",
+   "family": "qualtran_controlled_greater_than",
+   "source": "qualtran",
+   "qubits": 51,
+   "ops": 661,
+   "two_qubit": 296
+  },
+  {
+   "key": "wide_qiskit_mcx_2_dirty_kg24_20",
+   "half": "logic",
+   "family": "mcx_2_dirty_kg24",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 618,
+   "two_qubit": 186
+  },
+  {
+   "key": "wide_qiskit_mcx_1_clean_kg24_50",
+   "half": "logic",
+   "family": "mcx_1_clean_kg24",
+   "source": "qiskit",
+   "qubits": 50,
+   "ops": 983,
+   "two_qubit": 282
+  },
+  {
+   "key": "wide_veriq_adder_n79",
+   "half": "logic",
+   "family": "adder_n",
+   "source": "veriq",
+   "qubits": 79,
+   "ops": 703,
+   "two_qubit": 260
+  },
+  {
+   "key": "wide_qualtran_add_100",
+   "half": "logic",
+   "family": "qualtran_add",
+   "source": "qualtran",
+   "qubits": 101,
+   "ops": 1251,
+   "two_qubit": 589
+  },
+  {
+   "key": "wide_qualtran_comparator_100",
+   "half": "logic",
+   "family": "qualtran_comparator",
+   "source": "qualtran",
+   "qubits": 100,
+   "ops": 1792,
+   "two_qubit": 849
+  },
+  {
+   "key": "wide_qualtran_hamming_weight_50",
+   "half": "logic",
+   "family": "qualtran_hamming_weight",
+   "source": "qualtran",
+   "qubits": 51,
+   "ops": 493,
+   "two_qubit": 244
+  },
+  {
+   "key": "wide_pennylane_mera_20",
+   "half": "other",
+   "family": "pennylane_mera",
+   "source": "pennylane",
+   "qubits": 32,
+   "ops": 613,
+   "two_qubit": 61
+  },
+  {
+   "key": "wide_pennylane_simplified_two_design_50",
+   "half": "other",
+   "family": "pennylane_simplified_two_design",
+   "source": "pennylane",
+   "qubits": 50,
+   "ops": 1917,
+   "two_qubit": 147
+  },
+  {
    "key": "wide_qiskit_pauli_two_design_20",
    "half": "other",
    "family": "pauli_two_design",
@@ -258,6 +505,15 @@
    "qubits": 20,
    "ops": 890,
    "two_qubit": 370
+  },
+  {
+   "key": "wide_pennylane_random_layers_20",
+   "half": "other",
+   "family": "pennylane_random_layers",
+   "source": "pennylane",
+   "qubits": 20,
+   "ops": 205,
+   "two_qubit": 45
   },
   {
    "key": "wide_qiskit_fermi_hubbard_50",
@@ -294,6 +550,15 @@
    "qubits": 100,
    "ops": 2196,
    "two_qubit": 198
+  },
+  {
+   "key": "wide_pennylane_particle_conserving_u2_20",
+   "half": "other",
+   "family": "pennylane_particle_conserving_u2",
+   "source": "pennylane",
+   "qubits": 20,
+   "ops": 364,
+   "two_qubit": 152
   },
   {
    "key": "wide_benchpress_square_heisenberg_N36",
@@ -341,6 +606,51 @@
    "two_qubit": 720
   },
   {
+   "key": "wide_pennylane_qdrift_50",
+   "half": "other",
+   "family": "pennylane_qdrift",
+   "source": "pennylane",
+   "qubits": 50,
+   "ops": 848,
+   "two_qubit": 214
+  },
+  {
+   "key": "wide_pennylane_qaoa_embedding_20",
+   "half": "other",
+   "family": "pennylane_qaoa_embedding",
+   "source": "pennylane",
+   "qubits": 20,
+   "ops": 740,
+   "two_qubit": 120
+  },
+  {
+   "key": "wide_pennylane_fermionic_single_100",
+   "half": "other",
+   "family": "pennylane_fermionic_single",
+   "source": "pennylane",
+   "qubits": 101,
+   "ops": 1553,
+   "two_qubit": 495
+  },
+  {
+   "key": "wide_pennylane_basis_rotation_20",
+   "half": "other",
+   "family": "pennylane_basis_rotation",
+   "source": "pennylane",
+   "qubits": 24,
+   "ops": 2028,
+   "two_qubit": 264
+  },
+  {
+   "key": "wide_pennylane_fermionic_double_20",
+   "half": "other",
+   "family": "pennylane_fermionic_double",
+   "source": "pennylane",
+   "qubits": 20,
+   "ops": 740,
+   "two_qubit": 210
+  },
+  {
    "key": "wide_qiskit_hidden_linear_function_20",
    "half": "other",
    "family": "hidden_linear_function",
@@ -359,6 +669,15 @@
    "two_qubit": 734
   },
   {
+   "key": "wide_pennylane_iqp_embedding_50",
+   "half": "other",
+   "family": "pennylane_iqp_embedding",
+   "source": "pennylane",
+   "qubits": 50,
+   "ops": 450,
+   "two_qubit": 200
+  },
+  {
    "key": "wide_qiskit_cnot_phase_aam_50",
    "half": "other",
    "family": "cnot_phase_aam",
@@ -366,6 +685,24 @@
    "qubits": 50,
    "ops": 1354,
    "two_qubit": 1254
+  },
+  {
+   "key": "wide_pennylane_swap_network_20",
+   "half": "other",
+   "family": "pennylane_swap_network",
+   "source": "pennylane",
+   "qubits": 20,
+   "ops": 548,
+   "two_qubit": 352
+  },
+  {
+   "key": "wide_pennylane_mps_50",
+   "half": "other",
+   "family": "pennylane_mps",
+   "source": "pennylane",
+   "qubits": 50,
+   "ops": 589,
+   "two_qubit": 49
   },
   {
    "key": "wide_mqt_simon_50",
@@ -395,6 +732,15 @@
    "two_qubit": 302
   },
   {
+   "key": "wide_pennylane_ttn_50",
+   "half": "other",
+   "family": "pennylane_ttn",
+   "source": "pennylane",
+   "qubits": 64,
+   "ops": 757,
+   "two_qubit": 63
+  },
+  {
    "key": "wide_tket_pf2_30_before",
    "half": "other",
    "family": "product_formula_2",
@@ -402,6 +748,15 @@
    "qubits": 30,
    "ops": 1092,
    "two_qubit": 358
+  },
+  {
+   "key": "wide_pennylane_particle_conserving_u1_20",
+   "half": "other",
+   "family": "pennylane_particle_conserving_u1",
+   "source": "pennylane",
+   "qubits": 20,
+   "ops": 662,
+   "two_qubit": 57
   },
   {
    "key": "wide_qiskit_excitation_preserving_50",
@@ -422,6 +777,24 @@
    "two_qubit": 40
   },
   {
+   "key": "wide_pennylane_strongly_entangling_20",
+   "half": "other",
+   "family": "pennylane_strongly_entangling",
+   "source": "pennylane",
+   "qubits": 20,
+   "ops": 380,
+   "two_qubit": 60
+  },
+  {
+   "key": "wide_pennylane_basic_entangler_100",
+   "half": "other",
+   "family": "pennylane_basic_entangler",
+   "source": "pennylane",
+   "qubits": 100,
+   "ops": 1300,
+   "two_qubit": 300
+  },
+  {
    "key": "wide_qiskit_zz_feature_map_20",
    "half": "other",
    "family": "zz_feature_map",
@@ -429,6 +802,24 @@
    "qubits": 20,
    "ops": 117,
    "two_qubit": 38
+  },
+  {
+   "key": "wide_pennylane_mera_100",
+   "half": "other",
+   "family": "pennylane_mera",
+   "source": "pennylane",
+   "qubits": 128,
+   "ops": 2533,
+   "two_qubit": 253
+  },
+  {
+   "key": "wide_pennylane_simplified_two_design_20",
+   "half": "other",
+   "family": "pennylane_simplified_two_design",
+   "source": "pennylane",
+   "qubits": 20,
+   "ops": 747,
+   "two_qubit": 57
   },
   {
    "key": "wide_qiskit_pauli_two_design_100",
@@ -449,6 +840,15 @@
    "two_qubit": 255
   },
   {
+   "key": "wide_pennylane_random_layers_50",
+   "half": "other",
+   "family": "pennylane_random_layers",
+   "source": "pennylane",
+   "qubits": 50,
+   "ops": 539,
+   "two_qubit": 100
+  },
+  {
    "key": "wide_qiskit_fermi_hubbard_20",
    "half": "other",
    "family": "fermi_hubbard",
@@ -456,6 +856,60 @@
    "qubits": 20,
    "ops": 572,
    "two_qubit": 56
+  },
+  {
+   "key": "wide_qiskit_unitary_overlap_20",
+   "half": "other",
+   "family": "unitary_overlap",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 436,
+   "two_qubit": 38
+  },
+  {
+   "key": "wide_pennylane_particle_conserving_u2_100",
+   "half": "other",
+   "family": "pennylane_particle_conserving_u2",
+   "source": "pennylane",
+   "qubits": 100,
+   "ops": 1884,
+   "two_qubit": 792
+  },
+  {
+   "key": "wide_benchpress_square_heisenberg_N25",
+   "half": "other",
+   "family": "square_heisenberg",
+   "source": "benchpress",
+   "qubits": 25,
+   "ops": 1530,
+   "two_qubit": 120
+  },
+  {
+   "key": "wide_tket_pf1_30_before",
+   "half": "other",
+   "family": "product_formula_1",
+   "source": "tket",
+   "qubits": 30,
+   "ops": 538,
+   "two_qubit": 180
+  },
+  {
+   "key": "wide_qiskit_cnot_pmh_50",
+   "half": "other",
+   "family": "cnot_pmh",
+   "source": "qiskit",
+   "qubits": 50,
+   "ops": 2084,
+   "two_qubit": 2034
+  },
+  {
+   "key": "wide_qiskit_ising_2d_50",
+   "half": "other",
+   "family": "ising_2d",
+   "source": "qiskit",
+   "qubits": 50,
+   "ops": 860,
+   "two_qubit": 340
   }
  ],
  "left_out": [
@@ -545,6 +999,12 @@
   ],
   [
    "logic",
+   "qualtran_qrom",
+   "qrom_50",
+   "ValueError: after O3 50 qubits used, 3581 operations, 2293 two-qubit gates"
+  ],
+  [
+   "logic",
    "permanent",
    "permanent3x3-gc30-qc1872",
    "ValueError: 12 qubits used"
@@ -554,6 +1014,36 @@
    "permanent",
    "permanent2x2-gc3-qc39",
    "ValueError: 6 qubits used"
+  ],
+  [
+   "logic",
+   "hwb_ps",
+   "hwb16ps",
+   "ValueError: after O3 21 qubits used, 3028 operations, 1260 two-qubit gates"
+  ],
+  [
+   "logic",
+   "hwb_ps",
+   "hwb200ps",
+   "ValueError: 208 qubits used"
+  ],
+  [
+   "logic",
+   "hwb_ps",
+   "hwb9ps",
+   "ValueError: 13 qubits used"
+  ],
+  [
+   "logic",
+   "mcx_2_dirty_kg24",
+   "mcx_2_dirty_kg24_100",
+   "ValueError: after O3 100 qubits used, 3898 operations, 1146 two-qubit gates"
+  ],
+  [
+   "logic",
+   "multiplier_cumulative_h18",
+   "multiplier_cumulative_h18_100",
+   "ValueError: after O3 100 qubits used, 72130 operations, 31344 two-qubit gates"
   ],
   [
    "other",
@@ -1319,6 +1809,66 @@
   ],
   [
    "other",
+   "pennylane_basis_rotation",
+   "basis_rotation_100",
+   "ValueError: after O3 108 qubits used, 9126 operations, 1188 two-qubit gates"
+  ],
+  [
+   "other",
+   "pennylane_singles_doubles",
+   "singles_doubles_50",
+   "ValueError: after O3 56 qubits used, 9114 operations, 1750 two-qubit gates"
+  ],
+  [
+   "other",
+   "pennylane_singles_doubles",
+   "singles_doubles_100",
+   "ValueError: after O3 104 qubits used, 16926 operations, 3250 two-qubit gates"
+  ],
+  [
+   "other",
+   "pennylane_singles_doubles",
+   "singles_doubles_20",
+   "ValueError: after O3 24 qubits used, 3906 operations, 750 two-qubit gates"
+  ],
+  [
+   "other",
+   "pennylane_swap_network",
+   "swap_network_50",
+   "ValueError: after O3 50 qubits used, 3671 operations, 2414 two-qubit gates"
+  ],
+  [
+   "other",
+   "pennylane_swap_network",
+   "swap_network_100",
+   "ValueError: after O3 100 qubits used, 14707 operations, 9738 two-qubit gates"
+  ],
+  [
+   "other",
+   "pennylane_gate_fabric",
+   "gate_fabric_100",
+   "QASM2ParseError: \"<input>:98,0: 'gphase' is not defined in this scope\""
+  ],
+  [
+   "other",
+   "pennylane_gate_fabric",
+   "gate_fabric_20",
+   "QASM2ParseError: \"<input>:58,0: 'gphase' is not defined in this scope\""
+  ],
+  [
+   "other",
+   "pennylane_gate_fabric",
+   "gate_fabric_50",
+   "QASM2ParseError: \"<input>:73,0: 'gphase' is not defined in this scope\""
+  ],
+  [
+   "other",
+   "pennylane_simplified_two_design",
+   "simplified_two_design_100",
+   "ValueError: after O3 100 qubits used, 3867 operations, 297 two-qubit gates"
+  ],
+  [
+   "other",
    "bmw_quark_copula",
    "bmw_quark_copula_100",
    "ValueError: after O3 100 qubits used, 16450 operations, 9850 two-qubit gates"
@@ -1328,6 +1878,30 @@
    "bmw_quark_copula",
    "bmw_quark_copula_50",
    "ValueError: after O3 50 qubits used, 4475 operations, 2425 two-qubit gates"
+  ],
+  [
+   "other",
+   "hhl",
+   "hhl_100",
+   "ValueError: after O3 100 qubits used, 14608 operations, 6692 two-qubit gates"
+  ],
+  [
+   "other",
+   "cz_depth_line",
+   "cz_depth_line_50",
+   "ValueError: after O3 50 qubits used, 3649 operations, 2499 two-qubit gates"
+  ],
+  [
+   "other",
+   "square_heisenberg",
+   "square_heisenberg_N9",
+   "ValueError: 9 qubits used"
+  ],
+  [
+   "other",
+   "cnot_pmh",
+   "cnot_pmh_100",
+   "ValueError: after O3 100 qubits used, 8230 operations, 8130 two-qubit gates"
   ]
  ]
 }
