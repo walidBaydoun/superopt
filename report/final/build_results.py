@@ -78,16 +78,19 @@ def fig_quspect(plt, R):
         per = {k: v for k, v in R[test]["quspect"]["one_run"]["per_circuit"].items() if belongs(k)}
         ax.scatter([when["circuits"][k].get("qubits_used", when["circuits"][k]["qubits"]) for k in per], [v["ours_us"] / v["tool_us"] for v in per.values()],
                    s=15, marker=marker, facecolor="none", edgecolor=color, lw=0.9, label=label, zorder=2)
+    wide = {v["key"]: v for v in R["wide_test"]["tool"]["per_circuit"]}
+    ax.scatter([v["qubits"] for v in wide.values()], [v["ours_us"] / v["tool_us"] for v in wide.values()], s=17, marker="x", color="#CC79A7", lw=0.9,
+               label=f"wide test ({len(wide)})", zorder=2)
     ax.set_xscale("log", base=2), ax.set_yscale("log", base=2)
     ax.set_xticks([4, 8, 16, 32, 64, 128], ["4", "8", "16", "32", "64", "128"])
     ax.set_yticks([0.25, 0.5, 1, 2], ["0.25", "0.5", "1", "2"])
     ax.yaxis.set_minor_locator(NullLocator())
-    ax.set_xlim(2.5, 190), ax.set_ylim(0.13, 2.9)
+    ax.set_xlim(2.5, 190), ax.set_ylim(0.1, 2.9)
     ax.set_xlabel("qubits")
     ax.set_ylabel("our duration / quspect's")
     ax.text(180, 2.3, "quspect shorter", fontsize=8, color=GREY, ha="right")
-    ax.text(180, 0.145, "ours shorter", fontsize=8, color=GREY, ha="right")
-    fig.legend(loc="outside lower center", ncols=1, handletextpad=0.3)
+    ax.text(180, 0.112, "ours shorter", fontsize=8, color=GREY, ha="right")
+    fig.legend(loc="outside lower center", ncols=2, columnspacing=1, handletextpad=0.3)
     save(fig, "21_quspect_when")
     return fig
 
@@ -150,6 +153,16 @@ def table_tools(R):
         q = g["ours_over_tool_geomean"]
         out.append(f"{name} & {g['circuits']} & {pm(g['tool_cut'])} & {pm(g['ours_cut'])} & {q[0]:.2f} ({q[1]:.2f}--{q[2]:.2f}) & "
                    f"{g['win']} / {g['tie']} / {g['loss']}\\\\")
+    w, d = R["wide_test"]["tool"], R["dynamic_test"]
+    half = lambda name: [v for v in w["per_circuit"] if name in ("all", v["half"])]
+    for title, rows in (("Wide test, planned", [("quspect", w["all"], half("all")), ("\\quad logic", w["logic"], half("logic")), ("\\quad others", w["other"], half("other"))]),
+                        ("Dynamic test, planned", [("qlin, option", d["gates_option_against_qlin"]["all"], d["gates_option_against_qlin"]["per_circuit"]),
+                                                   ("qlin, normal", d["normal_version_against_qlin"]["all"], d["normal_version_against_qlin"]["per_circuit"])])):
+        out += ["\\midrule", f"\\multicolumn{{6}}{{@{{}}l}}{{\\emph{{{title}}}}}\\\\"]
+        for name, g, per in rows:
+            tool, ours = ([v[k] for v in per] for k in ("tool_cut", "ours_cut"))
+            out.append(f"{name} & {g['circuits']} & {pm((st.mean(tool), t_half(tool)))} & {pm((st.mean(ours), t_half(ours)))} & "
+                       f"{g['ratio']:.2f} ({g['ci95'][0]:.2f}--{g['ci95'][1]:.2f}) & {g['win']} / {g['tie']} / {g['loss']}\\\\")
     return out
 
 
@@ -177,9 +190,10 @@ def table_census(R):
 
 def table_combine(R):
     """Each compiler alone, the shorter circuit of the two, and each alone with the compile time of both."""
-    rows = ["With quspect", ("Suite", "final_compare_quspect"), ("Blind test", "blind_test_quspect"),
-            "With qlin, ours without gates in place of feed-forward", ("Suite", "final_compare_qlin"), ("Blind test", "blind_test_qlin"),
-            "With qlin, ours with gates in place of feed-forward", ("Suite", "final_compare_qlin_gates_option"), ("Blind test", "blind_test_qlin_gates_option")]
+    rows = ["With quspect", ("Suite", "final_compare_quspect"), ("Blind test", "blind_test_quspect"), ("Wide test", "wide_test_quspect"),
+            "With qlin, ours without gates in place of feed-forward", ("Suite", "final_compare_qlin"), ("Blind test", "blind_test_qlin"), ("Dynamic test", "dynamic_test_qlin"),
+            "With qlin, ours with gates in place of feed-forward", ("Suite", "final_compare_qlin_gates_option"), ("Blind test", "blind_test_qlin_gates_option"),
+            ("Dynamic test", "dynamic_test_qlin_gates_option")]
     out = []
     for r in rows:
         if isinstance(r, str):
@@ -197,7 +211,8 @@ RESULTS = ("mapping_search", "final_compare", "final_compare_rows", "blind_test"
            "time_search", "dynamic_pairs", "population_time", "search_mode_benchmarks", "census_search", "physical_search",
            "standard_suites", "coverage_clifford", "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford",
            "census_clifford_t", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "matcher_reach", "rule_length",
-           "gates_for_feedforward", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives", "follow_up", "best_of_both")
+           "gates_for_feedforward", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives", "follow_up", "best_of_both", "wide_test",
+           "wide_test_circuits", "wide_test_verify", "dynamic_test", "dynamic_test_losses", "blind_test_rows")
 
 
 def fill(tex, name, rows):
@@ -298,19 +313,49 @@ def claims(R):
     yield f"On the {qa['circuits']} suite circuits ours are shorter on {qa['win']} and longer on {qa['loss']}, and take {faster:.1f}\\% less time on average"
     yield (f"ours are shorter on only {ba['win']} of {ba['circuits']} and longer on {ba['loss']}, and take {slower:.1f}\\% more time. quspect cuts "
            f"{ba['tool_cut'][0]:.1f}\\% there and we cut {ba['ours_cut'][0]:.1f}\\%")
-    yield (f"ours are shorter on {sw['win_tie_loss'][0]} of {sw['circuits']} in the suite (a cut of {sw['ours_cut']:.1f}\\% against {sw['quspect_cut']:.1f}\\%) "
-           f"and on {bw['win_tie_loss'][0]} of {bw['circuits']} in the blind test ({bw['ours_cut']:.1f}\\% against {bw['quspect_cut']:.1f}\\%)")
-    if max(w["suite"]["ratio_from_qubits"].values()) < 1 and [k for k, v in w["blind"]["ratio_from_qubits"].items() if v < 1][0] == "17":
-        yield "On the suite this holds for every limit between 8 and 50 qubits. In the blind test it starts at 17"
-    if sw["ratio_ci95_families"][1] < 1 < bw["ratio_ci95_families"][1]:
-        yield f"below 1 on the suite but includes 1 in the blind test, whose {bw['circuits']} wide circuits come from {bw['families']} families"
+    W, D = R["wide_test"]["tool"], R["dynamic_test"]
+    less = lambda x: f"{100 * (1 - x) + 1e-9:.1f}\\%"
+    a, lo, ot = W["all"], W["logic"], W["other"]
+    if R["wide_test"]["verdict"] == "holds":
+        yield (f"The claim holds: ours is shorter on {a['win']} of {a['circuits']} circuits and longer on {a['loss']}, and takes {less(a['ratio'])} less time (95\\% interval "
+               f"{less(a['ci95'][1])} to {less(a['ci95'][0])})")
+        yield f"for a claim fixed before the run, our circuits take {less(a['ratio'])} less time than those of quspect"
+        yield f"are ahead on wide circuits, by {less(a['ratio'])} in a test planned"
+    yield f"On the {ot['circuits']} other circuits ours takes {less(ot['ratio'])} less time and is shorter on {ot['win']}"
+    if lo["ci95"][0] < 1 < lo["ci95"][1]:
+        yield f"level, with a ratio of {lo['ratio']:.2f} ({lo['ci95'][0]:.2f} to {lo['ci95'][1]:.2f}) and {lo['win']} circuits to {lo['loss']}"
+    listed = R["wide_test_circuits"]["circuits"]
+    yield (f"It has {len(listed)} circuits of {min(x['qubits'] for x in listed)} to {max(x['qubits'] for x in listed)} qubits from {a['families']} families: "
+           f"{sum(x['half'] == 'logic' for x in listed)} of reversible logic")
+    g, n = D["gates_option_against_qlin"]["all"], D["normal_version_against_qlin"]["all"]
+    if (g["verdict"], n["verdict"]) == ("holds", "fails"):
+        yield (f"it is shorter than qlin on {g['win']} of {g['circuits']} circuits, equal on {g['tie']} and longer on {g['loss']}, and takes {less(g['ratio'])} less time "
+               f"(95\\% interval {less(g['ci95'][1])} to {less(g['ci95'][0])})")
+        yield f"shorter on {n['win']} and longer on {n['loss']}, and takes {100 * n['ratio'] - 100:.1f}\\% more time (ratio {n['ci95'][0]:.2f} to {n['ci95'][1]:.2f})"
+    tfim = {}
+    for r in R["dynamic_test_losses"]:
+        if "tfim" in r["key"]:
+            tfim.setdefault(r["key"], []).append((r["split"]["us"], r["qlin_us"]))
+    split, theirs = ([st.mean(x[i] for x in tfim[k]) for k in sorted(tfim)] for i in (0, 1))
+    yield "take {:.1f}, {:.1f} and {:.1f}~$\\mu$s with the unchanged compiler, against {:.1f}, {:.1f} and {:.1f}~$\\mu$s for qlin".format(*split, *theirs)
+    first = {}
+    for r in R["blind_test_rows"]:
+        if r.get("tool_name") == "quspect" and "error" not in r:
+            first.setdefault(r["key"], []).append(100 * (1 - r["tool"]["each_ns"][0] / r["o3"]["ns"]))
+    if len(first) == ba["circuits"]:
+        yield f"from the same input as ours it cuts {st.mean(st.mean(x) for x in first.values()):.1f}\\%"
+    v = R["wide_test_verify"]
+    if not v["not_legal"] and v["ours"]["largest"] < 2.6e-5 and v["quspect"]["largest"] < 1.2e-5 and len(v["quspect"]["over_1e-9"]) == 1:
+        yield (f"For the {v['circuits']} circuits of the wide test with at most 22 qubits we simulated the outputs of one seed. Of ours, {v['ours']['simulated']} could be simulated "
+               f"and agree with the input, {v['ours']['simulated'] - len(v['ours']['over_1e-9'])} of them")
+        yield f"All {v['quspect']['simulated']} outputs of quspect agree too"
     kinds = w["kinds"]
     k5 = [kinds[k] for k in ("SWAP test and kNN", "Bernstein-Vazirani, Deutsch-Jozsa", "Modular and Draper adders", "GF(2^n) multipliers", "GHZ and cat states")]
     yield f"SWAP test and kNN ({k5[0]['ours_cut']:.1f}\\% against {k5[0]['quspect_cut']:.1f}\\%)"
     if not any(k["win_tie_loss"][2] for k in k5):
         yield f"On these {sum(k['circuits'] for k in k5)} circuits ours is never longer"
     share = lambda name, i: f"{kinds[name]['win_tie_loss'][i]} of the {kinds[name]['circuits']}"
-    yield f"We also win on {share('Random, supremacy, quantum volume', 0)} random"
+    yield f"It is also shorter on {share('Random, supremacy, quantum volume', 0)} random"
     rv, tof, add, mul = (kinds[k] for k in ("RevLib", "Toffoli chains", "Ripple-carry adders", "Integer multipliers"))
     if rv["win_tie_loss"] == [0, 0, 25] and tof["win_tie_loss"] == [0, 0, 8]:
         yield f"on all 25 RevLib circuits, where it cuts {rv['quspect_cut']:.1f}\\% and we cut {rv['ours_cut']:.1f}\\%, and on all eight Toffoli chains"
@@ -324,13 +369,17 @@ def claims(R):
     two = R["best_of_both"]
     alone = lambda k: [two[k]["control"]["cut_against_o3"][x] for x in ("tool_more_tries", "ours_more_tries")]
     both = lambda k: two[k]["cut_against_o3"]["best_of_both"]
-    less = lambda k: [100 * (1 - x) for x in two[k]["control"]["best_over_ours_more_tries"]]
+    gain = lambda k: [100 * (1 - x) for x in two[k]["control"]["best_over_ours_more_tries"]]
     bk, sk = "blind_test_quspect", "final_compare_quspect"
     yield f"The combination cuts {both(bk):.1f}\\% in the blind test. With the same time quspect alone reaches {alone(bk)[0] + 1e-9:.1f}\\% and ours alone {alone(bk)[1]:.1f}\\%"
     yield f"On the suite the combination cuts {both(sk):.1f}\\%, against {alone(sk)[0] + 1e-9:.1f}\\% and {alone(sk)[1]:.1f}\\%"
-    x, y = less(bk), less(sk)
+    x, y = gain(bk), gain(sk)
     yield (f"take {x[0]:.1f}\\% less time than ours with more tries in the blind test (95\\% interval {x[2]:.1f}\\% to {x[1]:.1f}\\%) and {y[0]:.1f}\\% less on the suite "
            f"({y[2]:.1f}\\% to {y[1]:.1f}\\%)")
+    r = two["wide_test_quspect"]["control"]["best_over_ours_more_tries"]
+    yield f"the combination cuts {both('wide_test_quspect'):.1f}\\% and ours with the same time {alone('wide_test_quspect')[1] + 1e-9:.1f}\\%, and the interval of the ratio ({r[1]:.2f} to {r[2]:.2f})"
+    yield (f"takes {gain('dynamic_test_qlin')[0]:.1f}\\% less time than our normal version with more tries, but only {gain('dynamic_test_qlin_gates_option')[0]:.1f}\\% less than "
+           "the version with the option")
     n, g = "blind_test_qlin", "blind_test_qlin_gates_option"
     yield f"the two together cut {both(n):.1f}\\%, against {alone(n)[1]:.1f}\\% for ours with more tries"
     r = two[g]["control"]["best_over_ours_more_tries"]

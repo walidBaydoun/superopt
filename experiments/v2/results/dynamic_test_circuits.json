@@ -1,0 +1,632 @@
+{
+ "circuits": [
+  {
+   "key": "dynamic_dynamarq_fanout_5",
+   "group": "gates",
+   "family": "fanout",
+   "source": "dynamarq",
+   "qubits": 11,
+   "ops": 40,
+   "conditions": 4,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_stim_color_code_3_4",
+   "group": "codes",
+   "family": "color_code",
+   "source": "stim",
+   "qubits": 10,
+   "ops": 142,
+   "conditions": 0,
+   "resets": 12
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_2_ahead",
+   "group": "patterns",
+   "family": "mbqc_ising",
+   "source": "graphix",
+   "qubits": 10,
+   "ops": 59,
+   "conditions": 9,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_select_8",
+   "group": "arithmetic",
+   "family": "pennylane_select",
+   "source": "pennylane",
+   "qubits": 8,
+   "ops": 148,
+   "conditions": 5,
+   "resets": 5
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_5_2",
+   "group": "algorithms",
+   "family": "tfim",
+   "source": "dynamarq",
+   "qubits": 9,
+   "ops": 98,
+   "conditions": 8,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_random_dynamic_3",
+   "group": "random",
+   "family": "random_dynamic",
+   "source": "bqcp",
+   "qubits": 3,
+   "ops": 47,
+   "conditions": 1,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_dynamarq_cnot_ladder_8",
+   "group": "gates",
+   "family": "cnot_ladder",
+   "source": "dynamarq",
+   "qubits": 15,
+   "ops": 50,
+   "conditions": 7,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_mqt_shors_nine_qubit_code_17",
+   "group": "codes",
+   "family": "shors_nine_qubit_code",
+   "source": "mqt",
+   "qubits": 17,
+   "ops": 79,
+   "conditions": 12,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_graphix_mbqc_toffoli_1_ahead",
+   "group": "patterns",
+   "family": "mbqc_toffoli",
+   "source": "graphix",
+   "qubits": 11,
+   "ops": 69,
+   "conditions": 8,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "group": "arithmetic",
+   "family": "qualtran_add",
+   "source": "qualtran",
+   "qubits": 11,
+   "ops": 74,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_cutting_wire_cut_4",
+   "group": "algorithms",
+   "family": "wire_cut",
+   "source": "cutting",
+   "qubits": 5,
+   "ops": 76,
+   "conditions": 0,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_bqcp_random_dynamic_4",
+   "group": "random",
+   "family": "random_dynamic",
+   "source": "bqcp",
+   "qubits": 4,
+   "ops": 75,
+   "conditions": 1,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_dynamarq_long_range_cnot_12",
+   "group": "gates",
+   "family": "long_range_cnot",
+   "source": "dynamarq",
+   "qubits": 14,
+   "ops": 43,
+   "conditions": 2,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_stim_color_code_3_2",
+   "group": "codes",
+   "family": "color_code",
+   "source": "stim",
+   "qubits": 10,
+   "ops": 85,
+   "conditions": 0,
+   "resets": 6
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_3_ahead",
+   "group": "patterns",
+   "family": "mbqc_rotation",
+   "source": "graphix",
+   "qubits": 5,
+   "ops": 29,
+   "conditions": 5,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "group": "arithmetic",
+   "family": "qualtran_controlled_add",
+   "source": "qualtran",
+   "qubits": 12,
+   "ops": 101,
+   "conditions": 5,
+   "resets": 5
+  },
+  {
+   "key": "dynamic_mqt_mlqae_3",
+   "group": "algorithms",
+   "family": "mlqae",
+   "source": "mqt",
+   "qubits": 3,
+   "ops": 642,
+   "conditions": 0,
+   "resets": 9
+  },
+  {
+   "key": "dynamic_bqcp_random_dynamic_8",
+   "group": "random",
+   "family": "random_dynamic",
+   "source": "bqcp",
+   "qubits": 8,
+   "ops": 354,
+   "conditions": 3,
+   "resets": 4
+  },
+  {
+   "key": "dynamic_dynamarq_long_range_cnot_sparse_12",
+   "group": "gates",
+   "family": "long_range_cnot_sparse",
+   "source": "dynamarq",
+   "qubits": 25,
+   "ops": 93,
+   "conditions": 2,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_stim_color_code_3_3",
+   "group": "codes",
+   "family": "color_code",
+   "source": "stim",
+   "qubits": 10,
+   "ops": 103,
+   "conditions": 0,
+   "resets": 9
+  },
+  {
+   "key": "dynamic_graphix_mbqc_fourier_2_ahead",
+   "group": "patterns",
+   "family": "mbqc_fourier",
+   "source": "graphix",
+   "qubits": 6,
+   "ops": 31,
+   "conditions": 5,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_semi_adder_2",
+   "group": "arithmetic",
+   "family": "pennylane_semi_adder",
+   "source": "pennylane",
+   "qubits": 5,
+   "ops": 21,
+   "conditions": 1,
+   "resets": 1
+  },
+  {
+   "key": "dynamic_qasmbench_shor_n5_5",
+   "group": "algorithms",
+   "family": "shor_n5",
+   "source": "qasmbench",
+   "qubits": 5,
+   "ops": 98,
+   "conditions": 4,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_openqasm_chain_teleport_2",
+   "group": "gates",
+   "family": "chain_teleport",
+   "source": "openqasm",
+   "qubits": 5,
+   "ops": 20,
+   "conditions": 4,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ansatz_3_ahead",
+   "group": "patterns",
+   "family": "mbqc_ansatz",
+   "source": "graphix",
+   "qubits": 12,
+   "ops": 71,
+   "conditions": 13,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_constant_4",
+   "group": "arithmetic",
+   "family": "qualtran_add_constant",
+   "source": "qualtran",
+   "qubits": 11,
+   "ops": 80,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_cutting_gate_cut_10",
+   "group": "algorithms",
+   "family": "gate_cut",
+   "source": "cutting",
+   "qubits": 10,
+   "ops": 179,
+   "conditions": 0,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_mqt_teleportation_12",
+   "group": "gates",
+   "family": "teleportation",
+   "source": "mqt",
+   "qubits": 12,
+   "ops": 36,
+   "conditions": 8,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_1_ahead",
+   "group": "patterns",
+   "family": "mbqc_ising",
+   "source": "graphix",
+   "qubits": 7,
+   "ops": 35,
+   "conditions": 6,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_constant_3",
+   "group": "arithmetic",
+   "family": "qualtran_less_than_constant",
+   "source": "qualtran",
+   "qubits": 8,
+   "ops": 89,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_5",
+   "group": "algorithms",
+   "family": "tfim",
+   "source": "dynamarq",
+   "qubits": 5,
+   "ops": 117,
+   "conditions": 10,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_8",
+   "group": "gates",
+   "family": "fanout",
+   "source": "dynamarq",
+   "qubits": 17,
+   "ops": 69,
+   "conditions": 5,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_3",
+   "group": "patterns",
+   "family": "mbqc_rotation",
+   "source": "graphix",
+   "qubits": 7,
+   "ops": 36,
+   "conditions": 7,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+   "group": "arithmetic",
+   "family": "qualtran_out_of_place_adder",
+   "source": "qualtran",
+   "qubits": 10,
+   "ops": 74,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_cutting_wire_cut_6",
+   "group": "algorithms",
+   "family": "wire_cut",
+   "source": "cutting",
+   "qubits": 7,
+   "ops": 106,
+   "conditions": 0,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_dynamarq_cnot_ladder_5",
+   "group": "gates",
+   "family": "cnot_ladder",
+   "source": "dynamarq",
+   "qubits": 9,
+   "ops": 32,
+   "conditions": 4,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ansatz_2_ahead",
+   "group": "patterns",
+   "family": "mbqc_ansatz",
+   "source": "graphix",
+   "qubits": 8,
+   "ops": 47,
+   "conditions": 9,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_multi_and_5",
+   "group": "arithmetic",
+   "family": "qualtran_multi_and",
+   "source": "qualtran",
+   "qubits": 9,
+   "ops": 73,
+   "conditions": 4,
+   "resets": 4
+  },
+  {
+   "key": "dynamic_cutting_gate_cut_8",
+   "group": "algorithms",
+   "family": "gate_cut",
+   "source": "cutting",
+   "qubits": 8,
+   "ops": 144,
+   "conditions": 0,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_dynamarq_long_range_cnot_6",
+   "group": "gates",
+   "family": "long_range_cnot",
+   "source": "dynamarq",
+   "qubits": 8,
+   "ops": 25,
+   "conditions": 2,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_1",
+   "group": "patterns",
+   "family": "mbqc_ising",
+   "source": "graphix",
+   "qubits": 12,
+   "ops": 61,
+   "conditions": 12,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_4",
+   "group": "arithmetic",
+   "family": "qualtran_subtract",
+   "source": "qualtran",
+   "qubits": 11,
+   "ops": 86,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_2",
+   "group": "algorithms",
+   "family": "tfim",
+   "source": "dynamarq",
+   "qubits": 5,
+   "ops": 54,
+   "conditions": 4,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_dynamarq_long_range_cnot_sparse_6",
+   "group": "gates",
+   "family": "long_range_cnot_sparse",
+   "source": "dynamarq",
+   "qubits": 13,
+   "ops": 49,
+   "conditions": 2,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_7_ahead",
+   "group": "patterns",
+   "family": "mbqc_rotation",
+   "source": "graphix",
+   "qubits": 9,
+   "ops": 56,
+   "conditions": 9,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "group": "arithmetic",
+   "family": "pennylane_controlled_semi_adder",
+   "source": "pennylane",
+   "qubits": 9,
+   "ops": 96,
+   "conditions": 2,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_cutting_wire_cut_8",
+   "group": "algorithms",
+   "family": "wire_cut",
+   "source": "cutting",
+   "qubits": 9,
+   "ops": 146,
+   "conditions": 0,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_openqasm_chain_teleport_3",
+   "group": "gates",
+   "family": "chain_teleport",
+   "source": "openqasm",
+   "qubits": 7,
+   "ops": 28,
+   "conditions": 6,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "group": "arithmetic",
+   "family": "qualtran_qrom",
+   "source": "qualtran",
+   "qubits": 8,
+   "ops": 98,
+   "conditions": 4,
+   "resets": 4
+  },
+  {
+   "key": "dynamic_cutting_gate_cut_4",
+   "group": "algorithms",
+   "family": "gate_cut",
+   "source": "cutting",
+   "qubits": 4,
+   "ops": 70,
+   "conditions": 0,
+   "resets": 0
+  }
+ ],
+ "left_out": [
+  [
+   "patterns",
+   "mbqc_ising",
+   "mbqc_ising-3_1",
+   "ValueError: qlin: 21 qubits is more than the limit of 12"
+  ],
+  [
+   "patterns",
+   "mbqc_ising",
+   "mbqc_ising-4_1",
+   "ValueError: qlin: 30 qubits is more than the limit of 12"
+  ],
+  [
+   "algorithms",
+   "tfim",
+   "tfim-10_2",
+   "ValueError: qlin: 19 qubits is more than the limit of 12"
+  ],
+  [
+   "gates",
+   "cnot_ladder",
+   "cnot_ladder-12",
+   "ValueError: qlin: over 120 s"
+  ],
+  [
+   "arithmetic",
+   "qualtran_greater_than",
+   "qualtran_greater_than-4",
+   "ValueError: not dynamic after O3"
+  ],
+  [
+   "arithmetic",
+   "qualtran_greater_than",
+   "qualtran_greater_than-3",
+   "ValueError: not dynamic after O3"
+  ],
+  [
+   "arithmetic",
+   "qualtran_greater_than",
+   "qualtran_greater_than-2",
+   "ValueError: not dynamic after O3"
+  ],
+  [
+   "algorithms",
+   "quantum_metropolis",
+   "quantum_metropolis-7",
+   "ValueError: a measurement or reset inside a conditional block"
+  ],
+  [
+   "algorithms",
+   "quantum_metropolis",
+   "quantum_metropolis-5",
+   "ValueError: a measurement or reset inside a conditional block"
+  ],
+  [
+   "codes",
+   "color_code",
+   "color_code-5_2",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "patterns",
+   "mbqc_fourier",
+   "mbqc_fourier-3_ahead",
+   "ValueError: qlin: 13 qubits is more than the limit of 12"
+  ],
+  [
+   "algorithms",
+   "tfim",
+   "tfim-5_5",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "patterns",
+   "mbqc_toffoli",
+   "mbqc_toffoli-1",
+   "ValueError: qlin: 33 qubits is more than the limit of 12"
+  ],
+  [
+   "patterns",
+   "mbqc_fourier",
+   "mbqc_fourier-3",
+   "ValueError: qlin: 36 qubits is more than the limit of 12"
+  ],
+  [
+   "patterns",
+   "mbqc_fourier",
+   "mbqc_fourier-2",
+   "ValueError: qlin: 14 qubits is more than the limit of 12"
+  ],
+  [
+   "patterns",
+   "mbqc_ansatz",
+   "mbqc_ansatz-4",
+   "ValueError: qlin: 34 qubits is more than the limit of 12"
+  ],
+  [
+   "patterns",
+   "mbqc_ansatz",
+   "mbqc_ansatz-4_ahead",
+   "ValueError: qlin: 16 qubits is more than the limit of 12"
+  ],
+  [
+   "patterns",
+   "mbqc_ansatz",
+   "mbqc_ansatz-2",
+   "ValueError: qlin: 16 qubits is more than the limit of 12"
+  ],
+  [
+   "algorithms",
+   "mlqae",
+   "mlqae-7",
+   "ValueError: 7 qubits, 3484 operations"
+  ],
+  [
+   "algorithms",
+   "mlqae",
+   "mlqae-5",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "patterns",
+   "mbqc_ansatz",
+   "mbqc_ansatz-3",
+   "ValueError: qlin: 25 qubits is more than the limit of 12"
+  ]
+ ]
+}
