@@ -605,16 +605,9 @@ Up to 5, no alternatives & 11.7 & 8.5 to 15.9 & 7.9 & 5.3\\
 \end{table}
 
 \subsection{Dynamic Against Normal Versions}\label{sec:dynamic}
-Do shorter dynamic circuits make it worthwhile to replace two-qubit gates by measurement and feed-forward? We built several normal and several dynamic versions of seven known tasks at 28 task sizes, 109 circuits in all, and compiled each with every method up to the joint search with SABRE's mappings; the time-routed search came later and was not tested here. The answer on this device is no (Fig.~\ref{fig:dynamic}): the best normal version is faster in all 28 cases, under every compiler. One round of measurement and feed-forward costs at least 2.88~$\mu$s, while a tree of CX gates along the couplers reaches 128 qubits in 1.5~$\mu$s. The joint search does shorten the dynamic versions themselves, by \cut{12.2}{5.4} on 41 circuits.
+Do shorter dynamic circuits make it worthwhile to replace two-qubit gates by measurement and feed-forward? We built several normal and several dynamic versions of seven known tasks (GHZ state, QFT, phase estimation, Bernstein--Vazirani, CX fan-out, parity and multi-controlled $X$) at 28 task sizes, 109 circuits in all, and compiled each with every method up to the joint search with SABRE's mappings; the time-routed search came later and was not tested here. The answer on this device is no: the best normal version is faster in all 28 cases, under every compiler. One round of measurement and feed-forward costs at least 2.88~$\mu$s, while a tree of CX gates along the couplers reaches 128 qubits in 1.5~$\mu$s. The joint search does shorten the dynamic versions themselves, by \cut{12.2}{5.4} on 41 circuits.
 
 The choice of the versions decides the outcome. Compared only with the textbook CX chain, the dynamic GHZ state looks better at 64 qubits; a normal version grown along the couplers takes 3.35~$\mu$s against its 5.56~$\mu$s. We measured time only. Dynamic versions can still save qubits or two-qubit gates.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/23_dynamic_vs_normal.pdf}
-\caption{Fastest normal and fastest dynamic version of seven tasks, by number of qubits, after the joint search (modeled time, mean over six seeds). At 128 qubits the constant-depth dynamic Bernstein--Vazirani circuit does not fit on the device, and the remaining version reuses one qubit.}
-\label{fig:dynamic}
-\end{figure}
 
 \section{Results: Other Compilers}\label{sec:tools}
 \subsection{Rules of the Comparison}

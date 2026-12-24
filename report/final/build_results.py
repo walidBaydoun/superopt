@@ -158,34 +158,6 @@ def fig_joint(plt, R):
     return fig
 
 
-def fig_dynamic(plt, R):
-    best = R["dynamic_pairs"]["best"]
-    names = {"ghz": "GHZ state", "qft": "QFT", "qpe": "phase estimation", "bv": "Bernstein-Vazirani",
-             "fanout": "CX fan-out", "parity": "parity", "mcx": "multi-controlled X"}
-    keys, y, pos = list(best), [], 0.0
-    for i, k in enumerate(keys):
-        if i and k.split("-")[0] != keys[i - 1].split("-")[0]:
-            pos += 0.8
-        y.append(pos)
-        pos += 1
-    fig, ax = plt.subplots(figsize=(3.45, 4.7), layout="constrained")
-    normal = [best[k]["joint"]["normal"][0] for k in keys]
-    dynamic = [best[k]["joint"]["dynamic"][0] for k in keys]
-    ax.hlines(y, normal, dynamic, color="#BBBBBB", lw=1.2, zorder=1)
-    ax.scatter(normal, y, s=18, color=BLUE, marker="o", label="best normal version", zorder=2)
-    ax.scatter(dynamic, y, s=20, color=ORANGE, marker="s", label="best dynamic version", zorder=2)
-    ax.set_xscale("log")
-    ax.set_xticks([2, 5, 10, 20, 50, 100], ["2", "5", "10", "20", "50", "100"])
-    ax.minorticks_off()
-    ax.grid(axis="x", color="#E5E5E5", lw=0.6), ax.set_axisbelow(True)
-    ax.set_yticks(y, [f"{names[k.split('-')[0]]}, {k.split('-')[1]}" for k in keys])
-    ax.set_ylim(max(y) + 0.8, -0.8)
-    ax.set_xlabel("duration after the joint search (µs)")
-    fig.legend(loc="outside lower center", ncols=2, handletextpad=0.2, columnspacing=1)
-    save(fig, "23_dynamic_vs_normal")
-    return fig
-
-
 def rows_of(name):
     """A summary table of the first version's evaluation (experiments/final_100/analysis)."""
     import csv
@@ -494,7 +466,7 @@ def main():
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         style(plt)
-        for draw in (fig_random, fig_quspect, fig_joint, fig_dynamic, fig_families, fig_rule_families, fig_copy):
+        for draw in (fig_random, fig_quspect, fig_joint, fig_families, fig_rule_families, fig_copy):
             plt.close(draw(plt, R))
         tex = (HERE / "report.tex").read_text(encoding="utf-8")
         for name, make in TABLES.items():
