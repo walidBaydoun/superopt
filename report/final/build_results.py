@@ -4,7 +4,7 @@
     python build_results.py --check             # the check alone
     python build_results.py --results DIR       # other folder with the result files
 
-Everything is read from experiments/v2/results and experiments/final_100/analysis; nothing is measured here. The check builds the
+Everything is read from experiments/v2/results; nothing is measured here. The check builds the
 sentence fragments that carry a number from the result files and looks for them in report.tex,
 so a number that no longer matches its file is reported and the script exits with status 1.
 """
@@ -155,65 +155,6 @@ def fig_joint(plt, R):
     ax.set_ylabel("duration cut vs. O3 (%)")
     fig.legend(loc="outside lower center", ncols=1, markerscale=1.8, handletextpad=0.3)
     save(fig, "22_joint_search")
-    return fig
-
-
-def rows_of(name):
-    """A summary table of the first version's evaluation (experiments/final_100/analysis)."""
-    import csv
-    with open(HERE.parents[1] / "experiments" / "final_100" / "analysis" / f"{name}.csv", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
-
-
-def fig_families(plt, R):
-    d = {(r["family"], r["pipeline"]): r for r in rows_of("benchmark_family_improvements") if r["baseline"] == "matched_o3_dyn"}
-    arms = [("ecc_kingston", "ECC-K", BLUE, None), ("ecc_weight", "ECC-W", "#BBBBBB", None)]
-    names = ["Random dynamic", "Iterative QPE", "Teleportation", "Repetition code", "Dynamic GHZ"]
-    fig, ax = plt.subplots(figsize=(3.45, 2.5), layout="constrained")
-    for a, (key, label, color, hatch) in enumerate(arms):
-        ax.barh([i + (a - 0.5) * 0.38 for i in range(len(names))], [float(d[n, key]["aggregate_improvement_pct"]) for n in names],
-                height=0.36, color=color, hatch=hatch, edgecolor="white", lw=0.4, label=label)
-    ax.set_yticks(range(len(names)), [f"{n} ({d[n, 'ecc_kingston']['benchmarks']})" for n in names], fontsize=8)
-    ax.invert_yaxis()
-    ax.set_xlabel("cut in summed duration vs. Matched (%)")
-    ax.grid(axis="x", color="#E5E5E5", lw=0.6), ax.set_axisbelow(True)
-    fig.legend(loc="outside lower center", ncols=2, handlelength=1.4)
-    save(fig, "10_benchmark_families")
-    return fig
-
-
-def fig_rule_families(plt, R):
-    d = {}
-    for r in rows_of("rule_family_summary"):
-        d.setdefault(r["family"], {})[r["strategy"]] = int(r["applications"])
-    top = sorted(d, key=lambda f: -d[f].get("ecc_kingston", 0))[:11]
-
-    def name(f):
-        words = {"oneq": "1-qubit", "cx": "CX", "meas": "measurement"}
-        parts = [p.rsplit("_", 1) for p in f.split("__")]
-        return ", ".join(("+" if way == "up" else "\u2212") + words.get(k, k) for k, way in sorted(parts, key=lambda p: p[1] != "up"))
-    fig, ax = plt.subplots(figsize=(3.45, 3.3), layout="constrained")
-    for a, (key, label, color) in enumerate([("ecc_kingston", "ECC-K", BLUE), ("ecc_weight", "ECC-W", "#BBBBBB")]):
-        ax.barh([i + (a - 0.5) * 0.38 for i in range(len(top))], [d[f].get(key, 0) for f in top], height=0.36, color=color, label=label)
-    ax.set_yticks(range(len(top)), [name(f) for f in top])
-    ax.invert_yaxis()
-    ax.set_xlabel("rewrites applied")
-    fig.legend(loc="outside lower center", ncols=2, handlelength=1.4)
-    save(fig, "14_rule_family_frequency")
-    return fig
-
-
-def fig_copy(plt, R):
-    d = rows_of("copy_sensitivity_summary")
-    fig, ax = plt.subplots(figsize=(3.45, 2.8), layout="constrained")
-    for key, label, color, marker, dash in [("matched_o3_dyn", "Matched", GREY, "D", ":"), ("ecc_kingston", "ECC-K", BLUE, "o", "-")]:
-        p = sorted((int(r["copy_ns"]), float(r["total_duration_ns"]) / 1000) for r in d if r["pipeline"] == key)
-        ax.plot(*zip(*p), color=color, marker=marker, ms=3.5, lw=1.2, ls=dash, label=label)
-    ax.set_ylim(0, 1400)
-    ax.set_xlabel("assumed copy latency (ns)")
-    ax.set_ylabel("total duration (\u00b5s)")
-    fig.legend(loc="outside lower center", ncols=2)
-    save(fig, "16_copy_sensitivity")
     return fig
 
 
@@ -466,7 +407,7 @@ def main():
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         style(plt)
-        for draw in (fig_random, fig_quspect, fig_joint, fig_families, fig_rule_families, fig_copy):
+        for draw in (fig_random, fig_quspect, fig_joint):
             plt.close(draw(plt, R))
         tex = (HERE / "report.tex").read_text(encoding="utf-8")
         for name, make in TABLES.items():
@@ -685,11 +626,6 @@ def claims(R):
     x = R["random_sim_check"]["all"]
     eq, zero = x["sim"]["equivalent"], x["sim"]["equivalent_on_zero_input"]
     yield f"decides {eq + zero} of the {x['outputs']} outputs that QCEC left open, {eq} of them for every input and {zero} for"
-    first = {(x["pipeline"]): x for x in rows_of("main_summary")}
-    fid = {x["pipeline"]: float(x["mean_fidelity_idle"]) for x in rows_of("fidelity_summary")}
-    yield f"rises from {fid['matched_o3_dyn']:.4f} for \\matched\\ to {fid['ecc_kingston']:.4f} for \\ecck"
-    for k in ("o3", "o3_dyn", "matched_o3_dyn", "ecc_weight", "ecc_kingston"):
-        yield f"{float(first[k]['total_duration_us']):.3f} & {float(first[k]['total_weighted_cost']):.2f} & {first[k]['total_cz']}"
 
 
 def check(R):

@@ -67,7 +67,7 @@ Fig.~\ref{fig:example} shows the idea on one rule. Measuring the same qubit twic
 \label{fig:example}
 \end{figure}
 
-This report covers two versions of the work. The \emph{first version} enumerated Clifford circuits of up to four operations on three qubits and applied the resulting rules with a simple window matcher. The \emph{second version}, which is the main subject here, adds the $T$ gate, complete coverage, a fourth qubit, a fifth operation and rotations by any angle; replaces the matcher by one that works on the dependency graph; searches on the scheduled duration instead of accepting rewrites one by one; runs that search after routing too; and routes the circuit by the device's clock. Every rewrite by a rule is proved.
+The work has two versions. The \emph{first version} enumerated Clifford circuits of up to four operations on three qubits and applied the resulting rules with a simple window matcher. The \emph{second version}, the subject of this report, adds the $T$ gate, complete coverage, a fourth qubit, a fifth operation and rotations by any angle; replaces the matcher by one that works on the dependency graph; searches on the scheduled duration instead of accepting rewrites one by one; runs that search after routing too; and routes the circuit by the device's clock. Every rewrite by a rule is proved. The first version appears here only where it is compared with the second. It also had whole-program methods, which are left out because they need extra assumptions about a program's input and output; their code is on GitHub.
 
 Our main contributions are:
 \begin{itemize}
@@ -259,7 +259,7 @@ Total & 2--11 logical qubits & 100\\
 \textbf{Blind test.} For the current version we therefore added 97 circuits that the project had never used. They come from Feynman~\cite{amy2019feynman} (25), RevLib~\cite{wille2008revlib} in the files of Zulehner et al.~\cite{zulehner2019efficient} (25), VeriQBench~\cite{chen2022veriqbench} (25, of which 3 are dynamic) and qlin's own benchmarks~\cite{malarchick2026qlin} (22, all dynamic). A fixed rule chose them: at most 25 per source in the order of a hash, without any algorithm that is in the 180, and with at most 156 qubits and 3,000 operations. The list was committed to the repository before any compiler ran on it, and the search was not changed afterwards.
 
 \subsection{Baselines}
-The first version compares five pipelines:
+On the 100 benchmarks the pipelines have these names:
 \begin{itemize}
 \item \textsc{O3}: Qiskit's highest standard level.
 \item \raggedright\textsc{Dyn}: O3 plus four dynamic-circuit passes that Qiskit has but does not run by default: \texttt{RemoveResetInZeroState}, \texttt{RemoveFinalReset}, \texttt{OptimizeSwap\allowbreak BeforeMeasure} and \texttt{ResetAfterMeasure\allowbreak Simplification}.\par
@@ -817,88 +817,9 @@ Every rewrite by a rule in the second version's passes and searches is proved by
 \end{itemize}
 The implementation has 1,052 automated tests, and all pass.
 
-\section{First Version}\label{sec:first}
-This section keeps the results of the first version, with its window matcher and Clifford rules, because it is the only part of the work with simulated fidelity. The first version also had whole-program methods, which are left out of this report because they need extra assumptions about a program's input and output; their code is on GitHub.
-
-\subsection{Rule Database}
-The first search yields 149,254 rules, including 38,864 non-redundant ones, 57,296 context-dependent ones and 58,389 that involve copy, in 14,192 groups of equal circuits. A group collects the circuits linked by the rules found; the complete classes of Section~\ref{sec:rules} supersede it. The database contains the three test rules of the project proposal: repeated measurement replaced by measurement plus copy; measurement and conditional $X$ replaced by reset if the bit is discarded; and CX followed by a measurement of its control replaced by measurement followed by conditional $X$.
-
-\subsection{Duration}
-Table~\ref{tab:main} gives the five pipelines. The enhanced O3 baseline is 14.09\% shorter than plain O3. Relative to \matched, \eccw\ and \ecck\ save 8.81\% and 8.96\%. \ecck\ shortens 72 circuits, leaves 22 unchanged and lengthens 6; its median cut is 2.30\%. It reduces mid-circuit measurements from 347 to 309, resets from 132 to 117 and conditional blocks from 634 to 559, and adds 18 copies and 100 CZ gates.
-
-\begin{table*}[t]
-\centering
-\caption{First Version: Aggregate Results on 100 Benchmarks. Duration is the sum of modeled circuit makespans; fidelity is averaged over circuits. Compile time excludes rule database loading.}
-\label{tab:main}
-\footnotesize\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lrrrrrrrrrrr@{}}
-\toprule
-Pipeline & Duration ($\mu$s) & $W$ & CZ & Meas. & Mid-meas. & Reset & Copy & If blocks & Rewrites & $F_{\rm idle}$ & Compile (ms)\\
-\midrule
-O3 & 1475.520 & 1763.19 & 1690 & 858 & 347 & 341 & 0 & 553 & 0 & .8749 & 107.9\\
-Dyn & 1267.576 & 1601.42 & 1697 & 858 & 347 & 132 & 0 & 634 & 0 & .8814 & 119.6\\
-Matched & 1268.972 & 1599.37 & 1688 & 858 & 347 & 132 & 0 & 634 & 0 & .8798 & 149.6\\
-ECC-W & 1157.164 & 1546.18 & 1786 & 822 & 309 & 117 & 18 & 559 & 304 & .8865 & 278.6\\
-ECC-K & 1155.252 & 1546.59 & 1788 & 822 & 309 & 117 & 18 & 559 & 287 & .8859 & 205.1\\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Gains depend on the family (Fig.~\ref{fig:paired}). \ecck\ alone improves random dynamic circuits by 11.58\%, repetition codes by 3.33\%, iterative phase estimation by 1.79\% and teleportation by 1.31\%, and leaves the GHZ family unchanged.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/10_benchmark_families.pdf}
-\caption{First version: cut in summed duration by benchmark family (number of circuits in brackets).}
-\label{fig:paired}
-\end{figure}
-
-Keeping whichever of baseline and candidate is shorter removes all slowdowns (Table~\ref{tab:fallback}). This was computed afterwards from the same runs; a compiler would have to produce both circuits.
-
-\begin{table}[htbp]
-\centering
-\caption{First Version: Retrospective Duration Fallback}
-\label{tab:fallback}
-\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Candidate / control & Total ($\mu$s) & Gain & Improved\\
-\midrule
-ECC-W / Matched & 1151.576 & 9.25\% & 71/100\\
-ECC-K / Matched & 1150.700 & 9.32\% & 72/100\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Which Rules Matter}
-On the 100 benchmarks \eccw\ applies 304 rewrites and \ecck\ 287. A few families do most of the work (Fig.~\ref{fig:family_frequency}); the most frequent one in \ecck\ replaces a reset at the price of a conditional operation. The top five families give 75.75\% of the serial time saved by \ecck. The serial saving of 359.652~$\mu$s shrinks to 113.720~$\mu$s on the device, because savings off the critical path do not count. This gap is what led to the search on the schedule.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/14_rule_family_frequency.pdf}
-\caption{First version: the most frequently applied rule families over the 100 benchmarks. A name lists the operation counts that a rule raises ($+$) and lowers ($-$); ``cond'' is a conditional operation.}
-\label{fig:family_frequency}
-\end{figure}
-
-\subsection{Simulated Fidelity and Copy Latency}
-Fidelity was simulated for the first version only. We ran 20,000 shots per pipeline and circuit with calibrated gate and readout errors, and with $T_1/T_2$ decay over modeled idle times, and compared the ideal distribution $P$ with the simulated one $Q$ by the squared Hellinger fidelity
-\begin{equation}
- F(P,Q)=\left(\sum_v\sqrt{P(v)Q(v)}\right)^2 .
-\end{equation}
-With idle decay the mean rises from 0.8798 for \matched\ to 0.8859 for \ecck. The run uses one simulator seed, so small differences carry little weight. These are simulations and not hardware measurements.
-
-IBM does not publish the latency of a classical copy. Rescheduling the fixed circuits with copies of 0 to 2280~ns (Fig.~\ref{fig:copy}) moves \ecck\ from 1150.776 to 1169.016~$\mu$s, still 7.88\% below \matched\ at the slowest setting.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/16_copy_sensitivity.pdf}
-\caption{First version: sensitivity to the assumed copy latency. Mappings, rewrites and selections are held fixed at the nominal 600-ns setting.}
-\label{fig:copy}
-\end{figure}
-
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
-\item \textbf{Modeled time.} All durations come from calibrated gate times of one snapshot and an assumed feed-forward delay. Section~\ref{sec:delay} varies that delay, but a cost per conditional block is not modeled and could undo small gains. Nothing was run on the processor. For the second version we report time only and make no claim about errors or fidelity.
+\item \textbf{Modeled time.} All durations come from calibrated gate times of one snapshot and an assumed feed-forward delay. Section~\ref{sec:delay} varies that delay, but a cost per conditional block is not modeled and could undo small gains. Nothing was run on the processor. We report time only and make no claim about errors or fidelity.
 \item \textbf{Short rules.} Rules have at most five operations on four qubits, and those of five are the minimal ones for the duration objective. Longer patterns are found only as chains of short rules, which is where resynthesis does better. The five-operation rules add about one point on the suites (Section~\ref{sec:length}).
 \item \textbf{Not the best everywhere.} quspect is ahead of us in the blind test, on RevLib, on ripple-carry adders and on Toffoli circuits (Section~\ref{sec:when}). Our lead on wide circuits was noticed after the fact and needs a new test.
 \item \textbf{The average depends on the circuits.} About two thirds of the 72 ordinary circuits of the blind test are small reversible or arithmetic circuits, and the suite has many widths of few families. The 120 suite circuits outside the design set were seen while the router was built.
@@ -919,7 +840,7 @@ The method is not the best available on every circuit. quspect is ahead of us on
 \emph{First version.} Al Waleed Baydoun developed the semantics, exact verifier, enumerator, rule extraction, rewrite pass, whole-program optimization and device model. Rayen Tabet developed the Qiskit interface, baseline and census experiments, copy-aware ECC grouping, rule-family classification, hardware-aware representative selection and extended benchmark evaluation. Both authors analyzed the results and prepared the report. \emph{Second version.} Al Waleed Baydoun set the goals, the rules of the evaluation and the choice of methods, and directed the work, which was carried out with the AI tools named below.
 
 \section*{Code Availability}
-The project code, the rule tables and the result files are available at \url{https://github.com/walidBaydoun/superopt}; the second version is on the branch \texttt{superopt2.0}. The script \texttt{report/final/build\_results.py} draws the new figures, fills the new tables from the result files, and checks the numbers in the text against them.
+The project code, the rule tables and the result files are available at \url{https://github.com/walidBaydoun/superopt}; the second version is on the branch \texttt{superopt2.0}. The script \texttt{report/final/build\_results.py} draws the figures, fills the result tables from the result files, and checks the numbers in the text against them.
 
 \section*{Use of AI}
 We used AI tools to support the literature search, code development, data visualization and report editing. In the second version their role was large: Claude (Anthropic) wrote much of the code, ran experiments, searched the literature, and drafted the text of this report, including the proof of Lemma~\ref{lem:fp}, under the direction of Al Waleed Baydoun. The checks in Section~\ref{sec:checks} were set up in part for this reason, so that the correctness of an optimized circuit does not rest on trust in the code that produced it.

@@ -94,7 +94,7 @@ python experiments/plot_final_100.py
 ```
 
 This validates 700 compiled variants, 700 fidelity observations, 3,500 copy-sensitivity rows
-and all 591 applied rewrite windows against their rule tables, then redraws the report figures.
+and all 591 applied rewrite windows against their rule tables, then redraws the first version's figures.
 
 Rerun one benchmark (index 0–99) into a fresh checkpoint directory:
 
