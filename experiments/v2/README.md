@@ -2228,6 +2228,8 @@ question again on circuits of many kinds.
 * **Changed before anything ran.** At first the normal version carried the claim (2c95c9f). It was changed to the version with the gates option because qlin has that method
   too. The choice was made after seeing the option do well in the blind test, but none of those circuits is in this list. The circuits, the measure and the verdict rule
   are the same. Before that, a second claim about ours on top of qlin's programs was planned here for a short time, and it became the test of Section 16.11.
+* **Order of the night, changed just before the start.** This test runs first, then the one of Section 16.9, then the one of Section 16.11. At first Section 16.9 was to go
+  first. Only the order changed. The result of this test is read while the other two still run, and nothing in them is changed after that.
 
 | group | circuits (qubits) |
 |---|---|
@@ -2358,7 +2360,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/wide_test.py --part unpack`, `--part run --seeds 10 --workers 4`, then `--part summary` (laptop; needs `quspect==0.6.4`) | about 6 h (estimate) | `results/wide_test.json`, `wide_test_rows.jsonl.gz` |
 | `python experiments/v2/dynamic_test.py --part unpack`, `--part run --seeds 10 --workers 4`, then `--part summary` (laptop) | about 1.3 h (estimate) | `results/dynamic_test.json`, `dynamic_test_rows.jsonl.gz` |
 | `python experiments/v2/rules_test.py --part run --seeds 3 --workers 4`, then `--part summary` (laptop; needs the circuits that the two tests above keep) | about 2.4 h (estimate) | `results/rules_test.json`, `rules_test_rows.jsonl.gz` |
-| `python experiments/v2/overnight.py --workers 4` (the three tests above, one after the other) | the sum | all of them |
+| `python experiments/v2/overnight.py --order dynamic,wide,rules --workers 4` (the three tests above, one after the other) | the sum | all of them |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

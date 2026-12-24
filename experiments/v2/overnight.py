@@ -1,10 +1,10 @@
 """The three tests of README Sections 16.9 to 16.11, one after the other: wide_test.py, dynamic_test.py, rules_test.py.
 
 A test that stops does not keep the next one from starting, and each continues where it was when this is called again. After each test its rows and summary are
-committed and pushed, so a night that is cut short loses nothing. The summaries go to the log and are not printed. The order is by importance:
-if the night is too short, the last test is the one that is cut.
+committed and pushed, so a night that is cut short loses nothing. The summaries go to the log and are not printed. If the
+night is too short, the last test in --order is the one that is cut. The rules test needs the finished circuits of the other two, so it comes last.
 
-  python experiments/v2/overnight.py --workers 4 [--push BRANCH]
+  python experiments/v2/overnight.py --workers 4 [--order dynamic,wide,rules] [--push BRANCH]
 """
 import argparse
 import os
@@ -31,11 +31,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--push", help="branch of origin to push the results to")
+    ap.add_argument("--order", default="wide,dynamic,rules", help="the tests to run, in this order")
     a = ap.parse_args()
+    steps = dict(STEPS)
+    order = a.order.split(",")
+    if not set(order) <= set(steps):
+        ap.error(f"--order takes {', '.join(steps)}")
     env = {**os.environ, "KEEP_OUTPUTS": os.path.join(CKPT, "kept_outputs"), "PYTHONUTF8": "1"}
     os.makedirs(CKPT, exist_ok=True)
     start = time.time()
-    for name, commands in STEPS:
+    for name in order:
+        commands = steps[name]
         with open(os.path.join(CKPT, f"overnight_{name}.log"), "a", encoding="utf-8") as log:
             for script, *args in commands:
                 more = ["--workers", str(a.workers)] if "run" in args else []
