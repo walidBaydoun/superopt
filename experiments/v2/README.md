@@ -2175,6 +2175,28 @@ Every circuit of both tests, each in one kind:
   SWAPs have to be placed.
 
 
+### 16.9 Planned: a test of the claim about wide circuits (`wide_test.py`)
+
+**Nothing has run on these circuits yet.** Section 16.8 found after the fact that ours wins on wide circuits. This test was written down first:
+claim, verdict and circuits were committed before any compiler ran on them, and the search stays as it is.
+
+* **Claim.** On circuits that use 17 to 156 qubits, ours is shorter on Kingston than quspect's.
+* **Verdict.** R is the geometric mean of ours / quspect's over the circuits, with a 95% interval over whole families. The claim *holds* if the whole interval is
+  below 1 and ours wins more than half of the circuits. It *fails* if R is 1 or more or quspect wins more circuits. Otherwise it is *not shown*.
+* **Circuits.** 50 with 18 to 101 used qubits, from 44 families: 25 reversible Boolean ones (adders, multipliers, comparators, Toffoli chains, hwb), where
+  quspect is strong, and 25 others. Families of the earlier tests are left out unless quspect was the better one there. The rule is in the
+  head of `wide_test.py`; the circuits that were left out, with the reason, are in `results/wide_test_circuits.json`.
+* **Size of the test.** 10 seeds. On made-up results that spread like the earlier ones, the claim comes out as holding in about 85% of tests if ours is truly 10%
+  shorter, in about 35% if it is 5% shorter, and in about 3% if there is no difference. So a small lead may end as *not shown*.
+* **Known limits.** 11 of the 25 reversible circuits are Toffoli chains, from 9 constructions of a multi-controlled X. No circuit has more than 3,000 operations.
+  MIRAGE and qlin are not part of it.
+
+| half | circuits (qubits used) |
+|---|---|
+| logic | qiskit_adder_ripple_v95_50 (51), qiskit_mcx_n_clean_m15_20 (20), veriq_permanent3x3p3 (20), qiskit_mcmt_vchain_20 (20), qiskit_adder_ripple_c04_50 (50), veriq_hwb14ps (18), qiskit_mcx_2_dirty_kg24_50 (50), veriq_mod1024adder (20), qiskit_mcx_1_clean_kg24_20 (20), veriq_adder_n70 (70), qiskit_multiplier_cumulative_h18_20 (20), qiskit_mcx_1_dirty_kg24_20 (20), qiskit_mcx_n_dirty_i15_50 (51), qiskit_integer_comparator_2s_100 (99), qiskit_multiplier_qft_r17_20 (20), mqt_half_adder_50 (51), qiskit_adder_ripple_r25_20 (21), mqt_full_adder_100 (100), qiskit_mcx_2_clean_kg24_20 (20), qiskit_mcx_1_clean_b95_50 (50), qiskit_weighted_sum_carry_20 (21), qiskit_mcx_n_dirty_m15_20 (20), qiskit_adder_ripple_v95_20 (21), qiskit_mcx_n_clean_m15_100 (101), qiskit_mcmt_vchain_100 (100) |
+| other | qiskit_pauli_two_design_20 (20), qiskit_heisenberg_2d_20 (20), mqt_bmw_quark_copula_20 (20), qiskit_fermi_hubbard_50 (50), mqt_hhl_20 (20), qiskit_cz_depth_line_20 (20), qiskit_unitary_overlap_100 (100), benchpress_square_heisenberg_N36 (36), qiskit_random_iqp_20 (20), tket_pf1_20_before (20), qiskit_cnot_pmh_20 (20), qiskit_ising_2d_100 (100), qiskit_hidden_linear_function_20 (20), qiskit_cnot_kms_20 (20), qiskit_cnot_phase_aam_50 (50), mqt_simon_50 (49), mqt_bmw_quark_cardinality_20 (20), qiskit_random_pauli_strings_50 (49), tket_pf2_30_before (30), qiskit_excitation_preserving_50 (50), qiskit_pauli_feature_map_20 (20), qiskit_zz_feature_map_20 (20), qiskit_pauli_two_design_100 (100), qiskit_heisenberg_2d_50 (50), qiskit_fermi_hubbard_20 (20) |
+
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -2277,6 +2299,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/time_search.py --part room --workers 2`, `--part verify`, then `--part summary` | about 15 min + verify | `results/time_search.json`, `time_search_rows.jsonl.gz` |
 | `python experiments/v2/final_compare.py --part run --seeds 10 --workers 4`, `--part mirage` (laptop; needs `quspect==0.6.4`, qlin's programs, MIRAGE's routes in `results/compare_mirage_routes*.tgz`), then `final_compare_summary.py` | about 4 h | `results/final_compare.json`, `final_compare_rows.jsonl.gz` |
 | `python experiments/v2/blind_test.py --part unpack`, then `--part run --seeds 10 --workers 4` (laptop; needs `quspect==0.6.4`), then `blind_test_summary.py`, `blind_test_verify.py` | about 3 h | `results/blind_test.json`, `blind_test_rows.jsonl.gz`, `blind_test_verify.json` |
+| `python experiments/v2/wide_test.py --part unpack`, `--part run --seeds 10 --workers 4`, then `--part summary` (laptop; needs `quspect==0.6.4`) | about 3 h (estimate) | `results/wide_test.json`, `wide_test_rows.jsonl.gz` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

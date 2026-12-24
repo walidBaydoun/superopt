@@ -1,0 +1,1333 @@
+{
+ "commits": {
+  "veriq": "9be108313844e30c5df5780989a68cac4d966cfe",
+  "feynman": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+  "tket": "1582c70bdf8284f8885f7ea454fed750f41b8b32",
+  "benchpress": "4c04b38a53fc231a89f1a6bc9541c1b641ed6dcf"
+ },
+ "mqt.bench": "2.4.0",
+ "circuits": [
+  {
+   "key": "wide_qiskit_adder_ripple_v95_50",
+   "half": "logic",
+   "family": "adder_ripple_v95",
+   "source": "qiskit",
+   "qubits": 51,
+   "ops": 883,
+   "two_qubit": 381
+  },
+  {
+   "key": "wide_qiskit_mcx_n_clean_m15_20",
+   "half": "logic",
+   "family": "mcx_n_clean_m15",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 233,
+   "two_qubit": 72
+  },
+  {
+   "key": "wide_veriq_permanent3x3p3",
+   "half": "logic",
+   "family": "permanent",
+   "source": "veriq",
+   "qubits": 20,
+   "ops": 1681,
+   "two_qubit": 774
+  },
+  {
+   "key": "wide_qiskit_mcmt_vchain_20",
+   "half": "logic",
+   "family": "mcmt_vchain",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 255,
+   "two_qubit": 99
+  },
+  {
+   "key": "wide_qiskit_adder_ripple_c04_50",
+   "half": "logic",
+   "family": "adder_ripple_c04",
+   "source": "qiskit",
+   "qubits": 50,
+   "ops": 843,
+   "two_qubit": 385
+  },
+  {
+   "key": "wide_veriq_hwb14ps",
+   "half": "logic",
+   "family": "hwb_ps",
+   "source": "veriq",
+   "qubits": 18,
+   "ops": 2815,
+   "two_qubit": 1174
+  },
+  {
+   "key": "wide_qiskit_mcx_2_dirty_kg24_50",
+   "half": "logic",
+   "family": "mcx_2_dirty_kg24",
+   "source": "qiskit",
+   "qubits": 50,
+   "ops": 1848,
+   "two_qubit": 546
+  },
+  {
+   "key": "wide_veriq_mod1024adder",
+   "half": "logic",
+   "family": "mod1024adder",
+   "source": "veriq",
+   "qubits": 20,
+   "ops": 2291,
+   "two_qubit": 854
+  },
+  {
+   "key": "wide_qiskit_mcx_1_clean_kg24_20",
+   "half": "logic",
+   "family": "mcx_1_clean_kg24",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 353,
+   "two_qubit": 102
+  },
+  {
+   "key": "wide_veriq_adder_n70",
+   "half": "logic",
+   "family": "adder_n",
+   "source": "veriq",
+   "qubits": 70,
+   "ops": 622,
+   "two_qubit": 230
+  },
+  {
+   "key": "wide_qiskit_multiplier_cumulative_h18_20",
+   "half": "logic",
+   "family": "multiplier_cumulative_h18",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 2916,
+   "two_qubit": 1264
+  },
+  {
+   "key": "wide_qiskit_mcx_1_dirty_kg24_20",
+   "half": "logic",
+   "family": "mcx_1_dirty_kg24",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 666,
+   "two_qubit": 198
+  },
+  {
+   "key": "wide_qiskit_mcx_n_dirty_i15_50",
+   "half": "logic",
+   "family": "mcx_n_dirty_i15",
+   "source": "qiskit",
+   "qubits": 51,
+   "ops": 556,
+   "two_qubit": 202
+  },
+  {
+   "key": "wide_qiskit_integer_comparator_2s_100",
+   "half": "logic",
+   "family": "integer_comparator_2s",
+   "source": "qiskit",
+   "qubits": 99,
+   "ops": 1623,
+   "two_qubit": 582
+  },
+  {
+   "key": "wide_qiskit_multiplier_qft_r17_20",
+   "half": "logic",
+   "family": "multiplier_qft_r17",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 2766,
+   "two_qubit": 1356
+  },
+  {
+   "key": "wide_mqt_half_adder_50",
+   "half": "logic",
+   "family": "half_adder",
+   "source": "mqt",
+   "qubits": 51,
+   "ops": 2629,
+   "two_qubit": 1085
+  },
+  {
+   "key": "wide_qiskit_adder_ripple_r25_20",
+   "half": "logic",
+   "family": "adder_ripple_r25",
+   "source": "qiskit",
+   "qubits": 21,
+   "ops": 718,
+   "two_qubit": 306
+  },
+  {
+   "key": "wide_mqt_full_adder_100",
+   "half": "logic",
+   "family": "full_adder",
+   "source": "mqt",
+   "qubits": 100,
+   "ops": 1718,
+   "two_qubit": 785
+  },
+  {
+   "key": "wide_qiskit_mcx_2_clean_kg24_20",
+   "half": "logic",
+   "family": "mcx_2_clean_kg24",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 331,
+   "two_qubit": 96
+  },
+  {
+   "key": "wide_qiskit_mcx_1_clean_b95_50",
+   "half": "logic",
+   "family": "mcx_1_clean_b95",
+   "source": "qiskit",
+   "qubits": 50,
+   "ops": 1914,
+   "two_qubit": 744
+  },
+  {
+   "key": "wide_qiskit_weighted_sum_carry_20",
+   "half": "logic",
+   "family": "weighted_sum_carry",
+   "source": "qiskit",
+   "qubits": 21,
+   "ops": 2857,
+   "two_qubit": 1162
+  },
+  {
+   "key": "wide_qiskit_mcx_n_dirty_m15_20",
+   "half": "logic",
+   "family": "mcx_n_dirty_m15",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 254,
+   "two_qubit": 92
+  },
+  {
+   "key": "wide_qiskit_adder_ripple_v95_20",
+   "half": "logic",
+   "family": "adder_ripple_v95",
+   "source": "qiskit",
+   "qubits": 21,
+   "ops": 333,
+   "two_qubit": 141
+  },
+  {
+   "key": "wide_qiskit_mcx_n_clean_m15_100",
+   "half": "logic",
+   "family": "mcx_n_clean_m15",
+   "source": "qiskit",
+   "qubits": 101,
+   "ops": 1286,
+   "two_qubit": 396
+  },
+  {
+   "key": "wide_qiskit_mcmt_vchain_100",
+   "half": "logic",
+   "family": "mcmt_vchain",
+   "source": "qiskit",
+   "qubits": 100,
+   "ops": 1495,
+   "two_qubit": 579
+  },
+  {
+   "key": "wide_qiskit_pauli_two_design_20",
+   "half": "other",
+   "family": "pauli_two_design",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 411,
+   "two_qubit": 47
+  },
+  {
+   "key": "wide_qiskit_heisenberg_2d_20",
+   "half": "other",
+   "family": "heisenberg_2d",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 1004,
+   "two_qubit": 93
+  },
+  {
+   "key": "wide_mqt_bmw_quark_copula_20",
+   "half": "other",
+   "family": "bmw_quark_copula",
+   "source": "mqt",
+   "qubits": 20,
+   "ops": 890,
+   "two_qubit": 370
+  },
+  {
+   "key": "wide_qiskit_fermi_hubbard_50",
+   "half": "other",
+   "family": "fermi_hubbard",
+   "source": "qiskit",
+   "qubits": 50,
+   "ops": 1517,
+   "two_qubit": 146
+  },
+  {
+   "key": "wide_mqt_hhl_20",
+   "half": "other",
+   "family": "hhl",
+   "source": "mqt",
+   "qubits": 20,
+   "ops": 1496,
+   "two_qubit": 616
+  },
+  {
+   "key": "wide_qiskit_cz_depth_line_20",
+   "half": "other",
+   "family": "cz_depth_line",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 606,
+   "two_qubit": 399
+  },
+  {
+   "key": "wide_qiskit_unitary_overlap_100",
+   "half": "other",
+   "family": "unitary_overlap",
+   "source": "qiskit",
+   "qubits": 100,
+   "ops": 2196,
+   "two_qubit": 198
+  },
+  {
+   "key": "wide_benchpress_square_heisenberg_N36",
+   "half": "other",
+   "family": "square_heisenberg",
+   "source": "benchpress",
+   "qubits": 36,
+   "ops": 2292,
+   "two_qubit": 180
+  },
+  {
+   "key": "wide_qiskit_random_iqp_20",
+   "half": "other",
+   "family": "random_iqp",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 659,
+   "two_qubit": 300
+  },
+  {
+   "key": "wide_tket_pf1_20_before",
+   "half": "other",
+   "family": "product_formula_1",
+   "source": "tket",
+   "qubits": 20,
+   "ops": 358,
+   "two_qubit": 120
+  },
+  {
+   "key": "wide_qiskit_cnot_pmh_20",
+   "half": "other",
+   "family": "cnot_pmh",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 314,
+   "two_qubit": 294
+  },
+  {
+   "key": "wide_qiskit_ising_2d_100",
+   "half": "other",
+   "family": "ising_2d",
+   "source": "qiskit",
+   "qubits": 100,
+   "ops": 1780,
+   "two_qubit": 720
+  },
+  {
+   "key": "wide_qiskit_hidden_linear_function_20",
+   "half": "other",
+   "family": "hidden_linear_function",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 148,
+   "two_qubit": 90
+  },
+  {
+   "key": "wide_qiskit_cnot_kms_20",
+   "half": "other",
+   "family": "cnot_kms",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 779,
+   "two_qubit": 734
+  },
+  {
+   "key": "wide_qiskit_cnot_phase_aam_50",
+   "half": "other",
+   "family": "cnot_phase_aam",
+   "source": "qiskit",
+   "qubits": 50,
+   "ops": 1354,
+   "two_qubit": 1254
+  },
+  {
+   "key": "wide_mqt_simon_50",
+   "half": "other",
+   "family": "simon",
+   "source": "mqt",
+   "qubits": 49,
+   "ops": 311,
+   "two_qubit": 36
+  },
+  {
+   "key": "wide_mqt_bmw_quark_cardinality_20",
+   "half": "other",
+   "family": "bmw_quark_cardinality",
+   "source": "mqt",
+   "qubits": 20,
+   "ops": 491,
+   "two_qubit": 114
+  },
+  {
+   "key": "wide_qiskit_random_pauli_strings_50",
+   "half": "other",
+   "family": "random_pauli_strings",
+   "source": "qiskit",
+   "qubits": 49,
+   "ops": 1253,
+   "two_qubit": 302
+  },
+  {
+   "key": "wide_tket_pf2_30_before",
+   "half": "other",
+   "family": "product_formula_2",
+   "source": "tket",
+   "qubits": 30,
+   "ops": 1092,
+   "two_qubit": 358
+  },
+  {
+   "key": "wide_qiskit_excitation_preserving_50",
+   "half": "other",
+   "family": "excitation_preserving",
+   "source": "qiskit",
+   "qubits": 50,
+   "ops": 1530,
+   "two_qubit": 392
+  },
+  {
+   "key": "wide_qiskit_pauli_feature_map_20",
+   "half": "other",
+   "family": "pauli_feature_map",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 277,
+   "two_qubit": 40
+  },
+  {
+   "key": "wide_qiskit_zz_feature_map_20",
+   "half": "other",
+   "family": "zz_feature_map",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 117,
+   "two_qubit": 38
+  },
+  {
+   "key": "wide_qiskit_pauli_two_design_100",
+   "half": "other",
+   "family": "pauli_two_design",
+   "source": "qiskit",
+   "qubits": 100,
+   "ops": 2087,
+   "two_qubit": 259
+  },
+  {
+   "key": "wide_qiskit_heisenberg_2d_50",
+   "half": "other",
+   "family": "heisenberg_2d",
+   "source": "qiskit",
+   "qubits": 50,
+   "ops": 2720,
+   "two_qubit": 255
+  },
+  {
+   "key": "wide_qiskit_fermi_hubbard_20",
+   "half": "other",
+   "family": "fermi_hubbard",
+   "source": "qiskit",
+   "qubits": 20,
+   "ops": 572,
+   "two_qubit": 56
+  }
+ ],
+ "left_out": [
+  [
+   "logic",
+   "cycle",
+   "cycle_17_3",
+   "QASM2ParseError: '<input>:26,0: duplicate qubits in gate application'"
+  ],
+  [
+   "logic",
+   "mcx_noaux_v24",
+   "mcx_noaux_v24_50",
+   "ValueError: after O3 50 qubits used, 45661 operations, 18358 two-qubit gates"
+  ],
+  [
+   "logic",
+   "mcx_noaux_v24",
+   "mcx_noaux_v24_20",
+   "ValueError: after O3 20 qubits used, 6291 operations, 2524 two-qubit gates"
+  ],
+  [
+   "logic",
+   "mcx_noaux_v24",
+   "mcx_noaux_v24_100",
+   "ValueError: 193471 operations as given"
+  ],
+  [
+   "logic",
+   "mod_adder",
+   "mod_adder_1024",
+   "ValueError: after O3 28 qubits used, 3883 operations, 1702 two-qubit gates"
+  ],
+  [
+   "logic",
+   "mod_adder",
+   "mod_adder_1048576",
+   "QASM2ParseError: '<input>:1947,0: duplicate qubits in gate application'"
+  ],
+  [
+   "logic",
+   "mcx_noaux_hp24",
+   "mcx_noaux_hp24_20",
+   "ValueError: after O3 20 qubits used, 5008 operations, 2036 two-qubit gates"
+  ],
+  [
+   "logic",
+   "mcx_noaux_hp24",
+   "mcx_noaux_hp24_100",
+   "ValueError: after O3 100 qubits used, 25096 operations, 11868 two-qubit gates"
+  ],
+  [
+   "logic",
+   "mcx_noaux_hp24",
+   "mcx_noaux_hp24_50",
+   "ValueError: after O3 50 qubits used, 12446 operations, 5868 two-qubit gates"
+  ],
+  [
+   "logic",
+   "multiplier_cumulative_h18",
+   "multiplier_cumulative_h18_50",
+   "ValueError: after O3 52 qubits used, 19818 operations, 8600 two-qubit gates"
+  ],
+  [
+   "logic",
+   "multiplier_qft_r17",
+   "multiplier_qft_r17_50",
+   "ValueError: after O3 52 qubits used, 33966 operations, 16912 two-qubit gates"
+  ],
+  [
+   "logic",
+   "adder_ripple_r25",
+   "adder_ripple_r25_100",
+   "ValueError: after O3 101 qubits used, 6911 operations, 2844 two-qubit gates"
+  ],
+  [
+   "logic",
+   "weighted_sum_carry",
+   "weighted_sum_carry_100",
+   "ValueError: after O3 100 qubits used, 44487 operations, 18349 two-qubit gates"
+  ],
+  [
+   "logic",
+   "weighted_sum_carry",
+   "weighted_sum_carry_50",
+   "ValueError: after O3 50 qubits used, 16073 operations, 6579 two-qubit gates"
+  ],
+  [
+   "logic",
+   "permanent",
+   "permanent3x3-gc30-qc1872",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "logic",
+   "permanent",
+   "permanent2x2-gc3-qc39",
+   "ValueError: 6 qubits used"
+  ],
+  [
+   "other",
+   "quantum_metropolis",
+   "quantum_metropolis_20",
+   "ValueError: a measurement, reset or condition inside"
+  ],
+  [
+   "other",
+   "quantum_metropolis",
+   "quantum_metropolis_100",
+   "ValueError: a measurement, reset or condition inside"
+  ],
+  [
+   "other",
+   "quantum_metropolis",
+   "quantum_metropolis_50",
+   "ValueError: a measurement, reset or condition inside"
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "H2_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:16,4: 't0' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "H4_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:24,4: 't0_1' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "NH_TLOS_631g",
+   "QASM2ParseError: \"<input>:52,4: 't0_19' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "H2O_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:36,4: 't0_6' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "BeH2_TLOS_631g",
+   "QASM2ParseError: \"<input>:60,4: 't0_20' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "H4_TLOS_631g",
+   "QASM2ParseError: \"<input>:40,4: 't0_17' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "H8_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:40,4: 't0_7' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "H2O_TLOS_631g",
+   "QASM2ParseError: \"<input>:60,4: 't0_22' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "NH3_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:40,4: 't0_8' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "C2H4_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:64,4: 't0_14' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "LiH_TLOS_631g",
+   "QASM2ParseError: \"<input>:52,4: 't0_18' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "CH2_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:36,4: 't0_5' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "HCl_TLOS_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "N2_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:48,4: 't0_10' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "H2CO_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:56,4: 't0_13' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "C2_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:48,4: 't0_11' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "BeH2_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:36,4: 't0_4' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "CH2_TLOS_631g",
+   "QASM2ParseError: \"<input>:60,4: 't0_21' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "CO2_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:68,4: 't0_15' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "H2_TLOS_631g",
+   "QASM2ParseError: \"<input>:24,4: 't0_16' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "LiH_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:32,4: 't0_2' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "HNO_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:52,4: 't0_12' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "NH_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:32,4: 't0_3' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "chemistry_tlos",
+   "HCl_TLOS_sto3g",
+   "QASM2ParseError: \"<input>:48,4: 't0_9' is not a parameter or custom instruction defined in this scope\""
+  ],
+  [
+   "other",
+   "heisenberg_2d",
+   "heisenberg_2d_100",
+   "ValueError: after O3 100 qubits used, 5800 operations, 540 two-qubit gates"
+  ],
+  [
+   "other",
+   "fermi_hubbard",
+   "fermi_hubbard_100",
+   "ValueError: after O3 100 qubits used, 3092 operations, 296 two-qubit gates"
+  ],
+  [
+   "other",
+   "hhl",
+   "hhl_50",
+   "ValueError: after O3 50 qubits used, 6408 operations, 2892 two-qubit gates"
+  ],
+  [
+   "other",
+   "cz_depth_line",
+   "cz_depth_line_100",
+   "ValueError: after O3 100 qubits used, 14505 operations, 9999 two-qubit gates"
+  ],
+  [
+   "other",
+   "permutation",
+   "permutation_100",
+   "ValueError: after O3 0 qubits used, 98 operations, 0 two-qubit gates"
+  ],
+  [
+   "other",
+   "permutation",
+   "permutation_20",
+   "ValueError: after O3 0 qubits used, 19 operations, 0 two-qubit gates"
+  ],
+  [
+   "other",
+   "permutation",
+   "permutation_50",
+   "ValueError: after O3 0 qubits used, 48 operations, 0 two-qubit gates"
+  ],
+  [
+   "other",
+   "product_formula_4",
+   "pf4_20_before",
+   "ValueError: after O3 20 qubits used, 3381 operations, 1180 two-qubit gates"
+  ],
+  [
+   "other",
+   "product_formula_4",
+   "pf4_30_before",
+   "ValueError: after O3 30 qubits used, 5061 operations, 1780 two-qubit gates"
+  ],
+  [
+   "other",
+   "product_formula_4",
+   "pf4_10_before",
+   "ValueError: 10 qubits used"
+  ],
+  [
+   "other",
+   "random_iqp",
+   "random_iqp_100",
+   "ValueError: after O3 100 qubits used, 14999 operations, 7352 two-qubit gates"
+  ],
+  [
+   "other",
+   "random_iqp",
+   "random_iqp_50",
+   "ValueError: after O3 50 qubits used, 3735 operations, 1794 two-qubit gates"
+  ],
+  [
+   "other",
+   "shors_nine_qubit_code",
+   "shors_nine_qubit_code_100",
+   "ValueError: a measurement, reset or condition inside"
+  ],
+  [
+   "other",
+   "shors_nine_qubit_code",
+   "shors_nine_qubit_code_50",
+   "ValueError: a measurement, reset or condition inside"
+  ],
+  [
+   "other",
+   "shors_nine_qubit_code",
+   "shors_nine_qubit_code_20",
+   "ValueError: a measurement, reset or condition inside"
+  ],
+  [
+   "other",
+   "mlqae",
+   "mlqae_100",
+   "QpyError: 'invalid instruction: Instruction has 99 but at most 31 are supported'"
+  ],
+  [
+   "other",
+   "mlqae",
+   "mlqae_20",
+   "ValueError: a measurement, reset or condition inside"
+  ],
+  [
+   "other",
+   "mlqae",
+   "mlqae_50",
+   "QpyError: 'invalid instruction: Instruction has 49 but at most 31 are supported'"
+  ],
+  [
+   "other",
+   "product_formula_1",
+   "pf1_10_before",
+   "ValueError: 10 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H4_cmplt_JW_ccpvdz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_cmplt_JW_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_frz_BK_631g",
+   "ValueError: after O3 20 qubits used, 17546 operations, 453 two-qubit gates"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H4_cmplt_BK_ccpvdz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_P_631g",
+   "ValueError: 8 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H4_cmplt_P_631g",
+   "ValueError: 16 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_cmplt_JW_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_cmplt_BK_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "CH2_frz_BK_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H4_cmplt_JW_sto3g",
+   "ValueError: 8 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_cmplt_JW_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_P_ccpvdz",
+   "ValueError: after O3 20 qubits used, 39379 operations, 525 two-qubit gates"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_JW_ccpvtz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "C2H4_cmplt_BK_sto3g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_BK_631g",
+   "ValueError: 8 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_frz_JW_sto3g",
+   "ValueError: 10 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "CH2_cmplt_JW_sto3g",
+   "ValueError: 14 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "C2H4_frz_JW_sto3g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_BK_sto3g",
+   "ValueError: 4 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_BK_ccpvdz",
+   "ValueError: after O3 20 qubits used, 17546 operations, 453 two-qubit gates"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_frz_P_631g",
+   "ValueError: after O3 20 qubits used, 39379 operations, 525 two-qubit gates"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_BK_ccpvtz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_cmplt_BK_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_cmplt_P_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_cmplt_P_sto3g",
+   "ValueError: 14 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_cmplt_P_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "C2H4_frz_BK_sto3g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_cmplt_BK_sto3g",
+   "ValueError: 14 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_cmplt_P_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_P_ccpvtz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_frz_JW_ccpvdz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_frz_BK_ccpvdz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H8_cmplt_JW_sto3g",
+   "ValueError: 16 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_cmplt_JW_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H8_cmplt_P_sto3g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_frz_JW_631g",
+   "ValueError: after O3 20 qubits used, 11150 operations, 538 two-qubit gates"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_cmplt_BK_ccpvdz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_cmplt_P_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "CH2_cmplt_P_sto3g",
+   "ValueError: 14 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H4_cmplt_BK_sto3g",
+   "ValueError: 8 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_frz_JW_sto3g",
+   "ValueError: 10 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_frz_P_sto3g",
+   "ValueError: 10 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_frz_BK_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_frz_BK_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_frz_BK_sto3g",
+   "ValueError: 10 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_frz_P_sto3g",
+   "ValueError: 10 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_frz_P_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_frz_JW_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_cmplt_BK_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_frz_P_ccpvdz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H4_cmplt_P_sto3g",
+   "ValueError: 8 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_cmplt_JW_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_cmplt_BK_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_frz_BK_sto3g",
+   "ValueError: 10 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_cmplt_BK_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_cmplt_JW_ccpvdz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_frz_P_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "CH2_frz_JW_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H4_cmplt_P_ccpvdz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_JW_631g",
+   "ValueError: 8 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "C2H4_cmplt_JW_sto3g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_frz_JW_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "C2H4_frz_P_sto3g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_frz_JW_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "CH2_frz_P_sto3g",
+   "ValueError: 12 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_P_sto3g",
+   "ValueError: 4 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_JW_sto3g",
+   "ValueError: 4 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "CH2_cmplt_BK_sto3g",
+   "ValueError: 14 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_cmplt_JW_sto3g",
+   "ValueError: 14 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H4_cmplt_JW_631g",
+   "ValueError: 16 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2O_frz_P_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "C2H4_cmplt_P_sto3g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H4_cmplt_BK_631g",
+   "ValueError: 16 qubits used"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H8_cmplt_BK_sto3g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "LiH_cmplt_P_ccpvdz",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "H2_cmplt_JW_ccpvdz",
+   "ValueError: after O3 20 qubits used, 11150 operations, 538 two-qubit gates"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_frz_BK_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "chemistry_ucc",
+   "NH_cmplt_P_631g",
+   "ValueError: file over 2 MB"
+  ],
+  [
+   "other",
+   "seven_qubit_steane_code",
+   "seven_qubit_steane_code_50",
+   "ValueError: a measurement, reset or condition inside"
+  ],
+  [
+   "other",
+   "seven_qubit_steane_code",
+   "seven_qubit_steane_code_100",
+   "ValueError: a measurement, reset or condition inside"
+  ],
+  [
+   "other",
+   "seven_qubit_steane_code",
+   "seven_qubit_steane_code_20",
+   "ValueError: a measurement, reset or condition inside"
+  ],
+  [
+   "other",
+   "bmw_quark_copula",
+   "bmw_quark_copula_100",
+   "ValueError: after O3 100 qubits used, 16450 operations, 9850 two-qubit gates"
+  ],
+  [
+   "other",
+   "bmw_quark_copula",
+   "bmw_quark_copula_50",
+   "ValueError: after O3 50 qubits used, 4475 operations, 2425 two-qubit gates"
+  ]
+ ]
+}
