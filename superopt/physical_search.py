@@ -95,6 +95,19 @@ def check_proof(name, log, certificate):
     Checker().check(certificate)
 
 
+def gate_pairs(circuit, index=None):
+    """The qubit pairs of the two-qubit gates, those inside conditional blocks included. A block itself is no gate:
+    it may hold one-qubit gates on qubits that are not neighbours."""
+    index = index or {q: i for i, q in enumerate(circuit.qubits)}
+    for inst in circuit.data:
+        blocks = getattr(inst.operation, "blocks", None)
+        if blocks:
+            for block in blocks:
+                yield from gate_pairs(block, {inner: index[outer] for inner, outer in zip(block.qubits, inst.qubits)})
+        elif len(inst.qubits) == 2 and inst.operation.name != "barrier":
+            yield frozenset(index[q] for q in inst.qubits)
+
+
 class PhysicalSearchPass(TransformationPass):
     """The search mode on a routed circuit (module docstring). Put it in a level-3 staged pass
     manager at post_routing (`with_physical_search`)."""
@@ -155,9 +168,8 @@ class PhysicalSearchPass(TransformationPass):
         if self.check:
             check_proof(*self.proof)
         pairs = {frozenset(p) for p in self.couplings}
-        for inst in res.data:
-            if len(inst.qubits) == 2 and frozenset(res.find_bit(q).index for q in inst.qubits) not in pairs:
-                raise AssertionError("physical search: a two-qubit gate off the couplers")
+        if not pairs.issuperset(gate_pairs(res)):
+            raise AssertionError("physical search: a two-qubit gate off the couplers")
         self.stats = dict(getattr(rp.rewriter, "stats", {}), rewrites=len(log))
         self.property_set["physical_search_stats"] = self.stats
         self.property_set["physical_search_certificate"] = cert

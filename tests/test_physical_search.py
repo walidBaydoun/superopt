@@ -218,3 +218,18 @@ def test_level3_pipeline_with_the_pass_keeps_the_output_distribution(table, alte
     a, b = _distribution(_compact(plain)), _distribution(_compact(out))
     for k in set(a) | set(b):
         assert abs(a.get(k, 0) - b.get(k, 0)) < 1e-9
+
+
+def test_pairs_inside_a_conditional_block():
+    """A conditional block over two distant qubits is no two-qubit gate; a gate inside it counts, by its outer qubits."""
+    from superopt.physical_search import gate_pairs
+    apart, together = QuantumCircuit(2), QuantumCircuit(2)
+    apart.x([0, 1])
+    together.cz(0, 1)
+    qc = QuantumCircuit(7, 1)
+    qc.cz(0, 1)
+    qc.measure(6, 0)
+    qc.if_test((qc.clbits[0], 1), apart, [0, 4], [])
+    assert set(gate_pairs(qc)) == {frozenset((0, 1))}
+    qc.if_test((qc.clbits[0], 1), together, [5, 2], [])
+    assert set(gate_pairs(qc)) == {frozenset((0, 1)), frozenset((2, 5))}

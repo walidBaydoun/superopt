@@ -1,0 +1,1269 @@
+{
+ "circuits": 97,
+ "not_legal": [],
+ "simulated": 86,
+ "over_1e-9": {
+  "blind_veriq_HFVQE_hf_10_2_5": 6.805874553456783e-08
+ },
+ "not_simulated": [
+  "blind_feynman_csum_mux_9",
+  "blind_feynman_gf2_10_mult",
+  "blind_feynman_gf2_8_mult",
+  "blind_feynman_gf2_9_mult",
+  "blind_feynman_qcla_adder_10",
+  "blind_feynman_qcla_com_7",
+  "blind_feynman_qcla_mod_7",
+  "blind_veriq_qubit_mapping_Rochester_53QBT_8CYC_16GN_1_0P2_0",
+  "blind_veriq_supre_circuit_inst_10x10_10_0",
+  "blind_veriq_supre_circuit_inst_12x12_10_0",
+  "blind_veriq_supre_circuit_inst_7x7_10_0"
+ ],
+ "rows": {
+  "blind_veriq_dqc_state_injection_T": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    1.1102230246251565e-16
+   ],
+   "qlin.pre.opt": [
+    1.1102230246251565e-16
+   ]
+  },
+  "blind_qlin_hand_teleportation": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    8.326672684688674e-17
+   ],
+   "qlin.pre.opt": [
+    8.326672684688674e-17
+   ]
+  },
+  "blind_veriq_dqc_state_injection_S": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    1.1102230246251565e-16
+   ],
+   "qlin.pre.opt": [
+    1.1102230246251565e-16
+   ]
+  },
+  "blind_veriq_dqc_teleportation": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    8.326672684688674e-17
+   ],
+   "qlin.pre.opt": [
+    8.326672684688674e-17
+   ]
+  },
+  "blind_qlin_jeff_teleportation": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    3.3306690738754696e-16
+   ],
+   "qlin.pre.opt": [
+    3.3306690738754696e-16
+   ]
+  },
+  "blind_veriq_qubit_mapping_Ourense_5QBT_4CYC_4GN_1_0P2_0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.1555579666323416e-32,
+    5.863092246850567e-17
+   ],
+   "quspect.orig": [
+    1.1555579666323416e-32,
+    5.863092246850567e-17
+   ]
+  },
+  "blind_qlin_hand_repetition3": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    0.0
+   ],
+   "qlin.pre.opt": [
+    0.0
+   ]
+  },
+  "blind_qlin_dynamarq_repetition3_0": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    1.1102230246251565e-16
+   ],
+   "qlin.pre.opt": [
+    1.1102230246251565e-16
+   ]
+  },
+  "blind_qlin_dynamarq_long_range_cnot3": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    2.3592239273284576e-16
+   ],
+   "qlin.pre.opt": [
+    2.3592239273284576e-16
+   ]
+  },
+  "blind_qlin_dynamarq_repetition3_1": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    0.0
+   ],
+   "qlin.pre.opt": [
+    0.0
+   ]
+  },
+  "blind_qlin_dynamarq_cnot_ladder4": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    6.106226635438361e-16
+   ],
+   "qlin.pre.opt": [
+    6.106226635438361e-16
+   ]
+  },
+  "blind_qlin_dynamarq_fanout4": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    5.620504062164855e-16
+   ],
+   "qlin.pre.opt": [
+    5.620504062164855e-16
+   ]
+  },
+  "blind_veriq_rand_cliff_rand_cliff_3_GD": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.0547118733938987e-15,
+    9.02923569245928e-16
+   ],
+   "quspect.orig": [
+    7.91033905045424e-16,
+    7.606762442158299e-16
+   ]
+  },
+  "blind_veriq_qubit_mapping_Ourense_5QBT_16CYC_16GN_1_0P2_0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.2325951644078307e-32,
+    1.9325062978179518e-16
+   ],
+   "quspect.orig": [
+    1.2325951644078307e-32,
+    1.9325062978179518e-16
+   ]
+  },
+  "blind_qlin_dynamarq_repetition5_0": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    1.1102230246251565e-16
+   ],
+   "qlin.pre.opt": [
+    1.1102230246251565e-16
+   ]
+  },
+  "blind_qlin_dynamarq_repetition5_1": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    2.220446049250313e-16
+   ],
+   "qlin.pre.opt": [
+    2.220446049250313e-16
+   ]
+  },
+  "blind_revlib_4mod5_v1_22": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.1102230246251568e-16,
+    5.126672373236998e-16
+   ],
+   "quspect.orig": [
+    1.1102230246251568e-16,
+    5.126672373236998e-16
+   ]
+  },
+  "blind_revlib_4gt11_82": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.1102230246251578e-16,
+    4.862956462350392e-16
+   ],
+   "quspect.orig": [
+    1.1102230246251578e-16,
+    4.862956462350392e-16
+   ]
+  },
+  "blind_veriq_qubit_mapping_Tokyo_20QBT_16CYC_32GN_1_0P2_0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.3877787807814457e-16,
+    2.6745377545395967e-16
+   ],
+   "quspect.orig": [
+    1.8041124150158796e-16,
+    3.1282902248428744e-16
+   ]
+  },
+  "blind_feynman_tof_3": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    9.992007221626521e-16,
+    2.5424817984115835e-15
+   ],
+   "quspect.orig": [
+    9.992007221626415e-16,
+    1.0985243448794395e-15
+   ]
+  },
+  "blind_revlib_ham3_102": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.1102230246251588e-16,
+    7.314227580807209e-16
+   ],
+   "quspect.orig": [
+    1.1102230246251588e-16,
+    7.314227580807209e-16
+   ]
+  },
+  "blind_feynman_barenco_tof_3": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.1102230246288849e-15,
+    2.480836544095023e-14
+   ],
+   "quspect.orig": [
+    8.881784197001262e-16,
+    1.637446403974583e-15
+   ]
+  },
+  "blind_feynman_mod5_4": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.1102230247886389e-15,
+    2.304328308653397e-14
+   ],
+   "quspect.orig": [
+    6.66133814775094e-16,
+    1.1695951670969587e-15
+   ]
+  },
+  "blind_veriq_qubit_mapping_Rochester_53QBT_8CYC_16GN_1_0P2_0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_revlib_3_17_13": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    9.99200722162902e-16,
+    3.784948004902496e-15
+   ],
+   "quspect.orig": [
+    9.99200722162902e-16,
+    3.784948004902496e-15
+   ]
+  },
+  "blind_revlib_decod24_v2_43": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    5.551115123125839e-16,
+    1.521410115576083e-15
+   ],
+   "quspect.orig": [
+    5.551115123125839e-16,
+    1.521410115576083e-15
+   ]
+  },
+  "blind_qlin_dynamarq_steane": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    4.163336342344337e-17
+   ],
+   "qlin.pre.opt": [
+    2.706168622523819e-16
+   ]
+  },
+  "blind_revlib_miller_11": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    9.99200722162951e-16,
+    7.19004626633091e-15
+   ],
+   "quspect.orig": [
+    9.99200722162951e-16,
+    7.19004626633091e-15
+   ]
+  },
+  "blind_qlin_qec_repetition7_0": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    0.0
+   ],
+   "qlin.pre.opt": [
+    0.0
+   ]
+  },
+  "blind_qlin_dynamarq_five_qubit_code": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    2.405194099441843e-15
+   ],
+   "qlin.pre.opt": [
+    2.701398132964883e-15
+   ]
+  },
+  "blind_qlin_qec_repetition7_1": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    2.220446049250313e-16
+   ],
+   "qlin.pre.opt": [
+    2.220446049250313e-16
+   ]
+  },
+  "blind_feynman_tof_4": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    9.992007221627888e-16,
+    8.88392841251716e-15
+   ],
+   "quspect.orig": [
+    9.992007221626427e-16,
+    2.5829272702463124e-15
+   ]
+  },
+  "blind_revlib_one_two_three_v2_100": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    7.771561172379319e-16,
+    7.200740619299005e-15
+   ],
+   "quspect.orig": [
+    7.771561172379319e-16,
+    7.200740619299005e-15
+   ]
+  },
+  "blind_feynman_tof_5": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    2.1094237471664156e-15,
+    2.756144400345525e-13
+   ],
+   "quspect.orig": [
+    2.220446049250315e-15,
+    3.0970240584028565e-15
+   ]
+  },
+  "blind_qlin_qec_surface3_0": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    6.869504964868156e-16
+   ],
+   "qlin.pre.opt": [
+    5.412337245047638e-16
+   ]
+  },
+  "blind_qlin_qec_surface3_1": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    2.896988204881268e-16
+   ],
+   "qlin.pre.opt": [
+    2.896988204881268e-16
+   ]
+  },
+  "blind_feynman_barenco_tof_4": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    2.1094237468483634e-15,
+    6.433998399741123e-14
+   ],
+   "quspect.orig": [
+    2.220446049250314e-15,
+    3.175686553269097e-15
+   ]
+  },
+  "blind_veriq_QCNN_qcnn_4": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    3.3862024808146985e-15,
+    3.3029134982598407e-15
+   ],
+   "quspect.orig": [
+    3.3862024808146985e-15,
+    3.3029134982598407e-15
+   ]
+  },
+  "blind_revlib_alu_v4_36": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    2.1094237467888624e-15,
+    5.5915587317537805e-15
+   ],
+   "quspect.orig": [
+    2.1094237467877974e-15,
+    3.245787699463698e-15
+   ]
+  },
+  "blind_veriq_rand_cliff_rand_cliff_9_GD": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    2.9451267813396242e-15,
+    3.3300708568564713e-15
+   ],
+   "quspect.orig": [
+    2.979387569990166e-15,
+    3.568230898877726e-15
+   ]
+  },
+  "blind_veriq_qv_quantum_volume_n5_d3_i0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    5.520865882513437e-15,
+    5.2607251237526964e-15
+   ],
+   "quspect.orig": [
+    6.021550445767243e-15,
+    5.6666910747127375e-15
+   ]
+  },
+  "blind_feynman_mod_mult_55": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    2.4424906547687816e-15,
+    2.884764310617677e-13
+   ],
+   "quspect.orig": [
+    2.331468351712881e-15,
+    6.036945774458608e-15
+   ]
+  },
+  "blind_feynman_barenco_tof_5": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    3.3306690740339052e-15,
+    1.6236396523174215e-13
+   ],
+   "quspect.orig": [
+    3.108624468950439e-15,
+    4.593863447936352e-15
+   ]
+  },
+  "blind_revlib_mini_alu_305": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    3.1086244690449592e-15,
+    6.616322346024882e-14
+   ],
+   "quspect.orig": [
+    3.108624469043996e-15,
+    6.579134354740225e-14
+   ]
+  },
+  "blind_feynman_csla_mux_3": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    4.107825191113084e-15,
+    5.426176233096275e-15
+   ],
+   "quspect.orig": [
+    4.551914400966183e-15,
+    3.890059536364957e-14
+   ]
+  },
+  "blind_veriq_rand_cliff_rand_cliff_10_AG": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    3.655604464969375e-15,
+    6.97561892315957e-15
+   ],
+   "quspect.orig": [
+    4.360119036650456e-15,
+    1.0094013917156587e-14
+   ]
+  },
+  "blind_revlib_4_49_16": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    3.552713678980666e-15,
+    3.045978105597391e-14
+   ],
+   "quspect.orig": [
+    2.5535129566411433e-15,
+    7.46945850817641e-15
+   ]
+  },
+  "blind_revlib_hwb4_49": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    3.996802888699515e-15,
+    2.591588518109568e-14
+   ],
+   "quspect.orig": [
+    4.2188474937708095e-15,
+    2.521351545656744e-14
+   ]
+  },
+  "blind_revlib_4gt4_v0_72": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    4.8849813085922806e-15,
+    2.641800365376451e-13
+   ],
+   "quspect.orig": [
+    4.329869796390983e-15,
+    1.3128007650244367e-13
+   ]
+  },
+  "blind_feynman_tof_10": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    6.106226636556782e-15,
+    2.9994187258779563e-13
+   ],
+   "quspect.orig": [
+    6.106226636007997e-15,
+    9.970582840085811e-13
+   ]
+  },
+  "blind_feynman_hwb6": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    6.994405055655321e-15,
+    9.460554929924958e-14
+   ],
+   "quspect.orig": [
+    7.327471962534655e-15,
+    1.1885284767735163e-14
+   ]
+  },
+  "blind_veriq_rand_cliff_rand_cliff_13_GD": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.0406514246250748e-12,
+    1.6452829977260673e-12
+   ],
+   "quspect.orig": [
+    7.28673306589489e-15,
+    1.3268344821283768e-14
+   ]
+  },
+  "blind_feynman_mod_red_21": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    6.550315846183438e-15,
+    1.496756643340154e-13
+   ],
+   "quspect.orig": [
+    6.2172489379008774e-15,
+    7.55999963573783e-15
+   ]
+  },
+  "blind_qlin_qec_repetition9_0": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    0.0
+   ],
+   "qlin.pre.opt": [
+    0.0
+   ]
+  },
+  "blind_veriq_QCNN_qcnn_8": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    7.944491418887534e-15,
+    7.438494264988549e-15
+   ],
+   "quspect.orig": [
+    7.944491418887534e-15,
+    7.438494264988549e-15
+   ]
+  },
+  "blind_qlin_qec_repetition9_1": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    2.220446049250313e-16
+   ],
+   "qlin.pre.opt": [
+    2.220446049250313e-16
+   ]
+  },
+  "blind_revlib_sym6_316": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    4.3298697965223e-15,
+    2.2606572210667567e-13
+   ],
+   "quspect.orig": [
+    4.662936703443995e-15,
+    1.14093243481411e-13
+   ]
+  },
+  "blind_revlib_4gt12_v0_86": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    4.996037625632295e-15,
+    1.7770743921407706e-10
+   ],
+   "quspect.orig": [
+    5.2180482158051375e-15,
+    2.298931153691494e-13
+   ]
+  },
+  "blind_revlib_rd53_311": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    4.551914400967154e-15,
+    3.066066955010927e-14
+   ],
+   "quspect.orig": [
+    4.773959079162023e-15,
+    4.114284323102845e-12
+   ]
+  },
+  "blind_veriq_HFVQE_hf_8_1_3": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.6641490683368104e-14,
+    1.608597511648735e-14
+   ],
+   "quspect.orig": [
+    1.6148207275631724e-14,
+    1.568303818181647e-14
+   ]
+  },
+  "blind_veriq_qv_quantum_volume_n7_d5_i0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.3087543337475874e-14,
+    1.3820545215359893e-14
+   ],
+   "quspect.orig": [
+    1.2804322624968348e-14,
+    1.3507875602496058e-14
+   ]
+  },
+  "blind_revlib_ex3_229": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    7.771561172684498e-15,
+    3.747691661535969e-13
+   ],
+   "quspect.orig": [
+    8.437694987151463e-15,
+    1.0476553972200698e-14
+   ]
+  },
+  "blind_feynman_qcla_com_7": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_feynman_gf2_5_mult": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    6.217248937901276e-15,
+    1.2497917293318171e-14
+   ],
+   "quspect.orig": [
+    5.5511151231257874e-15,
+    6.7285523190704935e-15
+   ]
+  },
+  "blind_revlib_mod8_10_177": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    7.660538870149399e-15,
+    4.3299318567623884e-13
+   ],
+   "quspect.orig": [
+    7.882583474840838e-15,
+    2.593410264682714e-13
+   ]
+  },
+  "blind_feynman_barenco_tof_10": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    8.659739592261903e-15,
+    4.034992968692133e-13
+   ],
+   "quspect.orig": [
+    8.326672684773623e-15,
+    1.4347161812779445e-13
+   ]
+  },
+  "blind_feynman_csum_mux_9": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_feynman_ham15_low": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    7.549516567451069e-15,
+    9.491086338131688e-15
+   ],
+   "quspect.orig": [
+    7.327471962526036e-15,
+    1.0469646068856298e-14
+   ]
+  },
+  "blind_revlib_cnt3_5_180": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    8.215650385234183e-15,
+    5.314095683429606e-13
+   ],
+   "quspect.orig": [
+    7.99360577777245e-15,
+    5.732665624753646e-13
+   ]
+  },
+  "blind_veriq_HFVQE_hf_10_2_5": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    2.3353904042888184e-14,
+    1.3078006453893766e-10
+   ],
+   "quspect.orig": [
+    1.145335581496124e-13,
+    6.805874553456783e-08
+   ]
+  },
+  "blind_feynman_qcla_adder_10": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_veriq_QCNN_qcnn_16": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.6736612096224235e-14,
+    4.424238753131249e-14
+   ],
+   "quspect.orig": [
+    1.6736612096224235e-14,
+    4.424238753131249e-14
+   ]
+  },
+  "blind_veriq_HFVQE_hf_10_1_3": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    2.368139254204857e-14,
+    2.4816539465286532e-14
+   ],
+   "quspect.orig": [
+    2.3067327496487488e-14,
+    2.4018267960700203e-14
+   ]
+  },
+  "blind_feynman_gf2_6_mult": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    7.771561172376099e-15,
+    8.849606415133348e-15
+   ],
+   "quspect.orig": [
+    7.660538869913588e-15,
+    7.858469560811948e-15
+   ]
+  },
+  "blind_revlib_majority_239": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.3322676296666367e-14,
+    3.422357611164069e-13
+   ],
+   "quspect.orig": [
+    1.3322676305511938e-14,
+    2.6827198636238137e-12
+   ]
+  },
+  "blind_veriq_qv_quantum_volume_n13_d5_i0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    2.7921348545405435e-14,
+    2.8282237488234927e-14
+   ],
+   "quspect.orig": [
+    2.8309502377829647e-14,
+    2.900133781010341e-14
+   ]
+  },
+  "blind_revlib_sf_274": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.7541523798578476e-14,
+    7.143450298040658e-13
+   ],
+   "quspect.orig": [
+    1.6875389977352103e-14,
+    4.057106633048767e-13
+   ]
+  },
+  "blind_feynman_gf2_8_mult": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_feynman_qcla_mod_7": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_veriq_HFVQE_hf_12_1_3": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    3.574203816131891e-14,
+    3.5290381934570224e-14
+   ],
+   "quspect.orig": [
+    3.5511607408837886e-14,
+    3.5547101241542843e-14
+   ]
+  },
+  "blind_veriq_supre_circuit_inst_7x7_10_0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_qlin_qec_repetition11_0": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    0.0
+   ],
+   "qlin.pre.opt": [
+    0.0
+   ]
+  },
+  "blind_feynman_gf2_9_mult": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_revlib_con1_216": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    2.1538326677728037e-14,
+    2.2994942291633482e-14
+   ],
+   "quspect.orig": [
+    2.1205259770340493e-14,
+    2.2463517303593758e-14
+   ]
+  },
+  "blind_qlin_qec_repetition11_1": {
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true
+   },
+   "qlin.orig.opt": [
+    0.0
+   ],
+   "qlin.pre.opt": [
+    0.0
+   ]
+  },
+  "blind_revlib_cm152a_212": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    1.998401444325284e-14,
+    2.787913301317834e-14
+   ],
+   "quspect.orig": [
+    2.2981616609740747e-14,
+    2.970396429561215e-14
+   ]
+  },
+  "blind_feynman_gf2_7_mult": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    8.992806499463784e-15,
+    9.324496950471675e-15
+   ],
+   "quspect.orig": null
+  },
+  "blind_feynman_ham15_med": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    2.420286193682844e-14,
+    3.093805093578062e-14
+   ],
+   "quspect.orig": [
+    2.3536728122053363e-14,
+    3.042468377356685e-14
+   ]
+  },
+  "blind_veriq_supre_circuit_inst_10x10_10_0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_feynman_gf2_10_mult": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_revlib_pm1_249": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    4.218847493575596e-14,
+    4.182495586097005e-14
+   ],
+   "quspect.orig": [
+    4.4186876380081237e-14,
+    4.462170426143794e-14
+   ]
+  },
+  "blind_veriq_qv_quantum_volume_n10_d15_i0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    7.248147941114555e-14,
+    7.29630929217128e-14
+   ],
+   "quspect.orig": [
+    7.330360958975057e-14,
+    7.353045541564866e-14
+   ]
+  },
+  "blind_revlib_dc1_220": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    4.1189274213593327e-14,
+    4.1448991898586403e-14
+   ],
+   "quspect.orig": [
+    4.229949723821853e-14,
+    4.450971499798702e-14
+   ]
+  },
+  "blind_veriq_supre_circuit_inst_12x12_10_0": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "too_wide": true
+  },
+  "blind_revlib_z4_268": {
+   "legal": {
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "quspect.pre": [
+    5.584421813864546e-14,
+    6.826590905175273e-14
+   ],
+   "quspect.orig": [
+    5.895284260759594e-14,
+    7.100059910788396e-14
+   ]
+  },
+  "blind_qlin_hand_mbqc_chain4": {
+   "measurement_in_a_block": true,
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true,
+    "ours": true,
+    "ours_gates": true
+   },
+   "qlin.orig.opt": [
+    1.0547118733938987e-15
+   ],
+   "qlin.pre.opt": [
+    1.0200174038743626e-15
+   ],
+   "ours": [
+    6.453171330633722e-16
+   ],
+   "ours_gates": [
+    6.453171330633722e-16
+   ]
+  },
+  "blind_qlin_hand_decode_reset": {
+   "measurement_in_a_block": true,
+   "legal": {
+    "qlin.orig.opt": true,
+    "qlin.pre.opt": true,
+    "ours": true,
+    "ours_gates": true
+   },
+   "qlin.orig.opt": [
+    0.0
+   ],
+   "qlin.pre.opt": [
+    0.0
+   ],
+   "ours": [
+    0.0
+   ],
+   "ours_gates": [
+    0.0
+   ]
+  }
+ }
+}
