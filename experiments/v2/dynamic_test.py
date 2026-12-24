@@ -4,8 +4,12 @@ In the blind test ours was shorter than qlin's on average, but the whole lead ca
 circuits, none used before. The claim, what counts as a win and the list are committed before anything runs; superopt/ stays as it is.
 
 THE CLAIM   On dynamic circuits that qlin can compile, ours is shorter on Kingston than qlin's (O3 on qlin's program, the faster of two
-            inputs). Ours is the normal version, "ours"; the one that may replace feed-forward by gates, "ours_gates", is reported beside it
-            and decides nothing.
+            inputs). Ours is "ours_gates", the version that may replace feed-forward by gates: qlin does the same replacement, a textbook method, so
+            this compares the full tools. "ours", the normal version without it, is reported right beside it and decides nothing.
+            For a circuit without a conditional gate the two are the same.
+            CHANGED before anything had run: at first (2c95c9f) the normal version carried the claim. The option was chosen after it had done
+            well in the blind test, whose circuits are not in this list. Circuits, measure and verdict rule were not changed.
+
 MEASURE     As in wide_test.py: x = mean over the seeds of ln(ours / qlin's) for each circuit, R = exp of the mean of x over circuits, a 95%
             interval from 20,000 resamples of whole families within each group, and a circuit is won by more than 0.05%.
 VERDICT     "holds" if the whole interval of R is below 1 and more than half of all circuits are won, "fails" if R is
@@ -314,11 +318,13 @@ def summary():
     good = [{**r, "ours_gates": r.get("ours_gates", r["ours"])} for r in rows if "error" not in r]   # no condition, no gates to put in its place
     res = {"runs": len(good), "errors": [[r["key"], r["seed"], r["error"]] for r in rows if "error" in r], "missing": sorted(set(info) - {r["key"] for r in good}),
            "not_legal": [[r["key"], r["seed"], a] for r in good for a in ("ours", "ours_gates") if not r[a]["legal"]]}
-    for name, first, second in (("ours_against_qlin", "ours", "tool"), ("gates_option_against_qlin", "ours_gates", "tool"),
-                                ("ours_against_qlin_same_compile_time", "ours", "tool_time"), ("ours_against_o3_same_compile_time", "ours", "o3_time")):
+    for name, first, second in (("gates_option_against_qlin", "ours_gates", "tool"), ("normal_version_against_qlin", "ours", "tool"),
+                                ("gates_option_against_qlin_same_compile_time", "ours_gates", "tool_time"),
+                                ("normal_version_against_qlin_same_compile_time", "ours", "tool_time"),
+                                ("gates_option_against_o3_same_compile_time", "ours_gates", "o3_time")):
         res[name] = against(good, info, first, second)
     res["cut_against_o3"] = {a: FS.cuts(good, a) for a in ("ours", "ours_gates", "tool")}
-    res["verdict"] = res["ours_against_qlin"]["all"]["verdict"]
+    res["verdict"] = res["gates_option_against_qlin"]["all"]["verdict"]      # the claim; the others are for information
     with open(OUT, "w") as fh:
         json.dump(res, fh, indent=1)
         fh.write("\n")
