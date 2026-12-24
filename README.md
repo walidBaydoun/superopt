@@ -99,7 +99,6 @@ Loading the table takes about 17 seconds. The published results also use the alt
 | `benchmarks/dynopt.py` | Whole-program methods: an **optional extra**, not part of the results ([why](docs/first-version.md#optional-extra-whole-program-methods)) |
 | `experiments/rules/`, `experiments/final_100/`, `experiments/census/`, `experiments/*.py` | First version: rule database, 100-benchmark evaluation, census, and their scripts |
 | `docs/first-version.md` | Method, results and commands of the first version |
-| [`SUPEROPT2.md`](SUPEROPT2.md) | Longer change summary of the second version, written for its review |
 
 ## Reproduce the report
 

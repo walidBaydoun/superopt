@@ -55,11 +55,11 @@ Rebuild the analysis tables from the published raw results (no recompilation or 
 
 ```bash
 python experiments/analyze_final_100.py --out experiments/final_100/analysis --no-plots
-python experiments/plot_final_100.py
 ```
 
 This validates 700 compiled variants, 700 fidelity observations, 3,500 copy-sensitivity rows
-and all 591 applied rewrite windows against their rule tables, then redraws the first version's figures.
+and all 591 applied rewrite windows against their rule tables. The script that drew the first version's figures
+(`experiments/plot_final_100.py`) and the figures are in the tag `v1.0`.
 
 Rerun one benchmark (index 0–99) into a fresh checkpoint directory:
 
