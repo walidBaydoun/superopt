@@ -1,0 +1,1596 @@
+{
+ "circuits": [
+  {
+   "key": "blind_feynman_qcla_mod_7",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/qcla_mod_7.qasm",
+   "family": "qcla",
+   "qubits": 26,
+   "ops": 853,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_gf2_7_mult",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/gf2^7_mult.qasm",
+   "family": "gf",
+   "qubits": 21,
+   "ops": 648,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_tof_10",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/tof_10.qasm",
+   "family": "tof",
+   "qubits": 19,
+   "ops": 266,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_ham15_low",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/ham15-low.qasm",
+   "family": "ham",
+   "qubits": 17,
+   "ops": 442,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_mod_red_21",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/mod_red_21.qasm",
+   "family": "mod",
+   "qubits": 11,
+   "ops": 272,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_csla_mux_3",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/csla_mux_3.qasm",
+   "family": "csla",
+   "qubits": 15,
+   "ops": 207,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_3",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/barenco_tof_3.qasm",
+   "family": "barenco",
+   "qubits": 5,
+   "ops": 61,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_csum_mux_9",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/csum_mux_9.qasm",
+   "family": "csum",
+   "qubits": 30,
+   "ops": 450,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_hwb6",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/hwb6.qasm",
+   "family": "hwb",
+   "qubits": 7,
+   "ops": 268,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_qcla_adder_10",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/qcla_adder_10.qasm",
+   "family": "qcla",
+   "qubits": 36,
+   "ops": 531,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_gf2_6_mult",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/gf2^6_mult.qasm",
+   "family": "gf",
+   "qubits": 18,
+   "ops": 483,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_tof_3",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/tof_3.qasm",
+   "family": "tof",
+   "qubits": 5,
+   "ops": 49,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_ham15_med",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/ham15-med.qasm",
+   "family": "ham",
+   "qubits": 17,
+   "ops": 1192,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_mod_mult_55",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/mod_mult_55.qasm",
+   "family": "mod",
+   "qubits": 9,
+   "ops": 126,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_5",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/barenco_tof_5.qasm",
+   "family": "barenco",
+   "qubits": 9,
+   "ops": 171,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_qcla_com_7",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/qcla_com_7.qasm",
+   "family": "qcla",
+   "qubits": 24,
+   "ops": 430,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_gf2_9_mult",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/gf2^9_mult.qasm",
+   "family": "gf",
+   "qubits": 27,
+   "ops": 1050,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_tof_4",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/tof_4.qasm",
+   "family": "tof",
+   "qubits": 7,
+   "ops": 80,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_mod5_4",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/mod5_4.qasm",
+   "family": "mod",
+   "qubits": 5,
+   "ops": 65,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_4",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/barenco_tof_4.qasm",
+   "family": "barenco",
+   "qubits": 7,
+   "ops": 116,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_gf2_10_mult",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/gf2^10_mult.qasm",
+   "family": "gf",
+   "qubits": 30,
+   "ops": 1287,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_tof_5",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/tof_5.qasm",
+   "family": "tof",
+   "qubits": 9,
+   "ops": 111,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_10",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/barenco_tof_10.qasm",
+   "family": "barenco",
+   "qubits": 19,
+   "ops": 446,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_gf2_8_mult",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/gf2^8_mult.qasm",
+   "family": "gf",
+   "qubits": 24,
+   "ops": 843,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_gf2_5_mult",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/gf2^5_mult.qasm",
+   "family": "gf",
+   "qubits": 15,
+   "ops": 342,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_feynman_gf2_4_mult",
+   "source": "feynman",
+   "commit": "cbf70f6ba1dd743c929f838cf1482f83407ee170",
+   "path": "benchmarks/qasm/gf2^4_mult.qasm",
+   "family": "gf",
+   "qubits": 12,
+   "ops": 225,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_revlib_alu_v4_36",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/alu-v4_36.qasm",
+   "family": "alu",
+   "qubits": 16,
+   "ops": 123,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_cm152a_212",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/cm152a_212.qasm",
+   "family": "cm152a",
+   "qubits": 16,
+   "ops": 1163,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_hwb4_49",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/hwb4_49.qasm",
+   "family": "hwb4",
+   "qubits": 16,
+   "ops": 248,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_sym6_316",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/sym6_316.qasm",
+   "family": "sym6",
+   "qubits": 16,
+   "ops": 278,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_dc1_220",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/dc1_220.qasm",
+   "family": "dc1",
+   "qubits": 16,
+   "ops": 1814,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_4gt11_82",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/4gt11_82.qasm",
+   "family": "4gt11",
+   "qubits": 16,
+   "ops": 41,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_cnt3_5_180",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/cnt3-5_180.qasm",
+   "family": "cnt3-5",
+   "qubits": 16,
+   "ops": 477,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_con1_216",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/con1_216.qasm",
+   "family": "con1",
+   "qubits": 16,
+   "ops": 912,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_rd53_311",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/rd53_311.qasm",
+   "family": "rd53",
+   "qubits": 16,
+   "ops": 281,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_decod24_v2_43",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/decod24-v2_43.qasm",
+   "family": "decod24",
+   "qubits": 16,
+   "ops": 68,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_mod8_10_177",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/mod8-10_177.qasm",
+   "family": "mod8-10",
+   "qubits": 16,
+   "ops": 448,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_z4_268",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/z4_268.qasm",
+   "family": "z4",
+   "qubits": 16,
+   "ops": 2907,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_one_two_three_v2_100",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/one-two-three-v2_100.qasm",
+   "family": "one-two-three",
+   "qubits": 16,
+   "ops": 85,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_ham3_102",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/ham3_102.qasm",
+   "family": "ham3",
+   "qubits": 16,
+   "ops": 34,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_pm1_249",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/pm1_249.qasm",
+   "family": "pm1",
+   "qubits": 16,
+   "ops": 1696,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_4_49_16",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/4_49_16.qasm",
+   "family": "4_49",
+   "qubits": 16,
+   "ops": 223,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_4gt4_v0_72",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/4gt4-v0_72.qasm",
+   "family": "4gt4",
+   "qubits": 16,
+   "ops": 260,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_mini_alu_305",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/mini_alu_305.qasm",
+   "family": "mini_alu",
+   "qubits": 16,
+   "ops": 183,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_ex3_229",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/ex3_229.qasm",
+   "family": "ex3",
+   "qubits": 16,
+   "ops": 399,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_4gt12_v0_86",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/4gt12-v0_86.qasm",
+   "family": "4gt12",
+   "qubits": 16,
+   "ops": 285,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_4mod5_v1_22",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/4mod5-v1_22.qasm",
+   "family": "4mod5",
+   "qubits": 16,
+   "ops": 37,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_sf_274",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/sf_274.qasm",
+   "family": "sf",
+   "qubits": 16,
+   "ops": 755,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_miller_11",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/miller_11.qasm",
+   "family": "miller",
+   "qubits": 16,
+   "ops": 66,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_majority_239",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/majority_239.qasm",
+   "family": "majority",
+   "qubits": 16,
+   "ops": 592,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_3_17_13",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/3_17_13.qasm",
+   "family": "3_17",
+   "qubits": 16,
+   "ops": 52,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_revlib_rd32_270",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/rd32_270.qasm",
+   "family": "rd32",
+   "qubits": 16,
+   "ops": 94,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_revlib_ex2_227",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/ex2_227.qasm",
+   "family": "ex2",
+   "qubits": 16,
+   "ops": 613,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_revlib_4mod7_v0_94",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/4mod7-v0_94.qasm",
+   "family": "4mod7",
+   "qubits": 16,
+   "ops": 185,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_revlib_mod5mils_65",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/mod5mils_65.qasm",
+   "family": "mod5mils",
+   "qubits": 16,
+   "ops": 49,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_revlib_decod24_enable_126",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/decod24-enable_126.qasm",
+   "family": "decod24-enable",
+   "qubits": 16,
+   "ops": 340,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_revlib_squar5_261",
+   "source": "revlib",
+   "commit": "9a76184f9faee539beb2d304bf5331260dfa7a90",
+   "path": "examples/squar5_261.qasm",
+   "family": "squar5",
+   "qubits": 16,
+   "ops": 1889,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n10_d15_i0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/qv/quantum_volume_n10_d15_i0.qasm",
+   "family": "qv",
+   "qubits": 10,
+   "ops": 2135,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Rochester_53QBT_8CYC_16GN_1_0P2_0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/qubit_mapping/Rochester/53QBT_8CYC_16GN_1.0P2_0.qasm",
+   "family": "queko",
+   "qubits": 53,
+   "ops": 68,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_3_GD",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/rand_cliff/rand_cliff_3_GD.qasm",
+   "family": "rand_cliff",
+   "qubits": 3,
+   "ops": 26,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_10_2_5",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "variational/HFVQE/hf_10_2_5.qasm",
+   "family": "hfvqe",
+   "qubits": 10,
+   "ops": 623,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_dqc_teleportation",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "dynamic/dqc_teleportation.qasm",
+   "family": "dynamic",
+   "qubits": 3,
+   "ops": 8,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_supre_circuit_inst_10x10_10_0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/supre_circuit/inst_10x10_10_0.qasm",
+   "family": "supremacy",
+   "qubits": 100,
+   "ops": 1447,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_4",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "variational/QCNN/qcnn_4.qasm",
+   "family": "qcnn",
+   "qubits": 4,
+   "ops": 130,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n7_d5_i0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/qv/quantum_volume_n7_d5_i0.qasm",
+   "family": "qv",
+   "qubits": 7,
+   "ops": 441,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Ourense_5QBT_4CYC_4GN_1_0P2_0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/qubit_mapping/Ourense/5QBT_4CYC_4GN_1.0P2_0.qasm",
+   "family": "queko",
+   "qubits": 5,
+   "ops": 7,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_9_GD",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/rand_cliff/rand_cliff_9_GD.qasm",
+   "family": "rand_cliff",
+   "qubits": 9,
+   "ops": 143,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_8_1_3",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "variational/HFVQE/hf_8_1_3.qasm",
+   "family": "hfvqe",
+   "qubits": 8,
+   "ops": 440,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_dqc_state_injection_T",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "dynamic/dqc_state_injection_T.qasm",
+   "family": "dynamic",
+   "qubits": 2,
+   "ops": 3,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_supre_circuit_inst_12x12_10_0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/supre_circuit/inst_12x12_10_0.qasm",
+   "family": "supremacy",
+   "qubits": 144,
+   "ops": 2094,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_8",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "variational/QCNN/qcnn_8.qasm",
+   "family": "qcnn",
+   "qubits": 8,
+   "ops": 302,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n5_d3_i0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/qv/quantum_volume_n5_d3_i0.qasm",
+   "family": "qv",
+   "qubits": 5,
+   "ops": 190,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Tokyo_20QBT_16CYC_32GN_1_0P2_0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/qubit_mapping/Tokyo/20QBT_16CYC_32GN_1.0P2_0.qasm",
+   "family": "queko",
+   "qubits": 20,
+   "ops": 48,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_10_AG",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/rand_cliff/rand_cliff_10_AG.qasm",
+   "family": "rand_cliff",
+   "qubits": 10,
+   "ops": 200,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_12_1_3",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "variational/HFVQE/hf_12_1_3.qasm",
+   "family": "hfvqe",
+   "qubits": 12,
+   "ops": 984,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_dqc_state_injection_S",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "dynamic/dqc_state_injection_S.qasm",
+   "family": "dynamic",
+   "qubits": 2,
+   "ops": 3,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_supre_circuit_inst_7x7_10_0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/supre_circuit/inst_7x7_10_0.qasm",
+   "family": "supremacy",
+   "qubits": 49,
+   "ops": 1031,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_16",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "variational/QCNN/qcnn_16.qasm",
+   "family": "qcnn",
+   "qubits": 16,
+   "ops": 646,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n13_d5_i0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/qv/quantum_volume_n13_d5_i0.qasm",
+   "family": "qv",
+   "qubits": 13,
+   "ops": 850,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Ourense_5QBT_16CYC_16GN_1_0P2_0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/qubit_mapping/Ourense/5QBT_16CYC_16GN_1.0P2_0.qasm",
+   "family": "queko",
+   "qubits": 5,
+   "ops": 9,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_13_GD",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/rand_cliff/rand_cliff_13_GD.qasm",
+   "family": "rand_cliff",
+   "qubits": 13,
+   "ops": 269,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_10_1_3",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "variational/HFVQE/hf_10_1_3.qasm",
+   "family": "hfvqe",
+   "qubits": 10,
+   "ops": 655,
+   "dynamic": false,
+   "part": "run"
+  },
+  {
+   "key": "blind_veriq_dqc_bitflip_code",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "dynamic/dqc_bitflip_code.qasm",
+   "family": "dynamic",
+   "qubits": 6,
+   "ops": 12,
+   "dynamic": true,
+   "part": "trial"
+  },
+  {
+   "key": "blind_veriq_supre_circuit_inst_8x8_10_0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/supre_circuit/inst_8x8_10_0.qasm",
+   "family": "supremacy",
+   "qubits": 64,
+   "ops": 1348,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n16_d5_i0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/qv/quantum_volume_n16_d5_i0.qasm",
+   "family": "qv",
+   "qubits": 16,
+   "ops": 1134,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Rochester_53QBT_4CYC_8GN_1_0P2_0",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/qubit_mapping/Rochester/53QBT_4CYC_8GN_1.0P2_0.qasm",
+   "family": "queko",
+   "qubits": 53,
+   "ops": 61,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_11_GD",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "combinational/rand_cliff/rand_cliff_11_GD.qasm",
+   "family": "rand_cliff",
+   "qubits": 11,
+   "ops": 212,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_12_2_5",
+   "source": "veriq",
+   "commit": "9be108313844e30c5df5780989a68cac4d966cfe",
+   "path": "variational/HFVQE/hf_12_2_5.qasm",
+   "family": "hfvqe",
+   "qubits": 12,
+   "ops": 952,
+   "dynamic": false,
+   "part": "trial"
+  },
+  {
+   "key": "blind_qlin_qec_repetition11_0",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/qec/repetition11_0.qlin",
+   "family": "repetition",
+   "qubits": 21,
+   "ops": 1075,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_hand_teleportation",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/hand/teleportation.qlin",
+   "family": "teleportation",
+   "qubits": 3,
+   "ops": 8,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_qec_surface3_0",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/qec/surface3_0.qlin",
+   "family": "surface",
+   "qubits": 18,
+   "ops": 104,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_hand_mbqc_chain4",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/hand/mbqc_chain4.qlin",
+   "family": "mbqc",
+   "qubits": 4,
+   "ops": 16,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_dynamarq_long_range_cnot3",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/dynamarq/long_range_cnot3.qlin",
+   "family": "long",
+   "qubits": 5,
+   "ops": 16,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_dynamarq_cnot_ladder4",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/dynamarq/cnot_ladder4.qlin",
+   "family": "cnot",
+   "qubits": 7,
+   "ops": 26,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_dynamarq_five_qubit_code",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/dynamarq/five_qubit_code.qlin",
+   "family": "five",
+   "qubits": 11,
+   "ops": 99,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_dynamarq_fanout4",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/dynamarq/fanout4.qlin",
+   "family": "fanout",
+   "qubits": 9,
+   "ops": 33,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_dynamarq_steane",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/dynamarq/steane.qlin",
+   "family": "steane",
+   "qubits": 14,
+   "ops": 91,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_hand_decode_reset",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/hand/decode_reset.qlin",
+   "family": "decode",
+   "qubits": 5,
+   "ops": 13,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_qec_repetition7_1",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/qec/repetition7_1.qlin",
+   "family": "repetition",
+   "qubits": 13,
+   "ops": 102,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_jeff_teleportation",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/jeff/teleportation.qlin",
+   "family": "teleportation",
+   "qubits": 3,
+   "ops": 11,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_qec_surface3_1",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/qec/surface3_1.qlin",
+   "family": "surface",
+   "qubits": 18,
+   "ops": 102,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition3_1",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/dynamarq/repetition3_1.qlin",
+   "family": "repetition",
+   "qubits": 5,
+   "ops": 18,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition3_0",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/dynamarq/repetition3_0.qlin",
+   "family": "repetition",
+   "qubits": 5,
+   "ops": 15,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_qec_repetition9_1",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/qec/repetition9_1.qlin",
+   "family": "repetition",
+   "qubits": 17,
+   "ops": 306,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_qec_repetition9_0",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/qec/repetition9_0.qlin",
+   "family": "repetition",
+   "qubits": 17,
+   "ops": 297,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_qec_repetition7_0",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/qec/repetition7_0.qlin",
+   "family": "repetition",
+   "qubits": 13,
+   "ops": 95,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_qec_repetition11_1",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/qec/repetition11_1.qlin",
+   "family": "repetition",
+   "qubits": 21,
+   "ops": 1086,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_hand_repetition3",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/hand/repetition3.qlin",
+   "family": "repetition",
+   "qubits": 5,
+   "ops": 12,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition5_0",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/dynamarq/repetition5_0.qlin",
+   "family": "repetition",
+   "qubits": 9,
+   "ops": 37,
+   "dynamic": true,
+   "part": "run"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition5_1",
+   "source": "qlin",
+   "commit": "a1ab9929437b27ce3a82f78677088d28d177add0",
+   "path": "benchmarks/dynamarq/repetition5_1.qlin",
+   "family": "repetition",
+   "qubits": 9,
+   "ops": 42,
+   "dynamic": true,
+   "part": "run"
+  }
+ ],
+ "left_out": [
+  [
+   "feynman",
+   "benchmarks/qasm/qft_4.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/vbe_adder_3.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/grover_5.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/rc_adder_6.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/adder_8.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/cycle_17_3.qasm",
+   "QASM2ParseError: 'cycle_17_3.qasm:26,0: duplicate qubits in gate application'"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/ham15-high.qasm",
+   "ValueError: 4874 operations"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/mod_adder_1048576.qasm",
+   "QASM2ParseError: 'mod_adder_1048576.qasm:1947,0: duplicate qubits in gate application'"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/hwb8.qasm",
+   "ValueError: 14383 operations"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/hwb11.qasm",
+   "ValueError: file over 1 MB"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/hwb10.qasm",
+   "ValueError: 71037 operations"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/hwb12.qasm",
+   "ValueError: file over 1 MB"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/mod_adder_1024.qasm",
+   "ValueError: 3883 operations"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/gf2^16_mult.qasm",
+   "ValueError: 3227 operations"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/gf2^64_mult.qasm",
+   "ValueError: 192 qubits"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/gf2^32_mult.qasm",
+   "ValueError: 12634 operations"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/gf2^128_mult.qasm",
+   "ValueError: file over 1 MB"
+  ],
+  [
+   "feynman",
+   "benchmarks/qasm/gf2^256_mult.qasm",
+   "ValueError: file over 1 MB"
+  ],
+  [
+   "revlib",
+   "examples/qft_16.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "revlib",
+   "examples/ising_model_13.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "revlib",
+   "examples/ground_state_estimation_10.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "revlib",
+   "examples/square_root_7.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "revlib",
+   "examples/ising_model_10.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "revlib",
+   "examples/ising_model_16.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "revlib",
+   "examples/qft_10.qasm",
+   "algorithm already in the suite"
+  ],
+  [
+   "revlib",
+   "examples/hwb8_113.qasm",
+   "ValueError: 66132 operations"
+  ],
+  [
+   "revlib",
+   "examples/cycle10_2_110.qasm",
+   "ValueError: 5738 operations"
+  ],
+  [
+   "revlib",
+   "examples/max46_240.qasm",
+   "ValueError: 25654 operations"
+  ],
+  [
+   "revlib",
+   "examples/sym6_145.qasm",
+   "ValueError: 3660 operations"
+  ],
+  [
+   "revlib",
+   "examples/urf6_160.qasm",
+   "ValueError: file over 1 MB"
+  ],
+  [
+   "revlib",
+   "examples/plus63mod4096_163.qasm",
+   "ValueError: file over 1 MB"
+  ],
+  [
+   "revlib",
+   "examples/dist_223.qasm",
+   "ValueError: 35898 operations"
+  ],
+  [
+   "revlib",
+   "examples/9symml_195.qasm",
+   "ValueError: 32927 operations"
+  ],
+  [
+   "revlib",
+   "examples/urf3_155.qasm",
+   "ValueError: file over 1 MB"
+  ],
+  [
+   "revlib",
+   "examples/urf3_279.qasm",
+   "ValueError: file over 1 MB"
+  ],
+  [
+   "revlib",
+   "examples/radd_250.qasm",
+   "ValueError: 3025 operations"
+  ],
+  [
+   "revlib",
+   "examples/cm85a_209.qasm",
+   "ValueError: 10726 operations"
+  ],
+  [
+   "revlib",
+   "examples/urf5_158.qasm",
+   "ValueError: file over 1 MB"
+  ],
+  [
+   "revlib",
+   "examples/urf5_280.qasm",
+   "ValueError: 48179 operations"
+  ],
+  [
+   "revlib",
+   "examples/dc2_222.qasm",
+   "ValueError: 8930 operations"
+  ],
+  [
+   "revlib",
+   "examples/mlp4_245.qasm",
+   "ValueError: 17754 operations"
+  ],
+  [
+   "revlib",
+   "examples/plus63mod8192_164.qasm",
+   "ValueError: file over 1 MB"
+  ],
+  [
+   "revlib",
+   "examples/adr4_197.qasm",
+   "ValueError: 3239 operations"
+  ],
+  [
+   "veriq",
+   "variational/examples/UCC_5.qasm",
+   "QASM2ParseError: 'UCC_5.qasm:1,9: can only handle OpenQASM 2.0, but given 3.0'"
+  ],
+  [
+   "veriq",
+   "variational/examples/HEA_5.qasm",
+   "QASM2ParseError: 'HEA_5.qasm:1,9: can only handle OpenQASM 2.0, but given 3.0'"
+  ],
+  [
+   "veriq",
+   "variational/examples/SPA_5.qasm",
+   "QASM2ParseError: 'SPA_5.qasm:1,9: can only handle OpenQASM 2.0, but given 3.0'"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qft-adder-quantum_3.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/ghz-star_3.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/iqft_3.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qft-adder-classical_3.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/iqpe_3.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/dynamarq/ipe3.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/iqpe_5.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/ghz-linear_5.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qft-adder-quantum_5.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/ghz-linear_7.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/ghz-linear_3.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qft-adder-classical_7.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qpe_3.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/ghz-star_5.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/iqft_7.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qft_3.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/iqft_5.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qft-adder-classical_5.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/dynamarq/ghz5.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/ghz-star_7.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qft_7.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qpe_7.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/iqpe_7.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/grover_3.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qft-adder-quantum_7.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qpe_5.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/qft_5.qlin",
+   "algorithm already in the suite"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/repeat-until-success_3.qlin",
+   "ValueError: a loop or switch, which Kingston's model here does not have"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/repeat-until-success_5.qlin",
+   "ValueError: a loop or switch, which Kingston's model here does not have"
+  ],
+  [
+   "qlin",
+   "benchmarks/jeff/repeat-until-success_7.qlin",
+   "ValueError: a loop or switch, which Kingston's model here does not have"
+  ]
+ ]
+}
