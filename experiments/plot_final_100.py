@@ -1,12 +1,10 @@
-"""Report figures 01, 08, 10, 11, 14, 16 (and the two derived CSVs) from experiments/final_100/analysis/.
+"""First-version figures 01, 08, 10, 11, 14, 16 (and the two derived CSVs) from experiments/final_100/analysis/.
 
     python experiments/analyze_final_100.py --raw experiments/final_100/raw_results --out experiments/final_100/analysis
     python experiments/plot_final_100.py
 
-Writes the PDF/PNG figures to experiments/final_100/analysis/ and copies the PDFs the report uses to
-report/final/figures/.
+Writes the PDF/PNG figures to experiments/final_100/analysis/. The report no longer uses them.
 """
-import shutil
 from pathlib import Path
 
 import matplotlib
@@ -17,7 +15,6 @@ import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 A = ROOT / "experiments" / "final_100" / "analysis"
-FIG = ROOT / "report" / "final" / "figures"
 PIPES = ["o3", "o3_dyn", "matched_o3_dyn", "ecc_weight", "ecc_kingston", "whole_only", "ecc_kingston_whole"]
 LABEL = {"o3": "O3", "o3_dyn": "Enhanced O3", "matched_o3_dyn": "Matched Enhanced O3",
          "ecc_weight": "ECC Weighted", "ecc_kingston": "ECC Kingston",
@@ -122,11 +119,7 @@ def main():
     af = af[af.pm == "calibration"].pivot_table(index="benchmark", columns="pipeline", values="F_idle")
     gain = af.sub(af["matched_o3_dyn"], axis=0)
     gain[sorted(gain.columns)].to_csv(A / "per_benchmark_fidelity_gain.csv")
-
-    for name in ("01_total_duration", "08_optimization_outcomes", "10_benchmark_families", "11_fidelity",
-                 "14_rule_family_frequency", "16_copy_sensitivity"):
-        shutil.copy(A / f"{name}.pdf", FIG / f"{name}.pdf")
-    print("figures written to", A, "and", FIG)
+    print("figures written to", A)
 
 
 if __name__ == "__main__":
