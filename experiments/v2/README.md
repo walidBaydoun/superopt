@@ -2201,6 +2201,51 @@ claim, verdict and circuits were committed before any compiler ran on them, and 
 | other | pennylane_mera_20 (32), pennylane_simplified_two_design_50 (50), qiskit_pauli_two_design_20 (20), qiskit_heisenberg_2d_20 (20), mqt_bmw_quark_copula_20 (20), pennylane_random_layers_20 (20), qiskit_fermi_hubbard_50 (50), mqt_hhl_20 (20), qiskit_cz_depth_line_20 (20), qiskit_unitary_overlap_100 (100), pennylane_particle_conserving_u2_20 (20), benchpress_square_heisenberg_N36 (36), qiskit_random_iqp_20 (20), tket_pf1_20_before (20), qiskit_cnot_pmh_20 (20), qiskit_ising_2d_100 (100), pennylane_qdrift_50 (50), pennylane_qaoa_embedding_20 (20), pennylane_fermionic_single_100 (101), pennylane_basis_rotation_20 (24), pennylane_fermionic_double_20 (20), qiskit_hidden_linear_function_20 (20), qiskit_cnot_kms_20 (20), pennylane_iqp_embedding_50 (50), qiskit_cnot_phase_aam_50 (50), pennylane_swap_network_20 (20), pennylane_mps_50 (50), mqt_simon_50 (49), mqt_bmw_quark_cardinality_20 (20), qiskit_random_pauli_strings_50 (49), pennylane_ttn_50 (64), tket_pf2_30_before (30), pennylane_particle_conserving_u1_20 (20), qiskit_excitation_preserving_50 (50), qiskit_pauli_feature_map_20 (20), pennylane_strongly_entangling_20 (20), pennylane_basic_entangler_100 (100), qiskit_zz_feature_map_20 (20), pennylane_mera_100 (128), pennylane_simplified_two_design_20 (20), qiskit_pauli_two_design_100 (100), qiskit_heisenberg_2d_50 (50), pennylane_random_layers_50 (50), qiskit_fermi_hubbard_20 (20), qiskit_unitary_overlap_20 (20), pennylane_particle_conserving_u2_100 (100), benchpress_square_heisenberg_N25 (25), tket_pf1_30_before (30), qiskit_cnot_pmh_50 (50), qiskit_ising_2d_50 (50) |
 
 
+### 16.10 Planned: ours against qlin on new dynamic circuits (`dynamic_test.py`)
+
+**No compiler result on these circuits has been looked at.** qlin was only asked whether it can compile them, and what it returned was thrown away. In the blind test
+(Section 16.7) ours was ahead of qlin on average, but the whole lead came from error correction: on the other circuits both were level. This test asks the
+question again on circuits of many kinds.
+
+* **Claim.** On dynamic circuits that qlin can compile, ours is shorter on Kingston than qlin's. Ours is the normal version. The one that may put gates in place of
+  feed-forward (Section 16.1) is reported beside it and decides nothing, because that replacement is a known method and not ours.
+* **Verdict.** As in Section 16.9: the claim *holds* if the whole 95% interval of R is below 1 and ours wins more than half of the circuits, it *fails* if R is 1
+  or more or qlin wins more circuits, and otherwise it is *not shown*. The interval is over whole families, within each group.
+* **Circuits.** 50 with 3 to 25 qubits, from 30 families in 6 groups, at most 12 of one group and 3 of one family. No circuit of the suite or of the blind test is in. Families of the
+  earlier tests are left out unless qlin was the better one there (fan-out, long-range CNOT, CNOT ladder, teleportation, measurement patterns). Those are in at new
+  sizes, which works against us. Sources: DynamarQ, MQT Bench, QASMBench, OpenQASM's examples, Stim, graphix, Qualtran, PennyLane, qiskit-addon-cutting and the
+  random dynamic circuits of BQCP (`dynamic_test_export.py`). The full rule is in the head of `dynamic_test.py`, the circuits left out are in
+  `results/dynamic_test_circuits.json`.
+* **Checks of the circuits.** The arithmetic circuits and the measurement patterns with up to 13 qubits were simulated: for several random measurement outcomes each
+  gives the same final state, and the arithmetic ones turn classical inputs into classical outputs.
+* **Known limits.** qlin simulates every program, so the circuits have at most 12 qubits or are Clifford circuits. 10 of the 50 have mid-circuit measurements or
+  resets but no conditional gate, and there qlin has little to work on. No circuit has a measurement inside a conditional block.
+* **Changed before anything ran.** A second claim, about ours on top of qlin's programs, was planned here for a short time and became the test of Section 16.11.
+
+| group | circuits (qubits) |
+|---|---|
+| gates | fanout_5 (11), cnot_ladder_8 (15), long_range_cnot_12 (14), long_range_cnot_sparse_12 (25), chain_teleport_2 (5), teleportation_12 (12), fanout_8 (17), cnot_ladder_5 (9), long_range_cnot_6 (8), long_range_cnot_sparse_6 (13), chain_teleport_3 (7) |
+| codes | color_code_3_4 (10), shors_nine_qubit_code_17 (17), color_code_3_2 (10), color_code_3_3 (10) |
+| patterns | mbqc_ising_2_2_ahead (10), mbqc_toffoli_1_ahead (11), mbqc_rotation_3_ahead (5), mbqc_fourier_2_ahead (6), mbqc_ansatz_3_ahead (12), mbqc_ising_2_1_ahead (7), mbqc_rotation_3 (7), mbqc_ansatz_2_ahead (8), mbqc_ising_2_1 (12), mbqc_rotation_7_ahead (9) |
+| arithmetic | pennylane_select_8 (8), qualtran_add_4 (11), qualtran_controlled_add_3 (12), pennylane_semi_adder_2 (5), qualtran_add_constant_4 (11), qualtran_less_than_constant_3 (8), qualtran_out_of_place_adder_3 (10), qualtran_multi_and_5 (9), qualtran_subtract_4 (11), pennylane_controlled_semi_adder_3 (9), qualtran_qrom_6 (8) |
+| algorithms | tfim_5_2 (9), wire_cut_4 (5), mlqae_3 (3), shor_n5_5 (5), gate_cut_10 (10), tfim_3_5 (5), wire_cut_6 (7), gate_cut_8 (8), tfim_3_2 (5), wire_cut_8 (9), gate_cut_4 (4) |
+| random | random_dynamic_3 (3), random_dynamic_4 (4), random_dynamic_8 (8) |
+
+### 16.11 Planned: do the rules help whichever tool you start from? (`rules_test.py`)
+
+**Written down before any result of Sections 16.9 to 16.11 existed.** The finished circuits of O3, quspect and qlin from those two tests go through our optimizer with the
+rules on and with the rules off.
+
+* **Claims.** Three, one for each start: O3 (all 150 circuits), quspect (the 100 wide ones), qlin (the 50 dynamic ones). On the circuits that this tool has finished, our
+  optimizer with its rules is shorter than the same optimizer without them. "The rules help whichever tool you start from" is said only if all three hold.
+* **Only the rules differ.** Both arms get the same circuit and use the same router. With the rules off neither the rules before routing nor those after it run, and
+  the any-angle rules are off too. One thing is not equal by itself: with the rules on three versions of the circuit are routed, not one, so there are more
+  tries. The control therefore repeats "rules off" with other seeds for the compile time that "rules on" took, and the fastest one counts. The claims are
+  about "rules on" against this control.
+* **Verdict.** For each claim as in Section 16.9.
+* **Size.** 3 seeds. MIRAGE is not part of it, because our router would redo its work, and no tools are stacked.
+
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -2304,6 +2349,9 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/final_compare.py --part run --seeds 10 --workers 4`, `--part mirage` (laptop; needs `quspect==0.6.4`, qlin's programs, MIRAGE's routes in `results/compare_mirage_routes*.tgz`), then `final_compare_summary.py` | about 4 h | `results/final_compare.json`, `final_compare_rows.jsonl.gz` |
 | `python experiments/v2/blind_test.py --part unpack`, then `--part run --seeds 10 --workers 4` (laptop; needs `quspect==0.6.4`), then `blind_test_summary.py`, `blind_test_verify.py` | about 3 h | `results/blind_test.json`, `blind_test_rows.jsonl.gz`, `blind_test_verify.json` |
 | `python experiments/v2/wide_test.py --part unpack`, `--part run --seeds 10 --workers 4`, then `--part summary` (laptop; needs `quspect==0.6.4`) | about 6 h (estimate) | `results/wide_test.json`, `wide_test_rows.jsonl.gz` |
+| `python experiments/v2/dynamic_test.py --part unpack`, `--part run --seeds 10 --workers 4`, then `--part summary` (laptop) | about 1.3 h (estimate) | `results/dynamic_test.json`, `dynamic_test_rows.jsonl.gz` |
+| `python experiments/v2/rules_test.py --part run --seeds 3 --workers 4`, then `--part summary` (laptop; needs the circuits that the two tests above keep) | about 2.4 h (estimate) | `results/rules_test.json`, `rules_test_rows.jsonl.gz` |
+| `python experiments/v2/overnight.py --workers 4` (the three tests above, one after the other) | the sum | all of them |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
