@@ -175,13 +175,29 @@ def table_census(R):
             for name, k in names]
 
 
+def table_combine(R):
+    """Each compiler alone, the shorter circuit of the two, and each alone with the compile time of both."""
+    rows = ["With quspect", ("Suite", "final_compare_quspect"), ("Blind test", "blind_test_quspect"),
+            "With qlin, ours without gates in place of feed-forward", ("Suite", "final_compare_qlin"), ("Blind test", "blind_test_qlin"),
+            "With qlin, ours with gates in place of feed-forward", ("Suite", "final_compare_qlin_gates_option"), ("Blind test", "blind_test_qlin_gates_option")]
+    out = []
+    for r in rows:
+        if isinstance(r, str):
+            out += (["\\midrule"] if out else []) + [f"\\multicolumn{{7}}{{@{{}}l}}{{\\emph{{{r}}}}}\\\\"]
+            continue
+        g = R["best_of_both"][r[1]]
+        one, more = g["cut_against_o3"], g["control"]["cut_against_o3"]
+        out.append(f"{r[0]} & {g['circuits']} & " + " & ".join(pct(x + 1e-9) for x in (one["tool"], one["ours"], one["best_of_both"], more["tool_more_tries"], more["ours_more_tries"])) + "\\\\")
+    return out
+
+
 PER = {"suite": lambda R: R["final_compare"]["quspect"]["one_run"]["per_circuit"], "blind": lambda R: R["blind_test"]["quspect"]["one_run"]["per_circuit"]}
-TABLES = {"census": table_census, "router": table_router, "final": table_final, "tools": table_tools, "when": table_when}
+TABLES = {"census": table_census, "router": table_router, "final": table_final, "tools": table_tools, "when": table_when, "combine": table_combine}
 RESULTS = ("mapping_search", "final_compare", "final_compare_rows", "blind_test", "blind_test_verify", "quspect_when",
            "time_search", "dynamic_pairs", "population_time", "search_mode_benchmarks", "census_search", "physical_search",
            "standard_suites", "coverage_clifford", "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford",
            "census_clifford_t", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "matcher_reach", "rule_length",
-           "gates_for_feedforward", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives")
+           "gates_for_feedforward", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives", "follow_up", "best_of_both")
 
 
 def fill(tex, name, rows):
@@ -229,7 +245,6 @@ def claims(R):
     a = R["alternatives"]
     yield f"Of {a['canonical_left_sides']:,} canonical pieces, {a['left_sides_with_alternatives']:,} have such alternatives, {a['alternatives']:,} in all"
     census = [next(r for r in R[f]["summary"] if (r["population"], r["size"], r["kind"]) == ("all", "any", "any")) for f in ("census_clifford", "census_clifford_t")]
-    yield f"misses {census[0]['miss_rate_pct']:.1f}\\% of the reducible Clifford circuits and {census[1]['miss_rate_pct']:.1f}\\% of those"
     yield f"misses {census[0]['miss_rate_pct']:.1f}\\% of the Clifford circuits and {census[1]['miss_rate_pct']:.1f}\\% of those"
     r = R["matcher_reach"]["total"]
     s = R["census_search"]["spaces"]
@@ -251,9 +266,9 @@ def claims(R):
     x = ta["times_faster"]
     f, b, w = R["final_compare"], R["blind_test"], R["quspect_when"]
     fa, ba = f["cut_against_o3"]["all"]["cut"], b["cut_against_o3"]["all"]["cut"]
-    yield f"shortens the modeled duration by {fa[0]:.1f}\\% on average against Qiskit with the same seed, over ten seeds"
-    yield f"before any compiler ran on them, the cut is {ba[0]:.1f}\\%"
-    yield f"by {fa[0]:.1f}\\% on 180 suite circuits and by {ba[0]:.1f}\\% on 97 circuits of a blind test"
+    yield (f"modeled duration of 180 benchmark circuits by {fa[0]:.1f}\\% on average against Qiskit's highest optimization level, and that of 97 circuits in "
+           f"a blind test by {ba[0]:.1f}\\%")
+    yield f"on IBM Kingston by {fa[0]:.1f}\\% on 180 suite circuits and by {ba[0]:.1f}\\% on 97 circuits of a blind test"
     yield f"On the 180 suite circuits the cut is {cut(fa)}"
     yield f"In the blind test the cut is {cut(ba)} on {b['circuits']} circuits"
     seeds = f["cut_by_seed"].values()
@@ -279,11 +294,10 @@ def claims(R):
     q, bq = f["quspect"]["one_run"], b["quspect"]["one_run"]
     qa, ba, sw, bw = q["all"], bq["all"], w["suite"]["wide"], w["blind"]["wide"]
     faster, slower = 100 * (1 - qa["ours_over_tool_geomean"][0]), 100 * (ba["ours_over_tool_geomean"][0] - 1)
-    yield f"our circuits take {faster:.1f}\\% less time than its circuits on the suite and {slower:.1f}\\% more in the blind test"
+    yield f"keeping the shorter circuit cuts {R['best_of_both']['blind_test_quspect']['cut_against_o3']['best_of_both']:.1f}\\% in the blind test"
     yield f"On the {qa['circuits']} suite circuits ours are shorter on {qa['win']} and longer on {qa['loss']}, and take {faster:.1f}\\% less time on average"
     yield (f"ours are shorter on only {ba['win']} of {ba['circuits']} and longer on {ba['loss']}, and take {slower:.1f}\\% more time. quspect cuts "
            f"{ba['tool_cut'][0]:.1f}\\% there and we cut {ba['ours_cut'][0]:.1f}\\%")
-    yield f"17 or more qubits ({sw['win_tie_loss'][0] + bw['win_tie_loss'][0]} of {sw['circuits'] + bw['circuits']})"
     yield (f"ours are shorter on {sw['win_tie_loss'][0]} of {sw['circuits']} in the suite (a cut of {sw['ours_cut']:.1f}\\% against {sw['quspect_cut']:.1f}\\%) "
            f"and on {bw['win_tie_loss'][0]} of {bw['circuits']} in the blind test ({bw['ours_cut']:.1f}\\% against {bw['quspect_cut']:.1f}\\%)")
     if max(w["suite"]["ratio_from_qubits"].values()) < 1 and [k for k, v in w["blind"]["ratio_from_qubits"].items() if v < 1][0] == "17":
@@ -307,7 +321,22 @@ def claims(R):
     yield f"level in the blind test, with a ratio of {w['blind']['narrow_others']['ours_over_quspect']:.2f}"
     cz, bz = f["quspect"]["cz_mean"], b["quspect"]["cz_mean"]
     yield f"{cz['tool']:.0f} on average against {cz['ours'] + 1e-6:.0f} for ours on the suite and {bz['tool']:.0f} against {bz['ours']:.0f} in the blind test"
-    yield f"would cut {w['suite']['all']['shorter_of_both_cut']:.1f}\\% on the suite and {w['blind']['all']['shorter_of_both_cut']:.1f}\\% in the blind test"
+    two = R["best_of_both"]
+    alone = lambda k: [two[k]["control"]["cut_against_o3"][x] for x in ("tool_more_tries", "ours_more_tries")]
+    both = lambda k: two[k]["cut_against_o3"]["best_of_both"]
+    less = lambda k: [100 * (1 - x) for x in two[k]["control"]["best_over_ours_more_tries"]]
+    bk, sk = "blind_test_quspect", "final_compare_quspect"
+    yield f"The combination cuts {both(bk):.1f}\\% in the blind test. With the same time quspect alone reaches {alone(bk)[0] + 1e-9:.1f}\\% and ours alone {alone(bk)[1]:.1f}\\%"
+    yield f"On the suite the combination cuts {both(sk):.1f}\\%, against {alone(sk)[0] + 1e-9:.1f}\\% and {alone(sk)[1]:.1f}\\%"
+    x, y = less(bk), less(sk)
+    yield (f"take {x[0]:.1f}\\% less time than ours with more tries in the blind test (95\\% interval {x[2]:.1f}\\% to {x[1]:.1f}\\%) and {y[0]:.1f}\\% less on the suite "
+           f"({y[2]:.1f}\\% to {y[1]:.1f}\\%)")
+    n, g = "blind_test_qlin", "blind_test_qlin_gates_option"
+    yield f"the two together cut {both(n):.1f}\\%, against {alone(n)[1]:.1f}\\% for ours with more tries"
+    r = two[g]["control"]["best_over_ours_more_tries"]
+    if r[2] > 1:
+        yield (f"ours alone cuts {two[g]['cut_against_o3']['ours']:.1f}\\%, and what qlin still adds is no longer distinguishable from the effect of more tries "
+               f"({both(g):.1f}\\% against {alone(g)[1]:.1f}\\%, but the interval of the ratio, {r[1]:.2f} to {r[2]:.2f}, includes 1)")
     g = f["mirage"]["one_run"]
     rest = sorted(g["per_circuit"].values(), key=lambda x: x["tool_cut"])
     ising = g["per_circuit"]["qasmbench_ising_98"]
@@ -340,7 +369,20 @@ def claims(R):
     yield (f"Rules of four operations add {step('all', 'le4-le3'):.2f} points ({step('held_out', 'le4-le3'):.2f} on the 120 circuits outside the design set), and those "
            f"of five add {step('all', 'le5-le4'):.2f} points ({step('held_out', 'le5-le4'):.2f})")
     yield f"without them the cut falls by {step('all', 'le5-noalt'):.1f} points"
-    seeds = R["rule_length"]["seeds_per_circuit"]
+    u = R["follow_up"]
+    done = [r for r in u["rules_blind"] if "error" not in r]
+    c = {arm: [100 * (1 - r[arm] / r["o3"]) for r in done] for arm in ("norules", "full")}
+    revlib = [y - x for r, x, y in zip(done, c["norules"], c["full"]) if "revlib" in r["key"]]
+    if all(y > x - 0.05 for x, y in zip(c["norules"], c["full"])):
+        yield (f"on the {len(done)} blind-test circuits that finished both runs, with one seed, the router alone cuts {st.mean(c['norules']):.1f}\\%, and the rules raise "
+               f"this to {st.mean(c['full']):.1f}\\%. The rules add most on RevLib ({st.mean(revlib):.1f} points) and made no circuit longer")
+    chip = {d: [100 * (1 - r["ours"] / r["o3"]) for r in u["chips"] if r["dev"] == d] for d in ("kingston", "fez", "pittsburgh", "nighthawk")}
+    x = [st.mean(v) for v in chip.values()]
+    yield f"cuts {x[0]:.1f}\\% on Kingston, {x[1]:.1f}\\% on Fez, {x[2]:.1f}\\% on Pittsburgh and {x[3]:.1f}\\% on Nighthawk"
+    yield f"for the same {len(chip['fez'])} circuits"
+    ff = {(k, t): st.mean(100 * (1 - r["ours"][t] / r["o3"][t]) for r in u["feedforward"][k] if k == "suite" or r["key"] in b["qlin"]["one_run"]["per_circuit"]) for k in ("suite", "blind") for t in ("0.6", "3.45")}
+    yield (f"the cut changes from {ff['suite', '0.6']:.1f}\\% to {ff['suite', '3.45']:.1f}\\% on the suite and from {ff['blind', '0.6']:.1f}\\% to "
+           f"{ff['blind', '3.45']:.1f}\\% in the blind test")
     gf = R["gates_for_feedforward"]
     forms = gf["mean_cut_percent"]["with_a_form"]
     yield f"in an earlier test plain O3 on such forms already cut {forms['forms_o3']:.1f}\\%, and with our search {forms['gates']:.1f}\\%"
