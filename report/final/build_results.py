@@ -9,6 +9,7 @@ sentence fragments that carry a number from the result files and looks for them 
 so a number that no longer matches its file is reported and the script exits with status 1.
 """
 import argparse
+import gzip
 import json
 import math
 import re
@@ -18,10 +19,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BLUE, ORANGE, GREEN, GREY = "#0072B2", "#D55E00", "#009E73", "#6B6B6B"
-ARITHMETIC = ("adder", "multiplier")   # names of the 20 adders and multipliers in the comparison
 
 
 def load(folder, name):
+    if name.endswith("_rows"):
+        with gzip.open(folder / f"{name}.jsonl.gz", "rt") as fh:
+            return [json.loads(line) for line in fh]
     return json.loads((folder / f"{name}.json").read_text(encoding="utf-8"))
 
 
@@ -40,7 +43,26 @@ def num(n):
 
 
 def tex_name(key):
-    return key.replace("mqt_", "").replace("qasmbench_", "").replace("_", r"\_")
+    for prefix, short in (("mqt_", ""), ("qasmbench_", ""), ("blind_feynman_", "f:"), ("blind_revlib_", "r:"), ("blind_veriq_", "v:"), ("blind_qlin_", "")):
+        key = key.replace(prefix, short)
+    for long, short in (("qubit_mapping_", "queko_"), ("supre_circuit_inst_", "supremacy_"), ("qv_quantum_volume", "quantum_volume"),
+                        ("rand_cliff_rand_cliff", "rand_cliff"), ("QCNN_qcnn", "qcnn"), ("HFVQE_hf", "hfvqe"), ("QBT", ""), ("CYC", ""), ("GN_1_0P2_0", "")):
+        key = key.replace(long, short)
+    return key.replace("_", r"\_")
+
+
+def final_rows(R):
+    """{circuit: its rows of the main run, one per seed}."""
+    out = {}
+    for r in R["final_compare_rows"]:
+        if r["part"] == "run" and "error" not in r:
+            out.setdefault(r["key"], []).append(r)
+    return out
+
+
+def final_cuts(R):
+    """{circuit: [mean cut of the time-routed search against O3 over ten seeds]}, in the shape of family_interval."""
+    return {k: {"cut": [st.mean(100 * (1 - r["ours"]["ns"] / r["o3"]["ns"]) for r in v)]} for k, v in final_rows(R).items()}
 
 
 # ---------------------------------------------------------------- figures
@@ -83,39 +105,44 @@ def fig_random(plt, R):
 
 
 def fig_quspect(plt, R):
-    per = R["compare_tools"]["quspect"]["best"]["per_circuit"]
-    fig, ax = plt.subplots(figsize=(3.45, 3.35), layout="constrained")
-    groups = [("adders and multipliers (20)", True, ORANGE, "^"), ("other circuits (85)", False, BLUE, "o")]
-    for label, arith, color, marker in groups:
-        d = [v for k, v in per.items() if any(a in k for a in ARITHMETIC) == arith]
-        ax.scatter([100 * v["tool_us"] / v["o3_us"] for v in d], [100 * v["ours_us"] / v["o3_us"] for v in d],
-                   s=16, marker=marker, facecolor="none", edgecolor=color, lw=0.9, label=label)
-    ax.plot([0, 110], [0, 110], color="black", lw=0.7)
-    ax.text(47, 54, "equal", rotation=45, fontsize=8, ha="center", va="center", rotation_mode="anchor")
-    ax.set_xlim(0, 110), ax.set_ylim(0, 110)
-    ax.set_aspect("equal")
-    ax.set_xticks(range(0, 101, 20)), ax.set_yticks(range(0, 101, 20))
-    ax.set_xlabel("quspect duration (% of O3)")
-    ax.set_ylabel("our duration (% of O3)")
-    ax.text(12, 103, "quspect shorter", fontsize=8, color=GREY)
-    ax.text(74, 4, "ours shorter", fontsize=8, color=GREY)
+    from matplotlib.ticker import NullLocator
+    when = R["quspect_when"]
+    sets = [("suite (105)", "final_compare", BLUE, "o", lambda k: True), ("blind test, RevLib (25)", "blind_test", ORANGE, "^", lambda k: "revlib" in k),
+            ("blind test, others (47)", "blind_test", GREEN, "s", lambda k: "revlib" not in k)]
+    fig, ax = plt.subplots(figsize=(3.45, 3.3), layout="constrained")
+    ax.axhline(1, color="black", lw=0.7, zorder=1)
+    ax.axvline(16.5, color=GREY, lw=0.8, ls="--", zorder=1)
+    for label, test, color, marker, belongs in sets:
+        per = {k: v for k, v in R[test]["quspect"]["one_run"]["per_circuit"].items() if belongs(k)}
+        ax.scatter([when["circuits"][k].get("qubits_used", when["circuits"][k]["qubits"]) for k in per], [v["ours_us"] / v["tool_us"] for v in per.values()],
+                   s=15, marker=marker, facecolor="none", edgecolor=color, lw=0.9, label=label, zorder=2)
+    ax.set_xscale("log", base=2), ax.set_yscale("log", base=2)
+    ax.set_xticks([4, 8, 16, 32, 64, 128], ["4", "8", "16", "32", "64", "128"])
+    ax.set_yticks([0.25, 0.5, 1, 2], ["0.25", "0.5", "1", "2"])
+    ax.yaxis.set_minor_locator(NullLocator())
+    ax.set_xlim(2.5, 190), ax.set_ylim(0.13, 2.9)
+    ax.set_xlabel("qubits")
+    ax.set_ylabel("our duration / quspect's")
+    ax.text(180, 2.3, "quspect shorter", fontsize=8, color=GREY, ha="right")
+    ax.text(180, 0.145, "ours shorter", fontsize=8, color=GREY, ha="right")
     fig.legend(loc="outside lower center", ncols=1, handletextpad=0.3)
-    save(fig, "21_quspect_scatter")
+    save(fig, "21_quspect_when")
     return fig
 
 
 def fig_joint(plt, R):
     import numpy as np
-    per = R["mapping_search"]["per_circuit"].values()
+    swaps = R["mapping_search"]["per_circuit"]
+    per = [{**v, "needs_swaps": swaps[k]["needs_swaps"]} for k, v in R["time_search"]["per_circuit"].items()]
     groups = [("need SWAPs", [v for v in per if not v["develop"] and v["needs_swaps"]]),
               ("need no SWAP", [v for v in per if not v["develop"] and not v["needs_swaps"]]),
               ("design set", [v for v in per if v["develop"]])]
-    arms = [("pass", "search after routing", GREY, "D"), ("mapping", "mapping by time alone", ORANGE, "^"),
-            ("joint", "joint search", BLUE, "o")]
+    arms = [("joint", "joint search, SABRE's mappings", GREY, "D"), ("router", "time router, no rules", ORANGE, "^"),
+            ("time", "time router and rules", BLUE, "o")]
     fig, ax = plt.subplots(figsize=(3.45, 2.9), layout="constrained")
     for g, (name, rows) in enumerate(groups):
         for a, (key, label, color, marker) in enumerate(arms):
-            y = np.sort([v[key][0] for v in rows])
+            y = np.sort([v[key] for v in rows])
             x0 = g + (a - 1) * 0.29
             spread = np.resize([-0.09, 0.03, -0.03, 0.09, 0.0, 0.06, -0.06], len(y))
             ax.scatter(x0 + spread, y, s=5, color=color, marker=marker, alpha=0.45, lw=0,
@@ -168,18 +195,17 @@ def rows_of(name):
 
 def fig_families(plt, R):
     d = {(r["family"], r["pipeline"]): r for r in rows_of("benchmark_family_improvements") if r["baseline"] == "matched_o3_dyn"}
-    arms = [("ecc_kingston", "ECC-K", BLUE, None), ("whole_only", "Whole", "#BBBBBB", None),
-            ("ecc_kingston_whole", "ECC+Whole", ORANGE, "////")]
+    arms = [("ecc_kingston", "ECC-K", BLUE, None), ("ecc_weight", "ECC-W", "#BBBBBB", None)]
     names = ["Random dynamic", "Iterative QPE", "Teleportation", "Repetition code", "Dynamic GHZ"]
-    fig, ax = plt.subplots(figsize=(3.45, 2.9), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.45, 2.5), layout="constrained")
     for a, (key, label, color, hatch) in enumerate(arms):
-        ax.barh([i + (a - 1) * 0.27 for i in range(len(names))], [float(d[n, key]["aggregate_improvement_pct"]) for n in names],
-                height=0.25, color=color, hatch=hatch, edgecolor="white", lw=0.4, label=label)
+        ax.barh([i + (a - 0.5) * 0.38 for i in range(len(names))], [float(d[n, key]["aggregate_improvement_pct"]) for n in names],
+                height=0.36, color=color, hatch=hatch, edgecolor="white", lw=0.4, label=label)
     ax.set_yticks(range(len(names)), [f"{n} ({d[n, 'ecc_kingston']['benchmarks']})" for n in names], fontsize=8)
     ax.invert_yaxis()
     ax.set_xlabel("cut in summed duration vs. Matched (%)")
     ax.grid(axis="x", color="#E5E5E5", lw=0.6), ax.set_axisbelow(True)
-    fig.legend(loc="outside lower center", ncols=3, handlelength=1.4)
+    fig.legend(loc="outside lower center", ncols=2, handlelength=1.4)
     save(fig, "10_benchmark_families")
     return fig
 
@@ -208,8 +234,7 @@ def fig_rule_families(plt, R):
 def fig_copy(plt, R):
     d = rows_of("copy_sensitivity_summary")
     fig, ax = plt.subplots(figsize=(3.45, 2.8), layout="constrained")
-    for key, label, color, marker, dash in [("matched_o3_dyn", "Matched", GREY, "D", ":"), ("ecc_kingston", "ECC-K", BLUE, "o", "-"),
-                                            ("whole_only", "Whole", GREEN, "s", "-"), ("ecc_kingston_whole", "ECC+Whole", ORANGE, "^", "--")]:
+    for key, label, color, marker, dash in [("matched_o3_dyn", "Matched", GREY, "D", ":"), ("ecc_kingston", "ECC-K", BLUE, "o", "-")]:
         p = sorted((int(r["copy_ns"]), float(r["total_duration_ns"]) / 1000) for r in d if r["pipeline"] == key)
         ax.plot(*zip(*p), color=color, marker=marker, ms=3.5, lw=1.2, ls=dash, label=label)
     ax.set_ylim(0, 1400)
@@ -247,31 +272,49 @@ def family_interval(per_circuit, column, draws=100_000):
 
 # ---------------------------------------------------------------- tables
 
-def table_joint(R):
-    m = R["mapping_search"]
-    rows = [("All", "all"), ("Not used for the design", "held_out"), ("\\quad that need SWAPs", "held_out_needing_swaps"),
-            ("\\quad that need none", "held_out_without_swaps"), ("Used for the design", "develop")]
-    out = []
-    for name, key in rows:
-        g = m[key]
-        out.append(f"{name} & {g['circuits']} & {pm(g['pass'])} & {pm(g['mapping'])} & {pm(g['joint'])} & "
-                   f"{pct(g['median_joint'])} & {pm(g['joint_vs_o3_same_compile_time'])}\\\\")
-    return out
+def table_router(R):
+    t = R["time_search"]
+    rows = [("All", "all"), ("Without conditionals", "ordinary"), ("With conditionals", "dynamic"), ("Not used for the design", "held_out"),
+            ("Used for the design", "develop")]
+    return [f"{name} & {t[k]['circuits']} & {pm(t[k]['joint'])} & {pm(t[k]['router'])} & {pm(t[k]['time'])}\\\\" for name, k in rows]
+
+
+def table_final(R):
+    f, b = R["final_compare"]["cut_against_o3"], R["blind_test"]["cut_against_o3"]
+    rows = [("Suite, all", f["all"]), ("\\quad not used for the joint search's design", f["held_out"]), ("\\quad used for it", f["design"]),
+            ("\\quad with conditionals", f["dynamic"]), ("\\quad with conditionals, with gates", f["dynamic_with_gates_option"]), None,
+            ("Blind test, all", b["all"]), ("\\quad Feynman", b["feynman"]), ("\\quad RevLib", b["revlib"]), ("\\quad VeriQBench", b["veriq"]),
+            ("\\quad qlin's benchmarks", b["qlin"]), ("\\quad all dynamic circuits", b["dynamic"]), ("\\quad all dynamic circuits, with gates", b["dynamic_with_gates_option"])]
+    return ["\\midrule" if r is None else f"{r[0]} & {r[1]['circuits']} & {pm(r[1]['cut'])}\\\\" for r in rows]
+
+
+def router_seconds(R):
+    return [r["time"]["cpu_s"] for r in R["time_search_rows"]]
+
+
+def table_compile(R):
+    c, s = R["compile_time"]["all"], router_seconds(R)
+    rows = [("Joint search, Python", c["before"]), ("Joint search, C++", c["default"]), ("Joint search, quick mode", c["quick"])]
+    return [f"{name} & {d['mean_s']:.1f} & {d['median_s']:.1f} & {pct(d['cut_vs_o3_percent'][0])}\\\\" for name, d in rows] + [
+        f"Time-routed search & {st.mean(s):.1f} & {st.median(s):.1f} & {pct(R['time_search']['all']['time'][0])}\\\\"]
 
 
 def table_tools(R):
-    c = R["compare_tools"]
-    rows = [("quspect", c["quspect"]["best"]["all"]), ("\\quad need SWAPs", c["quspect"]["best"]["needing_swaps"]),
-            ("\\quad need none", c["quspect"]["best"]["without_swaps"]),
-            ("\\quad same compile time", c["quspect"]["same_compile_time"]["all"]), None]
-    m = c["mirage"]
-    m = m.get("best", m)
-    rows += [("MIRAGE", m["all"]), ("\\quad need SWAPs", m["needing_swaps"]), ("\\quad need none", m["without_swaps"]), None,
-             ("qlin", c["qlin"]["best"]["all"]), ("\\quad same compile time", c["qlin"]["same_compile_time"]["all"])]
+    f, b = R["final_compare"], R["blind_test"]
+    rows = ["Suite", ("O3, same compile time", f["o3_same_compile_time"]["all"]), ("quspect", f["quspect"]["one_run"]["all"]),
+            ("\\quad adders and multipliers", f["quspect"]["one_run"]["arithmetic"]), ("\\quad others", f["quspect"]["one_run"]["other"]),
+            ("quspect, same compile time", f["quspect"]["same_compile_time"]["all"]), ("MIRAGE", f["mirage"]["one_run"]["all"]),
+            ("qlin", f["qlin"]["one_run"]["all"]), ("qlin, same compile time", f["qlin"]["same_compile_time"]["all"]),
+            ("qlin, ours with gates", f["qlin"]["one_run_with_gates_option"]["all"]),
+            "Blind test", ("O3, same compile time", b["o3_same_compile_time"]["all"]), ("quspect", b["quspect"]["one_run"]["all"]),
+            ("\\quad RevLib", b["quspect"]["one_run"]["revlib"]), ("\\quad Feynman", b["quspect"]["one_run"]["feynman"]),
+            ("\\quad VeriQBench", b["quspect"]["one_run"]["veriq"]), ("quspect, same compile time", b["quspect"]["same_compile_time"]["all"]),
+            ("qlin", b["qlin"]["one_run"]["all"]), ("qlin, same compile time", b["qlin"]["same_compile_time"]["all"]),
+            ("qlin, ours with gates", b["qlin"]["one_run_with_gates_option"]["all"])]
     out = []
     for r in rows:
-        if r is None:
-            out.append("\\midrule")
+        if isinstance(r, str):
+            out += (["\\midrule"] if out else []) + [f"\\multicolumn{{8}}{{@{{}}l}}{{\\emph{{{r}}}}}\\\\"]
             continue
         name, g = r
         q = g["ours_over_tool_geomean"]
@@ -280,32 +323,50 @@ def table_tools(R):
     return out
 
 
-def table_losses(R, tool):
-    c = R["compare_tools"][tool]
-    per = c.get("best", c)["per_circuit"]
-    lost = sorted(((k, v) for k, v in per.items() if v["result"] == "loss"),
-                  key=lambda kv: kv[1]["ours_shorter_than_tool"])
-    return [f"{tex_name(k)} & {v['o3_us']:.2f} & {v['tool_us']:.2f} & {v['ours_us']:.2f} & "
-            f"{-v['ours_shorter_than_tool']:.2f}\\\\" for k, v in lost]
+def table_when(R):
+    w = R["quspect_when"]
+    def row(name, g):
+        ci = g.get("ratio_ci95_families")
+        return (f"{name} & {g['circuits']} & {pct(g['quspect_cut'])} & {pct(g['ours_cut'])} & {g['ours_over_quspect']:.2f}"
+                + (f" ({ci[0]:.2f}--{ci[1]:.2f})" if ci else "") + " & " + " / ".join(map(str, g["win_tie_loss"])) + "\\\\")
+    out = [row("Suite, 17 or more qubits", w["suite"]["wide"]), row("Suite, fewer than 17", w["suite"]["narrow"]),
+           row("Blind test, 17 or more qubits", w["blind"]["wide"]), row("Blind test, fewer than 17", w["blind"]["narrow"]),
+           row("\\quad RevLib", w["blind"]["narrow_revlib"]), row("\\quad others", w["blind"]["narrow_others"]), "\\midrule"]
+    names = {"GF(2^n) multipliers": "Multipliers over GF($2^n$)", "Bernstein-Vazirani, Deutsch-Jozsa": "Bernstein--Vazirani, Deutsch--Jozsa"}
+    return out + [row(names.get(k, k), g) for k, g in sorted(w["kinds"].items(), key=lambda kv: kv[1]["ours_over_quspect"])]
+
+
+def by_ratio(per, result):
+    return sorted(((k, v) for k, v in per.items() if v["result"] == result), key=lambda kv: -abs(kv[1]["ours_shorter_than_tool"]))
+
+
+def table_against(per, result):
+    return [f"{tex_name(k)} & {v['o3_us']:.2f} & {v['tool_us']:.2f} & {v['ours_us']:.2f} & {abs(v['ours_shorter_than_tool']):.1f}\\\\"
+            for k, v in by_ratio(per, result)]
 
 
 def table_qlin(R):
-    c = R["compare_tools"]["qlin"]
-    same = c["same_compile_time"]["per_circuit"]
-    return [f"{tex_name(k)} & {v['o3_us']:.2f} & {v['tool_us']:.2f} & {same[k]['tool_us']:.2f} & {v['ours_us']:.2f}\\\\"
-            for k, v in c["best"]["per_circuit"].items()]
+    out = []
+    for name in ("final_compare", "blind_test"):
+        q = R[name]["qlin"]
+        gates = q["one_run_with_gates_option"]["per_circuit"]
+        out += (["\\midrule"] if out else []) + [
+            f"{tex_name(k)} & {v['o3_us']:.2f} & {v['tool_us']:.2f} & {v['ours_us']:.2f} & {gates[k]['ours_us']:.2f}\\\\"
+            for k, v in sorted(q["one_run"]["per_circuit"].items(), key=lambda kv: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", kv[0])])]
+    return out
 
 
 def table_gates(R):
-    per = R["gates_for_feedforward"]["per_circuit"]
-    order = [f"mqt_{f}_{w}" for f, widths in (("dynamic_qft", (4, 8, 16, 32, 64)), ("iqpe", (4, 8, 64)), ("ghz_dynamic", (4, 8, 16, 64)))
-             for w in widths] + ["qasmbench_cc_12", "qasmbench_cc_32", "qasmbench_square_root_18"]
-    if set(order) != set(per):
-        raise SystemExit("gates_for_feedforward.json: the circuits have changed")
-    us = lambda v, arm: f"{v[arm]['ns'] / 1000:.2f}" if arm in v else "--"
-    pair = lambda v, what: f"{v['o3'][what]:,.0f} / {v['gates'][what]:,.0f}"
-    return [f"{tex_name(k)} & {us(v, 'o3')} & {us(v, 'forms_o3')} & {us(v, 'qlin')} & {us(v, 'joint')} & {us(v, 'gates')} & "
-            f"{pct(v['gates']['cut_percent'])} & {pair(v, 'if_else')} & {pair(v, 'cz')}\\\\" for k, v in ((k, per[k]) for k in order)]
+    rows = {k: v for k, v in final_rows(R).items() if "ours_gates" in v[0]}
+    order = sorted(rows, key=lambda k: (k.startswith("qasm"), family(k), int(k.rsplit("_", 1)[1])))
+    out = []
+    for k in order:
+        mean = lambda arm, what: st.mean(r[arm][what] for r in rows[k])
+        arms = ("o3", "ours", "ours_gates")
+        cut = st.mean(100 * (1 - r["ours_gates"]["ns"] / r["o3"]["ns"]) for r in rows[k])
+        out.append(f"{tex_name(k)} & " + " & ".join(f"{mean(a, 'ns') / 1000:.2f}" for a in arms) + f" & {pct(cut)} & "
+                   + " & ".join(" / ".join(f"{mean(a, what):,.0f}" for a in arms) for what in ("if_else", "cz")) + "\\\\")
+    return out
 
 
 def table_length(R):
@@ -323,19 +384,16 @@ def table_delay(R):
 
 
 def table_families(R):
-    """Mean cut per circuit family, over its widths (each width is the mean over 6 seeds)."""
-    per, fam = R["mapping_search"]["per_circuit"], {}
-    for k, v in per.items():
-        name, width = k.rsplit("_", 1)
-        fam.setdefault(name, []).append((int(width), v))
+    """Mean cut per circuit family, over its widths (each width is the mean over its seeds)."""
+    cuts, same, design, fam = final_cuts(R), R["final_compare"]["o3_same_compile_time"]["per_circuit"], R["mapping_search"]["per_circuit"], {}
+    for k in cuts:
+        fam.setdefault(family(k), []).append(k)
     out = []
     for name in sorted(fam, key=lambda n: (n.startswith("qasm"), n)):
-        d = sorted(fam[name], key=lambda t: t[0])
-        cols = [st.mean(v[a][0] for _, v in d) for a in ("pass", "mapping", "joint")]
-        same = st.mean(v["joint_vs_o3_same_compile_time"][0] for _, v in d)
-        suite = "Q" if name.startswith("qasm") else "M"
-        widths = ", ".join(f"{w}{'*' if v['develop'] else ''}" for w, v in d)
-        out.append(f"{tex_name(name)} & {suite} & {widths} & " + " & ".join(pct(c) for c in cols + [same]) + "\\\\")
+        keys = sorted(fam[name], key=lambda k: int(k.rsplit("_", 1)[1]))
+        widths = ", ".join(k.rsplit("_", 1)[1] + ("*" if design[k]["develop"] else "") for k in keys)
+        out.append(f"{tex_name(name)} & {'Q' if name.startswith('qasm') else 'M'} & {widths} & {pct(st.mean(same[k]['tool_cut'] for k in keys))} & "
+                   f"{pct(st.mean(cuts[k]['cut'][0] for k in keys))}\\\\")
     return out
 
 
@@ -400,19 +458,21 @@ def table_rerun(R):
     rows = [("\\eccw, first version", "ecc_weight"), ("\\ecck, first version", "ecc_kingston"),
             ("\\ecck, complete, Clifford", "ecc_kingston_complete"), ("\\eccw, complete, Clifford+$T$", "ecc_weight_complete_t"),
             ("\\ecck, complete, Clifford+$T$", "ecc_kingston_complete_t"), ("$T$ count first, complete", "ecc_ft_complete_t")]
-    out = [f"{n} & {p[k]:.2f} & {p[k + '_graph']:.2f}\\\\" for n, k in rows]
-    return out + [f"First-version \\ecck\\ + whole-program & {p['ecc_kingston_whole']:.2f} & {p['ecc_kingston_graph_whole']:.2f}\\\\"]
+    return [f"{n} & {p[k]:.2f} & {p[k + '_graph']:.2f}\\\\" for n, k in rows]
 
 
-TABLES = {"census": table_census, "rerun": table_rerun, "joint": table_joint, "tools": table_tools, "losses_quspect": lambda R: table_losses(R, "quspect"),
-          "losses_mirage": lambda R: table_losses(R, "mirage"), "qlin": table_qlin, "families": table_families,
-          "population": table_population, "benchmarks": table_benchmarks, "suites": table_suites, "after": table_after,
-          "gates": table_gates, "length": table_length, "delay": table_delay}
-RESULTS = ("mapping_search", "compare_tools", "dynamic_pairs", "population_time", "search_mode_random", "search_mode_benchmarks",
+PER = {"suite": lambda R: R["final_compare"]["quspect"]["one_run"]["per_circuit"], "blind": lambda R: R["blind_test"]["quspect"]["one_run"]["per_circuit"]}
+TABLES = {"census": table_census, "rerun": table_rerun, "router": table_router, "final": table_final, "compile": table_compile, "tools": table_tools,
+          "when": table_when, "losses_quspect": lambda R: table_against(PER["suite"](R), "loss"),
+          "blind_losses": lambda R: table_against(PER["blind"](R), "loss"), "blind_wins": lambda R: table_against(PER["blind"](R), "win"),
+          "qlin": table_qlin, "families": table_families, "population": table_population, "benchmarks": table_benchmarks, "suites": table_suites,
+          "after": table_after, "gates": table_gates, "length": table_length, "delay": table_delay}
+RESULTS = ("mapping_search", "final_compare", "final_compare_rows", "blind_test", "blind_test_verify", "quspect_when", "time_search", "time_search_rows",
+           "compile_time", "dynamic_pairs", "population_time", "search_mode_random", "search_mode_benchmarks",
            "five_ops_benchmarks_summary", "census_search", "physical_search", "standard_suites", "coverage_clifford",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford", "census_clifford_t", "five_ops_census",
            "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "matcher_reach", "rerun_100_summary",
-           "rule_length", "gates_for_feedforward", "gates_for_feedforward_verify", "verify_outputs_summary", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives")
+           "rule_length", "gates_for_feedforward", "verify_outputs_summary", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives")
 
 
 def fill(tex, name, rows):
@@ -445,13 +505,9 @@ def main():
 
 def claims(R):
     """Fragments of the report's text, each built from the result files."""
-    m, c, p = R["mapping_search"], R["compare_tools"], R["physical_search"]
-    q, tools = c["quspect"], c["quspect"]["best"]["per_circuit"]
+    m, p = R["mapping_search"], R["physical_search"]
     cut = lambda pair: f"\\cut{{{pair[0]:.1f}}}{{{pair[1]:.1f}}}"
     mean = lambda d: f"\\cut{{{d['mean_pct']:.1f}}}{{{d['ci95_pct']:.1f}}}"
-    arith = [v for k, v in tools.items() if any(a in k for a in ARITHMETIC)]
-    other = [v for k, v in tools.items() if not any(a in k for a in ARITHMETIC)]
-    avg = lambda rows, key: st.mean(v[key] for v in rows)
     v4, k4 = (R["coverage_clifford_t_4q"], R["coverage_clifford"])
     t3 = R["coverage_clifford_t"]
     r5, r53 = R["five_ops_rules_clifford_t_4q"], R["five_ops_rules_clifford_t"]
@@ -516,37 +572,49 @@ def claims(R):
     yield f"12 mapping tries the cut is {mean(p['tries']['physical_12_vs_o3_12'])}"
     ab = p["ablation"]
     yield f"The rules add {ab['search_noreset']['mean_pct'] - ab['expand']['mean_pct']:.1f} points and the alternatives a further {ab['alt_noreset']['mean_pct'] - ab['search_noreset']['mean_pct']:.1f}"
-    al, un, sw, no = (m[k] for k in ("all", "held_out", "held_out_needing_swaps", "held_out_without_swaps"))
-    yield (f"by {al['joint'][0]:.1f}\\% on average against Qiskit with the same seed, by {un['joint'][0]:.1f}\\% on the 120 circuits that played no "
-           f"part in its design, and by {un['joint_vs_o3_same_compile_time'][0]:.1f}\\% on those")
-    yield (f"On all 180 circuits the cut is {cut(al['joint'])}. On the 120 circuits not used for the design it is {cut(un['joint'])}, with a "
-           f"median of {un['median_joint']:.1f}\\%, and {un['joint_shorter']} of them get shorter")
-    yield f"On the 62 unseen circuits that need SWAP gates it is {cut(sw['joint'])}; on the 58 that need none it is {cut(no['joint'])}"
+    al, un = m["all"], m["held_out"]
+    yield f"cuts {cut(al['joint'])} on the 180 circuits and {cut(un['joint'])} on the 120 not used for its design"
     yield f"alone cuts {al['mapping'][0]:.1f}\\% and the search after routing {al['pass'][0]:.1f}\\%, while together they cut {al['joint'][0]:.1f}\\%"
-    yield f"the cut is {cut(al['joint_vs_o3_same_compile_time'])} on all circuits and {cut(un['joint_vs_o3_same_compile_time'])} on the unseen ones"
-    seeds = m["by_seed"].values()
-    yield f"between {min(seeds):.1f}\\% and {max(seeds):.1f}\\%"
-    per, equal = m["per_circuit"], "joint_vs_o3_same_compile_time"
-    unseen = {k: v for k, v in per.items() if not v["develop"]}
-    designed = {family(k) for k, v in per.items() if v["develop"]}
-    new = {k: v for k, v in unseen.items() if family(k) not in designed}
-    cuts = [v["joint"][0] for v in new.values()]
-    yield (f"Of the 120 circuits, {len(new)} come from families of which no width was used for the design. Their cut is "
-           f"{cut((st.mean(cuts), t_half(cuts)))}, with a median of {st.median(cuts):.1f}\\%. Only {sum(v['needs_swaps'] for v in new.values())} of them")
-    yield f"On the {len(new)} that come from other families the cut is {st.mean(cuts):.1f}\\%"
-    without = lambda rows, column: st.mean(v[column][0] for k, v in rows.items() if "vqe_two_local" not in k)
-    yield (f"the cuts are {without(per, 'joint'):.1f}\\% on all circuits, {without(unseen, 'joint'):.1f}\\% on the unseen ones and "
-           f"{without(unseen, equal):.1f}\\% on those at the same compile time")
-    yield (f"95\\% intervals of {family_interval(per, 'joint')} on all circuits, {family_interval(unseen, 'joint')} on the unseen ones "
-           f"and {family_interval(unseen, equal)} on those at the same compile time")
+    t = R["time_search"]
+    ta, per = t["all"], t["per_circuit"]
+    yield f"shortens {ta['shorter']} circuits, lengthens {ta['longer']} and leaves {ta['circuits'] - ta['shorter'] - ta['longer']} as they were"
+    worst = [-per[k]["time_vs_joint"] for k in ("mqt_ghz_dynamic_128", "mqt_qpeexact_32", "mqt_wstate_128")]
+    if sorted((-v["time_vs_joint"] for v in per.values()), reverse=True)[:3] == worst:
+        yield f"on 128 qubits ({worst[0]:.1f}\\% longer), exact phase estimation on 32 ({worst[1]:.1f}\\%) and the W state on 128 ({worst[2]:.1f}\\%)"
+    yield f"the mean cut on the 180 circuits would be {ta['cut_if_measure'][0]:.1f}\\%"
+    yield f"would give about {ta['cut_if_no_swap'][0]:.0f}\\%"
+    x = ta["times_faster"]
+    if x["10x"] == 1:
+        yield (f"({ta['time'][0]:.1f}\\% with the seed of Table~\\ref{{tab:router}}) makes {x['2x']} of the 180 circuits at least twice as fast, {x['3x']} at "
+               f"least three times and one more than ten times, a 32-qubit variational circuit ({ta['most'] + 1e-6:.1f} times)")
+    f, b, w = R["final_compare"], R["blind_test"], R["quspect_when"]
+    fa, ba = f["cut_against_o3"]["all"]["cut"], b["cut_against_o3"]["all"]["cut"]
+    yield f"shortens the modeled duration by {fa[0]:.1f}\\% on average against Qiskit with the same seed, over ten seeds"
+    yield f"before any compiler ran on them, the cut is {ba[0]:.1f}\\%"
+    yield f"by {fa[0]:.1f}\\% on 180 suite circuits and by {ba[0]:.1f}\\% on 97 circuits of a blind test"
+    yield f"On the 180 suite circuits the cut is {cut(fa)}"
+    yield f"In the blind test the cut is {cut(ba)} on {b['circuits']} circuits"
+    seeds = f["cut_by_seed"].values()
+    yield f"between {min(seeds):.1f}\\% and {max(seeds):.1f}\\%, so the seed hardly matters"
+    so, bo = f["o3_same_compile_time"]["all"], b["o3_same_compile_time"]["all"]
+    yield f"cuts only {cut(so['tool_cut'])} on the suite and {cut(bo['tool_cut'])} in the blind test"
+    if so["loss"] == bo["loss"] == 0:
+        yield (f"Ours is never longer than it: {so['win']} circuits are shorter and {so['tie']} the same on the suite, and {bo['win']} and {bo['tie']} in the blind test")
+    mine = final_cuts(R)
+    unseen = {k: v for k, v in mine.items() if not m["per_circuit"][k]["develop"]}
+    designed = {family(k) for k, v in m["per_circuit"].items() if v["develop"]}
+    new = [v["cut"][0] for k, v in unseen.items() if family(k) not in designed]
+    yield (f"Of the {len(unseen)} circuits not used for the design, {len(new)} come from families of which no width was used for it. Their cut is "
+           f"{cut((st.mean(new), t_half(new)))}, with a median of {st.median(new):.1f}\\%")
+    yield f"95\\% intervals of {family_interval(mine, 'cut')} on all 180 and {family_interval(unseen, 'cut')} on the 120"
+    ct = R["compile_time"]["all"]
+    if ct["default"]["same_time"] == 180:
+        yield f"which made the joint search {ct['default']['times_faster_total']:.1f} times faster with the same output durations on all 180 circuits"
+    yield f"fewer candidates takes {ct['quick']['mean_s']:.1f}~s. The time-routed search takes {st.mean(router_seconds(R)):.1f}~s"
+    cs = f["compile_s"]
+    yield f"it took {cs['ours'][0]:.1f}~s on average (median {cs['ours'][1]:.1f}~s) against {cs['o3'][0]:.1f}~s for O3"
     suite = R["standard_suites"]["circuits"]
     yield f"{min(x['qubits'] for x in suite)} to {max(x['qubits'] for x in suite)} qubits wide"
-    dynamic_keys = [f"{x['suite']}_{x['family']}_{x['width']}" for x in suite if x["dynamic"]]
-    yield f"with a median of only {st.median(per[k]['joint'][0] for k in dynamic_keys):.1f}\\%"
-    yield f"{m['compile_s']['joint'][0]:.0f}~s per circuit on average against {m['compile_s']['o3'][0]:.1f}~s"
-    yield f"cuts are {al['joint_vs_o3_same_compile_time'][0]:.1f}\\% and {un['joint_vs_o3_same_compile_time'][0]:.1f}\\%"
-    top = max(v["joint"][0] for v in m["per_circuit"].values() if not v["develop"])
-    yield f"largest cut on an unseen circuit, {top:.1f}\\%"
     best = R["dynamic_pairs"]["best"]
     if all(x["normal"][0] < x["dynamic"][0] for task in best.values() for x in task.values()):
         yield f"faster in all {len(best)} cases, under every compiler"
@@ -554,21 +622,69 @@ def claims(R):
     yield f"takes {ghz['normal'][0]:.2f}~$\\mu$s against its {ghz['dynamic'][0]:.2f}~$\\mu$s"
     dynamic = [x["joint_cut"][0] for k, x in R["dynamic_pairs"]["per_circuit"].items() if "-dyn" in k]
     yield f"by {cut((st.mean(dynamic), t_half(dynamic)))} on {len(dynamic)} circuits"
-    all_q = q["best"]["all"]
-    yield f"It cuts {cut(all_q['tool_cut'])} against our {cut(all_q['ours_cut'])}, with medians of {all_q['median_tool_cut']:.1f}\\% and {all_q['median_ours_cut']:.1f}\\%"
-    yield f"more circuits ({all_q['win']} against {all_q['loss']})"
-    yield (f"more than 3\\% shorter on {sum(x['ours_us'] < 0.97 * x['tool_us'] for x in tools.values())} circuits, quspect's on "
-           f"{sum(x['tool_us'] < 0.97 * x['ours_us'] for x in tools.values())}")
-    yield f"with {q['compile_s_mean_median'][0]:.1f}~s per run"
-    cz = q["best"]["cz_seed_0"]
-    yield f"({cz['tool_total']:,} in total, against {cz['ours_total']:,} for ours and {cz['o3_total']:,} for O3)"
-    yield f"On the {len(arith)} adders and multipliers quspect cuts {avg(arith, 'tool_cut'):.1f}\\% and we cut {avg(arith, 'ours_cut'):.1f}\\%"
-    yield f"On the other {len(other)} circuits the two are level, {avg(other, 'tool_cut'):.1f}\\% and {avg(other, 'ours_cut'):.1f}\\%"
-    yield f"for each circuit would cut {st.mean(max(x['tool_cut'], x['ours_cut']) for x in tools.values()):.1f}\\%"
-    g = c["mirage"]["all"]
-    yield f"shorter on {g['win']} circuits and longer on {g['loss']}, with a mean ratio of {g['ours_over_tool_geomean'][0]:.2f}"
-    rest = sorted(c["mirage"]["per_circuit"].values(), key=lambda x: x["tool_cut"])[3:]
-    yield f"without them it is {avg(rest, 'tool_cut'):.1f}\\%, against {avg(rest, 'ours_cut'):.1f}\\% for ours"
+    q, bq = f["quspect"]["one_run"], b["quspect"]["one_run"]
+    qa, ba, sw, bw = q["all"], bq["all"], w["suite"]["wide"], w["blind"]["wide"]
+    faster, slower = 100 * (1 - qa["ours_over_tool_geomean"][0]), 100 * (ba["ours_over_tool_geomean"][0] - 1)
+    yield f"our circuits take {faster:.1f}\\% less time than its circuits on the suite and {slower:.1f}\\% more in the blind test"
+    yield f"On the {qa['circuits']} suite circuits ours are shorter on {qa['win']} and longer on {qa['loss']}, and take {faster:.1f}\\% less time on average"
+    yield (f"ours are shorter on only {ba['win']} of {ba['circuits']} and longer on {ba['loss']}, and take {slower:.1f}\\% more time. quspect cuts "
+           f"{ba['tool_cut'][0]:.1f}\\% there and we cut {ba['ours_cut'][0]:.1f}\\%")
+    yield f"17 or more qubits ({sw['win_tie_loss'][0] + bw['win_tie_loss'][0]} of {sw['circuits'] + bw['circuits']})"
+    yield (f"ours are shorter on {sw['win_tie_loss'][0]} of {sw['circuits']} in the suite (a cut of {sw['ours_cut']:.1f}\\% against {sw['quspect_cut']:.1f}\\%) "
+           f"and on {bw['win_tie_loss'][0]} of {bw['circuits']} in the blind test ({bw['ours_cut']:.1f}\\% against {bw['quspect_cut']:.1f}\\%)")
+    if max(w["suite"]["ratio_from_qubits"].values()) < 1 and [k for k, v in w["blind"]["ratio_from_qubits"].items() if v < 1][0] == "17":
+        yield "On the suite this holds for every limit between 8 and 50 qubits. In the blind test it starts at 17"
+    if sw["ratio_ci95_families"][1] < 1 < bw["ratio_ci95_families"][1]:
+        yield f"below 1 on the suite but includes 1 in the blind test, whose {bw['circuits']} wide circuits come from {bw['families']} families"
+    kinds = w["kinds"]
+    k5 = [kinds[k] for k in ("SWAP test and kNN", "Bernstein-Vazirani, Deutsch-Jozsa", "Modular and Draper adders", "GF(2^n) multipliers", "GHZ and cat states")]
+    yield f"SWAP test and kNN ({k5[0]['ours_cut']:.1f}\\% against {k5[0]['quspect_cut']:.1f}\\%)"
+    if not any(k["win_tie_loss"][2] for k in k5):
+        yield f"On these {sum(k['circuits'] for k in k5)} circuits ours is never longer"
+    share = lambda name, i: f"{kinds[name]['win_tie_loss'][i]} of the {kinds[name]['circuits']}"
+    yield f"We also win on {share('Random, supremacy, quantum volume', 0)} random"
+    rv, tof, add, mul = (kinds[k] for k in ("RevLib", "Toffoli chains", "Ripple-carry adders", "Integer multipliers"))
+    if rv["win_tie_loss"] == [0, 0, 25] and tof["win_tie_loss"] == [0, 0, 8]:
+        yield f"on all 25 RevLib circuits, where it cuts {rv['quspect_cut']:.1f}\\% and we cut {rv['ours_cut']:.1f}\\%, and on all eight Toffoli chains"
+    yield f"ripple-carry adders ({add['win_tie_loss'][2]} of {add['circuits']}) and integer multipliers ({mul['win_tie_loss'][2]} of {mul['circuits']})"
+    ratio = lambda k: q["per_circuit"][k]["ours_us"] / q["per_circuit"][k]["tool_us"]
+    yield f"on the VBE adder with 130 qubits ours is {100 * ratio('mqt_vbe_ripple_carry_adder_130') - 100:.1f}\\% longer"
+    yield f"where ours takes {ratio('qasmbench_gcm_13'):.1f} times as long"
+    yield f"level in the blind test, with a ratio of {w['blind']['narrow_others']['ours_over_quspect']:.2f}"
+    cz, bz = f["quspect"]["cz_mean"], b["quspect"]["cz_mean"]
+    yield f"{cz['tool']:.0f} on average against {cz['ours'] + 1e-6:.0f} for ours on the suite and {bz['tool']:.0f} against {bz['ours']:.0f} in the blind test"
+    yield f"would cut {w['suite']['all']['shorter_of_both_cut']:.1f}\\% on the suite and {w['blind']['all']['shorter_of_both_cut']:.1f}\\% in the blind test"
+    g = f["mirage"]["one_run"]
+    rest = sorted(g["per_circuit"].values(), key=lambda x: x["tool_cut"])
+    ising = g["per_circuit"]["qasmbench_ising_98"]
+    if g["all"]["loss"] == 1 and ising["result"] == "loss":
+        yield f"shorter on {g['all']['win']} of {g['all']['circuits']} circuits and longer on one, \\texttt{{ising\\_98}}, by {-ising['ours_shorter_than_tool']:.1f}\\%"
+    long = [x["tool_us"] / x["o3_us"] for x in rest[:3]]
+    avg = lambda rows, key: st.mean(v[key] for v in rows)
+    yield f"{min(long):.1f} to {max(long):.1f} times as long as O3's; without them it is {avg(rest[3:], 'tool_cut'):.1f}\\%, against {avg(rest[3:], 'ours_cut'):.1f}\\% for ours"
+    ql, qo = b["qlin"]["one_run"]["all"], b["qlin"]["one_run_with_gates_option"]["all"]
+    yield f"ours is shorter on {ql['win']} of {ql['circuits']}, with a cut of {ql['ours_cut'][0]:.1f}\\% against {ql['tool_cut'][0]:.1f}\\%"
+    if ql["ours_over_tool_geomean"][2] > 1:
+        yield "but the interval of the ratio includes 1"
+    yield f"which does the same, ours is shorter on {qo['win']} of {qo['circuits']}"
+    dy = f["cut_against_o3"]
+    yield f"The mean cut on the 20 circuits rises from {cut(dy['dynamic']['cut'])} to {cut(dy['dynamic_with_gates_option']['cut'])}"
+    if all(r["ours"]["if_else"] == 0 for k, v in final_rows(R).items() if "dynamic_qft" in k for r in v):
+        yield "already removes all of its feed-forward"
+    fc, bc, v = f["checks"], b["checks"], R["blind_test_verify"]
+    if fc["legal"] == fc["outputs"] and bc["legal"] == bc["outputs"] and not fc["over_1e-9"] and fc["largest_distance"] < 1e-13:
+        yield (f"All {fc['outputs'] + bc['outputs']:,} outputs behind the main results ({fc['outputs']:,} on the suite and {bc['outputs']:,} in the blind test) use only")
+        yield f"{fc['simulated']} and {bc['simulated']}, were simulated from a random product state. All {fc['simulated']} have the output distribution of the input to within $10^{{-13}}$"
+    if {k for k, *_ in bc["over_1e-9"]} == {"blind_veriq_HFVQE_hf_10_2_5"} and len(bc["over_1e-9"]) == 10 and bc["largest_distance"] < 1.8e-6:
+        yield "except the ten of one circuit, \\texttt{HFVQE\\_hf\\_10\\_2\\_5}, which differ by at most $1.8\\cdot10^{-6}$"
+    if len(t["verify"]["above_1e-9"]) == 3 and t["verify"]["max_distance"] < 3e-5:
+        yield f"{t['verify']['outputs']} outputs of {t['verify']['circuits']} circuits were simulated. They agree to within $10^{{-9}}$, except one output each of three"
+    if not v["not_legal"]:
+        yield (f"those of {v['simulated']} of the {v['circuits']} circuits, "
+               f"{len(PER['blind'](R)) - sum(k in PER['blind'](R) for k in v['not_simulated'])} of quspect's {len(PER['blind'](R))} among them, and all are right")
+    na = b["qlin"]["one_run"]["without_false_alarm"]
+    yield (f"the cut against O3 is {b['cut_against_o3']['without_false_alarm']['cut'][0]:.1f}\\% instead of {b['cut_against_o3']['all']['cut'][0]:.1f}\\%, but qlin and ours are then "
+           f"about level ({na['tool_cut'][0]:.1f}\\% and {na['ours_cut'][0]:.1f}\\%)")
     rl = R["rule_length"]["rule_length"]
     step = lambda group, name: rl[group]["steps"][name]["mean"]
     span = lambda name, d=1: " to ".join(f"{x:.{d}f}" for x in rl["all"]["steps"][name]["ci95_families"])
@@ -588,27 +704,9 @@ def claims(R):
         yield "leaves one conditional block more than O3 in the dynamic GHZ circuits"
     yield f"At 4 to 32 qubits its gain there is {gain['mqt_ghz_dynamic_4']:.2f} to {gain['mqt_ghz_dynamic_32']:.2f}~$\\mu$s"
     gf = R["gates_for_feedforward"]
-    per, forms = gf["per_circuit"], gf["mean_cut_percent"]["with_a_form"]
-    arm = lambda a: cut((st.mean(v[a]["cut_percent"] for v in per.values()), t_half([v[a]["cut_percent"] for v in per.values()])))
-    yield f"The mean cut on the {len(per)} circuits rises from {arm('joint')} to {arm('gates')}"
-    yield (f"on the {len(per)} dynamic circuits of the comparison from {gf['mean_cut_percent']['joint']:.1f}\\% to "
-           f"{gf['mean_cut_percent']['gates']:.1f}\\%")
-    yield f"the option cuts {gf['qlin_circuits']['gates']:.1f}\\% and qlin {gf['qlin_circuits']['qlin']:.1f}\\%"
-    ql = [v for v in per.values() if "qlin" in v]
-    if len(ql) == 9 and all(v["gates"]["ns"] < v["qlin"]["ns"] for v in ql):
-        yield "ours is shorter on each of the nine"
-    if all(v["qlin_time"]["gates_ns_same_seeds"] < v["qlin_time"]["ns"] for v in ql):
-        yield "It also stays ahead when qlin gets the same compile time"
-    yield (f"On the {forms['circuits']} circuits that have such a form, plain O3 on the forms already cuts {forms['forms_o3']:.1f}\\%. The joint "
-           f"search without them cuts {forms['joint']:.1f}\\%, and both together {forms['gates']:.1f}\\%")
-    q64, g16, g64 = per["mqt_dynamic_qft_64"], per["mqt_ghz_dynamic_16"], per["mqt_ghz_dynamic_64"]
-    yield f"goes from no CZ gate to {q64['gates']['cz']:,.0f}"
-    yield f"gains {g16['gates_vs_joint_percent']:.1f}\\% and {g64['gates_vs_joint_percent']:.1f}\\% over the joint search"
-    yield f"for the 64-qubit dynamic QFT from {q64['joint']['s']:.0f} to {q64['gates']['s']:.0f}~s"
-    if all(v["o3_time"]["ns"] >= v["o3"]["ns"] for v in per.values() if "forms_o3" in v):
-        yield f"O3 with the same compile time gains nothing on the {forms['circuits']} circuits"
-    if max(x for r in R["gates_for_feedforward_verify"] for x in r.values() if isinstance(x, float)) < 1e-14:
-        yield "from a random product state for each of six seeds, to within $10^{-14}$"
+    forms = gf["mean_cut_percent"]["with_a_form"]
+    yield (f"{forms['circuits']} circuits had such a form. Plain O3 on the forms already cut {forms['forms_o3']:.1f}\\% there, the joint "
+           f"search without them {forms['joint']:.1f}\\%, and both together {forms['gates']:.1f}\\%")
     d = [R[f]["distinct_changed"] for f in ("qcec_benchmarks", "qcec_random", "qcec_large")]
     yield (f"Of {d[0]['outputs']} distinct changed outputs on the 100 benchmarks QCEC proves {d[0]['qcec_equivalent']} equal; it proves "
            f"{d[1]['qcec_equivalent']} of {d[1]['outputs']} on random circuits and {d[2]['qcec_equivalent']} of {d[2]['outputs']} on large ones")
@@ -617,9 +715,8 @@ def claims(R):
     yield f"decides {eq + zero} of the {x['outputs']} outputs that QCEC left open, {eq} of them for every input and {zero} for"
     first = {(x["pipeline"]): x for x in rows_of("main_summary")}
     fid = {x["pipeline"]: float(x["mean_fidelity_idle"]) for x in rows_of("fidelity_summary")}
-    yield (f"rises from {fid['matched_o3_dyn']:.4f} for \\matched\\ to {fid['ecc_kingston']:.4f} for \\ecck, {fid['whole_only']:.4f} for "
-           f"\\textsc{{Whole}} and {fid['ecc_kingston_whole']:.4f}")
-    for k in ("o3", "o3_dyn", "matched_o3_dyn", "ecc_weight", "ecc_kingston", "whole_only"):
+    yield f"rises from {fid['matched_o3_dyn']:.4f} for \\matched\\ to {fid['ecc_kingston']:.4f} for \\ecck"
+    for k in ("o3", "o3_dyn", "matched_o3_dyn", "ecc_weight", "ecc_kingston"):
         yield f"{float(first[k]['total_duration_us']):.3f} & {float(first[k]['total_weighted_cost']):.2f} & {first[k]['total_cz']}"
 
 

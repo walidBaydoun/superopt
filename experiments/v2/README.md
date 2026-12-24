@@ -2130,6 +2130,50 @@ were small enough to simulate (61 of quspect's 72, all 25 of RevLib among them, 
 **Limits.** Modeled time on FakeKingston. The average depends on which circuits are chosen: about two thirds of the 72 ordinary ones are small reversible or arithmetic circuits. The larger outputs
 were not simulated. Any later change made because of these results means that these circuits are no longer blind.
 
+### 16.8 When ours is shorter than quspect's (`quspect_when.py`)
+
+Sections 16.6 and 16.7 split by number of qubits and by kind of circuit; nothing was run again. **Both splits were made after the results
+were seen, so they describe these circuits and predict nothing.** Cuts are against O3, wins are ours, and the interval of the ratio resamples whole
+families (given from three families on).
+
+| circuits | n | quspect's cut | our cut | ours / quspect's | win / tie / loss |
+|---|---:|---:|---:|---:|---:|
+| suite, 17 or more qubits | 58 | 16.3% | 32.3% | 0.76 (0.66 to 0.86) | 51 / 1 / 6 |
+| suite, fewer | 47 | 14.4% | 13.7% | 1.02 (0.97 to 1.08) | 22 / 10 / 15 |
+| blind test, 17 or more qubits | 18 | 28.7% | 34.5% | 0.91 (0.84 to 1.05) | 11 / 0 / 7 |
+| blind test, fewer | 54 | 34.2% | 28.6% | 1.11 (1.05 to 1.17) | 9 / 4 / 41 |
+| … RevLib | 25 | 51.3% | 40.0% | 1.24 (1.19 to 1.29) | 0 / 0 / 25 |
+| … others | 29 | 19.5% | 18.7% | 1.01 (0.93 to 1.08) | 9 / 4 / 16 |
+
+* **We win on wide circuits**, on 62 of 76. On the suite this holds for every limit tried between 8 and 50 qubits. In the blind test it
+  starts at 17, because all RevLib files are written on 16 qubits (they use 3 to 16), and its interval includes 1.
+* **quspect wins on small reversible circuits.** Outside RevLib the narrow circuits of the blind test are level.
+
+Every circuit of both tests, each in one kind:
+
+| circuits | n | quspect's cut | our cut | ours / quspect's | win / tie / loss |
+|---|---:|---:|---:|---:|---:|
+| SWAP test and kNN | 5 | 28.9% | 61.8% | 0.51 | 5 / 0 / 0 |
+| Bernstein-Vazirani, Deutsch-Jozsa | 11 | 19.8% | 37.8% | 0.70 (0.63 to 0.80) | 8 / 3 / 0 |
+| Modular and Draper adders | 6 | 21.9% | 37.7% | 0.76 | 6 / 0 / 0 |
+| GF(2^n) multipliers | 6 | 29.5% | 44.4% | 0.79 | 6 / 0 / 0 |
+| GHZ and cat states | 12 | -0.6% | 15.3% | 0.84 (0.78 to 0.89) | 11 / 1 / 0 |
+| QFT, phase and amplitude estimation | 11 | 20.0% | 28.9% | 0.86 (0.77 to 0.95) | 5 / 0 / 6 |
+| Variational and learning | 31 | 8.3% | 15.6% | 0.87 (0.70 to 1.00) | 19 / 4 / 8 |
+| Random, supremacy, quantum volume | 13 | 19.5% | 28.5% | 0.89 (0.80 to 1.05) | 10 / 2 / 1 |
+| Other Feynman arithmetic | 11 | 31.9% | 30.2% | 1.03 (0.97 to 1.09) | 5 / 0 / 6 |
+| Ising, W and graph states, others | 24 | 7.3% | 5.6% | 1.03 (0.98 to 1.16) | 15 / 5 / 4 |
+| Toffoli chains | 8 | 28.1% | 24.1% | 1.06 | 0 / 0 / 8 |
+| Ripple-carry adders | 10 | 42.5% | 34.6% | 1.14 (1.00 to 1.33) | 2 / 0 / 8 |
+| Integer multipliers | 4 | 33.7% | 26.1% | 1.16 (0.97 to 1.26) | 1 / 0 / 3 |
+| RevLib | 25 | 51.3% | 40.0% | 1.24 (1.19 to 1.29) | 0 / 0 / 25 |
+
+* Width alone does not decide on ripple-carry adders: ours is shorter on the CDKM adder with 128 qubits and QASMBench's with 118, but 45% longer on
+  the VBE adder with 130.
+* Keeping the shorter output per circuit would cut 26.0% on the suite and 36.2% in the blind test.
+* Why the pattern looks like this was not measured. A likely reason is that quspect rebuilds small blocks numerically, and that our router gains where many
+  SWAPs have to be placed.
+
 
 ## 17. Limitations
 

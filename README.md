@@ -34,13 +34,22 @@ with IEEEtran and BibTeX.
 | Path | Purpose |
 |---|---|
 | `superopt/` | Circuit representation, semantics, exact verifier, enumeration, rule extraction, ECC grouping/labels/selection, rewrite pass, Qiskit baselines and the `ResetAfterMeasureSimplification` fix |
-| `benchmarks/` | Circuit builders, Kingston compilation/scheduling/noise model, dense and low-memory simulators, whole-program methods and the 100-benchmark runner |
+| `benchmarks/` | Circuit builders, Kingston compilation/scheduling/noise model, dense and low-memory simulators, the 100-benchmark runner, and the whole-program methods (`dynopt.py`; optional extra, not part of the main results) |
 | `experiments/final_100/` | The 100-benchmark evaluation: raw per-benchmark results and analysis tables/figures |
 | `experiments/rules/` | Complete rule database and the copy-aware ECC groups and runtime tables (checksums in `manifest.json`) |
 | `experiments/census/` | Qiskit miss-rate census and the independent rule recheck |
 | `experiments/*.py` | Analysis, plotting, census and recheck scripts |
 | `tests/` | Correctness and integration tests |
 | `report/final/` | Report source (`report.tex`, `references.bib`, `figures/`) and PDF |
+
+## Optional extra: whole-program methods
+
+`benchmarks/dynopt.py` holds four further methods of the first version: known-value propagation,
+dead-code removal, Pauli-correction deferral into classical post-processing, and copying the result of a
+repeated measurement. **They are an optional extra and not part of the main results.** The report leaves
+them out, and superopt 2.0 does not use them, because they need assumptions that a rewrite rule does not:
+the program starts in |0…0⟩ with all bits zero, and only its classical output matters. In the tables below
+they are the rows WHOLE and ECC+WHOLE (`whole_only`, `ecc_kingston_whole` in the code).
 
 ## Methodology
 
@@ -128,10 +137,10 @@ python benchmarks/aer_readout_bug.py     # Aer repeated-classical-write readout 
 | MATCHED | 1268.972 | — | 0.8798 |
 | ECC-W | 1157.164 | 8.81% | 0.8865 |
 | ECC-K | 1155.252 | 8.96% | 0.8859 |
-| WHOLE | 787.456 | 37.95% | 0.9473 |
-| ECC+WHOLE | 775.852 | 38.86% | 0.9479 |
+| WHOLE (optional extra) | 787.456 | 37.95% | 0.9473 |
+| ECC+WHOLE (optional extra) | 775.852 | 38.86% | 0.9479 |
 
-Whole-program reasoning accounts for most of the gain; ECC+WHOLE improves aggregate duration
+With the optional extra, whole-program reasoning accounts for most of the gain; ECC+WHOLE improves aggregate duration
 by 1.47% relative to WHOLE. ECC-W improves/ties/regresses on 71/22/7 circuits and ECC-K on
 72/22/6. Retrospectively keeping the shorter of baseline and candidate gives 9.25% / 9.32%
 with no regressions, and 39.61% versus MATCHED for the whole-program arms. Seventy of the 100

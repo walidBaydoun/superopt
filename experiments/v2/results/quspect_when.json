@@ -1,0 +1,1423 @@
+{
+ "wide": 17,
+ "note": "both splits were made after the results were seen",
+ "suite": {
+  "all": {
+   "circuits": 105,
+   "quspect_cut": 15.465,
+   "ours_cut": 23.971,
+   "shorter_of_both_cut": 25.97,
+   "ours_over_quspect": 0.867,
+   "families": 37,
+   "ratio_ci95_families": [
+    0.792,
+    0.938
+   ],
+   "win_tie_loss": [
+    73,
+    11,
+    21
+   ]
+  },
+  "wide": {
+   "circuits": 58,
+   "quspect_cut": 16.303,
+   "ours_cut": 32.323,
+   "shorter_of_both_cut": 33.177,
+   "ours_over_quspect": 0.759,
+   "families": 32,
+   "ratio_ci95_families": [
+    0.655,
+    0.858
+   ],
+   "win_tie_loss": [
+    51,
+    1,
+    6
+   ]
+  },
+  "narrow": {
+   "circuits": 47,
+   "quspect_cut": 14.431,
+   "ours_cut": 13.664,
+   "shorter_of_both_cut": 17.077,
+   "ours_over_quspect": 1.021,
+   "families": 26,
+   "ratio_ci95_families": [
+    0.974,
+    1.085
+   ],
+   "win_tie_loss": [
+    22,
+    10,
+    15
+   ]
+  },
+  "ratio_from_qubits": {
+   "8": 0.823,
+   "10": 0.804,
+   "12": 0.799,
+   "14": 0.787,
+   "16": 0.787,
+   "17": 0.759,
+   "20": 0.76,
+   "24": 0.757,
+   "32": 0.753,
+   "50": 0.751
+  }
+ },
+ "blind": {
+  "all": {
+   "circuits": 72,
+   "quspect_cut": 32.811,
+   "ours_cut": 30.079,
+   "shorter_of_both_cut": 36.215,
+   "ours_over_quspect": 1.055,
+   "families": 48,
+   "ratio_ci95_families": [
+    0.987,
+    1.131
+   ],
+   "win_tie_loss": [
+    20,
+    4,
+    48
+   ]
+  },
+  "wide": {
+   "circuits": 18,
+   "quspect_cut": 28.651,
+   "ours_cut": 34.522,
+   "shorter_of_both_cut": 36.626,
+   "ours_over_quspect": 0.912,
+   "families": 12,
+   "ratio_ci95_families": [
+    0.839,
+    1.054
+   ],
+   "win_tie_loss": [
+    11,
+    0,
+    7
+   ]
+  },
+  "narrow": {
+   "circuits": 54,
+   "quspect_cut": 34.197,
+   "ours_cut": 28.599,
+   "shorter_of_both_cut": 36.077,
+   "ours_over_quspect": 1.107,
+   "families": 39,
+   "ratio_ci95_families": [
+    1.046,
+    1.172
+   ],
+   "win_tie_loss": [
+    9,
+    4,
+    41
+   ]
+  },
+  "ratio_from_qubits": {
+   "8": 1.056,
+   "10": 1.057,
+   "12": 1.073,
+   "14": 1.079,
+   "16": 1.092,
+   "17": 0.912,
+   "20": 0.881,
+   "24": 0.87,
+   "32": 0.827,
+   "50": 0.832
+  },
+  "narrow_revlib": {
+   "circuits": 25,
+   "quspect_cut": 51.291,
+   "ours_cut": 40.034,
+   "shorter_of_both_cut": 51.291,
+   "ours_over_quspect": 1.236,
+   "families": 25,
+   "ratio_ci95_families": [
+    1.192,
+    1.287
+   ],
+   "win_tie_loss": [
+    0,
+    0,
+    25
+   ]
+  },
+  "narrow_others": {
+   "circuits": 29,
+   "quspect_cut": 19.461,
+   "ours_cut": 18.741,
+   "shorter_of_both_cut": 22.962,
+   "ours_over_quspect": 1.007,
+   "families": 14,
+   "ratio_ci95_families": [
+    0.932,
+    1.079
+   ],
+   "win_tie_loss": [
+    9,
+    4,
+    16
+   ]
+  },
+  "wide_by_qubits_used": {
+   "circuits": 17,
+   "quspect_cut": 30.181,
+   "ours_cut": 36.552,
+   "shorter_of_both_cut": 38.625,
+   "ours_over_quspect": 0.905,
+   "families": 11,
+   "ratio_ci95_families": [
+    0.833,
+    1.056
+   ],
+   "win_tie_loss": [
+    11,
+    0,
+    6
+   ]
+  },
+  "revlib_qubits_used": [
+   3,
+   3,
+   3,
+   4,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   6,
+   6,
+   6,
+   6,
+   6,
+   7,
+   9,
+   10,
+   11,
+   11,
+   12,
+   13,
+   14,
+   14,
+   16
+  ]
+ },
+ "kinds": {
+  "SWAP test and kNN": {
+   "circuits": 5,
+   "quspect_cut": 28.916,
+   "ours_cut": 61.764,
+   "shorter_of_both_cut": 61.764,
+   "ours_over_quspect": 0.51,
+   "families": 2,
+   "win_tie_loss": [
+    5,
+    0,
+    0
+   ],
+   "suite": 5,
+   "blind": 0
+  },
+  "Bernstein-Vazirani, Deutsch-Jozsa": {
+   "circuits": 11,
+   "quspect_cut": 19.84,
+   "ours_cut": 37.807,
+   "shorter_of_both_cut": 37.807,
+   "ours_over_quspect": 0.698,
+   "families": 3,
+   "ratio_ci95_families": [
+    0.629,
+    0.802
+   ],
+   "win_tie_loss": [
+    8,
+    3,
+    0
+   ],
+   "suite": 11,
+   "blind": 0
+  },
+  "GHZ and cat states": {
+   "circuits": 12,
+   "quspect_cut": -0.625,
+   "ours_cut": 15.277,
+   "shorter_of_both_cut": 15.277,
+   "ours_over_quspect": 0.838,
+   "families": 5,
+   "ratio_ci95_families": [
+    0.783,
+    0.885
+   ],
+   "win_tie_loss": [
+    11,
+    1,
+    0
+   ],
+   "suite": 12,
+   "blind": 0
+  },
+  "GF(2^n) multipliers": {
+   "circuits": 6,
+   "quspect_cut": 29.497,
+   "ours_cut": 44.373,
+   "shorter_of_both_cut": 44.373,
+   "ours_over_quspect": 0.789,
+   "families": 1,
+   "win_tie_loss": [
+    6,
+    0,
+    0
+   ],
+   "suite": 0,
+   "blind": 6
+  },
+  "Random, supremacy, quantum volume": {
+   "circuits": 13,
+   "quspect_cut": 19.454,
+   "ours_cut": 28.524,
+   "shorter_of_both_cut": 30.572,
+   "ours_over_quspect": 0.888,
+   "families": 5,
+   "ratio_ci95_families": [
+    0.799,
+    1.048
+   ],
+   "win_tie_loss": [
+    10,
+    2,
+    1
+   ],
+   "suite": 2,
+   "blind": 11
+  },
+  "Modular and Draper adders": {
+   "circuits": 6,
+   "quspect_cut": 21.928,
+   "ours_cut": 37.698,
+   "shorter_of_both_cut": 37.698,
+   "ours_over_quspect": 0.758,
+   "families": 2,
+   "win_tie_loss": [
+    6,
+    0,
+    0
+   ],
+   "suite": 6,
+   "blind": 0
+  },
+  "QFT, phase and amplitude estimation": {
+   "circuits": 11,
+   "quspect_cut": 20.008,
+   "ours_cut": 28.857,
+   "shorter_of_both_cut": 30.079,
+   "ours_over_quspect": 0.859,
+   "families": 6,
+   "ratio_ci95_families": [
+    0.771,
+    0.948
+   ],
+   "win_tie_loss": [
+    5,
+    0,
+    6
+   ],
+   "suite": 11,
+   "blind": 0
+  },
+  "Variational and learning": {
+   "circuits": 31,
+   "quspect_cut": 8.282,
+   "ours_cut": 15.581,
+   "shorter_of_both_cut": 18.138,
+   "ours_over_quspect": 0.874,
+   "families": 9,
+   "ratio_ci95_families": [
+    0.696,
+    1.004
+   ],
+   "win_tie_loss": [
+    19,
+    4,
+    8
+   ],
+   "suite": 24,
+   "blind": 7
+  },
+  "RevLib": {
+   "circuits": 25,
+   "quspect_cut": 51.291,
+   "ours_cut": 40.034,
+   "shorter_of_both_cut": 51.291,
+   "ours_over_quspect": 1.236,
+   "families": 25,
+   "ratio_ci95_families": [
+    1.192,
+    1.287
+   ],
+   "win_tie_loss": [
+    0,
+    0,
+    25
+   ],
+   "suite": 0,
+   "blind": 25
+  },
+  "Toffoli chains": {
+   "circuits": 8,
+   "quspect_cut": 28.107,
+   "ours_cut": 24.135,
+   "shorter_of_both_cut": 28.107,
+   "ours_over_quspect": 1.06,
+   "families": 2,
+   "win_tie_loss": [
+    0,
+    0,
+    8
+   ],
+   "suite": 0,
+   "blind": 8
+  },
+  "Other Feynman arithmetic": {
+   "circuits": 11,
+   "quspect_cut": 31.879,
+   "ours_cut": 30.176,
+   "shorter_of_both_cut": 33.535,
+   "ours_over_quspect": 1.027,
+   "families": 11,
+   "ratio_ci95_families": [
+    0.972,
+    1.088
+   ],
+   "win_tie_loss": [
+    5,
+    0,
+    6
+   ],
+   "suite": 0,
+   "blind": 11
+  },
+  "Ripple-carry adders": {
+   "circuits": 10,
+   "quspect_cut": 42.512,
+   "ours_cut": 34.64,
+   "shorter_of_both_cut": 43.051,
+   "ours_over_quspect": 1.143,
+   "families": 3,
+   "ratio_ci95_families": [
+    0.998,
+    1.33
+   ],
+   "win_tie_loss": [
+    2,
+    0,
+    8
+   ],
+   "suite": 10,
+   "blind": 0
+  },
+  "Integer multipliers": {
+   "circuits": 4,
+   "quspect_cut": 33.695,
+   "ours_cut": 26.133,
+   "shorter_of_both_cut": 34.4,
+   "ours_over_quspect": 1.162,
+   "families": 3,
+   "ratio_ci95_families": [
+    0.967,
+    1.261
+   ],
+   "win_tie_loss": [
+    1,
+    0,
+    3
+   ],
+   "suite": 4,
+   "blind": 0
+  },
+  "Ising, W and graph states, others": {
+   "circuits": 24,
+   "quspect_cut": 7.287,
+   "ours_cut": 5.59,
+   "shorter_of_both_cut": 8.298,
+   "ours_over_quspect": 1.031,
+   "families": 8,
+   "ratio_ci95_families": [
+    0.984,
+    1.164
+   ],
+   "win_tie_loss": [
+    15,
+    5,
+    4
+   ],
+   "suite": 20,
+   "blind": 4
+  }
+ },
+ "circuits": {
+  "qasmbench_gcm_13": {
+   "qubits": 13,
+   "kind": "Ising, W and graph states, others",
+   "family": "qasmbench_gcm"
+  },
+  "mqt_multiplier_16": {
+   "qubits": 16,
+   "kind": "Integer multipliers",
+   "family": "mqt_multiplier"
+  },
+  "mqt_randomcircuit_4": {
+   "qubits": 4,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "mqt_randomcircuit"
+  },
+  "mqt_vbe_ripple_carry_adder_34": {
+   "qubits": 34,
+   "kind": "Ripple-carry adders",
+   "family": "mqt_vbe_ripple_carry_adder"
+  },
+  "mqt_vbe_ripple_carry_adder_130": {
+   "qubits": 130,
+   "kind": "Ripple-carry adders",
+   "family": "mqt_vbe_ripple_carry_adder"
+  },
+  "mqt_vbe_ripple_carry_adder_10": {
+   "qubits": 10,
+   "kind": "Ripple-carry adders",
+   "family": "mqt_vbe_ripple_carry_adder"
+  },
+  "mqt_hrs_cumulative_multiplier_5": {
+   "qubits": 5,
+   "kind": "Integer multipliers",
+   "family": "mqt_hrs_cumulative_multiplier"
+  },
+  "mqt_vbe_ripple_carry_adder_4": {
+   "qubits": 4,
+   "kind": "Ripple-carry adders",
+   "family": "mqt_vbe_ripple_carry_adder"
+  },
+  "mqt_cdkm_ripple_carry_adder_32": {
+   "qubits": 32,
+   "kind": "Ripple-carry adders",
+   "family": "mqt_cdkm_ripple_carry_adder"
+  },
+  "mqt_cdkm_ripple_carry_adder_8": {
+   "qubits": 8,
+   "kind": "Ripple-carry adders",
+   "family": "mqt_cdkm_ripple_carry_adder"
+  },
+  "mqt_ae_4": {
+   "qubits": 4,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "mqt_ae"
+  },
+  "mqt_cdkm_ripple_carry_adder_4": {
+   "qubits": 4,
+   "kind": "Ripple-carry adders",
+   "family": "mqt_cdkm_ripple_carry_adder"
+  },
+  "mqt_wstate_128": {
+   "qubits": 128,
+   "kind": "Ising, W and graph states, others",
+   "family": "mqt_wstate"
+  },
+  "qasmbench_adder_28": {
+   "qubits": 28,
+   "kind": "Ripple-carry adders",
+   "family": "qasmbench_adder"
+  },
+  "mqt_qftentangled_4": {
+   "qubits": 4,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "mqt_qftentangled"
+  },
+  "mqt_multiplier_4": {
+   "qubits": 4,
+   "kind": "Integer multipliers",
+   "family": "mqt_multiplier"
+  },
+  "mqt_qpeinexact_4": {
+   "qubits": 4,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "mqt_qpeinexact"
+  },
+  "mqt_qpeexact_4": {
+   "qubits": 4,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "mqt_qpeexact"
+  },
+  "mqt_qpeexact_32": {
+   "qubits": 32,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "mqt_qpeexact"
+  },
+  "mqt_qft_4": {
+   "qubits": 4,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "mqt_qft"
+  },
+  "mqt_qaoa_4": {
+   "qubits": 4,
+   "kind": "Variational and learning",
+   "family": "mqt_qaoa"
+  },
+  "mqt_bv_4": {
+   "qubits": 4,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "mqt_bv"
+  },
+  "mqt_bv_8": {
+   "qubits": 8,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "mqt_bv"
+  },
+  "mqt_dj_4": {
+   "qubits": 4,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "mqt_dj"
+  },
+  "mqt_ghz_4": {
+   "qubits": 4,
+   "kind": "GHZ and cat states",
+   "family": "mqt_ghz"
+  },
+  "mqt_graphstate_4": {
+   "qubits": 4,
+   "kind": "Ising, W and graph states, others",
+   "family": "mqt_graphstate"
+  },
+  "mqt_qnn_4": {
+   "qubits": 4,
+   "kind": "Variational and learning",
+   "family": "mqt_qnn"
+  },
+  "mqt_vqe_real_amp_4": {
+   "qubits": 4,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_real_amp"
+  },
+  "mqt_vqe_su2_4": {
+   "qubits": 4,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_su2"
+  },
+  "mqt_vqe_two_local_4": {
+   "qubits": 4,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_two_local"
+  },
+  "mqt_wstate_4": {
+   "qubits": 4,
+   "kind": "Ising, W and graph states, others",
+   "family": "mqt_wstate"
+  },
+  "qasmbench_wstate_118": {
+   "qubits": 118,
+   "kind": "Ising, W and graph states, others",
+   "family": "qasmbench_wstate"
+  },
+  "qasmbench_wstate_76": {
+   "qubits": 76,
+   "kind": "Ising, W and graph states, others",
+   "family": "qasmbench_wstate"
+  },
+  "mqt_wstate_16": {
+   "qubits": 16,
+   "kind": "Ising, W and graph states, others",
+   "family": "mqt_wstate"
+  },
+  "mqt_wstate_8": {
+   "qubits": 8,
+   "kind": "Ising, W and graph states, others",
+   "family": "mqt_wstate"
+  },
+  "mqt_ghz_8": {
+   "qubits": 8,
+   "kind": "GHZ and cat states",
+   "family": "mqt_ghz"
+  },
+  "mqt_wstate_64": {
+   "qubits": 64,
+   "kind": "Ising, W and graph states, others",
+   "family": "mqt_wstate"
+  },
+  "mqt_vqe_real_amp_16": {
+   "qubits": 16,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_real_amp"
+  },
+  "mqt_vqe_su2_16": {
+   "qubits": 16,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_su2"
+  },
+  "mqt_draper_qft_adder_4": {
+   "qubits": 4,
+   "kind": "Modular and Draper adders",
+   "family": "mqt_draper_qft_adder"
+  },
+  "mqt_vqe_real_amp_64": {
+   "qubits": 64,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_real_amp"
+  },
+  "mqt_vqe_su2_64": {
+   "qubits": 64,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_su2"
+  },
+  "qasmbench_wstate_36": {
+   "qubits": 36,
+   "kind": "Ising, W and graph states, others",
+   "family": "qasmbench_wstate"
+  },
+  "mqt_wstate_32": {
+   "qubits": 32,
+   "kind": "Ising, W and graph states, others",
+   "family": "mqt_wstate"
+  },
+  "mqt_vqe_real_amp_8": {
+   "qubits": 8,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_real_amp"
+  },
+  "mqt_vqe_su2_8": {
+   "qubits": 8,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_su2"
+  },
+  "qasmbench_wstate_27": {
+   "qubits": 27,
+   "kind": "Ising, W and graph states, others",
+   "family": "qasmbench_wstate"
+  },
+  "qasmbench_ising_98": {
+   "qubits": 98,
+   "kind": "Ising, W and graph states, others",
+   "family": "qasmbench_ising"
+  },
+  "qasmbench_ising_66": {
+   "qubits": 66,
+   "kind": "Ising, W and graph states, others",
+   "family": "qasmbench_ising"
+  },
+  "qasmbench_ising_26": {
+   "qubits": 26,
+   "kind": "Ising, W and graph states, others",
+   "family": "qasmbench_ising"
+  },
+  "qasmbench_ising_34": {
+   "qubits": 34,
+   "kind": "Ising, W and graph states, others",
+   "family": "qasmbench_ising"
+  },
+  "mqt_modular_adder_4": {
+   "qubits": 4,
+   "kind": "Modular and Draper adders",
+   "family": "mqt_modular_adder"
+  },
+  "mqt_vqe_real_amp_32": {
+   "qubits": 32,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_real_amp"
+  },
+  "mqt_vqe_su2_32": {
+   "qubits": 32,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_su2"
+  },
+  "qasmbench_ising_42": {
+   "qubits": 42,
+   "kind": "Ising, W and graph states, others",
+   "family": "qasmbench_ising"
+  },
+  "mqt_graphstate_16": {
+   "qubits": 16,
+   "kind": "Ising, W and graph states, others",
+   "family": "mqt_graphstate"
+  },
+  "mqt_rg_qft_multiplier_4": {
+   "qubits": 4,
+   "kind": "Integer multipliers",
+   "family": "mqt_rg_qft_multiplier"
+  },
+  "mqt_graphstate_8": {
+   "qubits": 8,
+   "kind": "Ising, W and graph states, others",
+   "family": "mqt_graphstate"
+  },
+  "mqt_qnn_16": {
+   "qubits": 16,
+   "kind": "Variational and learning",
+   "family": "mqt_qnn"
+  },
+  "qasmbench_adder_118": {
+   "qubits": 118,
+   "kind": "Ripple-carry adders",
+   "family": "qasmbench_adder"
+  },
+  "mqt_qnn_8": {
+   "qubits": 8,
+   "kind": "Variational and learning",
+   "family": "mqt_qnn"
+  },
+  "mqt_cdkm_ripple_carry_adder_128": {
+   "qubits": 128,
+   "kind": "Ripple-carry adders",
+   "family": "mqt_cdkm_ripple_carry_adder"
+  },
+  "mqt_ae_32": {
+   "qubits": 32,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "mqt_ae"
+  },
+  "mqt_modular_adder_8": {
+   "qubits": 8,
+   "kind": "Modular and Draper adders",
+   "family": "mqt_modular_adder"
+  },
+  "mqt_ghz_16": {
+   "qubits": 16,
+   "kind": "GHZ and cat states",
+   "family": "mqt_ghz"
+  },
+  "mqt_randomcircuit_16": {
+   "qubits": 16,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "mqt_randomcircuit"
+  },
+  "mqt_graphstate_64": {
+   "qubits": 64,
+   "kind": "Ising, W and graph states, others",
+   "family": "mqt_graphstate"
+  },
+  "qasmbench_qugan_39": {
+   "qubits": 39,
+   "kind": "Variational and learning",
+   "family": "qasmbench_qugan"
+  },
+  "qasmbench_ghz_state_23": {
+   "qubits": 23,
+   "kind": "GHZ and cat states",
+   "family": "qasmbench_ghz_state"
+  },
+  "qasmbench_cat_state_22": {
+   "qubits": 22,
+   "kind": "GHZ and cat states",
+   "family": "qasmbench_cat_state"
+  },
+  "mqt_bv_16": {
+   "qubits": 16,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "mqt_bv"
+  },
+  "mqt_dj_8": {
+   "qubits": 8,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "mqt_dj"
+  },
+  "qasmbench_dnn_16": {
+   "qubits": 16,
+   "kind": "Variational and learning",
+   "family": "qasmbench_dnn"
+  },
+  "mqt_qnn_32": {
+   "qubits": 32,
+   "kind": "Variational and learning",
+   "family": "mqt_qnn"
+  },
+  "qasmbench_cat_35": {
+   "qubits": 35,
+   "kind": "GHZ and cat states",
+   "family": "qasmbench_cat"
+  },
+  "mqt_qnn_128": {
+   "qubits": 128,
+   "kind": "Variational and learning",
+   "family": "mqt_qnn"
+  },
+  "mqt_draper_qft_adder_32": {
+   "qubits": 32,
+   "kind": "Modular and Draper adders",
+   "family": "mqt_draper_qft_adder"
+  },
+  "mqt_qnn_64": {
+   "qubits": 64,
+   "kind": "Variational and learning",
+   "family": "mqt_qnn"
+  },
+  "qasmbench_bv_14": {
+   "qubits": 14,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "qasmbench_bv"
+  },
+  "mqt_ghz_32": {
+   "qubits": 32,
+   "kind": "GHZ and cat states",
+   "family": "mqt_ghz"
+  },
+  "qasmbench_ghz_40": {
+   "qubits": 40,
+   "kind": "GHZ and cat states",
+   "family": "qasmbench_ghz"
+  },
+  "qasmbench_qugan_71": {
+   "qubits": 71,
+   "kind": "Variational and learning",
+   "family": "qasmbench_qugan"
+  },
+  "mqt_ghz_64": {
+   "qubits": 64,
+   "kind": "GHZ and cat states",
+   "family": "mqt_ghz"
+  },
+  "qasmbench_ghz_78": {
+   "qubits": 78,
+   "kind": "GHZ and cat states",
+   "family": "qasmbench_ghz"
+  },
+  "qasmbench_ghz_127": {
+   "qubits": 127,
+   "kind": "GHZ and cat states",
+   "family": "qasmbench_ghz"
+  },
+  "qasmbench_cat_65": {
+   "qubits": 65,
+   "kind": "GHZ and cat states",
+   "family": "qasmbench_cat"
+  },
+  "qasmbench_qft_29": {
+   "qubits": 29,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "qasmbench_qft"
+  },
+  "mqt_dj_16": {
+   "qubits": 16,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "mqt_dj"
+  },
+  "mqt_qftentangled_32": {
+   "qubits": 32,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "mqt_qftentangled"
+  },
+  "qasmbench_dnn_51": {
+   "qubits": 51,
+   "kind": "Variational and learning",
+   "family": "qasmbench_dnn"
+  },
+  "mqt_qft_32": {
+   "qubits": 32,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "mqt_qft"
+  },
+  "qasmbench_bv_19": {
+   "qubits": 19,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "qasmbench_bv"
+  },
+  "qasmbench_knn_25": {
+   "qubits": 25,
+   "kind": "SWAP test and kNN",
+   "family": "qasmbench_knn"
+  },
+  "qasmbench_swap_test_25": {
+   "qubits": 25,
+   "kind": "SWAP test and kNN",
+   "family": "qasmbench_swap_test"
+  },
+  "mqt_modular_adder_32": {
+   "qubits": 32,
+   "kind": "Modular and Draper adders",
+   "family": "mqt_modular_adder"
+  },
+  "qasmbench_knn_31": {
+   "qubits": 31,
+   "kind": "SWAP test and kNN",
+   "family": "qasmbench_knn"
+  },
+  "mqt_qpeinexact_32": {
+   "qubits": 32,
+   "kind": "QFT, phase and amplitude estimation",
+   "family": "mqt_qpeinexact"
+  },
+  "mqt_bv_64": {
+   "qubits": 64,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "mqt_bv"
+  },
+  "qasmbench_bv_70": {
+   "qubits": 70,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "qasmbench_bv"
+  },
+  "mqt_modular_adder_128": {
+   "qubits": 128,
+   "kind": "Modular and Draper adders",
+   "family": "mqt_modular_adder"
+  },
+  "qasmbench_swap_test_115": {
+   "qubits": 115,
+   "kind": "SWAP test and kNN",
+   "family": "qasmbench_swap_test"
+  },
+  "qasmbench_knn_129": {
+   "qubits": 129,
+   "kind": "SWAP test and kNN",
+   "family": "qasmbench_knn"
+  },
+  "mqt_qaoa_32": {
+   "qubits": 32,
+   "kind": "Variational and learning",
+   "family": "mqt_qaoa"
+  },
+  "mqt_dj_64": {
+   "qubits": 64,
+   "kind": "Bernstein-Vazirani, Deutsch-Jozsa",
+   "family": "mqt_dj"
+  },
+  "mqt_vqe_two_local_32": {
+   "qubits": 32,
+   "kind": "Variational and learning",
+   "family": "mqt_vqe_two_local"
+  },
+  "blind_revlib_miller_11": {
+   "qubits": 16,
+   "qubits_used": 3,
+   "kind": "RevLib",
+   "family": "blind_revlib_miller_11"
+  },
+  "blind_revlib_sf_274": {
+   "qubits": 16,
+   "qubits_used": 6,
+   "kind": "RevLib",
+   "family": "blind_revlib_sf_274"
+  },
+  "blind_revlib_mod8_10_177": {
+   "qubits": 16,
+   "qubits_used": 6,
+   "kind": "RevLib",
+   "family": "blind_revlib_mod8_10_177"
+  },
+  "blind_revlib_4gt12_v0_86": {
+   "qubits": 16,
+   "qubits_used": 6,
+   "kind": "RevLib",
+   "family": "blind_revlib_4gt12_v0_86"
+  },
+  "blind_revlib_ex3_229": {
+   "qubits": 16,
+   "qubits_used": 6,
+   "kind": "RevLib",
+   "family": "blind_revlib_ex3_229"
+  },
+  "blind_revlib_hwb4_49": {
+   "qubits": 16,
+   "qubits_used": 5,
+   "kind": "RevLib",
+   "family": "blind_revlib_hwb4_49"
+  },
+  "blind_revlib_3_17_13": {
+   "qubits": 16,
+   "qubits_used": 3,
+   "kind": "RevLib",
+   "family": "blind_revlib_3_17_13"
+  },
+  "blind_revlib_sym6_316": {
+   "qubits": 16,
+   "qubits_used": 14,
+   "kind": "RevLib",
+   "family": "blind_revlib_sym6_316"
+  },
+  "blind_revlib_4gt11_82": {
+   "qubits": 16,
+   "qubits_used": 5,
+   "kind": "RevLib",
+   "family": "blind_revlib_4gt11_82"
+  },
+  "blind_veriq_QCNN_qcnn_16": {
+   "qubits": 16,
+   "qubits_used": 16,
+   "kind": "Variational and learning",
+   "family": "blind_veriq_QCNN_qcnn"
+  },
+  "blind_revlib_4gt4_v0_72": {
+   "qubits": 16,
+   "qubits_used": 6,
+   "kind": "RevLib",
+   "family": "blind_revlib_4gt4_v0_72"
+  },
+  "blind_revlib_alu_v4_36": {
+   "qubits": 16,
+   "qubits_used": 5,
+   "kind": "RevLib",
+   "family": "blind_revlib_alu_v4_36"
+  },
+  "blind_veriq_QCNN_qcnn_4": {
+   "qubits": 4,
+   "qubits_used": 4,
+   "kind": "Variational and learning",
+   "family": "blind_veriq_QCNN_qcnn"
+  },
+  "blind_feynman_mod5_4": {
+   "qubits": 5,
+   "qubits_used": 5,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_mod5"
+  },
+  "blind_revlib_rd53_311": {
+   "qubits": 16,
+   "qubits_used": 13,
+   "kind": "RevLib",
+   "family": "blind_revlib_rd53_311"
+  },
+  "blind_revlib_decod24_v2_43": {
+   "qubits": 16,
+   "qubits_used": 4,
+   "kind": "RevLib",
+   "family": "blind_revlib_decod24_v2_43"
+  },
+  "blind_revlib_cnt3_5_180": {
+   "qubits": 16,
+   "qubits_used": 16,
+   "kind": "RevLib",
+   "family": "blind_revlib_cnt3_5_180"
+  },
+  "blind_revlib_dc1_220": {
+   "qubits": 16,
+   "qubits_used": 11,
+   "kind": "RevLib",
+   "family": "blind_revlib_dc1_220"
+  },
+  "blind_revlib_4_49_16": {
+   "qubits": 16,
+   "qubits_used": 5,
+   "kind": "RevLib",
+   "family": "blind_revlib_4_49_16"
+  },
+  "blind_feynman_barenco_tof_10": {
+   "qubits": 19,
+   "qubits_used": 19,
+   "kind": "Toffoli chains",
+   "family": "blind_feynman_barenco_tof"
+  },
+  "blind_revlib_pm1_249": {
+   "qubits": 16,
+   "qubits_used": 14,
+   "kind": "RevLib",
+   "family": "blind_revlib_pm1_249"
+  },
+  "blind_revlib_cm152a_212": {
+   "qubits": 16,
+   "qubits_used": 12,
+   "kind": "RevLib",
+   "family": "blind_revlib_cm152a_212"
+  },
+  "blind_revlib_con1_216": {
+   "qubits": 16,
+   "qubits_used": 9,
+   "kind": "RevLib",
+   "family": "blind_revlib_con1_216"
+  },
+  "blind_revlib_mini_alu_305": {
+   "qubits": 16,
+   "qubits_used": 10,
+   "kind": "RevLib",
+   "family": "blind_revlib_mini_alu_305"
+  },
+  "blind_feynman_ham15_med": {
+   "qubits": 17,
+   "qubits_used": 17,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_ham15_med"
+  },
+  "blind_revlib_majority_239": {
+   "qubits": 16,
+   "qubits_used": 7,
+   "kind": "RevLib",
+   "family": "blind_revlib_majority_239"
+  },
+  "blind_veriq_HFVQE_hf_12_1_3": {
+   "qubits": 12,
+   "qubits_used": 12,
+   "kind": "Variational and learning",
+   "family": "blind_veriq_HFVQE_hf"
+  },
+  "blind_veriq_HFVQE_hf_10_1_3": {
+   "qubits": 10,
+   "qubits_used": 10,
+   "kind": "Variational and learning",
+   "family": "blind_veriq_HFVQE_hf"
+  },
+  "blind_veriq_qubit_mapping_Tokyo_20QBT_16CYC_32GN_1_0P2_0": {
+   "qubits": 20,
+   "qubits_used": 17,
+   "kind": "Ising, W and graph states, others",
+   "family": "blind_veriq_qubit_mapping_TokyoQBTCYCGNP2"
+  },
+  "blind_veriq_HFVQE_hf_8_1_3": {
+   "qubits": 8,
+   "qubits_used": 8,
+   "kind": "Variational and learning",
+   "family": "blind_veriq_HFVQE_hf"
+  },
+  "blind_revlib_z4_268": {
+   "qubits": 16,
+   "qubits_used": 11,
+   "kind": "RevLib",
+   "family": "blind_revlib_z4_268"
+  },
+  "blind_veriq_HFVQE_hf_10_2_5": {
+   "qubits": 10,
+   "qubits_used": 10,
+   "kind": "Variational and learning",
+   "family": "blind_veriq_HFVQE_hf"
+  },
+  "blind_feynman_hwb6": {
+   "qubits": 7,
+   "qubits_used": 7,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_hwb6"
+  },
+  "blind_revlib_4mod5_v1_22": {
+   "qubits": 16,
+   "qubits_used": 5,
+   "kind": "RevLib",
+   "family": "blind_revlib_4mod5_v1_22"
+  },
+  "blind_feynman_barenco_tof_5": {
+   "qubits": 9,
+   "qubits_used": 9,
+   "kind": "Toffoli chains",
+   "family": "blind_feynman_barenco_tof"
+  },
+  "blind_feynman_barenco_tof_4": {
+   "qubits": 7,
+   "qubits_used": 7,
+   "kind": "Toffoli chains",
+   "family": "blind_feynman_barenco_tof"
+  },
+  "blind_revlib_ham3_102": {
+   "qubits": 16,
+   "qubits_used": 3,
+   "kind": "RevLib",
+   "family": "blind_revlib_ham3_102"
+  },
+  "blind_feynman_qcla_com_7": {
+   "qubits": 24,
+   "qubits_used": 24,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_qcla_com"
+  },
+  "blind_feynman_tof_5": {
+   "qubits": 9,
+   "qubits_used": 9,
+   "kind": "Toffoli chains",
+   "family": "blind_feynman_tof"
+  },
+  "blind_revlib_one_two_three_v2_100": {
+   "qubits": 16,
+   "qubits_used": 5,
+   "kind": "RevLib",
+   "family": "blind_revlib_one_two_three_v2_100"
+  },
+  "blind_feynman_mod_mult_55": {
+   "qubits": 9,
+   "qubits_used": 9,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_mod_mult"
+  },
+  "blind_veriq_QCNN_qcnn_8": {
+   "qubits": 8,
+   "qubits_used": 8,
+   "kind": "Variational and learning",
+   "family": "blind_veriq_QCNN_qcnn"
+  },
+  "blind_feynman_barenco_tof_3": {
+   "qubits": 5,
+   "qubits_used": 5,
+   "kind": "Toffoli chains",
+   "family": "blind_feynman_barenco_tof"
+  },
+  "blind_feynman_tof_4": {
+   "qubits": 7,
+   "qubits_used": 7,
+   "kind": "Toffoli chains",
+   "family": "blind_feynman_tof"
+  },
+  "blind_veriq_qubit_mapping_Rochester_53QBT_8CYC_16GN_1_0P2_0": {
+   "qubits": 53,
+   "qubits_used": 13,
+   "kind": "Ising, W and graph states, others",
+   "family": "blind_veriq_qubit_mapping_RochesterQBTCYCGNP2"
+  },
+  "blind_feynman_tof_3": {
+   "qubits": 5,
+   "qubits_used": 5,
+   "kind": "Toffoli chains",
+   "family": "blind_feynman_tof"
+  },
+  "blind_feynman_qcla_mod_7": {
+   "qubits": 26,
+   "qubits_used": 26,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_qcla_mod"
+  },
+  "blind_feynman_tof_10": {
+   "qubits": 19,
+   "qubits_used": 19,
+   "kind": "Toffoli chains",
+   "family": "blind_feynman_tof"
+  },
+  "blind_veriq_qv_quantum_volume_n5_d3_i0": {
+   "qubits": 5,
+   "qubits_used": 5,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_qv_quantum_volume"
+  },
+  "blind_veriq_rand_cliff_rand_cliff_3_GD": {
+   "qubits": 3,
+   "qubits_used": 3,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_rand_cliff_rand_cliff_GD"
+  },
+  "blind_veriq_qubit_mapping_Ourense_5QBT_16CYC_16GN_1_0P2_0": {
+   "qubits": 5,
+   "qubits_used": 3,
+   "kind": "Ising, W and graph states, others",
+   "family": "blind_veriq_qubit_mapping_OurenseQBTCYCGNP2"
+  },
+  "blind_veriq_qubit_mapping_Ourense_5QBT_4CYC_4GN_1_0P2_0": {
+   "qubits": 5,
+   "qubits_used": 3,
+   "kind": "Ising, W and graph states, others",
+   "family": "blind_veriq_qubit_mapping_OurenseQBTCYCGNP2"
+  },
+  "blind_feynman_mod_red_21": {
+   "qubits": 11,
+   "qubits_used": 11,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_mod_red"
+  },
+  "blind_feynman_csum_mux_9": {
+   "qubits": 30,
+   "qubits_used": 30,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_csum_mux"
+  },
+  "blind_veriq_rand_cliff_rand_cliff_10_AG": {
+   "qubits": 10,
+   "qubits_used": 10,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_rand_cliff_rand_cliff_AG"
+  },
+  "blind_feynman_csla_mux_3": {
+   "qubits": 15,
+   "qubits_used": 15,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_csla_mux"
+  },
+  "blind_veriq_rand_cliff_rand_cliff_9_GD": {
+   "qubits": 9,
+   "qubits_used": 9,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_rand_cliff_rand_cliff_GD"
+  },
+  "blind_veriq_qv_quantum_volume_n7_d5_i0": {
+   "qubits": 7,
+   "qubits_used": 7,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_qv_quantum_volume"
+  },
+  "blind_feynman_qcla_adder_10": {
+   "qubits": 36,
+   "qubits_used": 36,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_qcla_adder"
+  },
+  "blind_veriq_qv_quantum_volume_n13_d5_i0": {
+   "qubits": 13,
+   "qubits_used": 13,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_qv_quantum_volume"
+  },
+  "blind_veriq_rand_cliff_rand_cliff_13_GD": {
+   "qubits": 13,
+   "qubits_used": 13,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_rand_cliff_rand_cliff_GD"
+  },
+  "blind_feynman_ham15_low": {
+   "qubits": 17,
+   "qubits_used": 17,
+   "kind": "Other Feynman arithmetic",
+   "family": "blind_feynman_ham15_low"
+  },
+  "blind_feynman_gf2_10_mult": {
+   "qubits": 30,
+   "qubits_used": 30,
+   "kind": "GF(2^n) multipliers",
+   "family": "blind_feynman_gf2_mult"
+  },
+  "blind_feynman_gf2_9_mult": {
+   "qubits": 27,
+   "qubits_used": 27,
+   "kind": "GF(2^n) multipliers",
+   "family": "blind_feynman_gf2_mult"
+  },
+  "blind_feynman_gf2_6_mult": {
+   "qubits": 18,
+   "qubits_used": 18,
+   "kind": "GF(2^n) multipliers",
+   "family": "blind_feynman_gf2_mult"
+  },
+  "blind_feynman_gf2_7_mult": {
+   "qubits": 21,
+   "qubits_used": 21,
+   "kind": "GF(2^n) multipliers",
+   "family": "blind_feynman_gf2_mult"
+  },
+  "blind_feynman_gf2_8_mult": {
+   "qubits": 24,
+   "qubits_used": 24,
+   "kind": "GF(2^n) multipliers",
+   "family": "blind_feynman_gf2_mult"
+  },
+  "blind_veriq_supre_circuit_inst_12x12_10_0": {
+   "qubits": 144,
+   "qubits_used": 144,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_supre_circuit_inst_"
+  },
+  "blind_veriq_supre_circuit_inst_10x10_10_0": {
+   "qubits": 100,
+   "qubits_used": 100,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_supre_circuit_inst_"
+  },
+  "blind_veriq_supre_circuit_inst_7x7_10_0": {
+   "qubits": 49,
+   "qubits_used": 49,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_supre_circuit_inst_"
+  },
+  "blind_feynman_gf2_5_mult": {
+   "qubits": 15,
+   "qubits_used": 15,
+   "kind": "GF(2^n) multipliers",
+   "family": "blind_feynman_gf2_mult"
+  },
+  "blind_veriq_qv_quantum_volume_n10_d15_i0": {
+   "qubits": 10,
+   "qubits_used": 10,
+   "kind": "Random, supremacy, quantum volume",
+   "family": "blind_veriq_qv_quantum_volume"
+  }
+ }
+}

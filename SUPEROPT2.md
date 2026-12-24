@@ -24,7 +24,7 @@ produced it.
 * **Matcher.** The dependency-graph matcher roughly doubles what the rules gain on the
   100 benchmarks: −18.6% modeled duration against −9.0% for the published window
   matcher (ECC-K table), and −42.6% against −38.9% when followed by the whole-program
-  methods.
+  methods, an optional extra that is not part of the main results.
 * **T.** With the complete Clifford+T fault-tolerant table and the graph matcher, the
   logical T-count of the 100 benchmarks drops from 41 to 18, at an 18.3% shorter
   modeled duration.
@@ -184,7 +184,7 @@ produced it.
 * **A blind test on 97 circuits never used before (Kingston time only).** The same version, unchanged, 10 seeds: 27.7% shorter than O3.
   quspect is slightly ahead on the 72 ordinary circuits (32.8% against our 30.1%; we win 20, tie 4, lose 48), because of RevLib's small reversible
   circuits, where it wins all 25; on the other 47 the two are close. qlin 10.8% against our 20.8% on its 25 dynamic circuits. So being ahead of
-  quspect depends on the circuits. Section 16.7 of the experiments README.
+  quspect depends on the circuits. Section 16.7 of the experiments README; Section 16.8 says on which ones.
 * **Dynamic against normal versions (Kingston time only).** Seven known tasks (GHZ, QFT, phase
   estimation, Bernstein-Vazirani, fan-out, parity rotation, n-controlled X) in several normal and
   dynamic constructions. The best normal version is faster in all 28 cases, with O3, with O3 at equal
@@ -206,7 +206,7 @@ produced it.
    `rules.py`, `ecc_dual.py`, `qiskit_io.py`, `rewrite_pass.py`, `reverify.py`. With
    the default arguments they behave as before (same 38-op alphabet in the same order,
    same rules, same window matcher).
-4. Tests: `python -m pytest -q` runs 872 tests (270 existing, 602 new); about 6 minutes
+4. Tests: `python -m pytest -q` runs 1,052 tests (270 existing, 782 new); about 6 minutes
    with `-n 4` (pytest-xdist) on a 4-core machine.
    **One existing assertion changed**, in `tests/test_circuit.py`:
    `assert not is_valid_op(("t", 0))` became `assert not is_valid_op(("rz", 0))`,
