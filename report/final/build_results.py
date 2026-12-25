@@ -217,7 +217,7 @@ RESULTS = ("mapping_search", "final_compare", "final_compare_rows", "blind_test"
            "standard_suites", "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford_t", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "matcher_reach", "rule_length",
            "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives", "follow_up", "wide_test",
            "wide_test_circuits", "wide_test_verify", "dynamic_test", "blind_test_rows", "rules_test", "conditionals_test", "parity_test", "parity_test_both",
-           "parity_test_circuits", "parity_test_verify", "quspect_steps", "merged_test", "merged_test_verify",
+           "parity_test_circuits", "parity_test_verify", "quspect_steps",
            "kingston_run_results")
 
 
@@ -322,7 +322,7 @@ def claims(R):
                f"{less(a['ci95'][1])} to {less(a['ci95'][0])})")
         yield (f"our circuits take {less(a['ratio'])} less time on {a['circuits']} new circuits of 17 or more qubits, a claim fixed before the run, "
                f"but {slower:.1f}\\% more in the blind test")
-        yield f"is ahead on wide circuits, by {less(a['ratio'])} in a test planned"
+        yield f"ours is ahead on wide circuits, by {less(a['ratio'])} over quspect in a test planned"
     yield f"the {ot['circuits']} circuits that are not reversible logic, where ours takes {less(ot['ratio'])} less time and is shorter on {ot['win']}"
     if lo["ci95"][0] < 1 < lo["ci95"][1]:
         yield f"level, with a ratio of {lo['ratio']:.2f} ({lo['ci95'][0]:.2f} to {lo['ci95'][1]:.2f})"
@@ -340,25 +340,19 @@ def claims(R):
         yield f"is shorter than qlin on all 27 and takes {less(y['ratio'])} less time ({less(y['ci95'][1])} to {less(y['ci95'][0])}). Since we wrote {n1['textbook']['circuits']} of these"
     t, two, w1 = R["parity_test"], R["parity_test_both"], R["quspect_steps"]
     old, more, tool = (t[f"new / {x}"]["all"] for x in ("old", "more", "quspect"))
-    mix, sec, c3 = two["all"]["new / both"], two["processor_seconds"], two["all"]["cut_against_o3"]
+    mix = two["all"]["new / both"]
     if all(t["verdict"].values()):
-        yield f"the merged compiler takes {less(tool['ratio'])} less time than quspect and {less(old['ratio'])} less than ours before the merge, and {less(mix['ratio'])} less than the shorter of their two circuits"
-        yield f"the merged compiler takes {less(tool['ratio'])} less time than quspect and {less(old['ratio'])} less than ours before the merge on {tool['circuits']} new circuits, and beats even"
         yield f"The merged compiler takes {less(tool['ratio'])} less time than quspect and is shorter on {tool['win']} of {tool['circuits']} circuits. It takes {less(old['ratio'])} less than ours before the merge, and {less(more['ratio'])} less if"
-    before, after = t["old / quspect"], t["new / quspect"]
-    yield f"On RevLib quspect was shorter than ours on {before['revlib']['loss']} of {before['revlib']['circuits']} circuits before the merge, and the merged compiler is shorter than quspect on {after['revlib']['win']}"
-    yield f"that cuts {c3['both']:.1f}\\% against O3, more than quspect alone ({c3['quspect']:.1f}\\%) or ours alone ({c3['old']:.1f}\\%). The merged compiler cuts {c3['new']:.1f}\\%"
-    yield (f"take {less(mix['ratio'])} less time than the shorter of the two (95\\% interval {less(mix['ci95'][1])} to {less(mix['ci95'][0])}), and it needs {sec['new']:.1f}~s of processor time "
-           f"per circuit and not the {sec['both']:.1f}~s of both")
+    yield f"It also takes {less(mix['ratio'])} less time than the shorter of the two compilers' circuits (95\\% interval {less(mix['ci95'][1])} to {less(mix['ci95'][0])})"
     others = [v for g in ("library", "new") for v in t["new / old"][g]["per_circuit"].values()]
-    yield f"Outside RevLib its gain over that version is {less(math.exp(st.mean(map(math.log, others))))}"
+    yield f"Outside RevLib the gain over our compiler is {less(math.exp(st.mean(map(math.log, others))))}"
     if round(t["new / old"]["dynamic"]["ratio"], 2) == 1 and t["new / old"]["dynamic"]["circuits"] == 10:
         yield "Ten further dynamic circuits gain nothing (ratio 1.00)"
     worst = max(tool["per_circuit"].items(), key=lambda kv: kv[1])
     yield f"ahead on {tool['loss']} of the {tool['circuits']}, by up to {100 * worst[1] - 100 - 1e-9:.1f}\\% on \\texttt{{{worst[0].replace('parity_', '').replace('_', chr(92) + '_')}}}"
-    yield f"its circuits are {100 * w1['ratio_to_ours']['quspect_without_the_steps'] - 100:.1f}\\% longer than ours on the same {w1['circuits']}"
+    yield f"disabled quspect's steps one at a time on {w1['circuits']} circuits"
     listed = [x for x in R["parity_test_circuits"]["circuits"] if x["half"] != "dynamic"]
-    yield f"{len(listed)} circuits of {min(x['qubits'] for x in listed)} to {max(x['qubits'] for x in listed)} qubits: {sum(x['half'] == 'revlib' for x in listed)} from RevLib"
+    yield f"{len(listed)} new circuits of {min(x['qubits'] for x in listed)} to {max(x['qubits'] for x in listed)} qubits, {sum(x['half'] == 'revlib' for x in listed)} from RevLib"
     v = R["parity_test_verify"]
     if v["largest"] < 1e-13 and not t["not_legal"]:
         yield f"Of the {v['outputs']} circuits with at most 22 qubits in the test of Section~\\ref{{sec:merged}}, the ten dynamic ones included, we could simulate the first-seed outputs of {v['simulated']}"
@@ -376,8 +370,6 @@ def claims(R):
     count = lambda rows, x: sum(v["result"] == x for v in rows)
     yield (f"reversible logic (ratio {ratio_of(part['logic']):.2f}, {count(part['logic'], 'win')} circuits shorter and {count(part['logic'], 'loss')} longer), where more routings "
            f"are the better use of the time, and gain on teleportation and long-range gates ({ratio_of(part['gates']):.2f}) and on measurement patterns ({ratio_of(part['patterns']):.2f})")
-    z = T["quspect"]["on_against_start"]
-    yield f"longer on {z['loss']} of {z['circuits']} and shorter on {z['win']} (mean ratio {z['ratio']:.2f})"
     first = {}
     for r in R["blind_test_rows"]:
         if r.get("tool_name") == "quspect" and "error" not in r:
@@ -393,7 +385,10 @@ def claims(R):
     kinds = w["kinds"]
     k5 = [kinds[k] for k in ("SWAP test and kNN", "Bernstein-Vazirani, Deutsch-Jozsa", "Modular and Draper adders", "GF(2^n) multipliers", "GHZ and cat states")]
     if not any(k["win_tie_loss"][2] for k in k5):
-        yield f"ours is never longer on the {sum(k['circuits'] for k in k5)} circuits for the SWAP test"
+        yield f"ours is never longer than quspect on the {sum(k['circuits'] for k in k5)} circuits for the SWAP test"
+    yield f"SWAP test and kNN ({k5[0]['ours_cut']:.1f}\\% against {k5[0]['quspect_cut']:.1f}\\%)"
+    x = kinds["Random, supremacy, quantum volume"]
+    yield f"Ours is also shorter on {x['win_tie_loss'][0]} of the {x['circuits']} random"
     rv, tof, add, mul = (kinds[k] for k in ("RevLib", "Toffoli chains", "Ripple-carry adders", "Integer multipliers"))
     if rv["win_tie_loss"] == [0, 0, 25] and tof["win_tie_loss"] == [0, 0, 8]:
         yield f"on all 25 RevLib circuits, where it cuts {rv['quspect_cut']:.1f}\\% and we cut {rv['ours_cut']:.1f}\\%, on all eight Toffoli chains"
@@ -458,17 +453,6 @@ def claims_width(R):
     yield f"Up to 16 qubits quspect is shorter on {low[2]} of {sum(low)} circuits and ours on {low[0]}. From 17 qubits on ours is shorter on {high[0]} of {sum(high)} and quspect on {high[2]}"
 
 
-def claims_again(R):
-    """The merged compiler on the circuits of the main tests."""
-    t, v = R["merged_test"], R["merged_test_verify"]
-    c, b = t["suite"]["cut_against_o3"], t["blind"]["cut_against_o3"]
-    yield f"the cut rises from {c['before']:.1f}\\% to {c['merged']:.1f}\\%, and in the blind test from {b['before']:.1f}\\% to {b['merged']:.1f}\\%"
-    q = [t[f"{n} against quspect"]["merged"] for n in ("suite", "blind")]
-    yield (f"the merged compiler is shorter on {q[0]['win']} of {q[0]['circuits']} suite circuits and longer on {q[0]['loss']}, and shorter on {q[1]['win']} of {q[1]['circuits']} "
-           f"and longer on {q[1]['loss']} in the blind test")
-    yield f"we could simulate {v['simulated']} of the {v['outputs']} first-seed outputs with at most 22 qubits"
-
-
 def claims_schedule(R):
     """The model's times against IBM's own schedules for the same compiled circuits."""
     runs = {(r["key"], r["arm"], r["seed"]): r for r in R["kingston_run_results"]["rows"]}
@@ -485,7 +469,7 @@ def check(R):
     tex = (HERE / "report.tex").read_text(encoding="utf-8")
     flat = " ".join(tex.split())
     found, missing = 0, []
-    for claim in (*claims(R), *claims_width(R), *claims_again(R), *claims_schedule(R)):
+    for claim in (*claims(R), *claims_width(R), *claims_schedule(R)):
         if claim in flat:
             found += 1
         else:
