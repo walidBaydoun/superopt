@@ -7,7 +7,7 @@ from qiskit.circuit.classical import expr
 from qiskit.converters import circuit_to_dag
 from qiskit.quantum_info import DensityMatrix, partial_trace, random_statevector
 
-from superopt.feedforward import gate_versions, parity, replace_feedforward
+from superopt.feedforward import gate_versions, one_qubit_conditionals, parity, replace_feedforward
 from superopt.mapping_search import RankMappings, _up_to_layout, routed_time, search_mappings
 from superopt.physical_search import kingston_couplings
 from test_deferred import channel, random_circuit
@@ -83,7 +83,75 @@ def test_same_channel(seed):
                 assert_same_channel(qc, new, where, rng)
 
 
+def several(rng, n=3, m=3, depth=12):
+    """A random dynamic circuit whose conditionals act on one to n qubits, some with an else part or a CX inside."""
+    qc = QuantumCircuit(n, m)
+    c, last = qc.clbits, {}
+    for _ in range(depth):
+        k, q, b = rng.random(), int(rng.integers(n)), int(rng.integers(m))
+        if k < 0.25:
+            qc.u(*rng.uniform(0, 3, 3), q)
+        elif k < 0.4:
+            qc.cx(q, (q + 1) % n)
+        elif k < 0.65 or not last:
+            qc.measure(q, b)
+            last[b] = q
+        else:
+            b = int(rng.choice(list(last)))
+            cond = [(c[b], 1), (c[b], 0), expr.bit_xor(c[b], c[(b + 1) % m])][int(rng.integers(3))]
+            body = QuantumCircuit(n)
+            for t in rng.permutation(n)[:int(rng.integers(1, n + 1))]:
+                for g in rng.choice(["x", "y", "z", "s", "h"], size=int(rng.integers(1, 3)), p=[.3, .2, .3, .15, .05]):
+                    getattr(body, str(g))(int(t))
+            other = None
+            if rng.random() < 0.1:
+                body.cx(0, 1)
+            elif rng.random() < 0.1:
+                other = True
+            with qc.if_test(cond) as otherwise:
+                for inst in body.data:
+                    qc.append(inst.operation, [body.find_bit(x).index for x in inst.qubits])
+            if other is not None:
+                with otherwise:
+                    qc.x(0)
+    return qc
+
+
+@pytest.mark.parametrize("seed", range(80))
+def test_conditionals_on_several_qubits(seed):
+    rng = np.random.default_rng(seed)
+    qc = several(rng)
+    assert_same_channel(qc, one_qubit_conditionals(qc), [0, 1, 2], rng)
+    for window, reuse in ((None, False), (None, True), (2, False)):
+        new, where, _ = replace_feedforward(qc, window, reuse)
+        if new.num_qubits <= 6:
+            assert_same_channel(qc, new, where, rng)
+
+
+def test_a_conditional_on_two_qubits_becomes_gates():
+    qc = QuantumCircuit(3, 1)
+    qc.h(0)
+    qc.measure(0, 0)
+    with qc.if_test((qc.clbits[0], 1)):
+        qc.z(1)
+        qc.x(2)
+    new, where, replaced = replace_feedforward(qc)
+    assert replaced == 2 and where == [0, 1, 2] and "if_else" not in new.count_ops()
+    for inst in one_qubit_conditionals(qc).data[-2:]:                 # each still spans the bit it reads
+        assert list(inst.clbits) == [qc.clbits[0]] and len(inst.qubits) == 1
+    other = QuantumCircuit(3, 1)                                      # a CX inside, or an else part: left alone
+    other.measure(0, 0)
+    with other.if_test((other.clbits[0], 1)):
+        other.cx(1, 2)
+    with other.if_test((other.clbits[0], 1)) as otherwise:
+        other.x([1, 2])
+    with otherwise:
+        other.z(1)
+    assert one_qubit_conditionals(other) == other and replace_feedforward(other)[2] == 0
+
+
 def test_the_random_programs_exercise_the_replacement():
+    assert sum(replace_feedforward(several(np.random.default_rng(s)))[2] > 0 for s in range(80)) > 30
     counts = [replace_feedforward(program(np.random.default_rng(s)))[2] for s in range(150) if s % 3]
     assert sum(c > 0 for c in counts) > 50
 

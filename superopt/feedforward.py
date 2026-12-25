@@ -19,7 +19,8 @@ all conditionals replaced to a few, and the search keeps one only when its resul
   wire. With `reuse`, that is the wire of an earlier group, reset with its own measured bit.
 
 Only conditionals on one bit, or X, Y, Z on the parity of several, with a body of X, Y, Z and Z
-rotations, are replaced. Everything else keeps its feed-forward.
+rotations, are replaced. Everything else keeps its feed-forward. A conditional that acts on several
+qubits with one-qubit gates only is first written as one conditional per qubit (`one_qubit_conditionals`).
 
 Why it is exact
 ---------------
@@ -35,7 +36,7 @@ compares the two channels on random dynamic circuits.
 import math
 
 from qiskit import QuantumCircuit
-from qiskit.circuit import Clbit, IfElseOp, Qubit
+from qiskit.circuit import Clbit, ControlFlowOp, IfElseOp, Qubit
 from qiskit.circuit.classical import expr, types
 
 from .deferred import _bits_of
@@ -72,6 +73,30 @@ def parity(circuit, cond):
                 # "XOR of the bits is v" is the Boolean (XOR ^ v ^ 1); equality is XOR, negated
                 return a[0] ^ b[0], a[1] ^ b[1] ^ 1 ^ (cond.op is op.EQUAL)
     return None
+
+
+def one_qubit_conditionals(circuit):
+    """The circuit with every conditional block of one-qubit gates on several qubits as one conditional per qubit.
+    It is the same program: gates on different qubits commute, and such a block changes no bit, so every new
+    conditional reads what the old one read. Blocks with other operations or an else part stay as they are."""
+    out = circuit.copy_empty_like()
+    for inst in circuit.data:
+        op = inst.operation
+        blocks = [b for b in op.blocks if b is not None] if isinstance(op, IfElseOp) else []
+        inside = [i for b in blocks for i in b.data if i.operation.name != "barrier"]
+        if len(inst.qubits) < 2 or len(blocks) != 1 or op.blocks[0] is None or any(
+                len(i.qubits) != 1 or i.clbits or i.operation.name in ("reset", "delay") or isinstance(i.operation, ControlFlowOp) for i in inside):
+            out.append(op, inst.qubits, inst.clbits)
+            continue
+        gates = {}
+        for i in inside:
+            gates.setdefault(blocks[0].find_bit(i.qubits[0]).index, []).append(i.operation)
+        for k in sorted(gates):
+            body = QuantumCircuit([Qubit()], blocks[0].clbits)             # with the bits of the condition, as Qiskit does
+            for g in gates[k]:
+                body.append(g, [0])
+            out.append(IfElseOp(op.condition, body), [inst.qubits[k]], inst.clbits)
+    return out
 
 
 def _body(op):
@@ -257,6 +282,7 @@ class _Writer:
 def replace_feedforward(circuit, window=None, reuse=False):
     """(circuit with gates in place of feed-forward, where, number of replacements); where[q] is the
     qubit of the new circuit that program qubit q ends on. See the module docstring."""
+    circuit = one_qubit_conditionals(circuit)
     w = _Writer(circuit, window, reuse)
     w.run()
     out = QuantumCircuit(w.n, global_phase=circuit.global_phase)
