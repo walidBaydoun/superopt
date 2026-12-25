@@ -2396,60 +2396,6 @@ an `if` on one qubit, apply to them now too, which is why the normal version gai
   blocks occur. There are 7 families, so the intervals are rough. The time model lets conditionals on different qubits run at the same time. If a control system
   runs them one after the other, splitting a block costs time where the conditionals stay. In 194 of the 270 outputs with the gates option none is left.
 
-### 16.14 A search that divides its own compile time (`smart_test.py`)
-
-**None of the three claims holds. On 96 new circuits the fast setting needs 4.4 times less waiting time than the version before it on 4 cores (2.9 times less processor time), but its
-circuits are 1.6% longer (R = 1.016, 1.009 to 1.024). The thorough setting needs 2.9 times less waiting time (1.5 times less processor time) at about the same length (R = 0.995, 0.988 to 1.002).**
-Most of that saving comes from trying less and from using all cores (control below). All results of the sections above are from the older search (`time_search.py`), which is unchanged in what it does.
-
-**The change.** `superopt/smart_search.py` keeps the steps and the guarantees of `time_search.search_times`, but gives its compile time to what looks best on the circuit at hand. All versions
-(the input and its rewrites by the rules) get a short routing search, then those that fell behind are dropped and the rest get more. The four best routings get one pass of the rules
-before one is chosen, and only that one is finished. The routing search (`smart_router.py`) is compiled, runs in four independent parts on all cores, and works on the gates that
-delay the end of the circuit. Its first starts use settings that did well together on the design circuits. A seed gives the same output on any number of cores.
-`search_smart(...)` is the fast setting, `search_smart(..., effort=3, finish=2)` the thorough one.
-
-| claim | needed | measured | |
-|---|---|---|---|
-| 1. fast: total waiting time, 4 cores | 5 times less | 4.35 times less | does not hold |
-| 2. fast: circuits at most 2% longer | whole interval below 1.02 | 1.016 (1.009 to 1.024) | does not hold |
-| 3. thorough: shorter circuits in less time | whole interval below 1 | 0.995 (0.988 to 1.002) | not shown |
-
-| against the older search | circuits | R | win / tie / loss | waiting time, total (typical) | processor time, total (typical) |
-|---|---:|---:|---:|---:|---:|
-| **fast** | 96 | 1.016 (1.009 to 1.024) | 21 / 9 / 66 | 4.35x less (3.78x) | 2.85x less (2.45x) |
-| library families | 66 | 1.020 (1.013 to 1.029) | 9 / 6 / 51 | 4.37x (3.95x) | 2.81x (2.51x) |
-| further families | 20 | 1.010 (0.988 to 1.034) | 8 / 3 / 9 | 4.38x (3.42x) | 3.01x (2.35x) |
-| dynamic | 10 | 1.002 (0.978 to 1.024) | 4 / 0 / 6 | 3.55x (3.44x) | 2.43x (2.29x) |
-| dynamic, gates option | 10 | 1.023 (0.988 to 1.059) | 2 / 0 / 8 | 5.58x (5.61x) | 3.45x (3.41x) |
-| **thorough** | 96 | 0.995 (0.988 to 1.002) | 45 / 10 / 41 | 2.86x (2.61x) | 1.46x (1.30x) |
-| library families | 66 | 1.002 (0.994 to 1.010) | 28 / 7 / 31 | 2.82x (2.67x) | 1.43x (1.31x) |
-| further families | 20 | 0.985 (0.965 to 1.005) | 10 / 3 / 7 | 3.01x (2.41x) | 1.59x (1.28x) |
-| dynamic | 10 | 0.968 (0.950 to 0.988) | 7 / 0 / 3 | 2.60x (2.62x) | 1.33x (1.31x) |
-| dynamic, gates option | 10 | 0.989 (0.961 to 1.018) | 4 / 0 / 6 | 3.53x (3.71x) | 1.68x (1.75x) |
-
-* Mean waiting time per circuit: 9.6 s for the older search, 2.2 s fast, 3.4 s thorough. Mean cut against O3: 31.4%, 30.5% and 31.8%.
-* Largest differences, fast: `ghz_fusion_3_5` 8.8% and `quantum_volume_13` 7.9% shorter, `ising_2d_70` 16.0% and `grover_operator_13` 15.1% longer.
-* **Checked by simulation** (seed 0, fast, with and without the gates option, up to 22 qubits): 72 of 74 outputs give the input's distribution to 1.3e-12, from |0...0> and from a random product state.
-  The two of `logical_teleport_7` are too wide for the simulators. Outputs of the thorough setting were not simulated.
-
-**Control: is it a better search, or only a shorter one?** Added after the results were seen, seed 1, four circuits at once. The older search with less work (`effort`, `finish`), at about the
-processor time of the new settings:
-
-| | mean processor time | against | R | win / tie / loss |
-|---|---|---|---:|---:|
-| fast | 3.1 s | older search, `effort=0.15, finish=1` (3.8 s) | 0.993 (0.982 to 1.004) | 49 / 16 / 31 |
-| thorough | 6.1 s | older search, `effort=0.5, finish=2` (6.6 s) | 0.985 (0.975 to 0.994) | 47 / 17 / 32 |
-
-At slightly less processor time the new search is thus 1.5% shorter in the thorough setting, and not shown to be shorter in the fast one. The older search at its default (9.3 s) is only 0.8%
-shorter than itself with 6.6 s and 1.8% shorter than with 3.8 s: its last seconds buy little. What the new search adds for the user is mostly the use of all cores.
-
-**The plan, as committed before the run** (e0fac6f; the search is 3b5f3d4 and was not changed after). Claims, measure and verdict rule are in the head of `smart_test.py`, the list is in
-`results/smart_test_circuits.json`. The search was designed and tuned on the 180 circuits of Section 12 only. Older search = 1d2ee96. Three seeds for the circuit time. The compile time is seed 0, one circuit at a time.
-
-* **Limits.** The compile times are those of one 4-core cloud machine; on one core the saving is the processor time. The older search uses one core only. The library and dynamic families were used in
-  earlier tests of the older search. 96 circuits of 49 families, 8 to 110 qubits. No other tool was run here, so the comparisons with qlin and quspect stand for the older search only.
-* Speeding up the Python part of the rules without changing any output was tried afterwards and dropped: it saved about 1% of the waiting time.
-
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -2559,7 +2505,6 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/wide_test_verify.py --workers 3`, `dynamic_test_losses.py --seeds 3 --workers 3` (cloud, 4 cores) | see the sections | `results/wide_test_verify.json`, `dynamic_test_losses.json` |
 | `python experiments/v2/best_of_both.py` | seconds | `results/best_of_both.json` |
 | `python experiments/v2/conditionals_test.py --part unpack`, `--part run --version new`, `--version old` in a checkout of 71bba5e, then `--part summary`, `conditionals_test_verify.py` (cloud, 4 cores) | 20 min, 5 min | `results/conditionals_test.json`, `conditionals_test_rows.jsonl.gz`, `conditionals_test_verify.json` |
-| `python experiments/v2/smart_test.py --part unpack`, `--part time --old DIR` (DIR: a checkout of 1d2ee96), `--part run --old DIR --seeds 1 2`, `--part summary`, `--part verify`, `--part control --old DIR` (cloud, 4 cores) | about 1 h, 2 min, 4 min | `results/smart_test.json`, `smart_test_rows.jsonl.gz`, `smart_test_verify.json`, `smart_test_control.json` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
