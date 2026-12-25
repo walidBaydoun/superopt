@@ -225,15 +225,25 @@ def table_merged(R):
     return out
 
 
+def table_again(R):
+    """Both versions on the circuits of the two main tests."""
+    t, out = R["merged_test"], []
+    for label, name in (("Suite, all", "suite"), ("\\quad not used for the design", "suite_held_out"), ("Blind test, all", "blind"), ("\\quad RevLib", "blind_revlib"), ("\\quad others", "blind_without_revlib")):
+        g = t[name]
+        x, c = g["merged / before"], g["cut_against_o3"]
+        out.append(f"{label} & {g['circuits']} & {c['before']:.1f} & {c['merged']:.1f} & {x['ratio']:.2f} ({x['ci95'][0]:.2f}--{x['ci95'][1]:.2f}) & {x['win']} / {x['tie']} / {x['loss']}\\\\")
+    return out
+
+
 PER = {"suite": lambda R: R["final_compare"]["quspect"]["one_run"]["per_circuit"], "blind": lambda R: R["blind_test"]["quspect"]["one_run"]["per_circuit"]}
-TABLES = {"census": table_census, "router": table_router, "final": table_final, "tools": table_tools, "when": table_when, "combine": table_combine, "merged": table_merged}
+TABLES = {"census": table_census, "router": table_router, "final": table_final, "tools": table_tools, "when": table_when, "combine": table_combine, "merged": table_merged, "again": table_again}
 RESULTS = ("mapping_search", "final_compare", "final_compare_rows", "blind_test", "blind_test_verify", "quspect_when",
            "time_search", "dynamic_pairs", "population_time", "search_mode_benchmarks", "census_search", "physical_search",
            "standard_suites", "coverage_clifford", "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford",
            "census_clifford_t", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "matcher_reach", "rule_length",
            "gates_for_feedforward", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives", "follow_up", "best_of_both", "wide_test",
            "wide_test_circuits", "wide_test_verify", "dynamic_test", "blind_test_rows", "rules_test", "conditionals_test", "parity_test", "parity_test_both",
-           "parity_test_circuits", "parity_test_verify", "quspect_steps")
+           "parity_test_circuits", "parity_test_verify", "quspect_steps", "merged_test", "merged_test_verify")
 
 
 def fill(tex, name, rows):
@@ -508,12 +518,30 @@ def claims(R):
     yield f"decides {eq + zero} of the other {x['outputs']}, {zero} of them only for the all-zero input"
 
 
+def claims_again(R):
+    """The merged compiler on the circuits of the main tests."""
+    t, v = R["merged_test"], R["merged_test_verify"]
+    c, m = t["suite"]["cut_against_o3"], t["machine"]["before / stored"]
+    if not t["errors"] and not t["not_legal"] and m["ci95"][0] < 1 < m["ci95"][1] and abs(m["ratio"] - 1) < 1e-3:
+        yield f"on average over all {m['circuits']} circuits the two machines agree to within 0.1\\%"
+    b = t["blind"]["cut_against_o3"]
+    yield f"the cut rises from {c['before']:.1f}\\% to {c['merged']:.1f}\\%, and in the blind test from {b['before']:.1f}\\% to {b['merged']:.1f}\\%"
+    q = [t[f"{n} against quspect"] for n in ("suite", "blind")]
+    yield (f"on {q[0]['merged']['win']} of {q[0]['merged']['circuits']} suite circuits and longer on {q[0]['merged']['loss']}, before the merge on {q[0]['before']['win']} and "
+           f"{q[0]['before']['loss']}. In the blind test it is shorter on {q[1]['merged']['win']} of {q[1]['merged']['circuits']} and longer on {q[1]['merged']['loss']}, before the merge on "
+           f"{q[1]['before']['win']} and {q[1]['before']['loss']}")
+    worst = max(q[0]["merged"]["per_circuit"].items(), key=lambda kv: kv[1])
+    if worst[0] == "qasmbench_gcm_13":
+        yield f"\\texttt{{gcm\\_13}}, where the merged compiler is {100 * (worst[1] - 1):.0f}\\% longer"
+    yield f"we could simulate {v['simulated']} of the {v['outputs']} first-seed outputs with at most 22 qubits"
+
+
 def check(R):
     """Print the claims and table rows that report.tex does not contain; the exit status."""
     tex = (HERE / "report.tex").read_text(encoding="utf-8")
     flat = " ".join(tex.split())
     found, missing = 0, []
-    for claim in claims(R):
+    for claim in (*claims(R), *claims_again(R)):
         if claim in flat:
             found += 1
         else:

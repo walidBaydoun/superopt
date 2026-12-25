@@ -1,0 +1,223 @@
+[
+ {
+  "key": "blind_qlin_dynamarq_fanout4",
+  "ours": [
+   5756.0,
+   5656.0,
+   5624.0
+  ],
+  "ours_gates": [
+   5756.0,
+   2880.0,
+   2880.0
+  ]
+ },
+ {
+  "key": "blind_qlin_dynamarq_five_qubit_code",
+  "ours": [
+   9028.0,
+   9028.0,
+   9028.0
+  ],
+  "ours_gates": [
+   8492.0,
+   8492.0,
+   8100.0
+  ]
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition5_0",
+  "ours": [
+   5548.0,
+   5452.0,
+   5452.0
+  ],
+  "ours_gates": [
+   5548.0,
+   5452.0,
+   5452.0
+  ]
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition5_1",
+  "ours": [
+   5980.0,
+   5884.0,
+   5884.0
+  ],
+  "ours_gates": [
+   5980.0,
+   5884.0,
+   5884.0
+  ]
+ },
+ {
+  "key": "blind_qlin_dynamarq_steane",
+  "ours": [
+   10568.0,
+   10568.0,
+   8732.0
+  ],
+  "ours_gates": [
+   10568.0,
+   10568.0,
+   8732.0
+  ]
+ },
+ {
+  "key": "blind_qlin_qec_repetition11_0",
+  "ours": [
+   30772.0,
+   18012.0,
+   18216.0
+  ],
+  "ours_gates": [
+   30772.0,
+   18012.0,
+   18216.0
+  ]
+ },
+ {
+  "key": "blind_qlin_qec_repetition11_1",
+  "ours": [
+   33952.0,
+   18976.0,
+   18944.0
+  ],
+  "ours_gates": [
+   33952.0,
+   18976.0,
+   18944.0
+  ]
+ },
+ {
+  "key": "blind_qlin_qec_repetition7_0",
+  "ours": [
+   7032.0,
+   5996.0,
+   6096.0
+  ],
+  "ours_gates": [
+   7032.0,
+   5996.0,
+   6096.0
+  ]
+ },
+ {
+  "key": "blind_qlin_qec_repetition7_1",
+  "ours": [
+   7532.0,
+   6728.0,
+   6728.0
+  ],
+  "ours_gates": [
+   7532.0,
+   6728.0,
+   6728.0
+  ]
+ },
+ {
+  "key": "blind_qlin_qec_repetition9_0",
+  "ours": [
+   11772.0,
+   8568.0,
+   8568.0
+  ],
+  "ours_gates": [
+   11772.0,
+   8568.0,
+   8568.0
+  ]
+ },
+ {
+  "key": "blind_qlin_qec_repetition9_1",
+  "ours": [
+   12940.0,
+   9400.0,
+   9336.0
+  ],
+  "ours_gates": [
+   12940.0,
+   9400.0,
+   9336.0
+  ]
+ },
+ {
+  "key": "blind_qlin_qec_surface3_0",
+  "ours": [
+   7528.0,
+   8428.0,
+   6420.0
+  ],
+  "ours_gates": [
+   7528.0,
+   8428.0,
+   6420.0
+  ]
+ },
+ {
+  "key": "blind_qlin_qec_surface3_1",
+  "ours": [
+   10100.0,
+   8656.0,
+   8100.0
+  ],
+  "ours_gates": [
+   10100.0,
+   8656.0,
+   8100.0
+  ]
+ },
+ {
+  "key": "mqt_dynamic_qft_4",
+  "ours": [
+   3280.0,
+   3280.0,
+   3280.0
+  ],
+  "ours_gates": [
+   3280.0,
+   3280.0,
+   3176.0
+  ]
+ },
+ {
+  "key": "mqt_dynamic_qft_64",
+  "ours": [
+   44040.0,
+   44040.0,
+   43772.0
+  ],
+  "ours_gates": [
+   44040.0,
+   44040.0,
+   43772.0
+  ]
+ },
+ {
+  "key": "mqt_iqpe_16",
+  "ours": [
+   43812.0,
+   43812.0,
+   43812.0
+  ],
+  "ours_gates": [
+   11412.0,
+   11412.0,
+   11304.0
+  ]
+ },
+ {
+  "key": "mqt_iqpe_64",
+  "ours": [
+   183588.0,
+   183588.0,
+   183588.0
+  ],
+  "ours_gates": [
+   82156.0,
+   82156.0,
+   84592.0
+  ]
+ }
+]

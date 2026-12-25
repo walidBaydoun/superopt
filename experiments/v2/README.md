@@ -2440,6 +2440,45 @@ Folding and regions are known ideas (arXiv 1303.2042, 1710.07345); the search fo
 
 **The plan, as committed before the run** (57a8eaa, with the code as tested). Claims, measure and verdict rule are in the head of `parity_test.py`, the list is in `results/parity_test_circuits.json`. Old version = 1d2ee96.
 
+### 16.15 The merged version on the circuits of the main tests (`merged_test.py`)
+
+The tables of Sections 16.6 and 16.7 are for the version before the parity rewrites of Section 16.14. Here that version (95b217b) and the merged one ran on the same 180 suite circuits and 97 blind-test circuits, side by side
+on one Linux cloud machine, seeds 0 to 2, with the gates option as well on circuits with conditionals (1,662 runs, no error left, every output on Kingston's gates and couplers).
+
+**This is no new evidence.** The parity rewrites were tuned on circuits of these two tests, those that quspect had won among them. For the merged version the blind test is not blind. The evidence is Section 16.14, on 93 new circuits.
+This section shows that the gain there is not special to that list.
+
+| Circuits | Number | Cut against O3, before | Cut, merged | Merged / before (95%) | Shorter / same / longer |
+|---|---:|---:|---:|---:|---:|
+| Suite, all | 180 | 33.8% | 36.4% | 0.956 (0.927 to 0.978) | 84 / 92 / 4 |
+| Suite, not used to design the joint search | 120 | 26.4% | 28.5% | 0.966 (0.939 to 0.986) | 49 / 69 / 2 |
+| Blind test, all | 97 | 28.2% | 35.3% | 0.880 (0.847 to 0.913) | 69 / 24 / 4 |
+| Blind test, RevLib | 25 | 40.4% | 53.8% | 0.761 (0.725 to 0.797) | 25 / 0 / 0 |
+| Blind test, others | 72 | 24.0% | 28.9% | 0.926 (0.890 to 0.966) | 44 / 24 / 4 |
+| Suite, dynamic, gates option | 20 | 63.2% | 63.3% | 0.997 (0.995 to 0.999) | 6 / 13 / 1 |
+| Blind test, dynamic, gates option | 25 | 26.9% | 34.9% | 0.884 (0.824 to 0.985) | 13 / 12 / 0 |
+
+* **Against the tools' stored runs** (10 seeds; the time of a finished circuit does not depend on the machine). Shorter / same / longer, and the ratio with its 95% interval:
+
+| Tool | Circuits | Before | Merged |
+|---|---:|---:|---:|
+| quspect, suite | 105 | 74 / 11 / 20, 0.868 (0.793 to 0.940) | 88 / 11 / 6, 0.835 (0.769 to 0.894) |
+| quspect, blind test | 72 | 19 / 4 / 49, 1.051 (0.983 to 1.130) | 53 / 4 / 15, 0.915 (0.873 to 0.962) |
+| qlin, suite | 9 | 8 / 0 / 1, 0.766 (0.577 to 0.959) | 8 / 0 / 1, 0.766 (0.577 to 0.959) |
+| qlin, blind test | 25 | 18 / 2 / 5, 0.900 (0.750 to 1.303) | 18 / 2 / 5, 0.817 (0.668 to 1.283) |
+| qlin, gates option, suite | 9 | 9 / 0 / 0, 0.502 (0.371 to 0.636) | 9 / 0 / 0, 0.500 (0.369 to 0.632) |
+| qlin, gates option, blind test | 25 | 23 / 0 / 2, 0.828 (0.696 to 1.098) | 24 / 0 / 1, 0.732 (0.621 to 1.021) |
+
+* **Largest losses.** To the version before: `veriq_supre_circuit_inst_7x7_10_0` 6.9%, `feynman_ham15_low` 2.3%, `swap_test_83` 1.7%, `veriq_supre_circuit_inst_12x12_10_0` 1.5%, `qf21_15` 1.1%, `veriq_qv_quantum_volume_n13_d5_i0` 1.0%, `ising_42` 0.6%, `modular_adder_8` 0.3%. To quspect: `gcm_13` (90% longer), `miller_11` (32%), `qcnn_4` (21%), `qcnn_16` (18%) and four Hartree-Fock circuits (10 to 13%).
+* **Dynamic circuits.** The 13 changed circuits of the blind test gain mainly from the fix for conditionals of Section 16.13, which the merged version also has: run alone (commit 1d2ee96, `--part fix`, seed 0, added after the results), the fix gives 83% of their gain (in logarithms, gates option). The parity rewrites add most on `dynamarq_steane` (17%) and `qec_surface3_0` (24% over the version with the fix alone). The suite's dynamic circuits gain nothing worth mentioning.
+* **Does the machine matter?** The version before the merge gives the same times here as in the stored rows: ratio 0.9997 (0.998 to 1.001) over all 277 circuits, although single circuits differ. O3 is 0.7% slower here (1.007, 1.004 to 1.010).
+* **Compile time.** Processor time per circuit without the gates option, mean 16.0 s before and 20.4 s merged, median 3.4 s and 6.2 s. The means hang on a few large circuits.
+* **Checked by simulation** (`--part verify`, seed 0, up to 22 qubits): 194 of 220 outputs could be simulated, from |0...0> and from a random state. All but three agree with the input to within 4e-12. `ae_16` differs by 2.9e-5, `qft_18` by 5.9e-6 and `HFVQE_hf_10_2_5` by 2.2e-7. All three have very small
+  rotations. On the last two plain O3 differs as well. On `ae_16` it does not, but our search without the parity rewrites gives the same circuit with the same difference; its input has rotations of 1e-4, and the size fits one of them being dropped, as Qiskit's
+  passes after ours did on two circuits of Section 16.9. The other 26 outputs were not simulated: 20 have a condition that the simulator cannot rewrite (`cc_12`, Steane, repetition and surface codes), and 6 are too large (`iqpe_32`, `iqpe_64`, `ghz_dynamic_16`, `square_root_18`). They rest on the proofs.
+* **Limits.** Three seeds here against ten in Sections 16.6 and 16.7. MIRAGE was not compared again. Modeled time, no hardware run. Four runs were repeated: two ended when the machine ran out of memory, and two outputs
+  could not be saved in Qiskit's file format because their conditions compare more than 63 bits. The repeats used the same seeds and settings.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),

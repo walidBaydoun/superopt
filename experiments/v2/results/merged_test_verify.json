@@ -1,0 +1,2067 @@
+{
+ "outputs": 220,
+ "simulated": 194,
+ "largest": 2.9407029135179998e-05,
+ "over_1e-9": [
+  [
+   "mqt_ae_16",
+   0,
+   [
+    2.402238685653842e-09,
+    2.9407029135179998e-05
+   ]
+  ],
+  [
+   "qasmbench_qft_18",
+   0,
+   [
+    4.5089550921640666e-14,
+    5.945590779909105e-06
+   ]
+  ],
+  [
+   "blind_veriq_HFVQE_hf_10_2_5",
+   0,
+   [
+    2.4139014746798533e-13,
+    2.219634049474159e-07
+   ]
+  ]
+ ],
+ "not_simulated": [
+  [
+   "mqt_ghz_dynamic_16",
+   4,
+   "too wide"
+  ],
+  [
+   "mqt_iqpe_32",
+   0,
+   "TimeoutError: not done after 240 s"
+  ],
+  [
+   "mqt_iqpe_32",
+   4,
+   "MemoryError: Unable to allocate 512. GiB for an array with shape (1, 34359738368) and data type complex128"
+  ],
+  [
+   "mqt_iqpe_64",
+   0,
+   "TimeoutError: not done after 240 s"
+  ],
+  [
+   "mqt_iqpe_64",
+   4,
+   "ValueError: Maximum allowed dimension exceeded"
+  ],
+  [
+   "qasmbench_cc_12",
+   0,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "qasmbench_cc_12",
+   4,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "qasmbench_square_root_18",
+   0,
+   "too wide"
+  ],
+  [
+   "blind_qlin_qec_repetition11_0",
+   0,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition11_0",
+   4,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_surface3_0",
+   0,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_surface3_0",
+   4,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_dynamarq_steane",
+   0,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_dynamarq_steane",
+   4,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition7_1",
+   0,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition7_1",
+   4,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_surface3_1",
+   0,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_surface3_1",
+   4,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition9_1",
+   0,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition9_1",
+   4,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition9_0",
+   0,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition9_0",
+   4,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition7_0",
+   0,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition7_0",
+   4,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition11_1",
+   0,
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition11_1",
+   4,
+   "ValueError: a condition that is no parity"
+  ]
+ ],
+ "rows": [
+  {
+   "key": "mqt_ghz_4",
+   "gates": 0,
+   "distance": [
+    0.0,
+    1.724457436656085e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ghz_8",
+   "gates": 0,
+   "distance": [
+    2.220446049250313e-16,
+    1.6949455546903883e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ghz_16",
+   "gates": 0,
+   "distance": [
+    3.7192471324942744e-15,
+    1.9058857936916602e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_graphstate_4",
+   "gates": 0,
+   "distance": [
+    4.163336342344337e-16,
+    4.2240516640035253e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_graphstate_8",
+   "gates": 0,
+   "distance": [
+    6.444497713253838e-16,
+    7.944491418887534e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_graphstate_16",
+   "gates": 0,
+   "distance": [
+    2.206056653542357e-15,
+    5.620605730933944e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_wstate_4",
+   "gates": 0,
+   "distance": [
+    1.3600232051658168e-15,
+    1.8652531325030465e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_wstate_8",
+   "gates": 0,
+   "distance": [
+    3.670674875166924e-15,
+    3.458366723126927e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_wstate_16",
+   "gates": 0,
+   "distance": [
+    3.3792413312028202e-15,
+    2.885316696455697e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_bv_4",
+   "gates": 0,
+   "distance": [
+    3.3306690738754696e-16,
+    3.3849067110705306e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_bv_8",
+   "gates": 0,
+   "distance": [
+    5.551115123125783e-16,
+    7.861521118727203e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_bv_16",
+   "gates": 0,
+   "distance": [
+    1.110223024625157e-15,
+    7.923530245340749e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_dj_4",
+   "gates": 0,
+   "distance": [
+    3.885780586188048e-16,
+    6.589780804366896e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_dj_8",
+   "gates": 0,
+   "distance": [
+    1.1657341758564144e-15,
+    1.323881156339423e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_dj_16",
+   "gates": 0,
+   "distance": [
+    2.164934898019056e-15,
+    1.904176742906516e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_qft_4",
+   "gates": 0,
+   "distance": [
+    9.43689570931383e-16,
+    4.618701254788249e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qft_8",
+   "gates": 0,
+   "distance": [
+    8.300651832549022e-16,
+    1.1584344459169768e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qft_16",
+   "gates": 0,
+   "distance": [
+    3.5601408024952055e-14,
+    3.701742780657725e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_qftentangled_4",
+   "gates": 0,
+   "distance": [
+    5.672545766444159e-16,
+    9.258544451939965e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qftentangled_8",
+   "gates": 0,
+   "distance": [
+    1.2373114245147181e-15,
+    1.1666902642956277e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qftentangled_16",
+   "gates": 0,
+   "distance": [
+    3.229018045558073e-14,
+    2.9855209256441145e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_qpeexact_4",
+   "gates": 0,
+   "distance": [
+    6.661338147750939e-16,
+    6.97067458008821e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qpeexact_8",
+   "gates": 0,
+   "distance": [
+    1.1102230246251565e-15,
+    1.5900515191351935e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qpeexact_16",
+   "gates": 0,
+   "distance": [
+    3.574918139293007e-14,
+    3.538283506859512e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_qpeinexact_4",
+   "gates": 0,
+   "distance": [
+    9.749145934989656e-16,
+    8.918104969779517e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qpeinexact_8",
+   "gates": 0,
+   "distance": [
+    1.337824165684176e-15,
+    1.6106407725005774e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qpeinexact_16",
+   "gates": 0,
+   "distance": [
+    3.2245241379389494e-14,
+    3.2305504624979293e-12
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_ae_4",
+   "gates": 0,
+   "distance": [
+    3.5137908208082713e-15,
+    3.283831540024096e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ae_8",
+   "gates": 0,
+   "distance": [
+    7.007754823782806e-15,
+    7.405018040605401e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ae_16",
+   "gates": 0,
+   "distance": [
+    2.402238685653842e-09,
+    2.9407029135179998e-05
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_qaoa_4",
+   "gates": 0,
+   "distance": [
+    1.9446250165700008e-15,
+    1.652757791736903e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qaoa_8",
+   "gates": 0,
+   "distance": [
+    4.699801271356059e-15,
+    5.007833696471032e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qaoa_16",
+   "gates": 0,
+   "distance": [
+    3.206110095294397e-14,
+    3.166277109710325e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_vqe_real_amp_4",
+   "gates": 0,
+   "distance": [
+    2.8531457795313853e-15,
+    3.2532570387600046e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_real_amp_8",
+   "gates": 0,
+   "distance": [
+    5.83803538437934e-15,
+    6.322054111174774e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_real_amp_16",
+   "gates": 0,
+   "distance": [
+    2.972771483261779e-15,
+    6.03193253895119e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_vqe_su2_4",
+   "gates": 0,
+   "distance": [
+    3.314622881722684e-15,
+    3.3840118207617564e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_su2_8",
+   "gates": 0,
+   "distance": [
+    6.5420953905353206e-15,
+    6.7834506525918555e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_su2_16",
+   "gates": 0,
+   "distance": [
+    1.7917204061873617e-14,
+    1.6248974760922862e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_vqe_two_local_4",
+   "gates": 0,
+   "distance": [
+    2.5418171257021727e-15,
+    2.6233355765459265e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_two_local_8",
+   "gates": 0,
+   "distance": [
+    5.3451111516998205e-15,
+    5.85922231213324e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_two_local_16",
+   "gates": 0,
+   "distance": [
+    3.540937878789114e-15,
+    6.135136215594327e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_qnn_4",
+   "gates": 0,
+   "distance": [
+    2.3445871979999033e-15,
+    2.3430693149584236e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qnn_8",
+   "gates": 0,
+   "distance": [
+    4.725190131037941e-15,
+    4.160199594052197e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qnn_16",
+   "gates": 0,
+   "distance": [
+    1.6734319698774868e-15,
+    1.8796967152255156e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_cdkm_ripple_carry_adder_4",
+   "gates": 0,
+   "distance": [
+    4.440892098500626e-16,
+    8.595554823465079e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_cdkm_ripple_carry_adder_8",
+   "gates": 0,
+   "distance": [
+    1.6653345369377348e-15,
+    2.5055912206140007e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_cdkm_ripple_carry_adder_16",
+   "gates": 0,
+   "distance": [
+    7.105427357601014e-15,
+    6.860582319801779e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_draper_qft_adder_4",
+   "gates": 0,
+   "distance": [
+    5.551115123125783e-16,
+    6.505213034913027e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_draper_qft_adder_8",
+   "gates": 0,
+   "distance": [
+    8.881784197001252e-16,
+    1.1450801244705655e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_draper_qft_adder_16",
+   "gates": 0,
+   "distance": [
+    4.019007349143071e-14,
+    4.0177375885216174e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_vbe_ripple_carry_adder_4",
+   "gates": 0,
+   "distance": [
+    2.220446049250313e-16,
+    4.2413988987632933e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vbe_ripple_carry_adder_10",
+   "gates": 0,
+   "distance": [
+    1.5543122344752192e-15,
+    3.08607306376274e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vbe_ripple_carry_adder_16",
+   "gates": 0,
+   "distance": [
+    4.884981308350693e-15,
+    4.513316803622658e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_modular_adder_4",
+   "gates": 0,
+   "distance": [
+    6.661338147750939e-16,
+    8.612902058224847e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_modular_adder_8",
+   "gates": 0,
+   "distance": [
+    1.3322676295501878e-15,
+    1.97796423337393e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_modular_adder_16",
+   "gates": 0,
+   "distance": [
+    1.3544720900426926e-14,
+    1.346414789717097e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_multiplier_4",
+   "gates": 0,
+   "distance": [
+    1.1102230246251565e-15,
+    5.397158414632841e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_multiplier_8",
+   "gates": 0,
+   "distance": [
+    6.661338147750939e-16,
+    1.3569874390828573e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_multiplier_16",
+   "gates": 0,
+   "distance": [
+    1.2079226507921716e-13,
+    1.228689628610547e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_hrs_cumulative_multiplier_5",
+   "gates": 0,
+   "distance": [
+    9.658940314238862e-15,
+    9.707078890697218e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_hrs_cumulative_multiplier_9",
+   "gates": 0,
+   "distance": [
+    3.175237850427948e-14,
+    3.7514154109519193e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_rg_qft_multiplier_4",
+   "gates": 0,
+   "distance": [
+    8.881784197001252e-16,
+    7.684824998577255e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_rg_qft_multiplier_8",
+   "gates": 0,
+   "distance": [
+    7.771561172376096e-16,
+    1.4432899320127035e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_rg_qft_multiplier_16",
+   "gates": 0,
+   "distance": [
+    7.527312106958568e-14,
+    7.664726431398216e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_grover_4",
+   "gates": 0,
+   "distance": [
+    3.485926824975394e-15,
+    3.4996555349844916e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qwalk_4",
+   "gates": 0,
+   "distance": [
+    5.155598170603071e-15,
+    5.403067316472887e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_randomcircuit_4",
+   "gates": 0,
+   "distance": [
+    2.4077961846558082e-15,
+    2.195055389623418e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_randomcircuit_8",
+   "gates": 0,
+   "distance": [
+    1.167403847202042e-14,
+    1.246939084788539e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_randomcircuit_16",
+   "gates": 0,
+   "distance": [
+    2.1200483797661388e-13,
+    2.1674561170309564e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_ghz_dynamic_4",
+   "gates": 0,
+   "distance": [
+    1.3877787807814457e-16,
+    1.4341308059353651e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ghz_dynamic_4",
+   "gates": 4,
+   "distance": [
+    1.6653345369377348e-16,
+    2.922590834503213e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ghz_dynamic_8",
+   "gates": 0,
+   "distance": [
+    1.5959455978986625e-16,
+    2.1343535644628242e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ghz_dynamic_8",
+   "gates": 4,
+   "distance": [
+    1.5959455978986625e-16,
+    3.7902941423791567e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ghz_dynamic_16",
+   "gates": 0,
+   "distance": [
+    4.198030811863873e-15,
+    1.8257911533823912e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_ghz_dynamic_16",
+   "gates": 4,
+   "distance": null,
+   "method": "too wide"
+  },
+  {
+   "key": "mqt_dynamic_qft_4",
+   "gates": 0,
+   "distance": [
+    2.0816681711721685e-16,
+    6.199468022272114e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_dynamic_qft_4",
+   "gates": 4,
+   "distance": [
+    3.0531133177191805e-16,
+    7.7021722333370235e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_dynamic_qft_8",
+   "gates": 0,
+   "distance": [
+    1.044737213407032e-15,
+    1.1007885599004013e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_dynamic_qft_8",
+   "gates": 4,
+   "distance": [
+    1.044737213407032e-15,
+    1.1007885599004013e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_dynamic_qft_16",
+   "gates": 0,
+   "distance": [
+    4.699452632594969e-14,
+    5.0098565996321304e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_dynamic_qft_16",
+   "gates": 4,
+   "distance": [
+    4.699452632594969e-14,
+    5.0098565996321304e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_iqpe_4",
+   "gates": 0,
+   "distance": [
+    2.220446049250313e-16,
+    3.8172047987783397e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_iqpe_4",
+   "gates": 4,
+   "distance": [
+    3.3306690738754696e-16,
+    9.0567473225861e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_iqpe_8",
+   "gates": 0,
+   "distance": [
+    1.5543122344752192e-15,
+    8.693941273708912e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_iqpe_8",
+   "gates": 4,
+   "distance": [
+    9.992007221626409e-16,
+    1.2199107472699342e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_iqpe_16",
+   "gates": 0,
+   "distance": [
+    1.7763568394002505e-15,
+    2.8205197340817686e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_iqpe_16",
+   "gates": 4,
+   "distance": [
+    2.4424906541753444e-15,
+    3.717656470504994e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_iqpe_32",
+   "gates": 0,
+   "distance": null,
+   "method": "TimeoutError: not done after 240 s"
+  },
+  {
+   "key": "mqt_iqpe_32",
+   "gates": 4,
+   "distance": null,
+   "method": "MemoryError: Unable to allocate 512. GiB for an array with shape (1, 34359738368) and data type complex128"
+  },
+  {
+   "key": "mqt_iqpe_64",
+   "gates": 0,
+   "distance": null,
+   "method": "TimeoutError: not done after 240 s"
+  },
+  {
+   "key": "mqt_iqpe_64",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: Maximum allowed dimension exceeded"
+  },
+  {
+   "key": "qasmbench_bigadder_18",
+   "gates": 0,
+   "distance": [
+    7.99360577730113e-15,
+    7.555707531262546e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_bv_14",
+   "gates": 0,
+   "distance": [
+    1.110223024625163e-16,
+    6.457308732961348e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_bv_19",
+   "gates": 0,
+   "distance": [
+    7.105427357601002e-15,
+    4.957793621443844e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_cat_state_22",
+   "gates": 0,
+   "distance": [
+    7.466249840604178e-15,
+    5.844553616319488e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_cc_12",
+   "gates": 0,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "qasmbench_cc_12",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "qasmbench_dnn_16",
+   "gates": 0,
+   "distance": [
+    7.65960974927809e-15,
+    7.15102275242205e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_gcm_13",
+   "gates": 0,
+   "distance": [
+    1.0186296250935811e-14,
+    1.1407541578023483e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_multiplier_15",
+   "gates": 0,
+   "distance": [
+    2.8643754035329045e-14,
+    2.71657696337968e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_multiply_13",
+   "gates": 0,
+   "distance": [
+    4.440892098500636e-16,
+    4.176346768414163e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_qec9xz_17",
+   "gates": 0,
+   "distance": [
+    4.884981308350689e-15,
+    4.418779324030707e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_qf21_15",
+   "gates": 0,
+   "distance": [
+    1.9106244364408553e-14,
+    1.8159085346525217e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_qft_18",
+   "gates": 0,
+   "distance": [
+    4.5089550921640666e-14,
+    5.945590779909105e-06
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_qram_20",
+   "gates": 0,
+   "distance": [
+    2.2093438190040618e-14,
+    2.0226936716261773e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_sat_11",
+   "gates": 0,
+   "distance": [
+    1.469809517151699e-14,
+    1.6496352894801447e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "qasmbench_seca_11",
+   "gates": 0,
+   "distance": [
+    4.85722573273506e-15,
+    5.738465258531278e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "qasmbench_square_root_18",
+   "gates": 0,
+   "distance": null,
+   "method": "too wide"
+  },
+  {
+   "key": "blind_feynman_gf2_7_mult",
+   "gates": 0,
+   "distance": [
+    5.440092820663276e-14,
+    5.432735268194628e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_tof_10",
+   "gates": 0,
+   "distance": [
+    6.7723604502134754e-15,
+    6.808864667241987e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_ham15_low",
+   "gates": 0,
+   "distance": [
+    6.905587213168475e-14,
+    6.912205833443472e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_mod_red_21",
+   "gates": 0,
+   "distance": [
+    6.106226635438361e-15,
+    6.9548416306630744e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_csla_mux_3",
+   "gates": 0,
+   "distance": [
+    1.0991207943789054e-14,
+    1.084458171242833e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_3",
+   "gates": 0,
+   "distance": [
+    8.881784197001252e-16,
+    1.2388282123690668e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_hwb6",
+   "gates": 0,
+   "distance": [
+    6.661338147750939e-15,
+    6.702397972623671e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_gf2_6_mult",
+   "gates": 0,
+   "distance": [
+    3.9968028886505724e-14,
+    4.122284900710279e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_tof_3",
+   "gates": 0,
+   "distance": [
+    8.881784197001252e-16,
+    1.414432677552607e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_ham15_med",
+   "gates": 0,
+   "distance": [
+    6.883382752676e-14,
+    6.910616767907687e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_mod_mult_55",
+   "gates": 0,
+   "distance": [
+    2.886579864025407e-15,
+    2.8797589917355227e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_5",
+   "gates": 0,
+   "distance": [
+    2.886579864025407e-15,
+    3.812627829380637e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_tof_4",
+   "gates": 0,
+   "distance": [
+    8.881784197001252e-16,
+    2.176587960977038e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_mod5_4",
+   "gates": 0,
+   "distance": [
+    1.1102230246251565e-15,
+    1.938456277447217e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_4",
+   "gates": 0,
+   "distance": [
+    1.9984014443252818e-15,
+    2.6200479914554973e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_tof_5",
+   "gates": 0,
+   "distance": [
+    2.4424906541753444e-15,
+    3.15380207762346e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_10",
+   "gates": 0,
+   "distance": [
+    1.176836406102668e-14,
+    1.0160302728597863e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_gf2_5_mult",
+   "gates": 0,
+   "distance": [
+    2.1205259770340512e-14,
+    2.186337473448818e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_alu_v4_36",
+   "gates": 0,
+   "distance": [
+    1.998401444325286e-15,
+    1.4770352889636262e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_cm152a_212",
+   "gates": 0,
+   "distance": [
+    3.2751579226442244e-14,
+    3.5783478951494506e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_hwb4_49",
+   "gates": 0,
+   "distance": [
+    4.440892098500634e-15,
+    4.392731663823499e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_sym6_316",
+   "gates": 0,
+   "distance": [
+    1.276756478318931e-14,
+    1.2000027709268479e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_dc1_220",
+   "gates": 0,
+   "distance": [
+    7.271960811294789e-14,
+    7.540488281362098e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4gt11_82",
+   "gates": 0,
+   "distance": [
+    1.2212453270876734e-15,
+    9.580939721522918e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_cnt3_5_180",
+   "gates": 0,
+   "distance": [
+    1.9317880628477765e-14,
+    1.955854374948414e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_con1_216",
+   "gates": 0,
+   "distance": [
+    3.930189507173056e-14,
+    3.893064672566768e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_rd53_311",
+   "gates": 0,
+   "distance": [
+    1.221245327087673e-14,
+    1.1915835197986433e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_decod24_v2_43",
+   "gates": 0,
+   "distance": [
+    4.440892098500635e-16,
+    6.417600230904646e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_mod8_10_177",
+   "gates": 0,
+   "distance": [
+    6.883382752676024e-15,
+    7.301548532959784e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_z4_268",
+   "gates": 0,
+   "distance": [
+    1.46105350040671e-13,
+    1.5514678243876243e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_one_two_three_v2_100",
+   "gates": 0,
+   "distance": [
+    1.7763568394002532e-15,
+    1.8111027610037037e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_ham3_102",
+   "gates": 0,
+   "distance": [
+    5.551115123125785e-16,
+    4.255645311285169e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_pm1_249",
+   "gates": 0,
+   "distance": [
+    7.349676423018538e-14,
+    7.186522573015472e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4_49_16",
+   "gates": 0,
+   "distance": [
+    5.329070518200764e-15,
+    5.0340211672093685e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4gt4_v0_72",
+   "gates": 0,
+   "distance": [
+    4.440892098500632e-15,
+    5.5299555747914374e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_mini_alu_305",
+   "gates": 0,
+   "distance": [
+    5.884182030513335e-15,
+    4.686859084607831e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_ex3_229",
+   "gates": 0,
+   "distance": [
+    8.770761894538759e-15,
+    8.58221588347775e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4gt12_v0_86",
+   "gates": 0,
+   "distance": [
+    5.884182030513353e-15,
+    5.494866161187817e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4mod5_v1_22",
+   "gates": 0,
+   "distance": [
+    4.440892098500641e-16,
+    3.581189583043892e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_sf_274",
+   "gates": 0,
+   "distance": [
+    1.1324274851176627e-14,
+    1.1350810430374999e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_miller_11",
+   "gates": 0,
+   "distance": [
+    7.771561172376118e-16,
+    6.462457045436694e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_majority_239",
+   "gates": 0,
+   "distance": [
+    1.9761969838327793e-14,
+    2.0624442706316643e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_3_17_13",
+   "gates": 0,
+   "distance": [
+    4.440892098500632e-16,
+    1.029599083499167e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n10_d15_i0",
+   "gates": 0,
+   "distance": [
+    8.056280879090378e-14,
+    8.004936227340127e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_3_GD",
+   "gates": 0,
+   "distance": [
+    1.0547118733938987e-15,
+    8.023096076392733e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_10_2_5",
+   "gates": 0,
+   "distance": [
+    2.4139014746798533e-13,
+    2.219634049474159e-07
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_dqc_teleportation",
+   "gates": 0,
+   "distance": [
+    1.3877787807814457e-16,
+    2.7755575615628914e-17
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_dqc_teleportation",
+   "gates": 4,
+   "distance": [
+    2.7755575615628914e-16,
+    3.885780586188048e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_4",
+   "gates": 0,
+   "distance": [
+    2.553530569381053e-15,
+    2.886579864025407e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n7_d5_i0",
+   "gates": 0,
+   "distance": [
+    1.3924027336405069e-14,
+    1.422449438087252e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Ourense_5QBT_4CYC_4GN_1_0P2_0",
+   "gates": 0,
+   "distance": [
+    0.0,
+    1.240848574545448e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_9_GD",
+   "gates": 0,
+   "distance": [
+    3.4976362084382373e-15,
+    3.4374737875353693e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_8_1_3",
+   "gates": 0,
+   "distance": [
+    1.616239200447056e-14,
+    1.639241989414798e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_dqc_state_injection_T",
+   "gates": 0,
+   "distance": [
+    1.1102230246251565e-16,
+    0.0
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_dqc_state_injection_T",
+   "gates": 4,
+   "distance": [
+    0.0,
+    0.0
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_8",
+   "gates": 0,
+   "distance": [
+    7.173732094467589e-15,
+    6.772360450213455e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n5_d3_i0",
+   "gates": 0,
+   "distance": [
+    6.166291435794058e-15,
+    6.275978814331701e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Tokyo_20QBT_16CYC_32GN_1_0P2_0",
+   "gates": 0,
+   "distance": [
+    2.75474087985117e-15,
+    1.2887221421849011e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_10_AG",
+   "gates": 0,
+   "distance": [
+    3.3442216010315384e-15,
+    3.975722144417535e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_12_1_3",
+   "gates": 0,
+   "distance": [
+    1.7453127353731516e-15,
+    1.593150549819756e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_dqc_state_injection_S",
+   "gates": 0,
+   "distance": [
+    1.1102230246251565e-16,
+    0.0
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_dqc_state_injection_S",
+   "gates": 4,
+   "distance": [
+    2.220446049250313e-16,
+    0.0
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_16",
+   "gates": 0,
+   "distance": [
+    2.1614654510671016e-14,
+    1.9845236565174673e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n13_d5_i0",
+   "gates": 0,
+   "distance": [
+    9.665797314366994e-15,
+    8.95655048665566e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Ourense_5QBT_16CYC_16GN_1_0P2_0",
+   "gates": 0,
+   "distance": [
+    2.220446049250313e-16,
+    1.9935462051495058e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_13_GD",
+   "gates": 0,
+   "distance": [
+    1.0361198390148457e-14,
+    9.179481501633826e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_10_1_3",
+   "gates": 0,
+   "distance": [
+    2.378237221188341e-14,
+    3.4640431498616634e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_qec_repetition11_0",
+   "gates": 0,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition11_0",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_hand_teleportation",
+   "gates": 0,
+   "distance": [
+    1.1102230246251565e-16,
+    5.551115123125783e-17
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_hand_teleportation",
+   "gates": 4,
+   "distance": [
+    1.1102230246251565e-16,
+    5.551115123125783e-17
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_qec_surface3_0",
+   "gates": 0,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_surface3_0",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_hand_mbqc_chain4",
+   "gates": 0,
+   "distance": [
+    6.175615574477433e-16,
+    7.379486561751025e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_hand_mbqc_chain4",
+   "gates": 4,
+   "distance": [
+    6.175615574477433e-16,
+    7.379486561751025e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_long_range_cnot3",
+   "gates": 0,
+   "distance": [
+    2.498001805406602e-16,
+    7.017985605357099e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_long_range_cnot3",
+   "gates": 4,
+   "distance": [
+    2.7755575615628914e-16,
+    3.2605940381491214e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_cnot_ladder4",
+   "gates": 0,
+   "distance": [
+    5.065392549852277e-16,
+    8.560633772632152e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_cnot_ladder4",
+   "gates": 4,
+   "distance": [
+    5.620504062164855e-16,
+    5.332758499653097e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_five_qubit_code",
+   "gates": 0,
+   "distance": [
+    2.7005307712268944e-15,
+    3.2870770724929538e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_five_qubit_code",
+   "gates": 4,
+   "distance": [
+    2.684918259943103e-15,
+    3.283031209487431e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_fanout4",
+   "gates": 0,
+   "distance": [
+    5.759281940243e-16,
+    7.096556737232071e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_fanout4",
+   "gates": 4,
+   "distance": [
+    2.220446049250313e-16,
+    7.401253761667715e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_steane",
+   "gates": 0,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_dynamarq_steane",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_hand_decode_reset",
+   "gates": 0,
+   "distance": [
+    0.0,
+    8.193637888516261e-17
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_hand_decode_reset",
+   "gates": 4,
+   "distance": [
+    0.0,
+    8.193637888516261e-17
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_qec_repetition7_1",
+   "gates": 0,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition7_1",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_jeff_teleportation",
+   "gates": 0,
+   "distance": [
+    2.7755575615628914e-16,
+    3.209238430557093e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_jeff_teleportation",
+   "gates": 4,
+   "distance": [
+    2.7755575615628914e-16,
+    3.209238430557093e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_qec_surface3_1",
+   "gates": 0,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_surface3_1",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition3_1",
+   "gates": 0,
+   "distance": [
+    0.0,
+    1.451343474953083e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition3_1",
+   "gates": 4,
+   "distance": [
+    0.0,
+    1.451343474953083e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition3_0",
+   "gates": 0,
+   "distance": [
+    4.440892098500626e-16,
+    1.7975998235299024e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition3_0",
+   "gates": 4,
+   "distance": [
+    4.440892098500626e-16,
+    1.7975998235299024e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_qec_repetition9_1",
+   "gates": 0,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition9_1",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition9_0",
+   "gates": 0,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition9_0",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition7_0",
+   "gates": 0,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition7_0",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition11_1",
+   "gates": 0,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition11_1",
+   "gates": 4,
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_hand_repetition3",
+   "gates": 0,
+   "distance": [
+    2.220446049250313e-16,
+    1.1666015375944028e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_hand_repetition3",
+   "gates": 4,
+   "distance": [
+    2.220446049250313e-16,
+    1.1666015375944028e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition5_0",
+   "gates": 0,
+   "distance": [
+    0.0,
+    2.3704949451703674e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition5_0",
+   "gates": 4,
+   "distance": [
+    0.0,
+    2.3704949451703674e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition5_1",
+   "gates": 0,
+   "distance": [
+    2.220446049250313e-16,
+    4.886822547109971e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition5_1",
+   "gates": 4,
+   "distance": [
+    2.220446049250313e-16,
+    4.886822547109971e-16
+   ],
+   "method": "branches"
+  }
+ ]
+}
