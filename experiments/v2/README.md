@@ -2479,9 +2479,10 @@ This section shows that the gain there is not special to that list.
 * **Limits.** Three seeds here against ten in Sections 16.6 and 16.7. MIRAGE was not compared again. Modeled time, no hardware run. Four runs were repeated: two ended when the machine ran out of memory, and two outputs
   could not be saved in Qiskit's file format because their conditions compare more than 63 bits. The repeats used the same seeds and settings.
 
-### 16.16 A test on the real chip: the plan (`kingston_test.py`, `kingston_run.py`)
+### 16.16 A test on the real chip (`kingston_test.py`, `kingston_run.py`)
 
-**Only a pilot has run on the chip.** The claims, the circuits and the scripts were committed before it. All results above are from the model.
+**Result: both claims, fixed before the run, hold on `ibm_kingston` (2026-12-25).** On IBM's own schedule ours is shorter on 12 of 12 circuits, by 38% on average. The answers are better by 0.077 on average (95% interval 0.022 to 0.148), but only on 8 of 12 circuits,
+and a large part comes from one circuit. The claims, the circuits and the scripts were committed before any run. All results in the sections above are from the model.
 
 **Questions.** Does the real chip's schedule agree with the model's times? And are the answers of our shorter circuits closer to the exact ones? The second question is about errors, which the other tests leave out.
 
@@ -2523,7 +2524,35 @@ candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's for
 | `textbook_ghz_fusion_3_2` | 5.32 / 5.30 | 2.94 / 2.94 |
 | `random_blocks_10_2` | 8.50 / 8.80 | 4.22 / 4.78 |
 
-* On `tfim_3_4` O3's circuit takes 68% longer on IBM's schedule than on the model, which lets conditionals on different qubits run at the same time and charges 600 ns for each hop. The cause has not been traced.
+* On `tfim_3_4` O3's circuit takes 68% longer on IBM's schedule than on the model, which lets conditionals on different qubits run at the same time and charges 600 ns for each hop. The full test shows why, below.
+
+**Results** (`--part summary`; 144 runs of 2,000 shots in two jobs, 82 s of chip time by IBM's count). Means over the three seeds. Answer quality is the Hellinger fidelity to the exact answer, rescaled so that a uniformly random answer gives 0 and the exact one 1.
+
+| Circuit | IBM's schedule, O3 / ours (us) | Model, O3 / ours (us) | Answer quality, O3 / ours | Gain |
+|---|---:|---:|---:|---:|
+| `tfim_3_4` (dynamic) * | 24.84 / 10.30 | 14.76 / 10.30 | 0.336 / 0.719 | +0.383 |
+| `cnot_pmh_10` | 12.01 / 5.55 | 12.01 / 5.55 | 0.373 / 0.549 | +0.176 |
+| `mcmt_vchain_10` | 8.60 / 4.51 | 8.60 / 4.51 | 0.489 / 0.643 | +0.155 |
+| `revlib_alu_v3_34` | 7.38 / 4.26 | 7.38 / 4.26 | 0.735 / 0.849 | +0.113 |
+| `adder_qft_d00_6` | 8.39 / 5.18 | 8.38 / 5.18 | 0.741 / 0.804 | +0.064 |
+| `random_blocks_10_2` (dynamic) | 9.49 / 4.79 | 9.12 / 4.23 | 0.753 / 0.805 | +0.052 |
+| `integer_comparator_2s_6` | 4.97 / 3.94 | 4.96 / 3.94 | 0.854 / 0.873 | +0.019 |
+| `mcx_n_dirty_i15_6` | 6.24 / 5.50 | 6.24 / 5.50 | 0.822 / 0.830 | +0.008 |
+| `ghz_fusion_3_2` (dynamic) * | 5.30 / 2.89 | 5.32 / 2.89 | 0.861 / 0.857 | -0.004 |
+| `mcx_n_dirty_m15_6` * | 5.83 / 4.87 | 5.82 / 4.87 | 0.811 / 0.804 | -0.006 |
+| `logical_teleport_2` (dynamic) * | 5.67 / 2.77 | 5.60 / 2.77 | 0.898 / 0.880 | -0.018 |
+| `fermi_hubbard_6` | 3.60 / 2.71 | 3.59 / 2.71 | 0.844 / 0.826 | -0.018 |
+
+(* ours has more CZ gates.)
+
+* **Claim 1, time: holds.** Shorter on 12 of 12 (12% to 59%); the ratio of ours to O3 is within 0.04% of the model's for the median circuit. On the 57 compiled circuits without a conditional, model and IBM agree within 0.12%.
+  That is partly expected: both use the gate times of the same chip. IBM's schedule is the compiled length of the program, not a time measured with a clock.
+* **Claim 2, answers: holds on average.** +0.077 (0.022 to 0.148), better on 8 of 12, median gain +0.035. Each of the two passes alone gives the same picture (+0.079 and +0.075). Without `tfim_3_4` (looked at after the results) +0.049 (0.012 to 0.091).
+* **Shorter is not shown to mean more accurate.** Of the four circuits where ours has more CZ gates, only `tfim_3_4` gains; the other three, shorter by 16% to 51%, lose 0.009 on average.
+* **Three of our four dynamic circuits have no feed-forward left**: the gates option replaced all of it by CZ gates. Only `random_blocks_10_2` still has a conditional.
+* **Where the model is wrong: repeated feed-forward.** O3's `tfim_3_4` takes 24.84 us, not 14.76. IBM's schedule runs its seven rounds of readout, broadcast and conditional strictly one after another, about 3.2 us each. The model lets the rounds on the two measured qubits overlap.
+  With one or two rounds the model is off by at most 0.6 us. So the model's times for circuits with many rounds of feed-forward are too short, for every tool that keeps the feed-forward, ours included. The model was not changed.
+* **Limits.** One chip, one day, 12 circuits of at most 10 qubits, chosen among those where the model already had ours clearly shorter; no error mitigation or dynamical decoupling.
 
 ## 17. Limitations
 
@@ -2636,7 +2665,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/conditionals_test.py --part unpack`, `--part run --version new`, `--version old` in a checkout of 71bba5e, then `--part summary`, `conditionals_test_verify.py` (cloud, 4 cores) | 20 min, 5 min | `results/conditionals_test.json`, `conditionals_test_rows.jsonl.gz`, `conditionals_test_verify.json` |
 | `python experiments/v2/parity_test.py --part unpack`, `--part run --old DIR` and `--part time --old DIR` with a checkout of 1d2ee96 in DIR, then `--part verify`, `--part summary` (cloud, 4 cores; needs `quspect==0.6.4`) | 60 min, 10 min, 2 min | `results/parity_test.json`, `parity_test_both.json` (`--part both`), `parity_test_rows.jsonl.gz`, `parity_test_verify.json` |
 | `python experiments/v2/kingston_test.py --part compile`, `--part select`, `--part verify` (cloud, 4 cores; needs `alternatives.py`'s index and the inputs of `parity_test.py` and `conditionals_test.py`), then `kingston_run.py --part rehearse` | 5 min, 2 min | `results/kingston_test_circuits.json`, `kingston_test_circuits.qpy.gz`, `kingston_test_verify.json`, `kingston_test_rehearsal.json` |
-| `python experiments/v2/kingston_run.py --part check`, `pilot --submit`, `run --submit`, `fetch`, `summary` (needs an IBM account saved on the computer; **uses real chip time**) | not run yet | `checkpoints/v2/kingston/` |
+| `python experiments/v2/kingston_run.py --part check`, `pilot --submit`, `run --submit`, `fetch`, `summary` (needs an IBM account saved on the computer; **uses real chip time**) | 85 s of chip time | `checkpoints/v2/kingston/`; the raw results are in `results/kingston_run_results.json.gz` and `kingston_pilot_results.json.gz` (whose stored IBM times are from before the fix) |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

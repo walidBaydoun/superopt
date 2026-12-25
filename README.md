@@ -4,7 +4,7 @@ Al Waleed Baydoun and Rayen Tabet, EECE 435, American University of Beirut.
 
 A compiler that shortens quantum circuits with mid-circuit measurement, reset and feed-forward. It finds rewrite rules by
 enumerating every short circuit, proves each rule exactly, and applies the rules before and after placing the circuit on the
-chip, always choosing by scheduled device time. The device is a model of IBM Kingston; nothing was run on the real chip.
+chip, always choosing by scheduled device time. The device is a model of IBM Kingston; one small test of 12 circuits ran on the real chip (`experiments/v2/README.md`, Section 16.16).
 
 * **Report:** [`report/final/report.pdf`](report/final/report.pdf)
 * **Every experiment, with its script, numbers and limits:** [`experiments/v2/README.md`](experiments/v2/README.md)
