@@ -212,7 +212,7 @@ RESULTS = ("mapping_search", "final_compare", "final_compare_rows", "blind_test"
            "standard_suites", "coverage_clifford", "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford",
            "census_clifford_t", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "matcher_reach", "rule_length",
            "gates_for_feedforward", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives", "follow_up", "best_of_both", "wide_test",
-           "wide_test_circuits", "wide_test_verify", "dynamic_test", "dynamic_test_losses", "blind_test_rows", "rules_test")
+           "wide_test_circuits", "wide_test_verify", "dynamic_test", "blind_test_rows", "rules_test", "conditionals_test")
 
 
 def fill(tex, name, rows):
@@ -332,12 +332,15 @@ def claims(R):
         yield (f"it is shorter than qlin on {g['win']} of {g['circuits']} circuits, equal on {g['tie']} and longer on {g['loss']}, and takes {less(g['ratio'])} less time "
                f"(95\\% interval {less(g['ci95'][1])} to {less(g['ci95'][0])})")
         yield f"shorter on {n['win']} and longer on {n['loss']}, and takes {100 * n['ratio'] - 100:.1f}\\% more time (ratio {n['ci95'][0]:.2f} to {n['ci95'][1]:.2f})"
-    tfim = {}
-    for r in R["dynamic_test_losses"]:
-        if "tfim" in r["key"]:
-            tfim.setdefault(r["key"], []).append((r["split"]["us"], r["qlin_us"]))
-    split, theirs = ([st.mean(x[i] for x in tfim[k]) for k in sorted(tfim)] for i in (0, 1))
-    yield "take {:.1f}, {:.1f} and {:.1f}~$\\mu$s with the unchanged compiler, against {:.1f}, {:.1f} and {:.1f}~$\\mu$s for qlin".format(*split, *theirs)
+    n1, n2 = R["conditionals_test"]["claim_1_new_against_old"], R["conditionals_test"]["claim_2_new_against_qlin"]
+    x, y = n1["all"], n2["all"]
+    if x["win"] == y["win"] == x["circuits"] == 27 and x["verdict"] == y["verdict"] == "holds" and x["families"] == 7:
+        yield (f"takes {less(x['ratio'])} less time than the old one (95\\% interval {less(x['ci95'][1])} to {less(x['ci95'][0])}) and {less(y['ratio'])} less than qlin "
+               f"({less(y['ci95'][1])} to {less(y['ci95'][0])}), and is shorter on all 27 both times")
+        yield f"{n1['textbook']['circuits']} of the 27 circuits we wrote ourselves, knowing the fix, and the other {n1['dynamarq']['circuits']} come"
+    ising = [v["ours_shorter_than_tool"] for v in n2["per_circuit"] if "tfim" in v["key"]]
+    if len(ising) == 4 and min(ising) > 0:
+        yield f"on the four TFIM circuits it is ahead of qlin by at most {max(ising):.1f}\\%"
     T = R["rules_test"]
     o, k, l = (T[x]["on_against_control"] for x in ("qiskit", "quspect", "qlin"))
     if [T[x]["verdict"] for x in ("qiskit", "quspect", "qlin")] == ["fails", "holds", "not shown"]:
