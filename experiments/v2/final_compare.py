@@ -24,6 +24,7 @@ that kills its process twice is written down as crashed and skipped.
   python experiments/v2/final_compare.py --part mirage --workers 4
 """
 import argparse
+import gzip
 import json
 import math
 import os
@@ -80,10 +81,21 @@ def repeat(run, inputs, seed, budget):
     return {"ns": round(best * 1e9, 1), "runs": n, "budget_s": round(budget, 2)}
 
 
+def keep(key, seed, arm, circ):
+    """With KEEP_OUTPUTS set to a folder, the finished circuits of O3 and of the tool are kept there."""
+    folder = os.environ.get("KEEP_OUTPUTS")
+    if folder:
+        from qiskit import qpy
+        os.makedirs(folder, exist_ok=True)
+        with gzip.open(os.path.join(folder, f"{key}.{seed}.{arm}.qpy.gz"), "wb") as fh:
+            qpy.dump(circ, fh)
+
+
 def run_job(key, path, seed):
     pre = P.o3_circuit(key, path)
     P._setup()
     out, d, s = P.plain(pre, seed)
+    keep(key, seed, "o3", out)
     row = {"qubits": pre.num_qubits, "dynamic": C.is_dynamic(pre), "o3": describe(out, d, s), "ours": ours(pre, seed)}
     if "if_else" in pre.count_ops():
         row["ours_gates"] = ours(pre, seed, GATES)
@@ -95,7 +107,9 @@ def run_job(key, path, seed):
         else:
             circs, run, row["tool_name"] = list(C.inputs(key, path).values()), C.quspect, "quspect"
     if circs:
-        runs = [describe(*run(c, seed)[:3]) for c in circs]
+        found = [run(c, seed)[:3] for c in circs]
+        keep(key, seed, "tool", min(found, key=lambda r: r[1])[0])
+        runs = [describe(*f) for f in found]
         row["tool"] = {**min(runs, key=lambda r: r["ns"]), "s": round(sum(r["s"] for r in runs), 3), "each_ns": [r["ns"] for r in runs]}
     if seed < TIME_SEEDS:
         row["o3_time"] = repeat(P.plain, [pre], seed, budget)

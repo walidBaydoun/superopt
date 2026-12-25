@@ -2175,6 +2175,181 @@ Every circuit of both tests, each in one kind:
   SWAPs have to be placed.
 
 
+### 16.9 A test of the claim about wide circuits (`wide_test.py`)
+
+**The claim holds: on 100 new wide circuits ours are 18% shorter than quspect's on average (R = 0.823, 0.754 to 0.890), with 72 wins, 1 tie and 27 losses. The lead
+comes from one half of them. On reversible logic the two are level.** Section 16.8 had found after the fact that ours wins on wide circuits, so this test was written
+down first: claim, verdict and circuits were committed before any compiler ran on them (the plan below is as committed), and the search was not changed.
+
+| ours against | circuits | R (95% interval) | win / tie / loss |
+|---|---|---:|---:|
+| **quspect (the claim)** | all 100 | **0.823 (0.754 to 0.890)** | 72 / 1 / 27 |
+| | logic, 50 | 0.991 (0.936 to 1.050) | 28 / 0 / 22 |
+| | other, 50 | 0.683 (0.580 to 0.787) | 44 / 1 / 5 |
+| quspect, our compile time | all 100 | 0.819 (0.750 to 0.886) | 73 / 1 / 26 |
+| O3 | all 100 | 0.569 (0.504 to 0.633) | 92 / 8 / 0 |
+| O3, our compile time | all 100 | 0.627 (0.555 to 0.696) | 92 / 8 / 0 |
+
+* Mean cut against O3: ours 37.3% ± 4.5, quspect 27.3% ± 4.3. 1,000 runs, no error, every output on Kingston's gates and couplers.
+* **Worst losses:** `multiplier_qft_r17_20` (ours 49% longer), `adder_ripple_v95` with 20 and 50 (48% and 44%), Qualtran's adders and subtractors (up to 28%).
+* **Largest wins:** `iqp_embedding_50` (88% shorter), TKET's Pauli-gadget circuits (71 to 79%). They pull the mean ratio, so it should be quoted with the wins.
+* **Checked by simulation** (`wide_test_verify.py`, seed 0, compiled again on the cloud machine): the 45 circuits with up to 22 qubits, from |0> and from a random product state.
+  All 90 quspect outputs and 42 of our 45 were simulated; three of ours use too many wires. 40 of our 42 agree with the input to better than 1e-12 (total variation). `copula_20` differs
+  by 2.5e-5 and `hhl_20` by 2.2e-5 from a random state (1e-8 from |0>); one quspect output of `hhl_20` differs by 1.2e-5. Our part is exact there: the circuits before and after our
+  rules agree to 1e-14. The difference comes in with Qiskit's level 3 passes that run after them, which round off rotations of about 1e-4 and less. The 55 wider circuits were not
+  simulated.
+
+**The plan, as committed before the run:**
+
+* **Claim.** On circuits that use 17 to 156 qubits, ours is shorter on Kingston than quspect's.
+* **Verdict.** R is the geometric mean of ours / quspect's over the circuits, with a 95% interval over whole families. The claim *holds* if the whole interval is
+  below 1 and ours wins more than half of the circuits. It *fails* if R is 1 or more or quspect wins more circuits. Otherwise it is *not shown*.
+* **Circuits.** 100 with 17 to 128 used qubits, from 74 families: 50 reversible Boolean ones (adders, multipliers, comparators, Toffoli chains, hwb, table
+  lookup), where quspect is strong, and 50 others. Families of the earlier tests are left out unless quspect was the better one there. The rule is in the
+  head of `wide_test.py`; the circuits that were left out, with the reason, are in `results/wide_test_circuits.json`.
+* **Enlarged before the run.** The first list had 50 circuits from 44 families (804ee3c). It was enlarged for a clearer answer, before any compiler had run on
+  any of them; all 50 are still in. More sizes of the same families hardly help, so two more public libraries were added for new families: Qualtran
+  (its circuits were checked against its own classical functions at small sizes) and PennyLane. Claim and verdict are the same.
+* **Size of the test.** 10 seeds. On made-up results that spread about as much as those of the blind test (0.2 between families, 0.1 within them, in ln of the ratio), the
+  claim comes out as holding in about 98% of tests if ours is truly 10% shorter (87% with the first list), 78% if 7% (58%), 51% if 5% (35%), and 2 to 3% if there is
+  no difference. The suite's wide circuits spread more, and then the chances are lower.
+* **Known limits.** 15 of the 50 reversible circuits are Toffoli chains, and many of the others are adders or comparators built on ripple carries. No circuit has more than
+  3,000 operations. MIRAGE and qlin are not part of it.
+
+| half | circuits (qubits used) |
+|---|---|
+| logic | qiskit_adder_ripple_v95_50 (51), qualtran_qrom_20 (20), qiskit_mcx_n_clean_m15_20 (20), veriq_permanent3x3p3 (20), qiskit_mcmt_vchain_20 (20), qualtran_multi_and_20 (21), qiskit_adder_ripple_c04_50 (50), veriq_hwb14ps (18), qualtran_less_than_constant_20 (20), qualtran_controlled_greater_than_20 (21), qiskit_mcx_2_dirty_kg24_50 (50), veriq_mod1024adder (20), qiskit_mcx_1_clean_kg24_20 (20), veriq_adder_n70 (70), qualtran_add_50 (50), qiskit_multiplier_cumulative_h18_20 (20), qualtran_comparator_20 (20), qualtran_hamming_weight_100 (100), qiskit_mcx_1_dirty_kg24_20 (20), qiskit_mcx_n_dirty_i15_50 (51), qualtran_subtract_from_100 (101), qiskit_integer_comparator_2s_100 (99), qiskit_multiplier_qft_r17_20 (20), mqt_half_adder_50 (51), qiskit_adder_ripple_r25_20 (21), mqt_full_adder_100 (100), qualtran_greater_than_100 (102), qualtran_subtract_50 (50), qualtran_controlled_add_100 (100), qualtran_less_than_equal_50 (50), qiskit_mcx_2_clean_kg24_20 (20), qualtran_out_of_place_adder_50 (52), qiskit_mcx_1_clean_b95_50 (50), qiskit_weighted_sum_carry_20 (21), qualtran_add_constant_50 (50), qiskit_mcx_n_dirty_m15_20 (20), qiskit_adder_ripple_v95_20 (21), qiskit_mcx_n_clean_m15_100 (101), qiskit_mcmt_vchain_100 (100), qualtran_multi_and_50 (51), qiskit_adder_ripple_c04_20 (20), veriq_hwb13ps (17), qualtran_less_than_constant_100 (100), qualtran_controlled_greater_than_50 (51), qiskit_mcx_2_dirty_kg24_20 (20), qiskit_mcx_1_clean_kg24_50 (50), veriq_adder_n79 (79), qualtran_add_100 (101), qualtran_comparator_100 (100), qualtran_hamming_weight_50 (51) |
+| other | pennylane_mera_20 (32), pennylane_simplified_two_design_50 (50), qiskit_pauli_two_design_20 (20), qiskit_heisenberg_2d_20 (20), mqt_bmw_quark_copula_20 (20), pennylane_random_layers_20 (20), qiskit_fermi_hubbard_50 (50), mqt_hhl_20 (20), qiskit_cz_depth_line_20 (20), qiskit_unitary_overlap_100 (100), pennylane_particle_conserving_u2_20 (20), benchpress_square_heisenberg_N36 (36), qiskit_random_iqp_20 (20), tket_pf1_20_before (20), qiskit_cnot_pmh_20 (20), qiskit_ising_2d_100 (100), pennylane_qdrift_50 (50), pennylane_qaoa_embedding_20 (20), pennylane_fermionic_single_100 (101), pennylane_basis_rotation_20 (24), pennylane_fermionic_double_20 (20), qiskit_hidden_linear_function_20 (20), qiskit_cnot_kms_20 (20), pennylane_iqp_embedding_50 (50), qiskit_cnot_phase_aam_50 (50), pennylane_swap_network_20 (20), pennylane_mps_50 (50), mqt_simon_50 (49), mqt_bmw_quark_cardinality_20 (20), qiskit_random_pauli_strings_50 (49), pennylane_ttn_50 (64), tket_pf2_30_before (30), pennylane_particle_conserving_u1_20 (20), qiskit_excitation_preserving_50 (50), qiskit_pauli_feature_map_20 (20), pennylane_strongly_entangling_20 (20), pennylane_basic_entangler_100 (100), qiskit_zz_feature_map_20 (20), pennylane_mera_100 (128), pennylane_simplified_two_design_20 (20), qiskit_pauli_two_design_100 (100), qiskit_heisenberg_2d_50 (50), pennylane_random_layers_50 (50), qiskit_fermi_hubbard_20 (20), qiskit_unitary_overlap_20 (20), pennylane_particle_conserving_u2_100 (100), benchpress_square_heisenberg_N25 (25), tket_pf1_30_before (30), qiskit_cnot_pmh_50 (50), qiskit_ising_2d_50 (50) |
+
+
+### 16.10 Ours against qlin on new dynamic circuits (`dynamic_test.py`)
+
+**The claim holds: with the gates option ours are 23% shorter than qlin's on average (R = 0.772, 0.705 to 0.829), with 41 wins, 5 ties and 4 losses. The normal version,
+without gates in place of feed-forward, is not ahead: R = 1.016 (0.908 to 1.098), 29 wins, 5 ties and 16 losses.** Had the normal version carried the claim, as
+first planned (see "Changed before anything ran" below), the verdict would have been "fails". The lead over qlin therefore rests on the gates option.
+
+| group | circuits | with the gates option / qlin | win / tie / loss | normal version / qlin | win / tie / loss |
+|---|---:|---:|---:|---:|---:|
+| all | 50 | 0.772 (0.705 to 0.829) | 41 / 5 / 4 | 1.016 (0.908 to 1.098) | 29 / 5 / 16 |
+| gates | 11 | 0.690 (0.538 to 0.887) | 10 / 0 / 1 | 1.032 (0.847 to 1.254) | 6 / 0 / 5 |
+| codes | 4 | 0.556 (0.370 to 0.637) | 4 / 0 / 0 | 0.556 (0.370 to 0.637) | 4 / 0 / 0 |
+| patterns | 10 | 0.621 (0.550 to 0.679) | 10 / 0 / 0 | 1.580 (1.050 to 1.984) | 2 / 0 / 8 |
+| arithmetic | 11 | 0.829 (0.783 to 0.874) | 11 / 0 / 0 | 0.829 (0.783 to 0.874) | 11 / 0 / 0 |
+| algorithms | 11 | 1.076 (0.893 to 1.296) | 3 / 5 / 3 | 1.076 (0.893 to 1.296) | 3 / 5 / 3 |
+| random | 3 | 0.844 (0.844 to 0.844) | 3 / 0 / 0 | 0.844 (0.844 to 0.844) | 3 / 0 / 0 |
+| all, qlin with our compile time | 50 | 0.840 (0.770 to 0.900) | 39 / 6 / 5 | 1.106 (0.989 to 1.194) | 25 / 6 / 19 |
+
+* Mean cut against O3: 33.9% ± 8.1 with the gates option, 19.7% ± 5.5 for the normal version, 18.7% ± 7.5 for qlin. 500 runs, no error left, every output on Kingston's gates and
+  couplers.
+* **Rerun:** `random_dynamic_4` and `_8` first ended in an error of the simulation that checks our outputs, which did not know a bitwise NOT in a condition. It was fixed
+  (the search was not touched) and their 20 runs repeated. The 48 circuits before that gave the same verdicts (R = 0.770 and 1.026).
+* **Checked by simulation:** ours on the 32 circuits with up to 10 qubits, all seeds, from a random product state: equal to 1e-13 except on `wire_cut_4`, `_6`, `_8` and `random_dynamic_8`. There
+  one of our passes drops a reset that comes first on its qubit, which is right only from |0>, where the device starts. From |0> their outputs are equal as well, to 1e-13 (3 to 4 seeds each).
+* **Why the four losses** (`dynamic_test_losses.py`, looked at afterwards). TFIM and `fanout_5` have one `if` that acts on several qubits. `feedforward.py` only replaces an `if` on one
+  qubit, so the gates option left them alone, while qlin replaced them. Written as one `if` per qubit, which is the same program, the unchanged search gives (µs, 3 seeds):
+
+  | circuit | qlin | ours, as in the test | ours, one `if` per qubit |
+  |---|---:|---:|---:|
+  | `tfim_3_2` | 5.53 | 8.63 | 5.43 |
+  | `tfim_3_5` | 13.47 | 18.06 | 13.39 |
+  | `tfim_5_2` | 5.60 | 8.66 | 5.46 |
+  | `fanout_5` | 4.40 | 5.65 | 3.17 |
+
+  This is a diagnosis and does not change the result above. A version with this gap closed has to be tested on circuits that have not been looked at.
+
+**The plan, as committed before the run.** No compiler result on these circuits had been looked at. qlin was only asked whether it can compile them, and what it returned was thrown away. In the blind test
+(Section 16.7) ours was ahead of qlin on average, but the whole lead came from error correction: on the other circuits both were level. This test asks the
+question again on circuits of many kinds.
+
+* **Claim.** On dynamic circuits that qlin can compile, ours is shorter on Kingston than qlin's. Ours is the version that may put gates in place of feed-forward
+  (Section 16.1). That replacement is a textbook method, neither ours nor qlin's, and qlin uses it too, so this compares the full tools. The normal version without it is
+  reported right beside it, whatever comes out, and decides nothing. If the claim holds, it says that our optimizer beats qlin's, not that our rules do: what the
+  rules add is the question of Section 16.11.
+* **Verdict.** As in Section 16.9: the claim *holds* if the whole 95% interval of R is below 1 and ours wins more than half of the circuits, it *fails* if R is 1
+  or more or qlin wins more circuits, and otherwise it is *not shown*. The interval is over whole families, within each group.
+* **Circuits.** 50 with 3 to 25 qubits, from 30 families in 6 groups, at most 12 of one group and 3 of one family. No circuit of the suite or of the blind test is in. Families of the
+  earlier tests are left out unless qlin was the better one there (fan-out, long-range CNOT, CNOT ladder, teleportation, measurement patterns). Those are in at new
+  sizes, which works against us. Sources: DynamarQ, MQT Bench, QASMBench, OpenQASM's examples, Stim, graphix, Qualtran, PennyLane, qiskit-addon-cutting and the
+  random dynamic circuits of BQCP (`dynamic_test_export.py`). The full rule is in the head of `dynamic_test.py`, the circuits left out are in
+  `results/dynamic_test_circuits.json`.
+* **Checks of the circuits.** The arithmetic circuits and the measurement patterns with up to 13 qubits were simulated: for several random measurement outcomes each
+  gives the same final state, and the arithmetic ones turn classical inputs into classical outputs.
+* **Known limits.** qlin simulates every program, so the circuits have at most 12 qubits or are Clifford circuits. 10 of the 50 have mid-circuit measurements or
+  resets but no conditional gate, and there qlin has little to work on. No circuit has a measurement inside a conditional block.
+* **What to expect.** 21 of the 50 circuits are long-range gates, teleportation and measurement patterns. In the blind test the normal version took 1.4 to 4.3 times as
+  long as qlin's on four such circuits (fan-out, CNOT ladder, long-range CNOT, an MBQC chain), so it may well lose here. With the gates option ours won 23 of
+  the 25 circuits there and lost on the fan-out and the MBQC chain. The six groups are reported one by one to show where each tool is ahead.
+* **Changed before anything ran.** At first the normal version carried the claim (2c95c9f). It was changed to the version with the gates option because qlin has that method
+  too. The choice was made after seeing the option do well in the blind test, but none of those circuits is in this list. The circuits, the measure and the verdict rule
+  are the same. Before that, a second claim about ours on top of qlin's programs was planned here for a short time, and it became the test of Section 16.11.
+* **Order of the night, changed just before the start.** This test runs first, then the one of Section 16.9, then the one of Section 16.11. At first Section 16.9 was to go
+  first. Only the order changed. The result of this test is read while the other two still run, and nothing in them is changed after that.
+
+| group | circuits (qubits) |
+|---|---|
+| gates | fanout_5 (11), cnot_ladder_8 (15), long_range_cnot_12 (14), long_range_cnot_sparse_12 (25), chain_teleport_2 (5), teleportation_12 (12), fanout_8 (17), cnot_ladder_5 (9), long_range_cnot_6 (8), long_range_cnot_sparse_6 (13), chain_teleport_3 (7) |
+| codes | color_code_3_4 (10), shors_nine_qubit_code_17 (17), color_code_3_2 (10), color_code_3_3 (10) |
+| patterns | mbqc_ising_2_2_ahead (10), mbqc_toffoli_1_ahead (11), mbqc_rotation_3_ahead (5), mbqc_fourier_2_ahead (6), mbqc_ansatz_3_ahead (12), mbqc_ising_2_1_ahead (7), mbqc_rotation_3 (7), mbqc_ansatz_2_ahead (8), mbqc_ising_2_1 (12), mbqc_rotation_7_ahead (9) |
+| arithmetic | pennylane_select_8 (8), qualtran_add_4 (11), qualtran_controlled_add_3 (12), pennylane_semi_adder_2 (5), qualtran_add_constant_4 (11), qualtran_less_than_constant_3 (8), qualtran_out_of_place_adder_3 (10), qualtran_multi_and_5 (9), qualtran_subtract_4 (11), pennylane_controlled_semi_adder_3 (9), qualtran_qrom_6 (8) |
+| algorithms | tfim_5_2 (9), wire_cut_4 (5), mlqae_3 (3), shor_n5_5 (5), gate_cut_10 (10), tfim_3_5 (5), wire_cut_6 (7), gate_cut_8 (8), tfim_3_2 (5), wire_cut_8 (9), gate_cut_4 (4) |
+| random | random_dynamic_3 (3), random_dynamic_4 (4), random_dynamic_8 (8) |
+
+### 16.11 Do the rules help whichever tool you start from? (`rules_test.py`)
+
+**Not shown. Only one of the three claims holds, so "the rules help whichever tool you start from" cannot be said.** On circuits that quspect has finished, our optimizer with its
+rules is 4.8% shorter than the same optimizer without them at the same compile time. From O3's circuits the claim fails, and from qlin's it is not shown.
+
+| start | circuits | rules on / control (the claim) | win / tie / loss | verdict | rules on / off, one run each | win / tie / loss |
+|---|---:|---:|---:|---|---:|---:|
+| O3 | 150 | 0.965 (0.929 to 0.996) | 55 / 21 / 74 | fails | 0.942 (0.906 to 0.971) | 99 / 32 / 19 |
+| quspect | 100 | 0.952 (0.902 to 0.990) | 56 / 9 / 35 | holds | 0.920 (0.873 to 0.957) | 81 / 17 / 2 |
+| qlin | 50 | 0.989 (0.981 to 1.001) | 28 / 9 / 13 | not shown | 0.976 (0.969 to 0.982) | 38 / 9 / 3 |
+
+The control is "rules off" with other seeds for the compile time that "rules on" took, on average 4 to 10 runs. "Rules on / off" has no such control and gives the rules more tries.
+
+* **A few circuits carry the means** (looked at afterwards). Without the five best circuits the ratios are 0.996, 0.993 and 0.997, and the medians are 1.000, 0.996 and 0.991. The best
+  ones are teleportation, TKET's Pauli-gadget circuits (`tket_pf*`) and `qaoa_embedding_20`, 42 to 70% shorter.
+* **From O3 it depends on the kind of circuit** (looked at afterwards). On reversible logic the rules cost: 1.035, with 5 wins and 45 losses. There the time is better spent on more routings. On the
+  dynamic circuits they help: teleportation and long-range gates 0.756, measurement patterns 0.834, arithmetic 0.973 (10 of 11 won).
+* **The whole optimizer on finished circuits**, rules on against the circuit it started from: O3 0.846 (0.805 to 0.880), qlin 0.920 (0.899 to 0.934), quspect 1.011 (0.950 to 1.062, 42 wins and 56
+  losses). It maps the circuit again and does not keep the one it was given. So after quspect it should not replace the circuit; the shorter one should be kept (Section 16.12).
+* 900 runs, no error, every output on Kingston's gates and couplers. The outputs of the 64 starts with up to 10 qubits were simulated: equal, except `random_dynamic_8` in 5 of 6 runs from a random
+  state, for the reason in Section 16.10. From |0> they are equal to 1e-13.
+
+**The plan, as committed before the run.** Written down before any result of Sections 16.9 to 16.11 existed. The finished circuits of O3, quspect and qlin from those two tests go through our optimizer with the
+rules on and with the rules off.
+
+* **Claims.** Three, one for each start: O3 (all 150 circuits), quspect (the 100 wide ones), qlin (the 50 dynamic ones). On the circuits that this tool has finished, our
+  optimizer with its rules is shorter than the same optimizer without them. "The rules help whichever tool you start from" is said only if all three hold.
+* **Only the rules differ.** Both arms get the same circuit and use the same router. With the rules off neither the rules before routing nor those after it run, and
+  the any-angle rules are off too. One thing is not equal by itself: with the rules on three versions of the circuit are routed, not one, so there are more
+  tries. The control therefore repeats "rules off" with other seeds for the compile time that "rules on" took, and the fastest one counts. The claims are
+  about "rules on" against this control.
+* **Verdict.** For each claim as in Section 16.9.
+* **Size.** 3 seeds. MIRAGE is not part of it, because our router would redo its work, and no tools are stacked.
+
+
+### 16.12 Two tools together: keep the shorter circuit (`best_of_both.py`)
+
+**Computed after the results, from the saved rows. No claim about it was fixed in advance.** Each tool wins on some circuits, so both can be run and the shorter circuit kept. That can
+never be longer than either one, by construction, and it costs both compile times. The question is therefore whether it is more than extra tries: in the control each tool alone gets
+at least the compile time of both (ours: the mean shortest of k of the ten seeds; the other tool: its run and its reruns for our compile time, five seeds).
+
+| test, other tool | circuits | cut: ours | cut: the tool | cut: both | cut: ours, more tries | both / ours with more tries | both / the tool with more tries |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| suite, quspect (Section 16.6) | 105 | 24.0% | 15.5% | 26.0% | 24.8% | 0.978 (0.956 to 0.997) | 0.851 (0.797 to 0.898) |
+| blind test, quspect (16.7) | 72 | 30.1% | 32.8% | 36.3% | 32.1% | 0.932 (0.908 to 0.955) | 0.964 (0.941 to 0.985) |
+| wide test, quspect (16.9) | 100 | 37.2% | 27.3% | 39.3% | 38.5% | 0.986 (0.965 to 1.004) | 0.814 (0.744 to 0.879) |
+| suite, qlin, gates option | 9 | 56.4% | 14.6% | 56.4% | 57.0% | 1.010 (1.002 to 1.022) | 0.520 (0.402 to 0.660) |
+| blind test, qlin, gates option | 25 | 27.1% | 10.8% | 31.3% | 27.5% | 0.937 (0.822 to 1.010) | 0.827 (0.774 to 0.879) |
+| dynamic test, qlin, gates option (16.10) | 50 | 33.9% | 18.7% | 36.2% | 34.2% | 0.980 (0.932 to 1.011) | 0.816 (0.754 to 0.877) |
+| dynamic test, qlin, normal version | 50 | 19.7% | 18.7% | 29.5% | 20.1% | 0.861 (0.769 to 0.955) | 0.945 (0.889 to 0.995) |
+
+* **With quspect** both together are shorter than ours with more tries on the suite and on the blind test. On the wide test the interval just includes 1.
+* **With qlin** this is not shown once ours has its gates option: no interval lies below 1. The normal version of ours does gain from qlin.
+* Against the other tool alone, both together are clearly shorter in every test.
+
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -2277,6 +2452,12 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/time_search.py --part room --workers 2`, `--part verify`, then `--part summary` | about 15 min + verify | `results/time_search.json`, `time_search_rows.jsonl.gz` |
 | `python experiments/v2/final_compare.py --part run --seeds 10 --workers 4`, `--part mirage` (laptop; needs `quspect==0.6.4`, qlin's programs, MIRAGE's routes in `results/compare_mirage_routes*.tgz`), then `final_compare_summary.py` | about 4 h | `results/final_compare.json`, `final_compare_rows.jsonl.gz` |
 | `python experiments/v2/blind_test.py --part unpack`, then `--part run --seeds 10 --workers 4` (laptop; needs `quspect==0.6.4`), then `blind_test_summary.py`, `blind_test_verify.py` | about 3 h | `results/blind_test.json`, `blind_test_rows.jsonl.gz`, `blind_test_verify.json` |
+| `python experiments/v2/wide_test.py --part unpack`, `--part run --seeds 10 --workers 4`, then `--part summary` (laptop; needs `quspect==0.6.4`) | 3.5 h | `results/wide_test.json`, `wide_test_rows.jsonl.gz` |
+| `python experiments/v2/dynamic_test.py --part unpack`, `--part run --seeds 10 --workers 4`, then `--part summary` (laptop) | 8 min | `results/dynamic_test.json`, `dynamic_test_rows.jsonl.gz` |
+| `python experiments/v2/rules_test.py --part run --seeds 3 --workers 4`, then `--part summary` (laptop; needs the circuits that the two tests above keep) | 2.4 h | `results/rules_test.json`, `rules_test_rows.jsonl.gz` |
+| `python experiments/v2/overnight.py --order dynamic,wide,rules --workers 4` (the three tests above, one after the other) | the sum | all of them |
+| `python experiments/v2/wide_test_verify.py --workers 3`, `dynamic_test_losses.py --seeds 3 --workers 3` (cloud, 4 cores) | see the sections | `results/wide_test_verify.json`, `dynamic_test_losses.json` |
+| `python experiments/v2/best_of_both.py` | seconds | `results/best_of_both.json` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

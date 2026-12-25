@@ -1,0 +1,908 @@
+{
+ "circuits": 45,
+ "not_legal": [],
+ "ours": {
+  "outputs": 45,
+  "simulated": 42,
+  "largest": 2.5082825462429738e-05,
+  "over_1e-9": [
+   [
+    "wide_mqt_bmw_quark_copula_20",
+    "ours",
+    [
+     2.5082825462429738e-05,
+     2.4973128505312073e-05
+    ]
+   ],
+   [
+    "wide_mqt_hhl_20",
+    "ours",
+    [
+     9.559439240734695e-09,
+     2.223838717009435e-05
+    ]
+   ]
+  ],
+  "not_simulated": [
+   [
+    "wide_qiskit_multiplier_cumulative_h18_20",
+    "ours",
+    "not simulated"
+   ],
+   [
+    "wide_veriq_permanent3x3p3",
+    "ours",
+    "not simulated"
+   ],
+   [
+    "wide_qiskit_weighted_sum_carry_20",
+    "ours",
+    "not simulated"
+   ]
+  ]
+ },
+ "quspect": {
+  "outputs": 90,
+  "simulated": 90,
+  "largest": 1.1981200111490325e-05,
+  "over_1e-9": [
+   [
+    "wide_mqt_hhl_20",
+    "quspect.orig",
+    [
+     7.180402141460746e-10,
+     1.1981200111490325e-05
+    ]
+   ]
+  ],
+  "not_simulated": []
+ },
+ "rows": {
+  "wide_qiskit_zz_feature_map_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    2.1681907867891824e-15,
+    6.483244804104611e-16
+   ],
+   "quspect.pre": [
+    2.39663938431193e-15,
+    1.1078608660316854e-15
+   ],
+   "quspect.orig": [
+    2.39663938431193e-15,
+    1.1078608660316854e-15
+   ]
+  },
+  "wide_qiskit_mcx_n_clean_m15_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    5.662137425588333e-15,
+    4.6952431190863795e-15
+   ],
+   "quspect.pre": [
+    4.6629367034256614e-15,
+    4.170678080464572e-15
+   ],
+   "quspect.orig": [
+    4.6629367034256614e-15,
+    4.170678080464572e-15
+   ]
+  },
+  "wide_pennylane_random_layers_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.5532971014468428e-14,
+    1.559181549347124e-14
+   ],
+   "quspect.pre": [
+    1.1864456537284976e-14,
+    3.729065649657246e-14
+   ],
+   "quspect.orig": [
+    8.967562621241552e-15,
+    1.6571385191535335e-14
+   ]
+  },
+  "wide_qiskit_pauli_feature_map_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    4.056616290613796e-15,
+    2.4643817982492227e-15
+   ],
+   "quspect.pre": [
+    1.5226722523294742e-15,
+    1.8677612141661105e-15
+   ],
+   "quspect.orig": [
+    1.5745208877335506e-15,
+    1.5868324228908486e-15
+   ]
+  },
+  "wide_qiskit_mcmt_vchain_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    6.328271240363425e-15,
+    7.126257403018805e-15
+   ],
+   "quspect.pre": [
+    3.996802888784652e-15,
+    1.238301838789014e-13
+   ],
+   "quspect.orig": [
+    4.32986979603814e-15,
+    4.591909631495788e-15
+   ]
+  },
+  "wide_qualtran_controlled_greater_than_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.5210055437364645e-14,
+    1.2659550917477086e-14
+   ],
+   "quspect.pre": [
+    8.326672684688679e-15,
+    5.644758601529331e-15
+   ],
+   "quspect.orig": [
+    8.992806499463768e-15,
+    6.628157657184142e-15
+   ]
+  },
+  "wide_qiskit_adder_ripple_c04_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.4432899320127057e-14,
+    1.4573063659757342e-14
+   ],
+   "quspect.pre": [
+    7.660538881560477e-15,
+    8.525124013367152e-13
+   ],
+   "quspect.orig": [
+    8.548717289701089e-15,
+    1.6198096236255762e-14
+   ]
+  },
+  "wide_qiskit_adder_ripple_v95_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    8.659739592076265e-15,
+    7.937387252421248e-15
+   ],
+   "quspect.pre": [
+    6.439293542825909e-15,
+    4.640264984819033e-15
+   ],
+   "quspect.orig": [
+    5.44009282066329e-15,
+    4.979933964534365e-15
+   ]
+  },
+  "wide_qiskit_mcx_2_clean_kg24_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.3988810110277015e-14,
+    1.3703753778762439e-14
+   ],
+   "quspect.pre": [
+    9.103828801926482e-15,
+    1.3196373383802992e-14
+   ],
+   "quspect.orig": [
+    9.103828801926482e-15,
+    1.3196373383802992e-14
+   ]
+  },
+  "wide_qiskit_mcx_1_clean_kg24_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.0658141036401558e-14,
+    9.783909940989845e-15
+   ],
+   "quspect.pre": [
+    8.326672684688676e-15,
+    8.675199456482586e-15
+   ],
+   "quspect.orig": [
+    8.326672684688676e-15,
+    8.675199456482586e-15
+   ]
+  },
+  "wide_pennylane_particle_conserving_u2_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.0547118733939019e-14,
+    1.186201700852721e-14
+   ],
+   "quspect.pre": [
+    8.992806499463773e-15,
+    9.860056723485914e-15
+   ],
+   "quspect.orig": [
+    8.992806499463773e-15,
+    9.860056723485914e-15
+   ]
+  },
+  "wide_tket_pf1_20_before": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    5.9952459171146265e-15,
+    2.5568663521322992e-14
+   ],
+   "quspect.pre": [
+    4.774044445763688e-15,
+    5.7620939596783426e-15
+   ],
+   "quspect.orig": [
+    3.775582860476795e-15,
+    1.0967455203393845e-12
+   ]
+  },
+  "wide_qiskit_pauli_two_design_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    2.151340533505193e-15,
+    2.306183779286526e-15
+   ],
+   "quspect.pre": [
+    3.996713888997312e-15,
+    3.749352287052846e-15
+   ],
+   "quspect.orig": [
+    1.859905142539114e-15,
+    1.6810542858836496e-15
+   ]
+  },
+  "wide_qualtran_less_than_constant_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.065814103640151e-14,
+    9.273638690802612e-15
+   ],
+   "quspect.pre": [
+    7.660538870529994e-15,
+    3.105141210355365e-13
+   ],
+   "quspect.orig": [
+    7.771561172437136e-15,
+    1.9450141563612063e-13
+   ]
+  },
+  "wide_qiskit_unitary_overlap_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    3.289790811522427e-15,
+    4.002372849599414e-15
+   ],
+   "quspect.pre": [
+    1.873069820690922e-15,
+    2.386807896289063e-15
+   ],
+   "quspect.orig": [
+    2.113500321823635e-15,
+    2.046007842648079e-15
+   ]
+  },
+  "wide_mqt_bmw_quark_cardinality_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    5.859506836978617e-13,
+    6.096534023856716e-13
+   ],
+   "quspect.pre": [
+    5.578637635673142e-13,
+    6.28561111032713e-13
+   ],
+   "quspect.orig": [
+    2.5300514160206656e-15,
+    3.0164417394214773e-15
+   ]
+  },
+  "wide_pennylane_strongly_entangling_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    2.4792228518651828e-14,
+    2.4187623759674492e-14
+   ],
+   "quspect.pre": [
+    4.9027322972392976e-14,
+    5.6303697350968667e-14
+   ],
+   "quspect.orig": [
+    2.4123896519344426e-14,
+    2.1338291117544288e-14
+   ]
+  },
+  "wide_qiskit_fermi_hubbard_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    2.2204460492510364e-16,
+    8.211110984003061e-15
+   ],
+   "quspect.pre": [
+    2.220446049356037e-15,
+    3.267462384335267e-13
+   ],
+   "quspect.orig": [
+    3.774758283942943e-15,
+    1.6865762533301815e-13
+   ]
+  },
+  "wide_qiskit_cz_depth_line_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    2.1094237467877974e-14,
+    2.1114551118826142e-14
+   ],
+   "quspect.pre": [
+    1.4654943925052066e-14,
+    1.6327633269138084e-14
+   ],
+   "quspect.orig": [
+    1.4654943925052066e-14,
+    1.6327633269138084e-14
+   ]
+  },
+  "wide_qualtran_comparator_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    3.408384685599233e-14,
+    3.299779772972846e-14
+   ],
+   "quspect.pre": [
+    1.7874590696478497e-14,
+    2.5352973241640295e-13
+   ],
+   "quspect.orig": [
+    1.5765166949677434e-14,
+    1.6149443873909263e-14
+   ]
+  },
+  "wide_pennylane_particle_conserving_u1_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    9.992007221626462e-16,
+    2.27770908724271e-15
+   ],
+   "quspect.pre": [
+    6.4392935428259135e-15,
+    6.197819610031931e-15
+   ],
+   "quspect.orig": [
+    5.773159728050818e-15,
+    5.054092630160296e-15
+   ]
+  },
+  "wide_qiskit_cnot_pmh_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.1657341758564144e-13,
+    1.1888054894006105e-13
+   ],
+   "quspect.pre": [
+    5.917488721252084e-14,
+    6.236926808114766e-14
+   ],
+   "quspect.orig": [
+    5.917488721252084e-14,
+    6.236926808114766e-14
+   ]
+  },
+  "wide_pennylane_qaoa_embedding_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    7.349192192158158e-14,
+    1.4941187626661243e-13
+   ],
+   "quspect.pre": [
+    6.240520625897836e-15,
+    4.2621548704452054e-15
+   ],
+   "quspect.orig": [
+    6.240520625897836e-15,
+    4.2621548704452054e-15
+   ]
+  },
+  "wide_pennylane_simplified_two_design_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    3.2047645208653004e-15,
+    3.61845081195353e-15
+   ],
+   "quspect.pre": [
+    3.2584307679307427e-15,
+    2.4518646585676624e-15
+   ],
+   "quspect.orig": [
+    3.604364850172218e-15,
+    2.3816002988228087e-15
+   ]
+  },
+  "wide_pennylane_fermionic_double_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.2212453270876738e-14,
+    1.3842598206073226e-14
+   ],
+   "quspect.pre": [
+    8.881784197080045e-15,
+    1.501615789241035e-13
+   ],
+   "quspect.orig": [
+    8.770761895463348e-15,
+    3.9819971711278086e-13
+   ]
+  },
+  "wide_qiskit_mcx_n_dirty_m15_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.1102230246251581e-14,
+    1.0597470783544842e-14
+   ],
+   "quspect.pre": [
+    4.662936703425923e-15,
+    1.6390196679706584e-14
+   ],
+   "quspect.orig": [
+    4.662936703425923e-15,
+    1.6390196679706584e-14
+   ]
+  },
+  "wide_qualtran_multi_and_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    5.55111512312579e-15,
+    4.870652695257647e-15
+   ],
+   "quspect.pre": [
+    4.662936707552984e-15,
+    1.0573435110680585e-12
+   ],
+   "quspect.orig": [
+    4.3298697961415105e-15,
+    9.251135567498529e-14
+   ]
+  },
+  "wide_qiskit_random_iqp_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    4.4644350958103943e-14,
+    4.366953563859587e-14
+   ],
+   "quspect.pre": [
+    3.103919107920281e-14,
+    2.896204027979889e-14
+   ],
+   "quspect.orig": [
+    3.521418576828527e-14,
+    3.3730194118112194e-14
+   ]
+  },
+  "wide_qiskit_mcx_2_dirty_kg24_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    7.54951656745117e-15,
+    8.464604597856313e-15
+   ],
+   "quspect.pre": [
+    2.2204460492503134e-14,
+    2.0942847316073917e-14
+   ],
+   "quspect.orig": [
+    2.1982415887578103e-14,
+    2.0535165524965955e-14
+   ]
+  },
+  "wide_pennylane_swap_network_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.4765966227514585e-14,
+    1.3877141635017738e-14
+   ],
+   "quspect.pre": [
+    2.853273173286652e-14,
+    2.9556714830036025e-14
+   ],
+   "quspect.orig": [
+    2.930988785010413e-14,
+    2.8950663582315076e-14
+   ]
+  },
+  "wide_qiskit_mcx_1_dirty_kg24_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    2.2981616609740945e-14,
+    2.3530161253454914e-14
+   ],
+   "quspect.pre": [
+    1.765254609180331e-14,
+    3.331536581476473e-14
+   ],
+   "quspect.orig": [
+    1.7541523789340735e-14,
+    3.32834090208371e-14
+   ]
+  },
+  "wide_qiskit_adder_ripple_r25_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    6.628031457012187e-14,
+    6.394521318348914e-14
+   ],
+   "quspect.pre": [
+    2.9531932455029164e-14,
+    3.0212132367107175e-14
+   ],
+   "quspect.orig": [
+    2.8643754035329045e-14,
+    2.7775875242244818e-14
+   ]
+  },
+  "wide_qualtran_qrom_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    7.416289804496046e-14,
+    7.372850412608098e-14
+   ],
+   "quspect.pre": [
+    3.3861802251067274e-14,
+    3.388927219140816e-14
+   ],
+   "quspect.orig": [
+    3.54161144855425e-14,
+    3.4895411585230934e-14
+   ]
+  },
+  "wide_qiskit_heisenberg_2d_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.492115509664826e-14,
+    1.1876726025983808e-14
+   ],
+   "quspect.pre": [
+    1.0854102190949859e-14,
+    9.895872100863953e-15
+   ],
+   "quspect.orig": [
+    7.377287050658734e-15,
+    6.793459754444414e-15
+   ]
+  },
+  "wide_qiskit_cnot_kms_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    6.361577931102147e-14,
+    6.526438371328498e-14
+   ],
+   "quspect.pre": [
+    3.375077994860476e-14,
+    3.2627310613456055e-14
+   ],
+   "quspect.orig": [
+    2.7977620220553945e-14,
+    2.711736574313347e-14
+   ]
+  },
+  "wide_mqt_bmw_quark_copula_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    2.5082825462429738e-05,
+    2.4973128505312073e-05
+   ],
+   "quspect.pre": [
+    2.9398581306394336e-14,
+    2.78873393752001e-14
+   ],
+   "quspect.orig": [
+    3.5214394605977565e-14,
+    3.450247798783319e-14
+   ]
+  },
+  "wide_mqt_hhl_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    9.559439240734695e-09,
+    2.223838717009435e-05
+   ],
+   "quspect.pre": [
+    5.4477362933747416e-14,
+    7.608356669197255e-14
+   ],
+   "quspect.orig": [
+    7.180402141460746e-10,
+    1.1981200111490325e-05
+   ]
+  },
+  "wide_veriq_mod1024adder": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.7030821197750002e-13,
+    1.7150088222993006e-13
+   ],
+   "quspect.pre": [
+    7.605027718682325e-14,
+    7.954409524973049e-14
+   ],
+   "quspect.orig": [
+    8.804068585277496e-14,
+    8.845046460827624e-14
+   ]
+  },
+  "wide_veriq_hwb13ps": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.6397994073714968e-13,
+    1.6557782247927444e-13
+   ],
+   "quspect.pre": [
+    7.205347429817266e-14,
+    6.952357375983895e-14
+   ],
+   "quspect.orig": [
+    9.026113190202528e-14,
+    8.915772425769344e-14
+   ]
+  },
+  "wide_qiskit_multiplier_qft_r17_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    2.2570834091802382e-13,
+    5.746652244728069e-13
+   ],
+   "quspect.pre": [
+    1.053601650369275e-13,
+    1.0821124772703275e-13
+   ],
+   "quspect.orig": [
+    1.0291767438275782e-13,
+    1.1258009770476977e-13
+   ]
+  },
+  "wide_veriq_hwb14ps": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    1.97397653778355e-13,
+    1.9860217270162078e-13
+   ],
+   "quspect.pre": [
+    8.237854842718665e-14,
+    7.964069949637108e-14
+   ],
+   "quspect.orig": [
+    9.27036225562006e-14,
+    9.415900037966001e-14
+   ]
+  },
+  "wide_qiskit_hidden_linear_function_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": [
+    3.5410872198631937e-14,
+    3.38305304676983e-14
+   ],
+   "quspect.pre": [
+    1.820305397978424e-14,
+    1.7430436185561294e-14
+   ],
+   "quspect.orig": [
+    2.0536996091220282e-14,
+    2.667502881916887e-14
+   ]
+  },
+  "wide_qiskit_multiplier_cumulative_h18_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": "not simulated",
+   "quspect.pre": [
+    1.1657341758564154e-13,
+    1.162530988030389e-13
+   ],
+   "quspect.orig": [
+    1.0547118733938998e-13,
+    1.0610020474270644e-13
+   ]
+  },
+  "wide_veriq_permanent3x3p3": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": "not simulated",
+   "quspect.pre": [
+    8.149037000748652e-14,
+    8.253381694109064e-14
+   ],
+   "quspect.orig": [
+    8.426592756904942e-14,
+    8.907861049025218e-14
+   ]
+  },
+  "wide_qiskit_weighted_sum_carry_20": {
+   "legal": {
+    "ours": true,
+    "quspect.pre": true,
+    "quspect.orig": true
+   },
+   "ours": "not simulated",
+   "quspect.pre": [
+    1.0758061108617776e-13,
+    1.0732491958923016e-13
+   ],
+   "quspect.orig": [
+    1.1346479311669119e-13,
+    1.1330078525840693e-13
+   ]
+  }
+ }
+}

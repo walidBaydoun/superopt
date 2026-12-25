@@ -1,0 +1,426 @@
+{
+ "note": "computed after the results, from the saved rows; the shorter of the two circuits for every circuit and seed",
+ "final_compare_quspect": {
+  "circuits": 105,
+  "seeds": [
+   10
+  ],
+  "cut_against_o3": {
+   "ours": 23.97,
+   "tool": 15.47,
+   "best_of_both": 26.02
+  },
+  "cut_smaller_mean": 25.97,
+  "control": {
+   "cut_against_o3": {
+    "ours_more_tries": 24.82,
+    "tool_more_tries": 16.65
+   },
+   "ours_tries_mean": 3.5,
+   "circuits_at_most_tries": 2,
+   "best_over_ours_more_tries": [
+    0.9784,
+    0.9557,
+    0.9969
+   ],
+   "best_over_tool_more_tries": [
+    0.8507,
+    0.7968,
+    0.8984
+   ]
+  },
+  "best_over_ours": [
+   0.9661,
+   0.9432,
+   0.9848
+  ],
+  "best_over_tool": [
+   0.838,
+   0.7834,
+   0.887
+  ],
+  "circuits_where_the_tool_helps_ours": 25,
+  "circuits_where_ours_helps_the_tool": 78,
+  "compile_s": {
+   "ours": 7.85,
+   "tool": 9.83,
+   "both": 17.68
+  }
+ },
+ "final_compare_qlin": {
+  "circuits": 9,
+  "seeds": [
+   10
+  ],
+  "cut_against_o3": {
+   "ours": 30.22,
+   "tool": 14.58,
+   "best_of_both": 30.51
+  },
+  "cut_smaller_mean": 30.51,
+  "control": {
+   "cut_against_o3": {
+    "ours_more_tries": 30.27,
+    "tool_more_tries": 16.1
+   },
+   "ours_tries_mean": 2.56,
+   "circuits_at_most_tries": 0,
+   "best_over_ours_more_tries": [
+    0.9981,
+    0.9913,
+    1.0022
+   ],
+   "best_over_tool_more_tries": [
+    0.7867,
+    0.6296,
+    0.9293
+   ]
+  },
+  "best_over_ours": [
+   0.997,
+   0.9909,
+   1.0
+  ],
+  "best_over_tool": [
+   0.7647,
+   0.6044,
+   0.9192
+  ],
+  "circuits_where_the_tool_helps_ours": 1,
+  "circuits_where_ours_helps_the_tool": 8,
+  "compile_s": {
+   "ours": 1.09,
+   "tool": 0.67,
+   "both": 1.76
+  }
+ },
+ "final_compare_qlin_gates_option": {
+  "circuits": 9,
+  "seeds": [
+   10
+  ],
+  "cut_against_o3": {
+   "ours": 56.4,
+   "tool": 14.58,
+   "best_of_both": 56.4
+  },
+  "cut_smaller_mean": 56.4,
+  "control": {
+   "cut_against_o3": {
+    "ours_more_tries": 57.0,
+    "tool_more_tries": 16.1
+   },
+   "ours_tries_mean": 2,
+   "circuits_at_most_tries": 0,
+   "best_over_ours_more_tries": [
+    1.0102,
+    1.002,
+    1.0216
+   ],
+   "best_over_tool_more_tries": [
+    0.5196,
+    0.402,
+    0.6598
+   ]
+  },
+  "best_over_ours": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "best_over_tool": [
+   0.5021,
+   0.3915,
+   0.6326
+  ],
+  "circuits_where_the_tool_helps_ours": 0,
+  "circuits_where_ours_helps_the_tool": 9,
+  "compile_s": {
+   "ours": 2.63,
+   "tool": 0.67,
+   "both": 3.3
+  }
+ },
+ "blind_test_quspect": {
+  "circuits": 72,
+  "seeds": [
+   10
+  ],
+  "cut_against_o3": {
+   "ours": 30.08,
+   "tool": 32.81,
+   "best_of_both": 36.31
+  },
+  "cut_smaller_mean": 36.21,
+  "control": {
+   "cut_against_o3": {
+    "ours_more_tries": 32.1,
+    "tool_more_tries": 33.95
+   },
+   "ours_tries_mean": 7.07,
+   "circuits_at_most_tries": 27,
+   "best_over_ours_more_tries": [
+    0.9317,
+    0.9084,
+    0.9545
+   ],
+   "best_over_tool_more_tries": [
+    0.9643,
+    0.9407,
+    0.9846
+   ]
+  },
+  "best_over_ours": [
+   0.9012,
+   0.8782,
+   0.9236
+  ],
+  "best_over_tool": [
+   0.9509,
+   0.9262,
+   0.9732
+  ],
+  "circuits_where_the_tool_helps_ours": 55,
+  "circuits_where_ours_helps_the_tool": 26,
+  "compile_s": {
+   "ours": 8.12,
+   "tool": 27.25,
+   "both": 35.36
+  }
+ },
+ "blind_test_qlin": {
+  "circuits": 25,
+  "seeds": [
+   10
+  ],
+  "cut_against_o3": {
+   "ours": 20.8,
+   "tool": 10.8,
+   "best_of_both": 28.92
+  },
+  "cut_smaller_mean": 28.92,
+  "control": {
+   "cut_against_o3": {
+    "ours_more_tries": 21.23,
+    "tool_more_tries": 16.57
+   },
+   "ours_tries_mean": 2,
+   "circuits_at_most_tries": 0,
+   "best_over_ours_more_tries": [
+    0.89,
+    0.771,
+    0.9889
+   ],
+   "best_over_tool_more_tries": [
+    0.8535,
+    0.7952,
+    0.9126
+   ]
+  },
+  "best_over_ours": [
+   0.8834,
+   0.7663,
+   0.9811
+  ],
+  "best_over_tool": [
+   0.7921,
+   0.7183,
+   0.8656
+  ],
+  "circuits_where_the_tool_helps_ours": 5,
+  "circuits_where_ours_helps_the_tool": 18,
+  "compile_s": {
+   "ours": 51.4,
+   "tool": 2.12,
+   "both": 53.52
+  }
+ },
+ "blind_test_qlin_gates_option": {
+  "circuits": 25,
+  "seeds": [
+   10
+  ],
+  "cut_against_o3": {
+   "ours": 27.09,
+   "tool": 10.8,
+   "best_of_both": 31.29
+  },
+  "cut_smaller_mean": 31.29,
+  "control": {
+   "cut_against_o3": {
+    "ours_more_tries": 27.51,
+    "tool_more_tries": 16.57
+   },
+   "ours_tries_mean": 2,
+   "circuits_at_most_tries": 0,
+   "best_over_ours_more_tries": [
+    0.9373,
+    0.8222,
+    1.0095
+   ],
+   "best_over_tool_more_tries": [
+    0.8266,
+    0.7742,
+    0.8786
+   ]
+  },
+  "best_over_ours": [
+   0.9306,
+   0.8171,
+   1.0
+  ],
+  "best_over_tool": [
+   0.768,
+   0.7002,
+   0.8328
+  ],
+  "circuits_where_the_tool_helps_ours": 2,
+  "circuits_where_ours_helps_the_tool": 23,
+  "compile_s": {
+   "ours": 52.23,
+   "tool": 2.12,
+   "both": 54.35
+  }
+ },
+ "wide_test_quspect": {
+  "circuits": 100,
+  "seeds": [
+   10
+  ],
+  "cut_against_o3": {
+   "ours": 37.25,
+   "tool": 27.32,
+   "best_of_both": 39.26
+  },
+  "cut_smaller_mean": 39.08,
+  "control": {
+   "cut_against_o3": {
+    "ours_more_tries": 38.55,
+    "tool_more_tries": 29.01
+   },
+   "ours_tries_mean": 3.99,
+   "circuits_at_most_tries": 2,
+   "best_over_ours_more_tries": [
+    0.9863,
+    0.9648,
+    1.0042
+   ],
+   "best_over_tool_more_tries": [
+    0.8137,
+    0.7436,
+    0.8794
+   ]
+  },
+  "best_over_ours": [
+   0.9641,
+   0.9434,
+   0.9816
+  ],
+  "best_over_tool": [
+   0.7933,
+   0.7243,
+   0.8587
+  ],
+  "circuits_where_the_tool_helps_ours": 41,
+  "circuits_where_ours_helps_the_tool": 86,
+  "compile_s": {
+   "ours": 12.08,
+   "tool": 21.29,
+   "both": 33.37
+  }
+ },
+ "dynamic_test_qlin": {
+  "circuits": 50,
+  "seeds": [
+   10
+  ],
+  "cut_against_o3": {
+   "ours": 19.73,
+   "tool": 18.69,
+   "best_of_both": 29.47
+  },
+  "cut_smaller_mean": 29.4,
+  "control": {
+   "cut_against_o3": {
+    "ours_more_tries": 20.05,
+    "tool_more_tries": 25.2
+   },
+   "ours_tries_mean": 2.96,
+   "circuits_at_most_tries": 4,
+   "best_over_ours_more_tries": [
+    0.8609,
+    0.7686,
+    0.9548
+   ],
+   "best_over_tool_more_tries": [
+    0.9452,
+    0.8886,
+    0.9951
+   ]
+  },
+  "best_over_ours": [
+   0.856,
+   0.7645,
+   0.9486
+  ],
+  "best_over_tool": [
+   0.87,
+   0.8079,
+   0.9235
+  ],
+  "circuits_where_the_tool_helps_ours": 17,
+  "circuits_where_ours_helps_the_tool": 30,
+  "compile_s": {
+   "ours": 0.91,
+   "tool": 8.56,
+   "both": 9.47
+  }
+ },
+ "dynamic_test_qlin_gates_option": {
+  "circuits": 50,
+  "seeds": [
+   10
+  ],
+  "cut_against_o3": {
+   "ours": 33.89,
+   "tool": 18.69,
+   "best_of_both": 36.18
+  },
+  "cut_smaller_mean": 36.18,
+  "control": {
+   "cut_against_o3": {
+    "ours_more_tries": 34.25,
+    "tool_more_tries": 25.2
+   },
+   "ours_tries_mean": 2.72,
+   "circuits_at_most_tries": 4,
+   "best_over_ours_more_tries": [
+    0.9801,
+    0.9318,
+    1.0111
+   ],
+   "best_over_tool_more_tries": [
+    0.816,
+    0.7542,
+    0.877
+   ]
+  },
+  "best_over_ours": [
+   0.9722,
+   0.926,
+   1.0
+  ],
+  "best_over_tool": [
+   0.7503,
+   0.6789,
+   0.8237
+  ],
+  "circuits_where_the_tool_helps_ours": 4,
+  "circuits_where_ours_helps_the_tool": 41,
+  "compile_s": {
+   "ours": 1.4,
+   "tool": 8.56,
+   "both": 9.96
+  }
+ }
+}

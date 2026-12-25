@@ -421,6 +421,9 @@ def _value(e, bits, circ):
         return _value(e.operand, bits, circ)
     if isinstance(e, expr.Unary) and e.op.name == "LOGIC_NOT":
         return 1 - _value(e.operand, bits, circ).astype(bool).astype(int).astype(object)
+    if isinstance(e, expr.Unary) and e.op.name == "BIT_NOT":
+        ones = (1 << getattr(e.type, "width", 1)) - 1                 # a Bool has one bit
+        return _value(e.operand, bits, circ).astype(int).astype(object) ^ ones
     a, b = _value(e.left, bits, circ), _value(e.right, bits, circ)
     return {"BIT_XOR": lambda: a ^ b, "BIT_AND": lambda: a & b, "BIT_OR": lambda: a | b,
             "LOGIC_AND": lambda: (a != 0) & (b != 0), "LOGIC_OR": lambda: (a != 0) | (b != 0),
