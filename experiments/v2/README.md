@@ -2396,6 +2396,48 @@ an `if` on one qubit, apply to them now too, which is why the normal version gai
   blocks occur. There are 7 families, so the intervals are rough. The time model lets conditionals on different qubits run at the same time. If a control system
   runs them one after the other, splitting a block costs time where the conditionals stay. In 194 of the 270 outputs with the gates option none is left.
 
+### 16.14 Rewrites by parities, from quspect's method (`parity_test.py`)
+
+**All three claims hold: on 93 new circuits the new version is 12% shorter than the old one (R = 0.876, 0.857 to 0.895) and 13% shorter than quspect (R = 0.868, 0.826 to 0.906).** Given the same
+processor time, the old version stays 11% behind (R = 0.893, 0.875 to 0.910). On small reversible circuits, where the old version lost to quspect on 36 of 40, the new one wins 39 of 40.
+Compile time doubles. All results of the sections above are from the old version.
+
+**Why quspect was ahead there.** Its lead comes from what it does before it places the circuit, not from its routing: it merges rotations of the same parity and builds small regions of CNOTs and rotations again
+with fewer CNOTs. Without these steps its circuits were 9% longer than ours on 51 circuits it had won.
+
+**The change** (`superopt/parity.py`, `superopt/native/parity.cpp`, `superopt/time_search.py`). Our own code for both steps. It also moves between equally good networks to leave local optima, makes eight rewrites
+of which a short routing search picks one (or none), and runs again after routing, where a SWAP can be absorbed. Every step is returned as a pair of circuits and proved in Python (`parity.check`).
+Folding and regions are known ideas (arXiv 1303.2042, 1710.07345); the search for regions is taken from quspect (arXiv 2611.22315). What is ours is the proof of every step, the random walk and the use after routing.
+
+| new version against | circuits | R | win / tie / loss |
+|---|---:|---:|---:|
+| **the old version (claim 1)** | 93 | 0.876 (0.857 to 0.895) | 73 / 17 / 3 |
+| RevLib | 40 | 0.789 (0.761 to 0.819) | 39 / 1 / 0 |
+| families of the wide-circuit test, other widths | 33 | 0.943 (0.907 to 0.973) | 22 / 9 / 2 |
+| further families of Qiskit's library | 20 | 0.955 (0.915 to 0.987) | 12 / 7 / 1 |
+| dynamic circuits, for information | 10 | 0.999 (0.996 to 1.003) | 3 / 6 / 1 |
+| **the old version with the same processor time (claim 2, seed 0)** | 93 | 0.893 (0.875 to 0.910) | 59 / 21 / 13 |
+| RevLib | 40 | 0.807 (0.783 to 0.834) | 38 / 1 / 1 |
+| families of the wide-circuit test | 33 | 0.957 (0.923 to 0.986) | 15 / 12 / 6 |
+| further families | 20 | 0.974 (0.930 to 1.008) | 6 / 8 / 6 |
+| **quspect (claim 3)** | 93 | 0.868 (0.826 to 0.906) | 82 / 1 / 10 |
+| RevLib | 40 | 0.904 (0.880 to 0.924) | 39 / 0 / 1 |
+| families of the wide-circuit test | 33 | 0.864 (0.794 to 0.924) | 27 / 0 / 6 |
+| further families | 20 | 0.809 (0.671 to 0.929) | 16 / 1 / 3 |
+
+* The old version against quspect on the same circuits: R = 0.992 (0.939 to 1.039), 41 / 1 / 51; on RevLib 1.145 (1.086 to 1.195), 4 / 0 / 36.
+* Mean cut against O3: 39.4% (old 32.3%, quspect 31.7%).
+* **Compile time.** Mean processor time per circuit 11.8 s, old version 5.3 s, typically 2.07 times as much; quspect 14.9 s, for its two inputs together. Waiting time on 4 idle cores, 30 circuits: 12.4 s
+  against 8.2 s, typically 1.89 times.
+* **Where it does not help.** The largest loss to the old version is 2.9% (`mcx_2_dirty_kg24_48`). quspect stays ahead on `excitation_preserving_48` (15%), `4gt11_83` (10%) and `state_preparation_6` (6%): it also rebuilds
+  blocks of two qubits with arbitrary angles, which this change does not. Dynamic circuits gain nothing.
+* **Checked by simulation** (`--part verify`, seed 0): 88 of the 89 outputs with up to 22 qubits give the input's distribution to 1e-13, from |0...0> and from a random state. `dicke_exchange_18` was too wide for the simulator, and
+  the 14 circuits above 22 qubits were not simulated. The rewrites and the routing of every output are proved.
+* **Limits.** Many RevLib circuits have relatives among those the change was tuned on, and all of them are small Toffoli networks, so the 21% there says nothing about other circuits. Without RevLib the gain over the old version is 5 to 6%.
+  Three seeds; one cloud machine; Kingston's time model, no hardware run.
+
+**The plan, as committed before the run** (57a8eaa, with the code as tested). Claims, measure and verdict rule are in the head of `parity_test.py`, the list is in `results/parity_test_circuits.json`. Old version = 1d2ee96.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -2505,6 +2547,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/wide_test_verify.py --workers 3`, `dynamic_test_losses.py --seeds 3 --workers 3` (cloud, 4 cores) | see the sections | `results/wide_test_verify.json`, `dynamic_test_losses.json` |
 | `python experiments/v2/best_of_both.py` | seconds | `results/best_of_both.json` |
 | `python experiments/v2/conditionals_test.py --part unpack`, `--part run --version new`, `--version old` in a checkout of 71bba5e, then `--part summary`, `conditionals_test_verify.py` (cloud, 4 cores) | 20 min, 5 min | `results/conditionals_test.json`, `conditionals_test_rows.jsonl.gz`, `conditionals_test_verify.json` |
+| `python experiments/v2/parity_test.py --part unpack`, `--part run --old DIR` and `--part time --old DIR` with a checkout of 1d2ee96 in DIR, then `--part verify`, `--part summary` (cloud, 4 cores; needs `quspect==0.6.4`) | 60 min, 10 min, 2 min | `results/parity_test.json`, `parity_test_rows.jsonl.gz`, `parity_test_verify.json` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
