@@ -2294,9 +2294,29 @@ question again on circuits of many kinds.
 | algorithms | tfim_5_2 (9), wire_cut_4 (5), mlqae_3 (3), shor_n5_5 (5), gate_cut_10 (10), tfim_3_5 (5), wire_cut_6 (7), gate_cut_8 (8), tfim_3_2 (5), wire_cut_8 (9), gate_cut_4 (4) |
 | random | random_dynamic_3 (3), random_dynamic_4 (4), random_dynamic_8 (8) |
 
-### 16.11 Planned: do the rules help whichever tool you start from? (`rules_test.py`)
+### 16.11 Do the rules help whichever tool you start from? (`rules_test.py`)
 
-**Written down before any result of Sections 16.9 to 16.11 existed.** The finished circuits of O3, quspect and qlin from those two tests go through our optimizer with the
+**Not shown. Only one of the three claims holds, so "the rules help whichever tool you start from" cannot be said.** On circuits that quspect has finished, our optimizer with its
+rules is 4.8% shorter than the same optimizer without them at the same compile time. From O3's circuits the claim fails, and from qlin's it is not shown.
+
+| start | circuits | rules on / control (the claim) | win / tie / loss | verdict | rules on / off, one run each | win / tie / loss |
+|---|---:|---:|---:|---|---:|---:|
+| O3 | 150 | 0.965 (0.929 to 0.996) | 55 / 21 / 74 | fails | 0.942 (0.906 to 0.971) | 99 / 32 / 19 |
+| quspect | 100 | 0.952 (0.902 to 0.990) | 56 / 9 / 35 | holds | 0.920 (0.873 to 0.957) | 81 / 17 / 2 |
+| qlin | 50 | 0.989 (0.981 to 1.001) | 28 / 9 / 13 | not shown | 0.976 (0.969 to 0.982) | 38 / 9 / 3 |
+
+The control is "rules off" with other seeds for the compile time that "rules on" took, on average 4 to 10 runs. "Rules on / off" has no such control and gives the rules more tries.
+
+* **A few circuits carry the means** (looked at afterwards). Without the five best circuits the ratios are 0.996, 0.993 and 0.997, and the medians are 1.000, 0.996 and 0.991. The best
+  ones are teleportation, TKET's Pauli-gadget circuits (`tket_pf*`) and `qaoa_embedding_20`, 42 to 70% shorter.
+* **From O3 it depends on the kind of circuit** (looked at afterwards). On reversible logic the rules cost: 1.035, with 5 wins and 45 losses. There the time is better spent on more routings. On the
+  dynamic circuits they help: teleportation and long-range gates 0.756, measurement patterns 0.834, arithmetic 0.973 (10 of 11 won).
+* **The whole optimizer on finished circuits**, rules on against the circuit it started from: O3 0.846 (0.805 to 0.880), qlin 0.920 (0.899 to 0.934), quspect 1.011 (0.950 to 1.062, 42 wins and 56
+  losses). It maps the circuit again and does not keep the one it was given. So after quspect it should not replace the circuit; the shorter one should be kept (Section 16.12).
+* 900 runs, no error, every output on Kingston's gates and couplers. The outputs of the 64 starts with up to 10 qubits were simulated: equal, except `random_dynamic_8` in 5 of 6 runs from a random
+  state, for the reason in Section 16.10. From |0> they are equal to 1e-13.
+
+**The plan, as committed before the run.** Written down before any result of Sections 16.9 to 16.11 existed. The finished circuits of O3, quspect and qlin from those two tests go through our optimizer with the
 rules on and with the rules off.
 
 * **Claims.** Three, one for each start: O3 (all 150 circuits), quspect (the 100 wide ones), qlin (the 50 dynamic ones). On the circuits that this tool has finished, our
@@ -2434,7 +2454,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/blind_test.py --part unpack`, then `--part run --seeds 10 --workers 4` (laptop; needs `quspect==0.6.4`), then `blind_test_summary.py`, `blind_test_verify.py` | about 3 h | `results/blind_test.json`, `blind_test_rows.jsonl.gz`, `blind_test_verify.json` |
 | `python experiments/v2/wide_test.py --part unpack`, `--part run --seeds 10 --workers 4`, then `--part summary` (laptop; needs `quspect==0.6.4`) | 3.5 h | `results/wide_test.json`, `wide_test_rows.jsonl.gz` |
 | `python experiments/v2/dynamic_test.py --part unpack`, `--part run --seeds 10 --workers 4`, then `--part summary` (laptop) | 8 min | `results/dynamic_test.json`, `dynamic_test_rows.jsonl.gz` |
-| `python experiments/v2/rules_test.py --part run --seeds 3 --workers 4`, then `--part summary` (laptop; needs the circuits that the two tests above keep) | about 2.4 h (estimate) | `results/rules_test.json`, `rules_test_rows.jsonl.gz` |
+| `python experiments/v2/rules_test.py --part run --seeds 3 --workers 4`, then `--part summary` (laptop; needs the circuits that the two tests above keep) | 2.4 h | `results/rules_test.json`, `rules_test_rows.jsonl.gz` |
 | `python experiments/v2/overnight.py --order dynamic,wide,rules --workers 4` (the three tests above, one after the other) | the sum | all of them |
 | `python experiments/v2/wide_test_verify.py --workers 3`, `dynamic_test_losses.py --seeds 3 --workers 3` (cloud, 4 cores) | see the sections | `results/wide_test_verify.json`, `dynamic_test_losses.json` |
 | `python experiments/v2/best_of_both.py` | seconds | `results/best_of_both.json` |
