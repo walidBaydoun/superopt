@@ -36,8 +36,9 @@ TOLERANCE = 1e-9
 
 
 def _read(circuit):
-    """(ops, others): ops are (kind, a, b, angle); an OTHER's b is its place in others, a list of (instruction, wires, keeps its wires' values)."""
-    where = {q: i for i, q in enumerate(circuit.qubits)}
+    """(ops, others): ops are (kind, a, b, angle); an OTHER's b is its place in others, a list of (instruction, wires, keeps its wires' values).
+    The classical bits an instruction reads or writes are wires as well, after the qubits, so that their order is kept."""
+    where = {q: i for i, q in enumerate([*circuit.qubits, *circuit.clbits])}
     ops, others = [], []
     for inst in circuit.data:
         name, qs = inst.operation.name, [where[q] for q in inst.qubits]
@@ -48,7 +49,7 @@ def _read(circuit):
         elif name in ("rz", "p", "rx", "sx", "sxdg"):
             turn = {"sx": math.pi / 2, "sxdg": -math.pi / 2}.get(name) or inst.operation.params[0]
         if getattr(inst.operation, "condition", None) is not None or (turn is not None and not isinstance(turn, (int, float))):
-            others.append((inst, qs, False))
+            others.append((inst, qs + [where[c] for c in inst.clbits], False))
             ops.append((OTHER, a, len(others) - 1, 0.0))
         elif name in ("rx", "sx", "sxdg"):
             ops += [(H, a, 0, 0.0), (RZ, a, 0, float(turn)), (H, a, 0, 0.0)]
@@ -61,7 +62,7 @@ def _read(circuit):
         elif name == "swap":
             ops += [(CX, a, qs[1], 0.0), (CX, qs[1], a, 0.0), (CX, a, qs[1], 0.0)]
         else:
-            others.append((inst, qs, name == "measure"))
+            others.append((inst, qs + [where[c] for c in inst.clbits], name == "measure"))
             ops.append((OTHER, a, len(others) - 1, 0.0))
     return ops, others
 
@@ -92,7 +93,7 @@ def rewrite(circuit, pairs=(), widths=WIDTHS, budget=BUDGET, width=BEAM, rounds=
     """(circuit with fewer two-qubit gates and rotations, proof for `check`), or None if nothing was found or without the
     compiled library. pairs: more pairs of qubits, besides those that share a gate already, on which a gate may be put."""
     lib = library()
-    if lib is None:
+    if lib is None or circuit.num_vars:                # a classical variable is no wire here
         return None
     ops, others = _read(circuit)
     starts, wires = [0], []
@@ -100,7 +101,7 @@ def rewrite(circuit, pairs=(), widths=WIDTHS, budget=BUDGET, width=BEAM, rounds=
         wires += qs
         starts.append(len(wires))
     extra = [q for pair in pairs for q in pair]
-    handle = lib.parity_new(circuit.num_qubits, len(ops), _ints([x for op in ops for x in op[:3]]), _doubles([op[3] for op in ops]), len(others),
+    handle = lib.parity_new(circuit.num_qubits + circuit.num_clbits, len(ops), _ints([x for op in ops for x in op[:3]]), _doubles([op[3] for op in ops]), len(others),
                             _ints(wires), _ints(starts), _ints([int(k) for _, _, k in others]), len(extra) // 2, _ints(extra), len(widths),
                             _ints(widths), budget, width, rounds, folding, work, patience, seed)
     try:
@@ -140,11 +141,8 @@ def check(circuit, steps, end, out):
         ops = b
     _joined(ops, end, wires)
     found, rest = _read(out)
-    if [(x[0].operation, x[0].qubits, x[0].clbits) for x in rest] != [(x[0].operation, x[0].qubits, x[0].clbits) for x in others]:
-        # the order in the list may differ, not what a wire or a bit sees
-        _same_others(circuit, out)
-        number = _numbers(others, rest)
-        found = [(k, a, number[b], t) if k == OTHER else (k, a, b, t) for k, a, b, t in found]
+    number = _numbers(others, rest)                    # the order in the list may differ, not what a wire or a bit sees
+    found = [(k, a, number[b], t) if k == OTHER else (k, a, b, t) for k, a, b, t in found]
     _joined(end, found, wires)
 
 
@@ -162,18 +160,6 @@ def _numbers(others, rest):
             raise ValueError("parity: another instruction than in the input")
         out.append(i)
     return out
-
-
-def _same_others(a, b):
-    """Every classical bit meets the same instructions in the same order."""
-    def seen(c):
-        found = {}
-        for inst in c.data:
-            for bit in inst.clbits:
-                found.setdefault(bit, []).append((inst.operation, inst.qubits, inst.clbits))
-        return found
-    if seen(a) != seen(b):
-        raise ValueError("parity: the order on a classical bit changed")
 
 
 # Matrices over Z[w], w = exp(i pi/4), as tuples of 4 integers per entry, without their factors 1/sqrt(2).

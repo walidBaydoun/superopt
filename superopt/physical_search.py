@@ -160,11 +160,11 @@ class PhysicalSearchPass(TransformationPass):
         return self._pass().first_end(circuit, [("reset", q) for q in sorted(used & set(self._reset_qubits(circuit.num_qubits)))])
 
     def run(self, dag):
-        circuit, self.proofs = dag_to_circuit(dag), []
+        circuit, self.proofs, self.rewritten = dag_to_circuit(dag), [], False
         if self.parity:
-            fewer = rewrite(circuit, self.couplings)
+            fewer = rewrite(circuit, self.couplings, widths=(4, 5), work=3e5, patience=3)
             if fewer:
-                circuit = fewer[0]
+                circuit, self.rewritten = fewer[0], True
                 self.proofs.append((check_parity, fewer[1]))
         work = _expand_swaps(circuit, self._reset_qubits(circuit.num_qubits))
         rp = self._pass()

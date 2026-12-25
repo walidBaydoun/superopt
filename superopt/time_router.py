@@ -377,7 +377,7 @@ def _blocked(i, q, parent, lock, user):
     return (lock[a] > 0 and user[a] != i) or (lock[b] > 0 and user[b] != i)
 
 
-@njit(cache=True)
+@njit(cache=True, nogil=True)                    # so that threads can route side by side
 def route(arrays, layout, n_bits, CZ, D, NEAR, plan):
     """One routing pass from `layout`: (time in ns, steps, final layout); time is inf if it gave up.
 

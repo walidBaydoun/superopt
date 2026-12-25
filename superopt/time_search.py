@@ -3,12 +3,13 @@
 The steps are those of mapping_search.search_mappings, with the 100 SabreLayout runs per version
 replaced by the time router's search:
 
-1. Versions: the input and its proved rewrites (mapping_search.circuit_versions).
+1. Versions: the input and its proved rewrites (mapping_search.circuit_versions). The same again for one rewrite of the input by
+   parities (parity.py): PARITY of them are made, and a very short routing search picks the best one, or none if they do not help.
 2. Routings: for every version, time_router.search, which returns its fastest routings on the
-   device's clock.
+   device's clock. With more versions than usual, a short search first leaves the usual number.
 3. Finish: the `finish` fastest pairs of version and routing (within `within` of the fastest) go through
-   the rest of Qiskit's level 3, with the search after routing (physical_search.py), and the fastest pair
-   also without it. Level 3 on the input is a candidate too, so for a given seed the output is never
+   the rest of Qiskit's level 3, with the search after routing (physical_search.py), on the routed circuit as it is and on its
+   rewrite by parities, and the fastest pair also without it. Level 3 on the input is a candidate too, so for a given seed the output is never
    slower than level 3 with the same seed.
 
 The router takes conditionals on one qubit only, so a conditional block of one-qubit gates on several qubits is
@@ -22,7 +23,9 @@ Proof: the output's rewrites as in search_mappings; every routing that is finish
 width, by time_router.Routed.check. A circuit with an instruction the router does not know falls back
 to search_mappings.
 """
+import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from qiskit.transpiler import PassManager
 
@@ -32,7 +35,7 @@ from .parity import check as check_parity, rewrite
 from .physical_search import PhysicalSearchPass, kingston_couplings
 from .time_router import Device, Problem, Routed, search
 
-PARITY = 1                                       # rewrites by parities that are tried
+PARITY, PARITY_KEEP, PARITY_WORK = 8, 1, 3e5     # rewrites by parities that are made, those that go on, and the search steps for each
 QUICK, BEHIND = 0.1, 1.15                        # effort of the short search, and how far behind its best a version may be
 FORM_EFFORT = 0.05                               # effort of the routing that ranks the forms with gates
 FORM_WITHIN = 1.3                                # a form routed slower than this times the best form is dropped
@@ -41,6 +44,16 @@ FORM_WITHIN = 1.3                                # a form routed slower than thi
 def _prepared(circuit, target, seed):
     """The circuit after level 3's own first stage, which runs before the layout."""
     return PassManager([_pass_manager(target, seed).init.to_flow_controller()]).run(circuit)
+
+
+def _side_by_side(function, items):
+    """[function(item) for item in items] on up to SUPEROPT_THREADS threads (default: one per core). Routing is compiled code that
+    runs outside Python's lock. The results do not depend on the number of threads."""
+    items, threads = list(items), int(os.environ.get("SUPEROPT_THREADS") or os.cpu_count() or 1)
+    if threads < 2 or len(items) < 2:
+        return [function(item) for item in items]
+    with ThreadPoolExecutor(min(threads, len(items))) as pool:
+        return list(pool.map(function, items))
 
 
 def search_times(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS, finish=3,
@@ -75,23 +88,34 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         t, proofs = time.perf_counter(), {}
         found = [(name, version, [(check_proof, proofs[name])] if name in proofs else [])
                  for name, version in circuit_versions(source, table, alternatives, names, check, angles, proofs)]
-        for k in range(parity):
-            fewer = rewrite(source, seed=8 * seed + k)
-            if fewer:
-                proofs, first = {}, (check_parity, fewer[1])
-                for name, version in circuit_versions(fewer[0], table, alternatives, names, check, angles, proofs):
-                    if not any(version == v for _, v, _ in found):
-                        found.append((f"parity{k} {name}", version, [first] + ([(check_proof, proofs[name])] if name in proofs else [])))
+        def quick(problem, effort):
+            return min(search(problem, device, seed, effort, 1), default=(float("inf"),))[0] if problem.known else float("inf")
+        fewer = []                                   # the input's rewrites by parities, ranked by a very short search
+        bar = BEHIND * quick(Problem(_prepared(source, target, seed)), FORM_EFFORT) if parity else 0
+        for part in (range(min(2, parity)), range(2, parity)):
+            for k, one in zip(part, _side_by_side(lambda k: rewrite(source, work=PARITY_WORK, seed=8 * seed + k), part)):
+                if one and not any(one[0] == f[1][0] for f in fewer):
+                    fewer.append((k, one))
+            ends = _side_by_side(lambda f: quick(f[2], FORM_EFFORT), [(*f, Problem(_prepared(f[1][0], target, seed))) for f in fewer])
+            if not fewer or min(ends) > bar:         # rewriting does not suit this circuit (a QFT, for example)
+                break
+        fewer = [(end, *f) for end, f in zip(ends, fewer) if end <= bar]
+        for _, k, (version, proof) in sorted(fewer, key=lambda f: f[:2])[:PARITY_KEEP]:
+            proofs, first = {}, (check_parity, proof)
+            for name, version in circuit_versions(version, table, alternatives, names, check, angles, proofs):
+                if not any(version == v for _, v, _ in found):
+                    found.append((f"parity{k} {name}", version, [first] + ([(check_proof, proofs[name])] if name in proofs else [])))
         clock("versions", t)
         t, pool = time.perf_counter(), []
         problems = [(name, version, proof, Problem(_prepared(version, target, seed))) for name, version, proof in found]
         problems = [p for p in problems if p[3].known]
         if len(problems) > len(names):               # a short search first, then the usual one for the best
-            quick = [min(search(p[3], device, seed, QUICK, 1), default=(float("inf"),))[0] for p in problems]
-            order = sorted(range(len(problems)), key=lambda i: (quick[i], i))[:len(names)]
-            problems = [problems[i] for i in sorted(order) if quick[i] <= BEHIND * quick[order[0]]]
-        for i, (name, version, proof, problem) in enumerate(problems):
-            pool += [(f[0], i, k, name, version, problem, f, proof) for k, f in enumerate(search(problem, device, seed, effort))]
+            ends = _side_by_side(lambda p: quick(p[3], QUICK), problems)
+            order = sorted(range(len(problems)), key=lambda i: (ends[i], i))[:len(names)]
+            problems = [problems[i] for i in sorted(order) if ends[i] <= BEHIND * ends[order[0]]]
+        routings = _side_by_side(lambda p: search(p[3], device, seed, effort), problems)
+        for i, ((name, version, proof, problem), found) in enumerate(zip(problems, routings)):
+            pool += [(f[0], i, k, name, version, problem, f, proof) for k, f in enumerate(found)]
         pool.sort(key=lambda p: p[:3])
         clock("routing", t)
         for n, (ns, _, k, name, version, problem, f, proof) in enumerate(pool[:keep]):
@@ -106,9 +130,11 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
             label = {"form": form, "version": name, "rank": k}
             if n == 0:
                 finished({**label, "rules_after_routing": False}, version, mapping, None, ns, proof)
-            for again in (False, True)[:1 + bool(parity)] if rules else ():
+            for again in (True, False) if parity and rules else (False,) if rules else ():
                 after = PhysicalSearchPass(table, pairs, pair_ps, options, prepend_resets, False, angles, parity=again)
                 finished({**label, "rules_after_routing": True, "parity_after_routing": again}, version, mapping, after, ns, proof)
+                if again and not after.rewritten:                # nothing found, so the rules alone would give the same
+                    break
         return bool(pool)
 
     start = time.perf_counter()
