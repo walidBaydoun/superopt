@@ -31,7 +31,11 @@ Against other compilers, on the circuits that each one handles:
 | qlin | suite | 9 | 14.6% | 30.2% | 8 / 0 / 1 |
 | qlin | blind test | 25 | 10.8% | 20.8% | 18 / 2 / 5 |
 
-**quspect is ahead in the blind test.** It wins on small reversible circuits (all 25 from RevLib), Toffoli chains and most
+**Merged with quspect's method.** These tables are for the version before quspect's two main steps were built into our search, each with a proof. On 93 new
+circuits (3 seeds) the merged version takes 13% less time than quspect (82 / 1 / 10), 12% less than ours before (73 / 17 / 3) and 5% less than the shorter of
+their two circuits. It needs about twice the compile time. See Section 16.14 of the experiments README.
+
+**Before that, quspect was ahead in the blind test.** It wins on small reversible circuits (all 25 from RevLib), Toffoli chains and most
 ripple-carry adders. We win on 62 of the 76 circuits with 17 or more qubits, a split made after seeing the results. Sections 16.6
 to 16.8 of the experiments README have the details.
 

@@ -34,6 +34,7 @@ CIRCUITS    revlib    RevLib's circuits in github.com/iic-jku/ibm_qx_mapping tha
   python experiments/v2/parity_test.py --part time --old DIR              # after `run`, on an idle machine
   python experiments/v2/parity_test.py --part verify                      # simulates seed 0's outputs of `new`
   python experiments/v2/parity_test.py --part summary
+  python experiments/v2/parity_test.py --part both                        # added after the results: `new` against the shorter of `old` and quspect
 """
 import argparse
 import gzip
@@ -435,9 +436,38 @@ def summary():
         print(k, json.dumps({g: show(x) for g, x in v.items()} if " / " in k else v))
 
 
+def both():
+    """Added after the results were seen: `new` holds quspect's two steps inside our search. Is that better than running `old` and quspect and keeping the
+    shorter circuit? From the rows of the test, per seed."""
+    import statistics as st
+    import wide_test as W
+    f = files()
+    with gzip.open(f["rows"], "rt") as fh:
+        rows = {(r["key"], r["seed"], r["arm"]): r for r in map(json.loads, fh) if not r["timed"]}
+    circuits, res = [c for c in listed() if c["half"] in GROUPS], {}
+    ns = lambda c, s, arm: min(ns(c, s, a) for a in ("old", "quspect")) if arm == "both" else rows[c["key"], s, arm]["ns"]          # noqa: E731
+    for name, groups in (("all", GROUPS), *((g, (g,)) for g in GROUPS)):
+        part, res[name] = [c for c in circuits if c["half"] in groups], {}
+        res[name]["cut_against_o3"] = {arm: round(100 * st.mean(1 - ns(c, s, arm) / rows[c["key"], s, "old"]["o3"] for c in part for s in SEEDS), 2) for arm in ("old", "quspect", "both", "new")}
+        for a, b in (("new", "both"), ("both", "old"), ("both", "quspect")):
+            out = [{**c, "x": st.mean(math.log(ns(c, s, a) / ns(c, s, b)) for s in SEEDS)} for c in part]
+            for r in out:
+                r["result"] = "win" if r["x"] < math.log(1 - 5e-4) else "loss" if r["x"] > -math.log(1 - 5e-4) else "tie"
+            res[name][f"{a} / {b}"] = W.ratio(out)
+            if (name, b) == ("all", "both"):
+                per = {r["key"]: round(math.exp(r["x"]), 4) for r in out}
+    res["processor_seconds"] = {a: round(st.mean(sum(rows[c["key"], s, x]["cpu"] for x in arms) for c in circuits for s in SEEDS), 2)
+                                for a, arms in (("old", ("old",)), ("quspect", ("quspect",)), ("both", ("old", "quspect")), ("new", ("new",)))}
+    res["per_circuit"] = per                                     # new / both
+    with open(f["out"].replace(".json", "_both.json"), "w") as fh:
+        json.dump(res, fh, indent=1)
+        fh.write("\n")
+    print(json.dumps({k: v for k, v in res.items() if k != "per_circuit"}, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--part", required=True, choices=["select", "unpack", "run", "time", "verify", "summary", "serve"])
+    ap.add_argument("--part", required=True, choices=["select", "unpack", "run", "time", "verify", "summary", "both", "serve"])
     ap.add_argument("--revlib")
     ap.add_argument("--old")
     ap.add_argument("--version")
@@ -455,7 +485,7 @@ def main():
     elif a.part in ("run", "time"):
         run(a.old, a.part == "time", a.workers)
     else:
-        {"verify": verify, "summary": summary}[a.part]()
+        {"verify": verify, "summary": summary, "both": both}[a.part]()
 
 
 if __name__ == "__main__":

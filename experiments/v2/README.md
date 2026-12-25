@@ -2403,7 +2403,7 @@ processor time, the old version stays 11% behind (R = 0.893, 0.875 to 0.910). On
 Compile time doubles. All results of the sections above are from the old version.
 
 **Why quspect was ahead there.** Its lead comes from what it does before it places the circuit, not from its routing: it merges rotations of the same parity and builds small regions of CNOTs and rotations again
-with fewer CNOTs. Without these steps its circuits were 9% longer than ours on 51 circuits it had won.
+with fewer CNOTs. Without these steps and its numerical blocks its circuits were 9% longer than ours on 51 circuits it had won (one seed, the circuits used for tuning; `results/quspect_steps.json`).
 
 **The change** (`superopt/parity.py`, `superopt/native/parity.cpp`, `superopt/time_search.py`). Our own code for both steps. It also moves between equally good networks to leave local optima, makes eight rewrites
 of which a short routing search picks one (or none), and runs again after routing, where a SWAP can be absorbed. Every step is returned as a pair of circuits and proved in Python (`parity.check`).
@@ -2425,6 +2425,8 @@ Folding and regions are known ideas (arXiv 1303.2042, 1710.07345); the search fo
 | families of the wide-circuit test | 33 | 0.864 (0.794 to 0.924) | 27 / 0 / 6 |
 | further families | 20 | 0.809 (0.671 to 0.929) | 16 / 1 / 3 |
 
+* **Merging beats choosing** (`--part both`, computed after the results were seen). Running the old version and quspect and keeping the shorter circuit cuts 36.6% against O3; the new version cuts 39.4%. Over the shorter of the two
+  R = 0.946 (0.932 to 0.959), 65 / 15 / 13, with 12.2 s of processor time per circuit instead of 19.9 s.
 * The old version against quspect on the same circuits: R = 0.992 (0.939 to 1.039), 41 / 1 / 51; on RevLib 1.145 (1.086 to 1.195), 4 / 0 / 36.
 * Mean cut against O3: 39.4% (old 32.3%, quspect 31.7%).
 * **Compile time.** Mean processor time per circuit 11.8 s, old version 5.3 s, typically 2.07 times as much; quspect 14.9 s, for its two inputs together. Waiting time on 4 idle cores, 30 circuits: 12.4 s
@@ -2547,7 +2549,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/wide_test_verify.py --workers 3`, `dynamic_test_losses.py --seeds 3 --workers 3` (cloud, 4 cores) | see the sections | `results/wide_test_verify.json`, `dynamic_test_losses.json` |
 | `python experiments/v2/best_of_both.py` | seconds | `results/best_of_both.json` |
 | `python experiments/v2/conditionals_test.py --part unpack`, `--part run --version new`, `--version old` in a checkout of 71bba5e, then `--part summary`, `conditionals_test_verify.py` (cloud, 4 cores) | 20 min, 5 min | `results/conditionals_test.json`, `conditionals_test_rows.jsonl.gz`, `conditionals_test_verify.json` |
-| `python experiments/v2/parity_test.py --part unpack`, `--part run --old DIR` and `--part time --old DIR` with a checkout of 1d2ee96 in DIR, then `--part verify`, `--part summary` (cloud, 4 cores; needs `quspect==0.6.4`) | 60 min, 10 min, 2 min | `results/parity_test.json`, `parity_test_rows.jsonl.gz`, `parity_test_verify.json` |
+| `python experiments/v2/parity_test.py --part unpack`, `--part run --old DIR` and `--part time --old DIR` with a checkout of 1d2ee96 in DIR, then `--part verify`, `--part summary` (cloud, 4 cores; needs `quspect==0.6.4`) | 60 min, 10 min, 2 min | `results/parity_test.json`, `parity_test_both.json` (`--part both`), `parity_test_rows.jsonl.gz`, `parity_test_verify.json` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with
