@@ -2481,7 +2481,7 @@ This section shows that the gain there is not special to that list.
 
 ### 16.16 A test on the real chip: the plan (`kingston_test.py`, `kingston_run.py`)
 
-**Nothing has run on the chip yet.** This section, the claims, the circuits and the scripts are committed before the run. All results above are from the model.
+**Only a pilot has run on the chip.** The claims, the circuits and the scripts were committed before it. All results above are from the model.
 
 **Questions.** Does the real chip's schedule agree with the model's times? And are the answers of our shorter circuits closer to the exact ones? The second question is about errors, which the other tests leave out.
 
@@ -2513,6 +2513,17 @@ candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's for
 * **Checked before the run.** All 72 compiled circuits give the exact answer of their program in an exact simulation, before and after placement on the stored calibration (largest distance 4e-15, `--part verify`).
 * **Rehearsal, a simulation and not a result** (`--part rehearse`: IBM's Sampler interface on Qiskit Aer, 1,000 shots per compiled circuit, noise from the calibration of 2026-04-15, with decay while waiting). Mean gain in answer quality +0.041 (0.016 to 0.068), 10 of 12 circuits better;
   on the four circuits with more CZ gates 0.000, 2 of 4 better. So with this noise model the better answers come from fewer CZ gates, and a shorter time alone hardly helps. The real chip has errors that the simulation lacks, such as crosstalk and drift.
+* **The pilot** (2026-12-25, 8 runs of 100 shots, 3 s of chip time; not part of the test). IBM accepted the dynamic circuits. It showed a mistake in how the script read IBM's schedules: it counted the preparation and the end of every shot, about 9 us
+  that IBM adds to each circuit. The program's length now goes from the end of the one to the start of the other. **This was fixed after the pilot's schedules were seen and before the full test; the claims, the circuits and the measure of the answers did not change.**
+
+| Pilot, seed 0 | O3, model / IBM (us) | ours, model / IBM (us) |
+|---|---:|---:|
+| `textbook_logical_teleport_2` | 5.59 / 5.68 | 2.75 / 2.74 |
+| `dynamarq_tfim_3_4` | 14.76 / 24.83 | 10.29 / 10.28 |
+| `textbook_ghz_fusion_3_2` | 5.32 / 5.30 | 2.94 / 2.94 |
+| `random_blocks_10_2` | 8.50 / 8.80 | 4.22 / 4.78 |
+
+* On `tfim_3_4` O3's circuit takes 68% longer on IBM's schedule than on the model, which lets conditionals on different qubits run at the same time and charges 600 ns for each hop. The cause has not been traced.
 
 ## 17. Limitations
 

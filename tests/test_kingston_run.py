@@ -67,8 +67,10 @@ def test_rules_of_ibm():
 def test_fidelity_and_schedule():
     assert K.fidelity({"01": 10}, {"01": 1.0}, 2) == pytest.approx(1)
     assert K.fidelity({"00": 5, "01": 5, "10": 5, "11": 5}, {"01": 1.0}, 2) == pytest.approx(0)
-    text = "main,reset_0,Qubit 0,0,500,play\nmain,barrier,Qubit 0,500,0,barrier\nmain,sx_0,Qubit 0,600,8,play\nmain,measure_0,AWGR0_0,608,570,play"
+    text = ("main,barrier,Qubit 0,33,0,barrier\nmain,INIT_0,Qubit 0,33,64,play\nmain,INIT_0,AWGR0_0,900,200,capture\nmain,sx_0,Qubit 0,1100,8,play\n"
+            "main,measure_0,AWGR0_0,1108,325,capture\nmain,FINI_0,Qubit 0,1678,64,play\nmain,barrier,Qubit 0,2800,0,barrier")
     assert K.schedule_us(text, 4e-9) == pytest.approx(578 * 4e-3)
+    assert K.schedule_us("main,sx_0,Qubit 0,0,8,play", 4e-9) is None
 
 
 @pytest.mark.parametrize("submit, answer", [(False, "RUN"), (True, "yes"), (True, "")])

@@ -348,20 +348,19 @@ def check_or_submit(part, submit):
 # ---------- results ----------
 
 def schedule_us(text, dt):
-    """Length in microseconds of IBM's own schedule: from the first operation on a qubit after the reset that starts every shot, to the end."""
-    start, end = math.inf, 0
+    """Length in microseconds of the program in IBM's own schedule: from the end of the preparation of the qubits (INIT_) to the start of the end of
+    the shot (FINI_), which IBM adds to every circuit. The wait after a readout counts, as it does in the calibration's measurement time."""
+    before, after = [], []
     for line in text.strip().splitlines():
         part = [x.strip() for x in line.split(",")]
-        try:
-            t, d = int(part[-3]), int(part[-2])
-        except (ValueError, IndexError):
+        if len(part) < 6 or part[1].startswith("barrier"):
             continue
-        if part[1].startswith("barrier"):
-            continue
-        end = max(end, t + d)
-        if re.match(r"Qubit", part[2]) and not part[1].startswith(("reset", "init")) and d:
-            start = min(start, t)
-    return (end - start) * dt * 1e6 if end and start < math.inf else None
+        t, d = int(part[-3]), int(part[-2])
+        if part[1].startswith("INIT_"):
+            before.append(t + d)
+        elif part[1].startswith("FINI_"):
+            after.append(t)
+    return (min(after) - max(before)) * dt * 1e6 if before and after else None
 
 
 def collected(runs, result, dt):
@@ -391,7 +390,7 @@ def fetch():
             if str(job.status()) != "DONE":
                 waiting.append(f"{j['name']} is {job.status()}: {job.error_message() or ''}")
                 continue
-            used = (job.metrics().get("usage") or {}).get("quantum_seconds")
+            used = job.usage()
             print(f"{name} {j['name']}: estimated {j['estimate_s']} s, IBM counted {used} s")
             new = collected(j["runs"], job.result(), backend.dt)
             rows += [{**r, "job": j["name"], "model_us": m, "chance": c} for r, m, c in zip(new, j["model_us"], j["chance"])]
