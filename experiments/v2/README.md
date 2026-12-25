@@ -2479,6 +2479,41 @@ This section shows that the gain there is not special to that list.
 * **Limits.** Three seeds here against ten in Sections 16.6 and 16.7. MIRAGE was not compared again. Modeled time, no hardware run. Four runs were repeated: two ended when the machine ran out of memory, and two outputs
   could not be saved in Qiskit's file format because their conditions compare more than 63 bits. The repeats used the same seeds and settings.
 
+### 16.16 A test on the real chip: the plan (`kingston_test.py`, `kingston_run.py`)
+
+**Nothing has run on the chip yet.** This section, the claims, the circuits and the scripts are committed before the run. All results above are from the model.
+
+**Questions.** Does the real chip's schedule agree with the model's times? And are the answers of our shorter circuits closer to the exact ones? The second question is about errors, which the other tests leave out.
+
+**Plan.** 12 circuits that played no part in building the optimizer, each compiled by O3 (with the four passes) and by ours with seeds 0, 1 and 2: 72 compiled circuits, 4,000 shots each, ours next to O3's in the order A B ... B A.
+Both go through the same step that puts a finished circuit on the best qubits of the day's calibration. No error mitigation. Claims, measure, selection rule and limits are in the head of `kingston_test.py`; the list and the reason why each other
+candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's formula the run takes about 105 s of the 600 s that the free plan gives in 28 days, and a pilot job before it a few seconds.
+
+| Circuit | Kind | Time, O3 / ours (us) | CZ gates, O3 / ours |
+|---|---|---:|---:|
+| `textbook_logical_teleport_2` | dynamic | 5.81 / 2.87 | 9.0 / 12.3 |
+| `random_blocks_10_2` | dynamic | 9.35 / 4.33 | 61.7 / 61.7 |
+| `textbook_ghz_fusion_3_2` | dynamic | 5.52 / 2.99 | 7.0 / 13.7 |
+| `dynamarq_tfim_3_4` | dynamic | 15.26 / 10.70 | 16.0 / 34.7 |
+| `mcx_n_dirty_m15_6` | ordinary | 5.92 / 4.97 | 34.3 / 38.0 |
+| `mcmt_vchain_10` | ordinary | 8.70 / 4.61 | 62.3 / 33.7 |
+| `integer_comparator_2s_6` | ordinary | 5.06 / 4.08 | 26.0 / 17.7 |
+| `revlib_alu_v3_34` | ordinary | 7.48 / 4.36 | 56.0 / 24.7 |
+| `adder_qft_d00_6` | ordinary | 8.48 / 5.28 | 73.3 / 45.7 |
+| `mcx_n_dirty_i15_6` | ordinary | 6.34 / 5.60 | 37.7 / 30.0 |
+| `cnot_pmh_10` | ordinary | 12.11 / 5.65 | 161.7 / 129.3 |
+| `fermi_hubbard_6` | ordinary | 3.69 / 2.83 | 23.0 / 8.0 |
+
+(Means over the seeds, model times before placement.)
+
+* **More CZ gates.** On four circuits (three dynamic ones and `mcx_n_dirty_m15_6`) ours is faster but has more CZ gates. The plan asked for three such ordinary circuits; only one passed the rules. Shown apart, without a claim.
+* **Feed-forward.** On the dynamic circuits the gates option may replace measurement and feed-forward by CZ gates, so there the test compares waiting with extra gates, not two dynamic circuits.
+* **IBM's rules** (documentation read on 2026-12-25): no nested `if`, no measurement or reset inside one, no arithmetic. It does not say whether a copy of one bit into another or a condition on the parity of several bits is accepted, so circuits with these are left out.
+  Our optimizer does produce copies: that is why `random_blocks_8_3` was dropped.
+* **Checked before the run.** All 72 compiled circuits give the exact answer of their program in an exact simulation, before and after placement on the stored calibration (largest distance 4e-15, `--part verify`).
+* **Rehearsal, a simulation and not a result** (`--part rehearse`: IBM's Sampler interface on Qiskit Aer, 1,000 shots per compiled circuit, noise from the calibration of 2026-04-15, with decay while waiting). Mean gain in answer quality +0.041 (0.016 to 0.068), 10 of 12 circuits better;
+  on the four circuits with more CZ gates 0.000, 2 of 4 better. So with this noise model the better answers come from fewer CZ gates, and a shorter time alone hardly helps. The real chip has errors that the simulation lacks, such as crosstalk and drift.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -2589,6 +2624,8 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/best_of_both.py` | seconds | `results/best_of_both.json` |
 | `python experiments/v2/conditionals_test.py --part unpack`, `--part run --version new`, `--version old` in a checkout of 71bba5e, then `--part summary`, `conditionals_test_verify.py` (cloud, 4 cores) | 20 min, 5 min | `results/conditionals_test.json`, `conditionals_test_rows.jsonl.gz`, `conditionals_test_verify.json` |
 | `python experiments/v2/parity_test.py --part unpack`, `--part run --old DIR` and `--part time --old DIR` with a checkout of 1d2ee96 in DIR, then `--part verify`, `--part summary` (cloud, 4 cores; needs `quspect==0.6.4`) | 60 min, 10 min, 2 min | `results/parity_test.json`, `parity_test_both.json` (`--part both`), `parity_test_rows.jsonl.gz`, `parity_test_verify.json` |
+| `python experiments/v2/kingston_test.py --part compile`, `--part select`, `--part verify` (cloud, 4 cores; needs `alternatives.py`'s index and the inputs of `parity_test.py` and `conditionals_test.py`), then `kingston_run.py --part rehearse` | 5 min, 2 min | `results/kingston_test_circuits.json`, `kingston_test_circuits.qpy.gz`, `kingston_test_verify.json`, `kingston_test_rehearsal.json` |
+| `python experiments/v2/kingston_run.py --part check`, `pilot --submit`, `run --submit`, `fetch`, `summary` (needs an IBM account saved on the computer; **uses real chip time**) | not run yet | `checkpoints/v2/kingston/` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

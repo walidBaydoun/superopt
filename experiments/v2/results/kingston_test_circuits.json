@@ -1,0 +1,1460 @@
+{
+ "candidates": 89,
+ "kept": [
+  "dynamic_textbook_logical_teleport_2",
+  "parity_mcmt_vchain_10",
+  "parity_integer_comparator_2s_6",
+  "parity_mcx_n_dirty_m15_6",
+  "parity_revlib_alu_v3_34",
+  "dynamic_textbook_logical_teleport_3",
+  "parity_revlib_decod24_v1_41",
+  "parity_adder_qft_d00_6",
+  "parity_revlib_xor5_254",
+  "parity_random_blocks_10_2",
+  "dynamic_textbook_ghz_fusion_3_2",
+  "parity_revlib_decod24_v3_45",
+  "parity_revlib_4gt5_77",
+  "parity_revlib_rd53_138",
+  "parity_mcx_n_dirty_i15_6",
+  "dynamic_textbook_random_blocks_10_4",
+  "parity_revlib_one_two_three_v0_98",
+  "parity_revlib_one_two_three_v3_101",
+  "parity_cnot_pmh_10",
+  "parity_revlib_4mod5_v0_19",
+  "dynamic_dynamarq_tfim_3_4",
+  "dynamic_textbook_random_blocks_5_1",
+  "parity_revlib_4gt11_83",
+  "dynamic_textbook_random_blocks_6_2",
+  "dynamic_textbook_ghz_fusion_2_3",
+  "parity_revlib_4gt5_76",
+  "parity_random_blocks_6_3",
+  "parity_revlib_mod5d1_63",
+  "parity_revlib_4gt11_84",
+  "parity_fermi_hubbard_6",
+  "parity_revlib_4gt13_91",
+  "parity_revlib_decod24_bdd_294",
+  "parity_revlib_4gt5_75",
+  "parity_revlib_alu_v2_33",
+  "parity_random_clifford_6",
+  "parity_logical_teleport_3",
+  "parity_revlib_alu_v1_29",
+  "parity_revlib_alu_v1_28",
+  "parity_revlib_4gt13_v1_93",
+  "parity_revlib_4mod7_v1_96",
+  "parity_revlib_4mod5_v1_24"
+ ],
+ "dropped": {
+  "parity_revlib_alu_v2_31": "475 CZ gates",
+  "parity_revlib_C17_204": "527 CZ gates",
+  "parity_revlib_4gt12_v0_88": "203 CZ gates",
+  "parity_revlib_rd53_251": "1437 CZ gates",
+  "parity_revlib_4gt4_v1_74": "304 CZ gates",
+  "parity_revlib_4gt4_v0_79": "251 CZ gates",
+  "parity_revlib_rd53_130": "1134 CZ gates",
+  "parity_revlib_f2_232": "1315 CZ gates",
+  "parity_revlib_sys6_v0_111": "237 CZ gates",
+  "parity_revlib_mod5adder_127": "605 CZ gates",
+  "parity_revlib_mod10_171": "266 CZ gates",
+  "parity_revlib_rd73_140": "240 CZ gates",
+  "parity_revlib_ham7_104": "346 CZ gates",
+  "parity_revlib_cm82a_208": "713 CZ gates",
+  "parity_multiplier_cumulative_h18_6": "229 CZ gates",
+  "parity_weighted_sum_carry_6": "330 CZ gates",
+  "parity_mcx_1_clean_kg24_6": "ours / O3 = 0.92 in time",
+  "parity_mcx_noaux_hp24_10": "748 CZ gates",
+  "parity_mcx_noaux_v24_10": "806 CZ gates",
+  "parity_pauli_feature_map_6": "exact answer near uniform",
+  "parity_hidden_linear_function_6": "exact answer near uniform",
+  "parity_ising_2d_10": "exact answer near uniform",
+  "parity_cnot_kms_6": "ours / O3 = 0.91 in time",
+  "parity_quantum_volume_10": "exact answer near uniform",
+  "parity_quantum_volume_6": "exact answer near uniform",
+  "parity_real_amplitudes_full_10": "1024 possible answers",
+  "parity_clifford_layers_10": "255 CZ gates",
+  "parity_clifford_layers_6": "exact answer near uniform",
+  "parity_phase_gradient_iqp_6": "exact answer near uniform",
+  "parity_grover_operator_6": "exact answer near uniform",
+  "parity_grover_operator_10": "exact answer near uniform",
+  "parity_state_preparation_6": "exact answer near uniform",
+  "parity_cycle_walk_6": "658 CZ gates",
+  "parity_pauli_gadget_6_3_4": "exact answer near uniform",
+  "parity_pauli_gadget_8_4_3": "exact answer near uniform",
+  "parity_measured_uncompute_3_6": "exact answer near uniform",
+  "parity_measured_uncompute_6_2": "128 possible answers",
+  "dynamic_dynamarq_tfim_3_3": "exact answer near uniform",
+  "dynamic_textbook_measured_uncompute_4_2": "exact answer near uniform",
+  "dynamic_textbook_pauli_gadget_8_4_4": "exact answer near uniform",
+  "dynamic_dynamarq_tfim_4_2": "exact answer near uniform",
+  "dynamic_textbook_measured_uncompute_3_2": "exact answer near uniform",
+  "dynamic_dynamarq_tfim_4_3": "exact answer near uniform",
+  "dynamic_textbook_pauli_gadget_5_3_4": "exact answer near uniform",
+  "dynamic_textbook_measured_uncompute_6_2": "128 possible answers",
+  "dynamic_textbook_pauli_gadget_4_3_3": "exact answer near uniform",
+  "dynamic_textbook_random_blocks_8_3": "outside IBM's rules: a copy of a bit",
+  "dynamic_textbook_pauli_gadget_6_4_3": "exact answer near uniform"
+ },
+ "missing_from_quota": {
+  "dynamic": 0,
+  "more_cz": 2,
+  "ordinary": 0
+ },
+ "order": [
+  [
+   "dynamic_textbook_logical_teleport_2",
+   "o3",
+   0
+  ],
+  [
+   "dynamic_textbook_logical_teleport_2",
+   "ours",
+   0
+  ],
+  [
+   "dynamic_textbook_logical_teleport_2",
+   "o3",
+   1
+  ],
+  [
+   "dynamic_textbook_logical_teleport_2",
+   "ours",
+   1
+  ],
+  [
+   "dynamic_textbook_logical_teleport_2",
+   "o3",
+   2
+  ],
+  [
+   "dynamic_textbook_logical_teleport_2",
+   "ours",
+   2
+  ],
+  [
+   "parity_random_blocks_10_2",
+   "o3",
+   0
+  ],
+  [
+   "parity_random_blocks_10_2",
+   "ours",
+   0
+  ],
+  [
+   "parity_random_blocks_10_2",
+   "o3",
+   1
+  ],
+  [
+   "parity_random_blocks_10_2",
+   "ours",
+   1
+  ],
+  [
+   "parity_random_blocks_10_2",
+   "o3",
+   2
+  ],
+  [
+   "parity_random_blocks_10_2",
+   "ours",
+   2
+  ],
+  [
+   "dynamic_textbook_ghz_fusion_3_2",
+   "o3",
+   0
+  ],
+  [
+   "dynamic_textbook_ghz_fusion_3_2",
+   "ours",
+   0
+  ],
+  [
+   "dynamic_textbook_ghz_fusion_3_2",
+   "o3",
+   1
+  ],
+  [
+   "dynamic_textbook_ghz_fusion_3_2",
+   "ours",
+   1
+  ],
+  [
+   "dynamic_textbook_ghz_fusion_3_2",
+   "o3",
+   2
+  ],
+  [
+   "dynamic_textbook_ghz_fusion_3_2",
+   "ours",
+   2
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_4",
+   "o3",
+   0
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_4",
+   "ours",
+   0
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_4",
+   "o3",
+   1
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_4",
+   "ours",
+   1
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_4",
+   "o3",
+   2
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_4",
+   "ours",
+   2
+  ],
+  [
+   "parity_mcx_n_dirty_m15_6",
+   "o3",
+   0
+  ],
+  [
+   "parity_mcx_n_dirty_m15_6",
+   "ours",
+   0
+  ],
+  [
+   "parity_mcx_n_dirty_m15_6",
+   "o3",
+   1
+  ],
+  [
+   "parity_mcx_n_dirty_m15_6",
+   "ours",
+   1
+  ],
+  [
+   "parity_mcx_n_dirty_m15_6",
+   "o3",
+   2
+  ],
+  [
+   "parity_mcx_n_dirty_m15_6",
+   "ours",
+   2
+  ],
+  [
+   "parity_mcmt_vchain_10",
+   "o3",
+   0
+  ],
+  [
+   "parity_mcmt_vchain_10",
+   "ours",
+   0
+  ],
+  [
+   "parity_mcmt_vchain_10",
+   "o3",
+   1
+  ],
+  [
+   "parity_mcmt_vchain_10",
+   "ours",
+   1
+  ],
+  [
+   "parity_mcmt_vchain_10",
+   "o3",
+   2
+  ],
+  [
+   "parity_mcmt_vchain_10",
+   "ours",
+   2
+  ],
+  [
+   "parity_integer_comparator_2s_6",
+   "o3",
+   0
+  ],
+  [
+   "parity_integer_comparator_2s_6",
+   "ours",
+   0
+  ],
+  [
+   "parity_integer_comparator_2s_6",
+   "o3",
+   1
+  ],
+  [
+   "parity_integer_comparator_2s_6",
+   "ours",
+   1
+  ],
+  [
+   "parity_integer_comparator_2s_6",
+   "o3",
+   2
+  ],
+  [
+   "parity_integer_comparator_2s_6",
+   "ours",
+   2
+  ],
+  [
+   "parity_revlib_alu_v3_34",
+   "o3",
+   0
+  ],
+  [
+   "parity_revlib_alu_v3_34",
+   "ours",
+   0
+  ],
+  [
+   "parity_revlib_alu_v3_34",
+   "o3",
+   1
+  ],
+  [
+   "parity_revlib_alu_v3_34",
+   "ours",
+   1
+  ],
+  [
+   "parity_revlib_alu_v3_34",
+   "o3",
+   2
+  ],
+  [
+   "parity_revlib_alu_v3_34",
+   "ours",
+   2
+  ],
+  [
+   "parity_adder_qft_d00_6",
+   "o3",
+   0
+  ],
+  [
+   "parity_adder_qft_d00_6",
+   "ours",
+   0
+  ],
+  [
+   "parity_adder_qft_d00_6",
+   "o3",
+   1
+  ],
+  [
+   "parity_adder_qft_d00_6",
+   "ours",
+   1
+  ],
+  [
+   "parity_adder_qft_d00_6",
+   "o3",
+   2
+  ],
+  [
+   "parity_adder_qft_d00_6",
+   "ours",
+   2
+  ],
+  [
+   "parity_mcx_n_dirty_i15_6",
+   "o3",
+   0
+  ],
+  [
+   "parity_mcx_n_dirty_i15_6",
+   "ours",
+   0
+  ],
+  [
+   "parity_mcx_n_dirty_i15_6",
+   "o3",
+   1
+  ],
+  [
+   "parity_mcx_n_dirty_i15_6",
+   "ours",
+   1
+  ],
+  [
+   "parity_mcx_n_dirty_i15_6",
+   "o3",
+   2
+  ],
+  [
+   "parity_mcx_n_dirty_i15_6",
+   "ours",
+   2
+  ],
+  [
+   "parity_cnot_pmh_10",
+   "o3",
+   0
+  ],
+  [
+   "parity_cnot_pmh_10",
+   "ours",
+   0
+  ],
+  [
+   "parity_cnot_pmh_10",
+   "o3",
+   1
+  ],
+  [
+   "parity_cnot_pmh_10",
+   "ours",
+   1
+  ],
+  [
+   "parity_cnot_pmh_10",
+   "o3",
+   2
+  ],
+  [
+   "parity_cnot_pmh_10",
+   "ours",
+   2
+  ],
+  [
+   "parity_fermi_hubbard_6",
+   "o3",
+   0
+  ],
+  [
+   "parity_fermi_hubbard_6",
+   "ours",
+   0
+  ],
+  [
+   "parity_fermi_hubbard_6",
+   "o3",
+   1
+  ],
+  [
+   "parity_fermi_hubbard_6",
+   "ours",
+   1
+  ],
+  [
+   "parity_fermi_hubbard_6",
+   "o3",
+   2
+  ],
+  [
+   "parity_fermi_hubbard_6",
+   "ours",
+   2
+  ]
+ ],
+ "circuits": [
+  {
+   "key": "dynamic_textbook_logical_teleport_2",
+   "family": "logical_teleport",
+   "dynamic": true,
+   "answer_bits": 3,
+   "uniform": 0.3299,
+   "answer": {
+    "000": 0.48687392551122605,
+    "110": 0.013126074488773593,
+    "001": 0.48687392551122605,
+    "111": 0.013126074488773593
+   },
+   "us": {
+    "o3": 5.811,
+    "ours": 2.869
+   },
+   "cz": {
+    "o3": 9.0,
+    "ours": 12.33
+   },
+   "chance": {
+    "o3": 0.91,
+    "ours": 0.93
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 5804.0,
+     "cz": 9,
+     "ifs": 4,
+     "wrong": [],
+     "chance": 0.9249
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 2848.0,
+     "cz": 11,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9344
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 5836.0,
+     "cz": 9,
+     "ifs": 4,
+     "wrong": [],
+     "chance": 0.9246
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 2912.0,
+     "cz": 13,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9277
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 5792.0,
+     "cz": 9,
+     "ifs": 4,
+     "wrong": [],
+     "chance": 0.8799
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 2848.0,
+     "cz": 13,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9272
+    }
+   ],
+   "qubits": 6
+  },
+  {
+   "key": "parity_random_blocks_10_2",
+   "family": "random_blocks",
+   "dynamic": true,
+   "answer_bits": 8,
+   "uniform": 0.125,
+   "answer": {
+    "00010000": 0.031249999999999965,
+    "10010000": 0.031249999999999965,
+    "01010000": 0.031249999999999965,
+    "11010000": 0.031249999999999965,
+    "00110000": 0.031249999999999965,
+    "10110000": 0.031249999999999965,
+    "01110000": 0.031249999999999965,
+    "11110000": 0.031249999999999965,
+    "00010100": 0.031249999999999965,
+    "10010100": 0.031249999999999965,
+    "01010100": 0.031249999999999965,
+    "11010100": 0.031249999999999965,
+    "00110100": 0.031249999999999965,
+    "10110100": 0.031249999999999965,
+    "01110100": 0.031249999999999965,
+    "11110100": 0.031249999999999965,
+    "00010001": 0.031249999999999965,
+    "10010001": 0.031249999999999965,
+    "01010001": 0.031249999999999965,
+    "11010001": 0.031249999999999965,
+    "00110001": 0.031249999999999965,
+    "10110001": 0.031249999999999965,
+    "01110001": 0.031249999999999965,
+    "11110001": 0.031249999999999965,
+    "00010101": 0.031249999999999965,
+    "10010101": 0.031249999999999965,
+    "01010101": 0.031249999999999965,
+    "11010101": 0.031249999999999965,
+    "00110101": 0.031249999999999965,
+    "10110101": 0.031249999999999965,
+    "01110101": 0.031249999999999965,
+    "11110101": 0.031249999999999965
+   },
+   "us": {
+    "o3": 9.353,
+    "ours": 4.329
+   },
+   "cz": {
+    "o3": 61.67,
+    "ours": 61.67
+   },
+   "chance": {
+    "o3": 0.662,
+    "ours": 0.78
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 8696.0,
+     "cz": 60,
+     "ifs": 4,
+     "wrong": [],
+     "chance": 0.7103
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 4320.0,
+     "cz": 61,
+     "ifs": 1,
+     "wrong": [],
+     "chance": 0.7775
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 10504.0,
+     "cz": 60,
+     "ifs": 4,
+     "wrong": [],
+     "chance": 0.6639
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 4316.0,
+     "cz": 56,
+     "ifs": 1,
+     "wrong": [],
+     "chance": 0.7814
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 8860.0,
+     "cz": 65,
+     "ifs": 4,
+     "wrong": [],
+     "chance": 0.6129
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 4352.0,
+     "cz": 68,
+     "ifs": 1,
+     "wrong": [],
+     "chance": 0.7817
+    }
+   ],
+   "qubits": 10
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "family": "ghz_fusion",
+   "dynamic": true,
+   "answer_bits": 6,
+   "uniform": 0.0312,
+   "answer": {
+    "000000": 0.4999999999999998,
+    "111111": 0.4999999999999998
+   },
+   "us": {
+    "o3": 5.524,
+    "ours": 2.991
+   },
+   "cz": {
+    "o3": 7.0,
+    "ours": 13.67
+   },
+   "chance": {
+    "o3": 0.894,
+    "ours": 0.903
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 5524.0,
+     "cz": 7,
+     "ifs": 2,
+     "wrong": [],
+     "chance": 0.8942
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 3044.0,
+     "cz": 13,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9036
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 5524.0,
+     "cz": 7,
+     "ifs": 2,
+     "wrong": [],
+     "chance": 0.8942
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 2948.0,
+     "cz": 14,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9031
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 5524.0,
+     "cz": 7,
+     "ifs": 2,
+     "wrong": [],
+     "chance": 0.8942
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 2980.0,
+     "cz": 14,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9028
+    }
+   ],
+   "qubits": 8
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "family": "tfim",
+   "dynamic": true,
+   "answer_bits": 3,
+   "uniform": 0.2706,
+   "answer": {
+    "000": 0.00011355267585176812,
+    "100": 0.004482115793889023,
+    "010": 0.00016512767434169194,
+    "110": 0.011932925735518166,
+    "001": 0.0044821157938890206,
+    "101": 0.014237705146398244,
+    "011": 0.011932925735518147,
+    "111": 0.952653531444586
+   },
+   "us": {
+    "o3": 15.26,
+    "ours": 10.697
+   },
+   "cz": {
+    "o3": 16.0,
+    "ours": 34.67
+   },
+   "chance": {
+    "o3": 0.73,
+    "ours": 0.83
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 15260.0,
+     "cz": 16,
+     "ifs": 16,
+     "wrong": [],
+     "chance": 0.73
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 10688.0,
+     "cz": 35,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8296
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 15260.0,
+     "cz": 16,
+     "ifs": 16,
+     "wrong": [],
+     "chance": 0.73
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 10716.0,
+     "cz": 34,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.831
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 15260.0,
+     "cz": 16,
+     "ifs": 16,
+     "wrong": [],
+     "chance": 0.73
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 10688.0,
+     "cz": 35,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8296
+    }
+   ],
+   "qubits": 5
+  },
+  {
+   "key": "parity_mcx_n_dirty_m15_6",
+   "family": "mcx_n_dirty_m15",
+   "dynamic": false,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answer": {
+    "110110": 0.9999999999999962
+   },
+   "us": {
+    "o3": 5.924,
+    "ours": 4.968
+   },
+   "cz": {
+    "o3": 34.33,
+    "ours": 38.0
+   },
+   "chance": {
+    "o3": 0.857,
+    "ours": 0.856
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 6120.0,
+     "cz": 32,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.868
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 4968.0,
+     "cz": 38,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8562
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 5464.0,
+     "cz": 38,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8448
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 4968.0,
+     "cz": 38,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8562
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 6188.0,
+     "cz": 33,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8593
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 4968.0,
+     "cz": 38,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8562
+    }
+   ],
+   "qubits": 6
+  },
+  {
+   "key": "parity_mcmt_vchain_10",
+   "family": "mcmt_vchain",
+   "dynamic": false,
+   "answer_bits": 10,
+   "uniform": 0.001,
+   "answer": {
+    "1111011111": 0.9999999999999949
+   },
+   "us": {
+    "o3": 8.703,
+    "ours": 4.613
+   },
+   "cz": {
+    "o3": 62.33,
+    "ours": 33.67
+   },
+   "chance": {
+    "o3": 0.69,
+    "ours": 0.805
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 8548.0,
+     "cz": 61,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.6914
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 4572.0,
+     "cz": 33,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8001
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 8780.0,
+     "cz": 63,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.6892
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 4532.0,
+     "cz": 35,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8025
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 8780.0,
+     "cz": 63,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.6892
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 4736.0,
+     "cz": 33,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8125
+    }
+   ],
+   "qubits": 10
+  },
+  {
+   "key": "parity_integer_comparator_2s_6",
+   "family": "integer_comparator_2s",
+   "dynamic": false,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answer": {
+    "01101": 0.9999999999999976
+   },
+   "us": {
+    "o3": 5.064,
+    "ours": 4.08
+   },
+   "cz": {
+    "o3": 26.0,
+    "ours": 17.67
+   },
+   "chance": {
+    "o3": 0.873,
+    "ours": 0.92
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 5032.0,
+     "cz": 26,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8765
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 4136.0,
+     "cz": 15,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9235
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 5032.0,
+     "cz": 26,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8765
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 4052.0,
+     "cz": 19,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.919
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 5128.0,
+     "cz": 26,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8646
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 4052.0,
+     "cz": 19,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9188
+    }
+   ],
+   "qubits": 5
+  },
+  {
+   "key": "parity_revlib_alu_v3_34",
+   "family": "revlib",
+   "dynamic": false,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answer": {
+    "01010": 0.9999999999999971
+   },
+   "us": {
+    "o3": 7.483,
+    "ours": 4.359
+   },
+   "cz": {
+    "o3": 56.0,
+    "ours": 24.67
+   },
+   "chance": {
+    "o3": 0.805,
+    "ours": 0.895
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 7352.0,
+     "cz": 55,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.7872
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 4400.0,
+     "cz": 25,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8894
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 7744.0,
+     "cz": 58,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8397
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 4368.0,
+     "cz": 22,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9044
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 7352.0,
+     "cz": 55,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.7872
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 4308.0,
+     "cz": 27,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.891
+    }
+   ],
+   "qubits": 5
+  },
+  {
+   "key": "parity_adder_qft_d00_6",
+   "family": "adder_qft_d00",
+   "dynamic": false,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answer": {
+    "1001000": 0.9999999999999976
+   },
+   "us": {
+    "o3": 8.484,
+    "ours": 5.277
+   },
+   "cz": {
+    "o3": 73.33,
+    "ours": 45.67
+   },
+   "chance": {
+    "o3": 0.753,
+    "ours": 0.835
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 7896.0,
+     "cz": 72,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.771
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 5308.0,
+     "cz": 50,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8232
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 8500.0,
+     "cz": 73,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.7536
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 5148.0,
+     "cz": 45,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8484
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 9056.0,
+     "cz": 75,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.7335
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 5376.0,
+     "cz": 42,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8339
+    }
+   ],
+   "qubits": 7
+  },
+  {
+   "key": "parity_mcx_n_dirty_i15_6",
+   "family": "mcx_n_dirty_i15",
+   "dynamic": false,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answer": {
+    "0010001": 0.9999999999999969
+   },
+   "us": {
+    "o3": 6.344,
+    "ours": 5.603
+   },
+   "cz": {
+    "o3": 37.67,
+    "ours": 30.0
+   },
+   "chance": {
+    "o3": 0.822,
+    "ours": 0.85
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 6056.0,
+     "cz": 35,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8207
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 5656.0,
+     "cz": 34,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8412
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 6920.0,
+     "cz": 43,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8234
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 5528.0,
+     "cz": 28,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.855
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 6056.0,
+     "cz": 35,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8207
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 5624.0,
+     "cz": 28,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8539
+    }
+   ],
+   "qubits": 7
+  },
+  {
+   "key": "parity_cnot_pmh_10",
+   "family": "cnot_pmh",
+   "dynamic": false,
+   "answer_bits": 10,
+   "uniform": 0.001,
+   "answer": {
+    "1011111110": 1.0
+   },
+   "us": {
+    "o3": 12.105,
+    "ours": 5.651
+   },
+   "cz": {
+    "o3": 161.67,
+    "ours": 129.33
+   },
+   "chance": {
+    "o3": 0.502,
+    "ours": 0.654
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 12896.0,
+     "cz": 166,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.4753
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 5784.0,
+     "cz": 126,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.6614
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 12228.0,
+     "cz": 169,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.4975
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 5584.0,
+     "cz": 137,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.6407
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 11192.0,
+     "cz": 150,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.5327
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 5584.0,
+     "cz": 125,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.6599
+    }
+   ],
+   "qubits": 10
+  },
+  {
+   "key": "parity_fermi_hubbard_6",
+   "family": "fermi_hubbard",
+   "dynamic": false,
+   "answer_bits": 6,
+   "uniform": 0.0868,
+   "answer": {
+    "110100": 0.34220577886653586,
+    "101100": 0.14202102017431936,
+    "011100": 0.1007567724092607,
+    "110010": 0.24277779258358012,
+    "101010": 0.10075677240926073,
+    "011010": 0.07148186355703463
+   },
+   "us": {
+    "o3": 3.693,
+    "ours": 2.832
+   },
+   "cz": {
+    "o3": 23.0,
+    "ours": 8.0
+   },
+   "chance": {
+    "o3": 0.892,
+    "ours": 0.946
+   },
+   "rows": [
+    {
+     "arm": "o3",
+     "seed": 0,
+     "ns": 3704.0,
+     "cz": 23,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8974
+    },
+    {
+     "arm": "ours",
+     "seed": 0,
+     "ns": 2832.0,
+     "cz": 8,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9463
+    },
+    {
+     "arm": "o3",
+     "seed": 1,
+     "ns": 3704.0,
+     "cz": 23,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8917
+    },
+    {
+     "arm": "ours",
+     "seed": 1,
+     "ns": 2832.0,
+     "cz": 8,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9463
+    },
+    {
+     "arm": "o3",
+     "seed": 2,
+     "ns": 3672.0,
+     "cz": 23,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.8871
+    },
+    {
+     "arm": "ours",
+     "seed": 2,
+     "ns": 2832.0,
+     "cz": 8,
+     "ifs": 0,
+     "wrong": [],
+     "chance": 0.9463
+    }
+   ],
+   "qubits": 6
+  }
+ ]
+}

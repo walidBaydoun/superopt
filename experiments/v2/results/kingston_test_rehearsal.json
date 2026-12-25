@@ -1,0 +1,292 @@
+{
+ "note": "a simulation with the stored calibration's noise, not a hardware result",
+ "accuracy": {
+  "mean_gain": 0.0409,
+  "ci95": [
+   0.0163,
+   0.0677
+  ],
+  "ours_better": 10,
+  "circuits": 12,
+  "more_cz": {
+   "circuits": 4,
+   "mean_gain": -0.0004,
+   "ours_better": 2
+  },
+  "dynamic": {
+   "circuits": 4,
+   "mean_gain": 0.0111,
+   "ours_better": 3
+  }
+ },
+ "verdict": {
+  "1_time": null,
+  "2_accuracy": true
+ },
+ "circuits": [
+  {
+   "key": "parity_mcmt_vchain_10",
+   "dynamic": false,
+   "cz": {
+    "o3": 62.33,
+    "ours": 33.67
+   },
+   "f_o3": 0.7297360703812279,
+   "f_ours": 0.7968015640273665,
+   "model_us_o3": 8.70266666666666,
+   "model_us_ours": 4.613333333333333,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.7161122578990304,
+   "chance_ours": 0.8095838405434831,
+   "gain": 0.0670654936461386,
+   "gain_by_seed": [
+    0.0721,
+    0.0671,
+    0.0621
+   ]
+  },
+  {
+   "key": "parity_integer_comparator_2s_6",
+   "dynamic": false,
+   "cz": {
+    "o3": 26.0,
+    "ours": 17.67
+   },
+   "f_o3": 0.8926451612903202,
+   "f_ours": 0.9181075268817182,
+   "model_us_o3": 5.143999999999999,
+   "model_us_ours": 4.080000000000001,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.9039863471310025,
+   "chance_ours": 0.9204336554867757,
+   "gain": 0.025462365591397806,
+   "gain_by_seed": [
+    0.0258,
+    0.0114,
+    0.0392
+   ]
+  },
+  {
+   "key": "parity_adder_qft_d00_6",
+   "dynamic": false,
+   "cz": {
+    "o3": 73.33,
+    "ours": 45.67
+   },
+   "f_o3": 0.7483674540682396,
+   "f_ours": 0.8340367454068219,
+   "model_us_o3": 8.483999999999996,
+   "model_us_ours": 5.277333333333334,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.7551421758000574,
+   "chance_ours": 0.8362842988679575,
+   "gain": 0.08566929133858243,
+   "gain_by_seed": [
+    0.0726,
+    0.0706,
+    0.1139
+   ]
+  },
+  {
+   "key": "parity_cnot_pmh_10",
+   "dynamic": false,
+   "cz": {
+    "o3": 161.67,
+    "ours": 129.33
+   },
+   "f_o3": 0.5365474095796676,
+   "f_ours": 0.6800208536982731,
+   "model_us_o3": 12.105333333333341,
+   "model_us_ours": 5.650666666666666,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.5330640640052206,
+   "chance_ours": 0.6556127414022123,
+   "gain": 0.1434734441186054,
+   "gain_by_seed": [
+    0.1572,
+    0.1081,
+    0.1652
+   ]
+  },
+  {
+   "key": "parity_revlib_alu_v3_34",
+   "dynamic": false,
+   "cz": {
+    "o3": 56.0,
+    "ours": 24.67
+   },
+   "f_o3": 0.8238279569892448,
+   "f_ours": 0.909161290322578,
+   "model_us_o3": 7.482666666666663,
+   "model_us_ours": 4.378666666666668,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.8355775782643168,
+   "chance_ours": 0.9074630800565426,
+   "gain": 0.08533333333333308,
+   "gain_by_seed": [
+    0.0599,
+    0.1373,
+    0.0588
+   ]
+  },
+  {
+   "key": "parity_mcx_n_dirty_i15_6",
+   "dynamic": false,
+   "cz": {
+    "o3": 37.67,
+    "ours": 30.0
+   },
+   "f_o3": 0.8504986876640394,
+   "f_ours": 0.8703202099737505,
+   "model_us_o3": 6.375999999999998,
+   "model_us_ours": 5.602666666666665,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.8274371511904808,
+   "chance_ours": 0.8510268059788659,
+   "gain": 0.019821522309711126,
+   "gain_by_seed": [
+    0.0282,
+    0.002,
+    0.0292
+   ]
+  },
+  {
+   "key": "parity_fermi_hubbard_6",
+   "dynamic": false,
+   "cz": {
+    "o3": 23.0,
+    "ours": 8.0
+   },
+   "f_o3": 0.8907178037444746,
+   "f_ours": 0.9391669615692315,
+   "model_us_o3": 3.693333333333334,
+   "model_us_ours": 2.8320000000000003,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.8973357208041081,
+   "chance_ours": 0.9471939266963956,
+   "gain": 0.04844915782475678,
+   "gain_by_seed": [
+    0.0373,
+    0.0388,
+    0.0692
+   ]
+  },
+  {
+   "key": "parity_mcx_n_dirty_m15_6",
+   "dynamic": false,
+   "cz": {
+    "o3": 34.33,
+    "ours": 38.0
+   },
+   "f_o3": 0.8459259259259225,
+   "f_ours": 0.8168042328042296,
+   "model_us_o3": 5.939999999999998,
+   "model_us_ours": 4.968000000000001,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.8586281267765686,
+   "chance_ours": 0.8562081519884629,
+   "gain": -0.02912169312169292,
+   "gain_by_seed": [
+    -0.0589,
+    0.0163,
+    -0.0447
+   ]
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "dynamic": true,
+   "cz": {
+    "o3": 16.0,
+    "ours": 34.67
+   },
+   "f_o3": 0.9194339805877392,
+   "f_ours": 0.9388796234281772,
+   "model_us_o3": 15.272,
+   "model_us_ours": 10.784000000000004,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.8224343668151194,
+   "chance_ours": 0.8396535732808464,
+   "gain": 0.019445642840438,
+   "gain_by_seed": [
+    0.0282,
+    0.0337,
+    -0.0036
+   ]
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "dynamic": true,
+   "cz": {
+    "o3": 7.0,
+    "ours": 13.67
+   },
+   "f_o3": 0.8983823819746135,
+   "f_ours": 0.9183038873811821,
+   "model_us_o3": 5.524,
+   "model_us_ours": 2.9906666666666673,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.8942460334315347,
+   "chance_ours": 0.9031787754434598,
+   "gain": 0.01992150540656845,
+   "gain_by_seed": [
+    0.008,
+    0.0248,
+    0.027
+   ]
+  },
+  {
+   "key": "parity_random_blocks_10_2",
+   "dynamic": true,
+   "cz": {
+    "o3": 61.67,
+    "ours": 61.67
+   },
+   "f_o3": 0.8462826117006905,
+   "f_ours": 0.8629174027922503,
+   "model_us_o3": 9.353333333333333,
+   "model_us_ours": 4.329333333333334,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.6911868950849649,
+   "chance_ours": 0.780184139027606,
+   "gain": 0.01663479109155989,
+   "gain_by_seed": [
+    -0.0325,
+    -0.0124,
+    0.0949
+   ]
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_2",
+   "dynamic": true,
+   "cz": {
+    "o3": 9.0,
+    "ours": 12.33
+   },
+   "f_o3": 0.9531023195383703,
+   "f_ours": 0.9414296162124093,
+   "model_us_o3": 5.8146666666666675,
+   "model_us_ours": 2.8693333333333335,
+   "ibm_us_o3": null,
+   "ibm_us_ours": null,
+   "chance_o3": 0.9191259139078998,
+   "chance_ours": 0.9299243690834618,
+   "gain": -0.011672703325961006,
+   "gain_by_seed": [
+    0.004,
+    -0.0294,
+    -0.0096
+   ]
+  }
+ ]
+}
