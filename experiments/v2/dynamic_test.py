@@ -68,6 +68,7 @@ GROUPS = {"gates": ("fanout", "cnot_ladder", "long_range_cnot", "long_range_cnot
 TRIAL = ("blind_qlin_hand_decode_reset", "blind_qlin_dynamarq_fanout4")
 LIST, INPUTS = (os.path.join(P.RESULTS, "dynamic_test_" + f) for f in ("circuits.json", "inputs.tgz"))
 ROWS, OUT = os.path.join(P.RESULTS, "dynamic_test_rows.jsonl.gz"), os.path.join(P.RESULTS, "dynamic_test.json")
+PROGRAMS = os.path.join(P.RESULTS, "dynamic_test_qlin_programs.json")
 ORIG, QLIN = os.path.join(P.CKPT, "dynamic", "orig"), os.path.join(C.TOOLS, "qlin")
 
 
@@ -259,7 +260,7 @@ def programs(qlin_root):
     T.VARIANTS = {"opt": T.VARIANTS["opt"]}
     os.makedirs(QLIN, exist_ok=True)
     rows = [r for c in listed() for r in T.programs(c["key"], os.path.join(ORIG, c["key"] + ".qpy"), QLIN, Q)]
-    with open(os.path.join(P.RESULTS, "dynamic_test_qlin_programs.json"), "w") as fh:
+    with open(PROGRAMS, "w") as fh:
         json.dump(rows, fh, indent=1)
     keys = {c["key"] for c in listed()}
     with tarfile.open(INPUTS, "w:gz") as tar:

@@ -1,0 +1,294 @@
+{
+ "circuits": [
+  {
+   "key": "dynamic_dynamarq_tfim_3_3",
+   "group": "dynamarq",
+   "family": "tfim",
+   "source": "dynamarq",
+   "qubits": 5,
+   "ops": 75,
+   "conditions": 6,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_4_2",
+   "group": "textbook",
+   "family": "measured_uncompute",
+   "source": "textbook",
+   "qubits": 6,
+   "ops": 75,
+   "conditions": 2,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_11",
+   "group": "dynamarq",
+   "family": "fanout",
+   "source": "dynamarq",
+   "qubits": 23,
+   "ops": 81,
+   "conditions": 7,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_8_4_4",
+   "group": "textbook",
+   "family": "pauli_gadget",
+   "source": "textbook",
+   "qubits": 9,
+   "ops": 104,
+   "conditions": 4,
+   "resets": 4
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_4_2",
+   "group": "dynamarq",
+   "family": "tfim",
+   "source": "dynamarq",
+   "qubits": 7,
+   "ops": 76,
+   "conditions": 6,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_5_1",
+   "group": "textbook",
+   "family": "random_blocks",
+   "source": "textbook",
+   "qubits": 5,
+   "ops": 15,
+   "conditions": 1,
+   "resets": 1
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_9",
+   "group": "dynamarq",
+   "family": "fanout",
+   "source": "dynamarq",
+   "qubits": 19,
+   "ops": 68,
+   "conditions": 6,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "group": "textbook",
+   "family": "ghz_fusion",
+   "source": "textbook",
+   "qubits": 8,
+   "ops": 20,
+   "conditions": 2,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "group": "dynamarq",
+   "family": "tfim",
+   "source": "dynamarq",
+   "qubits": 5,
+   "ops": 96,
+   "conditions": 8,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_3",
+   "group": "textbook",
+   "family": "logical_teleport",
+   "source": "textbook",
+   "qubits": 9,
+   "ops": 30,
+   "conditions": 2,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_12",
+   "group": "dynamarq",
+   "family": "fanout",
+   "source": "dynamarq",
+   "qubits": 25,
+   "ops": 87,
+   "conditions": 7,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_3_2",
+   "group": "textbook",
+   "family": "measured_uncompute",
+   "source": "textbook",
+   "qubits": 5,
+   "ops": 61,
+   "conditions": 2,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_4_3",
+   "group": "dynamarq",
+   "family": "tfim",
+   "source": "dynamarq",
+   "qubits": 7,
+   "ops": 106,
+   "conditions": 9,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_5_3_4",
+   "group": "textbook",
+   "family": "pauli_gadget",
+   "source": "textbook",
+   "qubits": 6,
+   "ops": 80,
+   "conditions": 4,
+   "resets": 4
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_10",
+   "group": "dynamarq",
+   "family": "fanout",
+   "source": "dynamarq",
+   "qubits": 21,
+   "ops": 74,
+   "conditions": 6,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_10_4",
+   "group": "textbook",
+   "family": "random_blocks",
+   "source": "textbook",
+   "qubits": 10,
+   "ops": 92,
+   "conditions": 4,
+   "resets": 4
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_6",
+   "group": "dynamarq",
+   "family": "fanout",
+   "source": "dynamarq",
+   "qubits": 13,
+   "ops": 46,
+   "conditions": 4,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_4_4",
+   "group": "textbook",
+   "family": "ghz_fusion",
+   "source": "textbook",
+   "qubits": 19,
+   "ops": 44,
+   "conditions": 3,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_7",
+   "group": "dynamarq",
+   "family": "fanout",
+   "source": "dynamarq",
+   "qubits": 15,
+   "ops": 53,
+   "conditions": 5,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_2",
+   "group": "textbook",
+   "family": "logical_teleport",
+   "source": "textbook",
+   "qubits": 6,
+   "ops": 22,
+   "conditions": 2,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_6_2",
+   "group": "textbook",
+   "family": "measured_uncompute",
+   "source": "textbook",
+   "qubits": 8,
+   "ops": 103,
+   "conditions": 2,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_4_3_3",
+   "group": "textbook",
+   "family": "pauli_gadget",
+   "source": "textbook",
+   "qubits": 5,
+   "ops": 60,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_8_3",
+   "group": "textbook",
+   "family": "random_blocks",
+   "source": "textbook",
+   "qubits": 8,
+   "ops": 62,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_2_3",
+   "group": "textbook",
+   "family": "ghz_fusion",
+   "source": "textbook",
+   "qubits": 7,
+   "ops": 16,
+   "conditions": 1,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_6_4_3",
+   "group": "textbook",
+   "family": "pauli_gadget",
+   "source": "textbook",
+   "qubits": 7,
+   "ops": 77,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_6_2",
+   "group": "textbook",
+   "family": "random_blocks",
+   "source": "textbook",
+   "qubits": 6,
+   "ops": 42,
+   "conditions": 2,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_3",
+   "group": "textbook",
+   "family": "ghz_fusion",
+   "source": "textbook",
+   "qubits": 11,
+   "ops": 26,
+   "conditions": 2,
+   "resets": 0
+  }
+ ],
+ "left_out": [
+  [
+   "dynamarq",
+   "tfim",
+   "tfim-6_2",
+   "ValueError: qlin: over 120 s"
+  ],
+  [
+   "dynamarq",
+   "tfim",
+   "tfim-5_3",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "textbook",
+   "logical_teleport",
+   "logical_teleport-5",
+   "ValueError: qlin: 15 qubits is more than the limit of 12"
+  ]
+ ]
+}
