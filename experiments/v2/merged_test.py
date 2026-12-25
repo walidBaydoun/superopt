@@ -21,6 +21,8 @@ CHECKS      Every output on Kingston's gates and couplers. The outputs of seed 0
   python experiments/v2/merged_test.py --part run --before DIR     # DIR: a checkout of BEFORE with the same checkpoints folder
   python experiments/v2/merged_test.py --part verify
   python experiments/v2/merged_test.py --part summary
+  python experiments/v2/merged_test.py --part fix --before DIR                # added after the results: DIR is a checkout of 1d2ee96, the version
+                                                                              # with the fix for conditionals and without the parity rewrites
 """
 import argparse
 import gzip
@@ -35,7 +37,7 @@ import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BEFORE = "95b217b"
+BEFORE, PATIENCE = "95b217b", 240                                # seconds for the simulation of one output
 
 
 def paths():
@@ -79,7 +81,6 @@ def serve(root, version):
     import physical_search as P
     import superopt
     import time_search as T
-    from qiskit import qpy
     from superopt.time_search import search_times
     assert os.path.realpath(superopt.__file__).startswith(os.path.realpath(root) + os.sep), superopt.__file__
     os.environ["SUPEROPT_THREADS"] = "1"
@@ -92,8 +93,7 @@ def serve(root, version):
         out, end, rep = search_times(pre, hw.TARGET, seed, g["table"], g["alts"], measure=T._measure, gates=gates)
         cpu = time.process_time() - cpu
         if seed == 0 and version == "merged":
-            with open(os.path.join(folder, f"{key}.{gates}.qpy"), "wb") as fh:
-                qpy.dump(out, fh)
+            P.save(out, os.path.join(folder, f"{key}.{gates}"))    # not every circuit fits Qiskit's own format
         return {**F.describe(out, end, cpu), "version": rep["best"]["version"] if "best" in rep else None, "legal": C.legal(out)}
 
     def one(key, seed):
@@ -174,17 +174,23 @@ def run(before, seeds, workers, only=None):
 
 # ---------- results ----------
 
+def _late(*_):
+    raise TimeoutError(f"not done after {PATIENCE} s")
+
+
 def _verified(job):
+    import signal
     import conditionals_test_verify as CV
     import physical_search as P
-    from qiskit import qpy
     key, gates = job
-    with open(os.path.join(paths()["outputs"], f"{key}.{gates}.qpy"), "rb") as fh:
-        out = qpy.load(fh)[0]
+    out = P.load(os.path.join(paths()["outputs"], f"{key}.{gates}"))
+    signal.signal(signal.SIGALRM, _late)
+    signal.alarm(PATIENCE)                                       # iterative phase estimation on 64 bits has too many branches
     try:
         far, how = CV.compared(P.load(os.path.join(P.PRE, key)), out)
     except Exception as e:                                       # too large for either simulator
         far, how = None, f"{type(e).__name__}: {e}"[:200]
+    signal.alarm(0)
     return {"key": key, "gates": gates, "distance": far, "method": how}
 
 
@@ -194,7 +200,10 @@ def verify(workers=3, widest=22):
     jobs = [(k, g) for k, r in ((k, rows.get((k, 0, "merged"))) for k, _ in circuits()) if r
             for g, arm in ((0, "ours"), (4, "ours_gates")) if arm in r and stored()[k][0]["qubits"] <= widest]
     with ProcessPoolExecutor(workers) as pool:
-        done = list(pool.map(_verified, jobs))
+        done = []
+        for r in pool.map(_verified, jobs):
+            done.append(r)
+            print(len(done), len(jobs), json.dumps(r), flush=True)
     far = [r for r in done if r["distance"]]
     res = {"outputs": len(done), "simulated": len(far), "largest": max(max(r["distance"]) for r in far),
            "over_1e-9": [[r["key"], r["gates"], r["distance"]] for r in far if max(r["distance"]) > 1e-9],
@@ -219,6 +228,23 @@ def measured():
             fh.write("".join(json.dumps(rows[k]) + "\n" for k in sorted(rows)).encode())
     with gzip.open(f["rows"], "rt") as fh:
         return [json.loads(line) for line in fh]
+
+
+def fix(root):
+    """Added after the results were seen: on circuits with conditionals that got shorter or longer (seed 0), how much is the fix of Section 16.13 alone?"""
+    rows, out = {}, []
+    for r in measured():
+        if r["seed"] == 0 and "ours_gates" in r:
+            rows.setdefault(r["key"], {})[r["arm"]] = r
+    arms, server = ("ours", "ours_gates"), Server("fix", root)
+    for key, v in rows.items():
+        if any(abs(v["merged"][a]["ns"] / v["before"][a]["ns"] - 1) > 5e-4 for a in arms):
+            mid = server.ask(key, 0)
+            out.append({"key": key, **{a: [v["before"][a]["ns"], mid[a]["ns"], v["merged"][a]["ns"]] for a in arms}})
+            print(json.dumps(out[-1]), flush=True)
+    with open(paths()["out"].replace(".json", "_fix.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+        fh.write("\n")
 
 
 def summary():
@@ -261,7 +287,9 @@ def summary():
     suite, blind = ([k for k, t in test.items() if t == want] for want in ("suite", "blind"))
     groups = {"suite": suite, "suite_held_out": [k for k in suite if k not in M.DEVELOP], "blind": blind,
               **{f"blind_{s}": [k for k in blind if source[k] == s] for s in dict.fromkeys(source.values())},
-              "suite_dynamic": [k for k in suite if k in dynamic], "blind_dynamic": [k for k in blind if k in dynamic]}
+              "suite_dynamic": [k for k in suite if k in dynamic], "blind_dynamic": [k for k in blind if k in dynamic],
+              "blind_without_revlib": [k for k in blind if source[k] != "revlib"], "blind_ordinary_without_revlib": [k for k in blind if source[k] != "revlib" and tool[k] == "quspect"],
+              **{f"{name}_{t}": [k for k in keys if tool[k] == t] for name, keys in (("suite", suite), ("blind", blind)) for t in ("quspect", "qlin")}}
     res = {"circuits": len(test), "runs": len(good), "errors": [[r["key"], r["seed"], r["arm"], r["error"]] for r in rows if "error" in r],
            "not_legal": [[r["key"], r["seed"], r["arm"]] for r in good if not all(r[a]["legal"] for a in ("ours", "ours_gates") if a in r)],
            "o3_differs_between_versions": sum(got["before_o3"][k][s] != ns for k, v in got["merged_o3"].items() for s, ns in v.items() if s in got["before_o3"].get(k, {}))}
@@ -288,7 +316,7 @@ def summary():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--part", required=True, choices=["run", "verify", "summary", "serve"])
+    ap.add_argument("--part", required=True, choices=["run", "verify", "summary", "fix", "serve"])
     ap.add_argument("--before")
     ap.add_argument("--version")
     ap.add_argument("--seeds", type=int, nargs="+", default=[3], help="a number of seeds, or a first and a last one")
@@ -301,6 +329,8 @@ def main():
     import final_compare  # noqa: F401  first: sets the paths
     if a.part == "run":
         run(a.before, range(a.seeds[0]) if len(a.seeds) == 1 else range(a.seeds[0], a.seeds[1] + 1), a.workers, set(a.only) if a.only else None)
+    elif a.part == "fix":
+        fix(a.before)
     else:
         {"verify": verify, "summary": summary}[a.part]()
 

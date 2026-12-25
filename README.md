@@ -35,6 +35,9 @@ Against other compilers, on the circuits that each one handles:
 circuits (3 seeds) the merged version takes 13% less time than quspect (82 / 1 / 10), 12% less than ours before (73 / 17 / 3) and 5% less than the shorter of
 their two circuits. It needs about twice the compile time. See Section 16.14 of the experiments README.
 
+On the circuits of the tables above, run again with both versions on one machine (3 seeds), the merged version's cut against O3 is 36.4% on the suite (33.8% before) and 35.3% in the blind test (28.2% before).
+Against quspect it is 88 / 11 / 6 on the suite and 53 / 4 / 15 in the blind test. It was tuned on circuits of these two tests, so this is no new evidence; the 93 new circuits are. See Section 16.15.
+
 **Before that, quspect was ahead in the blind test.** It wins on small reversible circuits (all 25 from RevLib), Toffoli chains and most
 ripple-carry adders. We win on 62 of the 76 circuits with 17 or more qubits, a split made after seeing the results. Sections 16.6
 to 16.8 of the experiments README have the details.
