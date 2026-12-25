@@ -212,7 +212,7 @@ RESULTS = ("mapping_search", "final_compare", "final_compare_rows", "blind_test"
            "standard_suites", "coverage_clifford", "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford",
            "census_clifford_t", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "matcher_reach", "rule_length",
            "gates_for_feedforward", "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives", "follow_up", "best_of_both", "wide_test",
-           "wide_test_circuits", "wide_test_verify", "dynamic_test", "dynamic_test_losses", "blind_test_rows")
+           "wide_test_circuits", "wide_test_verify", "dynamic_test", "dynamic_test_losses", "blind_test_rows", "rules_test")
 
 
 def fill(tex, name, rows):
@@ -309,7 +309,7 @@ def claims(R):
     q, bq = f["quspect"]["one_run"], b["quspect"]["one_run"]
     qa, ba, sw, bw = q["all"], bq["all"], w["suite"]["wide"], w["blind"]["wide"]
     faster, slower = 100 * (1 - qa["ours_over_tool_geomean"][0]), 100 * (ba["ours_over_tool_geomean"][0] - 1)
-    yield f"keeping the shorter circuit cuts {R['best_of_both']['blind_test_quspect']['cut_against_o3']['best_of_both']:.1f}\\% in the blind test"
+    yield f"keeping the shorter output of both cuts {R['best_of_both']['blind_test_quspect']['cut_against_o3']['best_of_both']:.1f}\\% in the blind test"
     yield f"On the {qa['circuits']} suite circuits ours are shorter on {qa['win']} and longer on {qa['loss']}, and take {faster:.1f}\\% less time on average"
     yield (f"ours are shorter on only {ba['win']} of {ba['circuits']} and longer on {ba['loss']}, and take {slower:.1f}\\% more time. quspect cuts "
            f"{ba['tool_cut'][0]:.1f}\\% there and we cut {ba['ours_cut'][0]:.1f}\\%")
@@ -338,6 +338,22 @@ def claims(R):
             tfim.setdefault(r["key"], []).append((r["split"]["us"], r["qlin_us"]))
     split, theirs = ([st.mean(x[i] for x in tfim[k]) for k in sorted(tfim)] for i in (0, 1))
     yield "take {:.1f}, {:.1f} and {:.1f}~$\\mu$s with the unchanged compiler, against {:.1f}, {:.1f} and {:.1f}~$\\mu$s for qlin".format(*split, *theirs)
+    T = R["rules_test"]
+    o, k, l = (T[x]["on_against_control"] for x in ("qiskit", "quspect", "qlin"))
+    if [T[x]["verdict"] for x in ("qiskit", "quspect", "qlin")] == ["fails", "holds", "not shown"]:
+        yield (f"after quspect they do: {less(k['ratio'])} less time (95\\% interval {less(k['ci95'][1])} to {less(k['ci95'][0])}), with {k['win']} circuits shorter and "
+               f"{k['loss']} longer")
+        yield f"the mean is {less(o['ratio'])} lower, but only {o['win']} of {o['circuits']} circuits are shorter and {o['loss']} are longer"
+        yield f"not shown: {less(l['ratio'])} less time, with an interval that includes zero, {l['win']} shorter and {l['loss']} longer"
+    ratio_of = lambda rows: math.exp(st.mean(math.log(v["ours_us"] / v["tool_us"]) for v in rows))
+    if all(ratio_of(sorted(g["per_circuit"], key=lambda v: v["ours_us"] / v["tool_us"])[5:]) > 0.99 for g in (o, k, l)):
+        yield "without the five best circuits every ratio is above 0.99"
+    part = {h: [v for v in o["per_circuit"] if v["half"] == h] for h in ("logic", "gates", "patterns")}
+    count = lambda rows, x: sum(v["result"] == x for v in rows)
+    yield (f"reversible logic (ratio {ratio_of(part['logic']):.2f}, {count(part['logic'], 'win')} circuits shorter and {count(part['logic'], 'loss')} longer), where more routings "
+           f"are the better use of the time, and gain on teleportation and long-range gates ({ratio_of(part['gates']):.2f}) and on measurement patterns ({ratio_of(part['patterns']):.2f})")
+    z = T["quspect"]["on_against_start"]
+    yield f"longer on {z['loss']} of {z['circuits']} and shorter on {z['win']} (mean ratio {z['ratio']:.2f})"
     first = {}
     for r in R["blind_test_rows"]:
         if r.get("tool_name") == "quspect" and "error" not in r:
