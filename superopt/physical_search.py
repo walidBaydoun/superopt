@@ -39,6 +39,7 @@ from qiskit.converters import circuit_to_dag, dag_to_circuit
 from qiskit.transpiler import PassManager
 from qiskit.transpiler.basepasses import TransformationPass
 
+from .parity import check as check_parity, rewrite
 from .rewrite_pass import DynamicRulesPass
 
 
@@ -113,7 +114,7 @@ class PhysicalSearchPass(TransformationPass):
     manager at post_routing (`with_physical_search`)."""
 
     def __init__(self, table, couplings, pair_ps=None, search_options=None, prepend_resets=True, check=True,
-                 angles=False):
+                 angles=False, parity=False):
         super().__init__()
         self.table = table
         self.couplings = list(couplings)
@@ -122,8 +123,10 @@ class PhysicalSearchPass(TransformationPass):
         self.prepend_resets = prepend_resets
         self.check = check
         self.angles = angles                   # rules for rotations by any angle (angles.py)
+        self.parity = parity                   # first rebuild groups of CNOTs over the couplers (parity.py), SWAPs included
         self.stats = {}
         self.proof = None                      # what check_proof takes, after run
+        self.proofs = []                       # all of them, as (function, arguments)
 
     def _reset_qubits(self, n):
         """Physical qubits that get an explicit reset first: every qubit (True), none (False), or
@@ -157,7 +160,12 @@ class PhysicalSearchPass(TransformationPass):
         return self._pass().first_end(circuit, [("reset", q) for q in sorted(used & set(self._reset_qubits(circuit.num_qubits)))])
 
     def run(self, dag):
-        circuit = dag_to_circuit(dag)
+        circuit, self.proofs, self.rewritten = dag_to_circuit(dag), [], False
+        if self.parity:
+            fewer = rewrite(circuit, self.couplings, widths=(4, 5), work=3e5, patience=3)
+            if fewer:
+                circuit, self.rewritten = fewer[0], True
+                self.proofs.append((check_parity, fewer[1]))
         work = _expand_swaps(circuit, self._reset_qubits(circuit.num_qubits))
         rp = self._pass()
         pm = PassManager([rp])
@@ -165,8 +173,10 @@ class PhysicalSearchPass(TransformationPass):
         log = pm.property_set["dynamic_rules_log"] or []
         cert = pm.property_set["dynamic_rules_certificate"]
         self.proof = ("physical search", log, cert)
+        self.proofs.append((check_proof, self.proof))
         if self.check:
-            check_proof(*self.proof)
+            for prove, proof in self.proofs:
+                prove(*proof)
         pairs = {frozenset(p) for p in self.couplings}
         if not pairs.issuperset(gate_pairs(res)):
             raise AssertionError("physical search: a two-qubit gate off the couplers")

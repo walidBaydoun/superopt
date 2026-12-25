@@ -1,0 +1,722 @@
+{
+ "outputs": 89,
+ "simulated": 88,
+ "largest": 7.571721027943568e-14,
+ "not_simulated": [
+  [
+   "parity_dicke_exchange_18",
+   "too wide"
+  ]
+ ],
+ "rows": [
+  {
+   "key": "parity_revlib_4gt11_84",
+   "distance": [
+    1.1102230246251565e-16,
+    8.740483219531474e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_alu_v3_34",
+   "distance": [
+    8.881784197001252e-16,
+    6.984304101215695e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_alu_v2_31",
+   "distance": [
+    6.772360450213455e-15,
+    1.156877608293474e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt5_76",
+   "distance": [
+    7.771561172376096e-16,
+    1.7290089516545437e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt13_v1_93",
+   "distance": [
+    1.4432899320127035e-15,
+    1.7549893017226828e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4mod5_v0_19",
+   "distance": [
+    5.551115123125783e-16,
+    4.3847632286402484e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4mod5_v1_24",
+   "distance": [
+    5.551115123125783e-16,
+    1.0728177022585494e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt5_77",
+   "distance": [
+    1.7763568394002505e-15,
+    3.704741418648581e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_one_two_three_v0_98",
+   "distance": [
+    2.886579864025407e-15,
+    4.353770885361532e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_alu_v1_29",
+   "distance": [
+    8.881784197001252e-16,
+    8.114419760781568e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_alu_v1_28",
+   "distance": [
+    3.3306690738754696e-16,
+    9.150740120288297e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_mod5d1_63",
+   "distance": [
+    2.220446049250313e-16,
+    3.869357874655318e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4mod7_v1_96",
+   "distance": [
+    2.220446049250313e-15,
+    4.42420713431777e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_decod24_v1_41",
+   "distance": [
+    9.992007221626409e-16,
+    1.7486526052308815e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_mod10_171",
+   "distance": [
+    4.107825191113079e-15,
+    7.04607463402126e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt5_75",
+   "distance": [
+    1.6653345369377348e-15,
+    2.1523580965699417e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_alu_v2_33",
+   "distance": [
+    7.771561172376096e-16,
+    9.32862005014913e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt13_91",
+   "distance": [
+    1.887379141862766e-15,
+    2.569417260845813e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_one_two_three_v3_101",
+   "distance": [
+    9.992007221626409e-16,
+    1.9082949098857043e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt11_83",
+   "distance": [
+    2.220446049250313e-16,
+    4.3397246008629407e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_decod24_v3_45",
+   "distance": [
+    2.6645352591003757e-15,
+    4.150698362617119e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_integer_comparator_2s_6",
+   "distance": [
+    6.661338147750939e-16,
+    1.5141531980709209e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_measured_uncompute_3_6",
+   "distance": [
+    4.109559914589056e-15,
+    4.0505793164058446e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt12_v0_88",
+   "distance": [
+    3.3306690738754696e-15,
+    5.157598937491126e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt4_v1_74",
+   "distance": [
+    4.884981308350689e-15,
+    7.660134248313095e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt4_v0_79",
+   "distance": [
+    2.4424906541753444e-15,
+    5.2454543797165694e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_xor5_254",
+   "distance": [
+    0.0,
+    2.0713598732619026e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_decod24_bdd_294",
+   "distance": [
+    6.661338147750939e-16,
+    1.8619421214508746e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_mod5adder_127",
+   "distance": [
+    1.3211653993039363e-14,
+    1.4103532587247653e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_n_dirty_m15_6",
+   "distance": [
+    4.440892098500626e-16,
+    1.845753239815243e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_1_clean_kg24_6",
+   "distance": [
+    2.220446049250313e-15,
+    2.2000264733760306e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_pauli_feature_map_6",
+   "distance": [
+    2.4709272442805658e-15,
+    2.8623343929432e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_hidden_linear_function_6",
+   "distance": [
+    6.886852199627924e-16,
+    8.895472249428882e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_fermi_hubbard_6",
+   "distance": [
+    4.3298697960381105e-15,
+    3.963790110403572e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_cnot_kms_6",
+   "distance": [
+    8.881784197001252e-16,
+    3.8688766747416746e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_quantum_volume_6",
+   "distance": [
+    2.7048025277864873e-14,
+    2.6779529386112416e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_random_clifford_6",
+   "distance": [
+    1.0061396160665481e-15,
+    1.544196119986161e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_clifford_layers_6",
+   "distance": [
+    3.4642427815256838e-15,
+    4.1472630451372394e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_phase_gradient_iqp_6",
+   "distance": [
+    1.1783109210572462e-15,
+    1.3672060445585332e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_grover_operator_6",
+   "distance": [
+    5.040239059450613e-15,
+    5.949478106351269e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_state_preparation_6",
+   "distance": [
+    1.162736356849492e-14,
+    1.0894344644072837e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_cycle_walk_6",
+   "distance": [
+    9.819673286309838e-15,
+    1.195809368403456e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_random_blocks_6_3",
+   "distance": [
+    8.326672684688674e-17,
+    1.8735013540549517e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_C17_204",
+   "distance": [
+    7.549516567451064e-15,
+    1.1440014894303976e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_rd53_130",
+   "distance": [
+    2.0761170560490427e-14,
+    2.400059376471844e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_ham7_104",
+   "distance": [
+    5.329070518200751e-15,
+    8.746833635692614e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_n_dirty_i15_6",
+   "distance": [
+    1.5543122344752192e-15,
+    2.151869336122102e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_adder_qft_d00_6",
+   "distance": [
+    7.771561172376096e-16,
+    1.3524180684602985e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_pauli_gadget_6_3_4",
+   "distance": [
+    2.858824288409778e-15,
+    2.869232629265639e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_rd53_251",
+   "distance": [
+    2.5091040356528538e-14,
+    2.7396745811574408e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_rd53_138",
+   "distance": [
+    1.9984014443252818e-15,
+    3.597239075007751e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_f2_232",
+   "distance": [
+    2.4091839634365897e-14,
+    2.883638572046434e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_cm82a_208",
+   "distance": [
+    1.1879386363489175e-14,
+    1.2860355959854295e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_multiplier_cumulative_h18_6",
+   "distance": [
+    4.6629367034256575e-15,
+    7.087082161388502e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_measured_uncompute_6_2",
+   "distance": [
+    2.733924198139448e-15,
+    3.164135620181696e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_pauli_gadget_8_4_3",
+   "distance": [
+    1.7763568394002505e-15,
+    2.6020852139652106e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_logical_teleport_3",
+   "distance": [
+    1.3183898417423734e-16,
+    4.1736362629829493e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_sys6_v0_111",
+   "distance": [
+    3.3306690738754696e-15,
+    5.346792049561086e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_rd73_140",
+   "distance": [
+    3.1086244689504383e-15,
+    5.3709442790240415e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_weighted_sum_carry_6",
+   "distance": [
+    1.0103029524088925e-14,
+    1.0273388306056415e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_noaux_hp24_10",
+   "distance": [
+    1.432187701766452e-14,
+    1.5607325645432826e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_noaux_v24_10",
+   "distance": [
+    2.2648549702353193e-14,
+    2.9280805942939207e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcmt_vchain_10",
+   "distance": [
+    1.4432899320127035e-15,
+    2.2376752360507274e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_ising_2d_10",
+   "distance": [
+    4.07457237166977e-15,
+    4.590387219762583e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_cnot_pmh_10",
+   "distance": [
+    4.440892098500626e-16,
+    8.124146261966244e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_quantum_volume_10",
+   "distance": [
+    5.267037425033872e-14,
+    5.281204760466794e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_real_amplitudes_full_10",
+   "distance": [
+    3.8877355893208305e-15,
+    8.169937046384248e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_clifford_layers_10",
+   "distance": [
+    8.850125493564676e-15,
+    9.468783746920876e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_grover_operator_10",
+   "distance": [
+    1.1419305171594951e-14,
+    1.0842097957820297e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_random_blocks_10_2",
+   "distance": [
+    3.3306690738754696e-16,
+    5.48172618408671e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_n_clean_m15_10",
+   "distance": [
+    2.4424906541753444e-15,
+    3.7489860738121886e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_adder_qft_d00_10",
+   "distance": [
+    1.3322676295501878e-15,
+    1.7521953762784347e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_sym9_146",
+   "distance": [
+    1.2212453270876927e-15,
+    1.2598889510742529e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_multiplier_qft_r17_10",
+   "distance": [
+    4.407585407761878e-14,
+    4.4783918358985494e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_revlib_ising_model_13",
+   "distance": [
+    1.1739836318926657e-14,
+    1.027369727590828e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_revlib_cm42a_207",
+   "distance": [
+    7.571721027943568e-14,
+    7.35621411138295e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_ghz_fusion_2_7",
+   "distance": [
+    3.941291737419306e-15,
+    2.581268532253489e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_logical_teleport_5",
+   "distance": [
+    5.3724386051001716e-15,
+    4.4210715275348755e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_revlib_ising_model_16",
+   "distance": [
+    9.980361240764264e-15,
+    9.867687633714186e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_adder_ripple_c04_18",
+   "distance": [
+    9.880984919163906e-15,
+    9.55615354795082e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_mcx_1_clean_b95_18",
+   "distance": [
+    3.8302694349568096e-14,
+    3.973701928934949e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_mcx_2_clean_kg24_18",
+   "distance": [
+    1.4543921622589566e-14,
+    1.484307068038612e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_pauli_two_design_18",
+   "distance": [
+    1.9001407120231616e-15,
+    2.0301633264320255e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_heisenberg_2d_18",
+   "distance": [
+    1.345649923887451e-14,
+    1.160061970134056e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_random_pauli_strings_18",
+   "distance": [
+    3.780486631633136e-14,
+    3.6675652480179786e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_random_clifford_18",
+   "distance": [
+    6.845463332264706e-14,
+    6.78473618921875e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_phase_gradient_iqp_18",
+   "distance": [
+    4.945921158095551e-14,
+    4.81596215549582e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_dicke_exchange_18",
+   "distance": null,
+   "method": "too wide"
+  },
+  {
+   "key": "parity_ghz_fusion_4_4",
+   "distance": [
+    5.065392549852277e-15,
+    3.1433189384699745e-15
+   ],
+   "method": "aer"
+  }
+ ]
+}

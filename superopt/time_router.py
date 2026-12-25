@@ -377,7 +377,7 @@ def _blocked(i, q, parent, lock, user):
     return (lock[a] > 0 and user[a] != i) or (lock[b] > 0 and user[b] != i)
 
 
-@njit(cache=True)
+@njit(cache=True, nogil=True)                    # so that threads can route side by side
 def route(arrays, layout, n_bits, CZ, D, NEAR, plan):
     """One routing pass from `layout`: (time in ns, steps, final layout); time is inf if it gave up.
 
@@ -884,12 +884,14 @@ def _row(rng, weights, step=0):
     return np.concatenate([[step, int(rng.integers(1 << 30))], weights])[None]
 
 
-def search(problem, device, seed, effort=1.0, keep=3, pool_size=8):
-    """The `keep` fastest routings found, as [(time in ns, number of steps, layout, plan)]."""
+def search(problem, device, seed, effort=1.0, keep=3, pool_size=8, share=1.0):
+    """The `keep` fastest routings found, as [(time in ns, number of steps, layout, plan)]. share: scales effort and also its upper
+    limits, which short circuits reach with little effort."""
     rng, n = np.random.default_rng(seed), problem.circuit.num_qubits
     rest = (problem.circuit.num_clbits, device.cz, device.distance, device.near)
-    restarts = int(np.clip(effort * RESTARTS / problem.two, 9, 250))
-    local = int(np.clip(effort * LOCAL * RESTARTS / problem.two, 60, 3000))
+    effort *= share
+    restarts = int(np.clip(effort * RESTARTS / problem.two, 9, max(9, 250 * share)))
+    local = int(np.clip(effort * LOCAL * RESTARTS / problem.two, 60, max(60, 3000 * share)))
     found = []
 
     def forward(layout, plan):
