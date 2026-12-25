@@ -2386,7 +2386,7 @@ an `if` on one qubit, apply to them now too, which is why the normal version gai
   1.3e-14, from |0...0> and from a random product state.
 * On the 11 circuits of Sections 16.7 and 16.10 that have such blocks and showed the gap (6 seeds, looked at while the change was made, so no test) the new version is shorter on average on all 11.
 
-**The plan, as committed before the run** (5962f32; the change itself is 43978e0). Claims, measure and verdict rule are in the head of `conditionals_test.py`, the list is in
+**The plan, as committed before the run** (4ada589; the change itself is 3d4729f). Claims, measure and verdict rule are in the head of `conditionals_test.py`, the list is in
 `results/conditionals_test_circuits.json`. Ten seeds; old version = 71bba5e; one cloud machine, one version after the other. No compiler result on these circuits had been looked at.
 
 * **Circuits.** Fan-out to 6, 7, 9, 10, 11, 12 and TFIM at sizes 3_3, 3_4, 4_2, 4_3 from DynamarQ, all new sizes. Five families from known constructions, written in `conditionals_export.py`: Pauli rotations
