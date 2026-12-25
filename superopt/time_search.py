@@ -11,6 +11,9 @@ replaced by the time router's search:
    also without it. Level 3 on the input is a candidate too, so for a given seed the output is never
    slower than level 3 with the same seed.
 
+The router takes conditionals on one qubit only, so a conditional block of one-qubit gates on several qubits is
+first written as one conditional per qubit (feedforward.one_qubit_conditionals).
+
 With `gates` > 0, a dynamic circuit also competes in forms with quantum gates in place of measurement and
 feed-forward (feedforward.py). Every form is routed with little effort, and the `gates` fastest go through
 steps 1 to 3 as further inputs.
@@ -23,7 +26,7 @@ import time
 
 from qiskit.transpiler import PassManager
 
-from .feedforward import gate_versions
+from .feedforward import gate_versions, one_qubit_conditionals
 from .mapping_search import SEARCH, VERSIONS, UseMapping, _pass_manager, check_proof, circuit_versions, search_mappings
 from .physical_search import PhysicalSearchPass, kingston_couplings
 from .time_router import Device, Problem, Routed, search
@@ -93,14 +96,15 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         return bool(pool)
 
     start = time.perf_counter()
-    if not Problem(_prepared(circuit, target, seed)).known:
+    split = one_qubit_conditionals(circuit)          # the router only takes conditionals on one qubit
+    if not Problem(_prepared(split, target, seed)).known:
         return search_mappings(circuit, target, seed, table, alternatives, measure, versions, finish=finish, within=within,
                                physical=rules, prepend_resets=prepend_resets, check=check, gates=gates, fast=True, angles=angles)
     finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
-    candidates(None, circuit, finish)
+    candidates(None, split, finish)
     if gates:
         t, forms = time.perf_counter(), []
-        for i, (name, form) in enumerate(gate_versions(circuit, target.num_qubits)):
+        for i, (name, form) in enumerate(gate_versions(split, target.num_qubits)):
             problem = Problem(_prepared(form, target, seed))
             found = problem.known and search(problem, device, seed, FORM_EFFORT, 1)
             if found:
