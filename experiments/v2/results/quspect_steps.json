@@ -1,0 +1,371 @@
+{
+ "what": "Circuits of the earlier tests that quspect 0.6.4 had won, ours at most 15.1 us long; seed 0; durations in ns. The rewrites were tuned on these. ours: the version before the merge. quspect_without_the_steps: its PhaseFoldingPass, PhasePolynomialPass and numerical three-qubit blocks switched off. quspects_two_steps_in_front_of_ours: its own code for the first two, then our compiler.",
+ "circuits": 51,
+ "ratio_to_ours": {
+  "ours": 1.0,
+  "quspect": 0.8829,
+  "quspect_without_the_steps": 1.0879,
+  "quspects_two_steps_in_front_of_ours": 0.9056,
+  "merged": 0.8473,
+  "quspect_without_the_steps / quspect": 1.2322
+ },
+ "ns": {
+  "blind_feynman_barenco_tof_3": {
+   "ours": 4832,
+   "quspect": 4764,
+   "quspect_without_the_steps": 5764,
+   "quspects_two_steps_in_front_of_ours": 4936,
+   "merged": 4340
+  },
+  "blind_feynman_barenco_tof_4": {
+   "ours": 7252,
+   "quspect": 6848,
+   "quspect_without_the_steps": 8832,
+   "quspects_two_steps_in_front_of_ours": 7096,
+   "merged": 6256
+  },
+  "blind_feynman_barenco_tof_5": {
+   "ours": 9280,
+   "quspect": 8612,
+   "quspect_without_the_steps": 12576,
+   "quspects_two_steps_in_front_of_ours": 9500,
+   "merged": 7880
+  },
+  "blind_feynman_mod5_4": {
+   "ours": 5000,
+   "quspect": 4336,
+   "quspect_without_the_steps": 6400,
+   "quspects_two_steps_in_front_of_ours": 3644,
+   "merged": 3564
+  },
+  "blind_feynman_mod_mult_55": {
+   "ours": 6572,
+   "quspect": 6268,
+   "quspect_without_the_steps": 7268,
+   "quspects_two_steps_in_front_of_ours": 6232,
+   "merged": 5740
+  },
+  "blind_feynman_qcla_com_7": {
+   "ours": 9896,
+   "quspect": 8332,
+   "quspect_without_the_steps": 11592,
+   "quspects_two_steps_in_front_of_ours": 8936,
+   "merged": 8632
+  },
+  "blind_feynman_tof_3": {
+   "ours": 4236,
+   "quspect": 4132,
+   "quspect_without_the_steps": 4672,
+   "quspects_two_steps_in_front_of_ours": 4172,
+   "merged": 4052
+  },
+  "blind_feynman_tof_4": {
+   "ours": 5428,
+   "quspect": 5492,
+   "quspect_without_the_steps": 6268,
+   "quspects_two_steps_in_front_of_ours": 5232,
+   "merged": 4368
+  },
+  "blind_feynman_tof_5": {
+   "ours": 6564,
+   "quspect": 6356,
+   "quspect_without_the_steps": 7828,
+   "quspects_two_steps_in_front_of_ours": 6220,
+   "merged": 4928
+  },
+  "blind_revlib_3_17_13": {
+   "ours": 4304,
+   "quspect": 3304,
+   "quspect_without_the_steps": 4412,
+   "quspects_two_steps_in_front_of_ours": 3576,
+   "merged": 3708
+  },
+  "blind_revlib_4_49_16": {
+   "ours": 13092,
+   "quspect": 11284,
+   "quspect_without_the_steps": 15540,
+   "quspects_two_steps_in_front_of_ours": 11840,
+   "merged": 10052
+  },
+  "blind_revlib_4gt11_82": {
+   "ours": 3884,
+   "quspect": 3076,
+   "quspect_without_the_steps": 3548,
+   "quspects_two_steps_in_front_of_ours": 3276,
+   "merged": 3548
+  },
+  "blind_revlib_4gt12_v0_86": {
+   "ours": 14460,
+   "quspect": 12152,
+   "quspect_without_the_steps": 16668,
+   "quspects_two_steps_in_front_of_ours": 12048,
+   "merged": 11188
+  },
+  "blind_revlib_4gt4_v0_72": {
+   "ours": 14444,
+   "quspect": 11812,
+   "quspect_without_the_steps": 15576,
+   "quspects_two_steps_in_front_of_ours": 11192,
+   "merged": 9900
+  },
+  "blind_revlib_4mod5_v1_22": {
+   "ours": 3344,
+   "quspect": 3012,
+   "quspect_without_the_steps": 3412,
+   "quspects_two_steps_in_front_of_ours": 2976,
+   "merged": 3044
+  },
+  "blind_revlib_alu_v4_36": {
+   "ours": 8404,
+   "quspect": 6696,
+   "quspect_without_the_steps": 9048,
+   "quspects_two_steps_in_front_of_ours": 6932,
+   "merged": 5992
+  },
+  "blind_revlib_decod24_v2_43": {
+   "ours": 5076,
+   "quspect": 4200,
+   "quspect_without_the_steps": 5008,
+   "quspects_two_steps_in_front_of_ours": 4072,
+   "merged": 3640
+  },
+  "blind_revlib_ham3_102": {
+   "ours": 3244,
+   "quspect": 3044,
+   "quspect_without_the_steps": 3480,
+   "quspects_two_steps_in_front_of_ours": 3284,
+   "merged": 3112
+  },
+  "blind_revlib_hwb4_49": {
+   "ours": 15336,
+   "quspect": 11088,
+   "quspect_without_the_steps": 16808,
+   "quspects_two_steps_in_front_of_ours": 11520,
+   "merged": 9724
+  },
+  "blind_revlib_miller_11": {
+   "ours": 5256,
+   "quspect": 3276,
+   "quspect_without_the_steps": 5408,
+   "quspects_two_steps_in_front_of_ours": 4668,
+   "merged": 4308
+  },
+  "blind_revlib_mini_alu_305": {
+   "ours": 9080,
+   "quspect": 7164,
+   "quspect_without_the_steps": 11004,
+   "quspects_two_steps_in_front_of_ours": 7632,
+   "merged": 6332
+  },
+  "blind_revlib_one_two_three_v2_100": {
+   "ours": 5684,
+   "quspect": 5400,
+   "quspect_without_the_steps": 6040,
+   "quspects_two_steps_in_front_of_ours": 5172,
+   "merged": 4908
+  },
+  "blind_revlib_rd53_311": {
+   "ours": 14316,
+   "quspect": 10788,
+   "quspect_without_the_steps": 19172,
+   "quspects_two_steps_in_front_of_ours": 11652,
+   "merged": 10132
+  },
+  "blind_revlib_sym6_316": {
+   "ours": 15520,
+   "quspect": 12292,
+   "quspect_without_the_steps": 20216,
+   "quspects_two_steps_in_front_of_ours": 10688,
+   "merged": 9360
+  },
+  "blind_veriq_HFVQE_hf_10_1_3": {
+   "ours": 4264,
+   "quspect": 3896,
+   "quspect_without_the_steps": 4160,
+   "quspects_two_steps_in_front_of_ours": 4264,
+   "merged": 4264
+  },
+  "blind_veriq_HFVQE_hf_10_2_5": {
+   "ours": 4264,
+   "quspect": 3920,
+   "quspect_without_the_steps": 4192,
+   "quspects_two_steps_in_front_of_ours": 4232,
+   "merged": 4264
+  },
+  "blind_veriq_HFVQE_hf_12_1_3": {
+   "ours": 4992,
+   "quspect": 4624,
+   "quspect_without_the_steps": 4936,
+   "quspects_two_steps_in_front_of_ours": 4992,
+   "merged": 4992
+  },
+  "blind_veriq_HFVQE_hf_8_1_3": {
+   "ours": 4000,
+   "quspect": 3672,
+   "quspect_without_the_steps": 4000,
+   "quspects_two_steps_in_front_of_ours": 4000,
+   "merged": 4000
+  },
+  "blind_veriq_QCNN_qcnn_16": {
+   "ours": 10880,
+   "quspect": 9352,
+   "quspect_without_the_steps": 9520,
+   "quspects_two_steps_in_front_of_ours": 9228,
+   "merged": 10852
+  },
+  "blind_veriq_QCNN_qcnn_4": {
+   "ours": 5156,
+   "quspect": 4136,
+   "quspect_without_the_steps": 4136,
+   "quspects_two_steps_in_front_of_ours": 4004,
+   "merged": 4992
+  },
+  "blind_veriq_QCNN_qcnn_8": {
+   "ours": 7612,
+   "quspect": 7360,
+   "quspect_without_the_steps": 7392,
+   "quspects_two_steps_in_front_of_ours": 6328,
+   "merged": 7416
+  },
+  "blind_veriq_qubit_mapping_Rochester_53QBT_8CYC_16GN_1_0P2_0": {
+   "ours": 2580,
+   "quspect": 2512,
+   "quspect_without_the_steps": 2512,
+   "quspects_two_steps_in_front_of_ours": 2512,
+   "merged": 2580
+  },
+  "blind_veriq_qubit_mapping_Tokyo_20QBT_16CYC_32GN_1_0P2_0": {
+   "ours": 3048,
+   "quspect": 2748,
+   "quspect_without_the_steps": 2748,
+   "quspects_two_steps_in_front_of_ours": 2912,
+   "merged": 2880
+  },
+  "mqt_ae_4": {
+   "ours": 3936,
+   "quspect": 3712,
+   "quspect_without_the_steps": 3840,
+   "quspects_two_steps_in_front_of_ours": 3864,
+   "merged": 3932
+  },
+  "mqt_cdkm_ripple_carry_adder_4": {
+   "ours": 3840,
+   "quspect": 3636,
+   "quspect_without_the_steps": 4308,
+   "quspects_two_steps_in_front_of_ours": 3672,
+   "merged": 3536
+  },
+  "mqt_cdkm_ripple_carry_adder_8": {
+   "ours": 6868,
+   "quspect": 6300,
+   "quspect_without_the_steps": 7832,
+   "quspects_two_steps_in_front_of_ours": 6528,
+   "merged": 5868
+  },
+  "mqt_hrs_cumulative_multiplier_5": {
+   "ours": 14916,
+   "quspect": 12048,
+   "quspect_without_the_steps": 17840,
+   "quspects_two_steps_in_front_of_ours": 14680,
+   "merged": 12396
+  },
+  "mqt_multiplier_4": {
+   "ours": 4040,
+   "quspect": 4008,
+   "quspect_without_the_steps": 4504,
+   "quspects_two_steps_in_front_of_ours": 3780,
+   "merged": 3676
+  },
+  "mqt_qftentangled_4": {
+   "ours": 3612,
+   "quspect": 3476,
+   "quspect_without_the_steps": 3976,
+   "quspects_two_steps_in_front_of_ours": 3644,
+   "merged": 3404
+  },
+  "mqt_qpeexact_4": {
+   "ours": 3044,
+   "quspect": 2980,
+   "quspect_without_the_steps": 2980,
+   "quspects_two_steps_in_front_of_ours": 2912,
+   "merged": 2944
+  },
+  "mqt_qpeinexact_4": {
+   "ours": 3576,
+   "quspect": 3616,
+   "quspect_without_the_steps": 3680,
+   "quspects_two_steps_in_front_of_ours": 3508,
+   "merged": 3276
+  },
+  "mqt_randomcircuit_4": {
+   "ours": 8528,
+   "quspect": 6096,
+   "quspect_without_the_steps": 9688,
+   "quspects_two_steps_in_front_of_ours": 6496,
+   "merged": 5328
+  },
+  "mqt_vbe_ripple_carry_adder_10": {
+   "ours": 7624,
+   "quspect": 5972,
+   "quspect_without_the_steps": 9068,
+   "quspects_two_steps_in_front_of_ours": 5744,
+   "merged": 5440
+  },
+  "mqt_vbe_ripple_carry_adder_4": {
+   "ours": 3608,
+   "quspect": 3244,
+   "quspect_without_the_steps": 3640,
+   "quspects_two_steps_in_front_of_ours": 3112,
+   "merged": 3176
+  },
+  "qasmbench_adder_28": {
+   "ours": 13244,
+   "quspect": 12788,
+   "quspect_without_the_steps": 15372,
+   "quspects_two_steps_in_front_of_ours": 13432,
+   "merged": 11648
+  },
+  "wide_pennylane_fermionic_double_20": {
+   "ours": 5336,
+   "quspect": 4468,
+   "quspect_without_the_steps": 6072,
+   "quspects_two_steps_in_front_of_ours": 5272,
+   "merged": 4472
+  },
+  "wide_pennylane_particle_conserving_u1_20": {
+   "ours": 3040,
+   "quspect": 2824,
+   "quspect_without_the_steps": 3096,
+   "quspects_two_steps_in_front_of_ours": 3040,
+   "merged": 3040
+  },
+  "wide_pennylane_particle_conserving_u2_100": {
+   "ours": 3496,
+   "quspect": 3432,
+   "quspect_without_the_steps": 3432,
+   "quspects_two_steps_in_front_of_ours": 3496,
+   "merged": 3496
+  },
+  "wide_qiskit_adder_ripple_v95_20": {
+   "ours": 14560,
+   "quspect": 10428,
+   "quspect_without_the_steps": 17888,
+   "quspects_two_steps_in_front_of_ours": 9972,
+   "merged": 8668
+  },
+  "wide_qiskit_mcx_2_clean_kg24_20": {
+   "ours": 10952,
+   "quspect": 12344,
+   "quspect_without_the_steps": 12444,
+   "quspects_two_steps_in_front_of_ours": 12204,
+   "merged": 10556
+  },
+  "wide_qualtran_controlled_greater_than_20": {
+   "ours": 12652,
+   "quspect": 12096,
+   "quspect_without_the_steps": 17472,
+   "quspects_two_steps_in_front_of_ours": 13508,
+   "merged": 9380
+  }
+ }
+}

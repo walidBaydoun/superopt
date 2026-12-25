@@ -1,0 +1,279 @@
+{
+ "all": {
+  "cut_against_o3": {
+   "old": 32.33,
+   "quspect": 31.69,
+   "both": 36.64,
+   "new": 39.41
+  },
+  "new / both": {
+   "circuits": 93,
+   "families": 68,
+   "ratio": 0.9457,
+   "ci95": [
+    0.9322,
+    0.9591
+   ],
+   "win": 65,
+   "tie": 15,
+   "loss": 13
+  },
+  "both / old": {
+   "circuits": 93,
+   "families": 68,
+   "ratio": 0.9258,
+   "ci95": [
+    0.9122,
+    0.9393
+   ],
+   "win": 55,
+   "tie": 38,
+   "loss": 0
+  },
+  "both / quspect": {
+   "circuits": 93,
+   "families": 68,
+   "ratio": 0.9181,
+   "ci95": [
+    0.8728,
+    0.9557
+   ],
+   "win": 42,
+   "tie": 51,
+   "loss": 0
+  }
+ },
+ "revlib": {
+  "cut_against_o3": {
+   "old": 37.49,
+   "quspect": 44.11,
+   "both": 45.57,
+   "new": 49.73
+  },
+  "new / both": {
+   "circuits": 40,
+   "families": 24,
+   "ratio": 0.918,
+   "ci95": [
+    0.903,
+    0.9354
+   ],
+   "win": 38,
+   "tie": 1,
+   "loss": 1
+  },
+  "both / old": {
+   "circuits": 40,
+   "families": 24,
+   "ratio": 0.8592,
+   "ci95": [
+    0.8339,
+    0.8852
+   ],
+   "win": 36,
+   "tie": 4,
+   "loss": 0
+  },
+  "both / quspect": {
+   "circuits": 40,
+   "families": 24,
+   "ratio": 0.9842,
+   "ci95": [
+    0.9536,
+    0.9999
+   ],
+   "win": 5,
+   "tie": 35,
+   "loss": 0
+  }
+ },
+ "library": {
+  "cut_against_o3": {
+   "old": 26.58,
+   "quspect": 22.37,
+   "both": 28.36,
+   "new": 29.99
+  },
+  "new / both": {
+   "circuits": 33,
+   "families": 33,
+   "ratio": 0.9681,
+   "ci95": [
+    0.9432,
+    0.9913
+   ],
+   "win": 18,
+   "tie": 7,
+   "loss": 8
+  },
+  "both / old": {
+   "circuits": 33,
+   "families": 33,
+   "ratio": 0.9737,
+   "ci95": [
+    0.951,
+    0.9912
+   ],
+   "win": 13,
+   "tie": 20,
+   "loss": 0
+  },
+  "both / quspect": {
+   "circuits": 33,
+   "families": 33,
+   "ratio": 0.892,
+   "ci95": [
+    0.8209,
+    0.9511
+   ],
+   "win": 22,
+   "tie": 11,
+   "loss": 0
+  }
+ },
+ "new": {
+  "cut_against_o3": {
+   "old": 31.49,
+   "quspect": 22.23,
+   "both": 32.43,
+   "new": 34.3
+  },
+  "new / both": {
+   "circuits": 20,
+   "families": 11,
+   "ratio": 0.9657,
+   "ci95": [
+    0.9253,
+    0.9988
+   ],
+   "win": 9,
+   "tie": 7,
+   "loss": 4
+  },
+  "both / old": {
+   "circuits": 20,
+   "families": 11,
+   "ratio": 0.989,
+   "ci95": [
+    0.9792,
+    0.9967
+   ],
+   "win": 6,
+   "tie": 14,
+   "loss": 0
+  },
+  "both / quspect": {
+   "circuits": 20,
+   "families": 11,
+   "ratio": 0.8378,
+   "ci95": [
+    0.6982,
+    0.9461
+   ],
+   "win": 15,
+   "tie": 5,
+   "loss": 0
+  }
+ },
+ "processor_seconds": {
+  "old": 5.67,
+  "quspect": 14.22,
+  "both": 19.89,
+  "new": 12.18
+ },
+ "per_circuit": {
+  "parity_revlib_alu_v3_34": 0.9413,
+  "parity_revlib_alu_v2_31": 0.8547,
+  "parity_revlib_C17_204": 0.9398,
+  "parity_revlib_4gt12_v0_88": 0.9233,
+  "parity_revlib_rd53_251": 0.8694,
+  "parity_revlib_rd53_138": 0.887,
+  "parity_revlib_4gt4_v1_74": 0.8899,
+  "parity_revlib_4gt11_84": 0.9387,
+  "parity_revlib_4gt5_76": 0.9877,
+  "parity_revlib_4gt13_v1_93": 0.9168,
+  "parity_revlib_4gt4_v0_79": 0.8985,
+  "parity_revlib_rd53_130": 0.9684,
+  "parity_revlib_xor5_254": 1.0,
+  "parity_revlib_4mod5_v0_19": 0.8462,
+  "parity_revlib_f2_232": 0.8994,
+  "parity_revlib_4mod5_v1_24": 0.8885,
+  "parity_revlib_decod24_bdd_294": 0.8102,
+  "parity_revlib_sym9_146": 0.8668,
+  "parity_revlib_sys6_v0_111": 0.9327,
+  "parity_revlib_4gt5_77": 0.8822,
+  "parity_revlib_one_two_three_v0_98": 0.8295,
+  "parity_revlib_alu_v1_29": 0.9106,
+  "parity_revlib_alu_v1_28": 0.9315,
+  "parity_revlib_mod5adder_127": 0.8176,
+  "parity_revlib_ising_model_16": 0.9986,
+  "parity_revlib_mod5d1_63": 0.943,
+  "parity_revlib_4mod7_v1_96": 0.9337,
+  "parity_revlib_decod24_v1_41": 0.9577,
+  "parity_revlib_mod10_171": 0.902,
+  "parity_revlib_cm42a_207": 0.9055,
+  "parity_revlib_4gt5_75": 0.9216,
+  "parity_revlib_ising_model_13": 0.9507,
+  "parity_revlib_alu_v2_33": 0.9062,
+  "parity_revlib_4gt13_91": 0.9279,
+  "parity_revlib_one_two_three_v3_101": 0.9295,
+  "parity_revlib_4gt11_83": 1.0998,
+  "parity_revlib_rd73_140": 0.8961,
+  "parity_revlib_ham7_104": 0.9509,
+  "parity_revlib_cm82a_208": 0.9968,
+  "parity_revlib_decod24_v3_45": 0.9309,
+  "parity_adder_ripple_c04_18": 0.938,
+  "parity_adder_ripple_v95_60": 0.8979,
+  "parity_adder_ripple_r25_34": 0.9607,
+  "parity_multiplier_cumulative_h18_6": 0.9379,
+  "parity_multiplier_qft_r17_10": 0.8245,
+  "parity_integer_comparator_2s_6": 0.9777,
+  "parity_weighted_sum_carry_6": 0.8951,
+  "parity_mcx_n_clean_m15_10": 0.9988,
+  "parity_mcx_n_dirty_i15_6": 1.0011,
+  "parity_mcx_n_dirty_m15_6": 1.0,
+  "parity_mcx_1_clean_b95_18": 0.9992,
+  "parity_mcx_1_clean_kg24_6": 0.9928,
+  "parity_mcx_1_dirty_kg24_48": 0.9711,
+  "parity_mcx_2_clean_kg24_18": 0.9831,
+  "parity_mcx_2_dirty_kg24_48": 1.0293,
+  "parity_mcx_noaux_hp24_10": 0.8991,
+  "parity_mcx_noaux_v24_10": 1.0122,
+  "parity_mcmt_vchain_10": 0.773,
+  "parity_zz_feature_map_60": 1.0,
+  "parity_pauli_feature_map_6": 0.9943,
+  "parity_excitation_preserving_48": 1.1454,
+  "parity_pauli_two_design_18": 1.0058,
+  "parity_random_iqp_34": 0.8239,
+  "parity_hidden_linear_function_6": 1.0,
+  "parity_unitary_overlap_90": 1.002,
+  "parity_ising_2d_10": 1.0,
+  "parity_heisenberg_2d_18": 1.0,
+  "parity_fermi_hubbard_6": 1.0,
+  "parity_random_pauli_strings_18": 0.9386,
+  "parity_cnot_pmh_10": 1.0128,
+  "parity_cnot_kms_6": 1.0243,
+  "parity_cnot_phase_aam_48": 0.9924,
+  "parity_cz_depth_line_34": 1.0,
+  "parity_quantum_volume_10": 0.9983,
+  "parity_quantum_volume_6": 1.0,
+  "parity_real_amplitudes_full_10": 1.0,
+  "parity_real_amplitudes_full_48": 1.0,
+  "parity_n_local_sca_34": 1.0,
+  "parity_n_local_sca_60": 1.0,
+  "parity_random_clifford_6": 0.9041,
+  "parity_random_clifford_18": 0.9651,
+  "parity_clifford_layers_10": 1.0111,
+  "parity_clifford_layers_6": 1.0181,
+  "parity_adder_qft_d00_6": 0.8867,
+  "parity_adder_qft_d00_10": 1.0,
+  "parity_phase_gradient_iqp_6": 1.0221,
+  "parity_phase_gradient_iqp_18": 0.8807,
+  "parity_grover_operator_6": 0.9885,
+  "parity_grover_operator_10": 1.0,
+  "parity_state_preparation_6": 1.0553,
+  "parity_dicke_exchange_48": 0.8114,
+  "parity_dicke_exchange_18": 0.822,
+  "parity_cycle_walk_6": 0.9986
+ }
+}
