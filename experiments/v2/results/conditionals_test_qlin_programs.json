@@ -1,0 +1,434 @@
+[
+ {
+  "key": "dynamic_dynamarq_tfim_3_3",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.134,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_3_3",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.105,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_measured_uncompute_4_2",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.006,
+  "qubits": 6,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_measured_uncompute_4_2",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.005,
+  "qubits": 6,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_11",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 2.74,
+  "qubits": 23,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_11",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 3.115,
+  "qubits": 23,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_8_4_4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.497,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_8_4_4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.441,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_4_2",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.231,
+  "qubits": 7,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_4_2",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.212,
+  "qubits": 7,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_5_1",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_5_1",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_9",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.197,
+  "qubits": 19,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_9",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.197,
+  "qubits": 19,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_3_2",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_3_2",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_3_4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 3.283,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_3_4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 1.813,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_logical_teleport_3",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_logical_teleport_3",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_12",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 4.167,
+  "qubits": 25,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_12",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 4.367,
+  "qubits": 25,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_textbook_measured_uncompute_3_2",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.004,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_measured_uncompute_3_2",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_4_3",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 18.688,
+  "qubits": 7,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_4_3",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 21.063,
+  "qubits": 7,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_5_3_4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.061,
+  "qubits": 6,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_5_3_4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.038,
+  "qubits": 6,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_10",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.419,
+  "qubits": 21,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_10",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.46,
+  "qubits": 21,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_10_4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.005,
+  "qubits": 11,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_10_4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.006,
+  "qubits": 11,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_6",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.007,
+  "qubits": 13,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_6",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.007,
+  "qubits": 13,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_4_4",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.004,
+  "qubits": 19,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_4_4",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 19,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_7",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.024,
+  "qubits": 15,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_7",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.034,
+  "qubits": 15,
+  "check": "{\"backend\":\"stabilizer\",\"equal\":true,\"inputs\":9}"
+ },
+ {
+  "key": "dynamic_textbook_logical_teleport_2",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 6,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_logical_teleport_2",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 6,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_measured_uncompute_6_2",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.015,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_measured_uncompute_6_2",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.012,
+  "qubits": 8,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_4_3_3",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.008,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_4_3_3",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.005,
+  "qubits": 5,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_8_3",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.005,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_8_3",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.004,
+  "qubits": 9,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_2_3",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 7,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_2_3",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 7,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_6_4_3",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.023,
+  "qubits": 7,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_6_4_3",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.018,
+  "qubits": 7,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_6_2",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 6,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_6_2",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 6,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_3_3",
+  "input": "pre",
+  "variant": "opt",
+  "seconds": 0.002,
+  "qubits": 11,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_3_3",
+  "input": "orig",
+  "variant": "opt",
+  "seconds": 0.003,
+  "qubits": 11,
+  "check": "{\"backend\":\"dense\",\"equal\":true}"
+ }
+]
