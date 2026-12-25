@@ -2255,7 +2255,7 @@ first planned (see "Changed before anything ran" below), the verdict would have 
   | `tfim_5_2` | 5.60 | 8.66 | 5.46 |
   | `fanout_5` | 4.40 | 5.65 | 3.17 |
 
-  This is a diagnosis and does not change the result above. A version with this gap closed has to be tested on circuits that have not been looked at.
+  This is a diagnosis and does not change the result above. The gap was closed afterwards and tested on circuits that had not been looked at (Section 16.13).
 
 **The plan, as committed before the run.** No compiler result on these circuits had been looked at. qlin was only asked whether it can compile them, and what it returned was thrown away. In the blind test
 (Section 16.7) ours was ahead of qlin on average, but the whole lead came from error correction: on the other circuits both were level. This test asks the
@@ -2349,6 +2349,52 @@ at least the compile time of both (ours: the mean shortest of k of the ten seeds
 * **With qlin** this is not shown once ours has its gates option: no interval lies below 1. The normal version of ours does gain from qlin.
 * Against the other tool alone, both together are clearly shorter in every test.
 
+
+### 16.13 One conditional on several qubits (`conditionals_test.py`)
+
+**Both claims hold: on 27 new circuits with a conditional on several qubits, the new version is 36% shorter than the old one (R = 0.638, 0.585 to 0.691) and 32% shorter than qlin
+(R = 0.685, 0.565 to 0.829), and it wins all 27 both times.** This measures the change where it applies. It says nothing about dynamic circuits in general, and all
+results of the sections above are from the old version.
+
+**The change.** Section 16.10 lost to qlin on TFIM and one fan-out because an `if` that acts on several qubits was neither replaced by gates nor known to the time router, so such a
+circuit also went to the older router. `feedforward.one_qubit_conditionals` now writes it as one `if` per qubit. This is the same program: gates on different
+qubits commute, and the block changes no bit. Blocks with a two-qubit gate, a reset, a measurement or an else part stay as they are. The proved rules, which see
+an `if` on one qubit, apply to them now too, which is why the normal version gains as well.
+
+| new version with the gates option against | circuits | R | win / tie / loss |
+|---|---:|---:|---:|
+| **the old version (claim 1)** | 27 | 0.638 (0.585 to 0.691) | 27 / 0 / 0 |
+| fan-out and TFIM (DynamarQ) | 10 | 0.751 (0.678 to 0.804) | 10 / 0 / 0 |
+| five families written here | 17 | 0.579 (0.525 to 0.650) | 17 / 0 / 0 |
+| **qlin (claim 2)** | 27 | 0.685 (0.565 to 0.829) | 27 / 0 / 0 |
+| fan-out and TFIM (DynamarQ) | 10 | 0.789 (0.679 to 0.988) | 10 / 0 / 0 |
+| five families written here | 17 | 0.630 (0.481 to 0.778) | 17 / 0 / 0 |
+| qlin with our compile time | 27 | 0.751 (0.635 to 0.859) | 27 / 0 / 0 |
+
+| for information, on the same 27 | R | win / tie / loss |
+|---|---:|---:|
+| old version, gates option / qlin | 1.073 (0.918 to 1.310) | 9 / 0 / 18 |
+| new normal version / old normal version | 0.811 (0.731 to 0.907) | 21 / 0 / 6 |
+| new normal version / qlin | 0.875 (0.753 to 1.095) | 19 / 0 / 8 |
+
+* Mean cut against O3: 38.4% ± 6.6 with the gates option (old version 6.5% ± 3.2), 21.6% ± 7.7 for the normal version (old 5.9% ± 3.2), 10.0% ± 9.9 for qlin.
+* **On TFIM the lead over qlin is small,** 0.8 to 1.9%: both make the same replacement, and little is left after it. The largest leads are on the circuits written here.
+* **What it costs.** Without the gates option the new version loses to the old one on 6 circuits, by at most 2.0% (the four TFIM circuits, `fanout_7`, `logical_teleport_3`): the two versions use
+  different routers there. The mean compile time with the gates option goes from 2.5 s to 4.1 s, without it from 1.6 s to 1.3 s (4-core cloud machine).
+* **Fan-out to 11 and 12 targets** gains only 1% over the old version: there the search kept the conditionals.
+* **Checked by simulation** (`conditionals_test_verify.py`, seed 0, normal version and gates option): all 54 outputs, up to 25 program qubits, give the input's distribution to
+  1.3e-14, from |0...0> and from a random product state.
+* On the 11 circuits of Sections 16.7 and 16.10 that have such blocks and showed the gap (6 seeds, looked at while the change was made, so no test) the new version is shorter on average on all 11.
+
+**The plan, as committed before the run** (5962f32; the change itself is 43978e0). Claims, measure and verdict rule are in the head of `conditionals_test.py`, the list is in
+`results/conditionals_test_circuits.json`. Ten seeds; old version = 71bba5e; one cloud machine, one version after the other. No compiler result on these circuits had been looked at.
+
+* **Circuits.** Fan-out to 6, 7, 9, 10, 11, 12 and TFIM at sizes 3_3, 3_4, 4_2, 4_3 from DynamarQ, all new sizes. Five families from known constructions, written in `conditionals_export.py`: Pauli rotations
+  through a measured helper, GHZ blocks joined by parity measurements, teleportation of a repetition-code qubit, a parity removed by a measurement, and random circuits. The first four were
+  simulated at one or two small sizes and give the state they should. `tfim_5_3`, `tfim_6_2` and `logical_teleport_5` were left out because qlin cannot compile them.
+* **Limits.** Fan-out and TFIM are the families in which the gap was found. The other five were written by us, knowing the change, so they show that it works on such blocks, not how often such
+  blocks occur. There are 7 families, so the intervals are rough. The time model lets conditionals on different qubits run at the same time. If a control system
+  runs them one after the other, splitting a block costs time where the conditionals stay. In 194 of the 270 outputs with the gates option none is left.
 
 ## 17. Limitations
 
@@ -2458,6 +2504,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/overnight.py --order dynamic,wide,rules --workers 4` (the three tests above, one after the other) | the sum | all of them |
 | `python experiments/v2/wide_test_verify.py --workers 3`, `dynamic_test_losses.py --seeds 3 --workers 3` (cloud, 4 cores) | see the sections | `results/wide_test_verify.json`, `dynamic_test_losses.json` |
 | `python experiments/v2/best_of_both.py` | seconds | `results/best_of_both.json` |
+| `python experiments/v2/conditionals_test.py --part unpack`, `--part run --version new`, `--version old` in a checkout of 71bba5e, then `--part summary`, `conditionals_test_verify.py` (cloud, 4 cores) | 20 min, 5 min | `results/conditionals_test.json`, `conditionals_test_rows.jsonl.gz`, `conditionals_test_verify.json` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

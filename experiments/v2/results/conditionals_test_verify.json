@@ -1,0 +1,548 @@
+{
+ "outputs": 54,
+ "simulated": 54,
+ "largest": 1.201957370439155e-14,
+ "not_simulated": [],
+ "rows": [
+  {
+   "key": "dynamic_dynamarq_tfim_3_3",
+   "arm": "ours",
+   "ns": 12012.0,
+   "distance": [
+    3.282313656982616e-15,
+    2.6211671722009555e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_3",
+   "arm": "ours_gates",
+   "ns": 8104.0,
+   "distance": [
+    2.6315755130568164e-15,
+    2.3895815881580518e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_5_1",
+   "arm": "ours",
+   "ns": 3244.0,
+   "distance": [
+    0.0,
+    2.035703644980054e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_5_1",
+   "arm": "ours_gates",
+   "ns": 2712.0,
+   "distance": [
+    0.0,
+    1.8565333578245965e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "arm": "ours",
+   "ns": 15224.0,
+   "distance": [
+    4.492949049372981e-15,
+    3.3369574464758855e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "arm": "ours_gates",
+   "ns": 10720.0,
+   "distance": [
+    3.5342924062636144e-15,
+    3.0685089885684746e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_3_2",
+   "arm": "ours",
+   "ns": 4624.0,
+   "distance": [
+    1.991327025149814e-15,
+    1.9056530306668304e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_3_2",
+   "arm": "ours_gates",
+   "ns": 4624.0,
+   "distance": [
+    1.991327025149814e-15,
+    1.9056530306668304e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_4_3_3",
+   "arm": "ours",
+   "ns": 8668.0,
+   "distance": [
+    1.826663820203578e-15,
+    2.3479753297889205e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_4_3_3",
+   "arm": "ours_gates",
+   "ns": 8668.0,
+   "distance": [
+    1.826663820203578e-15,
+    2.3479753297889205e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_4_2",
+   "arm": "ours",
+   "ns": 5724.0,
+   "distance": [
+    1.9515515226170544e-15,
+    1.9079247730313664e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_4_2",
+   "arm": "ours_gates",
+   "ns": 5724.0,
+   "distance": [
+    1.9515515226170544e-15,
+    1.9079247730313664e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_5_3_4",
+   "arm": "ours",
+   "ns": 10716.0,
+   "distance": [
+    3.0333740619163663e-15,
+    3.1161325689949004e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_5_3_4",
+   "arm": "ours_gates",
+   "ns": 10716.0,
+   "distance": [
+    3.0333740619163663e-15,
+    3.1161325689949004e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_2",
+   "arm": "ours",
+   "ns": 5692.0,
+   "distance": [
+    3.0444397003392965e-16,
+    3.4147127416932254e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_2",
+   "arm": "ours_gates",
+   "ns": 2912.0,
+   "distance": [
+    2.9967348047499343e-16,
+    5.337649056132306e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_6_2",
+   "arm": "ours",
+   "ns": 8636.0,
+   "distance": [
+    2.220446049250313e-16,
+    6.042372800283606e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_6_2",
+   "arm": "ours_gates",
+   "ns": 3448.0,
+   "distance": [
+    2.7755575615628914e-16,
+    3.4513401668681754e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_4_2",
+   "arm": "ours",
+   "ns": 8764.0,
+   "distance": [
+    2.0500094677355918e-15,
+    1.794029334811764e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_4_2",
+   "arm": "ours_gates",
+   "ns": 5392.0,
+   "distance": [
+    2.4208066107256343e-15,
+    2.0751358530829433e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_4_3",
+   "arm": "ours",
+   "ns": 12012.0,
+   "distance": [
+    3.853498466502292e-15,
+    3.834172562777738e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_4_3",
+   "arm": "ours_gates",
+   "ns": 8104.0,
+   "distance": [
+    3.658342075454901e-15,
+    3.5321680476319006e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_2_3",
+   "arm": "ours",
+   "ns": 2880.0,
+   "distance": [
+    8.326672684688674e-17,
+    5.499152422866783e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_2_3",
+   "arm": "ours_gates",
+   "ns": 2880.0,
+   "distance": [
+    8.326672684688674e-17,
+    5.499152422866783e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_6_4_3",
+   "arm": "ours",
+   "ns": 8872.0,
+   "distance": [
+    2.92300905702092e-15,
+    3.135316171184316e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_6_4_3",
+   "arm": "ours_gates",
+   "ns": 6936.0,
+   "distance": [
+    2.5494471984910394e-15,
+    3.149305767341168e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "arm": "ours",
+   "ns": 3080.0,
+   "distance": [
+    9.71445146547012e-17,
+    2.895821049450352e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "arm": "ours_gates",
+   "ns": 2912.0,
+   "distance": [
+    2.1510571102112408e-16,
+    3.1710924482466253e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_6_2",
+   "arm": "ours",
+   "ns": 6392.0,
+   "distance": [
+    2.606540537784597e-15,
+    3.044448382427006e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_6_2",
+   "arm": "ours_gates",
+   "ns": 6392.0,
+   "distance": [
+    2.606540537784597e-15,
+    3.044448382427006e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_8_3",
+   "arm": "ours",
+   "ns": 8936.0,
+   "distance": [
+    9.423885283244005e-16,
+    9.277003417443004e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_8_3",
+   "arm": "ours_gates",
+   "ns": 6024.0,
+   "distance": [
+    5.312590645178972e-16,
+    1.020634890892911e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_8_4_4",
+   "arm": "ours",
+   "ns": 12580.0,
+   "distance": [
+    4.246711489408472e-15,
+    3.913062908614178e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_8_4_4",
+   "arm": "ours_gates",
+   "ns": 11780.0,
+   "distance": [
+    3.593273004446826e-15,
+    3.672707145435403e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_3",
+   "arm": "ours",
+   "ns": 5992.0,
+   "distance": [
+    3.217912047936977e-16,
+    5.57669234175931e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_3",
+   "arm": "ours_gates",
+   "ns": 3248.0,
+   "distance": [
+    3.9118014383277e-16,
+    4.3501436355097606e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_10_4",
+   "arm": "ours",
+   "ns": 13916.0,
+   "distance": [
+    2.364428097756388e-15,
+    1.9167053754701362e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_10_4",
+   "arm": "ours_gates",
+   "ns": 7148.0,
+   "distance": [
+    7.598088824778415e-16,
+    1.2804034233410865e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_3",
+   "arm": "ours",
+   "ns": 3248.0,
+   "distance": [
+    3.8163916471489756e-16,
+    4.811842401596746e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_3",
+   "arm": "ours_gates",
+   "ns": 3248.0,
+   "distance": [
+    3.8163916471489756e-16,
+    4.811842401596746e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_6",
+   "arm": "ours",
+   "ns": 5660.0,
+   "distance": [
+    2.1510571102112457e-16,
+    7.407940293953058e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_6",
+   "arm": "ours_gates",
+   "ns": 3316.0,
+   "distance": [
+    2.42861286636754e-16,
+    7.63049440253415e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_7",
+   "arm": "ours",
+   "ns": 5656.0,
+   "distance": [
+    3.465110143263672e-15,
+    1.802002620501528e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_7",
+   "arm": "ours_gates",
+   "ns": 3648.0,
+   "distance": [
+    6.057220697242016e-15,
+    5.376569500414337e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_9",
+   "arm": "ours",
+   "ns": 5656.0,
+   "distance": [
+    4.263408202864752e-15,
+    3.4255136425848716e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_9",
+   "arm": "ours_gates",
+   "ns": 4648.0,
+   "distance": [
+    1.036215384331296e-14,
+    9.483458949213504e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_4_4",
+   "arm": "ours",
+   "ns": 4148.0,
+   "distance": [
+    7.972789095589405e-15,
+    5.808719955783508e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_4_4",
+   "arm": "ours_gates",
+   "ns": 3780.0,
+   "distance": [
+    5.863365348801608e-15,
+    3.637304069725133e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_10",
+   "arm": "ours",
+   "ns": 5656.0,
+   "distance": [
+    4.6004866582904956e-15,
+    3.8793808510901886e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_10",
+   "arm": "ours_gates",
+   "ns": 4816.0,
+   "distance": [
+    1.201957370439155e-14,
+    1.1140939515939048e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_11",
+   "arm": "ours",
+   "ns": 5656.0,
+   "distance": [
+    5.025304174524628e-15,
+    3.8984484454455995e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_11",
+   "arm": "ours_gates",
+   "ns": 5656.0,
+   "distance": [
+    5.025304174524628e-15,
+    3.8984484454455995e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_12",
+   "arm": "ours",
+   "ns": 5656.0,
+   "distance": [
+    5.1876092397457076e-15,
+    4.1723848355870286e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_12",
+   "arm": "ours_gates",
+   "ns": 5656.0,
+   "distance": [
+    5.1876092397457076e-15,
+    4.1723848355870286e-15
+   ],
+   "method": "aer"
+  }
+ ]
+}
