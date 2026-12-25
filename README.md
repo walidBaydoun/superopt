@@ -113,3 +113,9 @@ python report/final/build_results.py               # also redraws the figures an
 
 Neither command measures anything. Section 18 of the [experiments README](experiments/v2/README.md) lists the command, run time and output
 file of every experiment.
+
+## License
+
+The code, rule tables and our result data are under the [MIT license](LICENSE). It does not cover the report (`report/final/report.tex`,
+`report.pdf` and its figures). Many of the benchmark circuits stored in `experiments/v2/results/*_inputs.tgz` come from other projects and
+stay under those projects' own terms; the [experiments README](experiments/v2/README.md) names the sources of each test.
