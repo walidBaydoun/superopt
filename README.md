@@ -86,6 +86,9 @@ print(f"{seconds * 1e6:.2f} us", dict(out.count_ops()))        # 2.55 us; O3 wit
 Loading the table takes about 17 seconds. The published results also use the alternative pieces: build their index once with
 `python experiments/v2/alternatives.py` (about 20 minutes) and pass it as `alternatives=`.
 
+`superopt.smart_search.search_smart` takes the same arguments and needs about 4 times less waiting time on 4 cores, for circuits that are 1.6% longer on average
+([test](experiments/v2/README.md)). With `effort=3, finish=2` it needs about 3 times less, at about the same length. The published results are from `search_times`.
+
 ## Repository structure
 
 | Path | Contents |

@@ -32,6 +32,7 @@ CIRCUITS    library   the families of the wide-circuit test that come from Qiski
   python experiments/v2/smart_test.py --part run --old DIR --seeds 1 2       # further seeds, four circuits at once, for the circuit time only
   python experiments/v2/smart_test.py --part verify                          # simulates the outputs of seed 0
   python experiments/v2/smart_test.py --part summary
+  python experiments/v2/smart_test.py --part control --old DIR               # added after the results, see CONTROLS
 """
 import argparse
 import gzip
@@ -53,12 +54,14 @@ PER_FAMILY, MAX_OPS, WIDTHS = 2, 3000, (8, 13, 28, 70, 110)
 DYNAMIC = {"pauli_gadget": ((5, 4, 4), (7, 3, 5), (9, 5, 3)), "ghz_fusion": ((2, 5), (3, 5), (5, 3)), "logical_teleport": ((4,), (6,), (7,)),
            "measured_uncompute": ((3, 4), (5, 3), (7, 2)), "random_blocks": ((7, 2), (9, 3), (12, 3))}
 VERSIONS = ("old", "fast", "thorough")
+# Added after the results were seen: the old version with less work, to tell a better search from a shorter one.
+CONTROLS = {"old_a": {"effort": 0.15, "finish": 1}, "old_b": {"effort": 0.5, "finish": 2}}
 
 
 def files():
     import final_compare  # noqa: F401  first: sets the paths
     import physical_search as P
-    return {k: os.path.join(P.RESULTS, "smart_test_" + v) for k, v in {"list": "circuits.json", "inputs": "inputs.tgz", "rows": "rows.jsonl.gz", "verify": "verify.json"}.items()} | {
+    return {k: os.path.join(P.RESULTS, "smart_test_" + v) for k, v in {"list": "circuits.json", "inputs": "inputs.tgz", "rows": "rows.jsonl.gz", "verify": "verify.json", "control": "control.json"}.items()} | {
         "out": os.path.join(P.RESULTS, "smart_test.json"), "raw": os.path.join(P.CKPT, "smart_test.jsonl")}
 
 
@@ -217,9 +220,9 @@ def worker(root, version):
     import superopt
     import time_search as T
     assert os.path.realpath(superopt.__file__).startswith(os.path.realpath(root) + os.sep), superopt.__file__
-    if version == "old":
+    if version.startswith("old"):
         from superopt.time_search import search_times as search
-        options = {}
+        options = CONTROLS.get(version, {})
     else:
         from superopt.smart_search import search_smart as search
         options = THOROUGH if version == "thorough" else {}
@@ -339,6 +342,44 @@ def _verified(job):
     return {"key": key, "gates": gates, "ns": row["ns"], "distance": far, "method": how}
 
 
+def control(old, seed=1):
+    """The old version with CONTROLS on one seed, four circuits at once like the rows of that seed: circuit time and processor time."""
+    import statistics as st
+    from concurrent.futures import ProcessPoolExecutor
+    import wide_test as W
+    f = files()
+    with gzip.open(f["rows"], "rt") as fh:
+        rows = {(r["key"], r["gates"], r["version"]): r for r in map(json.loads, fh) if r["seed"] == seed}
+    info = {c["key"]: c for c in listed()}
+    jobs = [(os.path.realpath(old), v, k, seed) for k in sorted(info, key=lambda k: -rows[k, 0, "old"]["cpu"]) for v in CONTROLS]
+    with ProcessPoolExecutor(4) as pool:
+        for r in pool.map(_controlled, jobs):
+            assert r["legal"], r
+            rows[r["key"], 0, r["version"]] = r
+    res = {"seed": seed, "controls": CONTROLS, "cpu_mean": {v: round(sum(rows[k, 0, v]["cpu"] for k in info) / len(info), 3) for v in (*VERSIONS, *CONTROLS)}}
+    for new, base in (("fast", "old_a"), ("thorough", "old_b"), ("fast", "old_b"), ("old_a", "old"), ("old_b", "old")):
+        out = [{**info[k], "x": math.log(rows[k, 0, new]["ns"] / rows[k, 0, base]["ns"])} for k in info]
+        for r in out:
+            r["result"] = "win" if r["x"] < math.log(1 - 5e-4) else "loss" if r["x"] > -math.log(1 - 5e-4) else "tie"
+        res[f"{new} / {base}"] = W.ratio(out)
+    res["ns"] = {k: {v: rows[k, 0, v]["ns"] for v in (*VERSIONS, *CONTROLS)} for k in sorted(info)}
+    with open(f["control"], "w") as fh:
+        json.dump(res, fh, indent=1)
+        fh.write("\n")
+    print(json.dumps({k: v for k, v in res.items() if k != "ns"}, indent=1))
+
+
+def _controlled(job):
+    root, version, key, seed = job
+    if version not in _CONTROL:
+        _CONTROL[version] = worker(root, version)
+        _CONTROL[version]("mqt_dj_4", 0, 0)
+    return _CONTROL[version](key, seed, 0)[1]
+
+
+_CONTROL = {}
+
+
 def summary():
     import statistics as st
     import wide_test as W
@@ -398,7 +439,7 @@ def summary():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--part", required=True, choices=["select", "unpack", "time", "run", "verify", "summary", "serve"])
+    ap.add_argument("--part", required=True, choices=["select", "unpack", "time", "run", "verify", "summary", "control", "serve"])
     ap.add_argument("--old")
     ap.add_argument("--version", choices=VERSIONS)
     ap.add_argument("--seeds", type=int, nargs="*", default=[1, 2])
@@ -412,6 +453,8 @@ def main():
             tar.extractall(P.CKPT, filter="data")
     elif a.part in ("time", "run"):
         run(a.old, [0] if a.part == "time" else a.seeds, a.part == "time", a.workers)
+    elif a.part == "control":
+        control(a.old)
     else:
         {"select": select, "verify": verify, "summary": summary}[a.part]()
 
