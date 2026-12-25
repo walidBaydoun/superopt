@@ -183,7 +183,6 @@ class Problem:
     def __init__(self, circuit):
         self.circuit, self.items = circuit, items_of(circuit)
         self.known = self.items is not None
-        self.most = 1 << 30                                # route's `most`
         if self.known:
             self.forward, self.backward = self._arrays(self.items), self._arrays(self.items[::-1])
             self.pairs = [{} for _ in range(circuit.num_qubits)]       # interaction graph, early gates count more
@@ -379,18 +378,8 @@ def _blocked(i, q, parent, lock, user):
 
 
 @njit(cache=True)
-def route(arrays, layout, n_bits, CZ, D, NEAR, plan, bound=np.inf, most=1 << 30):
-    """_route without its last result."""
-    t, steps, at, _ = _route(arrays, layout, n_bits, CZ, D, NEAR, plan, bound, most, np.zeros((1, 4)))
-    return t, steps, at
-
-
-@njit(cache=True)
-def _route(arrays, layout, n_bits, CZ, D, NEAR, plan, bound, most, rises):
-    """One routing pass from `layout`: (time in ns, steps, final layout, end); time is inf if it gave up, which
-    it also does once `end` is over `bound`: the latest end expected on the way for the gates that waited for a SWAP.
-
-    most: at most this many waiting gates, the most urgent ones, take part in choosing a SWAP.
+def route(arrays, layout, n_bits, CZ, D, NEAR, plan):
+    """One routing pass from `layout`: (time in ns, steps, final layout); time is inf if it gave up.
 
     plan: rows (first step, seed, weights): the weights and random numbers from that step on.
     network (eager -2): the start layout is a line. Neighbours on it change places once they have no gate left
@@ -398,7 +387,7 @@ def _route(arrays, layout, n_bits, CZ, D, NEAR, plan, bound, most, rises):
     steps: an item, -1 - (1000 a + b) for a SWAP of physical a and b, or GATHER + 1000 x + y for a
     gathering `cx x y` of program qubits, which UNDO + 1000 x + y undoes later."""
     q0, ty, ns, cz, kinds, tail, waits0, first, flat, first_bit, flat_bits = arrays
-    row, expected, rises[0, 0] = 0, 0.0, 0
+    row = 0
     w_next, w_time, w_urgent, noise, size, fade, gather, eager = plan[0, 2:]
     change = plan[1, 0] if len(plan) > 1 else np.inf
     np.random.seed(int(plan[0, 1]))
@@ -422,21 +411,9 @@ def _route(arrays, layout, n_bits, CZ, D, NEAR, plan, bound, most, rises):
     ext, ne, stale = np.empty(64, np.int64), 0, True
     seen, mark, queue = np.zeros(N, np.int64), 0, np.empty(N, np.int64)
     since, last_swap, pa, pb = 0, -1, -1, -1
-    edge = np.zeros((P, degree), np.int64)                # each coupler's number, from either end
-    for a in range(P):
-        for z in range(degree):
-            b = NEAR[a, z]
-            if b >= 0:
-                lo, hi = min(a, b), max(a, b)
-                for y in range(degree):
-                    if NEAR[lo, y] == hi:
-                        break
-                edge[a, z] = lo * degree + y
-    in_use, stamp = np.zeros(P * degree, np.int64), 1
-    d_front, d_next = np.zeros(P * degree), np.zeros(P * degree)
+    in_use, stamp = np.zeros((P, degree), np.int64), 1
+    d_front, d_next = np.zeros((P, degree)), np.zeros((P, degree))
     cand = np.empty((P * degree, 3), np.int64)
-    key, shares = np.empty(N), np.empty(32, np.int64)
-    plain, more = np.full((n, n), -1, np.int32), np.empty(N, np.int32)
     for i in range(N):
         if waits[i] == 0:
             stack[top] = i
@@ -480,11 +457,6 @@ def _route(arrays, layout, n_bits, CZ, D, NEAR, plan, bound, most, rises):
             else:
                 if gather > 0 and since < 8 and not network:
                     best, bx, bj, bs, bv, bg = -np.inf, -1, -1, 0, -1, -1
-                    for y in range(nf - 1, -1, -1):       # the front's plain CX by their qubits: first in `plain`, the rest in `more`
-                        j = front[y]
-                        if parent[j] < 0 and cz[j] == 1 and ty[j, 0] == Z and ty[j, 1] == X:
-                            more[y] = plain[q[j, 0], q[j, 1]]
-                            plain[q[j, 0], q[j, 1]] = y
                     for x in range(nf):
                         i = front[x]
                         if parent[i] >= 0 or cz[i] != 1 or ty[i, 0] != Z or ty[i, 1] != X:
@@ -502,18 +474,13 @@ def _route(arrays, layout, n_bits, CZ, D, NEAR, plan, bound, most, rises):
                                 if p < 0 or D[p, at[t]] >= far or who[p] < 0:
                                     continue
                                 g = who[p]
-                                y = plain[g, t] if side == 0 else plain[t, g]
-                                while y >= 0:
+                                for y in range(nf):
                                     j = front[y]
-                                    y = more[y]
-                                    if lock[g] == 0 or user[g] == j:
+                                    if (j != i and parent[j] < 0 and cz[j] == 1 and ty[j, 0] == Z and ty[j, 1] == X
+                                            and q[j, side] == g and q[j, 1 - side] == t and (lock[g] == 0 or user[g] == j)):
                                         score = far - 2e-4 * gather * max(ready[at[v]], ready[p]) + noise * np.random.random()
                                         if score > best:
                                             best, bx, bj, bs, bv, bg = score, x, j, side, v, g
-                    for x in range(nf):
-                        j = front[x]
-                        if parent[j] < 0:
-                            plain[q[j, 0], q[j, 1]] = -1
                     if bx >= 0:
                         i = front[bx]
                         nf -= 1
@@ -696,28 +663,18 @@ def _route(arrays, layout, n_bits, CZ, D, NEAR, plan, bound, most, rises):
                 top += 1
             continue
         if k_steps > len(steps) - 2 * P:
-            return np.inf, steps[:0], at, expected
+            return np.inf, steps[:0], at
 
         # 2. a SWAP
         if stale:
             mark += 1
             ne = _coming(front, nf, ext, int(size), seen, mark, queue, first, flat, kinds)
             stale = False
-        latest, earliest, last_gate = 0.0, np.inf, 0
+        latest, earliest = 0.0, np.inf
         for x in range(nf):
             i = front[x]
             start = max(ready[at[q[i, 0]]], ready[at[q[i, 1]]])
-            earliest = min(earliest, start)
-            if tail[i] + start > latest:
-                latest, last_gate = tail[i] + start, i
-        if latest > expected + 1e-6:
-            if expected > 0 and rises[0, 0] < len(rises) - 1:
-                rises[0, 0] += 1
-                e = int(rises[0, 0])
-                rises[e, 0], rises[e, 1], rises[e, 2], rises[e, 3] = k_steps, latest - expected, q[last_gate, 0], q[last_gate, 1]
-            expected = latest
-        if latest > bound:
-            return np.inf, steps[:k_steps], at, expected
+            latest, earliest = max(latest, tail[i] + start), min(earliest, start)
         if since > 8 + nf:                                # no progress: bring the most urgent gate's qubits together
             best, i = -1.0, front[0]
             for x in range(nf):
@@ -736,73 +693,58 @@ def _route(arrays, layout, n_bits, CZ, D, NEAR, plan, bound, most, rises):
             since = 0
             continue
         network = False                                   # the line does not fit this circuit: go on without it
-        hot = nf                                          # the gates that choose the SWAP: with `most`, the most urgent ones
-        if nf > most:
-            earliest_end = np.inf
-            for x in range(nf):
-                i = front[x]
-                key[x] = tail[i] + max(ready[at[q[i, 0]]], ready[at[q[i, 1]]])
-                earliest_end = min(earliest_end, key[x])
-            shares[:] = 0
-            scale = (len(shares) - 1e-6) / (latest - earliest_end + 1e-9)
-            for x in range(nf):
-                shares[int((latest - key[x]) * scale)] += 1
-            level = total = 0
-            while total + shares[level] < most:
-                total += shares[level]
-                level += 1
-            hot = 0
-            for x in range(nf):
-                if hot < most and int((latest - key[x]) * scale) <= level:
-                    front[x], front[hot] = front[hot], front[x]
-                    key[x], key[hot] = key[hot], key[x]
-                    hot += 1
         nc = 0                                            # candidates: the couplers of the front's qubits
-        for x in range(hot):
+        for x in range(nf):
             for end in range(2):
                 a = at[q[front[x], end]]
                 for z in range(degree):
                     b = NEAR[a, z]
                     if b < 0:
                         continue
-                    e = edge[a, z]
-                    if in_use[e] != stamp:
-                        in_use[e] = stamp
-                        d_front[e] = d_next[e] = 0.0
-                        cand[nc, 0], cand[nc, 1], cand[nc, 2] = min(a, b), max(a, b), e
+                    lo, hi = min(a, b), max(a, b)
+                    for y in range(degree):
+                        if NEAR[lo, y] == hi:
+                            break
+                    if in_use[lo, y] != stamp:
+                        in_use[lo, y] = stamp
+                        d_front[lo, y] = d_next[lo, y] = 0.0
+                        cand[nc, 0], cand[nc, 1], cand[nc, 2] = lo, hi, y
                         nc += 1
         weight = 0.0
-        for x in range(hot + ne):                         # how each candidate changes the distances
-            i = front[x] if x < hot else ext[x - hot]
+        for x in range(nf + ne):                          # how each candidate changes the distances
+            i = front[x] if x < nf else ext[x - nf]
             u, v = at[q[i, 0]], at[q[i, 1]]
-            if x < hot:
+            if x < nf:
                 w = math.exp(max(-20.0, w_urgent * (tail[i] + max(ready[u], ready[v]) - latest) / 400))
                 if _blocked(i, q, parent, lock, user):
                     w *= 0.2
                 weight += w
             else:
-                w = 1 - fade * (x - hot) / ne
-            far = D[u, v]
+                w = 1 - fade * (x - nf) / ne
             for a, other in ((u, v), (v, u)):
                 for z in range(degree):
                     b = NEAR[a, z]
                     if b < 0 or b == other:
                         continue
-                    e = edge[a, z]
-                    if x < hot:
-                        d_front[e] += w * (D[other, b] - far)
-                    elif in_use[e] == stamp:
-                        d_next[e] += w * (D[other, b] - far)
+                    lo, hi = min(a, b), max(a, b)
+                    for y in range(degree):
+                        if NEAR[lo, y] == hi:
+                            break
+                    if in_use[lo, y] == stamp:
+                        if x < nf:
+                            d_front[lo, y] += w * (D[b, other] - D[a, other])
+                        else:
+                            d_next[lo, y] += w * (D[b, other] - D[a, other])
         stamp += 1
         best, a, b = np.inf, -1, -1
         for x in range(nc):
-            lo, hi, e = cand[x]
+            lo, hi, y = cand[x]
             if 1000 * lo + hi == last_swap:
                 continue
             end = _swap_end(lo, hi, ready, ends_h, last, held, CZ)
-            score = (d_front[e] / weight * min(nf, 4) + w_next * d_next[e] / max(1, ne) * min(ne, 20) / 4
+            score = (d_front[lo, y] / weight * min(nf, 4) + w_next * d_next[lo, y] / max(1, ne) * min(ne, 20) / 4
                      + w_time * (end - earliest) / 300 + noise * np.random.random())
-            if d_front[e] > -1e-9:
+            if d_front[lo, y] > -1e-9:
                 score += 1000                             # only if nothing brings a waiting gate closer
             if score < best:
                 best, a, b = score, lo, hi
@@ -814,7 +756,7 @@ def _route(arrays, layout, n_bits, CZ, D, NEAR, plan, bound, most, rises):
         steps[k_steps] = -1 - (1000 * a + b)
         k_steps += 1
         last_swap = 1000 * a + b
-    return max(ready.max(), bit_ready.max()), steps[:k_steps], at, expected
+    return max(ready.max(), bit_ready.max()), steps[:k_steps], at
 
 
 # ---------- start layouts and search ----------
@@ -1012,7 +954,7 @@ class Routed:
         self.problem, self.device = problem, device
         self.time, _, self.layout, plan = found
         source = problem.circuit
-        t, steps, _ = route(problem.forward, self.layout, source.num_clbits, device.cz, device.distance, device.near, plan, np.inf, problem.most)
+        t, steps, _ = route(problem.forward, self.layout, source.num_clbits, device.cz, device.distance, device.near, plan)
         assert t == self.time
         out = QuantumCircuit(device.size, global_phase=source.global_phase)
         out.add_bits(source.clbits)

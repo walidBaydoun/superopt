@@ -72,10 +72,6 @@ def _by_key(n):
     return n.key
 
 
-def _by_rank(candidate):
-    return candidate[0]
-
-
 def op_weight(op):
     """Integer error weight of one op (10^4 x the Kingston weight, ecc_dual.W)."""
     w = _WEIGHT.get(op[0])
@@ -473,40 +469,39 @@ class GraphRewriter(Rewriter):
         return out
 
     def _best(self, g, v, allow_discard):
-        """Best rewrite (largest gain) among the candidates rooted at v, or None. They are tried from the best
-        down, because whether a set may be rewritten costs more to find out than what it would gain."""
-        st, found = self.stats, []
+        """Best rewrite (largest gain) among the candidates rooted at v, or None."""
+        best = None
+        st = self.stats
         v.idle = True
         for S in self._sets(g, v):
             st["candidates"] = st.get("candidates", 0) + 1
             nodes = sorted(S, key=_by_key)
-            shorter = self._shorter_forms(tuple([n.op for n in nodes]))
+            ops = tuple([n.op for n in nodes])
+            shorter = self._shorter_forms(ops)
+            if shorter:
+                v.idle = False
+            if shorter and not all(f[3] is None for f in shorter):
+                shorter = [f for f in shorter if f[3] is None or (allow_discard and not g.kept(f[3], nodes))]
             if not shorter:
                 continue
-            v.idle = False
-            if not all(f[3] is None for f in shorter):
-                shorter = [f for f in shorter if f[3] is None or (allow_discard and not g.kept(f[3], nodes))]
-            found += [((f[0], len(nodes), tuple([-n.key for n in nodes])), nodes, f) for f in shorter]
-        found.sort(key=_by_rank, reverse=True)                # stable: among equals the first one found stays first
-        around = {}
-        for rank, nodes, (gain, new_ops, rule, dead, entry) in found:
-            D = around.get(rank[2], False)
-            if D is False:
-                D = around[rank[2]] = g.descendants_in_span(nodes, nodes[-1].key, DFS_CAP)
-                if D is None:
-                    st["not_convex"] = st.get("not_convex", 0) + 1
+            kmax = nodes[-1].key
+            D = g.descendants_in_span(nodes, kmax, DFS_CAP)
             if D is None:
+                st["not_convex"] = st.get("not_convex", 0) + 1
                 continue
-            if dead is not None:
-                first = g.first_after(dead, D, nodes[-1].key)
-                if not (first is not None and dead not in first.reads and first.op is not None
-                        and first.op[0] == "measure" and first.op[2] == dead):
-                    continue
-            if rule is not None and not angles_equivalent(*entry):
-                st["unproved"] = st.get("unproved", 0) + 1
-                continue
-            return rank, nodes, D, new_ops, entry, dead, rule
-        return None
+            for gain, new_ops, rule, dead, entry in shorter:
+                if dead is not None:
+                    first = g.first_after(dead, D, kmax)
+                    if not (first is not None and dead not in first.reads and first.op is not None
+                            and first.op[0] == "measure" and first.op[2] == dead):
+                        continue
+                rank = (gain, len(S), tuple(-n.key for n in nodes))
+                if best is None or rank > best[0]:
+                    if rule is not None and not angles_equivalent(*entry):
+                        st["unproved"] = st.get("unproved", 0) + 1
+                        continue
+                    best = (rank, nodes, D, new_ops, entry, dead, rule)
+        return best
 
     # ----- driver -----
     def _push(self, heap, n):
