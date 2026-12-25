@@ -88,8 +88,9 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         t, proofs = time.perf_counter(), {}
         found = [(name, version, [(check_proof, proofs[name])] if name in proofs else [])
                  for name, version in circuit_versions(source, table, alternatives, names, check, angles, proofs)]
-        def quick(problem, effort):
-            return min(search(problem, device, seed, effort, 1), default=(float("inf"),))[0] if problem.known else float("inf")
+
+        def quick(problem, share):
+            return min(search(problem, device, seed, 1, 1, share=share), default=(float("inf"),))[0] if problem.known else float("inf")
         fewer = []                                   # the input's rewrites by parities, ranked by a very short search
         bar = BEHIND * quick(Problem(_prepared(source, target, seed)), FORM_EFFORT) if parity else 0
         for part in (range(min(2, parity)), range(2, parity)):
