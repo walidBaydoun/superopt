@@ -22,7 +22,7 @@ exact ones on 8 of 12. This was one day, with circuits picked because the model 
 You need Python 3.12 or newer. No IBM account is needed.
 
 ```bash
-git clone https://github.com/walidBaydoun/superopt.git
+git clone -b superopt2.0 https://github.com/walidBaydoun/superopt.git
 cd superopt
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
