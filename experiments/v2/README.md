@@ -2481,7 +2481,7 @@ This section shows that the gain there is not special to that list.
 
 ### 16.16 A test on the real chip (`kingston_test.py`, `kingston_run.py`)
 
-**Result: both claims, fixed before the run, hold on `ibm_kingston` (2026-12-25).** On IBM's own schedule ours is shorter on 12 of 12 circuits, by 38% on average. The answers are better by 0.077 on average (95% interval 0.022 to 0.148), but only on 8 of 12 circuits,
+**Result: both claims, fixed before the run, hold on `ibm_kingston` (2026-12-25), and again in a repeat (2026-12-27, below).** On IBM's own schedule ours is shorter on 12 of 12 circuits, by 38% on average. The answers are better by 0.077 on average (95% interval 0.022 to 0.148), but only on 8 of 12 circuits,
 and a large part comes from one circuit. The claims, the circuits and the scripts were committed before any run. All results in the sections above are from the model.
 
 **Questions.** Does the real chip's schedule agree with the model's times? And are the answers of our shorter circuits closer to the exact ones? The second question is about errors, which the other tests leave out.
@@ -2554,7 +2554,28 @@ candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's for
   With one or two rounds the model is off by at most 0.6 us. So the model's times for circuits with many rounds of feed-forward are too short, for every tool that keeps the feed-forward, ours included. The model was not changed.
 * **A repeat on a second day, fixed before it runs** (written on 2026-12-25 for 2026-12-26; moved to 2026-12-27 on the 27th, before any result of a repeat was seen). The same 72 compiled circuits, shots, order and script, once, with that day's calibration and choice of qubits. The two claims are judged on that day alone, by the same rules,
   and reported next to the first day whatever they show. Two days and the same circuits: it tests whether the result depends on the day, not whether it holds for other circuits.
-* **Limits.** One chip, one day, 12 circuits of at most 10 qubits, chosen among those where the model already had ours clearly shorter; no error mitigation or dynamical decoupling.
+* **The repeat (2026-12-27): both claims hold again**, judged on that day alone. 82 s of chip time.
+
+| Circuit | Answer quality 2026-12-25, O3 / ours | Gain | Answer quality 2026-12-27, O3 / ours | Gain |
+|---|---:|---:|---:|---:|
+| `cnot_pmh_10` | 0.373 / 0.549 | +0.176 | 0.410 / 0.595 | +0.185 |
+| `tfim_3_4` * | 0.336 / 0.719 | +0.383 | 0.570 / 0.714 | +0.144 |
+| `mcmt_vchain_10` | 0.489 / 0.643 | +0.155 | 0.555 / 0.694 | +0.139 |
+| `fermi_hubbard_6` | 0.844 / 0.826 | -0.018 | 0.798 / 0.883 | +0.086 |
+| `integer_comparator_2s_6` | 0.854 / 0.873 | +0.019 | 0.788 / 0.870 | +0.082 |
+| `random_blocks_10_2` | 0.753 / 0.805 | +0.052 | 0.705 / 0.786 | +0.081 |
+| `ghz_fusion_3_2` * | 0.861 / 0.857 | -0.004 | 0.784 / 0.856 | +0.072 |
+| `revlib_alu_v3_34` | 0.735 / 0.849 | +0.113 | 0.781 / 0.845 | +0.065 |
+| `logical_teleport_2` * | 0.898 / 0.880 | -0.018 | 0.838 / 0.888 | +0.050 |
+| `adder_qft_d00_6` | 0.741 / 0.804 | +0.064 | 0.724 / 0.759 | +0.035 |
+| `mcx_n_dirty_m15_6` * | 0.811 / 0.804 | -0.006 | 0.786 / 0.763 | -0.023 |
+| `mcx_n_dirty_i15_6` | 0.822 / 0.830 | +0.008 | 0.813 / 0.782 | -0.031 |
+
+  * Time: shorter on 12 of 12, 38% on average, as on the first day. This is no new evidence: the same compiled circuits get nearly the same schedule every day.
+  * Answers: +0.074 on average (0.039 to 0.108), better on 10 of 12; without `tfim_3_4` +0.067 (0.033 to 0.103). The gain of `tfim_3_4` fell from 0.383 to 0.144, so the first day's average leaned on it and the second day's does not.
+  * Single circuits change with the day: five of the twelve changed sign or stayed negative (`fermi_hubbard_6`, `logical_teleport_2` and `ghz_fusion_3_2` from loss to gain, `mcx_n_dirty_i15_6` from gain to loss, `mcx_n_dirty_m15_6` a loss on both). Only the average is a claim.
+  * On the four circuits where ours has more CZ gates: +0.089, 1 of 4 better, then +0.061, 3 of 4 better. Whether a shorter time alone gives better answers stays open.
+* **Limits.** One chip, two days, 12 circuits of at most 10 qubits, chosen among those where the model already had ours clearly shorter; no error mitigation or dynamical decoupling.
 
 ## 17. Limitations
 
