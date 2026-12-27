@@ -290,7 +290,7 @@ def choose():
             if why:
                 left_out.append([key, new, why])
             elif outs[new] == outs[old]:
-                same_circuit.append([key, new])
+                same_circuit.append([key, new, group, family])
             else:
                 for arm in (new, old) + (() if o3 or any(t["key"] == key and t["arm"] == "o3" for t in table) else ("o3",)):
                     circs.append(outs[arm])
@@ -330,8 +330,8 @@ def verdict(rows):
     res = {"runs": len(ibm), "missing": [list(k) for k in table if k not in ibm]}
     for new, old in (("v21", "v20"), ("v21_normal", "v20_normal")):
         x = [(t["set"], t["family"], math.log(ibm[k, new] / ibm[k, old]), k) for (k, a), t in table.items() if a == new and (k, new) in ibm and (k, old) in ibm]
-        differ, kinds = len(x), info()
-        x += [(*kinds[k], 0.0, k) for k, a in data["same_circuit"] if a == new]
+        differ = len(x)
+        x += [(group, family, 0.0, k) for k, a, group, family in data["same_circuit"] if a == new]
         rng, total = np.random.default_rng(0), np.zeros(20_000)
         for group in sorted({g for g, *_ in x}):
             fams = {}
