@@ -2632,6 +2632,25 @@ Mean cut against O3, both sides timed the same way:
 **Limits.** (1) Whether IBM's compiler keeps the order of a sorted circuit is not known; a chip job of a few seconds can show it. If it does not, the time of a circuit with many conditionals is not ours to choose, and `written` is the better guess. (2) The rules come from circuits with at most 16 conditionals; using them for thousands is an extrapolation.
 (3) The report's dynamic numbers use the usual time and were not changed.
 
+### 16.18 Is a shorter time alone worth it? (`kingston_wait.py`)
+
+**The plan, written on 2026-12-27 before anything of this ran on the chip.** The tests of Section 16.16 compared circuits that differ in time and in gates. Here our circuit runs twice on the same qubits with the same gates in the same order: `fast`, as it is, and `slow`,
+with waiting added until it takes as long as O3's circuit took on IBM's schedule. Every start time is multiplied by one factor, so the waiting is spread evenly. O3's circuit runs next to them.
+
+* **Circuits:** 11 of the 12 of Section 16.16 (`random_blocks_10_2` has a conditional left, around which waiting is not under our control), seeds 0 to 2, 2 x 1,000 shots, in the order o3 fast slow, slow fast o3.
+* **Claim:** a shorter time alone gives better answers. It holds if the mean of `fast - slow` over the circuits is above 0 with its 95% interval and `fast` is better on more than half of them. It is invalid if one of IBM's schedules is more than 5% off the planned length.
+* **Without a claim:** `slow - o3`, what is left at equal time, and the share of time in our lead.
+* **The order of conditionals** (open in Section 16.17): three circuits with 16 to 18 conditionals, as written and in time order, 100 shots, for IBM's schedule only. The rule is in the docstring. The repetition codes cannot be tested: ours condition on an XOR of bits, which IBM's documentation does not allow for.
+
+| predicted length (us) | conditionals | as written | in time order |
+|---|---:|---:|---:|
+| `dynamarq_tfim_3_4`, O3's | 16 | 24.3 | 15.4 |
+| `stim_color_code_3_3`, ours | 18 | 16.7 | 10.1 |
+| `textbook_random_blocks_10_4`, ours | 18 | 16.5 | 14.1 |
+
+A rehearsal on a simulator with the stored calibration's noise (`results/kingston_wait_rehearsal.json`; **not a hardware result**) gives +0.055 (0.030 to 0.085) for `fast - slow`, better on 11 of 11, and -0.017 (-0.034 to 0.001) for `slow - o3`. So a positive sign is expected, because qubits do decay;
+the open questions are how large the effect is on the chip and how much of our lead it explains. The estimate is about 75 s of chip time.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -2746,6 +2765,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/parity_test.py --part unpack`, `--part run --old DIR` and `--part time --old DIR` with a checkout of 1d2ee96 in DIR, then `--part verify`, `--part summary` (cloud, 4 cores; needs `quspect==0.6.4`) | 60 min, 10 min, 2 min | `results/parity_test.json`, `parity_test_both.json` (`--part both`), `parity_test_rows.jsonl.gz`, `parity_test_verify.json` |
 | `python experiments/v2/kingston_test.py --part compile`, `--part select`, `--part verify` (cloud, 4 cores; needs `alternatives.py`'s index and the inputs of `parity_test.py` and `conditionals_test.py`), then `kingston_run.py --part rehearse` | 5 min, 2 min | `results/kingston_test_circuits.json`, `kingston_test_circuits.qpy.gz`, `kingston_test_verify.json`, `kingston_test_rehearsal.json` |
 | `python experiments/v2/kingston_run.py --part check`, `pilot --submit`, `run --submit`, `fetch`, `summary` (needs an IBM account saved on the computer; **uses real chip time**) | 167 s of chip time | `checkpoints/v2/kingston/`; the raw results are in `results/kingston_run_results.json.gz` (first day), `kingston_run_2_results.json.gz` (repeat) and `kingston_pilot_results.json.gz` (whose stored IBM times are from before the fix) |
+| `python experiments/v2/kingston_wait.py --part order`, `rehearse` (cloud, 4 cores), `check`, `wait --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 3 min; about 75 s of chip time | `results/kingston_wait_order.json`, `kingston_wait_order.qpy.gz`, `kingston_wait_rehearsal.json`, `checkpoints/v2/kingston/` |
 | `python experiments/v2/order_test.py --part chip`, `--part unpack`, `--part run --workers 2`, then `--part summary` (cloud, 4 cores; 4 workers run out of 16 GB on the largest circuits; needs the suites) | about 100 min | `results/order_test_chip.json`, `order_test.json`, `order_test_rows.jsonl.gz` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
