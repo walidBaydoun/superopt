@@ -1,0 +1,279 @@
+{
+ "runs": 384,
+ "errors": [],
+ "not_legal": [],
+ "simulated_outputs": 422,
+ "largest_distance": 0.3147162434873081,
+ "new": {
+  "cut_against_o3": {
+   "v20": {
+    "ibm": 30.34,
+    "usual": 37.35
+   },
+   "v21": {
+    "ibm": 34.29,
+    "usual": 36.2
+   },
+   "v20_normal": {
+    "ibm": 26.88,
+    "usual": 34.54
+   },
+   "v21_normal": {
+    "ibm": 30.77,
+    "usual": 33.97
+   }
+  },
+  "seconds": {
+   "v20": 8.87,
+   "v21": 11.66,
+   "v20_normal": 2.88,
+   "v21_normal": 4.21
+  },
+  "v21_against_v20": {
+   "circuits": 51,
+   "families": 42,
+   "ratio": 0.9469,
+   "ci95": [
+    0.9267,
+    0.9643
+   ],
+   "win": 42,
+   "tie": 9,
+   "loss": 0,
+   "verdict": "holds"
+  },
+  "v21_against_v20_normal": {
+   "circuits": 51,
+   "families": 42,
+   "ratio": 0.9506,
+   "ci95": [
+    0.9323,
+    0.9661
+   ],
+   "win": 39,
+   "tie": 12,
+   "loss": 0,
+   "verdict": "holds"
+  }
+ },
+ "dynamic_test": {
+  "cut_against_o3": {
+   "v20": {
+    "ibm": 40.48,
+    "usual": 38.05
+   },
+   "v21": {
+    "ibm": 41.61,
+    "usual": 37.67
+   },
+   "v20_normal": {
+    "ibm": 17.57,
+    "usual": 20.3
+   },
+   "v21_normal": {
+    "ibm": 20.28,
+    "usual": 19.68
+   },
+   "qlin": {
+    "ibm": 25.61,
+    "usual": 18.79
+   }
+  },
+  "seconds": {
+   "v20": 3.95,
+   "v21": 4.93,
+   "v20_normal": 2.38,
+   "v21_normal": 3.11
+  },
+  "v21_against_v20": {
+   "circuits": 50,
+   "families": 30,
+   "ratio": 0.9841,
+   "ci95": [
+    0.9749,
+    0.9914
+   ],
+   "win": 27,
+   "tie": 23,
+   "loss": 0,
+   "verdict": "holds"
+  },
+  "v21_against_v20_normal": {
+   "circuits": 50,
+   "families": 30,
+   "ratio": 0.9651,
+   "ci95": [
+    0.943,
+    0.9823
+   ],
+   "win": 27,
+   "tie": 23,
+   "loss": 0,
+   "verdict": "holds"
+  },
+  "v20_against_qlin": {
+   "ibm": {
+    "circuits": 50,
+    "families": 30,
+    "ratio": 0.743,
+    "ci95": [
+     0.6666,
+     0.8229
+    ],
+    "win": 45,
+    "tie": 5,
+    "loss": 0,
+    "verdict": "holds"
+   },
+   "usual": {
+    "circuits": 50,
+    "families": 30,
+    "ratio": 0.7263,
+    "ci95": [
+     0.6536,
+     0.803
+    ],
+    "win": 45,
+    "tie": 5,
+    "loss": 0,
+    "verdict": "holds"
+   }
+  },
+  "v21_against_qlin": {
+   "ibm": {
+    "circuits": 50,
+    "families": 30,
+    "ratio": 0.7312,
+    "ci95": [
+     0.6561,
+     0.8091
+    ],
+    "win": 45,
+    "tie": 5,
+    "loss": 0,
+    "verdict": "holds"
+   },
+   "usual": {
+    "circuits": 50,
+    "families": 30,
+    "ratio": 0.7286,
+    "ci95": [
+     0.6545,
+     0.8072
+    ],
+    "win": 45,
+    "tie": 5,
+    "loss": 0,
+    "verdict": "holds"
+   }
+  },
+  "v20_normal_against_qlin": {
+   "ibm": {
+    "circuits": 50,
+    "families": 30,
+    "ratio": 1.1679,
+    "ci95": [
+     0.9618,
+     1.4063
+    ],
+    "win": 25,
+    "tie": 5,
+    "loss": 20,
+    "verdict": "fails"
+   },
+   "usual": {
+    "circuits": 50,
+    "families": 30,
+    "ratio": 1.0074,
+    "ci95": [
+     0.8582,
+     1.18
+    ],
+    "win": 29,
+    "tie": 5,
+    "loss": 16,
+    "verdict": "fails"
+   }
+  },
+  "v21_normal_against_qlin": {
+   "ibm": {
+    "circuits": 50,
+    "families": 30,
+    "ratio": 1.1271,
+    "ci95": [
+     0.9336,
+     1.3533
+    ],
+    "win": 26,
+    "tie": 5,
+    "loss": 19,
+    "verdict": "fails"
+   },
+   "usual": {
+    "circuits": 50,
+    "families": 30,
+    "ratio": 1.0153,
+    "ci95": [
+     0.8655,
+     1.1877
+    ],
+    "win": 29,
+    "tie": 5,
+    "loss": 16,
+    "verdict": "fails"
+   }
+  }
+ },
+ "conditionals_test": {
+  "cut_against_o3": {
+   "v20": {
+    "ibm": 47.84,
+    "usual": 39.47
+   },
+   "v21": {
+    "ibm": 55.86,
+    "usual": 39.39
+   },
+   "v20_normal": {
+    "ibm": 19.38,
+    "usual": 22.23
+   },
+   "v21_normal": {
+    "ibm": 27.02,
+    "usual": 21.8
+   }
+  },
+  "seconds": {
+   "v20": 7.0,
+   "v21": 8.75,
+   "v20_normal": 2.14,
+   "v21_normal": 2.9
+  },
+  "v21_against_v20": {
+   "circuits": 27,
+   "families": 7,
+   "ratio": 0.864,
+   "ci95": [
+    0.6978,
+    0.9939
+   ],
+   "win": 15,
+   "tie": 12,
+   "loss": 0,
+   "verdict": "holds"
+  },
+  "v21_against_v20_normal": {
+   "circuits": 27,
+   "families": 7,
+   "ratio": 0.8961,
+   "ci95": [
+    0.8213,
+    0.9735
+   ],
+   "win": 23,
+   "tie": 4,
+   "loss": 0,
+   "verdict": "holds"
+  }
+ }
+}

@@ -2689,12 +2689,44 @@ model on at least 90% of the 91 circuits where the two differ by more than 5%. T
 
 ### 16.21 Version 2.1: choosing by IBM's time (`feedforward_test.py`)
 
-**Status: planned.** The timing model passed its second test (Section 16.20), so `search_times(feedforward=True)` now chooses with it. For a circuit with a conditional it finishes up to 10
+**Status: ran on 2026-12-27, and the claim held** on IBM's schedule. The timing model passed its second test (Section 16.20), so `search_times(feedforward=True)` now chooses with it. For a circuit with a conditional it finishes up to 10
 pairs of version and routing instead of 3 and takes the fastest by `feedforward_time.py`. A circuit without a conditional takes the same path as before. Built on the inputs of Section 16.20 only.
 There, writing the output in another order did not shorten it, and nearly all outputs already have as few readout rounds as their longest chain of readouts, so neither is used.
 
 The test: 51 new circuits, the 50 of the qlin comparison and the 27 of Section 16.13. By the model's own clock 2.1 wins almost by construction, so the claim, that 2.1 is shorter than 2.0,
 is decided by IBM's schedule only. The script's docstring has the rule. The qlin comparison is repeated with the new times and reported whichever way it goes.
+
+**The claim, on IBM's schedule** (one job, seed 0, 81 circuits; the raw schedules are not published here): R = 0.972, 95% interval 0.958 to 0.985. 2.1 is shorter on 33 circuits and longer on 3;
+on 44 both compile to the same circuit and 1 is a tie. The model had predicted 0.969. Without the gates option (no claim): 0.966 (0.949 to 0.979), 61 circuits, 29 shorter, 1 longer.
+
+**By the model**, 3 seeds, 384 runs without an error (`results/feedforward_test.json`; R is the first length over the second, below 1 is shorter):
+
+| | circuits | R of 2.1 over 2.0 | 95% interval | shorter / same / longer |
+|---|---:|---:|---|---:|
+| new circuits | 51 | 0.947 | 0.927 to 0.964 | 42 / 9 / 0 |
+| circuits of the qlin comparison | 50 | 0.984 | 0.975 to 0.991 | 27 / 23 / 0 |
+| circuits of Section 16.13 | 27 | 0.864 | 0.698 to 0.994 | 15 / 12 / 0 |
+
+2.1 picks by this same model, so it can hardly lose here: these rows show a size and are no evidence. Compile time grows by about a quarter to a half.
+
+**Against qlin**, by the model and not on the chip (the 50 circuits of Section 16.10, 3 seeds, today's versions):
+
+| | R by the usual model | R by the new model | shorter / same / longer (new model) |
+|---|---:|---:|---:|
+| 2.0, main version (gates option) | 0.726 | 0.743 (0.667 to 0.823) | 45 / 5 / 0 |
+| 2.1, main version | 0.729 | 0.731 (0.656 to 0.809) | 45 / 5 / 0 |
+| 2.0 without the gates option | 1.007 | 1.168 (0.962 to 1.406) | 25 / 5 / 20 |
+| 2.1 without the gates option | 1.015 | 1.127 (0.934 to 1.353) | 26 / 5 / 19 |
+
+So the claim of Section 16.10 stands for the main version. Without the gates option ours is not shown to be shorter than qlin's.
+
+* **Simulation:** of 422 outputs of seed 0 (inputs with up to 11 qubits), 418 give the exact answers of their input from a random start state. The other 4 are `random_dynamic_8`, which is right only from |0>,
+  where the device starts (Section 16.10).
+* **Circuits without a conditional:** 10 of 10 come out the same with and without the option.
+* **A bug found here:** a copy of a bit (`store`) has no `clbits` in Qiskit, so `parity.py`, its proof included, could move it before the readout that it copies. Fixed here, not in superopt2.0. In the 732 stored
+  outputs of `order_test.py`, 12 have such a copy, all after the readout. Other earlier results were not checked.
+* **Limits:** the length of a schedule, not the quality of the answers; one chip, one job, one seed. 20 of the 101 circuits could not go to the chip, because our output copies a bit or uses a condition that
+  is not one bit. Where the model was more than 5% off, it had merged the wrong readouts.
 
 ## 17. Limitations
 
