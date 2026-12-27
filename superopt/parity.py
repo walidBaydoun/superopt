@@ -24,7 +24,11 @@ Proof, step by step (`check`):
 import ctypes
 import math
 
+from qiskit.circuit import ClassicalRegister
+from qiskit.circuit.classical import expr
+
 from .native import _doubles, _ints, library
+from .qiskit_fixes import condition_clbits
 
 H, RZ, X, CZ, CX, OTHER = range(6)                    # parity.cpp's Kind
 TURNS = {"t": 1, "s": 2, "z": 4, "sdg": 6, "tdg": 7}
@@ -33,6 +37,14 @@ WIDTHS = (4, 5, 8)                                    # wires of a region, tried
 BUDGET, BEAM, ROUNDS = 20_000, 48, 60
 WORK, PATIENCE = 2e6, 6                                 # search steps in all; rounds without a gain before it stops
 TOLERANCE = 1e-9
+
+
+def _bits(inst):
+    """The classical bits an instruction reads or writes. `inst.clbits` leaves out those of a `store`, and Qiskit can leave out those of a condition."""
+    op, bits = inst.operation, list(inst.clbits)
+    if op.name == "store":
+        bits += [v.var for side in (op.lvalue, op.rvalue) for v in expr.iter_vars(side)]
+    return list(dict.fromkeys(b for x in bits + condition_clbits(op) for b in (x if isinstance(x, ClassicalRegister) else [x])))
 
 
 def _read(circuit):
@@ -49,7 +61,7 @@ def _read(circuit):
         elif name in ("rz", "p", "rx", "sx", "sxdg"):
             turn = {"sx": math.pi / 2, "sxdg": -math.pi / 2}.get(name) or inst.operation.params[0]
         if getattr(inst.operation, "condition", None) is not None or (turn is not None and not isinstance(turn, (int, float))):
-            others.append((inst, qs + [where[c] for c in inst.clbits], False))
+            others.append((inst, qs + [where[c] for c in _bits(inst)], False))
             ops.append((OTHER, a, len(others) - 1, 0.0))
         elif name in ("rx", "sx", "sxdg"):
             ops += [(H, a, 0, 0.0), (RZ, a, 0, float(turn)), (H, a, 0, 0.0)]
@@ -62,7 +74,7 @@ def _read(circuit):
         elif name == "swap":
             ops += [(CX, a, qs[1], 0.0), (CX, qs[1], a, 0.0), (CX, a, qs[1], 0.0)]
         else:
-            others.append((inst, qs + [where[c] for c in inst.clbits], name == "measure"))
+            others.append((inst, qs + [where[c] for c in _bits(inst)], name == "measure"))
             ops.append((OTHER, a, len(others) - 1, 0.0))
     return ops, others
 
