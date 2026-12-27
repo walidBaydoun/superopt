@@ -8,14 +8,14 @@ from pathlib import Path
 import pytest
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Operator
-
-from superopt import parity
-from superopt.native import library
-from superopt.parity import CX, CZ, H, RZ, X, check, rewrite
-from superopt.time_search import search_times
 from test_mapping_search import timed
 from test_physical_search import small_target
 from test_search_rewrite import alternatives, table  # noqa: F401 (fixtures)
+
+from superopt import parity
+from superopt.native import library
+from superopt.parity import CX, CZ, RZ, H, X, check, rewrite
+from superopt.time_search import search_times
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "v2"))
 import dynamic_pairs as D  # noqa: E402
@@ -184,3 +184,21 @@ def test_threads_do_not_change_the_result(table, alternatives, monkeypatch):  # 
         out, end, report = search_times(qc, small_target(), 1, table, alternatives, timed(small_target()), effort=0.02)
         ends.append((end, out.count_ops(), [c["version"] for c in report["candidates"]]))
     assert ends[0] == ends[1]
+
+
+def test_a_copied_bit_keeps_its_place():
+    """A `store` has no clbits of its own, so it once moved to before the measurement that it copies."""
+    qc = QuantumCircuit(3, 2)
+    qc.cx(2, 1)
+    qc.measure(2, 0)
+    qc.store(qc.clbits[1], qc.clbits[0])
+    qc.cz(0, 1), qc.swap(0, 1)
+    out, proof = rewrite(qc)
+    check(*proof)
+    names = [i.operation.name for i in out.data]
+    assert names.index("measure") < names.index("store")
+    wrong = out.copy_empty_like()
+    for i in sorted(out.data, key=lambda i: i.operation.name != "store"):
+        wrong.append(i)
+    with pytest.raises(ValueError):
+        check(*proof[:3], wrong)
