@@ -1,0 +1,1048 @@
+{
+ "circuits": [
+  {
+   "key": "cluster_3",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 3,
+   "cz": 3,
+   "usual_us": 11.244
+  },
+  {
+   "key": "cluster_6",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 6,
+   "cz": 6,
+   "usual_us": 20.076
+  },
+  {
+   "key": "cnot_wire_4",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 4,
+   "cz": 5,
+   "usual_us": 5.456
+  },
+  {
+   "key": "cnot_wire_8",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 8,
+   "cz": 9,
+   "usual_us": 5.52
+  },
+  {
+   "key": "ghz_fusion_3_4",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 2,
+   "cz": 13,
+   "usual_us": 5.724
+  },
+  {
+   "key": "ghz_fusion_4_3",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 3,
+   "cz": 14,
+   "usual_us": 5.656
+  },
+  {
+   "key": "ghz_fusion_5_2",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 4,
+   "cz": 13,
+   "usual_us": 5.588
+  },
+  {
+   "key": "measured_uncompute_4_4",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 7,
+   "cz": 66,
+   "usual_us": 19.792
+  },
+  {
+   "key": "measured_uncompute_4_4",
+   "arm": "ours",
+   "kind": "constructions",
+   "conditionals": 2,
+   "cz": 55,
+   "usual_us": 10.816
+  },
+  {
+   "key": "measured_uncompute_5_3",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 5,
+   "cz": 57,
+   "usual_us": 16.284
+  },
+  {
+   "key": "measured_uncompute_5_3",
+   "arm": "ours",
+   "kind": "constructions",
+   "conditionals": 2,
+   "cz": 57,
+   "usual_us": 8.936
+  },
+  {
+   "key": "mixed_0",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 10,
+   "cz": 174,
+   "usual_us": 32.832
+  },
+  {
+   "key": "mixed_0",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 14,
+   "cz": 275,
+   "usual_us": 16.992
+  },
+  {
+   "key": "mixed_1",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 12,
+   "cz": 32,
+   "usual_us": 15.868
+  },
+  {
+   "key": "mixed_10",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 11,
+   "cz": 42,
+   "usual_us": 22.076
+  },
+  {
+   "key": "mixed_11",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 6,
+   "cz": 6,
+   "usual_us": 9.748
+  },
+  {
+   "key": "mixed_11",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 6,
+   "cz": 6,
+   "usual_us": 8.732
+  },
+  {
+   "key": "mixed_12",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 10,
+   "cz": 39,
+   "usual_us": 26.44
+  },
+  {
+   "key": "mixed_13",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 5,
+   "cz": 16,
+   "usual_us": 14.84
+  },
+  {
+   "key": "mixed_13",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 9,
+   "cz": 11,
+   "usual_us": 10.648
+  },
+  {
+   "key": "mixed_14",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 1,
+   "cz": 4,
+   "usual_us": 5.624
+  },
+  {
+   "key": "mixed_14",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 2,
+   "cz": 4,
+   "usual_us": 5.524
+  },
+  {
+   "key": "mixed_15",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 6,
+   "cz": 21,
+   "usual_us": 11.204
+  },
+  {
+   "key": "mixed_15",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 5,
+   "cz": 12,
+   "usual_us": 8.768
+  },
+  {
+   "key": "mixed_16",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 5,
+   "cz": 2,
+   "usual_us": 5.356
+  },
+  {
+   "key": "mixed_17",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 7,
+   "cz": 44,
+   "usual_us": 14.908
+  },
+  {
+   "key": "mixed_17",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 9,
+   "cz": 47,
+   "usual_us": 6.924
+  },
+  {
+   "key": "mixed_18",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 12,
+   "cz": 47,
+   "usual_us": 30.588
+  },
+  {
+   "key": "mixed_19",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 4,
+   "cz": 27,
+   "usual_us": 13.752
+  },
+  {
+   "key": "mixed_2",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 24,
+   "cz": 121,
+   "usual_us": 26.924
+  },
+  {
+   "key": "mixed_20",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 4,
+   "cz": 1,
+   "usual_us": 5.424
+  },
+  {
+   "key": "mixed_21",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 23,
+   "cz": 130,
+   "usual_us": 36.272
+  },
+  {
+   "key": "mixed_21",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 25,
+   "cz": 110,
+   "usual_us": 20.904
+  },
+  {
+   "key": "mixed_22",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 7,
+   "cz": 60,
+   "usual_us": 20.048
+  },
+  {
+   "key": "mixed_23",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 7,
+   "cz": 5,
+   "usual_us": 8.636
+  },
+  {
+   "key": "mixed_3",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 5,
+   "cz": 3,
+   "usual_us": 5.524
+  },
+  {
+   "key": "mixed_4",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 8,
+   "cz": 5,
+   "usual_us": 14.324
+  },
+  {
+   "key": "mixed_4",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 10,
+   "cz": 3,
+   "usual_us": 10.516
+  },
+  {
+   "key": "mixed_5",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 7,
+   "cz": 7,
+   "usual_us": 15.156
+  },
+  {
+   "key": "mixed_5",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 8,
+   "cz": 19,
+   "usual_us": 11.38
+  },
+  {
+   "key": "mixed_6",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 13,
+   "cz": 34,
+   "usual_us": 13.816
+  },
+  {
+   "key": "mixed_7",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 4,
+   "cz": 11,
+   "usual_us": 10.136
+  },
+  {
+   "key": "mixed_7",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 5,
+   "cz": 16,
+   "usual_us": 9.032
+  },
+  {
+   "key": "mixed_8",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 7,
+   "cz": 5,
+   "usual_us": 9.296
+  },
+  {
+   "key": "mixed_8",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 6,
+   "cz": 5,
+   "usual_us": 8.996
+  },
+  {
+   "key": "mixed_9",
+   "arm": "o3",
+   "kind": "mixed",
+   "conditionals": 6,
+   "cz": 33,
+   "usual_us": 14.372
+  },
+  {
+   "key": "mixed_9",
+   "arm": "ours",
+   "kind": "mixed",
+   "conditionals": 6,
+   "cz": 90,
+   "usual_us": 7.22
+  },
+  {
+   "key": "pauli_gadget_5_2_3",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 5,
+   "cz": 12,
+   "usual_us": 12.212
+  },
+  {
+   "key": "pauli_gadget_5_2_3",
+   "arm": "ours",
+   "kind": "constructions",
+   "conditionals": 2,
+   "cz": 15,
+   "usual_us": 8.632
+  },
+  {
+   "key": "pauli_gadget_6_5_4",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 7,
+   "cz": 58,
+   "usual_us": 18.1
+  },
+  {
+   "key": "pauli_gadget_6_5_4",
+   "arm": "ours",
+   "kind": "constructions",
+   "conditionals": 3,
+   "cz": 40,
+   "usual_us": 12.016
+  },
+  {
+   "key": "pauli_gadget_7_3_3",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 5,
+   "cz": 15,
+   "usual_us": 12.58
+  },
+  {
+   "key": "pauli_gadget_7_3_3",
+   "arm": "ours",
+   "kind": "constructions",
+   "conditionals": 2,
+   "cz": 20,
+   "usual_us": 8.468
+  },
+  {
+   "key": "pennylane_controlled_semi_adder_2",
+   "arm": "o3",
+   "kind": "pennylane",
+   "conditionals": 2,
+   "cz": 31,
+   "usual_us": 8.54
+  },
+  {
+   "key": "pennylane_controlled_semi_adder_2",
+   "arm": "ours",
+   "kind": "pennylane",
+   "conditionals": 3,
+   "cz": 19,
+   "usual_us": 6.72
+  },
+  {
+   "key": "pennylane_controlled_semi_adder_4",
+   "arm": "o3",
+   "kind": "pennylane",
+   "conditionals": 5,
+   "cz": 102,
+   "usual_us": 21.128
+  },
+  {
+   "key": "pennylane_controlled_semi_adder_4",
+   "arm": "ours",
+   "kind": "pennylane",
+   "conditionals": 10,
+   "cz": 95,
+   "usual_us": 15.904
+  },
+  {
+   "key": "pennylane_select_4",
+   "arm": "o3",
+   "kind": "pennylane",
+   "conditionals": 1,
+   "cz": 34,
+   "usual_us": 8.092
+  },
+  {
+   "key": "pennylane_select_4",
+   "arm": "ours",
+   "kind": "pennylane",
+   "conditionals": 2,
+   "cz": 25,
+   "usual_us": 6.56
+  },
+  {
+   "key": "pennylane_select_6",
+   "arm": "o3",
+   "kind": "pennylane",
+   "conditionals": 6,
+   "cz": 70,
+   "usual_us": 21.46
+  },
+  {
+   "key": "pennylane_select_6",
+   "arm": "ours",
+   "kind": "pennylane",
+   "conditionals": 8,
+   "cz": 65,
+   "usual_us": 18.26
+  },
+  {
+   "key": "pennylane_semi_adder_3",
+   "arm": "o3",
+   "kind": "pennylane",
+   "conditionals": 3,
+   "cz": 29,
+   "usual_us": 10.768
+  },
+  {
+   "key": "pennylane_semi_adder_3",
+   "arm": "ours",
+   "kind": "pennylane",
+   "conditionals": 4,
+   "cz": 31,
+   "usual_us": 9.704
+  },
+  {
+   "key": "pennylane_semi_adder_4",
+   "arm": "o3",
+   "kind": "pennylane",
+   "conditionals": 4,
+   "cz": 58,
+   "usual_us": 15.944
+  },
+  {
+   "key": "pennylane_semi_adder_4",
+   "arm": "ours",
+   "kind": "pennylane",
+   "conditionals": 6,
+   "cz": 63,
+   "usual_us": 13.576
+  },
+  {
+   "key": "pennylane_semi_adder_5",
+   "arm": "o3",
+   "kind": "pennylane",
+   "conditionals": 5,
+   "cz": 76,
+   "usual_us": 20.792
+  },
+  {
+   "key": "pennylane_semi_adder_5",
+   "arm": "ours",
+   "kind": "pennylane",
+   "conditionals": 8,
+   "cz": 72,
+   "usual_us": 17.428
+  },
+  {
+   "key": "qualtran_add_2",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 1,
+   "cz": 10,
+   "usual_us": 6.16
+  },
+  {
+   "key": "qualtran_add_2",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 1,
+   "cz": 8,
+   "usual_us": 6.088
+  },
+  {
+   "key": "qualtran_add_3",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 3,
+   "cz": 33,
+   "usual_us": 10.844
+  },
+  {
+   "key": "qualtran_add_3",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 4,
+   "cz": 33,
+   "usual_us": 9.772
+  },
+  {
+   "key": "qualtran_add_5",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 6,
+   "cz": 90,
+   "usual_us": 21.976
+  },
+  {
+   "key": "qualtran_add_5",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 9,
+   "cz": 87,
+   "usual_us": 17.564
+  },
+  {
+   "key": "qualtran_add_constant_3",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 3,
+   "cz": 33,
+   "usual_us": 10.844
+  },
+  {
+   "key": "qualtran_add_constant_3",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 4,
+   "cz": 28,
+   "usual_us": 9.732
+  },
+  {
+   "key": "qualtran_add_constant_5",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 5,
+   "cz": 97,
+   "usual_us": 21.684
+  },
+  {
+   "key": "qualtran_add_constant_5",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 7,
+   "cz": 71,
+   "usual_us": 17.596
+  },
+  {
+   "key": "qualtran_controlled_add_2",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 4,
+   "cz": 30,
+   "usual_us": 14.968
+  },
+  {
+   "key": "qualtran_controlled_add_2",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 7,
+   "cz": 28,
+   "usual_us": 9.504
+  },
+  {
+   "key": "qualtran_controlled_add_4",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 11,
+   "cz": 124,
+   "usual_us": 29.332
+  },
+  {
+   "key": "qualtran_controlled_add_4",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 15,
+   "cz": 112,
+   "usual_us": 18.864
+  },
+  {
+   "key": "qualtran_greater_than_4",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 1,
+   "cz": 52,
+   "usual_us": 6.048
+  },
+  {
+   "key": "qualtran_less_than_constant_4",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 8,
+   "cz": 43,
+   "usual_us": 20.108
+  },
+  {
+   "key": "qualtran_less_than_constant_4",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 9,
+   "cz": 77,
+   "usual_us": 16.788
+  },
+  {
+   "key": "qualtran_less_than_constant_5",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 10,
+   "cz": 92,
+   "usual_us": 24.952
+  },
+  {
+   "key": "qualtran_less_than_constant_5",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 10,
+   "cz": 120,
+   "usual_us": 20.772
+  },
+  {
+   "key": "qualtran_multi_and_3",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 4,
+   "cz": 12,
+   "usual_us": 10.624
+  },
+  {
+   "key": "qualtran_multi_and_3",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 4,
+   "cz": 15,
+   "usual_us": 8.932
+  },
+  {
+   "key": "qualtran_multi_and_4",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 5,
+   "cz": 19,
+   "usual_us": 14.192
+  },
+  {
+   "key": "qualtran_multi_and_4",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 6,
+   "cz": 20,
+   "usual_us": 12.276
+  },
+  {
+   "key": "qualtran_multi_and_6",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 6,
+   "cz": 34,
+   "usual_us": 20.892
+  },
+  {
+   "key": "qualtran_multi_and_6",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 11,
+   "cz": 52,
+   "usual_us": 19.432
+  },
+  {
+   "key": "qualtran_out_of_place_adder_2",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 3,
+   "cz": 32,
+   "usual_us": 11.844
+  },
+  {
+   "key": "qualtran_out_of_place_adder_2",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 7,
+   "cz": 31,
+   "usual_us": 9.604
+  },
+  {
+   "key": "qualtran_out_of_place_adder_4",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 5,
+   "cz": 89,
+   "usual_us": 22.968
+  },
+  {
+   "key": "qualtran_out_of_place_adder_4",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 11,
+   "cz": 122,
+   "usual_us": 17.432
+  },
+  {
+   "key": "qualtran_qrom_3",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 2,
+   "cz": 17,
+   "usual_us": 8.128
+  },
+  {
+   "key": "qualtran_qrom_3",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 2,
+   "cz": 15,
+   "usual_us": 6.188
+  },
+  {
+   "key": "qualtran_qrom_5",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 6,
+   "cz": 43,
+   "usual_us": 16.336
+  },
+  {
+   "key": "qualtran_qrom_5",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 6,
+   "cz": 63,
+   "usual_us": 13.284
+  },
+  {
+   "key": "qualtran_qrom_8",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 10,
+   "cz": 90,
+   "usual_us": 28.296
+  },
+  {
+   "key": "qualtran_qrom_8",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 12,
+   "cz": 56,
+   "usual_us": 24.924
+  },
+  {
+   "key": "qualtran_subtract_3",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 2,
+   "cz": 34,
+   "usual_us": 10.916
+  },
+  {
+   "key": "qualtran_subtract_3",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 3,
+   "cz": 37,
+   "usual_us": 9.908
+  },
+  {
+   "key": "qualtran_subtract_5",
+   "arm": "o3",
+   "kind": "qualtran",
+   "conditionals": 5,
+   "cz": 102,
+   "usual_us": 23.144
+  },
+  {
+   "key": "qualtran_subtract_5",
+   "arm": "ours",
+   "kind": "qualtran",
+   "conditionals": 8,
+   "cz": 71,
+   "usual_us": 17.36
+  },
+  {
+   "key": "random_blocks_12_3",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 5,
+   "cz": 112,
+   "usual_us": 16.28
+  },
+  {
+   "key": "random_blocks_12_3",
+   "arm": "ours",
+   "kind": "constructions",
+   "conditionals": 9,
+   "cz": 92,
+   "usual_us": 8.636
+  },
+  {
+   "key": "random_blocks_6_4",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 7,
+   "cz": 30,
+   "usual_us": 13.596
+  },
+  {
+   "key": "random_blocks_6_4",
+   "arm": "ours",
+   "kind": "constructions",
+   "conditionals": 11,
+   "cz": 36,
+   "usual_us": 6.824
+  },
+  {
+   "key": "random_blocks_7_3",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 5,
+   "cz": 41,
+   "usual_us": 11.172
+  },
+  {
+   "key": "random_blocks_7_3",
+   "arm": "ours",
+   "kind": "constructions",
+   "conditionals": 11,
+   "cz": 47,
+   "usual_us": 9.232
+  },
+  {
+   "key": "random_blocks_9_5",
+   "arm": "o3",
+   "kind": "constructions",
+   "conditionals": 10,
+   "cz": 153,
+   "usual_us": 24.672
+  },
+  {
+   "key": "random_blocks_9_5",
+   "arm": "ours",
+   "kind": "constructions",
+   "conditionals": 13,
+   "cz": 206,
+   "usual_us": 12.876
+  }
+ ],
+ "left_out": [
+  [
+   "cluster_3",
+   "ours",
+   "no conditional left"
+  ],
+  [
+   "cluster_6",
+   "ours",
+   "no conditional left"
+  ],
+  [
+   "cnot_wire_4",
+   "ours",
+   "no conditional left"
+  ],
+  [
+   "cnot_wire_8",
+   "ours",
+   "no conditional left"
+  ],
+  [
+   "ghz_fusion_3_4",
+   "ours",
+   "no conditional left"
+  ],
+  [
+   "ghz_fusion_4_3",
+   "ours",
+   "no conditional left"
+  ],
+  [
+   "ghz_fusion_5_2",
+   "ours",
+   "no conditional left"
+  ],
+  [
+   "mixed_1",
+   "ours",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_10",
+   "ours",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_12",
+   "ours",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_16",
+   "ours",
+   "the same circuit as O3's"
+  ],
+  [
+   "mixed_18",
+   "ours",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_19",
+   "ours",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_2",
+   "ours",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_20",
+   "ours",
+   "the same circuit as O3's"
+  ],
+  [
+   "mixed_22",
+   "ours",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_23",
+   "ours",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_3",
+   "ours",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_6",
+   "ours",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "qualtran_greater_than_3",
+   "o3",
+   "no conditional left"
+  ],
+  [
+   "qualtran_greater_than_3",
+   "ours",
+   "no conditional left"
+  ],
+  [
+   "qualtran_greater_than_4",
+   "o3",
+   "no conditional left"
+  ]
+ ]
+}
