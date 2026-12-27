@@ -5,6 +5,9 @@ import os
 import sys
 
 import pytest
+from qiskit import QuantumCircuit
+
+import benchmarks.hardware  # noqa: F401  before the paths below, which have a benchmarks.py
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "experiments", "v2"), ROOT, os.path.join(ROOT, "benchmarks")]
@@ -14,6 +17,7 @@ import timing_test as T  # noqa: E402
 import timing_test_2 as T2  # noqa: E402
 
 from superopt.feedforward_time import _before, groups, items, length, ordered  # noqa: E402
+from test_search_rewrite import alternatives, table  # noqa: E402, F401 (fixtures)
 
 DATA, CIRCS = T2.stored()
 INFO = DATA["circuits"]
@@ -65,3 +69,37 @@ def test_groups_of_a_schedule():
     line = "main,measure_{q},AWGR0_{q},{t},64,play"
     text = "\n".join(line.format(q=q, t=t) for q, t in ((7, 500), (3, 100), (5, 500)))
     assert T2.ibm_groups(text) == [[3], [5, 7]]
+
+
+def small(conditionals):
+    c = QuantumCircuit(4, 4)
+    for q in range(3):
+        c.h(q), c.cx(q, q + 1), c.t(q + 1), c.measure(q, q)
+        if conditionals:
+            with c.if_test((c.clbits[q], 1)):
+                c.x(q + 1)
+    c.measure(3, 3)
+    return c
+
+
+@pytest.mark.parametrize("conditionals", [False, True])
+def test_the_optimizer_chooses_by_this_time(table, alternatives, conditionals):  # noqa: F811
+    from superopt.time_search import search_times
+    (old, before, _), (new, after, report) = (search_times(small(conditionals), hw.TARGET, 0, table, alternatives, effort=0.02, measure=lambda x: (x, hw.duration(x)), feedforward=on)
+                                              for on in (False, True))
+    if conditionals:
+        assert after == length(new, hw.TARGET)[0] == min(c["time"] for c in report["candidates"]) <= length(old, hw.TARGET)[0]
+    else:
+        assert old == new and before == after == hw.duration(new)
+
+
+def test_a_copied_bit_waits_for_its_readout():
+    c = QuantumCircuit(2, 2)
+    c.measure(0, 0)
+    direct = c.copy()
+    c.store(c.clbits[1], c.clbits[0])
+    for circ, bit in ((direct, 0), (c, 1)):
+        with circ.if_test((circ.clbits[bit], 1)):
+            circ.x(1)
+    from superopt.kingston import T_COPY
+    assert length(c, hw.TARGET)[0] == pytest.approx(length(direct, hw.TARGET)[0] + T_COPY, abs=1e-12)

@@ -1,7 +1,7 @@
 """Length of a circuit with feed-forward on IBM's schedule: groups of readouts, and one wait for two-qubit gates.
 
-NOT CONFIRMED YET: read from schedules of ibm_kingston. A first version failed its test on 61 other circuits (experiments/v2/README.md, Section 16.19);
-this one was corrected with those, and has not been tested on circuits that were never looked at (Section 16.20).
+Read from schedules of ibm_kingston. A first version failed its test on 61 other circuits (experiments/v2/README.md, Section 16.19); this one was corrected with those and
+passed on 114 new compiled circuits (Section 16.20). Its known weakness is `groups`: every circuit that was more than 5% off had a readout in the wrong group.
 
 What the schedules show (E = start of a group + GROUP_BUSY, when its bits are known everywhere):
   * Readouts are merged into groups that start together, one group after the other. No conditional runs between BROADCAST and E.
@@ -13,11 +13,13 @@ What the schedules show (E = start of a group + GROUP_BUSY, when its bits are kn
   * Everything else waits little: a conditional without a cz WAIT after E, a gate after a conditional or the other way round GAP.
   * A readout at the end of the circuit is SHORTER than the target says.
   * Everything is placed as late as possible, which moves starts but not the length.
+Not from any schedule: a copy of a bit (`store`) takes kingston.T_COPY, starts when the bits of the last group are known, and what uses the copy waits for it.
 
 groups      which readouts are merged (read off the schedules; IBM's patent US12106179B2 describes something similar).
 ordered     the written order with every group at the place of its first readout, after all that its other readouts depend on.
 length      list schedule of that order, in seconds, with the latest start of every operation.
 """
+from .kingston import T_COPY
 from .time_order import _touched
 
 GROUP_BUSY, BROADCAST = 2.624e-6, 0.468e-6                 # start of a group to E; start of a group to the last end of a conditional
@@ -173,6 +175,8 @@ def length(circ, target, order=None):
         if x.kind == "delay":
             t, unit = inst.operation.duration, inst.operation.unit
             return t * (target.dt if unit == "dt" else {"s": 1, "ms": 1e-3, "us": 1e-6, "ns": 1e-9, "ps": 1e-12}[unit])
+        if x.kind == "store":
+            return T_COPY
         if x.kind != "if_else":
             return gate(x.kind, qs)
         best = 0.0
@@ -191,10 +195,16 @@ def length(circ, target, order=None):
         order = ordered(todo, groups(todo)) if any(x.kind == "if_else" for x in todo) else todo
     spans, needed = [span(x) for x in order], set().union(*(x.read for x in order), set())
     two = [x.kind == "cz" or x.kind == "if_else" and any(i.operation.name == "cz" for b in circ.data[x.index[0]].operation.blocks if b for i in b.data) for x in order]
+    used = set()                                                       # bits that a conditional reads, itself or as a copy
+    for x in reversed(order):
+        if x.kind == "if_else" or x.kind == "store" and x.written & used:
+            used |= x.read
+    copies = {}                                                        # bit: the copy that wrote it last
     edges, on, source, conditionals, group = [], {}, {}, [], None      # edges: (from, least step between the two starts) for every item
     for k, x in enumerate(order):
         e, cond = [], x.kind == "if_else"
-        fed = x.kind == "measure" and bool(x.written & needed) and any(y.kind == "if_else" and y.read & x.written for y in order[k + 1:])
+        fed = x.kind == "measure" and bool(x.written & needed) and (any(y.kind == "if_else" and y.read & x.written for y in order[k + 1:])
+                                                                    or any(y.kind == "store" and y.read & x.written & used for y in order[k + 1:]))
         prev = {on[q] for q in x.qubits if q in on}
         for p in prev:
             was, readout = order[p].kind == "if_else", order[p].kind == "measure"
@@ -204,11 +214,19 @@ def length(circ, target, order=None):
             p = [source[q] for q in x.qubits if q in source]
             if len(p) == 2 and p[0] == p[1] and two[p[0]] and order[p[0]].kind == "if_else":
                 e.append((p[0], spans[p[0]] + TWO))
-        if group is not None and (cond or two[k] or x.kind == "measure"):
+        for b in x.read | x.written:
+            if b in copies:
+                e.append((copies[b], T_COPY + (TWO if two[k] else WAIT if cond else 0.0)))
+        if group is not None and (cond or two[k] or x.kind in ("measure", "store")):
             e.append((group, GROUP_BUSY + (TWO if two[k] else WAIT if cond else 0.0)))
         if fed:
             e += [(c, spans[c] - BROADCAST) for c in conditionals]
             group = k
+        if x.kind == "store":
+            copies.update(dict.fromkeys(x.written, k))
+        elif x.written:
+            for b in x.written:
+                copies.pop(b, None)
         if cond:
             conditionals.append(k)
         if len(x.qubits) > 1 or x.kind in ("if_else", "measure"):

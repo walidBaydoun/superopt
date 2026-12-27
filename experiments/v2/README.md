@@ -2678,7 +2678,7 @@ Six circuits with 120 or 496 conditionals go in a second job, because IBM may re
 
 ### 16.20 The second and last test of the timing model (`timing_export.py`, `timing_test_2.py`)
 
-**Status: planned, not run.** The model has not been confirmed.
+**Status: ran on 2026-12-27, and the claim held.** The schedules are not published here yet. In every circuit that was more than 5% off, the model had merged the wrong readouts.
 
 The correction replaced several rules by one: a CZ gate, alone or inside a conditional, cannot start until about 450 ns after the bits of a readout group are known or after a conditional,
 while everything else starts within about 80 ns. The corrected model fits the schedules it was read from, which again proves nothing.
@@ -2686,6 +2686,15 @@ while everything else starts within about 80 ns. The corrected model fits the sc
 The test: 114 compiled circuits from 67 new inputs, chosen and compiled before the corrected model was written (2e294f1): 24 random dynamic circuits, 16 known constructions
 at new sizes, and arithmetic of Qualtran and PennyLane at sizes that no chip test had. Claim as in 16.19: mean error at most 5%, at least 90% of the circuits within 5%, and nearer than the usual
 model on at least 90% of the 91 circuits where the two differ by more than 5%. The predictions are in `results/timing_test_2_circuits.json`. If the claim fails, the model does not go into the optimizer.
+
+### 16.21 Version 2.1: choosing by IBM's time (`feedforward_test.py`)
+
+**Status: planned.** The timing model passed its second test (Section 16.20), so `search_times(feedforward=True)` now chooses with it. For a circuit with a conditional it finishes up to 10
+pairs of version and routing instead of 3 and takes the fastest by `feedforward_time.py`. A circuit without a conditional takes the same path as before. Built on the inputs of Section 16.20 only.
+There, writing the output in another order did not shorten it, and nearly all outputs already have as few readout rounds as their longest chain of readouts, so neither is used.
+
+The test: 51 new circuits, the 50 of the qlin comparison and the 27 of Section 16.13. By the model's own clock 2.1 wins almost by construction, so the claim, that 2.1 is shorter than 2.0,
+is decided by IBM's schedule only. The script's docstring has the rule. The qlin comparison is repeated with the new times and reported whichever way it goes.
 
 ## 17. Limitations
 

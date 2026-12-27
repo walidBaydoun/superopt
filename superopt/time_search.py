@@ -12,6 +12,10 @@ replaced by the time router's search:
    rewrite by parities, and the fastest pair also without it. Level 3 on the input is a candidate too, so for a given seed the output is never
    slower than level 3 with the same seed.
 
+With feedforward=True a circuit with a conditional is timed the way IBM schedules feed-forward (feedforward_time.py), and more pairs of version and
+routing are finished before the fastest is taken (FEEDFORWARD): the router's own clock, which ranks them, does not know that schedule. A circuit
+without a conditional is compiled exactly as without the option.
+
 With time_order=True the output is written in time order (time_order.py). That changes neither the circuit nor the time returned here. It
 is off, because a check on the chip did not show that it helps in general.
 
@@ -33,6 +37,7 @@ from concurrent.futures import ThreadPoolExecutor
 from qiskit.transpiler import PassManager
 
 from .feedforward import gate_versions, one_qubit_conditionals
+from .feedforward_time import length
 from .mapping_search import SEARCH, VERSIONS, UseMapping, _pass_manager, check_proof, circuit_versions, search_mappings
 from .parity import check as check_parity, rewrite
 from .physical_search import PhysicalSearchPass, kingston_couplings
@@ -43,6 +48,7 @@ PARITY, PARITY_KEEP, PARITY_WORK = 8, 1, 3e5     # rewrites by parities that are
 QUICK, BEHIND = 0.1, 1.15                        # effort of the short search, and how far behind its best a version may be
 FORM_EFFORT = 0.05                               # effort of the routing that ranks the forms with gates
 FORM_WITHIN = 1.3                                # a form routed slower than this times the best form is dropped
+FEEDFORWARD = {"finish": 10, "within": 1.4, "forms": 5}      # pairs that are finished with feedforward=True: at most, how far behind, and of a form with gates
 
 
 def _prepared(circuit, target, seed):
@@ -76,15 +82,24 @@ def _ordered(circuit, target):
 
 def search_times(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS, finish=3,
                  within=1.05, effort=1.0, rules=True, prepend_resets="ancillas", check=True, gates=0, angles=True, parity=PARITY,
-                 time_order=False):
+                 time_order=False, feedforward=False):
     """(circuit, time, report), like mapping_search.search_mappings; see the module docstring.
 
     effort: how many routings are tried; 1 means at most 250 starts and 3,000 local steps per version, fewer for long circuits.
     rules=False: no rule at all, neither before nor after routing (to measure what they add).
     parity: how many rewrites of the input by parities (parity.py) are tried, before routing and, if any, after it; 0 leaves them out.
+    feedforward=True: see the module docstring. The time returned is then IBM's by feedforward_time.length, for a circuit with a conditional.
     time_order=True: the output in time order instead of the order in which the passes left it."""
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
+    forms_finish = 2
+    if feedforward and "if_else" in circuit.count_ops():
+        usual, forms_finish = measure, FEEDFORWARD["forms"]
+        finish, within = max(finish, FEEDFORWARD["finish"]), max(within, FEEDFORWARD["within"])
+
+        def measure(c):
+            out = usual(c)[0]
+            return out, length(out, target)[0]
     device = Device(target)
     pairs, pair_ps = kingston_couplings(target)
     options = dict(SEARCH, alternatives=alternatives, alt_strict=False)
@@ -177,7 +192,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         clock("routing", t)
         for ns, _, name, form in forms[:gates]:
             if ns <= FORM_WITHIN * forms[0][0]:
-                candidates(name, form, 2)
+                candidates(name, form, forms_finish)
     end, number, best, label = min(results, key=lambda r: r[:2])
     t = time.perf_counter()
     if check:                                        # the output's rewrites; the other candidates are dropped
