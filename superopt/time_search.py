@@ -12,8 +12,8 @@ replaced by the time router's search:
    rewrite by parities, and the fastest pair also without it. Level 3 on the input is a candidate too, so for a given seed the output is never
    slower than level 3 with the same seed.
 
-Order: IBM starts conditionals in the order in which they are written, so the output is written in time order (time_order.py). That
-changes neither the circuit nor the time returned here, in which conditionals do not wait for each other.
+With time_order=True the output is written in time order (time_order.py). That changes neither the circuit nor the time returned here. It
+is off, because a check on the chip did not show that it helps in general.
 
 The router takes conditionals on one qubit only, so a conditional block of one-qubit gates on several qubits is
 first written as one conditional per qubit (feedforward.one_qubit_conditionals).
@@ -76,13 +76,13 @@ def _ordered(circuit, target):
 
 def search_times(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS, finish=3,
                  within=1.05, effort=1.0, rules=True, prepend_resets="ancillas", check=True, gates=0, angles=True, parity=PARITY,
-                 time_order=True):
+                 time_order=False):
     """(circuit, time, report), like mapping_search.search_mappings; see the module docstring.
 
     effort: how many routings are tried; 1 means at most 250 starts and 3,000 local steps per version, fewer for long circuits.
     rules=False: no rule at all, neither before nor after routing (to measure what they add).
     parity: how many rewrites of the input by parities (parity.py) are tried, before routing and, if any, after it; 0 leaves them out.
-    time_order=False: the output in the order in which the passes left it (to measure what the order changes)."""
+    time_order=True: the output in time order instead of the order in which the passes left it."""
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
     device = Device(target)

@@ -1,5 +1,7 @@
 """Dynamic circuits timed the way IBM schedules their conditionals (README Section 16.17).
 
+NOT CONFIRMED: a later check on the chip showed that the timing rule used here is wrong in general. Do not use `written` and `sorted`.
+
 IBM's schedules of the chip test (Section 16.16) show that conditionals start in the order in which they are written, and that entering and leaving one
 costs 28 ns each. Our time model has neither. superopt/time_order.py has the corrected time and a pass that writes a circuit in time order. This script
 checks the corrected time against IBM's schedules and measures what it changes in the comparisons made before. It uses no chip time.

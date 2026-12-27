@@ -1,6 +1,9 @@
-"""Conditionals run in the order in which they are written: the schedule that follows from it, and a pass that writes a circuit in time order.
+"""A schedule in which conditionals start in the order in which they are written, and a pass that writes a circuit in time order.
 
-IBM's own schedules of our circuits on ibm_kingston (experiments/v2/README.md, Section 16.17) show two things that the usual schedule
+NOT CONFIRMED: this rule was read off one circuit. In a later check on ibm_kingston its lengths were wrong for two of three circuits, and sorting did
+not shorten those (experiments/v2/README.md, Section 16.17). Do not use written_duration as IBM's time.
+
+What the first schedules of our circuits on ibm_kingston seemed to show, and that the usual schedule
 (benchmarks/hardware.duration) leaves out:
   * A conditional does not start before one that is written earlier, even if it acts on other qubits and its bit was ready long ago. A circuit has
     many equal written orders and Qiskit does not choose among them by time, so the order can cost whole rounds of feed-forward.
@@ -12,8 +15,6 @@ written_duration    length of a finished circuit with both. All else is as in ha
 in_time_order       the same circuit written in the order in which its operations start when the order costs nothing. After it no conditional waits
                     for one written earlier. Operations change places only if they share no qubit, and no bit that one of them writes;
                     `same_circuit` checks that for the result.
-
-NOT KNOWN: whether IBM's compiler keeps the order of a circuit written this way. The schedules seen so far are of circuits in Qiskit's order.
 """
 from qiskit.circuit import QuantumCircuit
 

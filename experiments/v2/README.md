@@ -2551,7 +2551,7 @@ candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's for
 * **Shorter is not shown to mean more accurate.** Of the four circuits where ours has more CZ gates, only `tfim_3_4` gains; the other three, shorter by 16% to 51%, lose 0.009 on average.
 * **Three of our four dynamic circuits have no feed-forward left**: the gates option replaced all of it by CZ gates. Only `random_blocks_10_2` still has a conditional.
 * **Where the model is wrong: repeated feed-forward.** O3's `tfim_3_4` takes 24.84 us, not 14.76. IBM's schedule runs its seven rounds of readout, broadcast and conditional strictly one after another, about 3.2 us each. The model lets the rounds on the two measured qubits overlap.
-  With one or two rounds the model is off by at most 0.6 us. So the model's times for circuits with many rounds of feed-forward are too short, for every tool that keeps the feed-forward, ours included. Section 16.17 looks at this again and corrects it.
+  With one or two rounds the model is off by at most 0.6 us. So the model's times for circuits with many rounds of feed-forward are too short, for every tool that keeps the feed-forward, ours included. Section 16.17 looked for a better rule, which a later check did not confirm.
 * **A repeat on a second day, fixed before it runs** (written on 2026-12-25 for 2026-12-26; moved to 2026-12-27 on the 27th, before any result of a repeat was seen). The same 72 compiled circuits, shots, order and script, once, with that day's calibration and choice of qubits. The two claims are judged on that day alone, by the same rules,
   and reported next to the first day whatever they show. Two days and the same circuits: it tests whether the result depends on the day, not whether it holds for other circuits.
 * **The repeat (2026-12-27): both claims hold again**, judged on that day alone. 82 s of chip time.
@@ -2577,11 +2577,18 @@ candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's for
   * On the four circuits where ours has more CZ gates: +0.089, 1 of 4 better, then +0.061, 3 of 4 better. Whether a shorter time alone gives better answers stays open.
 * **Limits.** One chip, two days, 12 circuits of at most 10 qubits, chosen among those where the model already had ours clearly shorter; no error mitigation or dynamical decoupling.
 
-### 16.17 Conditionals start in the order in which they are written (`time_order.py`, `order_test.py`)
+### 16.17 Conditionals start in the order in which they are written (`time_order.py`, `order_test.py`): not confirmed
 
-**With the corrected time the claim of the dynamic test still holds: with the gates option ours are 27% shorter than qlin's on its 50 circuits (R = 0.733, 0.676 to 0.775).
-But our circuits for repetition codes were written in a bad order, and as written they would be up to 21 times longer than we reported. The optimizer now writes its circuits in time order, which removes this,
-if IBM's compiler keeps that order. We do not know yet whether it does.** No chip time was used.
+**Correction, 2026-12-27: a check on the chip did not confirm the rule of this section. Do not use its `written` and `sorted` numbers.** The rule was read off the schedules of one circuit, O3's `tfim_3_4`. Three circuits with 16 to 18 conditionals then ran on `ibm_kingston`, as written and sorted (the plan is in Section 16.18).
+The predicted length was right for `tfim_3_4` only. For the other two it was wrong, and sorting did not make them shorter.
+
+* IBM's schedules show something else: readouts are merged into groups, and no conditional starts between a group's broadcast and about 2.7 us after its readouts begin. The number of groups sets the time. Which readouts are merged is not understood yet, so there is no corrected model to replace this one.
+* The usual model of the earlier sections has no such groups either, so **its times for circuits with many conditionals are not reliable**, for any tool; the repetition codes are the extreme case. Circuits without conditionals are not affected (Section 16.16).
+* `search_times` no longer sorts its output unless `time_order=True` is given.
+
+The rest of the section is kept as it was written before the check.
+
+---
 
 **What IBM's schedules show** (the compiled circuits of Section 16.16, both days). Two things are missing in the time model of all earlier sections:
 
@@ -2634,6 +2641,8 @@ Mean cut against O3, both sides timed the same way:
 
 ### 16.18 Is a shorter time alone worth it? (`kingston_wait.py`)
 
+**Status: the jobs ran on 2026-12-27, after this plan was pushed. The check of the order is used in Section 16.17; the results of the test on waiting are not published here yet.**
+
 **The plan, written on 2026-12-27 before anything of this ran on the chip.** The tests of Section 16.16 compared circuits that differ in time and in gates. Here our circuit runs twice on the same qubits with the same gates in the same order: `fast`, as it is, and `slow`,
 with waiting added until it takes as long as O3's circuit took on IBM's schedule. Every start time is multiplied by one factor, so the waiting is spread evenly. O3's circuit runs next to them.
 
@@ -2679,8 +2688,8 @@ the open questions are how large the effect is on the chip and how much of our l
   multiples of π/4 are opaque to the rules unless `angles=True` (Section 16.3). The search after routing (Section 13) works on
   the routed circuit but does not choose the SWAPs; its numbers are from the Linux cloud
   machine, whose Qiskit mapping differs from the laptop's on 100 of the 180 circuits.
-* All sections before 16.17 let conditionals on different qubits overlap whatever order they are written in. IBM's
-  schedules do not, so those times hold only for circuits written in time order (Section 16.17).
+* The time model lets conditionals on different qubits overlap. IBM merges readouts into groups and lets no conditional run
+  while a group is processed, so the model's times for circuits with many conditionals are not reliable (Section 16.17).
 * Durations are modeled; the noise simulations of the report were not redone.
 * The population gains (Section 8) hold for the stated populations: every circuit of
   at most 4 operations on up to 4 qubits (exact), and the random and uniform pools
