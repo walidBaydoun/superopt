@@ -2730,7 +2730,9 @@ So the claim of Section 16.10 stands for the main version. Without the gates opt
 
 ### 16.22 Better answers on circuits that nobody picked? (`kingston_random.py`)
 
-**Status: rules fixed, no circuit drawn yet, nothing sent to the chip.**
+**Status: circuits drawn and compiled, nothing sent to the chip.** The rules were pushed first (79b882e). Of 51 circuits drawn, 40 were kept; every compiled circuit gives the exact answers of its program in
+simulation, before and after placement. Two of the 20 with feed-forward come out the same as O3's and count as no gain. Estimated chip time: about 87 s a day. After the draw only the rehearsal's
+number of shots was changed (100 instead of 1,000, it took too long); its result is a simulation, not a hardware result (`results/kingston_random_rehearsal.json`).
 
 The chip tests of Section 16.16 used 12 circuits chosen because ours were shorter. Here a fixed rule draws 40 random circuits, 20 with feed-forward, and looks only at the program and at
 O3's circuit, so our output cannot keep one out. 2.1 runs against O3 on two days, 2 x 1,000 shots for each circuit and version a day. The circuits without feed-forward run once more with

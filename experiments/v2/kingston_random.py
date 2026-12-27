@@ -51,6 +51,7 @@ import kingston_run as K
 N, KINDS, SALT, MANY = 20, ("plain", "feedback"), "kingston_random", 100       # MANY: IBM refuses about 120 conditionals and more (Section 16.19)
 MAX_ANSWERS, MAX_UNIFORM, CHANCE, GATES = 64, 0.5, (0.30, 0.95), 4
 SHOTS, PASSES, DAYS, MOST_ESTIMATE, MOST_SECONDS = 1000, 2, 2, 120, 215        # MOST_SECONDS: IBM's own stop, 1.5 times the estimate and 10 s for each job
+REHEARSAL_SHOTS = 100
 CIRCUITS, INFO = (os.path.join(K.RESULTS, "kingston_random_circuits." + e) for e in ("qpy.gz", "json"))
 
 
@@ -275,7 +276,7 @@ def summary(days):
 
 
 def rehearse(workers):
-    """Two days in simulation. The decoupled job runs without decoupling here: the simulator has no steady errors that it could cancel."""
+    """One day in simulation, with fewer shots. The decoupled job runs without decoupling here: the simulator has no steady errors that it could cancel."""
     import sys
     from concurrent.futures import ProcessPoolExecutor
     sys.path[:0] = [K.ROOT]
@@ -283,7 +284,7 @@ def rehearse(workers):
     jobs, chip = plan(fake)
     K.show(jobs[:2], chip)
     print("\nestimates of chip time for one day:", [round(s, 1) for s in K.seconds(fake, jobs)], "s")
-    parts = [(name, SHOTS, runs[i::4 * workers]) for name, _, runs in jobs for i in range(4 * workers) if runs[i::4 * workers]]
+    parts = [(name, REHEARSAL_SHOTS, runs[i::4 * workers]) for name, _, runs in jobs for i in range(4 * workers) if runs[i::4 * workers]]
     with ProcessPoolExecutor(workers) as pool:
         rows = [{**r, "job": name} for (name, *_), got in zip(parts, pool.map(K._simulated, [p[1:] for p in parts])) for r in got]
     print("\nTHIS IS A SIMULATION, NOT A RESULT")
