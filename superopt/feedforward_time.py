@@ -1,15 +1,17 @@
-"""Length of a circuit with feed-forward on IBM's schedule: a model with groups of readouts.
+"""Length of a circuit with feed-forward on IBM's schedule: groups of readouts, and one wait for two-qubit gates.
 
-NOT CONFIRMED YET: rules and constants were read from schedules that IBM returned with jobs on ibm_kingston; it has not been tested on circuits
-that were not used for that.
+NOT CONFIRMED YET: read from schedules of ibm_kingston. A first version failed its test on 61 other circuits (experiments/v2/README.md, Section 16.19);
+this one was corrected with those, and has not been tested on circuits that were never looked at (Section 16.20).
 
 What the schedules show (E = start of a group + GROUP_BUSY, when its bits are known everywhere):
-  * Readouts are merged into groups that start together. No conditional runs between BROADCAST and E, also not one on an older bit.
-  * A group is a boundary in the written order for ALL qubits: conditionals written after it start at E + WAIT or
-    later, gates at E + WAIT + GAP, and CROSS later still if they are the first on their qubit after the group.
-    If no two-qubit gate is written after it the wait is WAIT_LAST. Gates written before it run on during the readout.
-  * Conditionals written before a group end before its broadcast. Otherwise conditionals wait only for their qubits and bits, not for each other.
-  * A cz directly after a conditional starts CZ_AFTER later, other gates GAP later.
+  * Readouts are merged into groups that start together, one group after the other. No conditional runs between BROADCAST and E.
+  * A readout goes to the latest group it can join without waiting on a level (readouts one after the other) that the group does not have.
+  * A cz, alone or inside a conditional, starts TWO or later
+      after E of the last group written before it, whether it depends on that group or not;
+      after the conditional before it, if it follows directly on a qubit or if both its qubits come from the same conditional with a cz inside;
+      and a conditional with a cz inside starts TWO after whatever came before on its qubits.
+  * Everything else waits little: a conditional without a cz WAIT after E, a gate after a conditional or the other way round GAP.
+  * A readout at the end of the circuit is SHORTER than the target says.
   * Everything is placed as late as possible, which moves starts but not the length.
 
 groups      which readouts are merged (read off the schedules; IBM's patent US12106179B2 describes something similar).
@@ -18,9 +20,8 @@ length      list schedule of that order, in seconds, with the latest start of ev
 """
 from .time_order import _touched
 
-GROUP_BUSY, BROADCAST, WAIT, WAIT_LAST = 2.624e-6, 0.484e-6, 0.328e-6, 0.060e-6
-GAP, CZ_AFTER, NEXT_ON_QUBIT = 40e-9, 444e-9, 56e-9        # around a conditional; cz directly after one; from one to the next on a qubit
-CROSS, BEFORE_BROADCAST = 28e-9, 16e-9                     # on a qubit from before a group to after it; last conditional to broadcast
+GROUP_BUSY, BROADCAST = 2.624e-6, 0.468e-6                 # start of a group to E; start of a group to the last end of a conditional
+TWO, WAIT, GAP, SHORTER = 450e-9, 80e-9, 40e-9, 100e-9
 
 
 class Item:
@@ -67,11 +68,32 @@ def groups(todo):
     def final(x):
         return last.issuperset(x.index)
 
+    def level(x):
+        """How many readouts and resets, one after the other, must come before x."""
+        levels = []
+        for y, before in zip(out, _before(out)):
+            levels.append(max((levels[p] + (out[p].kind in ("measure", "reset")) for p in before), default=0))
+            if y is x:
+                return levels[-1]
+
+    def height(x):
+        """How many readouts and resets, one after the other, x is followed by."""
+        heights = [0] * len(out)
+        for j, before in reversed(list(enumerate(_before(out)))):
+            if out[j] is x:
+                return heights[j]
+            for p in before:
+                heights[p] = max(heights[p], heights[j] + (out[j].kind in ("measure", "reset")))
+
+    def joins(a, b):
+        """Independent, and not a readout that ends its qubit and can only come on a later level than the other."""
+        return not a.clash(b) and (final(a) == final(b) or (level(a) <= level(b) if final(a) else level(b) <= level(a)))
+
     k = after(0)
     while k is not None and k < len(out) - 1:
         a, b = out[k], out[k + 1]
         if not a.clash(b):
-            if b.kind == "measure" and not (final(a) and not final(b)):
+            if b.kind == "measure" and joins(a, b):
                 out[k:k + 2] = [a.merge(b)]
             else:
                 out[k], out[k + 1] = b, a                   # also: a readout that ends its qubit goes past one that conditionals need
@@ -89,8 +111,17 @@ def groups(todo):
         if a.clash(out[h]):
             k = h
             continue
-        while h + 1 < len(out) and out[h + 1].kind == "measure" and not out[h].clash(out[h + 1]) and final(out[h]) == final(out[h + 1]):
-            out[h:h + 2] = [out[h].merge(out[h + 1])]
+        j = h + 1
+        while j < len(out) and out[j].kind != "if_else":    # readouts with no conditional written between them
+            if out[j].kind == "measure" and joins(out[h], out[j]) and not any(out[j].clash(y) for y in out[h + 1:j]):
+                out[h] = out[h].merge(out.pop(j))
+            elif out[j].kind == "measure":
+                break
+            else:
+                j += 1
+        if height(out[h]) < height(a):                      # it can still join a later group, and does
+            k = h
+            continue
         while h - 1 > k and not out[h - 1].clash(out[h]):
             out[h - 1], out[h] = out[h], out[h - 1]
             h -= 1
@@ -139,6 +170,9 @@ def length(circ, target, order=None):
         qs = [circ.find_bit(q).index for q in inst.qubits]
         if x.kind == "measure":
             return max(gate("measure", [circ.find_bit(q).index for q in circ.data[m].qubits]) for m in x.index)
+        if x.kind == "delay":
+            t, unit = inst.operation.duration, inst.operation.unit
+            return t * (target.dt if unit == "dt" else {"s": 1, "ms": 1e-3, "us": 1e-6, "ns": 1e-9, "ps": 1e-12}[unit])
         if x.kind != "if_else":
             return gate(x.kind, qs)
         best = 0.0
@@ -154,40 +188,38 @@ def length(circ, target, order=None):
 
     if order is None:
         todo = items(circ)
-        order = ordered(todo, groups(todo))
+        order = ordered(todo, groups(todo)) if any(x.kind == "if_else" for x in todo) else todo
     spans, needed = [span(x) for x in order], set().union(*(x.read for x in order), set())
-    two_later, flag = [False] * len(order), False
-    for k in range(len(order) - 1, -1, -1):
-        two_later[k], flag = flag, flag or order[k].kind == "cz"
-
-    edges, on, conditionals, group, side = [], {}, [], None, []      # edges: (from, least step between the two starts) for every item
+    two = [x.kind == "cz" or x.kind == "if_else" and any(i.operation.name == "cz" for b in circ.data[x.index[0]].operation.blocks if b for i in b.data) for x in order]
+    edges, on, source, conditionals, group = [], {}, {}, [], None      # edges: (from, least step between the two starts) for every item
     for k, x in enumerate(order):
         e, cond = [], x.kind == "if_else"
         fed = x.kind == "measure" and bool(x.written & needed) and any(y.kind == "if_else" and y.read & x.written for y in order[k + 1:])
-        for q in x.qubits:
-            if q in on:
-                p = on[q]
-                was = order[p].kind == "if_else"
-                gap = (max(0.0, NEXT_ON_QUBIT - spans[p]) if was and cond else CZ_AFTER if was and x.kind == "cz" else CROSS if was and x.kind == "measure"
-                       else GAP if was or cond else CROSS if side[p] != group and x.kind != "measure" and order[p].kind != "measure" else 0.0)
-                e.append((p, spans[p] + gap))
-        if group is not None:
-            wait = WAIT if two_later[group] else WAIT_LAST
-            first = any(q not in on or side[on[q]] != group or order[on[q]].kind == "measure" for q in x.qubits)
-            e.append((group, GROUP_BUSY + (0.0 if x.kind == "measure" and not two_later[group] else wait + (0.0 if cond else GAP + first * CROSS))))
+        prev = {on[q] for q in x.qubits if q in on}
+        for p in prev:
+            was, readout = order[p].kind == "if_else", order[p].kind == "measure"
+            gap = 0.0 if readout else TWO if two[k] and (was or cond) else GAP if was or cond else 0.0
+            e.append((p, spans[p] + gap))
+        if x.kind == "cz":
+            p = [source[q] for q in x.qubits if q in source]
+            if len(p) == 2 and p[0] == p[1] and two[p[0]] and order[p[0]].kind == "if_else":
+                e.append((p[0], spans[p[0]] + TWO))
+        if group is not None and (cond or two[k] or x.kind == "measure"):
+            e.append((group, GROUP_BUSY + (TWO if two[k] else WAIT if cond else 0.0)))
         if fed:
-            e += [(c, spans[c] + BEFORE_BROADCAST - BROADCAST) for c in conditionals]
+            e += [(c, spans[c] - BROADCAST) for c in conditionals]
             group = k
         if cond:
             conditionals.append(k)
-        side.append(group)
+        if len(x.qubits) > 1 or x.kind in ("if_else", "measure"):
+            source.update(dict.fromkeys(x.qubits, k))
         on.update(dict.fromkeys(x.qubits, k))
         edges.append(e)
     start = []
     for e in edges:
         start.append(max((start[p] + d for p, d in e), default=0.0))
-    end = max((s + d for s, d in zip(start, spans)), default=0.0)
-    late = [end - d for d in spans]
+    end = max((s + d - (SHORTER if x.kind == "measure" else 0.0) for s, d, x in zip(start, spans, order)), default=0.0)
+    late = [end - d + (SHORTER if x.kind == "measure" else 0.0) for d, x in zip(spans, order)]
     for k in range(len(order) - 1, -1, -1):
         for p, d in edges[k]:
             late[p] = min(late[p], late[k] - d)
