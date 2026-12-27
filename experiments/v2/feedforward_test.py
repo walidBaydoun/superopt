@@ -18,6 +18,9 @@ CLAIM       Decided by IBM's schedule only, on seed 0 of new and dynamic_test: 2
 ALSO        without a claim: the same for the normal versions, the cuts against O3 on IBM's schedule, the model's error on these outputs, and the qlin comparison of Section 16.10
             by the model: measure and verdict rule as there, reported whichever way it goes. A circuit without a conditional must come out the same as in 2.0 (--part same).
 
+A first run was stopped after 154 rows, when its simulations showed a bug of 2.0 (parity.py could move the copy of a bit to before the readout that it copies). Both versions were run
+again from the start with the fix; circuits, options and claim stayed.
+
 NOTHING IS SENT TO THE CHIP unless --submit is given and the question that follows is answered with RUN.
 
   python experiments/v2/feedforward_test.py --part inputs              # writes the new inputs
@@ -99,6 +102,33 @@ def timed(circ):
     return {"ibm": round(length(circ, hw.TARGET)[0] * 1e9, 1), "usual": round(hw.duration(circ) * 1e9, 1), "cz": ops.get("cz", 0), "if_else": ops.get("if_else", 0)}
 
 
+def distance(pre, out):
+    """Total variation distance of the exact answers of an input and its output, from a random product state on the program's qubits, except those that the program
+    resets first: they start in |0>, and such a reset is dropped. None if too large."""
+    import dynamic_pairs as DP
+    import numpy as np
+    first = {}
+    for i in pre.data:
+        for q in i.qubits:
+            first.setdefault(pre.find_bit(q).index, i.operation.name)
+    rng, where = np.random.default_rng(0), out.layout.initial_index_layout(filter_ancillas=True)
+    start = {q: rng.uniform(0, math.pi, 3) for q in range(pre.num_qubits) if first.get(q) != "reset"}
+
+    def answers(circ, place):
+        new = circ.copy_empty_like()
+        for q, a in start.items():
+            new.u(*a, place[q])
+        for i in circ.data:
+            new.append(i)
+        return DP.distribution(new, list(range(pre.num_clbits)))
+    if pre.num_qubits > 11:
+        return None
+    try:
+        return DP.distance(answers(pre, range(pre.num_qubits)), answers(out, where))
+    except (DP.TooLarge, MemoryError):
+        return None
+
+
 def job(args):
     group, key, seed = args
     t = time.perf_counter()
@@ -128,7 +158,7 @@ def job(args):
             outs[arm] = search_times(pre, hw.TARGET, seed, g["table"], g["alts"], measure=TS._measure, gates=gates, feedforward=feedforward)[0]
             row[arm] = {**timed(outs[arm]), "legal": C.legal(outs[arm]), "s": round(time.perf_counter() - start, 2)}
             if seed == 0:
-                row[arm]["distance"] = TS.distance(pre, outs[arm], seed)
+                row[arm]["distance"] = distance(pre, outs[arm])
         if seed == 0:
             os.makedirs(OUTPUTS, exist_ok=True)
             for arm, out in outs.items():
