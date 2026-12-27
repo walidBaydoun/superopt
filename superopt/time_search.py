@@ -82,13 +82,15 @@ def _ordered(circuit, target):
 
 def search_times(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS, finish=3,
                  within=1.05, effort=1.0, rules=True, prepend_resets="ancillas", check=True, gates=0, angles=True, parity=PARITY,
-                 time_order=False, feedforward=False):
+                 time_order=False, feedforward=False, accept=None):
     """(circuit, time, report), like mapping_search.search_mappings; see the module docstring.
 
     effort: how many routings are tried; 1 means at most 250 starts and 3,000 local steps per version, fewer for long circuits.
     rules=False: no rule at all, neither before nor after routing (to measure what they add).
     parity: how many rewrites of the input by parities (parity.py) are tried, before routing and, if any, after it; 0 leaves them out.
     feedforward=True: see the module docstring. The time returned is then IBM's by feedforward_time.length, for a circuit with a conditional.
+    accept: a function that says whether the device takes a finished circuit (IBM documents no copies of bits, for example). The fastest circuit that it
+    accepts is returned; level 3's own circuit is always among the candidates. If it accepts none, the fastest of all is returned.
     time_order=True: the output in time order instead of the order in which the passes left it."""
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
@@ -115,7 +117,8 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         pm = _pass_manager(target, seed, mapping and UseMapping(mapping), after, mapping is None)
         out, end = measure(pm.run(version))
         clock("o3" if mapping is None else "finish", t)
-        results.append((end, len(results), out, {**label, "time": end, "routed": routed}))
+        refused = accept is not None and not accept(out)
+        results.append((refused, end, len(results), out, {**label, "time": end, "routed": routed, **({"refused": True} if refused else {})}))
         used.append((proof or []) + (after.proofs if after else []))
 
     def candidates(form, source, keep):
@@ -178,7 +181,10 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     if not Problem(_prepared(split, target, seed)).known:
         out, end, report = search_mappings(circuit, target, seed, table, alternatives, measure, versions, finish=finish, within=within,
                                            physical=rules, prepend_resets=prepend_resets, check=check, gates=gates, fast=True, angles=angles)
-        return _ordered(out, target) if time_order else out, end, report
+        if accept is None or accept(out):
+            return _ordered(out, target) if time_order else out, end, report
+        finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
+        return (_ordered(results[0][3], target) if time_order else results[0][3]), results[0][1], {**report, "best": results[0][4]}
     finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
     candidates(None, split, finish)
     if gates:
@@ -193,7 +199,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         for ns, _, name, form in forms[:gates]:
             if ns <= FORM_WITHIN * forms[0][0]:
                 candidates(name, form, forms_finish)
-    end, number, best, label = min(results, key=lambda r: r[:2])
+    _, end, number, best, label = min(results, key=lambda r: r[:3])
     t = time.perf_counter()
     if check:                                        # the output's rewrites; the other candidates are dropped
         for prove, proof in used[number]:
@@ -201,5 +207,5 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     clock("proof", t)
     if time_order:
         best = _ordered(best, target)
-    return best, end, {"candidates": [r[3] for r in results], "best": label, "seconds": time.perf_counter() - start,
+    return best, end, {"candidates": [r[4] for r in results], "best": label, "seconds": time.perf_counter() - start,
                        "seconds_by_step": {k: round(v, 3) for k, v in seconds.items()}}

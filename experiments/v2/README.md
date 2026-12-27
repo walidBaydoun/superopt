@@ -2728,6 +2728,19 @@ So the claim of Section 16.10 stands for the main version. Without the gates opt
 * **Limits:** the length of a schedule, not the quality of the answers; one chip, one job, one seed. 20 of the 101 circuits could not go to the chip, because our output copies a bit or uses a condition that
   is not one bit. Where the model was more than 5% off, it had merged the wrong readouts.
 
+### 16.22 Better answers on circuits that nobody picked? (`kingston_random.py`)
+
+**Status: rules fixed, no circuit drawn yet, nothing sent to the chip.**
+
+The chip tests of Section 16.16 used 12 circuits chosen because ours were shorter. Here a fixed rule draws 40 random circuits, 20 with feed-forward, and looks only at the program and at
+O3's circuit, so our output cannot keep one out. 2.1 runs against O3 on two days, 2 x 1,000 shots for each circuit and version a day. The circuits without feed-forward run once more with
+dynamical decoupling in both versions; IBM does not allow it with conditionals. The claim: the mean gain in answer quality over the 40 circuits is above 0 with its whole 95% interval.
+The script's docstring has all rules.
+
+For this 2.1 has a new option, `search_times(accept=...)`: a function that says which finished circuits the device takes. Before, 9 of 20 trial circuits with feed-forward came out with a copy of a
+bit or a condition on several bits, which IBM does not document. The rules that write such copies are left out with `PackedTable.without("copy")` and `Alternatives.without("copy")`.
+In a trial with 5 other random circuits with feed-forward this left no candidate refused, where filtering alone had returned O3's circuit for two of the five.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),

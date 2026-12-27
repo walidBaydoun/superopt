@@ -279,10 +279,10 @@ def show(jobs, chip):
         print(f"{k:38} {n[0]:8.1f} / {n[1]:4.1f} {t[0]:9.2f} / {t[1]:6.2f} {z[0]:8.1f} / {z[1]:6.1f} {e[0]:17.2f} / {e[1]:.2f}")
 
 
-def options(sampler, cap, tag, timing=True):
-    """No error suppression or mitigation of any kind: the raw answers are compared."""
+def options(sampler, cap, tag, timing=True, decoupling=False):
+    """No error suppression or mitigation of any kind: the raw answers are compared. decoupling: except dynamical decoupling with IBM's default sequence."""
     o = sampler.options
-    o.dynamical_decoupling.enable = False
+    o.dynamical_decoupling.enable = decoupling
     o.twirling.enable_gates = o.twirling.enable_measure = False
     o.max_execution_time = cap
     o.environment.job_tags = [tag]
@@ -318,8 +318,8 @@ def check_or_submit(part, submit):
     send(service, backend, chip, part, jobs, part != "check" and submit)
 
 
-def send(service, backend, chip, part, jobs, submit, most=MOST_SECONDS):
-    """Prints what the jobs cost, and with `submit` sends them after a question."""
+def send(service, backend, chip, part, jobs, submit, most=MOST_SECONDS, decoupled=()):
+    """Prints what the jobs cost, and with `submit` sends them after a question. decoupled: names of the jobs with dynamical decoupling."""
     from qiskit import qpy
     from qiskit_ibm_runtime import SamplerV2
     est, have = seconds(backend, jobs), left(service)
@@ -343,7 +343,7 @@ def send(service, backend, chip, part, jobs, submit, most=MOST_SECONDS):
         with gzip.open(files(f"{part}_{stamp}_{name}.qpy.gz"), "wb") as fh:
             qpy.dump([r[4] for r in runs], fh)
         sampler = SamplerV2(mode=backend)
-        options(sampler, cap, f"superopt_{part}")
+        options(sampler, cap, f"superopt_{part}", decoupling=name in decoupled)
         job = sampler.run([(r[4],) for r in runs], shots=shots)
         sent["jobs"].append({"name": name, "id": job.job_id(), "shots": shots, "estimate_s": round(s, 1), "runs": [list(r[:4]) for r in runs],
                              "model_us": [round(timeline(r[4], chip.target)[0] * 1e6, 4) for r in runs], "chance": [round(chip.expected(r[4]), 4) for r in runs]})
