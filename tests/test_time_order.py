@@ -5,7 +5,8 @@ import pytest
 from qiskit import QuantumCircuit
 
 import benchmarks.hardware as hw
-from superopt.time_order import in_time_order, same_circuit, serial_duration
+from superopt.time_order import T_BRANCH, _schedule, in_time_order, same_circuit, written_duration
+from test_search_rewrite import alternatives, table  # noqa: F401 (fixtures)
 
 A, B = next(q for q in hw.TARGET["cz"])                     # a coupled pair
 FAR = [q for q in range(hw.TARGET.num_qubits) if q not in (A, B)][:2]
@@ -31,6 +32,11 @@ def two_rounds():
     return c
 
 
+def free(c):
+    """The length when conditionals need not wait for those written earlier."""
+    return _schedule(c, hw.TARGET, False, hw.T_FF, hw.T_COPY, T_BRANCH)[1]
+
+
 def random_circuit(seed):
     rng, c = random.Random(seed), QuantumCircuit(hw.TARGET.num_qubits, 3)
     for _ in range(40):
@@ -54,26 +60,64 @@ def random_circuit(seed):
 
 def test_a_conditional_waits_for_those_written_earlier():
     c = two_rounds()
-    late = serial_duration(c, hw.TARGET) - hw.duration(c)
+    late = written_duration(c, hw.TARGET) - free(c)
     assert late > 2000 * NS                                 # a whole readout
-    assert serial_duration(in_time_order(c, hw.TARGET), hw.TARGET) == pytest.approx(hw.duration(c), abs=1e-3 * NS)
+    assert written_duration(in_time_order(c, hw.TARGET), hw.TARGET) == pytest.approx(free(c), abs=1e-3 * NS)
 
 
 @pytest.mark.parametrize("seed", range(40))
-def test_time_order_is_the_same_circuit_and_as_short_as_the_usual_schedule(seed):
+def test_time_order_is_the_same_circuit_and_never_waits(seed):
     c = random_circuit(seed)
     out = in_time_order(c, hw.TARGET)
     assert same_circuit(c, out)
     assert hw.duration(out) == pytest.approx(hw.duration(c), abs=1e-3 * NS)
-    assert hw.duration(c) <= serial_duration(c, hw.TARGET) + 1e-3 * NS
+    assert hw.duration(c) <= free(c) + 1e-3 * NS <= written_duration(c, hw.TARGET) + 2e-3 * NS
     if not c.count_ops().get("barrier"):                    # the schedule ignores barriers, the order keeps them
-        assert serial_duration(out, hw.TARGET) == pytest.approx(hw.duration(c), abs=1e-3 * NS)
+        assert written_duration(out, hw.TARGET) == pytest.approx(free(c), abs=1e-3 * NS)
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_time_order_gives_the_same_answers(seed):
+    """Exact output distribution, on four qubits, by an independent simulator (benchmarks/program_sim.py is not used)."""
+    from qiskit_aer import AerSimulator
+    small, big = QuantumCircuit(4, 3), random_circuit(seed)
+    place = {A: 0, B: 1, FAR[0]: 2, FAR[1]: 3}
+    outs = []
+    for circ in (big, in_time_order(big, hw.TARGET)):
+        c = small.copy()
+        for i in circ.data:
+            c.append(i.operation, [place[circ.find_bit(q).index] for q in i.qubits], [circ.find_bit(b).index for b in i.clbits])
+        c.save_density_matrix()
+        outs.append(c)
+    shots = 1500
+    a, b = (AerSimulator(method="density_matrix", seed_simulator=1).run(c, shots=shots).result().data()["density_matrix"].data for c in outs)
+    assert abs(a - b).max() < 0.1
+
+
+def test_conditionals_that_read_one_bit_may_change_places():
+    c = QuantumCircuit(hw.TARGET.num_qubits, 3)
+    c.measure(A, 0)
+    for _ in range(50):
+        conditional(c, 0, B)                                # keeps B busy
+    conditional(c, 0, FAR[0])                               # reads the same bit, on a free qubit
+    c.measure(FAR[0], 1)
+    conditional(c, 1, FAR[1])
+    out = in_time_order(c, hw.TARGET)
+    assert same_circuit(c, out)
+    assert written_duration(out, hw.TARGET) == pytest.approx(free(c), abs=1e-3 * NS)
+    assert free(c) < written_duration(c, hw.TARGET) - 1000 * NS
+
+
+def test_entering_and_leaving_a_conditional_takes_time():
+    c = QuantumCircuit(hw.TARGET.num_qubits, 1)
+    c.measure(A, 0), conditional(c, 0, B), conditional(c, 0, B), c.sx(B)
+    assert written_duration(c, hw.TARGET) - hw.duration(c) == pytest.approx(3 * T_BRANCH, abs=1e-3 * NS)
 
 
 def test_without_conditionals_both_times_agree():
     c = QuantumCircuit(hw.TARGET.num_qubits, 2)
     c.sx(A), c.cz(A, B), c.measure(A, 0), c.sx(A), c.measure(B, 1)
-    assert serial_duration(c, hw.TARGET) == pytest.approx(hw.duration(c), abs=1e-3 * NS)
+    assert written_duration(c, hw.TARGET) == pytest.approx(hw.duration(c), abs=1e-3 * NS)
 
 
 def test_same_circuit_sees_a_real_change():
@@ -85,3 +129,35 @@ def test_same_circuit_sees_a_real_change():
     c.measure(0, 0), conditional(c, 0, 1)
     conditional(d, 0, 1), d.measure(0, 0)
     assert not same_circuit(c, d)
+    e, f = QuantumCircuit(1, 2), QuantumCircuit(1, 2)       # which bit is read
+    e.measure(0, 0), conditional(e, 0, 0)
+    f.measure(0, 0), conditional(f, 1, 0)
+    assert not same_circuit(e, f)
+
+
+def test_an_empty_conditional_is_kept():
+    """O3 can leave a conditional without a qubit."""
+    def circ(bit):
+        c = QuantumCircuit(hw.TARGET.num_qubits, 2)
+        c.measure(A, 0), c.measure(B, 1)
+        c.if_test((c.clbits[bit], 1), QuantumCircuit(0), [], []), conditional(c, 0, FAR[0])
+        return c
+    assert same_circuit(circ(0), in_time_order(circ(0), hw.TARGET))
+    assert not same_circuit(circ(0), circ(1))
+
+
+def test_the_optimizer_writes_its_output_in_time_order(table, alternatives):  # noqa: F811
+    """Two chains of feed-forward on separate qubits, written one after the other."""
+    from superopt.time_search import search_times
+    c = QuantumCircuit(4, 6)
+    for a, b, first in ((0, 1, 0), (2, 3, 3)):
+        for k in range(first, first + 3):
+            c.ry(0.7 + k, b), c.cx(b, a), c.measure(a, k), conditional(c, k, b, "h"), c.reset(a)
+    times, outs = [], []
+    for on in (False, True):
+        out, end, _ = search_times(c, hw.TARGET, 0, table, alternatives, effort=0.02, measure=lambda x: (x, hw.duration(x)), time_order=on)
+        times.append(end), outs.append(out)
+    assert times[0] == times[1] and same_circuit(*outs)
+    assert written_duration(outs[1], hw.TARGET) == pytest.approx(free(outs[1]), abs=1e-3 * NS)
+    assert outs[0].count_ops()["if_else"] >= 6
+    assert written_duration(outs[1], hw.TARGET) < written_duration(outs[0], hw.TARGET) - 100 * NS

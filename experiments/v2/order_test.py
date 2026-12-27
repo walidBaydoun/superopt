@@ -1,23 +1,29 @@
 """Dynamic circuits timed the way IBM schedules their conditionals (README Section 16.17).
 
-IBM's schedules of the chip test (Section 16.16) show that conditionals start in the order in which they are written. Our time model lets them overlap.
-superopt/time_order.py has the corrected time and a pass that writes a circuit in time order, after which both times agree. This script checks the
-corrected time against IBM's schedules and measures what it changes in the comparisons made before. It uses no chip time.
+IBM's schedules of the chip test (Section 16.16) show that conditionals start in the order in which they are written, and that entering and leaving one
+costs 28 ns each. Our time model has neither. superopt/time_order.py has the corrected time and a pass that writes a circuit in time order. This script
+checks the corrected time against IBM's schedules and measures what it changes in the comparisons made before. It uses no chip time.
 
-Fixed before the comparisons were run. These circuits have all been used before, so this corrects earlier results and is no new evidence that our
-optimizer is good.
+The circuits have all been used before, so this corrects earlier results and is no new evidence that our optimizer is good.
 
 TIMES       usual     the model of all earlier sections
-            written   conditionals start in the order in which the tool's output has them (time_order.serial_duration)
-            sorted    the same after time_order.in_time_order, which every tool could run on its output. It must equal `usual` up to rounding.
-CIRCUITS    every dynamic circuit (a conditional left after O3) of the dynamic test (Section 16.10), the conditionals test (16.13), the blind test
+            written   conditionals start in the order in which the tool's output has them (time_order.written_duration)
+            sorted    the same after time_order.in_time_order, which every tool could run on its output
+CIRCUITS    every dynamic circuit of the dynamic test (Section 16.10), the conditionals test (16.13), the blind test
             (16.7) and the 180-circuit suite (12). Seeds 0, 1 and 2. The optimizer is today's version, not that of each earlier test.
+            Circuits with a measurement or reset inside a conditional end in an error and are listed: IBM's chips do not run them either.
 ARMS        o3, ours, ours_gates (may use gates in place of feed-forward) and, where its programs are stored, qlin (O3 on the faster of its two)
 QUESTIONS   1. How much longer is `written` than `usual`, for each arm? Mean ratio over circuits, and the share of circuits that are more than 5% longer.
             2. Is ours_gates still shorter than qlin on the 50 circuits of the dynamic test when both are timed as `written`? Measure and verdict
                rule of dynamic_test.py. The same for ours without the gates option, and on the other two sets.
             3. How does the cut against O3 change?
             The answers are reported whichever way they go.
+
+The questions were fixed before any run. A first run was stopped after 134 of its rows (most of seed 0) had been looked at: the pass treated two reads of
+one bit as if they had to keep their order, so it could not help error-correction circuits, and `written` lacked the 28 ns. In that first run our circuits
+for repetition codes were up to 7.8 times longer as `written` than as `usual`. The pass and the time were changed then, the optimizer was not, and all
+rows were computed again. So `sorted` was improved with those rows in view; the questions about `written` stand as they were. Comparisons
+with `sorted` on both sides are in the summary as an addition.
 
   python experiments/v2/order_test.py --part chip
   python experiments/v2/order_test.py --part unpack
@@ -45,6 +51,7 @@ SEEDS, GATES = (0, 1, 2), F.GATES
 CONDITIONALS = [os.path.join(P.RESULTS, "conditionals_test_" + f) for f in ("circuits.json", "inputs.tgz")]
 RAW, ROWS, OUT = os.path.join(P.CKPT, "order_test.jsonl"), os.path.join(P.RESULTS, "order_test_rows.jsonl.gz"), os.path.join(P.RESULTS, "order_test.json")
 CHIP = os.path.join(P.RESULTS, "order_test_chip.json")
+OUTPUTS = os.path.join(P.CKPT, "order_test_outputs")
 
 
 # ---------- the corrected time against IBM's schedules ----------
@@ -56,7 +63,7 @@ def chip():
 
     import hardware as hw
     import kingston_run as K
-    from superopt.time_order import in_time_order, same_circuit, serial_duration
+    from superopt.time_order import in_time_order, same_circuit, written_duration
     circs, info = K.stored()
     target, table = copy.deepcopy(hw.TARGET), []
     for day, name in (("2026-12-25", "kingston_run_results.json.gz"), ("2026-12-27", "kingston_run_2_results.json.gz")):
@@ -74,8 +81,8 @@ def chip():
                 moved = in_time_order(c, target)
                 assert same_circuit(c, moved)
                 table.append({"day": day, "key": k[0], "arm": k[1], "seed": k[2], "readout_ns": readout, "ibm_us": rows[k]["ibm_us"],
-                              **{n: round(v * 1e6, 3) for n, v in (("usual_us", K.timeline(c, target)[0]), ("written_us", serial_duration(c, target)),
-                                                                   ("sorted_us", serial_duration(moved, target)))}})
+                              **{n: round(v * 1e6, 3) for n, v in (("usual_us", K.timeline(c, target)[0]), ("written_us", written_duration(c, target)),
+                                                                   ("sorted_us", written_duration(moved, target)))}})
     res = {m: {"largest_error": round(max(e), 3), "mean_error": round(st.mean(e), 3)}
            for m in ("usual", "written") for e in [[abs(r[m + "_us"] / r["ibm_us"] - 1) for r in table]]}
     with open(CHIP, "w") as fh:
@@ -110,12 +117,12 @@ def unpack():
 def times(out, d):
     """The three times of a finished circuit, after a check that sorting only rewrote the order."""
     import hardware as hw
-    from superopt.time_order import in_time_order, same_circuit, serial_duration
+    from superopt.time_order import in_time_order, same_circuit, written_duration
     moved = in_time_order(out, hw.TARGET)
     if not same_circuit(out, moved):
         raise RuntimeError("the pass changed the circuit")
     ops = out.count_ops()
-    return {**{n: round(v * 1e9, 1) for n, v in (("usual", d), ("written", serial_duration(out, hw.TARGET)), ("sorted", serial_duration(moved, hw.TARGET)))},
+    return {**{n: round(v * 1e9, 1) for n, v in (("usual", d), ("written", written_duration(out, hw.TARGET)), ("sorted", written_duration(moved, hw.TARGET)))},
             "cz": ops.get("cz", 0), "if_else": ops.get("if_else", 0)}
 
 
@@ -126,15 +133,22 @@ def job(args):
         import any_angle as A
         import hardware as hw
         import time_search as T
+        from qiskit import qpy
         from superopt.time_search import search_times
         pre, g = P.o3_circuit(key, path), P._setup()
-        if "if_else" not in pre.count_ops():
+        if group == "suite" and not C.is_dynamic(pre):
             return None
         row = {"o3": times(*P.plain(pre, seed)[:2])}
         for arm, gates in (("ours", 0), ("ours_gates", GATES)):
             A._forget()
-            out, d, _ = search_times(pre, hw.TARGET, seed, g["table"], g["alts"], measure=T._measure, gates=gates)
+            out, d, _ = search_times(pre, hw.TARGET, seed, g["table"], g["alts"], measure=T._measure, gates=gates, time_order=False)
             row[arm] = {**times(out, d), "legal": C.legal(out)}
+            try:
+                os.makedirs(OUTPUTS, exist_ok=True)
+                with open(os.path.join(OUTPUTS, f"{key}_{seed}_{arm}.qpy"), "wb") as fh:
+                    qpy.dump(out, fh)
+            except qpy.QpyError:                           # a condition on a register value of 64 bits; the times do not need the file
+                pass
         found = [times(*P.plain(c, seed)[:2]) for n, c in C.qlin_programs(key).items() if "fast" not in n]
         if found:                                          # for every time the program that is faster by that time
             row["qlin"] = {n: min(f[n] for f in found) for n in ("usual", "written", "sorted")}
@@ -182,20 +196,20 @@ def summary():
     arms = ("o3", "ours", "ours_gates", "qlin")
     res = {"runs": len(good), "errors": [[r["key"], r["seed"], r["error"]] for r in rows if "error" in r],
            "not_legal": [[r["key"], r["seed"], a] for r in good for a in ("ours", "ours_gates") if not r[a]["legal"]],
-           "largest_difference_sorted_to_usual_ns": max(abs(r[a]["sorted"] - r[a]["usual"]) for r in good for a in arms if a in r)}
+           "sorted_longer_than_written": [[r["key"], r["seed"], a] for r in good for a in arms if a in r and r[a]["sorted"] > r[a]["written"] + 1]}
     for group in dict.fromkeys(r["set"] for r in good):
         mine = [r for r in good if r["set"] == group]
         keys = sorted({r["key"] for r in mine})
         per = {k: [r for r in mine if r["key"] == k] for k in keys}
-        one = {"circuits": len(keys), "written_over_usual": {}, "cut_against_o3": {}}
-        for a in arms:
-            ratio = [st.mean(r[a]["written"] / r[a]["usual"] for r in rs if r[a]["usual"]) for rs in per.values() if a in rs[0] and rs[0][a]["usual"]]
+        one = {"circuits": len(keys), "written_over_usual": {}, "sorted_over_usual": {}, "cut_against_o3": {}}
+        for t, a in ((t, a) for t in ("written", "sorted") for a in arms):
+            ratio = [st.mean(r[a][t] / r[a]["usual"] for r in rs if r[a]["usual"]) for rs in per.values() if a in rs[0] and rs[0][a]["usual"]]
             if ratio:
-                one["written_over_usual"][a] = {"mean": round(st.mean(ratio), 4), "largest": round(max(ratio), 3), "over_5_percent": sum(x > 1.05 for x in ratio), "of": len(ratio)}
+                one[t + "_over_usual"][a] = {"mean": round(st.mean(ratio), 4), "largest": round(max(ratio), 3), "over_5_percent": sum(x > 1.05 for x in ratio), "of": len(ratio)}
             if a != "o3" and all(a in rs[0] for rs in per.values()):
-                one["cut_against_o3"][a] = {t: round(100 * st.mean(st.mean(1 - r[a][t] / r["o3"][t] for r in rs) for rs in per.values()), 2) for t in ("usual", "written")}
+                one["cut_against_o3"][a] = {t: round(100 * st.mean(st.mean(1 - r[a][t] / r["o3"][t] for r in rs) for rs in per.values()), 2) for t in ("usual", "written", "sorted")}
         for a in ("ours_gates", "ours"):
-            for t in ("usual", "written"):
+            for t in ("usual", "written", "sorted"):
                 table = [{"key": k, "half": info[k]["group"], "family": info[k]["family"], "x": st.mean(math.log(r[a][t] / r["qlin"][t]) for r in rs),
                           **S._versus([r[a][t] for r in rs], [r["qlin"][t] for r in rs], [r["o3"][t] for r in rs])}
                          for k, rs in per.items() if "qlin" in rs[0]]
