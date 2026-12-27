@@ -2660,6 +2660,21 @@ with waiting added until it takes as long as O3's circuit took on IBM's schedule
 A rehearsal on a simulator with the stored calibration's noise (`results/kingston_wait_rehearsal.json`; **not a hardware result**) gives +0.055 (0.030 to 0.085) for `fast - slow`, better on 11 of 11, and -0.017 (-0.034 to 0.001) for `slow - o3`. So a positive sign is expected, because qubits do decay;
 the open questions are how large the effect is on the chip and how much of our lead it explains. The estimate is about 75 s of chip time.
 
+### 16.19 A model of IBM's schedule with groups of readouts, and its test (`feedforward_time.py`, `timing_test.py`)
+
+**Status: planned, not run.** The model has not been confirmed.
+
+`superopt/feedforward_time.py` replaces the wrong rule of Section 16.17. IBM's schedules show that readouts are merged into groups that start together,
+that such a group is a boundary for all qubits, and that the number of groups decides the time. The model's rules and constants were read from the schedules
+of six families of circuits, and it fits those within 2%. That proves nothing, and two of its rules rest on one circuit each.
+
+The test: 61 compiled circuits that the model was not built from, with the predictions stored in `results/timing_test_circuits.json` before the job is sent.
+Dynamic circuits of our earlier comparisons, as O3 and as our optimizer compile them, 10 shots each, IBM's schedule only. The claim holds if the mean error is at most
+5%, at least 90% of the circuits are within 5%, and the model is nearer than the usual one on at least 90% of the 27 circuits where the two differ by more than 5%.
+Six circuits with 120 or 496 conditionals go in a second job, because IBM may refuse them, and do not count.
+
+**Limit.** Our circuits for repetition codes condition on an XOR of bits, which IBM's documentation does not allow for, so their times stay unchecked either way.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -2775,6 +2790,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/kingston_test.py --part compile`, `--part select`, `--part verify` (cloud, 4 cores; needs `alternatives.py`'s index and the inputs of `parity_test.py` and `conditionals_test.py`), then `kingston_run.py --part rehearse` | 5 min, 2 min | `results/kingston_test_circuits.json`, `kingston_test_circuits.qpy.gz`, `kingston_test_verify.json`, `kingston_test_rehearsal.json` |
 | `python experiments/v2/kingston_run.py --part check`, `pilot --submit`, `run --submit`, `fetch`, `summary` (needs an IBM account saved on the computer; **uses real chip time**) | 167 s of chip time | `checkpoints/v2/kingston/`; the raw results are in `results/kingston_run_results.json.gz` (first day), `kingston_run_2_results.json.gz` (repeat) and `kingston_pilot_results.json.gz` (whose stored IBM times are from before the fix) |
 | `python experiments/v2/kingston_wait.py --part order`, `rehearse` (cloud, 4 cores), `check`, `wait --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 3 min; about 75 s of chip time | `results/kingston_wait_order.json`, `kingston_wait_order.qpy.gz`, `kingston_wait_rehearsal.json`, `checkpoints/v2/kingston/` |
+| `python experiments/v2/timing_test.py --part circuits` (cloud, needs the outputs of `order_test.py --part run`), `check`, `timing --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 1 min; about 5 s of chip time | `results/timing_test_circuits.json`, `timing_test_circuits.qpy.gz`, `checkpoints/v2/kingston/` |
 | `python experiments/v2/order_test.py --part chip`, `--part unpack`, `--part run --workers 2`, then `--part summary` (cloud, 4 cores; 4 workers run out of 16 GB on the largest circuits; needs the suites) | about 100 min | `results/order_test_chip.json`, `order_test.json`, `order_test_rows.jsonl.gz` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 

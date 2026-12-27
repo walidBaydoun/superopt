@@ -395,6 +395,9 @@ def fetch(kinds="run|pilot"):
         rows, waiting = [], []
         for j in sent["jobs"]:
             job = service.job(j["id"])
+            if str(job.status()) in ("ERROR", "CANCELLED"):
+                print(f"{name} {j['name']}: no results, {job.status()}: {job.error_message() or ''}")
+                continue
             if str(job.status()) != "DONE":
                 waiting.append(f"{j['name']} is {job.status()}: {job.error_message() or ''}")
                 continue
