@@ -1,0 +1,342 @@
+{
+ "usual": {
+  "largest_error": 0.408,
+  "mean_error": 0.116
+ },
+ "written": {
+  "largest_error": 0.12,
+  "mean_error": 0.048
+ },
+ "circuits": [
+  {
+   "day": "2026-12-25",
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "arm": "o3",
+   "seed": 0,
+   "readout_ns": 2172,
+   "ibm_us": 24.836000000000002,
+   "usual_us": 14.72,
+   "written_us": 23.216,
+   "sorted_us": 14.72
+  },
+  {
+   "day": "2026-12-25",
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "arm": "o3",
+   "seed": 1,
+   "readout_ns": 2172,
+   "ibm_us": 24.836000000000002,
+   "usual_us": 14.72,
+   "written_us": 23.216,
+   "sorted_us": 14.72
+  },
+  {
+   "day": "2026-12-25",
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "arm": "o3",
+   "seed": 2,
+   "readout_ns": 2172,
+   "ibm_us": 24.836000000000002,
+   "usual_us": 14.72,
+   "written_us": 23.216,
+   "sorted_us": 14.72
+  },
+  {
+   "day": "2026-12-25",
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "arm": "o3",
+   "seed": 0,
+   "readout_ns": 2172,
+   "ibm_us": 5.304,
+   "usual_us": 5.308,
+   "written_us": 5.308,
+   "sorted_us": 5.308
+  },
+  {
+   "day": "2026-12-25",
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "arm": "o3",
+   "seed": 1,
+   "readout_ns": 2172,
+   "ibm_us": 5.304,
+   "usual_us": 5.308,
+   "written_us": 5.308,
+   "sorted_us": 5.308
+  },
+  {
+   "day": "2026-12-25",
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "arm": "o3",
+   "seed": 2,
+   "readout_ns": 2172,
+   "ibm_us": 5.304,
+   "usual_us": 5.308,
+   "written_us": 5.308,
+   "sorted_us": 5.308
+  },
+  {
+   "day": "2026-12-25",
+   "key": "dynamic_textbook_logical_teleport_2",
+   "arm": "o3",
+   "seed": 0,
+   "readout_ns": 2172,
+   "ibm_us": 5.688000000000001,
+   "usual_us": 5.588,
+   "written_us": 5.588,
+   "sorted_us": 5.588
+  },
+  {
+   "day": "2026-12-25",
+   "key": "dynamic_textbook_logical_teleport_2",
+   "arm": "o3",
+   "seed": 1,
+   "readout_ns": 2172,
+   "ibm_us": 5.668000000000001,
+   "usual_us": 5.62,
+   "written_us": 5.62,
+   "sorted_us": 5.62
+  },
+  {
+   "day": "2026-12-25",
+   "key": "dynamic_textbook_logical_teleport_2",
+   "arm": "o3",
+   "seed": 2,
+   "readout_ns": 2172,
+   "ibm_us": 5.668000000000001,
+   "usual_us": 5.576,
+   "written_us": 5.576,
+   "sorted_us": 5.576
+  },
+  {
+   "day": "2026-12-25",
+   "key": "parity_random_blocks_10_2",
+   "arm": "o3",
+   "seed": 0,
+   "readout_ns": 2172,
+   "ibm_us": 8.804,
+   "usual_us": 8.48,
+   "written_us": 8.48,
+   "sorted_us": 8.48
+  },
+  {
+   "day": "2026-12-25",
+   "key": "parity_random_blocks_10_2",
+   "arm": "o3",
+   "seed": 1,
+   "readout_ns": 2172,
+   "ibm_us": 10.696,
+   "usual_us": 10.18,
+   "written_us": 10.18,
+   "sorted_us": 10.18
+  },
+  {
+   "day": "2026-12-25",
+   "key": "parity_random_blocks_10_2",
+   "arm": "o3",
+   "seed": 2,
+   "readout_ns": 2172,
+   "ibm_us": 8.968000000000002,
+   "usual_us": 8.644,
+   "written_us": 8.644,
+   "sorted_us": 8.644
+  },
+  {
+   "day": "2026-12-25",
+   "key": "parity_random_blocks_10_2",
+   "arm": "ours",
+   "seed": 0,
+   "readout_ns": 2172,
+   "ibm_us": 4.78,
+   "usual_us": 4.212,
+   "written_us": 4.212,
+   "sorted_us": 4.212
+  },
+  {
+   "day": "2026-12-25",
+   "key": "parity_random_blocks_10_2",
+   "arm": "ours",
+   "seed": 1,
+   "readout_ns": 2172,
+   "ibm_us": 4.776000000000001,
+   "usual_us": 4.208,
+   "written_us": 4.208,
+   "sorted_us": 4.208
+  },
+  {
+   "day": "2026-12-25",
+   "key": "parity_random_blocks_10_2",
+   "arm": "ours",
+   "seed": 2,
+   "readout_ns": 2172,
+   "ibm_us": 4.816,
+   "usual_us": 4.244,
+   "written_us": 4.244,
+   "sorted_us": 4.244
+  },
+  {
+   "day": "2026-12-27",
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "arm": "o3",
+   "seed": 0,
+   "readout_ns": 2172,
+   "ibm_us": 24.860000000000003,
+   "usual_us": 14.72,
+   "written_us": 23.216,
+   "sorted_us": 14.72
+  },
+  {
+   "day": "2026-12-27",
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "arm": "o3",
+   "seed": 1,
+   "readout_ns": 2172,
+   "ibm_us": 24.860000000000003,
+   "usual_us": 14.72,
+   "written_us": 23.216,
+   "sorted_us": 14.72
+  },
+  {
+   "day": "2026-12-27",
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "arm": "o3",
+   "seed": 2,
+   "readout_ns": 2172,
+   "ibm_us": 24.860000000000003,
+   "usual_us": 14.72,
+   "written_us": 23.216,
+   "sorted_us": 14.72
+  },
+  {
+   "day": "2026-12-27",
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "arm": "o3",
+   "seed": 0,
+   "readout_ns": 2172,
+   "ibm_us": 5.284000000000001,
+   "usual_us": 5.308,
+   "written_us": 5.308,
+   "sorted_us": 5.308
+  },
+  {
+   "day": "2026-12-27",
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "arm": "o3",
+   "seed": 1,
+   "readout_ns": 2172,
+   "ibm_us": 5.284000000000001,
+   "usual_us": 5.308,
+   "written_us": 5.308,
+   "sorted_us": 5.308
+  },
+  {
+   "day": "2026-12-27",
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "arm": "o3",
+   "seed": 2,
+   "readout_ns": 2172,
+   "ibm_us": 5.284000000000001,
+   "usual_us": 5.308,
+   "written_us": 5.308,
+   "sorted_us": 5.308
+  },
+  {
+   "day": "2026-12-27",
+   "key": "dynamic_textbook_logical_teleport_2",
+   "arm": "o3",
+   "seed": 0,
+   "readout_ns": 2172,
+   "ibm_us": 5.668000000000001,
+   "usual_us": 5.588,
+   "written_us": 5.588,
+   "sorted_us": 5.588
+  },
+  {
+   "day": "2026-12-27",
+   "key": "dynamic_textbook_logical_teleport_2",
+   "arm": "o3",
+   "seed": 1,
+   "readout_ns": 2172,
+   "ibm_us": 5.648,
+   "usual_us": 5.62,
+   "written_us": 5.62,
+   "sorted_us": 5.62
+  },
+  {
+   "day": "2026-12-27",
+   "key": "dynamic_textbook_logical_teleport_2",
+   "arm": "o3",
+   "seed": 2,
+   "readout_ns": 2172,
+   "ibm_us": 5.668000000000001,
+   "usual_us": 5.576,
+   "written_us": 5.576,
+   "sorted_us": 5.576
+  },
+  {
+   "day": "2026-12-27",
+   "key": "parity_random_blocks_10_2",
+   "arm": "o3",
+   "seed": 0,
+   "readout_ns": 2172,
+   "ibm_us": 8.804,
+   "usual_us": 8.48,
+   "written_us": 8.48,
+   "sorted_us": 8.48
+  },
+  {
+   "day": "2026-12-27",
+   "key": "parity_random_blocks_10_2",
+   "arm": "o3",
+   "seed": 1,
+   "readout_ns": 2172,
+   "ibm_us": 10.688,
+   "usual_us": 10.18,
+   "written_us": 10.18,
+   "sorted_us": 10.18
+  },
+  {
+   "day": "2026-12-27",
+   "key": "parity_random_blocks_10_2",
+   "arm": "o3",
+   "seed": 2,
+   "readout_ns": 2172,
+   "ibm_us": 8.968000000000002,
+   "usual_us": 8.644,
+   "written_us": 8.644,
+   "sorted_us": 8.644
+  },
+  {
+   "day": "2026-12-27",
+   "key": "parity_random_blocks_10_2",
+   "arm": "ours",
+   "seed": 0,
+   "readout_ns": 2172,
+   "ibm_us": 4.784000000000001,
+   "usual_us": 4.212,
+   "written_us": 4.212,
+   "sorted_us": 4.212
+  },
+  {
+   "day": "2026-12-27",
+   "key": "parity_random_blocks_10_2",
+   "arm": "ours",
+   "seed": 1,
+   "readout_ns": 2172,
+   "ibm_us": 4.776000000000001,
+   "usual_us": 4.208,
+   "written_us": 4.208,
+   "sorted_us": 4.208
+  },
+  {
+   "day": "2026-12-27",
+   "key": "parity_random_blocks_10_2",
+   "arm": "ours",
+   "seed": 2,
+   "readout_ns": 2172,
+   "ibm_us": 4.816,
+   "usual_us": 4.244,
+   "written_us": 4.244,
+   "sorted_us": 4.244
+  }
+ ]
+}
