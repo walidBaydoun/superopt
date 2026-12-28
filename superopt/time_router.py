@@ -99,6 +99,8 @@ def _types(circuit, inst, qubits, bits):
         except (Unsupported, AttributeError, KeyError):
             return None
         return [(n + target, OTHER)] + [(n + b, Z) for b in source if b != target]
+    if getattr(op, "blocks", None):               # a switch or a loop, which need not list its bits
+        return None
     if name in ("barrier", "measure", "reset") or (len(qubits) <= 2 and not bits):
         return [(q, OTHER) for q in qubits] + [(n + b, OTHER) for b in bits]
     return None
