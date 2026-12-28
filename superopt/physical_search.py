@@ -87,13 +87,16 @@ def drop_initial_resets(circuit):
     return out
 
 
-def check_proof(name, log, certificate):
-    """Prove a rule pass's rewrites (module docstring); raises if anything fails."""
-    from .certify import Checker
+def check_proof(name, log, certificate, circuits=None):
+    """Prove a rule pass's rewrites (module docstring); raises if anything fails. circuits: the pass's input and output and the angles' values (property
+    "dynamic_rules_circuits"), to prove that the record is about them."""
+    from .certify import Checker, check_circuits
     from .reverify import check_windows
     if not check_windows(log or []):
         raise AssertionError(name + ": a rewrite window failed exact re-verification")
     Checker().check(certificate)
+    if circuits is not None:
+        check_circuits(certificate, *circuits)
 
 
 def gate_pairs(circuit, index=None):
@@ -172,7 +175,7 @@ class PhysicalSearchPass(TransformationPass):
         res = pm.run(work)
         log = pm.property_set["dynamic_rules_log"] or []
         cert = pm.property_set["dynamic_rules_certificate"]
-        self.proof = ("physical search", log, cert)
+        self.proof = ("physical search", log, cert, pm.property_set["dynamic_rules_circuits"])
         self.proofs.append((check_proof, self.proof))
         if self.check:
             for prove, proof in self.proofs:

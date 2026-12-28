@@ -44,6 +44,7 @@ from .feedforward_time import length, waiting
 from .mapping_search import SEARCH, VERSIONS, UseMapping, _pass_manager, check_proof, circuit_versions, search_mappings
 from .parity import check as check_parity, rewrite
 from .physical_search import PhysicalSearchPass, kingston_couplings
+from .qiskit_fixes import attach_condition_bits
 from .time_order import in_time_order, same_circuit
 from .time_router import Device, Problem, Routed, search
 
@@ -96,6 +97,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     accept: a function that says whether the device takes a finished circuit (IBM documents no copies of bits, for example). The fastest circuit that it
     accepts is returned; level 3's own circuit is always among the candidates. If it accepts none, the fastest of all is returned.
     time_order=True: the output in time order instead of the order in which the passes left it."""
+    circuit = attach_condition_bits(circuit)
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
     forms_finish = 2

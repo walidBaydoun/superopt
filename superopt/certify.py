@@ -35,12 +35,20 @@ What the checker proves for every rewrite
    the rule with the window's angles put in, and window == rule for every value of the angles
    (angles.equivalent, which asks the same prover at finitely many angles).
 4. Applying the record to the input gives exactly the output.
+5. With the circuits given (`check_circuits`), the record is about them: its first list is the input, its last list the
+   output, and every opaque instruction has all the bits that it reads or writes. The checker finds these bits itself, in the
+   instruction's condition, target, sides and blocks. The rewriter's word for them is not enough: a bit left out there
+   would let 1 exchange instructions that depend on each other.
 By locality, 1-3 make every step an exact identity of the whole circuit, so the output
 is equivalent to the input. Bodies of opaque if_else blocks that the pass rewrote carry
 their own nested record and are checked recursively.
 """
 import itertools
+import math
 from functools import lru_cache
+
+from qiskit.circuit import ClassicalRegister, Clbit
+from qiskit.circuit.classical import expr
 
 from .kraus import equivalent as kraus_equivalent, relabel
 from .angles import equivalent as angles_equivalent, instantiate, symbolic
@@ -187,6 +195,116 @@ class Checker:
             raise CertificateError(f"record {n}: window {window} is not equivalent to {rhs}")
         self.steps += 1
         L[lo:hi + 1] = [L[i] for i in A] + rhs + [L[j] for j in D]
+
+
+# ---------- the record is about these circuits (5.) ----------
+
+_ANGLE = {"z": 4, "s": 2, "sdg": 6, "t": 1, "tdg": 7}               # in units of pi/4
+
+
+def _bits(x, names):
+    """All the bits (and run-time variables) that x uses: x is a circuit, a bit, a register, an expression or None. names: what the bits of a block are outside."""
+    if x is None:
+        return set()
+    if isinstance(x, Clbit):
+        return {names.get(x, x)}
+    if isinstance(x, ClassicalRegister):
+        return {names.get(b, b) for b in x}
+    if isinstance(x, expr.Expr):
+        out = set()
+        for v in expr.iter_vars(x):
+            out |= _bits(v.var, names) if isinstance(v.var, (Clbit, ClassicalRegister)) else {v}
+        return out
+    out = set()
+    for inst in x.data:
+        out |= _touched(inst, names)
+    return out - set(x.iter_declared_vars())
+
+
+def _touched(inst, names):
+    """The bits of one instruction"""
+    op = inst.operation
+    out = {names.get(b, b) for b in inst.clbits}
+    condition = getattr(op, "condition", None)
+    for x in (condition[0] if isinstance(condition, tuple) else condition, getattr(op, "target", None), getattr(op, "lvalue", None), getattr(op, "rvalue", None)):
+        out |= _bits(x, names)
+    for block in getattr(op, "blocks", None) or ():
+        if block is not None:
+            out |= _bits(block, dict(zip(block.clbits, (names.get(b, b) for b in inst.clbits))))
+    return out
+
+
+def _is(op, inst, circuit, values):
+    """Whether a listed op is this instruction, up to a global phase"""
+    o, name = inst.operation, op[0]
+    qs, cs = [circuit.find_bit(q).index for q in inst.qubits], [circuit.find_bit(c).index for c in inst.clbits]
+
+    def phase(gate, form):
+        want = math.fsum(c * (math.pi / 4 if s == -1 else values[s]) for s, c in form)
+        got = _ANGLE[gate.name] * math.pi / 4 if gate.name in _ANGLE else float(gate.params[0]) if gate.name in ("rz", "p", "u1") else math.inf
+        return math.isfinite(got) and abs(math.remainder(got - want, 2 * math.pi)) < 1e-9
+
+    if name == "measure":
+        return o.name == name and (qs, cs) == ([op[1]], [op[2]])
+    if name == "copy":
+        sides = [getattr(e, "var", None) for e in (getattr(o, "rvalue", None), getattr(o, "lvalue", None))]
+        return o.name == "store" and all(isinstance(b, Clbit) for b in sides) and [circuit.find_bit(b).index for b in sides] == [op[1], op[2]]
+    if name == "rz":
+        return qs == [op[1]] and phase(o, op[2])
+    if name in ("if_x", "if_z", "if_rz"):
+        if o.name != "if_else" or not isinstance(o.condition, tuple) or not isinstance(o.condition[0], Clbit) or o.condition[1] != 1:
+            return False
+        body = o.blocks[0]
+        if any(b is not None for b in o.blocks[1:]) or len(body.data) != 1 or len(body.data[0].qubits) != 1 or body.data[0].clbits:
+            return False
+        q, gate = qs[body.find_bit(body.data[0].qubits[0]).index], body.data[0].operation
+        return [circuit.find_bit(o.condition[0]).index, q] == list(op[1:3]) and (phase(gate, op[3]) if name == "if_rz" else gate.name == name[3:])
+    return o.name == name and qs == list(op[1:]) and not cs
+
+
+def _same_instruction(a, b, source, output, blocks):
+    """Whether the opaque instruction b of the output is a of the source; with blocks (their certificates) only up to what is inside."""
+    if [source.find_bit(q).index for q in a.qubits] != [output.find_bit(q).index for q in b.qubits] or a.clbits != b.clbits:
+        return False
+    if blocks is None:
+        return a.operation == b.operation
+    return a.operation.name == b.operation.name and a.operation.condition == b.operation.condition and len(a.operation.blocks) == len(b.operation.blocks) == len(blocks)
+
+
+def check_circuits(cert, source, output, values=None):
+    """Check that a certificate starts from the circuit `source`, ends with `output` and knows the bits of every instruction (5. above); raises on failure.
+    values: the angles of the symbols, for a record with rotations (property "dynamic_rules_angles")."""
+    opaque = {int(k): v for k, v in cert["opaque"].items()}
+    if source.clbits != output.clbits or source.num_qubits != output.num_qubits:
+        raise CertificateError("the circuits have other wires")
+    variables = list(source.iter_vars())
+    found = []                                                      # per circuit: opaque number -> its instruction
+    for circuit, name in ((source, "initial"), (output, "final")):
+        listed, mine = [_op(x) for x in cert[name]], {}
+        if len(listed) != len(circuit.data):
+            raise CertificateError(f"the {name} list is not the circuit")
+        for x, inst in zip(listed, circuit.data):
+            if x[0] != "@opaque":
+                if not _is(x, inst, circuit, values):
+                    raise CertificateError(f"the {name} list has {x} for {inst.operation.name}")
+                continue
+            o, mine[x[1]] = opaque[x[1]], inst
+            bits = {circuit.find_bit(b).index if isinstance(b, Clbit) else circuit.num_clbits + variables.index(b) for b in _touched(inst, {})}
+            if {circuit.find_bit(q).index for q in inst.qubits} != set(o["qubits"]) or not bits <= set(o["clbits"]):
+                raise CertificateError(f"{inst.operation.name} touches wires that the record leaves out")
+        found.append(mine)
+    if set(found[0]) != set(found[1]):
+        raise CertificateError("an opaque instruction is missing or new")
+    for k, a in found[0].items():
+        b, blocks = found[1][k], opaque[k].get("blocks")
+        if not _same_instruction(a, b, source, output, blocks):
+            raise CertificateError(f"{a.operation.name} was changed")
+        for c, x, y in zip(blocks or (), a.operation.blocks if blocks else (), b.operation.blocks if blocks else ()):
+            if (c is None) != (x is None) or (x is None) != (y is None):
+                raise CertificateError("a block is missing")
+            if c is not None:
+                check_circuits(c, x, y, values)
+    return True
 
 
 def check_certificate(cert, checker=None):
