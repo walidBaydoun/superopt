@@ -147,10 +147,10 @@ def table_router(R):
 
 def table_final(R):
     f, b = R["final_compare"]["cut_against_o3"], R["blind_test"]["cut_against_o3"]
-    rows = [("Suite, all", f["all"]), ("\\quad outside the design set", f["held_out"]), ("\\quad in the design set", f["design"]),
-            ("\\quad with conditionals", f["dynamic"]), None,
-            ("Blind test, all", b["all"]), ("\\quad Feynman", b["feynman"]), ("\\quad RevLib", b["revlib"]), ("\\quad VeriQBench", b["veriq"]),
-            ("\\quad qlin's benchmarks", b["qlin"])]
+    rows = [("Blind test, all", b["all"]), ("\\quad Feynman", b["feynman"]), ("\\quad RevLib", b["revlib"]), ("\\quad VeriQBench", b["veriq"]),
+            ("\\quad qlin's benchmarks", b["qlin"]), None,
+            ("Suite, all", f["all"]), ("\\quad outside the design set", f["held_out"]), ("\\quad in the design set", f["design"]),
+            ("\\quad with conditionals", f["dynamic"])]
     return ["\\midrule" if r is None else f"{r[0]} & {r[1]['circuits']} & {pm(r[1]['cut'])}\\\\" for r in rows]
 
 
@@ -218,7 +218,7 @@ RESULTS = ("mapping_search", "final_compare", "final_compare_rows", "blind_test"
            "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "alternatives", "follow_up", "wide_test",
            "wide_test_circuits", "wide_test_verify", "dynamic_test", "blind_test_rows", "rules_test", "conditionals_test", "parity_test", "parity_test_both",
            "parity_test_circuits", "parity_test_verify", "quspect_steps",
-           "kingston_run_results")
+           "kingston_run_results", "time_search_rows", "mapping_search_rows", "dynamic_test_rows")
 
 
 def fill(tex, name, rows):
@@ -287,9 +287,10 @@ def claims(R):
     x = ta["times_faster"]
     f, b, w = R["final_compare"], R["blind_test"], R["quspect_when"]
     fa, ba = f["cut_against_o3"]["all"]["cut"], b["cut_against_o3"]["all"]["cut"]
-    yield (f"modeled duration of 180 benchmark circuits by {fa[0]:.1f}\\% on average against Qiskit's highest optimization level, and that of 97 circuits in "
-           f"a blind test by {ba[0]:.1f}\\%")
-    yield f"on IBM Kingston by {fa[0]:.1f}\\% on 180 suite circuits and by {ba[0]:.1f}\\% on 97 circuits of a blind test"
+    yield (f"modeled duration of {b['circuits']} circuits in a blind test by {ba[0]:.1f}\\% on average against Qiskit's highest optimization level, and that of 180 suite "
+           f"circuits, {f['cut_against_o3']['design']['circuits']} of which were used in its design, by {fa[0]:.1f}\\%")
+    yield f"on IBM Kingston by {ba[0]:.1f}\\% on {b['circuits']} circuits of a blind test and by {fa[0]:.1f}\\% on 180 suite circuits"
+    yield from claims_dynamic(R)
     yield f"On the 180 suite circuits the cut is {cut(fa)}"
     yield f"In the blind test the cut is {cut(ba)} on {b['circuits']} circuits"
     seeds = f["cut_by_seed"].values()
@@ -444,6 +445,30 @@ def claims(R):
     x = R["random_sim_check"]["all"]
     eq, zero = x["sim"]["equivalent"], x["sim"]["equivalent_on_zero_input"]
     yield f"decides {eq + zero} of the other {x['outputs']}, {zero} of them only for the all-zero input"
+
+
+def claims_dynamic(R):
+    """What the rules add on dynamic circuits, and which dynamic outputs were simulated."""
+    rows = {r["key"]: r for r in R["time_search_rows"] if r["dynamic"]}
+    gain = {k: 100 * (r["router"]["ns"] - r["time"]["ns"]) / r["o3"]["ns"] for k, r in rows.items()}
+    qft = [k for k in gain if "dynamic_qft" in k]
+    others = [v for k, v in gain.items() if k not in qft]
+    yield (f"On the {len(rows)} suite circuits with conditionals the rules add {st.mean(gain.values()):.1f} points to the router, but "
+           f"{sum(gain[k] for k in qft) / len(rows):.1f} of them come from five sizes of one circuit")
+    yield f"On the other {len(others)} circuits the rules add {st.mean(others):.1f} points on average"
+    before = [r for r in R["mapping_search_rows"] if r["key"] in qft]
+    if len(qft) == 5 and len(before) == 30 and all(r["joint_ns"] == r["o3_ns"] for r in before):
+        yield "none of the five circuits became shorter with any of six seeds"
+    if all(rows[k]["time"]["if_else"] == 0 for k in qft):
+        yield "no conditional is left in the five outputs"
+    far = {}
+    for r in R["dynamic_test_rows"]:
+        for arm in ("ours", "ours_gates"):
+            if (r.get(arm) or {}).get("distance") is not None:
+                far[r["key"]] = max(far.get(r["key"], 0), r[arm]["distance"])
+    wrong = sorted(k.split("_", 2)[2] for k, v in far.items() if v > 1e-13)
+    if wrong == ["random_dynamic_8", "wire_cut_4", "wire_cut_6", "wire_cut_8"]:
+        yield f"for the {len(far)} circuits with at most 10 qubits. From a random product state {len(far) - len(wrong)} agree with the input to within $10^{{-13}}$"
 
 
 def claims_width(R):
