@@ -12,7 +12,7 @@ from superopt import conditionals as C
 from superopt import free_phases as F
 
 
-def test_the_search_finds_deferred_measurement():
+def test_the_shortest_circuit_for_one_bit_is_the_hand_written_deferral_rule():
     rules = {(r["truth"], r["gate"]): r for r in F.discover(1)}
     assert rules[(0, 1), "rz"]["cx"] == 2 and rules[(0, 1), "rzz"]["cx"] == 4 and rules[(0, 1), "cp"]["cx"] == 6
 

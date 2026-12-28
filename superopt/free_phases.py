@@ -1,4 +1,4 @@
-"""Rules for feed-forward found by a search in which phases are free.
+"""Rules for feed-forward: the shortest CX circuit for a known phase, by a search in which phases are free.
 
 The rule tables count operations, so a phase costs as much as a CX, although it takes no time on the device. The cheapest circuit without feed-forward for
 
@@ -12,7 +12,8 @@ f that is not a function of the measured qubits alone matters (a phase that depe
 of angle * parity, over parities of the qubits. A network gives exactly the f whose parities all appear on some wire at some step, with the phases read off
 one by one. So the cheapest circuit for f is the shortest closed CX walk that visits all parities of f, and breadth-first search finds it.
 
-Nothing about deferred measurement is put in: the search is given the piece's phase function and returns the shortest circuit.
+What is put in is deferred measurement itself: a measured bit equals the value on its qubit's wire, so f is known before the search. The search only finds the
+shortest circuit for f, a known problem (Amy, Azimzadeh and Mosca, arXiv 1712.01859).
 
 terms          f of "if g(bits): D on targets" as {parity (a bit mask): coefficient}, exact fractions.
 shortest       the shortest network for a set of parities; complete, so no network with fewer CX exists (for the same wires, without extra qubits).
