@@ -177,10 +177,10 @@ def _put(out, name, params, qubits):
     getattr(out, name)(*params, *qubits)
 
 
-def simple(circuit):
-    """The circuit with split conditionals (module docstring); blocks that are not understood stay."""
+def simple(circuit, splits=None):
+    """The circuit with split conditionals (module docstring); blocks that are not understood stay. splits: a dict that gets the hints for conversion_proof.check."""
     out, written = circuit.copy_empty_like(), set()
-    for inst in circuit.data:
+    for n, inst in enumerate(circuit.data):
         op = inst.operation
         found = parts(circuit, op, written) if isinstance(op, IfElseOp) else None
         plain = []
@@ -209,6 +209,8 @@ def simple(circuit):
         if not ok or found is None:
             out.append(op, inst.qubits, inst.clbits)
             continue
+        if splits is not None:
+            splits[n] = found
         qs = [circuit.find_bit(q).index for q in inst.qubits]
         for s in plain:
             if s[0] == "gate":
@@ -446,6 +448,7 @@ class Writer(_Writer):
                         and _is_x(found[0][2]):
                     self.leave(qs[0], i)                                        # an active reset
                     continue
+                self.splits[i] = found
                 self._apply(i, found, qs)
                 self.replaced += 1
                 continue
@@ -471,10 +474,12 @@ def _is_x(steps):
     return kinds == ["h", "core", "h"] and abs(abs(math.remainder(steps[1][1].get(1, 0.0), 2 * math.pi)) - math.pi) < CLOSE
 
 
-def replace(circuit, window=None, reuse=False, most_bits=MAX_BITS):
-    """(circuit with gates in place of feed-forward, where each program qubit ends, number of conditionals replaced)"""
+def replace(circuit, window=None, reuse=False, most_bits=MAX_BITS, splits=None):
+    """(circuit with gates in place of feed-forward, where each program qubit ends, number of conditionals replaced). splits: as for `simple`."""
     w = Writer(circuit, window, reuse, most_bits)
     w.run()
+    if splits is not None:
+        splits.update(w.splits)
     out = QuantumCircuit(w.n, global_phase=circuit.global_phase)
     out.add_bits(circuit.clbits)
     for reg in circuit.cregs:
@@ -489,14 +494,18 @@ def replace(circuit, window=None, reuse=False, most_bits=MAX_BITS):
     return out, w.wire, w.replaced
 
 
-def versions(circuit, max_qubits):
+def versions(circuit, max_qubits, proofs=None):
+    """As feedforward.gate_versions."""
     if not any(isinstance(i.operation, IfElseOp) for i in circuit.data):
         return []
     measures, out = circuit.count_ops().get("measure", 0), []
     for window in [None] + [2 ** k for k in range(0, 12) if 2 ** k < measures]:
         for reuse in (False, True):
             for most in (MAX_BITS, 1):
-                new, _, replaced = replace(circuit, window, reuse, most)
+                splits = {}
+                new, where, replaced = replace(circuit, window, reuse, most, splits)
                 if replaced and new.num_qubits <= max_qubits and not any(new == c for _, c in out):
                     out.append((f"rules {window or 'all'}{' reuse' if reuse else ''}{' xor' if most == 1 else ''}", new))
+                    if proofs is not None:
+                        proofs[out[-1][0]] = (circuit, new, where, splits)
     return out
