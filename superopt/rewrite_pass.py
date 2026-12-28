@@ -44,6 +44,7 @@ from qiskit.transpiler.basepasses import TransformationPass
 from .angles import CONSTANT, PI4, Angles
 from .circuit import ANGLE_ARGS
 from .enumerate import shared_alphabet
+from .qiskit_fixes import bit_index, instruction_bits
 
 MAX_OPS, MAX_QUBITS, MAX_CLBITS = 4, 3, 2
 MAX_SCAN = 64   # how far a window may look ahead past unrelated instructions
@@ -128,7 +129,7 @@ def _to_item(inst, circuit, gates=_GATES, angles=None):
     conditional on a bit, are matchable too."""
     op = inst.operation
     qs = [circuit.find_bit(q).index for q in inst.qubits]
-    cs = [circuit.find_bit(c).index for c in inst.clbits]
+    cs = [bit_index(circuit, c) for c in instruction_bits(op, inst.clbits)]        # more than inst.clbits, which leaves out a store's
     if op.name == "store" and _is_bit_copy(op, circuit):
         src = circuit.find_bit(op.rvalue.var).index
         dst = circuit.find_bit(op.lvalue.var).index
@@ -453,5 +454,6 @@ class DynamicRulesPass(TransformationPass):
         self.property_set["dynamic_rules_applied"] = self.rewriter.applied
         self.property_set["dynamic_rules_log"] = list(self.rewriter.log)
         self.property_set["dynamic_rules_certificate"] = self.rewriter.certificate
+        self.property_set["dynamic_rules_circuits"] = (circuit, new, self.rewriter.angles and self.rewriter.angles.values)
         self.property_set["dynamic_rules_angles"] = self.rewriter.angles and self.rewriter.angles.values
         return circuit_to_dag(new)

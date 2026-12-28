@@ -28,7 +28,7 @@ from qiskit.circuit import ClassicalRegister
 from qiskit.circuit.classical import expr
 
 from .native import _doubles, _ints, library
-from .qiskit_fixes import condition_clbits
+from .qiskit_fixes import instruction_bits
 
 H, RZ, X, CZ, CX, OTHER = range(6)                    # parity.cpp's Kind
 TURNS = {"t": 1, "s": 2, "z": 4, "sdg": 6, "tdg": 7}
@@ -40,11 +40,8 @@ TOLERANCE = 1e-9
 
 
 def _bits(inst):
-    """The classical bits an instruction reads or writes. `inst.clbits` leaves out those of a `store`, and Qiskit can leave out those of a condition."""
-    op, bits = inst.operation, list(inst.clbits)
-    if op.name == "store":
-        bits += [v.var for side in (op.lvalue, op.rvalue) for v in expr.iter_vars(side)]
-    return list(dict.fromkeys(b for x in bits + condition_clbits(op) for b in (x if isinstance(x, ClassicalRegister) else [x])))
+    """The classical bits an instruction reads or writes, those that it does not list included."""
+    return instruction_bits(inst.operation, inst.clbits)
 
 
 def _read(circuit):

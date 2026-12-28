@@ -174,7 +174,7 @@ def test_only_the_output_is_proved_and_a_bad_proof_stops_it(table, alternatives,
     import superopt.mapping_search as MS
     calls = []
 
-    def refuse(name, log, certificate):
+    def refuse(name, log, certificate, circuits):
         calls.append(name)
         raise AssertionError(name)
     target = small_target()

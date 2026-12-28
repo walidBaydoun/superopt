@@ -31,6 +31,7 @@ from qiskit.transpiler import PassManager
 
 from .feedforward import gate_versions, one_qubit_conditionals
 from .mapping_search import SEARCH, VERSIONS, UseMapping, _pass_manager, check_proof, circuit_versions, search_mappings
+from .qiskit_fixes import attach_condition_bits
 from .parity import check as check_parity, rewrite
 from .physical_search import PhysicalSearchPass, kingston_couplings
 from .time_router import Device, Problem, Routed, search
@@ -139,6 +140,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         return bool(pool)
 
     start = time.perf_counter()
+    circuit = attach_condition_bits(circuit)
     split = one_qubit_conditionals(circuit)          # the router only takes conditionals on one qubit
     if not Problem(_prepared(split, target, seed)).known:
         return search_mappings(circuit, target, seed, table, alternatives, measure, versions, finish=finish, within=within,
