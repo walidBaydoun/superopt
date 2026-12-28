@@ -242,3 +242,38 @@ def length(circ, target, order=None):
         for p, d in edges[k]:
             late[p] = min(late[p], late[k] - d)
     return end, list(zip(late, order))
+
+
+class _Flat:
+    """A device on which every gate takes the usual time, on any qubits (for circuits that are not placed yet)."""
+    ns = {"cz": 68, "cx": 132, "swap": 396, "measure": 2280, "reset": 2312, "h": 32, "x": 32, "sx": 32, "y": 32, "sdg": 0, "s": 0, "t": 0, "tdg": 0, "z": 0, "p": 0}
+
+    class _Any:
+        def __init__(self, ns):
+            self.duration = ns * 1e-9
+
+        def __getitem__(self, _):
+            return self
+    dt = 4e-9
+
+    def __getitem__(self, name):
+        return self._Any(self.ns.get(name, 100))
+
+
+def waiting(circ):
+    """How many ns longer IBM's schedule of a circuit without a placement is than the one in which feed-forward only costs its delay."""
+    from .kingston import T_COPY, T_FF
+    if "if_else" not in circ.count_ops():
+        return 0.0
+    flat, ready, bit, end = _Flat(), {}, {}, 0.0
+    for i in circ.data:
+        name = i.operation.name
+        if name == "barrier":
+            continue
+        qubits, read, written = _touched(circ, i)
+        t = max([ready.get(q, 0.0) for q in qubits] + [bit.get(b, 0.0) + (T_FF if name == "if_else" else 0.0) for b in read], default=0.0)
+        t += T_COPY if name == "store" else 0.0 if name == "if_else" else flat[name][None].duration
+        ready.update(dict.fromkeys(qubits, t))
+        bit.update(dict.fromkeys(written, t))
+        end = max(end, t)
+    return max(0.0, (length(circ, flat)[0] - end) * 1e9)
