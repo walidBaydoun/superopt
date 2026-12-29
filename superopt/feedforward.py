@@ -133,6 +133,7 @@ class _Writer:
         self.wire = list(range(self.n))                              # current wire of each program qubit
         self.holds, self.pending = {}, set()                         # bit -> its wire; bits not measured yet
         self.free, self.replaced = [], 0
+        self.splits, self.zs = {}, []                                # hints for conversion_proof.check
         self._plan(window)
 
     def _plan(self, window):
@@ -226,6 +227,7 @@ class _Writer:
                     self.emit("cx", (wires[0], t))
                     continue
                 if g == "z":
+                    self.zs.append((len(self.ops), len(self.ops) + len(wires) + 1))
                     self.emit("h", (t,))
                 for w in wires:
                     self.emit("cx", (w, t))
@@ -279,12 +281,14 @@ class _Writer:
         self.measured(sorted(self.pending))
 
 
-def replace_feedforward(circuit, window=None, reuse=False):
+def replace_feedforward(circuit, window=None, reuse=False, zs=None):
     """(circuit with gates in place of feed-forward, where, number of replacements); where[q] is the
-    qubit of the new circuit that program qubit q ends on. See the module docstring."""
+    qubit of the new circuit that program qubit q ends on. zs: a list that gets the hints for conversion_proof.check. See the module docstring."""
     circuit = one_qubit_conditionals(circuit)
     w = _Writer(circuit, window, reuse)
     w.run()
+    if zs is not None:
+        zs.extend(w.zs)
     out = QuantumCircuit(w.n, global_phase=circuit.global_phase)
     out.add_bits(circuit.clbits)
     for reg in circuit.cregs:
@@ -297,9 +301,10 @@ def replace_feedforward(circuit, window=None, reuse=False):
     return out, w.wire, w.replaced
 
 
-def gate_versions(circuit, max_qubits):
+def gate_versions(circuit, max_qubits, proofs=None):
     """[(name, circuit)]: all conditionals replaced, and groups of 2, 4, 8, ... measurements, each with
-    new and with reused qubits; without repeats, and without those wider than max_qubits."""
+    new and with reused qubits; without repeats, and without those wider than max_qubits.
+    proofs: a dict that gets the arguments of conversion_proof.check for every name."""
     if not any(isinstance(i.operation, IfElseOp) for i in circuit.data):
         return []
     measures = circuit.count_ops().get("measure", 0)
@@ -307,7 +312,10 @@ def gate_versions(circuit, max_qubits):
     out = []
     for window in windows:
         for reuse in (False, True):
-            new, _, replaced = replace_feedforward(circuit, window, reuse)
+            zs = []
+            new, where, replaced = replace_feedforward(circuit, window, reuse, zs)
             if replaced and new.num_qubits <= max_qubits and not any(new == c for _, c in out):
                 out.append((f"gates {window or 'all'}{' reuse' if reuse else ''}", new))
+                if proofs is not None:
+                    proofs[out[-1][0]] = (circuit, new, where, None, False, zs)
     return out

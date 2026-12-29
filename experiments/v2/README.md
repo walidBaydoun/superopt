@@ -2794,6 +2794,15 @@ Two circuits are the same in both versions and count as no gain. On IBM's own sc
   machine, whose Qiskit mapping differs from the laptop's on 100 of the 180 circuits.
 * The time model lets conditionals on different qubits overlap. IBM merges readouts into groups and lets no conditional run
   while a group is processed, so the model's times for circuits with many conditionals are not reliable (Section 16.17).
+* Until 2026-12-28 the bits of an instruction were read from its list of bits, which a
+  `store` never fills in and an `if_else` or `switch` built by hand need not. A measurement
+  could then pass an instruction that reads its bit, and the replay accepted it, since it
+  took the bits from the same record. In quick mode the mapper could do the same with a copy
+  of a bit. Now `qiskit_fixes.instruction_bits` finds the bits in the instruction, and
+  `certify.check_circuits` finds them again by its own code and compares the record with the
+  input and output circuits (`tests/test_missing_bits.py`). None of the stored circuits that
+  were scanned has such an `if_else`, or a `store` of an expression. A program with a `store`
+  of an expression still stops at the time estimate of the full compilers.
 * Durations are modeled; the noise simulations of the report were not redone.
 * The population gains (Section 8) hold for the stated populations: every circuit of
   at most 4 operations on up to 4 qubits (exact), and the random and uniform pools

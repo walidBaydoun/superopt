@@ -19,6 +19,7 @@ from qiskit.dagcircuit import DAGCircuit
 from qiskit.transpiler import Layout
 
 from .native import _doubles, _ints, _longs, library
+from .qiskit_fixes import instruction_bits
 from .search_rewrite import DURATION_PS, T_FF, _VIRTUAL, _body_ps, _gate_ps
 
 PLAIN, FREE, CX, CZ, SWAP, CONDITIONAL, RESET = range(7)             # mapper.cpp's Kind
@@ -52,9 +53,10 @@ def _describe(dag):
         elif blocks:
             kind, time = CONDITIONAL, max((_body_ps(b) for b in blocks if b is not None), default=0)
         else:
-            kind, time = _KIND.get(name, PLAIN), _gate_ps(name, n)
-        heads += [kind, n, len(node.cargs), n == 2 and name != "barrier"]
-        wires += [qubit[q] for q in node.qargs] + [bit[c] for c in node.cargs]
+            kind, time = _KIND.get(name, PLAIN), DURATION_PS["copy"] if name == "store" else _gate_ps(name, n)
+        bits = instruction_bits(op, node.cargs)      # a store does not list its bits
+        heads += [kind, n, len(bits), n == 2 and name != "barrier"]
+        wires += [qubit[q] for q in node.qargs] + [bit[c] for c in bits]
         ps.append(time)
     return nodes, heads, wires, ps
 
@@ -94,7 +96,7 @@ class Routing:
             raise MapperError("an instruction is missing or repeated")
         last = {}
         for x in order:                              # nodes are numbered in an order the wires allow
-            for w in (*self.nodes[x].qargs, *self.nodes[x].cargs):
+            for w in (*self.nodes[x].qargs, *instruction_bits(self.nodes[x].op, self.nodes[x].cargs)):
                 if last.get(w, -1) > x:
                     raise MapperError("two instructions on a wire changed places")
                 last[w] = x

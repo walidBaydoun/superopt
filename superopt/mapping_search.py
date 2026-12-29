@@ -50,6 +50,7 @@ from .feedforward import gate_versions
 from .mapper import mappings
 from .physical_search import PhysicalSearchPass, check_proof, kingston_couplings
 from .rewrite_pass import DynamicRulesPass
+from .qiskit_fixes import attach_condition_bits, instruction_bits
 from .search_rewrite import DURATION_PS, T_FF, _VIRTUAL, _body_ps, _gate_ps
 
 VERSIONS = ("input", "greedy", "search")
@@ -83,7 +84,7 @@ def routed_time(dag, pair_ps):
                 end = max(get(a, 0), get(b, 0) + side) + cz
                 ready[a], ready[b] = end, end + side
         elif getattr(op, "blocks", None):
-            start = max([get(w, 0) for w in q] + [get(c, 0) + T_FF for c in node.cargs])
+            start = max([get(w, 0) for w in q] + [get(c, 0) + T_FF for c in instruction_bits(op, node.cargs)])
             end = start + max((_body_ps(b) for b in op.blocks if b is not None), default=0)
             for w in q:
                 ready[w] = end
@@ -279,7 +280,7 @@ def circuit_versions(circuit, table, alternatives=None, names=VERSIONS, check=Tr
             rules = DynamicRulesPass(table, objective="duration", angles=angles, **({"matcher": "graph"} | opts))
             pm = PassManager([rules])
             res = pm.run(circuit.copy())
-            proof = (name, pm.property_set["dynamic_rules_log"], pm.property_set["dynamic_rules_certificate"])
+            proof = (name, pm.property_set["dynamic_rules_log"], pm.property_set["dynamic_rules_certificate"], pm.property_set["dynamic_rules_circuits"])
             if proofs is not None:
                 proofs[name] = proof
             elif check:
@@ -335,6 +336,7 @@ def search_mappings(circuit, target, seed, table, alternatives=None, measure=Non
     if quick:
         return search_mappings(circuit, target, seed, table, alternatives, measure, versions, tries, within=within, physical=physical,
                                prepend_resets=prepend_resets, check=check, gates=gates, angles=angles, **QUICK)
+    circuit = attach_condition_bits(circuit)         # a _Closed conditional shows SabreLayout only the bits that it lists
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
     pairs, pair_ps = kingston_couplings(target)

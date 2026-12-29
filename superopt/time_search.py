@@ -26,7 +26,8 @@ With `gates` > 0, a dynamic circuit also competes in forms with quantum gates in
 feed-forward (feedforward.py). Every form is routed with little effort, and the `gates` fastest go through
 steps 1 to 3 as further inputs.
 
-Proof: the output's rewrites as in search_mappings; every routing that is finished is proved equal to its version, at any
+Proof: a form of a dynamic circuit (split conditionals, or gates in place of feed-forward) is proved to be the program by conversion_proof.py, and is not
+used without that proof; the output's rewrites as in search_mappings; every routing that is finished is proved equal to its version, at any
 width, by time_router.Routed.check. A circuit with an instruction the router does not know falls back
 to search_mappings.
 """
@@ -36,11 +37,14 @@ from concurrent.futures import ThreadPoolExecutor
 
 from qiskit.transpiler import PassManager
 
+from . import conditionals as split_conditionals
+from .conversion_proof import NotProved, check as check_conversion, check_separate
 from .feedforward import gate_versions, one_qubit_conditionals
-from .feedforward_time import length
+from .feedforward_time import length, waiting
 from .mapping_search import SEARCH, VERSIONS, UseMapping, _pass_manager, check_proof, circuit_versions, search_mappings
 from .parity import check as check_parity, rewrite
 from .physical_search import PhysicalSearchPass, kingston_couplings
+from .qiskit_fixes import attach_condition_bits
 from .time_order import in_time_order, same_circuit
 from .time_router import Device, Problem, Routed, search
 
@@ -82,16 +86,18 @@ def _ordered(circuit, target):
 
 def search_times(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS, finish=3,
                  within=1.05, effort=1.0, rules=True, prepend_resets="ancillas", check=True, gates=0, angles=True, parity=PARITY,
-                 time_order=False, feedforward=False, accept=None):
+                 time_order=False, feedforward=False, accept=None, conditionals=False):
     """(circuit, time, report), like mapping_search.search_mappings; see the module docstring.
 
     effort: how many routings are tried; 1 means at most 250 starts and 3,000 local steps per version, fewer for long circuits.
     rules=False: no rule at all, neither before nor after routing (to measure what they add).
     parity: how many rewrites of the input by parities (parity.py) are tried, before routing and, if any, after it; 0 leaves them out.
     feedforward=True: see the module docstring. The time returned is then IBM's by feedforward_time.length, for a circuit with a conditional.
+    conditionals=True: every kind of conditional is split so that the rules can match it, and `gates` also tries the rules of free_phases.py (conditionals.py).
     accept: a function that says whether the device takes a finished circuit (IBM documents no copies of bits, for example). The fastest circuit that it
     accepts is returned; level 3's own circuit is always among the candidates. If it accepts none, the fastest of all is returned.
     time_order=True: the output in time order instead of the order in which the passes left it."""
+    circuit = attach_condition_bits(circuit)
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
     forms_finish = 2
@@ -108,6 +114,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     names = versions if rules else ("input",)
     results, seconds = [], {"o3": 0.0, "versions": 0.0, "routing": 0.0, "finish": 0.0, "proof": 0.0}
     used = []                                        # the proofs behind each result: (function, arguments)
+    origin = []                                      # those of the form that is worked on: it is the program (conversion_proof.py)
 
     def clock(name, start):
         seconds[name] += time.perf_counter() - start
@@ -119,7 +126,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         clock("o3" if mapping is None else "finish", t)
         refused = accept is not None and not accept(out)
         results.append((refused, end, len(results), out, {**label, "time": end, "routed": routed, **({"refused": True} if refused else {})}))
-        used.append((proof or []) + (after.proofs if after else []))
+        used.append(([] if mapping is None else list(origin)) + (proof or []) + (after.proofs if after else []))
 
     def candidates(form, source, keep):
         """Steps 1 to 3 for one input."""
@@ -178,7 +185,13 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
 
     start = time.perf_counter()
     split = one_qubit_conditionals(circuit)          # the router only takes conditionals on one qubit
-    if not Problem(_prepared(split, target, seed)).known:
+    easy_splits, gate_proofs, new_proofs = {}, {}, {}
+    easy = split_conditionals.simple(circuit, easy_splits) if conditionals and "if_else" in circuit.count_ops() else None
+    if easy is not None and (easy == split or not Problem(_prepared(easy, target, seed)).known):
+        easy = None
+    new_forms = [v for v in split_conditionals.versions(circuit, target.num_qubits, new_proofs) if Problem(_prepared(v[1], target, seed)).known] if conditionals and gates else []
+    known = Problem(_prepared(split, target, seed)).known
+    if not known and easy is None and not new_forms:
         out, end, report = search_mappings(circuit, target, seed, table, alternatives, measure, versions, finish=finish, within=within,
                                            physical=rules, prepend_resets=prepend_resets, check=check, gates=gates, fast=True, angles=angles)
         if accept is None or accept(out):
@@ -186,26 +199,42 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
         return (_ordered(results[0][3], target) if time_order else results[0][3]), results[0][1], {**report, "best": results[0][4]}
     finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
-    candidates(None, split, finish)
+    separate = [(check_separate, (circuit, split))]
+    if known:
+        origin[:] = separate
+        candidates(None, split, finish)
+    if easy is not None:
+        origin[:] = [(check_conversion, (circuit, easy, None, easy_splits, True))]
+        candidates("simple", easy, finish)
     if gates:
-        t, forms = time.perf_counter(), []
-        for i, (name, form) in enumerate(gate_versions(split, target.num_qubits)):
-            problem = Problem(_prepared(form, target, seed))
-            found = problem.known and search(problem, device, seed, FORM_EFFORT, 1)
-            if found:
-                forms.append((found[0][0], i, name, form))
-        forms.sort(key=lambda f: f[:2])
-        clock("routing", t)
-        for ns, _, name, form in forms[:gates]:
-            if ns <= FORM_WITHIN * forms[0][0]:
-                candidates(name, form, forms_finish)
-    _, end, number, best, label = min(results, key=lambda r: r[:3])
-    t = time.perf_counter()
-    if check:                                        # the output's rewrites; the other candidates are dropped
-        for prove, proof in used[number]:
-            prove(*proof)
+        tried = []
+        # the new rules' forms compete apart: nothing is lost
+        for group, clock_of, proofs, first in ((gate_versions(split, target.num_qubits, gate_proofs), None, gate_proofs, separate), (new_forms, waiting, new_proofs, [])):
+            t, forms = time.perf_counter(), []
+            for i, (name, form) in enumerate(group):
+                if any(form == f for f in tried):
+                    continue
+                problem = Problem(_prepared(form, target, seed))
+                found = problem.known and search(problem, device, seed, FORM_EFFORT, 1)
+                if found:
+                    forms.append((found[0][0] + (clock_of(form) if clock_of else 0), i, name, form))
+            forms.sort(key=lambda f: f[:2])
+            clock("routing", t)
+            for ns, _, name, form in forms[:gates]:
+                if ns <= FORM_WITHIN * forms[0][0]:
+                    tried.append(form)
+                    origin[:] = first + [(check_conversion, proofs[name])]
+                    candidates(name, form, forms_finish)
+    t, unproved = time.perf_counter(), 0
+    for _, end, number, best, label in sorted(results, key=lambda r: r[:3]):      # level 3's own circuit is one of them and needs no proof
+        try:
+            for prove, proof in used[number] if check else ():       # the output's conversion and rewrites; the other candidates are dropped
+                prove(*proof)
+            break
+        except NotProved:                            # a conversion without a proof is not used
+            unproved += 1
     clock("proof", t)
     if time_order:
         best = _ordered(best, target)
-    return best, end, {"candidates": [r[4] for r in results], "best": label, "seconds": time.perf_counter() - start,
+    return best, end, {"candidates": [r[4] for r in results], "best": label, "unproved": unproved, "seconds": time.perf_counter() - start,
                        "seconds_by_step": {k: round(v, 3) for k, v in seconds.items()}}
