@@ -29,6 +29,11 @@ def measured():
             for at, r in T.rows_so_far(f["raw_qlin"]).items():
                 if at in rows and "error" not in rows[at]:
                     rows[at]["qlin"] = r["qlin"]
+        for at, r in T.rows_so_far(f["raw_without"]).items():        # candidates without a proof: see final_21.py
+            if at in rows and "error" not in r:
+                for a in ("final", "normal", "option"):
+                    if a in r:
+                        rows[at][a]["without"] = r[a]
         with open(f["rows"], "wb") as out, gzip.GzipFile("", "wb", fileobj=out, mtime=0) as fh:
             fh.write("".join(json.dumps(rows[k]) + "\n" for k in sorted(rows)).encode())
     with gzip.open(f["rows"], "rt") as fh:
@@ -140,7 +145,7 @@ def summary():
            "checks": {"outputs": len(outs), "not_legal": [[r["key"], r["seed"], a] for r, a, x in outs if not x["legal"]],
                       "simulated": len(far), "largest_distance": max((f[3] for f in far), default=None), "over_1e-9": [list(f) for f in far if f[3] > 1e-9],
                       "not_simulated_though_small": sorted({(r["key"], a, x["why"]) for r, a, x in outs if "why" in x}),
-                      "unproved_candidates": sum(x["unproved"] for _, _, x in outs),
+                      "outputs_with_unproved_candidates": sorted([r["key"], r["seed"], a, x["unproved"]] for r, a, x in outs if x["unproved"]),
                       "longer_than_o3": [[r["key"], r["seed"], a] for r, a, x in outs if x["ns"] > r["o3"]["ns"]],
                       "longer_than_without_the_step": [[r["key"], r["seed"], a] for r, a, x in outs if x["ns"] > x["without"]],
                       "no_step_differs_from_without": [[r["key"], r["no_step"]["ns"], r["final"]["without"]] for r in zero if r["no_step"]["ns"] != r["final"]["without"]],

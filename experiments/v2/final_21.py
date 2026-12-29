@@ -18,7 +18,9 @@ ARMS        o3        level 3 with the four extra passes, same seed (physical_se
                       circuits of the suite were found after the run had started; --part qlin adds that arm to their rows
             o3_time   suite and blind, the first 5 seeds: the fastest of as many level-3 runs with other seeds as fit in the compile time of `final`, at most 300
             2.1 without the step on the slowest path, for every arm and seed ("without"): the step only adds candidates, so the fastest of the others is what the same run gives
-                      without it. Seed 0 also runs `final` without the step (arm `no_step`): the two times have to be equal, and this gives its compile time and its CZs
+                      without it. Seed 0 also runs `final` without the step (arm `no_step`): the two times have to be equal, and this gives its compile time and its CZs.
+                      Added during the run: this fails where a candidate has no proof and is dropped ("unproved" is above 0; first seen on ghz_dynamic_64). --part without compiles
+                      those outputs again without the step, and that time counts
             router, rules     suite and blind, seed 0, to see where the saving comes from: no rule, no rewrite by parities and no step; then with the rules
             quspect, MIRAGE and version 2.0 are not run again: their stored rows count, since the time of a finished circuit does not depend on the machine
 RESULTS     The measures of the report's tables, fixed here before the run:
@@ -36,6 +38,7 @@ CHECKS      Every output on Kingston's gates and couplers. Inputs with at most 1
   python experiments/v2/final_21.py --part select            # the list; the inputs are those of the sections above
   python experiments/v2/final_21.py --part run --workers 6 --share light --full-speed      # a laptop with little free memory
   python experiments/v2/final_21.py --part run --workers 4 --share heavy                   # a 4-core cloud machine with 16 GB
+  python experiments/v2/final_21.py --part without --workers 4
   python experiments/v2/final_21.py --part qlin
   python experiments/v2/final_21.py --part verify --workers 4
   python experiments/v2/final_21.py --part summary
@@ -66,7 +69,7 @@ def files():
     import final_compare  # noqa: F401  first: sets the paths
     import physical_search as P
     return {k: os.path.join(P.RESULTS, "final_21" + v) for k, v in {"list": "_circuits.json", "rows": "_rows.jsonl.gz", "verify": "_verify.json", "out": ".json", "suite_qlin": "_qlin_suite.tgz"}.items()} | {
-        "raw": os.path.join(P.CKPT, "final_21.jsonl"), "raw_qlin": os.path.join(P.CKPT, "final_21_qlin.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
+        "raw": os.path.join(P.CKPT, "final_21.jsonl"), "raw_qlin": os.path.join(P.CKPT, "final_21_qlin.jsonl"), "raw_without": os.path.join(P.CKPT, "final_21_without.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
 
 
 def listed():
@@ -170,10 +173,12 @@ def serve():
             far, how = None, f"{type(e).__name__}: {e}"[:100]
         return {"distance": far} if far else {"distance": None, "why": how}
 
-    def job(key, seed):
+    def job(key, seed, again=None):
         c, pre = info[key], P.load(os.path.join(P.PRE, key))
         ibm = c.get("clock") == "ibm"
         base = {} if not c["conditional"] else DYNAMIC if ibm else {**DYNAMIC, "feedforward": False}
+        if again:                                                    # these arms without the step
+            return {"key": key, "seed": seed, **{a: compiled(pre, seed, {**base, **{"final": {}, "normal": {"gates": 0}, "option": {"conditionals": True}}[a]})[1]["ns"] for a in again}}
         row = {"key": key, "seed": seed, "o3": described(*level_3(pre, seed, ibm))}
         arms = {"final": {"critical": True}}
         if c["conditional"]:
@@ -208,10 +213,10 @@ def serve():
     compiled(bell, 0, {"critical": True})                            # loads and compiles our own code; that is nobody's compile time
     print("ready", flush=True)
     for line in sys.stdin:
-        key, seed = json.loads(line)
+        key, seed, *again = json.loads(line)
         start = time.perf_counter()
         try:
-            row = job(key, seed)
+            row = job(key, seed, *again)
         except Exception as e:
             row = {"key": key, "seed": seed, "error": f"{type(e).__name__}: {e}"[:300], "traceback": traceback.format_exc()[-1500:]}
         print(json.dumps({**row, "wall_s": round(time.perf_counter() - start, 1)}), flush=True)
@@ -320,6 +325,26 @@ def run(workers, seeds, heavy, only=None, share=None):
                 t.join()
 
 
+def without(workers):
+    """The outputs with a candidate that was dropped for want of a proof, compiled again without the step."""
+    from concurrent.futures import ThreadPoolExecutor
+    f = files()
+    done = rows_so_far(f["raw_without"])
+    jobs = [(*at, [a for a in ("final", "normal", "option") if r.get(a, {}).get("unproved")]) for at, r in sorted(rows_so_far(f["raw"]).items()) if at not in done]
+    jobs, lock = [j for j in jobs if j[2]], threading.Lock()
+    print(len(jobs), "jobs", flush=True)
+
+    def one(j):
+        server = Server()
+        row = server.ask(*j)
+        server.close()
+        with lock, open(f["raw_without"], "a") as fh:
+            fh.write(json.dumps(row) + "\n")
+        print(json.dumps(row), flush=True)
+    with ThreadPoolExecutor(workers) as pool:
+        list(pool.map(one, jobs))
+
+
 def add_qlin(seeds):
     """The arm qlin for the circuits of the suite: its programs were made for Section 16 and are in results/final_21_qlin_suite.tgz."""
     import tarfile
@@ -386,7 +411,7 @@ def verify(workers):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--part", required=True, choices=["select", "run", "qlin", "verify", "summary", "serve"])
+    ap.add_argument("--part", required=True, choices=["select", "run", "without", "qlin", "verify", "summary", "serve"])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seeds", type=int, default=SEEDS)
     ap.add_argument("--heavy", type=int, default=2, help="how many of the heaviest circuits may run at once")
@@ -398,6 +423,8 @@ def main():
     if a.part == "run":
         Server.fast = a.full_speed
         run(a.workers, a.seeds, a.heavy, set(a.only) if a.only else None, a.share)
+    elif a.part == "without":
+        without(a.workers)
     elif a.part == "qlin":
         add_qlin(a.seeds)
     elif a.part == "verify":
