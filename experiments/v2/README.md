@@ -2823,6 +2823,35 @@ run again with all seeds (`if_option_fixed.py`, 108 runs, no error, no refused r
 Of the earlier tests' stored inputs, 15 circuits have a two-qubit gate inside a conditional (14 of Section 16.10, 1 of the blind test). Compiled before and after the fixes with seeds 0 to 2 (the blind test's circuit with seed 0 only), only `random_dynamic_8`
 changes, by 0.6% in one seed of three. `feedforward_time.length` still cannot time a conditional inside a conditional, so `feedforward=True` stops on such a program (`qlin_hand_decode_reset`).
 
+### 16.24 The slowest path, built again (`critical_test.py`)
+
+**Status: the rules, the list of circuits and the code are fixed here; no circuit of the list has been compiled with the new step yet.**
+
+**The idea.** A circuit takes as long as its slowest chain of gates. The rules and the parity rewrites replace pieces by cheaper ones, and count every gate. But a gate beside the slowest chain costs no
+time. So a piece of the slowest chain may be built with more gates if they run side by side, and nothing else needs to change.
+
+**The change** (`superopt/critical_path.py`, `superopt/native/critical.cpp`, `search_times(..., critical=True)`, off by default). The step takes a circuit in the device's gates and
+1. picks a group of neighbouring CZs, at most 10 of them on at most 4 wires, that holds a piece of the slowest chain. The group may have Hadamards inside as long as every CZ in it can be read as a CNOT or a CZ, and rotations about Z;
+2. searches for another network of CNOTs and CZs on the same couplers that moves the same parities and turns the same phases, for the earliest end of the whole circuit. The clock is the device's: each coupler's
+   own CZ time, 32 ns for a pulse, measurements, resets and conditionals. Up to 3 more CZs than before are allowed;
+3. goes on until 1,000 groups in a row bring nothing. With more effort it then writes commuting CZs in another order and starts again, 12 times.
+
+In the joint search the step is used twice. *At the end*: every finished circuit within 10% of the fastest gets it, and the best two get it again with more effort. *At the start*: it makes a shallower version of the input, as if every
+pair of qubits had a coupler. If a short routing search finds that promising, it is routed and finished beside the input, in places of its own. All candidates of 2.1 stay in the race.
+
+**Proof.** The compiled search is not trusted. It returns every step, and `critical_path.check` proves in Python that each new group does the same as the old one and that the steps join up, for any width and with measurements and conditionals
+in the circuit. An output without that proof is not used. The tests compare the proof's normal form with exact matrices on all 19,607 lists of up to 5 gates from a small set, and 60 random circuits with conditionals, resets and copied bits by
+simulation.
+
+**What is known.** Building groups of CNOTs and rotations again is known (Section 16.14), also after routing and for depth: SSR (arXiv 2503.03227) does it with SAT for blocks of CNOTs only, HOPPS (arXiv 2511.18770) for the number or the
+depth of CNOTs. quspect (arXiv 2611.22315) keeps a new region only if it has fewer two-qubit gates. We found no earlier work that picks the groups on the slowest path by the device's gate times, with the pulses, measurements and feed-forward in
+the clock, but this was a short search.
+
+**While building it**, on 43 circuits of the suite with seed 0, the outputs became 8.8% shorter than 2.1's (34 shorter, 9 the same) with as many CZ gates, in 1.9 times the processor time. On 13 dynamic circuits (Fourier transform, GHZ, phase estimation; `gates=4, feedforward=True`) they became 5.4% shorter
+(9 shorter, 4 the same) in 1.5 times the processor time. These circuits were used for tuning, so this is no evidence.
+No gain on Deutsch-Jozsa, Bernstein-Vazirani, W states, VQE's ansatz circuits and graph states: their chains of CZs are already as short as the coupling map lets them be. Tried and dropped: the rule pass once more after the step, random kicks, leaving out phases of qubits
+that are measured next, and an exact pulse count in the router (three times the compile time for a small gain).
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -2949,6 +2978,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/kingston_wait.py --part order`, `rehearse` (cloud, 4 cores), `check`, `wait --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 3 min; about 75 s of chip time | `results/kingston_wait_order.json`, `kingston_wait_order.qpy.gz`, `kingston_wait_rehearsal.json`, `checkpoints/v2/kingston/` |
 | `timing_export.py --library qualtran`, `pennylane`, `own` (one environment each), then `python experiments/v2/timing_test_2.py --part compile --inputs DIR`, `choose`, `predict`, `check`, `timing2 --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 3 min; about 5 s of chip time | `results/timing_test_2_circuits.json`, `timing_test_2_circuits.qpy.gz`, `checkpoints/v2/kingston/` |
 | `python experiments/v2/timing_test.py --part circuits` (cloud, needs the outputs of `order_test.py --part run`), `check`, `timing --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 1 min; about 5 s of chip time | `results/timing_test_circuits.json`, `timing_test_circuits.qpy.gz`, `checkpoints/v2/kingston/` |
+| `python experiments/v2/critical_test.py --part run`, then `--part verify`, `--part summary` (cloud, 4 cores; needs the inputs of Sections 12, 16.7, 16.9, 16.10, 16.13, 16.14 and 16.23 in `checkpoints/v2/physical/pre/`) | about 3 h | `results/critical_test.json`, `critical_test_rows.jsonl.gz`, `critical_test_verify.json` |
 | `python experiments/v2/order_test.py --part chip`, `--part unpack`, `--part run --workers 2`, then `--part summary` (cloud, 4 cores; 4 workers run out of 16 GB on the largest circuits; needs the suites) | about 100 min | `results/order_test_chip.json`, `order_test.json`, `order_test_rows.jsonl.gz` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
