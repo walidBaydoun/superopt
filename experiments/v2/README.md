@@ -2730,7 +2730,7 @@ So the claim of Section 16.10 stands for the main version. Without the gates opt
 
 ### 16.22 Better answers on circuits that nobody picked? (`kingston_random.py`)
 
-**Status: circuits drawn and compiled, nothing sent to the chip.** The rules were pushed first (79b882e). Of 51 circuits drawn, 40 were kept; every compiled circuit gives the exact answers of its program in
+**Status: ran on 2026-12-28 and 2026-12-29, and both claims held.** With feed-forward alone, a gain is not shown. The rules were pushed first (79b882e). Of 51 circuits drawn, 40 were kept; every compiled circuit gives the exact answers of its program in
 simulation, before and after placement. Two of the 20 with feed-forward come out the same as O3's and count as no gain. Estimated chip time: about 87 s a day. After the draw only the rehearsal's
 number of shots was changed (100 instead of 1,000, it took too long); its result is a simulation, not a hardware result (`results/kingston_random_rehearsal.json`).
 
@@ -2742,6 +2742,27 @@ The script's docstring has all rules.
 For this 2.1 has a new option, `search_times(accept=...)`: a function that says which finished circuits the device takes. Before, 9 of 20 trial circuits with feed-forward came out with a copy of a
 bit or a condition on several bits, which IBM does not document. The rules that write such copies are left out with `PackedTable.without("copy")` and `Alternatives.without("copy")`.
 In a trial with 5 other random circuits with feed-forward this left no candidate refused, where filtering alone had returned O3's circuit for two of the five.
+
+**Results**, answer quality of ours minus O3's, mean of both days (`results/kingston_random_summary.json` has every circuit; IBM's raw results are not published here):
+
+| | circuits | mean gain | 95% interval | better / worse |
+|---|---:|---:|---|---:|
+| **claim 1: all, no error suppression** | 40 | **+0.037** | 0.007 to 0.067 | 29 / 9 |
+| of these, without feed-forward | 20 | +0.030 | 0.018 to 0.042 | 17 / 3 |
+| of these, with feed-forward | 20 | +0.044 | -0.015 to 0.104 | 12 / 6 |
+| **claim 2: without feed-forward, decoupling in both** | 20 | **+0.033** | 0.018 to 0.046 | 16 / 4 |
+
+Two circuits are the same in both versions and count as no gain. On IBM's own schedule ours are shorter on all 38 circuits that ran: 30% on average without feed-forward, 26% with it.
+
+* **By day**, all 40: +0.027 (0.002 to 0.060), then +0.047 (-0.001 to 0.095). Without feed-forward the two days agree: +0.032 and +0.029.
+* **Claim 1 leans on a bad spot of the chip.** On the second day six circuits with feed-forward, five of O3's and one of ours, lost more than 0.2 against the first day, and all six were placed on qubit 79. The
+  calibration did not show it, and that this qubit is the cause is not proved. Two checks made after the data were seen, which do not change the verdict: without the 8 circuits that touched
+  qubit 79 the gain is +0.026 (0.004 to 0.052); with only the first day for those 8 it is +0.020 (-0.001 to 0.043), which includes 0.
+* **Single circuits repeat poorly** (correlation of the gains between the days 0.19). The largest gain of the first day, 0.51 on `feedback_14`, was 0.14 on the second, when O3's circuit was on other qubits.
+  `feedback_6` loses about 0.095 on both days; ours has 79 CZ gates there, O3's 31.
+* **Decoupling** did not raise the mean quality of either version on either day.
+* So the supported statement is: better answers than O3's on random circuits without feed-forward, with and without decoupling; with feed-forward shorter, but no better answers shown. One chip, two days, at most
+  10 qubits.
 
 ## 17. Limitations
 
