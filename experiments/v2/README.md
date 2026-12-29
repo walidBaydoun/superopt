@@ -2481,7 +2481,7 @@ This section shows that the gain there is not special to that list.
 
 ### 16.16 A test on the real chip (`kingston_test.py`, `kingston_run.py`)
 
-**Result: both claims, fixed before the run, hold on `ibm_kingston` (2026-12-25).** On IBM's own schedule ours is shorter on 12 of 12 circuits, by 38% on average. The answers are better by 0.077 on average (95% interval 0.022 to 0.148), but only on 8 of 12 circuits,
+**Result: both claims, fixed before the run, hold on `ibm_kingston` (2026-12-25), and again in a repeat (2026-12-27, below).** On IBM's own schedule ours is shorter on 12 of 12 circuits, by 38% on average. The answers are better by 0.077 on average (95% interval 0.022 to 0.148), but only on 8 of 12 circuits,
 and a large part comes from one circuit. The claims, the circuits and the scripts were committed before any run. All results in the sections above are from the model.
 
 **Questions.** Does the real chip's schedule agree with the model's times? And are the answers of our shorter circuits closer to the exact ones? The second question is about errors, which the other tests leave out.
@@ -2551,8 +2551,218 @@ candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's for
 * **Shorter is not shown to mean more accurate.** Of the four circuits where ours has more CZ gates, only `tfim_3_4` gains; the other three, shorter by 16% to 51%, lose 0.009 on average.
 * **Three of our four dynamic circuits have no feed-forward left**: the gates option replaced all of it by CZ gates. Only `random_blocks_10_2` still has a conditional.
 * **Where the model is wrong: repeated feed-forward.** O3's `tfim_3_4` takes 24.84 us, not 14.76. IBM's schedule runs its seven rounds of readout, broadcast and conditional strictly one after another, about 3.2 us each. The model lets the rounds on the two measured qubits overlap.
-  With one or two rounds the model is off by at most 0.6 us. So the model's times for circuits with many rounds of feed-forward are too short, for every tool that keeps the feed-forward, ours included. The model was not changed.
-* **Limits.** One chip, one day, 12 circuits of at most 10 qubits, chosen among those where the model already had ours clearly shorter; no error mitigation or dynamical decoupling.
+  With one or two rounds the model is off by at most 0.6 us. So the model's times for circuits with many rounds of feed-forward are too short, for every tool that keeps the feed-forward, ours included. Section 16.17 looked for a better rule, which a later check did not confirm.
+* **A repeat on a second day, fixed before it runs** (written on 2026-12-25 for 2026-12-26; moved to 2026-12-27 on the 27th, before any result of a repeat was seen). The same 72 compiled circuits, shots, order and script, once, with that day's calibration and choice of qubits. The two claims are judged on that day alone, by the same rules,
+  and reported next to the first day whatever they show. Two days and the same circuits: it tests whether the result depends on the day, not whether it holds for other circuits.
+* **The repeat (2026-12-27): both claims hold again**, judged on that day alone. 82 s of chip time.
+
+| Circuit | Answer quality 2026-12-25, O3 / ours | Gain | Answer quality 2026-12-27, O3 / ours | Gain |
+|---|---:|---:|---:|---:|
+| `cnot_pmh_10` | 0.373 / 0.549 | +0.176 | 0.410 / 0.595 | +0.185 |
+| `tfim_3_4` * | 0.336 / 0.719 | +0.383 | 0.570 / 0.714 | +0.144 |
+| `mcmt_vchain_10` | 0.489 / 0.643 | +0.155 | 0.555 / 0.694 | +0.139 |
+| `fermi_hubbard_6` | 0.844 / 0.826 | -0.018 | 0.798 / 0.883 | +0.086 |
+| `integer_comparator_2s_6` | 0.854 / 0.873 | +0.019 | 0.788 / 0.870 | +0.082 |
+| `random_blocks_10_2` | 0.753 / 0.805 | +0.052 | 0.705 / 0.786 | +0.081 |
+| `ghz_fusion_3_2` * | 0.861 / 0.857 | -0.004 | 0.784 / 0.856 | +0.072 |
+| `revlib_alu_v3_34` | 0.735 / 0.849 | +0.113 | 0.781 / 0.845 | +0.065 |
+| `logical_teleport_2` * | 0.898 / 0.880 | -0.018 | 0.838 / 0.888 | +0.050 |
+| `adder_qft_d00_6` | 0.741 / 0.804 | +0.064 | 0.724 / 0.759 | +0.035 |
+| `mcx_n_dirty_m15_6` * | 0.811 / 0.804 | -0.006 | 0.786 / 0.763 | -0.023 |
+| `mcx_n_dirty_i15_6` | 0.822 / 0.830 | +0.008 | 0.813 / 0.782 | -0.031 |
+
+  * Time: shorter on 12 of 12, 38% on average, as on the first day. This is no new evidence: the same compiled circuits get nearly the same schedule every day.
+  * Answers: +0.074 on average (0.039 to 0.108), better on 10 of 12; without `tfim_3_4` +0.067 (0.033 to 0.103). The gain of `tfim_3_4` fell from 0.383 to 0.144, so the first day's average leaned on it and the second day's does not.
+  * Single circuits change with the day: five of the twelve changed sign or stayed negative (`fermi_hubbard_6`, `logical_teleport_2` and `ghz_fusion_3_2` from loss to gain, `mcx_n_dirty_i15_6` from gain to loss, `mcx_n_dirty_m15_6` a loss on both). Only the average is a claim.
+  * On the four circuits where ours has more CZ gates: +0.089, 1 of 4 better, then +0.061, 3 of 4 better. Whether a shorter time alone gives better answers stays open.
+* **Limits.** One chip, two days, 12 circuits of at most 10 qubits, chosen among those where the model already had ours clearly shorter; no error mitigation or dynamical decoupling.
+
+### 16.17 Conditionals start in the order in which they are written (`time_order.py`, `order_test.py`): not confirmed
+
+**Correction, 2026-12-27: a check on the chip did not confirm the rule of this section. Do not use its `written` and `sorted` numbers.** The rule was read off the schedules of one circuit, O3's `tfim_3_4`. Three circuits with 16 to 18 conditionals then ran on `ibm_kingston`, as written and sorted (the plan is in Section 16.18).
+The predicted length was right for `tfim_3_4` only. For the other two it was wrong, and sorting did not make them shorter.
+
+* IBM's schedules show something else: readouts are merged into groups, and no conditional starts between a group's broadcast and about 2.7 us after its readouts begin. The number of groups sets the time. Which readouts are merged is not understood yet, so there is no corrected model to replace this one.
+* The usual model of the earlier sections has no such groups either, so **its times for circuits with many conditionals are not reliable**, for any tool; the repetition codes are the extreme case. Circuits without conditionals are not affected (Section 16.16).
+* `search_times` no longer sorts its output unless `time_order=True` is given.
+
+The rest of the section is kept as it was written before the check.
+
+---
+
+**What IBM's schedules show** (the compiled circuits of Section 16.16, both days). Two things are missing in the time model of all earlier sections:
+
+* A conditional does not start before one that is written earlier, even if it acts on other qubits and its bit was ready long ago. A circuit has many equal written orders, and Qiskit does not choose among them by time, so the order can cost whole rounds of feed-forward.
+* At least 28 ns pass between a conditional's gate and the next gate on that qubit, and at least 56 ns between the gates of two conditionals.
+
+`time_order.written_duration` adds both. Error against IBM's schedule on the 15 compiled circuits with a conditional, two days (`--part chip`):
+
+| time model | largest error | mean error | O3's `tfim_3_4` (IBM: 24.84 us) |
+|---|---:|---:|---:|
+| usual | 40.8% | 11.6% | 14.72 us |
+| corrected | 12.0% | 4.7% | 23.41 us |
+
+This is a fit, not a test: the two rules were read off the same schedules, and the large improvement comes from one circuit, `tfim_3_4`. The remaining 12% is ours of `random_blocks_10_2`, where IBM starts the final readouts together with an earlier one.
+
+**The pass.** `time_order.in_time_order` sorts the instructions by when they could start. Only instructions that share no qubit, and no bit that one of them writes, change places, and `same_circuit` checks this on every output.
+`search_times` now does it as its last step (`time_order=False` turns it off). The time that the optimizer reports does not change, because it never contained the waiting.
+
+**The earlier comparisons with the corrected time.** All dynamic circuits of Sections 12, 16.7, 16.10 and 16.13, seeds 0 to 2, today's optimizer. `written` is the tool's own order, `sorted` the order after the pass, which every tool could use. The numbers under `usual` differ from those sections because the optimizer has improved since.
+The circuits were all used before, so this corrects results and is no new evidence. Two of the 124 circuits have a measurement or a reset inside a conditional, which IBM's chips do not run, and are left out.
+
+Ratio of ours to qlin's length (95% interval), wins / ties / losses, verdict by the rule of Section 16.10:
+
+| circuits | ours | usual | written | sorted |
+|---|---|---:|---:|---:|
+| dynamic test, 50 | with gates | 0.726 (0.673 to 0.766), 45/5/0, holds | 0.733 (0.676 to 0.775), 45/5/0, holds | 0.727 (0.673 to 0.766), 45/5/0, holds |
+| | normal | 1.007 (0.893 to 1.094), 29/5/16, fails | 1.030 (0.903 to 1.126), 29/5/16, fails | 1.011 (0.896 to 1.099), 29/5/16, fails |
+| conditionals test, 27 | with gates | 0.677 (0.561 to 0.813), 27/0/0, holds | 0.680 (0.566 to 0.812), 27/0/0, holds | 0.677 (0.560 to 0.812), 27/0/0, holds |
+| | normal | 0.875 (0.752 to 1.086), 19/0/8, not shown | 0.898 (0.757 to 1.149), 19/0/8, not shown | 0.878 (0.753 to 1.094), 19/0/8, not shown |
+| blind test, 23 dynamic | with gates | 0.670 (0.579 to 0.787), 23/0/0, holds | **1.046 (0.615 to 1.372), 17/0/6, fails** | 0.666 (0.583 to 0.788), 23/0/0, holds |
+| | normal | 0.755 (0.632 to 1.093), 17/2/4, not shown | **1.180 (0.723 to 1.478), 11/2/10, fails** | 0.752 (0.631 to 1.100), 17/2/4, not shown |
+
+Mean cut against O3, both sides timed the same way:
+
+| circuits | with gates: usual / written / sorted | normal: usual / written / sorted |
+|---|---:|---:|
+| dynamic test, 50 | 38.1 / 37.9 / 38.2% | 20.3 / 19.5 / 20.3% |
+| conditionals test, 27 | 39.5 / 39.6 / 39.8% | 22.2 / 19.6 / 22.2% |
+| blind test, 23 dynamic | 37.6 / **-27.8** / 38.2% | 28.7 / **-36.8** / 29.2% |
+| suite, 22 dynamic | 61.4 / 62.4 / 62.5% | 42.1 / 41.6 / 41.8% |
+
+* **The loss is in the repetition codes.** For `qec_repetition11_0` ours takes 18.2 us by the usual time, 378.6 us as written and 39.8 us sorted; O3's takes 37.0, 81.9 and 81.5 us. Our optimizer writes one conditional per qubit (4,246 where O3 has 1,023), so a bad order costs it more.
+  On the 12 other circuits of the blind test ours with gates cuts 41.6% (usual), 40.5% (written) and 41.7% (sorted).
+* **Even sorted, circuits with very many conditionals take longer than we said**, for every tool: up to 2.2 times on the largest repetition codes, because of the 28 ns.
+
+**What was changed after seeing results.** A first run was stopped after 134 of its rows had been looked at. The pass then kept the order of two reads of one bit, so it could not help repetition codes, and the time lacked the 28 ns. Both were changed, the optimizer was not, and all rows were computed again. The questions about `written` were fixed before any run; the comparisons under `sorted` were added then.
+
+**Limits.** (1) Whether IBM's compiler keeps the order of a sorted circuit is not known; a chip job of a few seconds can show it. If it does not, the time of a circuit with many conditionals is not ours to choose, and `written` is the better guess. (2) The rules come from circuits with at most 16 conditionals; using them for thousands is an extrapolation.
+(3) The report's dynamic numbers use the usual time and were not changed.
+
+### 16.18 Is a shorter time alone worth it? (`kingston_wait.py`)
+
+**Status: the jobs ran on 2026-12-27, after this plan was pushed. The check of the order is used in Section 16.17; the results of the test on waiting are not published here yet.**
+
+**The plan, written on 2026-12-27 before anything of this ran on the chip.** The tests of Section 16.16 compared circuits that differ in time and in gates. Here our circuit runs twice on the same qubits with the same gates in the same order: `fast`, as it is, and `slow`,
+with waiting added until it takes as long as O3's circuit took on IBM's schedule. Every start time is multiplied by one factor, so the waiting is spread evenly. O3's circuit runs next to them.
+
+* **Circuits:** 11 of the 12 of Section 16.16 (`random_blocks_10_2` has a conditional left, around which waiting is not under our control), seeds 0 to 2, 2 x 1,000 shots, in the order o3 fast slow, slow fast o3.
+* **Claim:** a shorter time alone gives better answers. It holds if the mean of `fast - slow` over the circuits is above 0 with its 95% interval and `fast` is better on more than half of them. It is invalid if one of IBM's schedules is more than 5% off the planned length.
+* **Without a claim:** `slow - o3`, what is left at equal time, and the share of time in our lead.
+* **The order of conditionals** (open in Section 16.17): three circuits with 16 to 18 conditionals, as written and in time order, 100 shots, for IBM's schedule only. The rule is in the docstring. The repetition codes cannot be tested: ours condition on an XOR of bits, which IBM's documentation does not allow for.
+
+| predicted length (us) | conditionals | as written | in time order |
+|---|---:|---:|---:|
+| `dynamarq_tfim_3_4`, O3's | 16 | 24.3 | 15.4 |
+| `stim_color_code_3_3`, ours | 18 | 16.7 | 10.1 |
+| `textbook_random_blocks_10_4`, ours | 18 | 16.5 | 14.1 |
+
+A rehearsal on a simulator with the stored calibration's noise (`results/kingston_wait_rehearsal.json`; **not a hardware result**) gives +0.055 (0.030 to 0.085) for `fast - slow`, better on 11 of 11, and -0.017 (-0.034 to 0.001) for `slow - o3`. So a positive sign is expected, because qubits do decay;
+the open questions are how large the effect is on the chip and how much of our lead it explains. The estimate is about 75 s of chip time.
+
+### 16.19 A model of IBM's schedule with groups of readouts, and its test (`feedforward_time.py`, `timing_test.py`)
+
+**Status: ran on 2026-12-27, and the claim failed.** Too few circuits were within 5%. The model was corrected afterwards, so `feedforward_time.py` is no longer the version
+that was tested (that one is in 8253b63), and these 61 circuits are no test of the new one. The schedules are not published here yet.
+
+`superopt/feedforward_time.py` replaces the wrong rule of Section 16.17. IBM's schedules show that readouts are merged into groups that start together,
+that such a group is a boundary for all qubits, and that the number of groups decides the time. The model's rules and constants were read from the schedules
+of six families of circuits, and it fits those within 2%. That proves nothing, and two of its rules rest on one circuit each.
+
+The test: 61 compiled circuits that the model was not built from, with the predictions stored in `results/timing_test_circuits.json` before the job is sent.
+Dynamic circuits of our earlier comparisons, as O3 and as our optimizer compile them, 10 shots each, IBM's schedule only. The claim holds if the mean error is at most
+5%, at least 90% of the circuits are within 5%, and the model is nearer than the usual one on at least 90% of the 27 circuits where the two differ by more than 5%.
+Six circuits with 120 or 496 conditionals go in a second job, because IBM may refuse them, and do not count.
+
+**Limit.** Our circuits for repetition codes condition on an XOR of bits, which IBM's documentation does not allow for, so their times stay unchecked either way.
+
+### 16.20 The second and last test of the timing model (`timing_export.py`, `timing_test_2.py`)
+
+**Status: ran on 2026-12-27, and the claim held.** The schedules are not published here yet. In every circuit that was more than 5% off, the model had merged the wrong readouts.
+
+The correction replaced several rules by one: a CZ gate, alone or inside a conditional, cannot start until about 450 ns after the bits of a readout group are known or after a conditional,
+while everything else starts within about 80 ns. The corrected model fits the schedules it was read from, which again proves nothing.
+
+The test: 114 compiled circuits from 67 new inputs, chosen and compiled before the corrected model was written (2e294f1): 24 random dynamic circuits, 16 known constructions
+at new sizes, and arithmetic of Qualtran and PennyLane at sizes that no chip test had. Claim as in 16.19: mean error at most 5%, at least 90% of the circuits within 5%, and nearer than the usual
+model on at least 90% of the 91 circuits where the two differ by more than 5%. The predictions are in `results/timing_test_2_circuits.json`. If the claim fails, the model does not go into the optimizer.
+
+### 16.21 Version 2.1: choosing by IBM's time (`feedforward_test.py`)
+
+**Status: ran on 2026-12-27, and the claim held** on IBM's schedule. The timing model passed its second test (Section 16.20), so `search_times(feedforward=True)` now chooses with it. For a circuit with a conditional it finishes up to 10
+pairs of version and routing instead of 3 and takes the fastest by `feedforward_time.py`. A circuit without a conditional takes the same path as before. Built on the inputs of Section 16.20 only.
+There, writing the output in another order did not shorten it, and nearly all outputs already have as few readout rounds as their longest chain of readouts, so neither is used.
+
+The test: 51 new circuits, the 50 of the qlin comparison and the 27 of Section 16.13. By the model's own clock 2.1 wins almost by construction, so the claim, that 2.1 is shorter than 2.0,
+is decided by IBM's schedule only. The script's docstring has the rule. The qlin comparison is repeated with the new times and reported whichever way it goes.
+
+**The claim, on IBM's schedule** (one job, seed 0, 81 circuits; the raw schedules are not published here): R = 0.972, 95% interval 0.958 to 0.985. 2.1 is shorter on 33 circuits and longer on 3;
+on 44 both compile to the same circuit and 1 is a tie. The model had predicted 0.969. Without the gates option (no claim): 0.966 (0.949 to 0.979), 61 circuits, 29 shorter, 1 longer.
+
+**By the model**, 3 seeds, 384 runs without an error (`results/feedforward_test.json`; R is the first length over the second, below 1 is shorter):
+
+| | circuits | R of 2.1 over 2.0 | 95% interval | shorter / same / longer |
+|---|---:|---:|---|---:|
+| new circuits | 51 | 0.947 | 0.927 to 0.964 | 42 / 9 / 0 |
+| circuits of the qlin comparison | 50 | 0.984 | 0.975 to 0.991 | 27 / 23 / 0 |
+| circuits of Section 16.13 | 27 | 0.864 | 0.698 to 0.994 | 15 / 12 / 0 |
+
+2.1 picks by this same model, so it can hardly lose here: these rows show a size and are no evidence. Compile time grows by about a quarter to a half.
+
+**Against qlin**, by the model and not on the chip (the 50 circuits of Section 16.10, 3 seeds, today's versions):
+
+| | R by the usual model | R by the new model | shorter / same / longer (new model) |
+|---|---:|---:|---:|
+| 2.0, main version (gates option) | 0.726 | 0.743 (0.667 to 0.823) | 45 / 5 / 0 |
+| 2.1, main version | 0.729 | 0.731 (0.656 to 0.809) | 45 / 5 / 0 |
+| 2.0 without the gates option | 1.007 | 1.168 (0.962 to 1.406) | 25 / 5 / 20 |
+| 2.1 without the gates option | 1.015 | 1.127 (0.934 to 1.353) | 26 / 5 / 19 |
+
+So the claim of Section 16.10 stands for the main version. Without the gates option ours is not shown to be shorter than qlin's.
+
+* **Simulation:** of 422 outputs of seed 0 (inputs with up to 11 qubits), 418 give the exact answers of their input from a random start state. The other 4 are `random_dynamic_8`, which is right only from |0>,
+  where the device starts (Section 16.10).
+* **Circuits without a conditional:** 10 of 10 come out the same with and without the option.
+* **A bug found here:** a copy of a bit (`store`) has no `clbits` in Qiskit, so `parity.py`, its proof included, could move it before the readout that it copies. Fixed here, not in superopt2.0. In the 732 stored
+  outputs of `order_test.py`, 12 have such a copy, all after the readout. Other earlier results were not checked.
+* **Limits:** the length of a schedule, not the quality of the answers; one chip, one job, one seed. 20 of the 101 circuits could not go to the chip, because our output copies a bit or uses a condition that
+  is not one bit. Where the model was more than 5% off, it had merged the wrong readouts.
+
+### 16.22 Better answers on circuits that nobody picked? (`kingston_random.py`)
+
+**Status: ran on 2026-12-28 and 2026-12-29, and both claims held.** With feed-forward alone, a gain is not shown. The rules were pushed first (79b882e). Of 51 circuits drawn, 40 were kept; every compiled circuit gives the exact answers of its program in
+simulation, before and after placement. Two of the 20 with feed-forward come out the same as O3's and count as no gain. Estimated chip time: about 87 s a day. After the draw only the rehearsal's
+number of shots was changed (100 instead of 1,000, it took too long); its result is a simulation, not a hardware result (`results/kingston_random_rehearsal.json`).
+
+The chip tests of Section 16.16 used 12 circuits chosen because ours were shorter. Here a fixed rule draws 40 random circuits, 20 with feed-forward, and looks only at the program and at
+O3's circuit, so our output cannot keep one out. 2.1 runs against O3 on two days, 2 x 1,000 shots for each circuit and version a day. The circuits without feed-forward run once more with
+dynamical decoupling in both versions; IBM does not allow it with conditionals. The claim: the mean gain in answer quality over the 40 circuits is above 0 with its whole 95% interval.
+The script's docstring has all rules.
+
+For this 2.1 has a new option, `search_times(accept=...)`: a function that says which finished circuits the device takes. Before, 9 of 20 trial circuits with feed-forward came out with a copy of a
+bit or a condition on several bits, which IBM does not document. The rules that write such copies are left out with `PackedTable.without("copy")` and `Alternatives.without("copy")`.
+In a trial with 5 other random circuits with feed-forward this left no candidate refused, where filtering alone had returned O3's circuit for two of the five.
+
+**Results**, answer quality of ours minus O3's, mean of both days (`results/kingston_random_summary.json` has every circuit; IBM's raw results are not published here):
+
+| | circuits | mean gain | 95% interval | better / worse |
+|---|---:|---:|---|---:|
+| **claim 1: all, no error suppression** | 40 | **+0.037** | 0.007 to 0.067 | 29 / 9 |
+| of these, without feed-forward | 20 | +0.030 | 0.018 to 0.042 | 17 / 3 |
+| of these, with feed-forward | 20 | +0.044 | -0.015 to 0.104 | 12 / 6 |
+| **claim 2: without feed-forward, decoupling in both** | 20 | **+0.033** | 0.018 to 0.046 | 16 / 4 |
+
+Two circuits are the same in both versions and count as no gain. On IBM's own schedule ours are shorter on all 38 circuits that ran: 30% on average without feed-forward, 26% with it.
+
+* **By day**, all 40: +0.027 (0.002 to 0.060), then +0.047 (-0.001 to 0.095). Without feed-forward the two days agree: +0.032 and +0.029.
+* **Claim 1 leans on a bad spot of the chip.** On the second day six circuits with feed-forward, five of O3's and one of ours, lost more than 0.2 against the first day, and all six were placed on qubit 79. The
+  calibration did not show it, and that this qubit is the cause is not proved. Two checks made after the data were seen, which do not change the verdict: without the 8 circuits that touched
+  qubit 79 the gain is +0.026 (0.004 to 0.052); with only the first day for those 8 it is +0.020 (-0.001 to 0.043), which includes 0.
+* **Single circuits repeat poorly** (correlation of the gains between the days 0.19). The largest gain of the first day, 0.51 on `feedback_14`, was 0.14 on the second, when O3's circuit was on other qubits.
+  `feedback_6` loses about 0.095 on both days; ours has 79 CZ gates there, O3's 31.
+* **Decoupling** did not raise the mean quality of either version on either day.
+* So the supported statement is: better answers than O3's on random circuits without feed-forward, with and without decoupling; with feed-forward shorter, but no better answers shown. One chip, two days, at most
+  10 qubits.
 
 ## 17. Limitations
 
@@ -2582,6 +2792,8 @@ candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's for
   multiples of π/4 are opaque to the rules unless `angles=True` (Section 16.3). The search after routing (Section 13) works on
   the routed circuit but does not choose the SWAPs; its numbers are from the Linux cloud
   machine, whose Qiskit mapping differs from the laptop's on 100 of the 180 circuits.
+* The time model lets conditionals on different qubits overlap. IBM merges readouts into groups and lets no conditional run
+  while a group is processed, so the model's times for circuits with many conditionals are not reliable (Section 16.17).
 * Durations are modeled; the noise simulations of the report were not redone.
 * The population gains (Section 8) hold for the stated populations: every circuit of
   at most 4 operations on up to 4 qubits (exact), and the random and uniform pools
@@ -2665,7 +2877,11 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/conditionals_test.py --part unpack`, `--part run --version new`, `--version old` in a checkout of 71bba5e, then `--part summary`, `conditionals_test_verify.py` (cloud, 4 cores) | 20 min, 5 min | `results/conditionals_test.json`, `conditionals_test_rows.jsonl.gz`, `conditionals_test_verify.json` |
 | `python experiments/v2/parity_test.py --part unpack`, `--part run --old DIR` and `--part time --old DIR` with a checkout of 1d2ee96 in DIR, then `--part verify`, `--part summary` (cloud, 4 cores; needs `quspect==0.6.4`) | 60 min, 10 min, 2 min | `results/parity_test.json`, `parity_test_both.json` (`--part both`), `parity_test_rows.jsonl.gz`, `parity_test_verify.json` |
 | `python experiments/v2/kingston_test.py --part compile`, `--part select`, `--part verify` (cloud, 4 cores; needs `alternatives.py`'s index and the inputs of `parity_test.py` and `conditionals_test.py`), then `kingston_run.py --part rehearse` | 5 min, 2 min | `results/kingston_test_circuits.json`, `kingston_test_circuits.qpy.gz`, `kingston_test_verify.json`, `kingston_test_rehearsal.json` |
-| `python experiments/v2/kingston_run.py --part check`, `pilot --submit`, `run --submit`, `fetch`, `summary` (needs an IBM account saved on the computer; **uses real chip time**) | 85 s of chip time | `checkpoints/v2/kingston/`; the raw results are in `results/kingston_run_results.json.gz` and `kingston_pilot_results.json.gz` (whose stored IBM times are from before the fix) |
+| `python experiments/v2/kingston_run.py --part check`, `pilot --submit`, `run --submit`, `fetch`, `summary` (needs an IBM account saved on the computer; **uses real chip time**) | 167 s of chip time | `checkpoints/v2/kingston/`; the raw results are in `results/kingston_run_results.json.gz` (first day), `kingston_run_2_results.json.gz` (repeat) and `kingston_pilot_results.json.gz` (whose stored IBM times are from before the fix) |
+| `python experiments/v2/kingston_wait.py --part order`, `rehearse` (cloud, 4 cores), `check`, `wait --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 3 min; about 75 s of chip time | `results/kingston_wait_order.json`, `kingston_wait_order.qpy.gz`, `kingston_wait_rehearsal.json`, `checkpoints/v2/kingston/` |
+| `timing_export.py --library qualtran`, `pennylane`, `own` (one environment each), then `python experiments/v2/timing_test_2.py --part compile --inputs DIR`, `choose`, `predict`, `check`, `timing2 --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 3 min; about 5 s of chip time | `results/timing_test_2_circuits.json`, `timing_test_2_circuits.qpy.gz`, `checkpoints/v2/kingston/` |
+| `python experiments/v2/timing_test.py --part circuits` (cloud, needs the outputs of `order_test.py --part run`), `check`, `timing --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 1 min; about 5 s of chip time | `results/timing_test_circuits.json`, `timing_test_circuits.qpy.gz`, `checkpoints/v2/kingston/` |
+| `python experiments/v2/order_test.py --part chip`, `--part unpack`, `--part run --workers 2`, then `--part summary` (cloud, 4 cores; 4 workers run out of 16 GB on the largest circuits; needs the suites) | about 100 min | `results/order_test_chip.json`, `order_test.json`, `order_test_rows.jsonl.gz` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

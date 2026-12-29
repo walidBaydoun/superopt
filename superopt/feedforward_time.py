@@ -1,0 +1,244 @@
+"""Length of a circuit with feed-forward on IBM's schedule: groups of readouts, and one wait for two-qubit gates.
+
+Read from schedules of ibm_kingston. A first version failed its test on 61 other circuits (experiments/v2/README.md, Section 16.19); this one was corrected with those and
+passed on 114 new compiled circuits (Section 16.20). Its known weakness is `groups`: every circuit that was more than 5% off had a readout in the wrong group.
+
+What the schedules show (E = start of a group + GROUP_BUSY, when its bits are known everywhere):
+  * Readouts are merged into groups that start together, one group after the other. No conditional runs between BROADCAST and E.
+  * A readout goes to the latest group it can join without waiting on a level (readouts one after the other) that the group does not have.
+  * A cz, alone or inside a conditional, starts TWO or later
+      after E of the last group written before it, whether it depends on that group or not;
+      after the conditional before it, if it follows directly on a qubit or if both its qubits come from the same conditional with a cz inside;
+      and a conditional with a cz inside starts TWO after whatever came before on its qubits.
+  * Everything else waits little: a conditional without a cz WAIT after E, a gate after a conditional or the other way round GAP.
+  * A readout at the end of the circuit is SHORTER than the target says.
+  * Everything is placed as late as possible, which moves starts but not the length.
+Not from any schedule: a copy of a bit (`store`) takes kingston.T_COPY, starts when the bits of the last group are known, and what uses the copy waits for it.
+
+groups      which readouts are merged (read off the schedules; IBM's patent US12106179B2 describes something similar).
+ordered     the written order with every group at the place of its first readout, after all that its other readouts depend on.
+length      list schedule of that order, in seconds, with the latest start of every operation.
+"""
+from .kingston import T_COPY
+from .time_order import _touched
+
+GROUP_BUSY, BROADCAST = 2.624e-6, 0.468e-6                 # start of a group to E; start of a group to the last end of a conditional
+TWO, WAIT, GAP, SHORTER = 450e-9, 80e-9, 40e-9, 100e-9
+
+
+class Item:
+    """One instruction, or several readouts merged."""
+    __slots__ = ("index", "kind", "qubits", "read", "written")
+
+    def __init__(self, index, kind, qubits, read, written):
+        self.index, self.kind, self.qubits, self.read, self.written = index, kind, set(qubits), set(read), set(written)
+
+    def clash(self, other):
+        return bool(self.qubits & other.qubits or self.written & (other.read | other.written) or other.written & self.read)
+
+    def merge(self, other):
+        return Item(self.index + other.index, self.kind, self.qubits | other.qubits, self.read | other.read, self.written | other.written)
+
+
+def items(circ):
+    return [Item([n], i.operation.name, *_touched(circ, i)) for n, i in enumerate(circ.data) if i.operation.name != "barrier"]
+
+
+def _before(todo):
+    """For every item the positions of the items it directly depends on."""
+    out, on, write, read = [], {}, {}, {}
+    for k, x in enumerate(todo):
+        p = {on[q] for q in x.qubits if q in on} | {write[b] for b in x.read | x.written if b in write}
+        for b in x.written:
+            p |= set(read.pop(b, ()))
+            write[b] = k
+        for b in x.read:
+            read.setdefault(b, []).append(k)
+        on.update(dict.fromkeys(x.qubits, k))
+        out.append(p)
+    return out
+
+
+def groups(todo):
+    """Lists of instruction numbers of the readouts that are merged."""
+    last = {todo[k].index[0] for k in set(range(len(todo))) - set().union(*_before(todo), set())}     # nothing depends on these
+    out = list(todo)
+
+    def after(k):
+        return next((i for i in range(k, len(out)) if out[i].kind == "measure"), None)
+
+    def final(x):
+        return last.issuperset(x.index)
+
+    def level(x):
+        """How many readouts and resets, one after the other, must come before x."""
+        levels = []
+        for y, before in zip(out, _before(out)):
+            levels.append(max((levels[p] + (out[p].kind in ("measure", "reset")) for p in before), default=0))
+            if y is x:
+                return levels[-1]
+
+    def height(x):
+        """How many readouts and resets, one after the other, x is followed by."""
+        heights = [0] * len(out)
+        for j, before in reversed(list(enumerate(_before(out)))):
+            if out[j] is x:
+                return heights[j]
+            for p in before:
+                heights[p] = max(heights[p], heights[j] + (out[j].kind in ("measure", "reset")))
+
+    def joins(a, b):
+        """Independent, and not a readout that ends its qubit and can only come on a later level than the other."""
+        return not a.clash(b) and (final(a) == final(b) or (level(a) <= level(b) if final(a) else level(b) <= level(a)))
+
+    k = after(0)
+    while k is not None and k < len(out) - 1:
+        a, b = out[k], out[k + 1]
+        if not a.clash(b):
+            if b.kind == "measure" and joins(a, b):
+                out[k:k + 2] = [a.merge(b)]
+            else:
+                out[k], out[k + 1] = b, a                   # also: a readout that ends its qubit goes past one that conditionals need
+                k += 1
+            continue
+        if b.kind == "measure":
+            k += 1
+            continue
+        if b.kind == "if_else" and final(b) and any(not final(x) or x.kind == "measure" for x in out[k + 2:]):
+            out.append(out.pop(k + 1))                      # a conditional that ends its qubit does not stop the readout
+            continue
+        h = after(k + 1)
+        if h is None:
+            break
+        if a.clash(out[h]):
+            k = h
+            continue
+        j = h + 1
+        while j < len(out) and out[j].kind != "if_else":    # readouts with no conditional written between them
+            if out[j].kind == "measure" and joins(out[h], out[j]) and not any(out[j].clash(y) for y in out[h + 1:j]):
+                out[h] = out[h].merge(out.pop(j))
+            elif out[j].kind == "measure":
+                break
+            else:
+                j += 1
+        if height(out[h]) < height(a):                      # it can still join a later group, and does
+            k = h
+            continue
+        while h - 1 > k and not out[h - 1].clash(out[h]):
+            out[h - 1], out[h] = out[h], out[h - 1]
+            h -= 1
+        if h - 1 == k:
+            out[k:k + 2] = [out[k].merge(out[h])]
+        else:
+            k = h
+    return [sorted(x.index) for x in out if x.kind == "measure"]
+
+
+def ordered(todo, merged):
+    before, group = _before(todo), {n: g for g in merged for n in g}
+    place, done, out = {x.index[0]: k for k, x in enumerate(todo)}, set(), []
+
+    def put(k):
+        members = [place[n] for n in group.get(todo[k].index[0], todo[k].index)]
+        if k in done:
+            return
+        need, stack = set(), [p for m in members for p in before[m]]
+        while stack:
+            p = stack.pop()
+            if p not in need and p not in done:
+                need.add(p)
+                stack.extend(before[p])
+        for p in sorted(need):
+            put(p)
+        x = todo[members[0]]
+        for m in members[1:]:
+            x = x.merge(todo[m])
+        out.append(x)
+        done.update(members)
+
+    for k in range(len(todo)):
+        put(k)
+    return out
+
+
+def length(circ, target, order=None):
+    """(seconds, [(latest start, item)]) of the circuit; order: items with readouts merged, default the groups above."""
+    def gate(name, qs):
+        return 0.0 if name in ("rz", "barrier", "delay", "id") else target[name][tuple(qs)].duration
+
+    def span(x):
+        n = x.index[0]
+        inst = circ.data[n]
+        qs = [circ.find_bit(q).index for q in inst.qubits]
+        if x.kind == "measure":
+            return max(gate("measure", [circ.find_bit(q).index for q in circ.data[m].qubits]) for m in x.index)
+        if x.kind == "delay":
+            t, unit = inst.operation.duration, inst.operation.unit
+            return t * (target.dt if unit == "dt" else {"s": 1, "ms": 1e-3, "us": 1e-6, "ns": 1e-9, "ps": 1e-12}[unit])
+        if x.kind == "store":
+            return T_COPY
+        if x.kind != "if_else":
+            return gate(x.kind, qs)
+        best = 0.0
+        for block in filter(None, inst.operation.blocks):
+            t = [0.0] * len(qs)
+            for i in block.data:
+                local = [block.find_bit(q).index for q in i.qubits]
+                e = max((t[j] for j in local), default=0.0) + gate(i.operation.name, [qs[j] for j in local])
+                for j in local:
+                    t[j] = e
+            best = max(best, max(t, default=0.0))
+        return best
+
+    if order is None:
+        todo = items(circ)
+        order = ordered(todo, groups(todo)) if any(x.kind == "if_else" for x in todo) else todo
+    spans, needed = [span(x) for x in order], set().union(*(x.read for x in order), set())
+    two = [x.kind == "cz" or x.kind == "if_else" and any(i.operation.name == "cz" for b in circ.data[x.index[0]].operation.blocks if b for i in b.data) for x in order]
+    used = set()                                                       # bits that a conditional reads, itself or as a copy
+    for x in reversed(order):
+        if x.kind == "if_else" or x.kind == "store" and x.written & used:
+            used |= x.read
+    copies = {}                                                        # bit: the copy that wrote it last
+    edges, on, source, conditionals, group = [], {}, {}, [], None      # edges: (from, least step between the two starts) for every item
+    for k, x in enumerate(order):
+        e, cond = [], x.kind == "if_else"
+        fed = x.kind == "measure" and bool(x.written & needed) and (any(y.kind == "if_else" and y.read & x.written for y in order[k + 1:])
+                                                                    or any(y.kind == "store" and y.read & x.written & used for y in order[k + 1:]))
+        prev = {on[q] for q in x.qubits if q in on}
+        for p in prev:
+            was, readout = order[p].kind == "if_else", order[p].kind == "measure"
+            gap = 0.0 if readout else TWO if two[k] and (was or cond) else GAP if was or cond else 0.0
+            e.append((p, spans[p] + gap))
+        if x.kind == "cz":
+            p = [source[q] for q in x.qubits if q in source]
+            if len(p) == 2 and p[0] == p[1] and two[p[0]] and order[p[0]].kind == "if_else":
+                e.append((p[0], spans[p[0]] + TWO))
+        for b in x.read | x.written:
+            if b in copies:
+                e.append((copies[b], T_COPY + (TWO if two[k] else WAIT if cond else 0.0)))
+        if group is not None and (cond or two[k] or x.kind in ("measure", "store")):
+            e.append((group, GROUP_BUSY + (TWO if two[k] else WAIT if cond else 0.0)))
+        if fed:
+            e += [(c, spans[c] - BROADCAST) for c in conditionals]
+            group = k
+        if x.kind == "store":
+            copies.update(dict.fromkeys(x.written, k))
+        elif x.written:
+            for b in x.written:
+                copies.pop(b, None)
+        if cond:
+            conditionals.append(k)
+        if len(x.qubits) > 1 or x.kind in ("if_else", "measure"):
+            source.update(dict.fromkeys(x.qubits, k))
+        on.update(dict.fromkeys(x.qubits, k))
+        edges.append(e)
+    start = []
+    for e in edges:
+        start.append(max((start[p] + d for p, d in e), default=0.0))
+    end = max((s + d - (SHORTER if x.kind == "measure" else 0.0) for s, d, x in zip(start, spans, order)), default=0.0)
+    late = [end - d + (SHORTER if x.kind == "measure" else 0.0) for d, x in zip(spans, order)]
+    for k in range(len(order) - 1, -1, -1):
+        for p, d in edges[k]:
+            late[p] = min(late[p], late[k] - d)
+    return end, list(zip(late, order))

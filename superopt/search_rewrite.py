@@ -244,6 +244,19 @@ class Alternatives:
     def __len__(self):
         return len(self._pos)
 
+    def without(self, name):
+        """The index without the alternatives that have an operation `name`, as PackedTable.without."""
+        import copy
+
+        import numpy as np
+
+        from .packed_table import uses
+        keep = ~uses(self.values, self.offsets, [op[0] == name for op in self.ops])
+        out = copy.copy(self)
+        out.values = np.asarray(self.values)[keep].tolist()
+        out.start = np.concatenate([[0], np.cumsum(keep)])[np.asarray(self.start)].tolist()
+        return out
+
 
 class _Proto:
     """What the search needs to know about an instruction: a function of the op alone, so equal

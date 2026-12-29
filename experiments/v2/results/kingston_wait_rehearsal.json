@@ -1,0 +1,224 @@
+{
+ "note": "a simulation with the stored calibration's noise, not a hardware result",
+ "time_alone": {
+  "mean": 0.055,
+  "ci95": [
+   0.0302,
+   0.0853
+  ],
+  "fast_better": 11,
+  "circuits": 11
+ },
+ "rest_at_equal_time": {
+  "mean": -0.017,
+  "ci95": [
+   -0.034,
+   0.0005
+  ]
+ },
+ "lead_over_o3": 0.038,
+ "share_of_time": 1.445,
+ "more_cz_only": 0.0403,
+ "schedules_off": "no schedule",
+ "verdict": "holds",
+ "circuits": [
+  {
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "more_cz": true,
+   "extra_us": 14.56,
+   "f_o3": 0.9216,
+   "f_fast": 0.9362,
+   "f_slow": 0.8776,
+   "time_alone": 0.05856264393620059,
+   "rest": -0.04394845537252834,
+   "time_alone_by_seed": [
+    0.063,
+    0.0466,
+    0.0661
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  },
+  {
+   "key": "parity_cnot_pmh_10",
+   "more_cz": false,
+   "extra_us": 6.45,
+   "f_o3": 0.5327,
+   "f_fast": 0.6637,
+   "f_slow": 0.4872,
+   "time_alone": 0.17650570218312178,
+   "rest": -0.045544477028348074,
+   "time_alone_by_seed": [
+    0.1707,
+    0.1587,
+    0.2002
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  },
+  {
+   "key": "parity_mcmt_vchain_10",
+   "more_cz": false,
+   "extra_us": 4.09,
+   "f_o3": 0.7094,
+   "f_fast": 0.7893,
+   "f_slow": 0.6924,
+   "time_alone": 0.09692798957315041,
+   "rest": -0.017016617790811206,
+   "time_alone_by_seed": [
+    0.1046,
+    0.1001,
+    0.0861
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  },
+  {
+   "key": "parity_adder_qft_d00_6",
+   "more_cz": false,
+   "extra_us": 3.21,
+   "f_o3": 0.7453,
+   "f_fast": 0.8134,
+   "f_slow": 0.7285,
+   "time_alone": 0.08482939632545938,
+   "rest": -0.01679790026246719,
+   "time_alone_by_seed": [
+    0.0408,
+    0.0882,
+    0.1255
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  },
+  {
+   "key": "parity_revlib_alu_v3_34",
+   "more_cz": false,
+   "extra_us": 3.12,
+   "f_o3": 0.8235,
+   "f_fast": 0.8997,
+   "f_slow": 0.8488,
+   "time_alone": 0.0509247311827955,
+   "rest": 0.02529032258064501,
+   "time_alone_by_seed": [
+    0.0495,
+    0.0372,
+    0.0661
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_2",
+   "more_cz": true,
+   "extra_us": 2.89,
+   "f_o3": 0.9526,
+   "f_fast": 0.9457,
+   "f_slow": 0.9045,
+   "time_alone": 0.041233020523405384,
+   "rest": -0.04816197969817304,
+   "time_alone_by_seed": [
+    0.0485,
+    0.026,
+    0.0492
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "more_cz": true,
+   "extra_us": 2.39,
+   "f_o3": 0.8991,
+   "f_fast": 0.915,
+   "f_slow": 0.8852,
+   "time_alone": 0.02977343909127328,
+   "rest": -0.013866303821051695,
+   "time_alone_by_seed": [
+    0.0277,
+    0.0368,
+    0.0248
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  },
+  {
+   "key": "parity_integer_comparator_2s_6",
+   "more_cz": false,
+   "extra_us": 1.03,
+   "f_o3": 0.9002,
+   "f_fast": 0.8994,
+   "f_slow": 0.8895,
+   "time_alone": 0.009806451612903277,
+   "rest": -0.010666666666666824,
+   "time_alone_by_seed": [
+    0.0077,
+    0.0196,
+    0.0021
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  },
+  {
+   "key": "parity_mcx_n_dirty_m15_6",
+   "more_cz": true,
+   "extra_us": 0.95,
+   "f_o3": 0.8505,
+   "f_fast": 0.8227,
+   "f_slow": 0.7909,
+   "time_alone": 0.031830687830687654,
+   "rest": -0.05959788359788332,
+   "time_alone_by_seed": [
+    0.0467,
+    0.0361,
+    0.0127
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  },
+  {
+   "key": "parity_fermi_hubbard_6",
+   "more_cz": false,
+   "extra_us": 0.89,
+   "f_o3": 0.8934,
+   "f_fast": 0.9403,
+   "f_slow": 0.928,
+   "time_alone": 0.012259048600908984,
+   "rest": 0.0346699102519048,
+   "time_alone_by_seed": [
+    0.0162,
+    0.0029,
+    0.0177
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  },
+  {
+   "key": "parity_mcx_n_dirty_i15_6",
+   "more_cz": false,
+   "extra_us": 0.74,
+   "f_o3": 0.8518,
+   "f_fast": 0.8732,
+   "f_slow": 0.8609,
+   "time_alone": 0.012262467191601178,
+   "rest": 0.009070866141732137,
+   "time_alone_by_seed": [
+    0.0055,
+    0.0171,
+    0.0141
+   ],
+   "ibm_us_o3": null,
+   "ibm_us_fast": null,
+   "ibm_us_slow": null
+  }
+ ]
+}

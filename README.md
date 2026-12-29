@@ -12,7 +12,7 @@ On 97 further circuits, never used while building it, the cut is 27.7%. Times ar
 Our compiler finds an equal circuit in which nothing waits. This is one small example; the average is the 33.5% above.*
 
 **On the real chip:** we ran 12 circuits on `ibm_kingston`. On IBM's own schedule ours were shorter on all 12, and the answers were closer to the
-exact ones on 8 of 12. This was one day, with circuits picked because the model already showed a clear gain
+exact ones on average, on 8 of 12 circuits on the first day and 10 of 12 on a second. The circuits were picked because the model already showed a clear gain
 ([details](experiments/v2/README.md#1616-a-test-on-the-real-chip-kingston_testpy-kingston_runpy)).
 
 [**Read the report (PDF)**](report/final/report.pdf) · [All results, including where other compilers do better](docs/results.md) · [Every experiment](experiments/v2/README.md)

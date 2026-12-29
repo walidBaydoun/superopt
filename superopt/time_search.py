@@ -12,6 +12,13 @@ replaced by the time router's search:
    rewrite by parities, and the fastest pair also without it. Level 3 on the input is a candidate too, so for a given seed the output is never
    slower than level 3 with the same seed.
 
+With feedforward=True a circuit with a conditional is timed the way IBM schedules feed-forward (feedforward_time.py), and more pairs of version and
+routing are finished before the fastest is taken (FEEDFORWARD): the router's own clock, which ranks them, does not know that schedule. A circuit
+without a conditional is compiled exactly as without the option.
+
+With time_order=True the output is written in time order (time_order.py). That changes neither the circuit nor the time returned here. It
+is off, because a check on the chip did not show that it helps in general.
+
 The router takes conditionals on one qubit only, so a conditional block of one-qubit gates on several qubits is
 first written as one conditional per qubit (feedforward.one_qubit_conditionals).
 
@@ -30,15 +37,18 @@ from concurrent.futures import ThreadPoolExecutor
 from qiskit.transpiler import PassManager
 
 from .feedforward import gate_versions, one_qubit_conditionals
+from .feedforward_time import length
 from .mapping_search import SEARCH, VERSIONS, UseMapping, _pass_manager, check_proof, circuit_versions, search_mappings
 from .parity import check as check_parity, rewrite
 from .physical_search import PhysicalSearchPass, kingston_couplings
+from .time_order import in_time_order, same_circuit
 from .time_router import Device, Problem, Routed, search
 
 PARITY, PARITY_KEEP, PARITY_WORK = 8, 1, 3e5     # rewrites by parities that are made, those that go on, and the search steps for each
 QUICK, BEHIND = 0.1, 1.15                        # effort of the short search, and how far behind its best a version may be
 FORM_EFFORT = 0.05                               # effort of the routing that ranks the forms with gates
 FORM_WITHIN = 1.3                                # a form routed slower than this times the best form is dropped
+FEEDFORWARD = {"finish": 10, "within": 1.4, "forms": 5}      # pairs that are finished with feedforward=True: at most, how far behind, and of a form with gates
 
 
 def _prepared(circuit, target, seed):
@@ -56,15 +66,42 @@ def _side_by_side(function, items):
         return list(pool.map(function, items))
 
 
+def _ordered(circuit, target):
+    """The circuit in time order, or as it is if it has no conditional or one that the schedule does not know (with a measurement inside, say)."""
+    if "if_else" not in circuit.count_ops():
+        return circuit
+    try:
+        moved = in_time_order(circuit, target)
+        same = same_circuit(circuit, moved)
+    except (ValueError, KeyError):
+        return circuit
+    if not same:
+        raise RuntimeError("the time order changed the circuit")
+    return moved
+
+
 def search_times(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS, finish=3,
-                 within=1.05, effort=1.0, rules=True, prepend_resets="ancillas", check=True, gates=0, angles=True, parity=PARITY):
+                 within=1.05, effort=1.0, rules=True, prepend_resets="ancillas", check=True, gates=0, angles=True, parity=PARITY,
+                 time_order=False, feedforward=False, accept=None):
     """(circuit, time, report), like mapping_search.search_mappings; see the module docstring.
 
     effort: how many routings are tried; 1 means at most 250 starts and 3,000 local steps per version, fewer for long circuits.
     rules=False: no rule at all, neither before nor after routing (to measure what they add).
-    parity: how many rewrites of the input by parities (parity.py) are tried, before routing and, if any, after it; 0 leaves them out."""
+    parity: how many rewrites of the input by parities (parity.py) are tried, before routing and, if any, after it; 0 leaves them out.
+    feedforward=True: see the module docstring. The time returned is then IBM's by feedforward_time.length, for a circuit with a conditional.
+    accept: a function that says whether the device takes a finished circuit (IBM documents no copies of bits, for example). The fastest circuit that it
+    accepts is returned; level 3's own circuit is always among the candidates. If it accepts none, the fastest of all is returned.
+    time_order=True: the output in time order instead of the order in which the passes left it."""
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
+    forms_finish = 2
+    if feedforward and "if_else" in circuit.count_ops():
+        usual, forms_finish = measure, FEEDFORWARD["forms"]
+        finish, within = max(finish, FEEDFORWARD["finish"]), max(within, FEEDFORWARD["within"])
+
+        def measure(c):
+            out = usual(c)[0]
+            return out, length(out, target)[0]
     device = Device(target)
     pairs, pair_ps = kingston_couplings(target)
     options = dict(SEARCH, alternatives=alternatives, alt_strict=False)
@@ -80,7 +117,8 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         pm = _pass_manager(target, seed, mapping and UseMapping(mapping), after, mapping is None)
         out, end = measure(pm.run(version))
         clock("o3" if mapping is None else "finish", t)
-        results.append((end, len(results), out, {**label, "time": end, "routed": routed}))
+        refused = accept is not None and not accept(out)
+        results.append((refused, end, len(results), out, {**label, "time": end, "routed": routed, **({"refused": True} if refused else {})}))
         used.append((proof or []) + (after.proofs if after else []))
 
     def candidates(form, source, keep):
@@ -141,8 +179,12 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     start = time.perf_counter()
     split = one_qubit_conditionals(circuit)          # the router only takes conditionals on one qubit
     if not Problem(_prepared(split, target, seed)).known:
-        return search_mappings(circuit, target, seed, table, alternatives, measure, versions, finish=finish, within=within,
-                               physical=rules, prepend_resets=prepend_resets, check=check, gates=gates, fast=True, angles=angles)
+        out, end, report = search_mappings(circuit, target, seed, table, alternatives, measure, versions, finish=finish, within=within,
+                                           physical=rules, prepend_resets=prepend_resets, check=check, gates=gates, fast=True, angles=angles)
+        if accept is None or accept(out):
+            return _ordered(out, target) if time_order else out, end, report
+        finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
+        return (_ordered(results[0][3], target) if time_order else results[0][3]), results[0][1], {**report, "best": results[0][4]}
     finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
     candidates(None, split, finish)
     if gates:
@@ -156,12 +198,14 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         clock("routing", t)
         for ns, _, name, form in forms[:gates]:
             if ns <= FORM_WITHIN * forms[0][0]:
-                candidates(name, form, 2)
-    end, number, best, label = min(results, key=lambda r: r[:2])
+                candidates(name, form, forms_finish)
+    _, end, number, best, label = min(results, key=lambda r: r[:3])
     t = time.perf_counter()
     if check:                                        # the output's rewrites; the other candidates are dropped
         for prove, proof in used[number]:
             prove(*proof)
     clock("proof", t)
-    return best, end, {"candidates": [r[3] for r in results], "best": label, "seconds": time.perf_counter() - start,
+    if time_order:
+        best = _ordered(best, target)
+    return best, end, {"candidates": [r[4] for r in results], "best": label, "seconds": time.perf_counter() - start,
                        "seconds_by_step": {k: round(v, 3) for k, v in seconds.items()}}

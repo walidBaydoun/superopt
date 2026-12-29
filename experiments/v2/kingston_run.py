@@ -87,8 +87,8 @@ def timeline(circ, target, t_ff=T_FF, log=None):
     def go(cc, qs, cs, floor):
         for i in cc.data:
             name = i.operation.name
-            if name in ("barrier", "delay"):
-                raise ValueError(f"a {name}: finished circuits have none")
+            if name == "barrier":
+                raise ValueError("a barrier: finished circuits have none")
             q, c = [qs[k] for k in _index(cc, i.qubits)], [cs[k] for k in _index(cc, i.clbits)]
             start = max([qt.get(x, 0.0) for x in q] + [floor])
             if name == "if_else":
@@ -105,12 +105,15 @@ def timeline(circ, target, t_ff=T_FF, log=None):
             else:
                 if name == "measure":
                     start = max(start, bt.get(c[0], 0.0))
-                p = target[name].get(tuple(q)) or target[name].get(tuple(q[::-1]))
-                span = 0.0 if name == "rz" else p.duration
+                if name == "delay":                              # only in the circuits of kingston_wait.py
+                    span = i.operation.duration * target.dt
+                else:
+                    p = target[name].get(tuple(q)) or target[name].get(tuple(q[::-1]))
+                    span = 0.0 if name == "rz" else p.duration
                 end = start + span
                 if name == "measure":
                     bt[c[0]] = end
-                if span:
+                if span and name != "delay":
                     for x in q:
                         use.setdefault(x, [start, end, 0.0])[2] += span
             if cc is circ and log is not None:
@@ -276,10 +279,10 @@ def show(jobs, chip):
         print(f"{k:38} {n[0]:8.1f} / {n[1]:4.1f} {t[0]:9.2f} / {t[1]:6.2f} {z[0]:8.1f} / {z[1]:6.1f} {e[0]:17.2f} / {e[1]:.2f}")
 
 
-def options(sampler, cap, tag, timing=True):
-    """No error suppression or mitigation of any kind: the raw answers are compared."""
+def options(sampler, cap, tag, timing=True, decoupling=False):
+    """No error suppression or mitigation of any kind: the raw answers are compared. decoupling: except dynamical decoupling with IBM's default sequence."""
     o = sampler.options
-    o.dynamical_decoupling.enable = False
+    o.dynamical_decoupling.enable = decoupling
     o.twirling.enable_gates = o.twirling.enable_measure = False
     o.max_execution_time = cap
     o.environment.job_tags = [tag]
@@ -309,23 +312,28 @@ def left(service):
 
 
 def check_or_submit(part, submit):
-    from qiskit import qpy
-    from qiskit_ibm_runtime import SamplerV2
     service, backend = connect()
     jobs, chip = plan(backend, "pilot" if part == "pilot" else "run")
-    est, have = seconds(backend, jobs), left(service)
     show(jobs, chip)
+    send(service, backend, chip, part, jobs, part != "check" and submit)
+
+
+def send(service, backend, chip, part, jobs, submit, most=MOST_SECONDS, decoupled=()):
+    """Prints what the jobs cost, and with `submit` sends them after a question. decoupled: names of the jobs with dynamical decoupling."""
+    from qiskit import qpy
+    from qiskit_ibm_runtime import SamplerV2
+    est, have = seconds(backend, jobs), left(service)
     calibrated = str(getattr(backend.properties(), "last_update_date", None))
     print(f"\ncalibration of {calibrated}, {backend.status().pending_jobs} jobs waiting on the chip")
     for (name, shots, runs), s in zip(jobs, est):
         print(f"job {name}: {len(runs)} runs of {shots} shots, about {s:.0f} s of chip time")
     print(f"total: about {sum(est):.0f} s; left in your plan: {'unknown' if have is None else f'{have:.0f} s'}")
-    if part == "check" or not submit:
+    if not submit:
         print("\nNothing was sent to the chip.")
         return
     caps = [int(math.ceil(1.5 * s + 10)) for s in est]               # IBM stops a job that goes over
-    if sum(caps) > MOST_SECONDS or have is not None and sum(caps) > have:
-        raise SystemExit(f"Not sent: the jobs could take up to {sum(caps)} s, more than allowed here ({MOST_SECONDS} s) or left in the plan.")
+    if sum(caps) > most or have is not None and sum(caps) > have:
+        raise SystemExit(f"Not sent: the jobs could take up to {sum(caps)} s, more than allowed here ({most} s) or left in the plan.")
     if input(f"\nThis uses about {sum(est):.0f} s, at most {sum(caps)} s, of your chip time and cannot be undone. Type RUN to send it: ").strip() != "RUN":
         print("Nothing was sent to the chip.")
         return
@@ -335,7 +343,7 @@ def check_or_submit(part, submit):
         with gzip.open(files(f"{part}_{stamp}_{name}.qpy.gz"), "wb") as fh:
             qpy.dump([r[4] for r in runs], fh)
         sampler = SamplerV2(mode=backend)
-        options(sampler, cap, f"superopt_{part}")
+        options(sampler, cap, f"superopt_{part}", decoupling=name in decoupled)
         job = sampler.run([(r[4],) for r in runs], shots=shots)
         sent["jobs"].append({"name": name, "id": job.job_id(), "shots": shots, "estimate_s": round(s, 1), "runs": [list(r[:4]) for r in runs],
                              "model_us": [round(timeline(r[4], chip.target)[0] * 1e6, 4) for r in runs], "chance": [round(chip.expected(r[4]), 4) for r in runs]})
@@ -366,7 +374,7 @@ def schedule_us(text, dt):
 def collected(runs, result, dt):
     rows = []
     for (key, arm, seed, p, *_), one in zip(runs, result):
-        row = {"key": key, "arm": arm, "seed": seed, "pass": p, "counts": one.data.out.get_counts()}
+        row = {"key": key, "arm": arm, "seed": seed, "pass": p, "counts": one.data.out.get_counts() if hasattr(one.data, "out") else None}
         got = one.metadata.get("compilation", {}).get("scheduler_timing")
         if got:
             row["ibm_us"] = schedule_us(got["timing"], dt)
@@ -375,10 +383,10 @@ def collected(runs, result, dt):
     return rows
 
 
-def fetch():
+def fetch(kinds="run|pilot"):
     service, backend = connect()
     folder = os.path.dirname(files(""))
-    for name in sorted(f for f in os.listdir(folder) if re.fullmatch(r"(run|pilot)_\d+_\d+\.json", f)):
+    for name in sorted(f for f in os.listdir(folder) if re.fullmatch(rf"({kinds})_\d+_\d+\.json", f)):
         out = files(name.replace(".json", "_results.json.gz"))
         if os.path.exists(out):
             continue
@@ -387,6 +395,9 @@ def fetch():
         rows, waiting = [], []
         for j in sent["jobs"]:
             job = service.job(j["id"])
+            if str(job.status()) in ("ERROR", "CANCELLED"):
+                print(f"{name} {j['name']}: no results, {job.status()}: {job.error_message() or ''}")
+                continue
             if str(job.status()) != "DONE":
                 waiting.append(f"{j['name']} is {job.status()}: {job.error_message() or ''}")
                 continue
@@ -467,7 +478,7 @@ def noisy(circ, chip):
         out.add_register(r)
     for i, (start, end) in zip(circ.data, log):
         old = _index(circ, i.qubits)
-        if not set(old) <= set(used):
+        if not set(old) <= set(used) or i.operation.name == "delay":
             continue
         for q in old:
             if q in free and start - free[q] > 1e-12:
