@@ -2816,6 +2816,13 @@ chip's couplers. That is not fixed; the run counts as one without a circuit. On 
 
 The numbers under "What the average hides", IBM's rules where both are allowed, and the usual clock were looked at after the verdict (`if_option_extra.py`).
 
+**After the test: both open bugs are fixed.** A conditional block is now searched on its own couplers (`search_rewrite.rewrite_block`), and with the option a program that the time router cannot read also competes as it
+is, through the same fallback as in 2.1. The text above describes the test as it was run. The 36 circuits that the fixes can touch (a two-qubit gate inside a conditional, or not readable for the router) were
+run again with all seeds (`if_option_fixed.py`, 108 runs, no error, no refused run). Three circuits change: `bqcp_random_5_3` (31.8 to 25.2 us with the option), `bqcp_random_4_1` (0.2% shorter) and one seed of
+`bqcp_random_8_0` (4 ns, in both versions). The option is no longer slower than 2.1 with the same seed on any circuit. The verdicts stay: option / 2.1 0.781 (0.727 to 0.832), option / qlin 0.571 (0.525 to 0.620).
+Of the earlier tests' stored inputs, 15 circuits have a two-qubit gate inside a conditional (14 of Section 16.10, 1 of the blind test). Compiled before and after the fixes with seeds 0 to 2 (the blind test's circuit with seed 0 only), only `random_dynamic_8`
+changes, by 0.6% in one seed of three. `feedforward_time.length` still cannot time a conditional inside a conditional, so `feedforward=True` stops on such a program (`qlin_hand_decode_reset`).
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),

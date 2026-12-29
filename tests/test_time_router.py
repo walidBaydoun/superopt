@@ -13,7 +13,7 @@ from superopt.physical_search import kingston_couplings
 from superopt.time_router import TWO, Device, Problem, Routed, _line, _row, items_of, route, search
 from superopt.time_search import search_times
 from test_mapping_search import distribution, program, timed
-from test_physical_search import small_target
+from test_physical_search import _compact, _distribution, small_target
 from test_search_rewrite import alternatives, table  # noqa: F401 (fixtures)
 
 EFFORT = 0.02
@@ -231,3 +231,31 @@ def test_the_swap_network_routes_a_qft_and_gives_up_on_a_sparse_circuit():
                 times.setdefault((name, eager), t)
                 layout = end
     assert times["qft", -2] < 0.7 * times["qft", 0]
+
+
+def test_a_program_the_router_cannot_read_still_competes_with_its_converted_forms(table, alternatives, monkeypatch):  # noqa: F811
+    """The router cannot take a conditional on three qubits, but conditionals=True has forms of this program that it can take; the program itself is tried as well."""
+    from superopt import time_search
+    qc = QuantumCircuit(4, 5)
+    qc.h(range(4))
+    qc.measure(0, 0)
+    with qc.if_test((qc.clbits[0], 1)):
+        qc.cz(1, 2)
+        qc.cz(2, 3)
+    qc.h([2, 3])
+    qc.measure(range(4), range(1, 5))
+    target = small_target()
+    _, ps = kingston_couplings(target)
+    clock, plain = lambda c: (c, routed_time(circuit_to_dag(c), ps)), []                        # noqa: E731
+    original = time_search.search_mappings
+    monkeypatch.setattr(time_search, "search_mappings", lambda *a, **k: plain.append(original(*a, **k)) or plain[-1])
+    out, end, report = search_times(qc, target, 0, table, alternatives, clock, effort=EFFORT, gates=2, conditionals=True)
+    tried = [c for c in report["candidates"] if c.get("fallback")]
+    assert len(plain) == len(tried) == 1 and tried[0]["time"] == plain[0][1]
+    assert any(c["form"] for c in report["candidates"])                                          # the converted forms are there too
+    assert end == min(c["time"] for c in report["candidates"]) <= plain[0][1]
+    want, got = _distribution(qc), _distribution(_compact(out))
+    assert all(abs(want.get(k, 0) - got.get(k, 0)) < 1e-9 for k in set(want) | set(got))
+    # with accept, a refused fallback is not returned
+    out, _, report = search_times(qc, target, 0, table, alternatives, clock, effort=EFFORT, gates=2, conditionals=True, accept=lambda c: "if_else" not in c.count_ops())
+    assert "if_else" not in out.count_ops() or all("refused" in c for c in report["candidates"])
