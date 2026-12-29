@@ -1,0 +1,350 @@
+"""The final version of 2.1 on all circuits of the paper, ten seeds (README Section 16.25).
+
+The report's tables are for version 2.0 (Sections 16.6, 16.7, 16.9 and 16.10). Since then came the rewrites by parities (16.14), conditionals on several qubits (16.13), the
+choice by IBM's schedule (16.21) and the step on the slowest path (16.24). Here the version with all of them runs on the circuits of all those tests, side by side with O3.
+
+This is NO NEW EVIDENCE. The claims were decided in the planned tests of their time (Sections 16.9, 16.10, 16.14, 16.21, 16.23 and 16.24), and parts of 2.1 were tuned on circuits
+of the suite and the blind test. Nothing in superopt/ is changed because of these results, and all of them are reported, better or worse.
+
+CIRCUITS    suite 180 (Section 12), blind 97 (16.7), wide 100 (16.9), parity 103 (16.14), dynamic 50 (16.10), conditionals 27 (16.13), if_option 58 (16.23); results/final_21_circuits.json
+SEEDS       0 to 9, one after the other: if the run has to stop early, the seeds that are complete count, and the README says how many
+CLOCK       Kingston's model (hardware.py). A circuit with a conditional is timed by the model of IBM's schedule (feedforward_time.py) in every arm. One circuit has a conditional
+            inside a conditional, which that model cannot time; there every arm is timed by the usual model ("clock" in the list)
+ARMS        o3        level 3 with the four extra passes, same seed (physical_search.plain)
+            final     search_times(critical=True); with a conditional also gates=4 and feedforward=True, as in the main version of 2.1
+            normal    with a conditional: final without gates in place of feed-forward (gates=0)
+            option    with a conditional: final with the option for conditionals (conditionals=True, Section 16.23)
+            qlin      the dynamic circuits that qlin's search could read: its programs through level 3, the faster of its two inputs, as in Sections 16.6 to 16.23
+            o3_time   suite and blind, the first 5 seeds: the fastest of as many level-3 runs with other seeds as fit in the compile time of `final`, at most 300
+            2.1 without the step on the slowest path, for every arm and seed ("without"): the step only adds candidates, so the fastest of the others is what the same run gives
+                      without it. Seed 0 also runs `final` without the step (arm `no_step`): the two times have to be equal, and this gives its compile time and its CZs
+            router, rules     suite and blind, seed 0, to see where the saving comes from: no rule, no rewrite by parities and no step; then with the rules
+            quspect, MIRAGE and version 2.0 are not run again: their stored rows count, since the time of a finished circuit does not depend on the machine
+RESULTS     The measures of the report's tables, fixed here before the run:
+            cut       100 (1 - ours / O3) at the same seed, per circuit the mean over the seeds, per group the mean over its circuits with a 95% interval (Student's t)
+            ratio     exp of the mean over circuits of the mean over seeds of ln(ours / other), 95% interval from 20,000 resamples of whole families within each group (wide_test.ratio);
+                      won or lost by more than 0.05%. Against O3, O3 with the same compile time, quspect (its runs of the suite, the blind, the wide and the parity test), MIRAGE (suite),
+                      qlin, version 2.0, and final against itself without the step (same seed; the test at the same compile time is Section 16.24's)
+            option    against final and qlin on the 58 circuits of Section 16.23, and on all circuits with a conditional; its CZs beside its times
+            CZs and compile times of all arms
+CHECKS      Every output on Kingston's gates and couplers. Inputs with at most 10 qubits and 12 bits: every output of final, normal and option is simulated against its input, from |0...0>
+            and from a random product state. Seed 0: also the outputs with up to 22 qubits (--part verify)
+
+  python experiments/v2/final_21.py --part select            # the list; the inputs are those of the sections above
+  python experiments/v2/final_21.py --part run --workers 10
+  python experiments/v2/final_21.py --part verify --workers 4
+  python experiments/v2/final_21.py --part summary
+"""
+import argparse
+import gzip
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+import traceback
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SEEDS, TIME_SEEDS, TIMED = 10, 5, ("suite", "blind")
+DYNAMIC = {"gates": 4, "feedforward": True}
+CHECK_QUBITS, CHECK_BITS, WIDEST = 10, 12, 22
+HEAVY = 150                                                          # processor seconds on the cloud machine from which on a circuit counts as heavy
+FRESH = 40                                                           # jobs after which a worker is replaced, for its memory
+
+
+def files():
+    import final_compare  # noqa: F401  first: sets the paths
+    import physical_search as P
+    return {k: os.path.join(P.RESULTS, "final_21" + v) for k, v in {"list": "_circuits.json", "rows": "_rows.jsonl.gz", "verify": "_verify.json", "out": ".json"}.items()} | {
+        "raw": os.path.join(P.CKPT, "final_21.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
+
+
+def listed():
+    with open(files()["list"]) as fh:
+        return json.load(fh)
+
+
+# ---------- circuits ----------
+
+def select():
+    f = files()
+    import blind_test as B
+    import hardware as hw
+    import mapping_search as M
+    import physical_search as P
+    from superopt.feedforward_time import length
+    found = [{"key": k, "set": "suite", "group": "design" if k in M.DEVELOP else "outside", "family": re.sub(r"_\d+$", "", k)} for k, _ in P.circuits()]
+    found += [{"key": c["key"], "set": "blind", "group": c["source"], "family": c["family"]} for c in B.circuits("run")]
+    for name in ("wide", "parity", "dynamic", "conditionals", "if_option"):
+        with open(os.path.join(P.RESULTS, name + "_test_circuits.json")) as fh:
+            circs = json.load(fh)
+        found += [{"key": c["key"], "set": name, "group": c.get("half", c.get("group")), "family": c["family"]} for c in (circs["circuits"] if isinstance(circs, dict) else circs)]
+    cost = {}                                                        # only for the order of the jobs and for the memory
+    for name, arm in (("merged_test", "merged"), ("critical_test", "new")):
+        with gzip.open(os.path.join(P.RESULTS, name + "_rows.jsonl.gz"), "rt") as fh:
+            for r in map(json.loads, fh):
+                if r["seed"] == 0 and r["arm"] == arm and "error" not in r:
+                    cost[r["key"]] = r["cpu"] if "cpu" in r else 1.8 * r.get("ours_gates", r["ours"])["s"]
+    for c in found:
+        circ = P.load(os.path.join(P.PRE, c["key"]))
+        c["conditional"], c["qubits"], c["bits"] = "if_else" in circ.count_ops(), circ.num_qubits, circ.num_clbits
+        c["qubits_used"] = len({q for i in circ.data if i.operation.name != "barrier" for q in i.qubits})
+        c["ops"], c["cost"] = circ.size(), round(cost.get(c["key"], 600), 1)
+        if c["conditional"]:
+            try:
+                length(P.plain(circ, 0)[0], hw.TARGET)
+                c["clock"] = "ibm"
+            except KeyError:
+                c["clock"] = "usual"
+    with open(f["list"], "w") as fh:
+        json.dump(found, fh, indent=1)
+        fh.write("\n")
+    for s in dict.fromkeys(c["set"] for c in found):
+        part = [c for c in found if c["set"] == s]
+        print(s, len(part), "circuits,", sum(c["conditional"] for c in part), "with a conditional,", round(sum(c["cost"] for c in part)), "s,", sum(c["cost"] >= HEAVY for c in part), "heavy")
+    print("timed by the usual model:", [c["key"] for c in found if c.get("clock") == "usual"])
+
+
+# ---------- runs ----------
+
+def serve():
+    """Compiles what comes in on stdin, [key, seed] per line, with all arms."""
+    f = files()
+    import any_angle as A
+    import compare_tools as C
+    import conditionals_test_verify as CV
+    import hardware as hw
+    import physical_search as P
+    import time_search as T
+    from qiskit import QuantumCircuit, qpy
+    from superopt.feedforward_time import length
+    from superopt.physical_search import gate_pairs
+    from superopt.time_search import search_times
+    g, info = P._setup(), {c["key"]: c for c in listed()}
+    os.makedirs(f["outputs"], exist_ok=True)
+
+    def described(out, end, s):
+        return {"ns": round(end * 1e9, 1), "s": round(s, 3), "cz": sum(1 for _ in gate_pairs(out)), "if_else": out.count_ops().get("if_else", 0)}
+
+    def compiled(pre, seed, options):
+        A._forget()                                                  # no result of an earlier circuit is reused
+        cpu, t = time.process_time(), time.perf_counter()
+        out, end, rep = search_times(pre, hw.TARGET, seed, g["table"], g["alts"], measure=T._measure, **options)
+        t, cpu = time.perf_counter() - t, time.process_time() - cpu
+        best = rep.get("best") or min(rep["candidates"], key=lambda c: c["time"])
+        without = min(c["time"] for c in rep["candidates"] if not c.get("critical") and "shallower" not in (c.get("form") or ""))
+        return out, {**described(out, end, t), "cpu": round(cpu, 3), "legal": C.legal(out), "without": round(without * 1e9, 1), "unproved": rep.get("unproved", 0),
+                     "best": {k: best.get(k) for k in ("form", "version", "critical") if best.get(k)}}
+
+    def checked(pre, out):
+        """Total variation distance between the answers of the input and of the output, from |0...0> and from a random product state."""
+        try:
+            far, how = CV.compared(pre, out)
+        except Exception as e:
+            far, how = None, f"{type(e).__name__}: {e}"[:100]
+        return {"distance": far} if far else {"distance": None, "why": how}
+
+    def job(key, seed):
+        c, pre = info[key], P.load(os.path.join(P.PRE, key))
+        ibm = c.get("clock") == "ibm"
+        base = {} if not c["conditional"] else DYNAMIC if ibm else {**DYNAMIC, "feedforward": False}
+
+        def level_3(circ, seed):
+            out, end, s = P.plain(circ, seed)
+            return out, length(out, hw.TARGET)[0] if ibm else end, s
+        row = {"key": key, "seed": seed, "o3": described(*level_3(pre, seed))}
+        arms = {"final": {"critical": True}}
+        if c["conditional"]:
+            arms |= {"normal": {"critical": True, "gates": 0}, "option": {"critical": True, "conditionals": True}}
+        if seed == 0:
+            arms["no_step"] = {}
+            if c["set"] in TIMED:
+                arms |= {"router": {"rules": False, "parity": 0}, "rules": {"parity": 0}}
+        for arm, options in arms.items():
+            out, row[arm] = compiled(pre, seed, {**base, **options})
+            if arm in ("final", "normal", "option"):
+                if pre.num_qubits <= CHECK_QUBITS and pre.num_clbits <= CHECK_BITS:
+                    row[arm] |= checked(pre, out)
+                if seed == 0:
+                    try:
+                        with open(os.path.join(f["outputs"], f"{key}.{arm}.qpy"), "wb") as fh:
+                            qpy.dump(out, fh)
+                    except Exception as e:                           # a condition on more than 63 bits
+                        row[arm]["not_saved"] = f"{type(e).__name__}: {e}"[:100]
+        programs = [p for n, p in sorted(C.qlin_programs(key).items()) if "fast" not in n]
+        if programs:
+            runs = [described(*level_3(p, seed)) for p in programs]
+            row["qlin"] = {**min(runs, key=lambda r: r["ns"]), "each_ns": [r["ns"] for r in runs]}
+        if seed < TIME_SEEDS and c["set"] in TIMED:
+            t, best, n = time.perf_counter(), math.inf, 0
+            while n < 1 or (time.perf_counter() - t < row["final"]["s"] and n < C.MAX_RUNS):
+                best = min(best, level_3(pre, 10**6 * (seed + 1) + n)[1])
+                n += 1
+            row["o3_time"] = {"ns": round(best * 1e9, 1), "runs": n}
+        return row
+    bell = QuantumCircuit(2, 2)
+    bell.h(0), bell.cx(0, 1), bell.measure([0, 1], [0, 1])
+    compiled(bell, 0, {"critical": True})                            # loads and compiles our own code; that is nobody's compile time
+    print("ready", flush=True)
+    for line in sys.stdin:
+        key, seed = json.loads(line)
+        start = time.perf_counter()
+        try:
+            row = job(key, seed)
+        except Exception as e:
+            row = {"key": key, "seed": seed, "error": f"{type(e).__name__}: {e}"[:300], "traceback": traceback.format_exc()[-1500:]}
+        print(json.dumps({**row, "wall_s": round(time.perf_counter() - start, 1)}), flush=True)
+
+
+class Server:
+    def __init__(self):
+        env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", RAYON_NUM_THREADS="1", SUPEROPT_THREADS="1")
+        self.process = subprocess.Popen([sys.executable, os.path.abspath(__file__), "--part", "serve"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env,
+                                        creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))
+        self.jobs = 0
+        self.line("ready")
+
+    def line(self, start):
+        for line in self.process.stdout:
+            if line.startswith(start):
+                return line
+        raise RuntimeError("crashed")
+
+    def ask(self, *job):
+        self.jobs += 1
+        self.process.stdin.write(json.dumps(job) + "\n")
+        self.process.stdin.flush()
+        return json.loads(self.line("{"))
+
+    def close(self):
+        self.process.stdin.close()
+        self.process.wait()
+
+
+def rows_so_far(path):
+    rows = {}
+    if os.path.exists(path):
+        with open(path) as fh:
+            for line in fh:
+                try:
+                    r = json.loads(line)
+                except ValueError:                                   # a line that was cut off when the run was stopped
+                    continue
+                if (r["key"], r["seed"]) not in rows or "error" in rows[r["key"], r["seed"]]:
+                    rows[r["key"], r["seed"]] = r
+    return rows
+
+
+def run(workers, seeds, heavy, only=None):
+    """The jobs that are not in the raw file yet, seed after seed, within a seed in hash order; at most `heavy` heavy circuits at once. What crashed is tried again, alone."""
+    import final_compare as F
+    F.stay_awake()
+    raw, info = files()["raw"], {c["key"]: c for c in listed()}
+    order = lambda j: (j[1], hashlib.sha256(f"{j[0]} {j[1]}".encode()).digest())          # noqa: E731
+    everything = sorted(((k, s) for k in info for s in range(seeds) if not only or k in only), key=order)
+    for at_once in (workers, 1):
+        done = {j for j, r in rows_so_far(raw).items() if r.get("error") != "crashed"}
+        jobs = [j for j in everything if j not in done]
+        total, start, lock, busy = len(jobs), time.time(), threading.Condition(), []
+        print(f"{total} jobs, {at_once} at once", flush=True)
+        if not jobs:
+            return
+        with open(raw, "a") as write:
+            def take():
+                """The next job that may start now; None when there is none left."""
+                with lock:
+                    while jobs:
+                        full = sum(info[k]["cost"] >= HEAVY for k, _ in busy) >= heavy
+                        n = next((n for n, (k, _) in enumerate(jobs) if not full or info[k]["cost"] < HEAVY), None)
+                        if n is not None:
+                            busy.append(jobs.pop(n))
+                            return busy[-1]
+                        lock.wait()
+                return None
+
+            def loop():
+                server = Server()
+                while job := take():
+                    try:
+                        row = server.ask(*job)
+                    except (RuntimeError, OSError, ValueError):      # out of memory, say
+                        row, server = {"key": job[0], "seed": job[1], "error": "crashed"}, Server()
+                    if server.jobs >= FRESH:
+                        server.close()
+                        server = Server()
+                    with lock:
+                        write.write(json.dumps(row) + "\n")
+                        write.flush()
+                        busy.remove(job)
+                        lock.notify_all()
+                        print(f"{time.time() - start:7.0f} s  {total - len(jobs) - len(busy)}/{total}  {job[0]} {job[1]}  {row.get('error', row.get('wall_s'))}", flush=True)
+                server.close()
+            threads = [threading.Thread(target=loop) for _ in range(at_once)]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+
+
+# ---------- results ----------
+
+def _verified(job):
+    import conditionals_test_verify as CV
+    import physical_search as P
+    from qiskit import qpy
+    key, arm = job
+    path = os.path.join(files()["outputs"], f"{key}.{arm}.qpy")
+    try:
+        with open(path, "rb") as fh:
+            out = qpy.load(fh)[0]
+        far, how = CV.compared(P.load(os.path.join(P.PRE, key)), out)
+    except Exception as e:                                           # not saved, or too large for either simulator
+        far, how = None, f"{type(e).__name__}: {e}"[:200]
+    return {"key": key, "arm": arm, "distance": far, "method": how}
+
+
+def verify(workers):
+    from concurrent.futures import ProcessPoolExecutor
+    circuits = sorted((c for c in listed() if c["qubits_used"] <= WIDEST), key=lambda c: c["qubits_used"])
+    jobs = [(c["key"], arm) for c in circuits for arm in (("final", "normal", "option") if c["conditional"] else ("final",))]
+    rows = []
+    with ProcessPoolExecutor(workers) as pool:
+        for r in pool.map(_verified, jobs):
+            rows.append(r)
+            print(len(rows), len(jobs), json.dumps(r), flush=True)
+    far = [r for r in rows if r["distance"]]
+    res = {"outputs": len(rows), "simulated": len(far), "largest": max(max(r["distance"]) for r in far),
+           "over_1e-9": [[r["key"], r["arm"], r["distance"]] for r in far if max(r["distance"]) > 1e-9],
+           "not_simulated": [[r["key"], r["arm"], r["method"]] for r in rows if not r["distance"]]}
+    with open(files()["verify"], "w") as fh:
+        json.dump({**res, "rows": rows}, fh, indent=1)
+        fh.write("\n")
+    print(json.dumps(res, indent=1))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--part", required=True, choices=["select", "run", "verify", "summary", "serve"])
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--seeds", type=int, default=SEEDS)
+    ap.add_argument("--heavy", type=int, default=2, help="how many of the heaviest circuits may run at once")
+    ap.add_argument("--only", nargs="*")
+    a = ap.parse_args()
+    sys.path.insert(0, HERE)
+    if a.part == "run":
+        run(a.workers, a.seeds, a.heavy, set(a.only) if a.only else None)
+    elif a.part == "verify":
+        verify(a.workers)
+    elif a.part == "summary":
+        import final_21_summary
+        final_21_summary.main()
+    else:
+        {"select": select, "serve": serve}[a.part]()
+
+
+if __name__ == "__main__":
+    main()
