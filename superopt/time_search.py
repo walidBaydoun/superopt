@@ -12,6 +12,13 @@ replaced by the time router's search:
    rewrite by parities, and the fastest pair also without it. Level 3 on the input is a candidate too, so for a given seed the output is never
    slower than level 3 with the same seed.
 
+With critical=True groups of CZs on the slowest path are built again so that the circuit ends earlier (critical_path.py), at two places:
+   At the end, every finished circuit that takes at most CLOSE times as long as the fastest one gets this step, and the BEST fastest get it once more
+   with more effort.
+   At the start, the step makes a shallower version of the input. If a short routing search finds that promising, it goes through steps 1 to 3 as
+   well, and those of its pairs are finished that are routed about as fast as the input's (PROMISING).
+All other candidates stay as they are, so for a given seed the output is never slower than without the option.
+
 With feedforward=True a circuit with a conditional is timed the way IBM schedules feed-forward (feedforward_time.py), and more pairs of version and
 routing are finished before the fastest is taken (FEEDFORWARD): the router's own clock, which ranks them, does not know that schedule. A circuit
 without a conditional is compiled exactly as without the option.
@@ -28,7 +35,7 @@ steps 1 to 3 as further inputs.
 
 Proof: a form of a dynamic circuit (split conditionals, or gates in place of feed-forward) is proved to be the program by conversion_proof.py, and is not
 used without that proof; the output's rewrites as in search_mappings; every routing that is finished is proved equal to its version, at any
-width, by time_router.Routed.check. A circuit with an instruction the router does not know falls back
+width, by time_router.Routed.check; every step on the slowest path by critical_path.check. A circuit with an instruction the router does not know falls back
 to search_mappings; if the router knows a converted form of it, both compete.
 """
 import os
@@ -38,6 +45,7 @@ from concurrent.futures import ThreadPoolExecutor
 from qiskit.transpiler import PassManager
 
 from . import conditionals as split_conditionals
+from . import critical_path
 from .conversion_proof import NotProved, check as check_conversion, check_separate
 from .feedforward import gate_versions, one_qubit_conditionals
 from .feedforward_time import length, waiting
@@ -52,6 +60,9 @@ PARITY, PARITY_KEEP, PARITY_WORK = 8, 1, 3e5     # rewrites by parities that are
 QUICK, BEHIND = 0.1, 1.15                        # effort of the short search, and how far behind its best a version may be
 FORM_EFFORT = 0.05                               # effort of the routing that ranks the forms with gates
 FORM_WITHIN = 1.3                                # a form routed slower than this times the best form is dropped
+CLOSE, BEST = 1.1, 2                             # critical=True: which finished circuits get the step (this close to the fastest), and how many of them get it again,
+AGAIN = {"rounds": 12, "loose": 10}              # with this effort
+PROMISING = 1.05                                 # how far the shallower input may be behind the input, first in a short routing search and then with every pair
 FEEDFORWARD = {"finish": 10, "within": 1.4, "forms": 5}      # pairs that are finished with feedforward=True: at most, how far behind, and of a form with gates
 
 
@@ -86,7 +97,7 @@ def _ordered(circuit, target):
 
 def search_times(circuit, target, seed, table, alternatives=None, measure=None, versions=VERSIONS, finish=3,
                  within=1.05, effort=1.0, rules=True, prepend_resets="ancillas", check=True, gates=0, angles=True, parity=PARITY,
-                 time_order=False, feedforward=False, accept=None, conditionals=False):
+                 time_order=False, feedforward=False, accept=None, conditionals=False, critical=False):
     """(circuit, time, report), like mapping_search.search_mappings; see the module docstring.
 
     effort: how many routings are tried; 1 means at most 250 starts and 3,000 local steps per version, fewer for long circuits.
@@ -94,6 +105,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     parity: how many rewrites of the input by parities (parity.py) are tried, before routing and, if any, after it; 0 leaves them out.
     feedforward=True: see the module docstring. The time returned is then IBM's by feedforward_time.length, for a circuit with a conditional.
     conditionals=True: every kind of conditional is split so that the rules can match it, and `gates` also tries the rules of free_phases.py (conditionals.py).
+    critical=True: the step on the slowest path (critical_path.py), before routing and at the end; see the module docstring.
     accept: a function that says whether the device takes a finished circuit (IBM documents no copies of bits, for example). The fastest circuit that it
     accepts is returned; level 3's own circuit is always among the candidates. If it accepts none, the fastest of all is returned.
     time_order=True: the output in time order instead of the order in which the passes left it."""
@@ -112,7 +124,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     pairs, pair_ps = kingston_couplings(target)
     options = dict(SEARCH, alternatives=alternatives, alt_strict=False)
     names = versions if rules else ("input",)
-    results, seconds = [], {"o3": 0.0, "versions": 0.0, "routing": 0.0, "finish": 0.0, "fallback": 0.0, "proof": 0.0}
+    results, seconds = [], {"o3": 0.0, "versions": 0.0, "routing": 0.0, "finish": 0.0, "fallback": 0.0, "critical": 0.0, "proof": 0.0}
     used = []                                        # the proofs behind each result: (function, arguments)
     origin = []                                      # those of the form that is worked on: it is the program (conversion_proof.py)
 
@@ -128,8 +140,8 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         results.append((refused, end, len(results), out, {**label, "time": end, "routed": routed, **({"refused": True} if refused else {})}))
         used.append(([] if mapping is None else list(origin)) + (proof or []) + (after.proofs if after else []))
 
-    def candidates(form, source, keep):
-        """Steps 1 to 3 for one input."""
+    def candidates(form, source, keep, limit=None):
+        """Steps 1 to 3 for one input. limit: only pairs that are routed this fast (ns) are finished. Returns the time of the fastest pair, None if there is none."""
         t, proofs = time.perf_counter(), {}
         found = [(name, version, [(check_proof, proofs[name])] if name in proofs else [])
                  for name, version in circuit_versions(source, table, alternatives, names, check, angles, proofs)]
@@ -165,7 +177,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         pool.sort(key=lambda p: p[:3])
         clock("routing", t)
         for n, (ns, _, k, name, version, problem, f, proof) in enumerate(pool[:keep]):
-            if ns > within * pool[0][0]:
+            if ns > (limit or within * pool[0][0]):
                 break
             t = time.perf_counter()
             routed = Routed(problem, device, f)
@@ -181,7 +193,36 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
                 finished({**label, "rules_after_routing": True, "parity_after_routing": again}, version, mapping, after, ns, proof)
                 if again and not after.rewritten:                # nothing found, so the rules alone would give the same
                     break
-        return bool(pool)
+        return pool[0][0] if pool else None
+
+    def compete(form, source, keep):
+        """The candidates of an input and, with critical=True, those of its shallower rewrite, if that looks promising."""
+        fastest = candidates(form, source, keep)
+        if not critical or fastest is None:
+            return
+        t = time.perf_counter()
+        found = critical_path.shorten(source, target, seed, routed=False)
+        problems = [Problem(_prepared(c, target, seed)) for c in (source, found[0])] if found else []
+        ends = _side_by_side(lambda p: search(p, device, seed, 1, 1, share=QUICK) if p.known else None, problems)
+        clock("versions", t)
+        if found and all(ends) and ends[1][0][0] <= PROMISING * ends[0][0][0]:
+            origin.append((critical_path.check, found[1]))
+            candidates("shallower" if form is None else f"{form}, shallower", found[0], keep, PROMISING * fastest)
+            origin.pop()
+
+    def shorten_all():
+        """The step on the slowest path, for every finished circuit that is close to the fastest, and with more effort for the best of all."""
+        def step(some, seed, **options):
+            for (_, before, number, _, label), found in zip(some, _side_by_side(lambda r: critical_path.shorten(r[3], target, seed, **options), some)):
+                out, end = measure(found[0]) if found else (None, before)
+                if end < before:
+                    refused = accept is not None and not accept(out)
+                    label = {**{k: v for k, v in label.items() if k != "refused"}, "time": end, "critical": True, **({"refused": True} if refused else {})}
+                    results.append((refused, end, len(results), out, label))
+                    used.append(used[number] + [(critical_path.check, found[1])])
+        bar = CLOSE * min(r[1] for r in results)
+        step([r for r in results if r[1] <= bar], seed)
+        step(sorted(results, key=lambda r: r[:3])[:BEST], seed + 1, **AGAIN)
 
     start = time.perf_counter()
     split = one_qubit_conditionals(circuit)          # the router only takes conditionals on one qubit
@@ -196,18 +237,28 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
                                physical=rules, prepend_resets=prepend_resets, check=check, gates=gates, fast=True, angles=angles)
     if not known and easy is None and not new_forms:
         out, end, report = fallback()
-        if accept is None or accept(out):
-            return _ordered(out, target) if time_order else out, end, report
-        finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
-        return (_ordered(results[0][3], target) if time_order else results[0][3]), results[0][1], {**report, "best": results[0][4]}
+        if accept is not None and not accept(out):
+            finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
+            _, end, _, out, best = results[0]
+            report = {**report, "best": best}
+        found = critical_path.shorten(out, target, seed) if critical else None
+        shorter, sooner = measure(found[0]) if found else (None, end)
+        if sooner < end and (accept is None or accept(shorter)):
+            try:
+                if check:
+                    critical_path.check(*found[1])
+                out, end, report = shorter, sooner, {**report, "critical": True}
+            except NotProved:
+                pass
+        return _ordered(out, target) if time_order else out, end, report
     finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
     separate = [(check_separate, (circuit, split))]
     if known:
         origin[:] = separate
-        candidates(None, split, finish)
+        compete(None, split, finish)
     if easy is not None:
         origin[:] = [(check_conversion, (circuit, easy, None, easy_splits, True))]
-        candidates("simple", easy, finish)
+        compete("simple", easy, finish)
     if gates:
         tried = []
         # the new rules' forms compete apart: nothing is lost
@@ -226,7 +277,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
                 if ns <= FORM_WITHIN * forms[0][0]:
                     tried.append(form)
                     origin[:] = first + [(check_conversion, proofs[name])]
-                    candidates(name, form, forms_finish)
+                    compete(name, form, forms_finish)
     if not known:                                    # the program itself, which the router cannot take, competes with its converted forms
         t = time.perf_counter()
         out, end, report = fallback()                # proved in there
@@ -234,6 +285,10 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         results.append((refused, end, len(results), out, {"form": None, "fallback": True, **min(report["candidates"], key=lambda c: c["time"]), **({"refused": True} if refused else {})}))
         used.append([])
         clock("fallback", t)
+    if critical:
+        t = time.perf_counter()
+        shorten_all()
+        clock("critical", t)
     t, unproved = time.perf_counter(), 0
     for _, end, number, best, label in sorted(results, key=lambda r: r[:3]):      # level 3's own circuit is one of them and needs no proof
         try:

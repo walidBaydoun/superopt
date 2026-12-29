@@ -2823,6 +2823,68 @@ run again with all seeds (`if_option_fixed.py`, 108 runs, no error, no refused r
 Of the earlier tests' stored inputs, 15 circuits have a two-qubit gate inside a conditional (14 of Section 16.10, 1 of the blind test). Compiled before and after the fixes with seeds 0 to 2 (the blind test's circuit with seed 0 only), only `random_dynamic_8`
 changes, by 0.6% in one seed of three. `feedforward_time.length` still cannot time a conditional inside a conditional, so `feedforward=True` stops on such a program (`qlin_hand_decode_reset`).
 
+### 16.24 The slowest path, built again (`critical_test.py`)
+
+**Status: ran on 2026-12-29. All three claims hold, and by the rule fixed before, the step is worth adding.** On 350 known circuits that were not used to build it the outputs are 6.8% shorter than those of 2.1 with the same compile time, by
+Kingston's model. It is an option, off by default, so that every earlier result of 2.1 can be repeated.
+
+**The idea.** A circuit takes as long as its slowest chain of gates. The rules and the parity rewrites replace pieces by cheaper ones, and count every gate. But a gate beside the slowest chain costs no
+time. So a piece of the slowest chain may be built with more gates if they run side by side, and nothing else needs to change.
+
+**The change** (`superopt/critical_path.py`, `superopt/native/critical.cpp`, `search_times(..., critical=True)`, off by default). The step takes a circuit in the device's gates and
+1. picks a group of neighbouring CZs, at most 10 of them on at most 4 wires, that holds a piece of the slowest chain. The group may have Hadamards inside as long as every CZ in it can be read as a CNOT or a CZ, and rotations about Z;
+2. searches for another network of CNOTs and CZs on the same couplers that moves the same parities and turns the same phases, for the earliest end of the whole circuit. The clock is the device's: each coupler's
+   own CZ time, 32 ns for a pulse, measurements, resets and conditionals. Up to 3 more CZs than before are allowed;
+3. goes on until 1,000 groups in a row bring nothing. With more effort it then writes commuting CZs in another order and starts again, 12 times.
+
+In the joint search the step is used twice. *At the end*: every finished circuit within 10% of the fastest gets it, and the best two get it again with more effort. *At the start*: it makes a shallower version of the input, as if every
+pair of qubits had a coupler. If a short routing search finds that promising, it is routed and finished beside the input, in places of its own. All candidates of 2.1 stay in the race.
+
+**Proof.** The compiled search is not trusted. It returns every step, and `critical_path.check` proves in Python that each new group does the same as the old one and that the steps join up, for any width and with measurements and conditionals
+in the circuit. An output without that proof is not used. The tests compare the proof's normal form with exact matrices on all 19,607 lists of up to 5 gates from a small set, and 60 random circuits with conditionals, resets and copied bits by
+simulation.
+
+**What is known.** Building groups of CNOTs and rotations again is known (Section 16.14), also after routing and for depth: SSR (arXiv 2503.03227) does it with SAT for blocks of CNOTs only, HOPPS (arXiv 2511.18770) for the number or the
+depth of CNOTs. quspect (arXiv 2611.22315) keeps a new region only if it has fewer two-qubit gates. Picking groups on the slowest path by the time that the whole circuit saves is known too: PAQOC (Chen et al., HPCA 2023) does it, but merges
+each group into one pulse from optimal control instead of building it from the device's gates again. We found no earlier work that rebuilds the groups on the slowest path with the device's own gates by their times, with measurements and
+feed-forward in the clock and a proof for every output, but this was a short search.
+
+**While building it**, on 43 circuits of the suite with seed 0, the outputs became 8.8% shorter than 2.1's (34 shorter, 9 the same) with as many CZ gates, in 1.9 times the processor time. On 13 dynamic circuits (Fourier transform, GHZ, phase estimation; `gates=4, feedforward=True`) they became 5.4% shorter
+(9 shorter, 4 the same) in 1.5 times the processor time. These circuits were used for tuning, so this is no evidence.
+No gain on Deutsch-Jozsa, Bernstein-Vazirani, W states, VQE's ansatz circuits and graph states: their chains of CZs are already as short as the coupling map lets them be. Tried and dropped: the rule pass once more after the step, random kicks, leaving out phases of qubits
+that are measured next, and an exact pulse count in the router (three times the compile time for a small gain).
+
+**The test.** The claims, the rule, the circuits and the code were pushed (f3ca53a) before any circuit of the list was compiled with the step. With the same seed the new version cannot lose, because every candidate of 2.1 stays in the race, so
+that comparison is no evidence. Therefore 2.1 also got further seeds until it had used at least the processor time of the new version, and its fastest result counts. The known circuits are 114 of MQT Bench and QASMBench (seeds 0 and 1) and 236 of
+Sections 16.7, 16.9, 16.10 and 16.14 (seed 0). Circuits with conditionals (`gates=4, feedforward=True`) and random circuits ran beside them, without a claim.
+
+| Circuits | Number (families) | New / 2.1, same compile time (95%) | Shorter / same / longer | New / 2.1, same seed | Cut against O3: 2.1, 2.1 with the compile time, new | CZ gates: 2.1, new |
+|---|---:|---:|---:|---:|---:|---:|
+| Known circuits (claim 1) | 350 (148) | 0.932 (0.921 to 0.942) | 264 / 63 / 23 | 0.917, 290 / 60 / 0 | 38.9%, 39.8%, 43.3% | 596.8, 591.8 |
+| of these, suite (claim 2) | 114 (25) | 0.937 (0.911 to 0.959) | 81 / 29 / 4 | 0.927, 88 / 26 / 0 | 34.1%, 34.7%, 38.0% | 670.4, 668.1 |
+| of these, library | 236 (130) | 0.930 (0.918 to 0.941) | 183 / 34 / 19 | 0.912, 202 / 34 / 0 | 41.2%, 42.2%, 45.8% | 561.2, 555.0 |
+| library, algorithms not used to build it (claim 3) | 185 (101) | 0.939 (0.928 to 0.950) | 141 / 29 / 15 | 0.923, 158 / 27 / 0 | 41.1%, 42.0%, 45.2% | 455.1, 446.3 |
+| library, algorithms used to build it, other circuits | 51 (29) | 0.897 (0.868 to 0.927) | 42 / 5 / 4 | 0.873, 44 / 7 / 0 | 41.4%, 42.9%, 48.3% | 946.0, 949.1 |
+| Known circuits with a conditional | 126 (63) | 0.980 (0.972 to 0.986) | 77 / 39 / 10 | 0.971, 89 / 37 / 0 | 45.1%, 45.6%, 46.4% | 38.2, 38.6 |
+| Random circuits | 90 (35) | 0.950 (0.931 to 0.967) | 66 / 19 / 5 | 0.934, 71 / 19 / 0 | 27.3%, 28.3%, 31.1% | 634.9, 621.2 |
+
+* **Where it helps.** Cut at the same compile time: amplitude estimation 20% (3 circuits), Grover 17% (2), Cuccaro's adder 15% (12), Draper's 11% (5), the ripple-carry adder of Vedral, Barenco and Ekert 10% (7), phase estimation 11% (6), swap test 10% (7), QFT 7% (6),
+  QAOA 7% (2), GHZ 6% (12). The most is 31% on `draper_qft_adder_32`. The gain grows with the circuit: 2% up to 5 qubits, 5% for 6 to 9, 7% for 10 to 16, 8% from 17 on.
+* **Where it does not.** Bernstein-Vazirani, Deutsch-Jozsa, W states, VQE's ansatz circuits and the examples of wire and gate cutting stay as they are, within 0.5% on average. Circuits with conditionals gain 2%. They have few CZ gates, 38 on average.
+* **Longer circuits.** None with the same seed. Against 2.1 with more seeds 23 of 350, where one of those seeds did better: `mcmt_vchain_20` 12.6%, `n_local_sca_60` 12.3%, `rd32_270` 4.8%, `barenco_tof_4` 4.1%, `qaoa_embedding_20` 3.9% and 18 by at most 3.2%.
+* **What does the work.** In 289 of the 464 runs on known circuits the fastest circuit came from the usual input with the step at the end, in 75 from the shallower input (68 of them with the step at the end as well), and in 100 the step found nothing better.
+* **Against the stored runs of quspect**, on the 306 known circuits that have some: 0.768 (0.735 to 0.799), 276 / 12 / 18. For 2.1 it is 0.839 (0.803 to 0.872), 256 / 12 / 38.
+* **CZ gates.** As many as before.
+* **Compile time.** 1.84 times that of 2.1 on a typical known circuit, by processor time: median 17.6 s against 9.9 s, mean 37 s against 24 s. In the comparison at the same compile time 2.1 used 52 s on average, because its last seed was always finished.
+* **Checked.** All outputs use only Kingston's gates and couplers, and every step in them is proved. Besides that, `--part verify` compared the exact distributions of the measured bits of program and output for seed 0 and up to 22 qubits, from |0...0> and from a random product
+  state: 398 of 413 outputs could be simulated, and 391 of them agree to 6.2e-13. In the other seven the difference does not come from the step. Three random circuits with resets agree from |0...0>, where the device starts, to 1e-14, and only from there (Section 16.10); 2.1's own
+  outputs do the same. `HFVQE_hf_10_2_5`, `HFVQE_hf_12_2_5`, `quantum_volume_n16_d5_i0` and `hhl_20` are off by 2e-6 to 2e-5. There the circuit was off by as much before the step, and plain O3's outputs are off as well: Qiskit's passes drop tiny rotations (on `hhl_20`
+  those by 2.4e-5 and less). Not simulated: 11 with a condition that is no parity, 3 that are too wide for the simulator once all measurements are last, and the first one below.
+* **Not run.** `qlin_hand_decode_reset` has a conditional inside a conditional, which `feedforward_time.length` cannot time (Section 16.23), so 2.1 stops on it as well. `qlin_qec_repetition11_0` ran out of memory beside three other runs and was repeated alone,
+  with the same settings.
+* **Limits.** Modeled time, no run on the chip, and time only: whether the answers get better was not measured. A typical known circuit gets 0.5 us shorter per run (2.2 us on average), so the longer compile time can only pay off through less decoherence, not through time saved. All circuits were in
+  earlier tests of this project, so 2.1 is not blind to them; the step is. One seed for most circuits.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -2949,6 +3011,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/kingston_wait.py --part order`, `rehearse` (cloud, 4 cores), `check`, `wait --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 3 min; about 75 s of chip time | `results/kingston_wait_order.json`, `kingston_wait_order.qpy.gz`, `kingston_wait_rehearsal.json`, `checkpoints/v2/kingston/` |
 | `timing_export.py --library qualtran`, `pennylane`, `own` (one environment each), then `python experiments/v2/timing_test_2.py --part compile --inputs DIR`, `choose`, `predict`, `check`, `timing2 --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 3 min; about 5 s of chip time | `results/timing_test_2_circuits.json`, `timing_test_2_circuits.qpy.gz`, `checkpoints/v2/kingston/` |
 | `python experiments/v2/timing_test.py --part circuits` (cloud, needs the outputs of `order_test.py --part run`), `check`, `timing --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 1 min; about 5 s of chip time | `results/timing_test_circuits.json`, `timing_test_circuits.qpy.gz`, `checkpoints/v2/kingston/` |
+| `python experiments/v2/critical_test.py --part run`, then `--part verify`, `--part summary` (cloud, 4 cores; needs the inputs of Sections 12, 16.7, 16.9, 16.10, 16.13, 16.14 and 16.23 in `checkpoints/v2/physical/pre/`) | about 4 h | `results/critical_test.json`, `critical_test_rows.jsonl.gz`, `critical_test_verify.json` |
 | `python experiments/v2/order_test.py --part chip`, `--part unpack`, `--part run --workers 2`, then `--part summary` (cloud, 4 cores; 4 workers run out of 16 GB on the largest circuits; needs the suites) | about 100 min | `results/order_test_chip.json`, `order_test.json`, `order_test_rows.jsonl.gz` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
