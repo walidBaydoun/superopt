@@ -21,7 +21,9 @@ All other candidates stay as they are, so for a given seed the output is never s
 
 With feedforward=True a circuit with a conditional is timed the way IBM schedules feed-forward (feedforward_time.py), and more pairs of version and
 routing are finished before the fastest is taken (FEEDFORWARD): the router's own clock, which ranks them, does not know that schedule. A circuit
-without a conditional is compiled exactly as without the option.
+without a conditional is compiled as without the option. But some rules put a conditional where the program has none (CNOT and measurement of its
+control: measure first, then X if the bit is 1), and the usual clock then gives a shorter time than the device needs. An output with such a conditional
+is not used: the circuit is compiled again without these rules.
 
 With time_order=True the output is written in time order (time_order.py). That changes neither the circuit nor the time returned here. It
 is off, because a check on the chip did not show that it helps in general.
@@ -71,6 +73,24 @@ def _prepared(circuit, target, seed):
     return PassManager([_pass_manager(target, seed).init.to_flow_controller()]).run(circuit)
 
 
+_WITHOUT = {}
+
+
+def without_conditionals(rules):
+    """The rules (a PackedTable, a dictionary, or Alternatives) without those whose right side has a conditional. The last few results are kept."""
+    if rules is None:
+        return None
+    if id(rules) not in _WITHOUT or _WITHOUT[id(rules)][0] is not rules:
+        if hasattr(rules, "without"):
+            left = rules.without("if_x").without("if_z")
+        else:
+            left = {k: v for k, v in rules.items() if not any(op[0].startswith("if_") for op in v[0])}
+        while len(_WITHOUT) >= 4:
+            _WITHOUT.pop(next(iter(_WITHOUT)))
+        _WITHOUT[id(rules)] = rules, left
+    return _WITHOUT[id(rules)][1]
+
+
 def _side_by_side(function, items):
     """[function(item) for item in items] on up to SUPEROPT_THREADS threads (default: one per core). Routing is compiled code that
     runs outside Python's lock. The results do not depend on the number of threads."""
@@ -103,13 +123,23 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     effort: how many routings are tried; 1 means at most 250 starts and 3,000 local steps per version, fewer for long circuits.
     rules=False: no rule at all, neither before nor after routing (to measure what they add).
     parity: how many rewrites of the input by parities (parity.py) are tried, before routing and, if any, after it; 0 leaves them out.
-    feedforward=True: see the module docstring. The time returned is then IBM's by feedforward_time.length, for a circuit with a conditional.
+    feedforward=True: see the module docstring. The time returned is then IBM's by feedforward_time.length, for a circuit with a conditional; for one
+    without, the output has none either (report["with_conditionals"]: the times of the one that had, by the usual clock and by IBM's schedule).
     conditionals=True: every kind of conditional is split so that the rules can match it, and `gates` also tries the rules of free_phases.py (conditionals.py).
     critical=True: the step on the slowest path (critical_path.py), before routing and at the end; see the module docstring.
     accept: a function that says whether the device takes a finished circuit (IBM documents no copies of bits, for example). The fastest circuit that it
     accepts is returned; level 3's own circuit is always among the candidates. If it accepts none, the fastest of all is returned.
     time_order=True: the output in time order instead of the order in which the passes left it."""
     circuit = attach_condition_bits(circuit)
+    if feedforward and "if_else" not in circuit.count_ops():
+        def usual_clock(table, alternatives):
+            return search_times(circuit, target, seed, table, alternatives, measure, versions, finish, within, effort, rules, prepend_resets, check, gates, angles, parity,
+                                time_order, False, accept, conditionals, critical)
+        start, first = time.perf_counter(), usual_clock(table, alternatives)
+        if "if_else" not in first[0].count_ops():
+            return first
+        out, end, report = usual_clock(*map(without_conditionals, (table, alternatives)))
+        return out, end, {**report, "seconds": time.perf_counter() - start, "with_conditionals": {"time": first[1], "schedule": length(first[0], target)[0]}}
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
     forms_finish = 2

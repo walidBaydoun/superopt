@@ -34,6 +34,12 @@ def measured():
                 for a in ("final", "normal", "option"):
                     if a in r:
                         rows[at][a]["without"] = r[a]
+        for at, r in T.rows_so_far(f["raw_clock"]).items():          # outputs that had a conditional which the program does not have: see final_21.py
+            if at in rows and "error" not in r:
+                r["final"]["without"] = r["no_step"]["ns"]
+                if at[1] > 0:                                        # no_step is an arm of seed 0 only
+                    del r["no_step"]
+                rows[at] |= {a: x for a, x in r.items() if isinstance(x, dict)}
         with open(f["rows"], "wb") as out, gzip.GzipFile("", "wb", fileobj=out, mtime=0) as fh:
             fh.write("".join(json.dumps(rows[k]) + "\n" for k in sorted(rows)).encode())
     with gzip.open(f["rows"], "rt") as fh:
