@@ -1,0 +1,718 @@
+{
+ "circuits": [
+  {
+   "key": "dynamic_qiskit_qiskit_random_8_0",
+   "group": "random_registers",
+   "family": "qiskit_random_8",
+   "source": "qiskit",
+   "qubits": 8,
+   "ops": 189,
+   "conditions": 4,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_8_0",
+   "group": "random_branches",
+   "family": "bqcp_random_8",
+   "source": "bqcp",
+   "qubits": 8,
+   "ops": 468,
+   "conditions": 7,
+   "resets": 10
+  },
+  {
+   "key": "dynamic_veriq_veriq_phaseflip_code_1",
+   "group": "programs",
+   "family": "veriq_phaseflip_code",
+   "source": "veriq",
+   "qubits": 6,
+   "ops": 21,
+   "conditions": 3,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_greater_than_ab_2",
+   "group": "arithmetic",
+   "family": "qualtran_greater_than_ab",
+   "source": "qualtran",
+   "qubits": 10,
+   "ops": 89,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_3_2",
+   "group": "random_registers",
+   "family": "qiskit_random_3",
+   "source": "qiskit",
+   "qubits": 3,
+   "ops": 78,
+   "conditions": 1,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_6_0",
+   "group": "random_branches",
+   "family": "bqcp_random_6",
+   "source": "bqcp",
+   "qubits": 6,
+   "ops": 299,
+   "conditions": 4,
+   "resets": 8
+  },
+  {
+   "key": "dynamic_veriq_veriq_qft_8",
+   "group": "programs",
+   "family": "veriq_qft",
+   "source": "veriq",
+   "qubits": 8,
+   "ops": 44,
+   "conditions": 28,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_lookup_4",
+   "group": "arithmetic",
+   "family": "pennylane_lookup",
+   "source": "pennylane",
+   "qubits": 4,
+   "ops": 26,
+   "conditions": 1,
+   "resets": 1
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_7_1",
+   "group": "random_registers",
+   "family": "qiskit_random_7",
+   "source": "qiskit",
+   "qubits": 7,
+   "ops": 189,
+   "conditions": 3,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_5_1",
+   "group": "random_branches",
+   "family": "bqcp_random_5",
+   "source": "bqcp",
+   "qubits": 5,
+   "ops": 209,
+   "conditions": 2,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qasmbench_qasmbench_inverseqft_4",
+   "group": "programs",
+   "family": "qasmbench_inverseqft",
+   "source": "qasmbench",
+   "qubits": 4,
+   "ops": 16,
+   "conditions": 6,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_hamming_weight_4",
+   "group": "arithmetic",
+   "family": "qualtran_hamming_weight",
+   "source": "qualtran",
+   "qubits": 10,
+   "ops": 78,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_5_1",
+   "group": "random_registers",
+   "family": "qiskit_random_5",
+   "source": "qiskit",
+   "qubits": 5,
+   "ops": 111,
+   "conditions": 2,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_4_0",
+   "group": "random_branches",
+   "family": "bqcp_random_4",
+   "source": "bqcp",
+   "qubits": 4,
+   "ops": 85,
+   "conditions": 5,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_veriq_veriq_state_injection_T_1",
+   "group": "programs",
+   "family": "veriq_state_injection_T",
+   "source": "veriq",
+   "qubits": 2,
+   "ops": 4,
+   "conditions": 1,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_toffoli_3",
+   "group": "arithmetic",
+   "family": "pennylane_toffoli",
+   "source": "pennylane",
+   "qubits": 5,
+   "ops": 32,
+   "conditions": 1,
+   "resets": 1
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_6_0",
+   "group": "random_registers",
+   "family": "qiskit_random_6",
+   "source": "qiskit",
+   "qubits": 6,
+   "ops": 93,
+   "conditions": 1,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_3_2",
+   "group": "random_branches",
+   "family": "bqcp_random_3",
+   "source": "bqcp",
+   "qubits": 3,
+   "ops": 62,
+   "conditions": 5,
+   "resets": 6
+  },
+  {
+   "key": "dynamic_veriq_veriq_bitflip_code_1",
+   "group": "programs",
+   "family": "veriq_bitflip_code",
+   "source": "veriq",
+   "qubits": 6,
+   "ops": 15,
+   "conditions": 3,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_negate_4",
+   "group": "arithmetic",
+   "family": "qualtran_negate",
+   "source": "qualtran",
+   "qubits": 11,
+   "ops": 80,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_4_0",
+   "group": "random_registers",
+   "family": "qiskit_random_4",
+   "source": "qiskit",
+   "qubits": 4,
+   "ops": 32,
+   "conditions": 1,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_7_1",
+   "group": "random_branches",
+   "family": "bqcp_random_7",
+   "source": "bqcp",
+   "qubits": 7,
+   "ops": 406,
+   "conditions": 8,
+   "resets": 13
+  },
+  {
+   "key": "dynamic_graphix_pattern_qaoa_3_ahead",
+   "group": "programs",
+   "family": "pattern_qaoa",
+   "source": "graphix",
+   "qubits": 12,
+   "ops": 71,
+   "conditions": 12,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_wide_adder_2",
+   "group": "arithmetic",
+   "family": "pennylane_wide_adder",
+   "source": "pennylane",
+   "qubits": 7,
+   "ops": 45,
+   "conditions": 2,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_8_3",
+   "group": "random_registers",
+   "family": "qiskit_random_8",
+   "source": "qiskit",
+   "qubits": 8,
+   "ops": 360,
+   "conditions": 2,
+   "resets": 1
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_6_1",
+   "group": "random_branches",
+   "family": "bqcp_random_6",
+   "source": "bqcp",
+   "qubits": 6,
+   "ops": 335,
+   "conditions": 5,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_dynamarq_fourier_7",
+   "group": "programs",
+   "family": "fourier",
+   "source": "dynamarq",
+   "qubits": 7,
+   "ops": 46,
+   "conditions": 21,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_greater_than_2",
+   "group": "arithmetic",
+   "family": "qualtran_controlled_greater_than",
+   "source": "qualtran",
+   "qubits": 12,
+   "ops": 103,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_3_1",
+   "group": "random_registers",
+   "family": "qiskit_random_3",
+   "source": "qiskit",
+   "qubits": 3,
+   "ops": 59,
+   "conditions": 1,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_5_0",
+   "group": "random_branches",
+   "family": "bqcp_random_5",
+   "source": "bqcp",
+   "qubits": 5,
+   "ops": 134,
+   "conditions": 4,
+   "resets": 9
+  },
+  {
+   "key": "dynamic_veriq_veriq_teleportation_1",
+   "group": "programs",
+   "family": "veriq_teleportation",
+   "source": "veriq",
+   "qubits": 3,
+   "ops": 9,
+   "conditions": 2,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_and_ladder_5",
+   "group": "arithmetic",
+   "family": "pennylane_and_ladder",
+   "source": "pennylane",
+   "qubits": 9,
+   "ops": 61,
+   "conditions": 4,
+   "resets": 4
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_7_3",
+   "group": "random_registers",
+   "family": "qiskit_random_7",
+   "source": "qiskit",
+   "qubits": 7,
+   "ops": 262,
+   "conditions": 6,
+   "resets": 1
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_4_1",
+   "group": "random_branches",
+   "family": "bqcp_random_4",
+   "source": "bqcp",
+   "qubits": 4,
+   "ops": 87,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_veriq_veriq_pe_8",
+   "group": "programs",
+   "family": "veriq_pe",
+   "source": "veriq",
+   "qubits": 9,
+   "ops": 92,
+   "conditions": 28,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_equal_2",
+   "group": "arithmetic",
+   "family": "qualtran_less_than_equal",
+   "source": "qualtran",
+   "qubits": 10,
+   "ops": 90,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_5_0",
+   "group": "random_registers",
+   "family": "qiskit_random_5",
+   "source": "qiskit",
+   "qubits": 5,
+   "ops": 90,
+   "conditions": 1,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_3_1",
+   "group": "random_branches",
+   "family": "bqcp_random_3",
+   "source": "bqcp",
+   "qubits": 3,
+   "ops": 49,
+   "conditions": 2,
+   "resets": 1
+  },
+  {
+   "key": "dynamic_qlin_jeff_iqft_5",
+   "group": "programs",
+   "family": "jeff_iqft",
+   "source": "qlin",
+   "qubits": 1,
+   "ops": 25,
+   "conditions": 10,
+   "resets": 5
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_from_2",
+   "group": "arithmetic",
+   "family": "qualtran_subtract_from",
+   "source": "qualtran",
+   "qubits": 5,
+   "ops": 26,
+   "conditions": 1,
+   "resets": 1
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_6_1",
+   "group": "random_registers",
+   "family": "qiskit_random_6",
+   "source": "qiskit",
+   "qubits": 6,
+   "ops": 179,
+   "conditions": 3,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_5_3",
+   "group": "random_branches",
+   "family": "bqcp_random_5",
+   "source": "bqcp",
+   "qubits": 5,
+   "ops": 219,
+   "conditions": 3,
+   "resets": 4
+  },
+  {
+   "key": "dynamic_dynamarq_ghz_reset_13",
+   "group": "programs",
+   "family": "ghz_reset",
+   "source": "dynamarq",
+   "qubits": 13,
+   "ops": 56,
+   "conditions": 6,
+   "resets": 6
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_lookup_3",
+   "group": "arithmetic",
+   "family": "pennylane_lookup",
+   "source": "pennylane",
+   "qubits": 5,
+   "ops": 32,
+   "conditions": 1,
+   "resets": 1
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_3_3",
+   "group": "random_registers",
+   "family": "qiskit_random_3",
+   "source": "qiskit",
+   "qubits": 3,
+   "ops": 68,
+   "conditions": 4,
+   "resets": 4
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_4_2",
+   "group": "random_branches",
+   "family": "bqcp_random_4",
+   "source": "bqcp",
+   "qubits": 4,
+   "ops": 117,
+   "conditions": 4,
+   "resets": 4
+  },
+  {
+   "key": "dynamic_graphix_pattern_layers_2_ahead",
+   "group": "programs",
+   "family": "pattern_layers",
+   "source": "graphix",
+   "qubits": 8,
+   "ops": 46,
+   "conditions": 8,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_hamming_weight_5",
+   "group": "arithmetic",
+   "family": "qualtran_hamming_weight",
+   "source": "qualtran",
+   "qubits": 11,
+   "ops": 79,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_7_0",
+   "group": "random_registers",
+   "family": "qiskit_random_7",
+   "source": "qiskit",
+   "qubits": 7,
+   "ops": 115,
+   "conditions": 3,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_3_3",
+   "group": "random_branches",
+   "family": "bqcp_random_3",
+   "source": "bqcp",
+   "qubits": 3,
+   "ops": 120,
+   "conditions": 7,
+   "resets": 2
+  },
+  {
+   "key": "dynamic_veriq_veriq_state_injection_S_1",
+   "group": "programs",
+   "family": "veriq_state_injection_S",
+   "source": "veriq",
+   "qubits": 2,
+   "ops": 4,
+   "conditions": 1,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_toffoli_5",
+   "group": "arithmetic",
+   "family": "pennylane_toffoli",
+   "source": "pennylane",
+   "qubits": 9,
+   "ops": 62,
+   "conditions": 3,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_5_2",
+   "group": "random_registers",
+   "family": "qiskit_random_5",
+   "source": "qiskit",
+   "qubits": 5,
+   "ops": 135,
+   "conditions": 1,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qasmbench_qasmbench_qec_sm_5",
+   "group": "programs",
+   "family": "qasmbench_qec_sm",
+   "source": "qasmbench",
+   "qubits": 5,
+   "ops": 13,
+   "conditions": 3,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_negate_2",
+   "group": "arithmetic",
+   "family": "qualtran_negate",
+   "source": "qualtran",
+   "qubits": 5,
+   "ops": 28,
+   "conditions": 1,
+   "resets": 1
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_6_3",
+   "group": "random_registers",
+   "family": "qiskit_random_6",
+   "source": "qiskit",
+   "qubits": 6,
+   "ops": 202,
+   "conditions": 4,
+   "resets": 0
+  },
+  {
+   "key": "dynamic_qasmbench_qasmbench_ipea_2",
+   "group": "programs",
+   "family": "qasmbench_ipea",
+   "source": "qasmbench",
+   "qubits": 2,
+   "ops": 80,
+   "conditions": 11,
+   "resets": 3
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_wide_adder_3",
+   "group": "arithmetic",
+   "family": "pennylane_wide_adder",
+   "source": "pennylane",
+   "qubits": 10,
+   "ops": 67,
+   "conditions": 3,
+   "resets": 3
+  }
+ ],
+ "left_out": [
+  [
+   "random_branches",
+   "bqcp_random_8",
+   "bqcp_random_8-2",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_branches",
+   "bqcp_random_8",
+   "bqcp_random_8-3",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_registers",
+   "qiskit_random_7",
+   "qiskit_random_7-2",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_registers",
+   "qiskit_random_4",
+   "qiskit_random_4-2",
+   "ValueError: no conditional after O3"
+  ],
+  [
+   "random_registers",
+   "qiskit_random_4",
+   "qiskit_random_4-3",
+   "ValueError: a measurement or reset inside a conditional block"
+  ],
+  [
+   "programs",
+   "pattern_qaoa",
+   "pattern_qaoa-2",
+   "ValueError: qlin: 14 qubits is more than the limit of 12"
+  ],
+  [
+   "programs",
+   "pattern_qaoa",
+   "pattern_qaoa-3",
+   "ValueError: qlin: 30 qubits is more than the limit of 12"
+  ],
+  [
+   "programs",
+   "pattern_qaoa",
+   "pattern_qaoa-4_ahead",
+   "ValueError: qlin: 16 qubits is more than the limit of 12"
+  ],
+  [
+   "random_registers",
+   "qiskit_random_8",
+   "qiskit_random_8-1",
+   "ValueError: a measurement or reset inside a conditional block"
+  ],
+  [
+   "random_registers",
+   "qiskit_random_8",
+   "qiskit_random_8-2",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_branches",
+   "bqcp_random_8",
+   "bqcp_random_8-1",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_branches",
+   "bqcp_random_6",
+   "bqcp_random_6-2",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_branches",
+   "bqcp_random_5",
+   "bqcp_random_5-2",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_registers",
+   "qiskit_random_5",
+   "qiskit_random_5-3",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_branches",
+   "bqcp_random_3",
+   "bqcp_random_3-0",
+   "ValueError: no conditional after O3"
+  ],
+  [
+   "random_branches",
+   "bqcp_random_7",
+   "bqcp_random_7-2",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_branches",
+   "bqcp_random_7",
+   "bqcp_random_7-0",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_branches",
+   "bqcp_random_7",
+   "bqcp_random_7-3",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_branches",
+   "bqcp_random_6",
+   "bqcp_random_6-3",
+   "ValueError: qlin: run has more than 65536 branches"
+  ],
+  [
+   "random_registers",
+   "qiskit_random_4",
+   "qiskit_random_4-1",
+   "ValueError: a measurement or reset inside a conditional block"
+  ],
+  [
+   "random_registers",
+   "qiskit_random_3",
+   "qiskit_random_3-0",
+   "ValueError: no conditional after O3"
+  ],
+  [
+   "programs",
+   "pattern_layers",
+   "pattern_layers-2",
+   "ValueError: qlin: 24 qubits is more than the limit of 12"
+  ]
+ ]
+}
