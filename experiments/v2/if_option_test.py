@@ -149,13 +149,13 @@ def job(args):
             g["no_copy"], g["alts_no_copy"] = g["table"].without("copy"), g["alts"].without("copy")
         pre, outs, row = P.load(os.path.join(P.PRE, key)), {}, {}
 
-        def ours(seed, ibm=False, **options):
+        def ours(seed, ibm=False, circ=pre, **options):
             A._forget()
             g["no_copy"].local_options.clear()
             t = time.perf_counter()
             if ibm:
                 options["accept"] = lambda c: not not_allowed(c)
-            out = search_times(pre, hw.TARGET, seed, g["no_copy" if ibm else "table"], g["alts_no_copy" if ibm else "alts"], measure=TS._measure, gates=GATES, feedforward=True, **options)[0]
+            out = search_times(circ, hw.TARGET, seed, g["no_copy" if ibm else "table"], g["alts_no_copy" if ibm else "alts"], measure=TS._measure, gates=GATES, feedforward=True, **options)[0]
             return out, time.perf_counter() - t
 
         def level_3(circs, seed):
@@ -171,6 +171,24 @@ def job(args):
                 out, s = run(10**6 * (seed + 1) + runs)
                 best, runs, spent = min(best, timed(out), key=lambda r: r["ns"]), runs + 1, spent + s
             return {**best, "runs": runs, "s": round(spent, 2)}
+        if "warm" not in g:                                      # the first compilation of a process also loads and compiles our own code; that is nobody's compile time
+            from qiskit import QuantumCircuit
+            small = QuantumCircuit(3, 3)
+            for k in range(2):
+                small.h(range(3))
+                small.cx(0, 1)
+                small.t(1)
+                small.cx(1, 2)
+                small.measure(k, k)
+                with small.if_test((small.clbits[k], 1)):
+                    small.x(2)
+            small.measure(2, 2)
+            small = B.clifford_t(small)
+            for ibm in (False, True):
+                for options in ({}, {"conditionals": True}):
+                    ours(0, ibm, small, **options)
+            level_3([small], 0)
+            g["warm"] = True
         programs = [c for n, c in sorted(C.qlin_programs(key).items())]
         for arm, run in (("o3", lambda s: level_3([pre], s)), ("v21", ours), ("new", lambda s: ours(s, conditionals=True)), ("qlin", lambda s: level_3(programs, s)),
                          ("v21_ibm", lambda s: ours(s, True)), ("new_ibm", lambda s: ours(s, True, conditionals=True))):
