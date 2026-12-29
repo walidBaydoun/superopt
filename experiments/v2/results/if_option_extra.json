@@ -1,0 +1,152 @@
+{
+ "claim_1": {
+  "all": {
+   "circuits": 58,
+   "families": 53,
+   "ratio": 0.7826,
+   "ci95": [
+    0.7267,
+    0.8353
+   ],
+   "win": 28,
+   "tie": 10,
+   "loss": 20,
+   "median": 1.0
+  },
+  "without_arithmetic": {
+   "circuits": 43,
+   "families": 43,
+   "ratio": 0.8817,
+   "ci95": [
+    0.8046,
+    0.9557
+   ],
+   "win": 13,
+   "tie": 10,
+   "loss": 20,
+   "median": 1.0
+  },
+  "structured": {
+   "circuits": 30,
+   "families": 25,
+   "ratio": 0.6756,
+   "ci95": [
+    0.6028,
+    0.7448
+   ],
+   "win": 22,
+   "tie": 3,
+   "loss": 5,
+   "median": 0.6594
+  },
+  "random": {
+   "circuits": 28,
+   "families": 28,
+   "ratio": 0.9161,
+   "ci95": [
+    0.8383,
+    0.9926
+   ],
+   "win": 6,
+   "tie": 7,
+   "loss": 15,
+   "median": 1.0034
+  }
+ },
+ "longer_than_v21_with_the_same_seed": [
+  "dynamic_bqcp_bqcp_random_4_1",
+  "dynamic_bqcp_bqcp_random_5_3"
+ ],
+ "shorter_than_v21_with_the_same_seed": {
+  "circuits": 32,
+  "cz_new": 45.53,
+  "cz_v21": 36.88
+ },
+ "ibm_rules": {
+  "circuits_with_an_allowed_output_on_every_seed": {
+   "o3": 18,
+   "v21": 27,
+   "v21_time": 27,
+   "new": 34,
+   "qlin": 28,
+   "qlin_time": 28,
+   "v21_ibm": 27,
+   "new_ibm": 38
+  },
+  "new_against_v21_where_both_are_allowed": {
+   "circuits": 27,
+   "families": 22,
+   "ratio": 0.7015,
+   "ci95": [
+    0.6614,
+    0.7399
+   ],
+   "win": 22,
+   "tie": 5,
+   "loss": 0,
+   "median": 0.6591
+  },
+  "cut_against_o3_there": {
+   "v21_ibm": 37.11,
+   "new_ibm": 59.41
+  },
+  "cz_there": {
+   "v21_ibm": 43.77,
+   "new_ibm": 46.02
+  },
+  "new_against_qlin_where_both_are_allowed": {
+   "circuits": 28,
+   "families": 23,
+   "ratio": 0.4735,
+   "ci95": [
+    0.4231,
+    0.5302
+   ],
+   "win": 28,
+   "tie": 0,
+   "loss": 0,
+   "median": 0.4662
+  }
+ },
+ "usual_clock": {
+  "new_against_v21": {
+   "circuits": 58,
+   "families": 53,
+   "ratio": 0.7958,
+   "ci95": [
+    0.7438,
+    0.8435
+   ],
+   "win": 31,
+   "tie": 24,
+   "loss": 3,
+   "median": 0.9938
+  },
+  "new_against_qlin": {
+   "circuits": 58,
+   "families": 53,
+   "ratio": 0.6011,
+   "ci95": [
+    0.5602,
+    0.6438
+   ],
+   "win": 54,
+   "tie": 3,
+   "loss": 1,
+   "median": 0.6145
+  },
+  "v21_against_qlin": {
+   "circuits": 58,
+   "families": 53,
+   "ratio": 0.7554,
+   "ci95": [
+    0.6975,
+    0.8205
+   ],
+   "win": 53,
+   "tie": 3,
+   "loss": 2,
+   "median": 0.8083
+  }
+ }
+}

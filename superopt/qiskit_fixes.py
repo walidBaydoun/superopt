@@ -80,11 +80,19 @@ def _widen(block, k):
     return nb
 
 
+def _does_nothing(inst):
+    """A conditional on no qubit that writes no bit. Its blocks are empty or hold a global phase, which nothing can show, because the condition is a classical value."""
+    return inst.operation.name in ("if_else", "switch_case") and not inst.qubits and all(
+        i.operation.name in ("barrier", "global_phase") for b in inst.operation.blocks if b is not None for i in b.data)
+
+
 def attach_condition_bits(circ):
-    """Copy of circ in which every top-level if_else and switch lists the bits it uses."""
+    """Copy of circ in which every top-level if_else and switch lists the bits it uses, without those that do nothing."""
     out = circ.copy_empty_like()
     for inst in circ.data:
         op = inst.operation
+        if _does_nothing(inst):
+            continue
         if op.name in ("if_else", "switch_case"):
             missing = [b for b in instruction_bits(op, inst.clbits) if isinstance(b, Clbit) and b not in set(inst.clbits)]
             if missing:

@@ -35,6 +35,13 @@ CIRCUITS    Four groups of at most GROUP circuits, at most FAMILY of one family,
             one that equals a circuit of an earlier test, one that qlin cannot compile (at most 12 qubits, or Clifford, within 120 s), and the other limits of dynamic_test.py.
             So the result is about circuits with conditionals that qlin can read, not about all dynamic circuits.
 
+CHANGED AFTER THE FIRST RUN (161 of 174 runs finished; the claims, the circuits and the finished rows stayed):
+            * 12 runs, all seeds of four random circuits, stopped in plain 2.1: a conditional with nothing in it (Qiskit's and bqcp's generators write some) crashed the search. Such a
+              conditional is now dropped (qiskit_fixes.attach_condition_bits). No other circuit of the list has one, so no finished row can change. These 12 were run again.
+            * 1 run stopped in an extra run of plain 2.1 for v21_time (bqcp_random_8_0): the search refused its own result, because inside a conditional block it had used a coupler that the
+              chip does not have. An extra run that stops like this now gives no circuit and its time counts. The run was done again; the bug itself is not fixed here.
+            The summary also gives the claims without these runs.
+
   python experiments/v2/if_option_test.py --part select --circuits DIR --qlin CLONE
   python experiments/v2/if_option_test.py --part programs --qlin CLONE      # after the list is committed
   python experiments/v2/if_option_test.py --part unpack
@@ -147,7 +154,7 @@ def job(args):
         g = P._setup()
         if "no_copy" not in g:
             g["no_copy"], g["alts_no_copy"] = g["table"].without("copy"), g["alts"].without("copy")
-        pre, outs, row = P.load(os.path.join(P.PRE, key)), {}, {}
+        pre, outs, row, failed = P.load(os.path.join(P.PRE, key)), {}, {}, []
 
         def ours(seed, ibm=False, circ=pre, **options):
             A._forget()
@@ -168,8 +175,14 @@ def job(args):
             """The shortest of the first run and of more, until the budget is used up."""
             best, runs = first, 1
             while spent < budget and runs < C.MAX_RUNS:
-                out, s = run(10**6 * (seed + 1) + runs)
-                best, runs, spent = min(best, timed(out), key=lambda r: r["ns"]), runs + 1, spent + s
+                t = time.perf_counter()
+                try:
+                    out, s = run(10**6 * (seed + 1) + runs)
+                    best = min(best, timed(out), key=lambda r: r["ns"])
+                except AssertionError as e:                      # a run that refuses its own result gives no circuit; its time counts
+                    s = time.perf_counter() - t
+                    failed.append([10**6 * (seed + 1) + runs, str(e)[:100]])
+                runs, spent = runs + 1, spent + s
             return {**best, "runs": runs, "s": round(spent, 2)}
         if "warm" not in g:                                      # the first compilation of a process also loads and compiles our own code; that is nobody's compile time
             from qiskit import QuantumCircuit
@@ -196,6 +209,8 @@ def job(args):
             row[arm] = {**timed(outs[arm]), "legal": C.legal(outs[arm]), "s": round(s, 2)}
         for arm, name, run in (("v21", "v21_time", ours), ("qlin", "qlin_time", lambda s: level_3(programs, s))):
             row[name] = longer(run, {k: v for k, v in row[arm].items() if k != "legal"}, row[arm]["s"], row["new"]["s"])
+        if failed:
+            row["failed_extra_runs"] = failed
         os.makedirs(OUTPUTS, exist_ok=True)
         for arm, out in outs.items():
             with open(os.path.join(OUTPUTS, f"{key}.{seed}.{arm}.qpy"), "wb") as fh:
@@ -264,6 +279,12 @@ def summary():
         t = table(per, info, a, b)
         whole = clearly_better(t) if name.startswith("claim_1") else {**W.ratio(t), "verdict": W.verdict(W.ratio(t))}
         res[name] = {"all": whole, **{g: W.ratio([r for r in t if r["half"] == g]) for g in GROUPS if any(r["half"] == g for r in t)}, "per_circuit": sorted(t, key=lambda r: r["x"])}
+    again = {("bqcp_random_4_0", None), ("qiskit_random_3_3", None), ("qiskit_random_7_0", None), ("qiskit_random_7_1", None), ("bqcp_random_8_0", 1)}      # run after the first run, see the docstring
+    first = {k: [r for r in rs if not any(k.endswith(name) and seed in (None, r["seed"]) for name, seed in again)] for k, rs in per.items()}
+    first = {k: rs for k, rs in first.items() if rs}
+    without = {"claim_1": clearly_better(table(first, info, "new", "v21_time")), "claim_2": W.ratio(table(first, info, "new", "qlin"))}
+    without["claim_2"]["verdict"] = W.verdict(without["claim_2"])
+    res["claims_on_the_first_run_only"] = without
     mean = lambda arm, f: round(st.mean(st.mean(f(r[arm], r) for r in rs) for rs in per.values()), 2)       # noqa: E731
     res["arms"] = {a: {"cut_against_o3_percent": mean(a, lambda x, r: 100 * (1 - x["ns"] / r["o3"]["ns"])), "cz": mean(a, lambda x, r: x["cz"]), "if_else": mean(a, lambda x, r: x["if_else"]),
                        "measure": mean(a, lambda x, r: x["measure"]), "s": mean(a, lambda x, r: x["s"]),
