@@ -51,7 +51,7 @@ import traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEEDS, TIME_SEEDS, TIMED = 10, 5, ("suite", "blind")
 DYNAMIC = {"gates": 4, "feedforward": True}
-CHECK_QUBITS, CHECK_BITS, WIDEST = 10, 12, 22
+CHECK_QUBITS, CHECK_BITS, WIDEST, PATIENCE = 10, 12, 22, 600
 HEAVY = 150                                                          # processor seconds on the cloud machine from which on a circuit counts as heavy
 FRESH = 40                                                           # jobs after which a worker is replaced, for its memory
 
@@ -292,18 +292,29 @@ def run(workers, seeds, heavy, only=None):
 
 # ---------- results ----------
 
+def _late(*_):
+    raise TimeoutError(f"not done after {PATIENCE} s")
+
+
 def _verified(job):
+    import signal
+
     import conditionals_test_verify as CV
     import physical_search as P
     from qiskit import qpy
     key, arm = job
     path = os.path.join(files()["outputs"], f"{key}.{arm}.qpy")
+    if hasattr(signal, "SIGALRM"):                                   # not on Windows
+        signal.signal(signal.SIGALRM, _late)
+        signal.alarm(PATIENCE)
     try:
         with open(path, "rb") as fh:
             out = qpy.load(fh)[0]
         far, how = CV.compared(P.load(os.path.join(P.PRE, key)), out)
     except Exception as e:                                           # not saved, or too large for either simulator
         far, how = None, f"{type(e).__name__}: {e}"[:200]
+    if hasattr(signal, "SIGALRM"):
+        signal.alarm(0)
     return {"key": key, "arm": arm, "distance": far, "method": how}
 
 
