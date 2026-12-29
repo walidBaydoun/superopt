@@ -14,7 +14,8 @@ ARMS        o3        level 3 with the four extra passes, same seed (physical_se
             final     search_times(critical=True); with a conditional also gates=4 and feedforward=True, as in the main version of 2.1
             normal    with a conditional: final without gates in place of feed-forward (gates=0)
             option    with a conditional: final with the option for conditionals (conditionals=True, Section 16.23)
-            qlin      the dynamic circuits that qlin's search could read: its programs through level 3, the faster of its two inputs, as in Sections 16.6 to 16.23
+            qlin      the dynamic circuits that qlin's search could read: its programs through level 3, the faster of its two inputs, as in Sections 16.6 to 16.23. Its programs for 9
+                      circuits of the suite were found after the run had started; --part qlin adds that arm to their rows
             o3_time   suite and blind, the first 5 seeds: the fastest of as many level-3 runs with other seeds as fit in the compile time of `final`, at most 300
             2.1 without the step on the slowest path, for every arm and seed ("without"): the step only adds candidates, so the fastest of the others is what the same run gives
                       without it. Seed 0 also runs `final` without the step (arm `no_step`): the two times have to be equal, and this gives its compile time and its CZs
@@ -32,6 +33,7 @@ CHECKS      Every output on Kingston's gates and couplers. Inputs with at most 1
 
   python experiments/v2/final_21.py --part select            # the list; the inputs are those of the sections above
   python experiments/v2/final_21.py --part run --workers 10
+  python experiments/v2/final_21.py --part qlin
   python experiments/v2/final_21.py --part verify --workers 4
   python experiments/v2/final_21.py --part summary
 """
@@ -59,8 +61,8 @@ FRESH = 40                                                           # jobs afte
 def files():
     import final_compare  # noqa: F401  first: sets the paths
     import physical_search as P
-    return {k: os.path.join(P.RESULTS, "final_21" + v) for k, v in {"list": "_circuits.json", "rows": "_rows.jsonl.gz", "verify": "_verify.json", "out": ".json"}.items()} | {
-        "raw": os.path.join(P.CKPT, "final_21.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
+    return {k: os.path.join(P.RESULTS, "final_21" + v) for k, v in {"list": "_circuits.json", "rows": "_rows.jsonl.gz", "verify": "_verify.json", "out": ".json", "suite_qlin": "_qlin_suite.tgz"}.items()} | {
+        "raw": os.path.join(P.CKPT, "final_21.jsonl"), "raw_qlin": os.path.join(P.CKPT, "final_21_qlin.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
 
 
 def listed():
@@ -111,6 +113,27 @@ def select():
 
 # ---------- runs ----------
 
+def described(out, end, s):
+    from superopt.physical_search import gate_pairs
+    return {"ns": round(end * 1e9, 1), "s": round(s, 3), "cz": sum(1 for _ in gate_pairs(out)), "if_else": out.count_ops().get("if_else", 0)}
+
+
+def level_3(circ, seed, ibm):
+    """(circuit, seconds on the device, compile seconds) of O3; ibm: timed by the model of IBM's schedule."""
+    import hardware as hw
+    import physical_search as P
+    from superopt.feedforward_time import length
+    out, end, s = P.plain(circ, seed)
+    return out, length(out, hw.TARGET)[0] if ibm else end, s
+
+
+def qlin_arm(key, seed, ibm):
+    """O3 on qlin's programs of a circuit, the fastest; None if there are none."""
+    import compare_tools as C
+    runs = [described(*level_3(p, seed, ibm)) for n, p in sorted(C.qlin_programs(key).items()) if "fast" not in n]
+    return {**min(runs, key=lambda r: r["ns"]), "each_ns": [r["ns"] for r in runs]} if runs else None
+
+
 def serve():
     """Compiles what comes in on stdin, [key, seed] per line, with all arms."""
     f = files()
@@ -121,14 +144,9 @@ def serve():
     import physical_search as P
     import time_search as T
     from qiskit import QuantumCircuit, qpy
-    from superopt.feedforward_time import length
-    from superopt.physical_search import gate_pairs
     from superopt.time_search import search_times
     g, info = P._setup(), {c["key"]: c for c in listed()}
     os.makedirs(f["outputs"], exist_ok=True)
-
-    def described(out, end, s):
-        return {"ns": round(end * 1e9, 1), "s": round(s, 3), "cz": sum(1 for _ in gate_pairs(out)), "if_else": out.count_ops().get("if_else", 0)}
 
     def compiled(pre, seed, options):
         A._forget()                                                  # no result of an earlier circuit is reused
@@ -152,11 +170,7 @@ def serve():
         c, pre = info[key], P.load(os.path.join(P.PRE, key))
         ibm = c.get("clock") == "ibm"
         base = {} if not c["conditional"] else DYNAMIC if ibm else {**DYNAMIC, "feedforward": False}
-
-        def level_3(circ, seed):
-            out, end, s = P.plain(circ, seed)
-            return out, length(out, hw.TARGET)[0] if ibm else end, s
-        row = {"key": key, "seed": seed, "o3": described(*level_3(pre, seed))}
+        row = {"key": key, "seed": seed, "o3": described(*level_3(pre, seed, ibm))}
         arms = {"final": {"critical": True}}
         if c["conditional"]:
             arms |= {"normal": {"critical": True, "gates": 0}, "option": {"critical": True, "conditionals": True}}
@@ -175,14 +189,13 @@ def serve():
                             qpy.dump(out, fh)
                     except Exception as e:                           # a condition on more than 63 bits
                         row[arm]["not_saved"] = f"{type(e).__name__}: {e}"[:100]
-        programs = [p for n, p in sorted(C.qlin_programs(key).items()) if "fast" not in n]
-        if programs:
-            runs = [described(*level_3(p, seed)) for p in programs]
-            row["qlin"] = {**min(runs, key=lambda r: r["ns"]), "each_ns": [r["ns"] for r in runs]}
+        qlin = qlin_arm(key, seed, ibm)
+        if qlin:
+            row["qlin"] = qlin
         if seed < TIME_SEEDS and c["set"] in TIMED:
             t, best, n = time.perf_counter(), math.inf, 0
             while n < 1 or (time.perf_counter() - t < row["final"]["s"] and n < C.MAX_RUNS):
-                best = min(best, level_3(pre, 10**6 * (seed + 1) + n)[1])
+                best = min(best, level_3(pre, 10**6 * (seed + 1) + n, ibm)[1])
                 n += 1
             row["o3_time"] = {"ns": round(best * 1e9, 1), "runs": n}
         return row
@@ -290,6 +303,23 @@ def run(workers, seeds, heavy, only=None):
                 t.join()
 
 
+def add_qlin(seeds):
+    """The arm qlin for the circuits of the suite: its programs were made for Section 16 and are in results/final_21_qlin_suite.tgz."""
+    import tarfile
+
+    f = files()
+    import physical_search as P
+    with tarfile.open(f["suite_qlin"]) as tar:
+        keys = sorted({os.path.basename(n).split(".")[0] for n in tar.getnames()})
+        tar.extractall(P.CKPT, filter="data")
+    clock = {c["key"]: c.get("clock") for c in listed()}
+    with open(f["raw_qlin"], "w") as fh:
+        for key in keys:
+            for seed in range(seeds):
+                fh.write(json.dumps({"key": key, "seed": seed, "qlin": qlin_arm(key, seed, clock[key] == "ibm")}) + "\n")
+            print(key, flush=True)
+
+
 # ---------- results ----------
 
 def _late(*_):
@@ -339,7 +369,7 @@ def verify(workers):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--part", required=True, choices=["select", "run", "verify", "summary", "serve"])
+    ap.add_argument("--part", required=True, choices=["select", "run", "qlin", "verify", "summary", "serve"])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seeds", type=int, default=SEEDS)
     ap.add_argument("--heavy", type=int, default=2, help="how many of the heaviest circuits may run at once")
@@ -348,6 +378,8 @@ def main():
     sys.path.insert(0, HERE)
     if a.part == "run":
         run(a.workers, a.seeds, a.heavy, set(a.only) if a.only else None)
+    elif a.part == "qlin":
+        add_qlin(a.seeds)
     elif a.part == "verify":
         verify(a.workers)
     elif a.part == "summary":

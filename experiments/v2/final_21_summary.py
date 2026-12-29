@@ -25,6 +25,10 @@ def measured():
     f = T.files()
     if os.path.exists(f["raw"]):
         rows = T.rows_so_far(f["raw"])
+        if os.path.exists(f["raw_qlin"]):
+            for at, r in T.rows_so_far(f["raw_qlin"]).items():
+                if at in rows and "error" not in rows[at]:
+                    rows[at]["qlin"] = r["qlin"]
         with open(f["rows"], "wb") as out, gzip.GzipFile("", "wb", fileobj=out, mtime=0) as fh:
             fh.write("".join(json.dumps(rows[k]) + "\n" for k in sorted(rows)).encode())
     with gzip.open(f["rows"], "rt") as fh:
@@ -168,12 +172,11 @@ def summary():
                       **{f"{a} to {b} qubits": tool("old_quspect", of(lambda c, a=a, b=b: a <= c["qubits_used"] <= b)) for a, b in WIDTHS},
                       "without the step": {k: v for k, v in tool("old_quspect", with_run, "final_without").items() if k != "per_circuit"}}
     res["mirage"] = tool("old_mirage", G["suite"])
-    dynamic = {"dynamic test": G["dynamic test"], "conditionals test": G["conditionals test"], "option test": G["option test"], "blind": D.keys(set="blind", conditional=True),
+    dynamic = {"suite": G["suite, with conditionals"], "dynamic test": G["dynamic test"], "conditionals test": G["conditionals test"], "option test": G["option test"], "blind": D.keys(set="blind", conditional=True),
                "parity": D.keys(set="parity", conditional=True), "together": D.keys(conditional=True)}
     dynamic["dynamic test"] = [k for k in dynamic["dynamic test"] if k in D.ns.get("qlin", {})]
     res["qlin"] = {a: {s: tool("qlin", ks, a) for s, ks in dynamic.items()} for a in ("final", "final_without")}
     has_if = {s: [k for k in ks if D.info[k]["conditional"]] for s, ks in dynamic.items()}
-    has_if = {"suite": G["suite, with conditionals"], **has_if}
     res["qlin"] |= {a: {s: tool("qlin", ks, a) for s, ks in has_if.items()} for a in ("normal", "option")}
     res["option"] = {s: {"option / final": D.ratio("option", "final", ks, True), "option / final, both without the step": D.ratio("option_without", "final_without", ks, True),
                          "final / normal": D.ratio("final", "normal", ks, True), "cut": {a: D.cut(a, ks) for a in ("normal", "final", "option", "qlin")},
