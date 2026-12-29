@@ -29,7 +29,7 @@ steps 1 to 3 as further inputs.
 Proof: a form of a dynamic circuit (split conditionals, or gates in place of feed-forward) is proved to be the program by conversion_proof.py, and is not
 used without that proof; the output's rewrites as in search_mappings; every routing that is finished is proved equal to its version, at any
 width, by time_router.Routed.check. A circuit with an instruction the router does not know falls back
-to search_mappings.
+to search_mappings; if the router knows a converted form of it, both compete.
 """
 import os
 import time
@@ -112,7 +112,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     pairs, pair_ps = kingston_couplings(target)
     options = dict(SEARCH, alternatives=alternatives, alt_strict=False)
     names = versions if rules else ("input",)
-    results, seconds = [], {"o3": 0.0, "versions": 0.0, "routing": 0.0, "finish": 0.0, "proof": 0.0}
+    results, seconds = [], {"o3": 0.0, "versions": 0.0, "routing": 0.0, "finish": 0.0, "fallback": 0.0, "proof": 0.0}
     used = []                                        # the proofs behind each result: (function, arguments)
     origin = []                                      # those of the form that is worked on: it is the program (conversion_proof.py)
 
@@ -191,9 +191,11 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         easy = None
     new_forms = [v for v in split_conditionals.versions(circuit, target.num_qubits, new_proofs) if Problem(_prepared(v[1], target, seed)).known] if conditionals and gates else []
     known = Problem(_prepared(split, target, seed)).known
+    def fallback():
+        return search_mappings(circuit, target, seed, table, alternatives, measure, versions, finish=finish, within=within,
+                               physical=rules, prepend_resets=prepend_resets, check=check, gates=gates, fast=True, angles=angles)
     if not known and easy is None and not new_forms:
-        out, end, report = search_mappings(circuit, target, seed, table, alternatives, measure, versions, finish=finish, within=within,
-                                           physical=rules, prepend_resets=prepend_resets, check=check, gates=gates, fast=True, angles=angles)
+        out, end, report = fallback()
         if accept is None or accept(out):
             return _ordered(out, target) if time_order else out, end, report
         finished({"form": None, "version": "input", "rank": "qiskit", "rules_after_routing": False}, circuit)
@@ -225,6 +227,13 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
                     tried.append(form)
                     origin[:] = first + [(check_conversion, proofs[name])]
                     candidates(name, form, forms_finish)
+    if not known:                                    # the program itself, which the router cannot take, competes with its converted forms
+        t = time.perf_counter()
+        out, end, report = fallback()                # proved in there
+        refused = accept is not None and not accept(out)
+        results.append((refused, end, len(results), out, {"form": None, "fallback": True, **min(report["candidates"], key=lambda c: c["time"]), **({"refused": True} if refused else {})}))
+        used.append([])
+        clock("fallback", t)
     t, unproved = time.perf_counter(), 0
     for _, end, number, best, label in sorted(results, key=lambda r: r[:3]):      # level 3's own circuit is one of them and needs no proof
         try:

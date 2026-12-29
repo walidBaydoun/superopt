@@ -327,6 +327,10 @@ class Rewriter:
                     break
         return items
 
+    def rewrite_block(self, block, qubits):
+        """Rewrite the body of a conditional; its qubit k is qubit qubits[k] of the circuit around it."""
+        return self.rewrite_circuit(block, allow_discard=False)
+
     def rewrite_circuit(self, circuit, allow_discard=True):
         """Rewrite a QuantumCircuit; self.certificate then holds the record (certify.py)."""
         items = [_to_item(inst, circuit, self.gates, self.angles) for inst in circuit.data]
@@ -337,7 +341,7 @@ class Rewriter:
                 op = it.inst.operation
                 blocks, certs = [], []
                 for b in op.blocks:
-                    blocks.append(None if b is None else self.rewrite_circuit(b, allow_discard=False))
+                    blocks.append(None if b is None else self.rewrite_block(b, [circuit.find_bit(q).index for q in it.inst.qubits]))
                     certs.append(None if b is None else self.certificate)
                 it.inst = it.inst.replace(operation=op.replace_blocks(blocks))
                 proofs[id(it.inst)] = certs
