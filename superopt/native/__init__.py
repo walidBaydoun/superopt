@@ -1,11 +1,11 @@
-"""Compiled code: the search mode's inner loop (search.cpp), the mapper (mapper.cpp) and the parity rewrites (parity.cpp), used when a C++
-compiler is at hand.
+"""Compiled code: the search mode's inner loop (search.cpp), the mapper (mapper.cpp), the parity rewrites (parity.cpp) and the slowest path
+(critical.cpp), used when a C++ compiler is at hand.
 
 The library is compiled once, on first use, and kept in this folder (or the user's cache folder if this one
 cannot be written), named after the sources' hash. Compilers tried: $CXX, c++, g++, clang++, and `python -m
 ziglang c++` (`pip install ziglang`, tried on Windows). Without a compiler, or
 with SUPEROPT_NATIVE=0, the search runs in Python and gives the same circuits, only slower, and Qiskit's
-SabreLayout maps in place of the mapper; only the parity rewrites (parity.py) are then left out.
+SabreLayout maps in place of the mapper; only the parity rewrites (parity.py) and the step on the slowest path (critical_path.py) are then left out.
 """
 import ctypes
 import hashlib
@@ -24,7 +24,7 @@ from ..circuit import ALL_ARGS, ANGLE_ARGS
 from ..packed_table import PackedTable
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_SOURCES = [os.path.join(_HERE, name) for name in ("search.cpp", "mapper.cpp", "parity.cpp")]
+_SOURCES = [os.path.join(_HERE, name) for name in ("search.cpp", "mapper.cpp", "parity.cpp", "critical.cpp")]
 _LIB = None                         # None: not tried yet, False: not available
 _INTS, _DOUBLES = ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_double)
 ASK = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_uint64)
@@ -116,7 +116,9 @@ def _declare(lib):
             ("parity_new", ptr, [c_int, c_int, ints, doubles, c_int, ints, ints, ints, c_int, ints, c_int, ints, c_int, c_int, c_int, c_int,
                                   ctypes.c_double, c_int, c_int]),
             ("parity_free", None, [ptr]), ("parity_steps", c_int, [ptr]), ("parity_size", None, [ptr, c_int, ints]),
-            ("parity_ops", None, [ptr, c_int, c_int, ints, doubles, ints])):
+            ("parity_ops", None, [ptr, c_int, c_int, ints, doubles, ints]),
+            ("critical_new", ptr, [c_int, c_int, ints, doubles, c_int, ints, ints, ints, ints, ints, c_int, ints] + [c_int] * 8 + [ctypes.c_double, c_int, ints]),
+            ("critical_get", None, [ptr, ints, ints, doubles]), ("critical_free", None, [ptr])):
         f = getattr(lib, name)
         f.restype, f.argtypes = result, args
     return lib
