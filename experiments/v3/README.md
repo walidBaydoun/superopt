@@ -22,7 +22,7 @@ blocks with several gates, an else part or a two-qubit gate were opaque.
 | random | 12 | 13.7% | 24.5% | 27.4% | 27.3% | 40.7% | 0.816 (0.694 to 0.935) |
 | constructions | 24 | 8.1% | 26.2% | 29.4% | 36.5% | 59.3% | 0.598 (0.435 to 0.805) |
 
-The new version tries all that 2.1 tries, so it cannot be longer; 26 of 36 are shorter. The constructions were written by the author of the rules. Compile time 13 s instead of 6 s.
+26 of 36 are shorter, none is longer. (It can be longer: where the time router cannot read a program, the option skips a fallback that 2.1 uses, see Section 16.23 of experiments/v2.) The constructions were written by the author of the rules. Compile time 13 s instead of 6 s.
 
 **Development circuits** (seen while it was built, seed 0): 128 circuits, 42.0% to 50.8%, 60 shorter, none longer.
 

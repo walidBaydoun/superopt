@@ -183,9 +183,8 @@ def stim(root):
         yield "color_code", f"{d}_{r}", lambda d=d, r=r: color(d, r)
 
 
-def graphix(root):
-    import numpy as np
-    from graphix import Circuit
+def graphix_writer():
+    """The function that writes a graphix circuit's pattern."""
     from graphix.command import CommandKind
     from graphix.fundamentals import Plane
     from graphix.states import BasicStates
@@ -236,6 +235,13 @@ def graphix(root):
             else:
                 raise ValueError(str(c))
         return out
+    return written
+
+
+def graphix(root):
+    import numpy as np
+    from graphix import Circuit
+    written = graphix_writer()
 
     def angles(name, k):
         return np.random.default_rng(seed_of(name)).uniform(0.1, 0.9, k)
@@ -290,14 +296,10 @@ def graphix(root):
                 yield name, "_".join(map(str, s)) + ("_ahead" if ahead else ""), lambda f=f, s=s, a=ahead: written(f(*s), a)
 
 
-def qualtran(root):
+def qualtran_writer():
+    """The function that writes a qualtran bloq."""
     import cirq
-    import numpy as np
-    from qualtran import QUInt
     from qualtran._infra.gate_with_registers import get_named_qubits
-    from qualtran.bloqs import arithmetic as A
-    from qualtran.bloqs import data_loading as D
-    from qualtran.bloqs import mcmt as T
     names = {cirq.X: "x", cirq.Y: "y", cirq.Z: "z", cirq.H: "h", cirq.S: "s", cirq.T: "t", cirq.S**-1: "sdg", cirq.T**-1: "tdg", cirq.CNOT: "cx", cirq.CZ: "cz",
              cirq.SWAP: "swap", cirq.TOFFOLI: "ccx", cirq.CSWAP: "cswap"}
     wrapped = {"XGate": "x", "ZGate": "z", "CNOT": "cx", "Toffoli": "ccx", "TwoBitSwap": "swap", "TwoBitCSwap": "cswap"}
@@ -335,6 +337,16 @@ def qualtran(root):
                 out.gate(name_of(op), *qs)
         out.qubits = len(where)
         return out
+    return written
+
+
+def qualtran(root):
+    import numpy as np
+    from qualtran import QUInt
+    from qualtran.bloqs import arithmetic as A
+    from qualtran.bloqs import data_loading as D
+    from qualtran.bloqs import mcmt as T
+    written = qualtran_writer()
 
     def odd(n, s):
         return int(np.random.default_rng(s).integers(1, 2**n - 1)) | 1
@@ -351,7 +363,8 @@ def qualtran(root):
             yield "qualtran_" + name, n, lambda f=make, n=n, name=name: f(n, seed_of(f"{name}/{n}"))
 
 
-def pennylane(root):
+def pennylane_writer():
+    """The function that writes a PennyLane program."""
     import pennylane as qml
     qml.decomposition.enable_graph()
     names = {"PauliX": "x", "PauliY": "y", "PauliZ": "z", "Hadamard": "h", "S": "s", "T": "t", "Adjoint(S)": "sdg", "Adjoint(T)": "tdg", "CNOT": "cx", "CZ": "cz",
@@ -378,6 +391,12 @@ def pennylane(root):
                 out.gate(names[op.name], *[where.setdefault(w, len(where)) for w in op.wires], params=op.parameters)
         out.qubits = len(where)
         return out
+    return written
+
+
+def pennylane(root):
+    import pennylane as qml
+    written = pennylane_writer()
 
     def adder(n):
         qml.SemiAdder(range(n), range(n, 2 * n), range(2 * n, 3 * n - 1))

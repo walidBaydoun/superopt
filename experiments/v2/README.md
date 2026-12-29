@@ -2764,6 +2764,58 @@ Two circuits are the same in both versions and count as no gain. On IBM's own sc
 * So the supported statement is: better answers than O3's on random circuits without feed-forward, with and without decoupling; with feed-forward shorter, but no better answers shown. One chip, two days, at most
   10 qubits.
 
+### 16.23 The option for conditionals against 2.1 and qlin (`if_option_test.py`)
+
+**Status: done, by the timing model of Section 16.19, not on the chip.** The rules, the 58 circuits and what counts as "clearly better" were committed before any of our versions compiled one of them
+(76d63c6). The script's docstring has all rules.
+
+`search_times(..., conditionals=True)` (experiments/v3) against plain 2.1 and against qlin on 58 fresh dynamic circuits, 3 seeds. Every conditional comes from a public library, generator or collection.
+
+| | circuits | ratio of lengths (95% interval) | shorter / same / longer | rule fixed before |
+|---|---:|---:|---:|---|
+| **Claim 1: option / 2.1 at the same compile time** | 58 | **0.783 (0.727 to 0.835)** | 28 / 10 / 20 | **clearly better** |
+| arithmetic (Qualtran, PennyLane) | 15 | 0.556 (0.500 to 0.614) | 15 / 0 / 0 | |
+| programs (Fourier, phase estimation, codes, patterns) | 15 | 0.821 (0.666 to 0.963) | 7 / 3 / 5 | |
+| random, Qiskit's generator | 15 | 0.946 (0.848 to 1.009) | 2 / 6 / 7 | |
+| random, bqcp's generator | 13 | 0.883 (0.755 to 1.018) | 4 / 1 / 8 | |
+| **Claim 2: option / qlin** | 58 | **0.574 (0.527 to 0.623)** | 55 / 2 / 1 | **holds** |
+| option / qlin at the same compile time | 58 | 0.617 (0.563 to 0.674) | 52 / 2 / 4 | |
+| plain 2.1 / qlin | 58 | 0.743 (0.679 to 0.816) | 53 / 2 / 3 | |
+
+| | Qiskit O3 | 2.1 | option | qlin |
+|---|---:|---:|---:|---:|
+| mean cut against O3 | 0 | 27.0% | 42.7% | 7.1% |
+| CZ gates, mean | 54.7 | 53.5 | 58.6 | 60.0 |
+| circuits whose output breaks IBM's documented rules (seed 0, of 58) | 40 | 31 | 23 | 30 |
+| compile time, mean | 0.05 s | 3.8 s | 9.8 s | 0.1 s, qlin's own search not counted |
+
+**What the average hides.**
+* The gain is uneven. The median circuit gains nothing (ratio 1.00). Without the arithmetic circuits the ratio is 0.882 (0.805 to 0.956). On the 28 random circuits it is 0.916 (0.838 to 0.993): on 19 of
+  them the option gives the same circuit as 2.1.
+* The option costs CZ gates where it helps: 45.5 instead of 36.9 on the 32 circuits that it makes shorter than 2.1 with the same seed.
+* **It can be longer than 2.1**, against what was written before: `bqcp_random_5_3` (31.8 us instead of 25.2) and, by 0.2%, `bqcp_random_4_1`. The time router cannot read these programs. 2.1 then falls back to
+  `search_mappings`; with the option there are converted forms to try, so the fallback is skipped. Not fixed here.
+* The 20 losses in claim 1 are mostly the other way round: the option gives the same circuit as one run of 2.1, and 2.1 gets at least as much compile time for more runs.
+
+**IBM's rules.** The programs themselves are often outside them (conditions on registers or on XORs). Where O3's circuit is allowed (18 circuits), so is every other one. When both versions may only return allowed circuits
+(`accept=`), both find one on 27 circuits, and there the option's is shorter, 0.702 (0.661 to 0.740), 22 / 5 / 0, with 46.0 CZ gates instead of 43.8. On 11 more only the option finds one, but
+`accept=` takes the shortest allowed circuit however long it is: 180 us with 2,313 CZ gates for `bqcp_random_5_3`.
+
+**Correct outputs.** 827 of the 870 outputs were small enough for a second simulator that shares no code with the optimizer (`if_option_verify.py`); none differs from its program (largest distance 1.2e-9).
+The converted circuits are also proved as in experiments/v3.
+
+**Limits.**
+* The clock is our model of IBM's schedule. Our versions search with it and qlin does not. By the usual clock (`hardware.duration`) the option is still shorter than qlin, 0.601 (0.560 to 0.644), and than
+  2.1 with the same seed, 0.796 (0.744 to 0.844).
+* Only circuits with a conditional that qlin can compile: at most 12 qubits, or Clifford. 16 others were left out for that.
+* A shorter time with more CZ gates need not mean better answers. This test does not measure that.
+
+**Changed after the first run.** 13 of 174 runs had stopped, all in plain 2.1. 12 (four random circuits) because of an `if` with nothing in it, which is now dropped (`qiskit_fixes.py`); no other circuit of
+the list has one. One extra run of 2.1 refused its own result, because the search had used a coupler that the chip does not have: inside a conditional block it compares the block's own qubit numbers with the
+chip's couplers. That is not fixed; the run counts as one without a circuit. On the 161 runs of the first go alone both verdicts are the same (0.781 and 0.568).
+
+The numbers under "What the average hides", IBM's rules where both are allowed, and the usual clock were looked at after the verdict (`if_option_extra.py`).
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
