@@ -1,12 +1,16 @@
 """superopt/time_order.py: conditionals start in the written order, and a circuit written in time order loses nothing."""
+import os
 import random
+import sys
 
 import pytest
 from qiskit import QuantumCircuit
 
-import benchmarks.hardware as hw
-from superopt.time_order import T_BRANCH, _schedule, in_time_order, same_circuit, written_duration
-from test_search_rewrite import alternatives, table  # noqa: F401 (fixtures)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "benchmarks"))
+import hardware as hw  # noqa: E402
+
+from superopt.time_order import T_BRANCH, _schedule, in_time_order, same_circuit, written_duration  # noqa: E402
+from test_search_rewrite import alternatives, table  # noqa: E402, F401 (fixtures)
 
 A, B = next(q for q in hw.TARGET["cz"])                     # a coupled pair
 FAR = [q for q in range(hw.TARGET.num_qubits) if q not in (A, B)][:2]

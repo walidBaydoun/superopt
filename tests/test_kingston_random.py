@@ -6,8 +6,6 @@ from types import SimpleNamespace
 import pytest
 from qiskit import QuantumCircuit
 
-import benchmarks.hardware  # noqa: F401  before the paths below, which have a benchmarks.py
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "experiments", "v2"), ROOT, os.path.join(ROOT, "benchmarks")]
 import hardware as hw  # noqa: E402
