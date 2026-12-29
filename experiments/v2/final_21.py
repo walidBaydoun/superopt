@@ -28,11 +28,14 @@ RESULTS     The measures of the report's tables, fixed here before the run:
                       qlin, version 2.0, and final against itself without the step (same seed; the test at the same compile time is Section 16.24's)
             option    against final and qlin on the 58 circuits of Section 16.23, and on all circuits with a conditional; its CZs beside its times
             CZs and compile times of all arms
+MACHINES    Changed after the first three rows, for speed and memory only: the laptop runs the light circuits and the cloud machine the heavy ones (HEAVY), each circuit on one machine for
+            all seeds. A row has all its arms from the same machine
 CHECKS      Every output on Kingston's gates and couplers. Inputs with at most 10 qubits and 12 bits: every output of final, normal and option is simulated against its input, from |0...0>
             and from a random product state. Seed 0: also the outputs with up to 22 qubits (--part verify)
 
   python experiments/v2/final_21.py --part select            # the list; the inputs are those of the sections above
-  python experiments/v2/final_21.py --part run --workers 10
+  python experiments/v2/final_21.py --part run --workers 6 --share light --full-speed      # a laptop with little free memory
+  python experiments/v2/final_21.py --part run --workers 4 --share heavy                   # a 4-core cloud machine with 16 GB
   python experiments/v2/final_21.py --part qlin
   python experiments/v2/final_21.py --part verify --workers 4
   python experiments/v2/final_21.py --part summary
@@ -54,6 +57,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SEEDS, TIME_SEEDS, TIMED = 10, 5, ("suite", "blind")
 DYNAMIC = {"gates": 4, "feedforward": True}
 CHECK_QUBITS, CHECK_BITS, WIDEST, PATIENCE = 10, 12, 22, 600
+HUGE = "qec_repetition11"                                            # more than 5 GB of memory each, so only one of them at once
 HEAVY = 150                                                          # processor seconds on the cloud machine from which on a circuit counts as heavy
 FRESH = 40                                                           # jobs after which a worker is replaced, for its memory
 
@@ -213,11 +217,24 @@ def serve():
         print(json.dumps({**row, "wall_s": round(time.perf_counter() - start, 1)}), flush=True)
 
 
+def full_speed():
+    """Windows runs background processes on its slow cores; ask it not to do that with this one."""
+    if os.name == "nt":
+        import ctypes
+        kernel = ctypes.windll.kernel32
+        kernel.GetCurrentProcess.restype = ctypes.c_void_p
+        state = (ctypes.c_ulong * 3)(1, 1, 0)                        # version, which switch (execution speed), off
+        if not kernel.SetProcessInformation(ctypes.c_void_p(kernel.GetCurrentProcess()), 4, ctypes.byref(state), ctypes.sizeof(state)):
+            print("could not switch power throttling off", file=sys.stderr)
+
+
 class Server:
+    fast = False
+
     def __init__(self):
         env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", RAYON_NUM_THREADS="1", SUPEROPT_THREADS="1")
-        self.process = subprocess.Popen([sys.executable, os.path.abspath(__file__), "--part", "serve"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env,
-                                        creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))
+        self.process = subprocess.Popen([sys.executable, os.path.abspath(__file__), "--part", "serve"] + ["--full-speed"] * self.fast, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env,
+                                        creationflags=0 if self.fast else getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))
         self.jobs = 0
         self.line("ready")
 
@@ -252,11 +269,11 @@ def rows_so_far(path):
     return rows
 
 
-def run(workers, seeds, heavy, only=None):
+def run(workers, seeds, heavy, only=None, share=None):
     """The jobs that are not in the raw file yet, seed after seed, within a seed in hash order; at most `heavy` heavy circuits at once. What crashed is tried again, alone."""
     import final_compare as F
     F.stay_awake()
-    raw, info = files()["raw"], {c["key"]: c for c in listed()}
+    raw, info = files()["raw"], {c["key"]: c for c in listed() if share is None or (c["cost"] >= HEAVY) == (share == "heavy")}
     order = lambda j: (j[1], hashlib.sha256(f"{j[0]} {j[1]}".encode()).digest())          # noqa: E731
     everything = sorted(((k, s) for k in info for s in range(seeds) if not only or k in only), key=order)
     for at_once in (workers, 1):
@@ -271,8 +288,8 @@ def run(workers, seeds, heavy, only=None):
                 """The next job that may start now; None when there is none left."""
                 with lock:
                     while jobs:
-                        full = sum(info[k]["cost"] >= HEAVY for k, _ in busy) >= heavy
-                        n = next((n for n, (k, _) in enumerate(jobs) if not full or info[k]["cost"] < HEAVY), None)
+                        full, huge = sum(info[k]["cost"] >= HEAVY for k, _ in busy) >= heavy, any(HUGE in k for k, _ in busy)
+                        n = next((n for n, (k, _) in enumerate(jobs) if not (full and info[k]["cost"] >= HEAVY or huge and HUGE in k)), None)
                         if n is not None:
                             busy.append(jobs.pop(n))
                             return busy[-1]
@@ -374,10 +391,13 @@ def main():
     ap.add_argument("--seeds", type=int, default=SEEDS)
     ap.add_argument("--heavy", type=int, default=2, help="how many of the heaviest circuits may run at once")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--share", choices=["light", "heavy"], help="only the circuits below, or from, HEAVY")
+    ap.add_argument("--full-speed", action="store_true", help="usual priority and, on Windows, no power throttling")
     a = ap.parse_args()
     sys.path.insert(0, HERE)
     if a.part == "run":
-        run(a.workers, a.seeds, a.heavy, set(a.only) if a.only else None)
+        Server.fast = a.full_speed
+        run(a.workers, a.seeds, a.heavy, set(a.only) if a.only else None, a.share)
     elif a.part == "qlin":
         add_qlin(a.seeds)
     elif a.part == "verify":
@@ -386,6 +406,8 @@ def main():
         import final_21_summary
         final_21_summary.main()
     else:
+        if a.full_speed:
+            full_speed()
         {"select": select, "serve": serve}[a.part]()
 
 
