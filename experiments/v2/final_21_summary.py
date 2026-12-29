@@ -120,7 +120,8 @@ class Data:
 
 def groups(D):
     out = {"suite": D.keys(set="suite"), "suite, outside the design set": D.keys(set="suite", group="outside"), "suite, design set": D.keys(set="suite", group="design"),
-           "suite, with conditionals": D.keys(set="suite", conditional=True), "blind": D.keys(set="blind")}
+           "suite, without conditionals": D.keys(set="suite", conditional=False), "suite, with conditionals": D.keys(set="suite", conditional=True),
+           "blind": D.keys(set="blind"), "blind, without conditionals": D.keys(set="blind", conditional=False)}
     out |= {f"blind, {s}": D.keys(set="blind", group=s) for s in ("feynman", "revlib", "veriq", "qlin")}
     out |= {"wide": D.keys(set="wide"), "wide, logic": D.keys(set="wide", group="logic"), "wide, other": D.keys(set="wide", group="other")}
     out |= {"parity, without conditionals": D.keys(set="parity", conditional=False), **{f"parity, {g}": D.keys(set="parity", group=g) for g in ("revlib", "library", "new")}}
