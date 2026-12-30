@@ -9,6 +9,7 @@ RUN pip wheel --no-cache-dir --no-deps -w /wheels .
 
 FROM python:3.12-slim
 RUN useradd --create-home demo && mkdir /app && chown demo /app
+LABEL org.opencontainers.image.source=https://github.com/walidBaydoun/superopt
 WORKDIR /app
 COPY website/requirements.txt ./
 COPY --from=build /wheels /wheels

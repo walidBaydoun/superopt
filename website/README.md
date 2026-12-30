@@ -28,6 +28,19 @@ If the server does not answer within 15 seconds, a ready example shows its saved
 Limits, set in `work.py` and by environment variables: 10 qubits, 150 operations, `DEMO_TIME_LIMIT` (60 seconds a circuit), `DEMO_WAITING` (6 visitors in the
 queue), `DEMO_MEMORY_MB` (3000), `DEMO_SECONDS_A_DAY` (2400 seconds of compiling a day).
 
+## Put it online with Azure (no bank card for students)
+
+With an [Azure for Students](https://azure.microsoft.com/en-us/free/students/) account, open [Cloud Shell](https://shell.azure.com), choose Bash, and run:
+
+```bash
+git clone -b claude/project-thread-50vzl7 https://github.com/walidBaydoun/superopt.git
+bash superopt/website/deploy_azure.sh
+```
+
+It prints the address at the end. Run it again after a change, once GitHub has published the new image (workflow `website`). It runs at most one server, which sleeps
+when nobody visits. Use beyond [Azure's free monthly amount](https://learn.microsoft.com/azure/container-apps/billing) comes out of the student credit; when that is used up, the site
+stops and nothing is charged. To take everything down: `az group delete --name superopt-demo`.
+
 ## Put it online with Google Cloud Run
 
 You need a Google Cloud project with billing on. In [Cloud Shell](https://shell.cloud.google.com), which has everything installed:
