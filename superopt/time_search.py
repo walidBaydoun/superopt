@@ -23,7 +23,8 @@ With feedforward=True a circuit with a conditional is timed the way IBM schedule
 routing are finished before the fastest is taken (FEEDFORWARD): the router's own clock, which ranks them, does not know that schedule. A circuit
 without a conditional is compiled as without the option. But some rules put a conditional where the program has none (CNOT and measurement of its
 control: measure first, then X if the bit is 1), and the usual clock then gives a shorter time than the device needs. An output with such a conditional
-is not used: the circuit is compiled again without these rules.
+is not used: the circuit is compiled again without these rules. If even level 3's own output has a conditional (the passes in `measure` may turn a reset
+after a measurement into one), the program counts as one with a conditional.
 
 With time_order=True the output is written in time order (time_order.py). That changes neither the circuit nor the time returned here. It
 is off, because a check on the chip did not show that it helps in general.
@@ -131,7 +132,8 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     accepts is returned; level 3's own circuit is always among the candidates. If it accepts none, the fastest of all is returned.
     time_order=True: the output in time order instead of the order in which the passes left it."""
     circuit = attach_condition_bits(circuit)
-    if feedforward and "if_else" not in circuit.count_ops():
+    scheduled = feedforward and any("if_else" in c.count_ops() for c in (circuit, *([measure(_pass_manager(target, seed, None, None, True).run(circuit))[0]] if measure else [])))
+    if feedforward and not scheduled:
         def usual_clock(table, alternatives):
             return search_times(circuit, target, seed, table, alternatives, measure, versions, finish, within, effort, rules, prepend_resets, check, gates, angles, parity,
                                 time_order, False, accept, conditionals, critical)
@@ -143,7 +145,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
     if measure is None:
         measure = lambda c: (c, c.estimate_duration(target))      # noqa: E731
     forms_finish = 2
-    if feedforward and "if_else" in circuit.count_ops():
+    if scheduled:
         usual, forms_finish = measure, FEEDFORWARD["forms"]
         finish, within = max(finish, FEEDFORWARD["finish"]), max(within, FEEDFORWARD["within"])
 

@@ -5837,7 +5837,8 @@
   "bits": 19,
   "qubits_used": 10,
   "ops": 142,
-  "cost": 19.6
+  "cost": 19.6,
+  "clock": "ibm"
  },
  {
   "key": "dynamic_graphix_mbqc_ising_2_2_ahead",
@@ -5991,7 +5992,8 @@
   "bits": 13,
   "qubits_used": 10,
   "ops": 85,
-  "cost": 4.0
+  "cost": 4.0,
+  "clock": "ibm"
  },
  {
   "key": "dynamic_graphix_mbqc_rotation_3_ahead",
@@ -6029,7 +6031,8 @@
   "bits": 6,
   "qubits_used": 3,
   "ops": 642,
-  "cost": 10.2
+  "cost": 10.2,
+  "clock": "ibm"
  },
  {
   "key": "dynamic_bqcp_random_dynamic_8",
@@ -6067,7 +6070,8 @@
   "bits": 16,
   "qubits_used": 10,
   "ops": 103,
-  "cost": 6.4
+  "cost": 6.4,
+  "clock": "ibm"
  },
  {
   "key": "dynamic_graphix_mbqc_fourier_2_ahead",

@@ -1,8 +1,8 @@
 """Earlier tests of our outputs, repeated where the clock was wrong for them (README Section 16.25).
 
 Some rules measure a CNOT's control first and then set the target by the result, so that a program without a conditional gets one. The usual clock (hardware.py) lets such
-conditionals overlap freely, which IBM's schedule does not (Section 16.17), so it is too short for these outputs, and the search chose by it. The other compilers and level 3
-never make a conditional. Here every affected run of the earlier tests is compiled again with search_times(feedforward=True), which leaves these rules out where the output
+conditionals overlap freely, which IBM's schedule does not (Section 16.17), so it is too short for these outputs, and the search chose by it. The other compilers never make a
+conditional, and level 3 with the extra passes only from a reset after a measurement (four circuits of the dynamic test). Here every affected run of the earlier tests is compiled again with search_times(feedforward=True), which leaves these rules out where the output
 would have a conditional, and with the other options, seeds and measures of its test. All other runs stay. The verdict rules of the tests are not changed.
 
     wide      Section 16.9, ours against quspect: the runs of ours with a conditional (the rows have their number)
@@ -79,7 +79,8 @@ def serve():
         cpu = time.process_time()
         out, end, rep = search_times(circ, hw.TARGET, seed, g["table"], g["alts"], measure=T._measure, feedforward=True, **options)
         cpu, ops = time.process_time() - cpu, out.count_ops()
-        return {"ns": round(end * 1e9, 1), "cpu": round(cpu, 3), "cz": ops.get("cz", 0), "if_else": ops.get("if_else", 0), "legal": C.legal(out),
+        o3 = next((c["time"] for c in rep["candidates"] if "qiskit" in (c.get("rank"), c.get("mapping"))), None)
+        return {"ns": round(end * 1e9, 1), "o3": o3 and round(o3 * 1e9, 1), "cpu": round(cpu, 3), "cz": ops.get("cz", 0), "if_else": ops.get("if_else", 0), "legal": C.legal(out),
                 **({"with_conditionals": {k: round(v * 1e9, 1) for k, v in rep["with_conditionals"].items()}} if "with_conditionals" in rep else {})}
 
     def job(test, key, seed, more):

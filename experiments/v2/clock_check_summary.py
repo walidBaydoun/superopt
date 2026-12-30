@@ -39,7 +39,7 @@ def changed(test, old, new, how):
             elif "with_conditionals" in x:
                 r["ours"]["ns"] *= x["with_conditionals"]["schedule"] / x["with_conditionals"]["time"]
         elif mine and r.get("arm") in mine and not r.get("timed"):
-            r |= {k: mine[r["arm"]][k] for k in ("ns", "cz", "cpu", "legal")}
+            r |= {k: mine[r["arm"]][k] for k in ("ns", "o3", "cz", "cpu", "legal")}
         out.append(r)
     return out
 

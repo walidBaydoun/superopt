@@ -40,6 +40,9 @@ def measured():
                 if at[1] > 0:                                        # no_step is an arm of seed 0 only
                     del r["no_step"]
                 rows[at] |= {a: x for a, x in r.items() if isinstance(x, dict)}
+        for at, r in T.rows_so_far(f["raw_schedule"]).items():       # conditionals that level 3 makes too: every arm by IBM's schedule
+            if at in rows and "error" not in r:
+                rows[at] = r
         with open(f["rows"], "wb") as out, gzip.GzipFile("", "wb", fileobj=out, mtime=0) as fh:
             fh.write("".join(json.dumps(rows[k]) + "\n" for k in sorted(rows)).encode())
     with gzip.open(f["rows"], "rt") as fh:

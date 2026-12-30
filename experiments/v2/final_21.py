@@ -25,7 +25,9 @@ ARMS        o3        level 3 with the four extra passes, same seed (physical_se
                       then set the target by the result. Those outputs were timed by the usual clock, which is too short for them (by IBM's schedule 4% to 51% longer). So
                       search_times(feedforward=True) now compiles such a circuit again without these rules, and --part clock repeats every run of a circuit without a conditional
                       whose output, or whose output without the step at seed 0, has one: the arms `final` and `no_step`, and `rules` where it has one. Its rows replace the old ones, better or
-                      worse. All other outputs of circuits without a conditional are the same with that option
+                      worse. All other outputs of circuits without a conditional are the same with that option.
+                      Four circuits of the dynamic test (color_code_3_2, 3_3 and 3_4, mlqae_3) have no conditional but resets after measurements, which the four extra passes turn into
+                      conditionals, in level 3's outputs as well. They are timed by IBM's schedule in every arm now ("clock" in the list; --part schedule repeats their rows)
             router, rules     suite and blind, seed 0, to see where the saving comes from: no rule, no rewrite by parities and no step; then with the rules
             quspect, MIRAGE and version 2.0 are not run again: their stored rows count, since the time of a finished circuit does not depend on the machine
 RESULTS     The measures of the report's tables, fixed here before the run:
@@ -45,6 +47,7 @@ CHECKS      Every output on Kingston's gates and couplers. Inputs with at most 1
   python experiments/v2/final_21.py --part run --workers 4 --share heavy                   # a 4-core cloud machine with 16 GB
   python experiments/v2/final_21.py --part without --workers 4
   python experiments/v2/final_21.py --part clock --workers 6 --share light
+  python experiments/v2/final_21.py --part schedule --workers 4
   python experiments/v2/final_21.py --part qlin
   python experiments/v2/final_21.py --part verify --workers 4
   python experiments/v2/final_21.py --part summary
@@ -76,7 +79,7 @@ def files():
     import physical_search as P
     return {k: os.path.join(P.RESULTS, "final_21" + v) for k, v in {"list": "_circuits.json", "rows": "_rows.jsonl.gz", "verify": "_verify.json", "out": ".json", "suite_qlin": "_qlin_suite.tgz"}.items()} | {
         "raw": os.path.join(P.CKPT, "final_21.jsonl"), "raw_qlin": os.path.join(P.CKPT, "final_21_qlin.jsonl"), "raw_without": os.path.join(P.CKPT, "final_21_without.jsonl"),
-        "raw_clock": os.path.join(P.CKPT, "final_21_clock.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
+        "raw_clock": os.path.join(P.CKPT, "final_21_clock.jsonl"), "raw_schedule": os.path.join(P.CKPT, "final_21_schedule.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
 
 
 def listed():
@@ -110,9 +113,10 @@ def select():
         c["conditional"], c["qubits"], c["bits"] = "if_else" in circ.count_ops(), circ.num_qubits, circ.num_clbits
         c["qubits_used"] = len({q for i in circ.data if i.operation.name != "barrier" for q in i.qubits})
         c["ops"], c["cost"] = circ.size(), round(cost.get(c["key"], 600), 1)
-        if c["conditional"]:
+        usual = P.plain(circ, 0)[0]
+        if c["conditional"] or "if_else" in usual.count_ops():
             try:
-                length(P.plain(circ, 0)[0], hw.TARGET)
+                length(usual, hw.TARGET)
                 c["clock"] = "ibm"
             except KeyError:
                 c["clock"] = "usual"
@@ -202,7 +206,7 @@ def serve():
             return by_the_clock(key, seed, clock)
         c, pre = info[key], P.load(os.path.join(P.PRE, key))
         ibm = c.get("clock") == "ibm"
-        base = {} if not c["conditional"] else DYNAMIC if ibm else {**DYNAMIC, "feedforward": False}
+        base = {"feedforward": ibm} if not c["conditional"] else DYNAMIC if ibm else {**DYNAMIC, "feedforward": False}
         if again:                                                    # these arms without the step
             return {"key": key, "seed": seed, **{a: compiled(pre, seed, {**base, **{"final": {}, "normal": {"gates": 0}, "option": {"conditionals": True}}[a]})[1]["ns"] for a in again}}
         row = {"key": key, "seed": seed, "o3": described(*level_3(pre, seed, ibm))}
@@ -398,6 +402,24 @@ def by_the_clock(workers, share=None):
         list(pool.map(one, jobs))
 
 
+def by_the_schedule(workers, seeds):
+    """The rows of the circuits without a conditional that level 3 gives one, with every arm timed by IBM's schedule; see CLOCK above."""
+    from concurrent.futures import ThreadPoolExecutor
+    f = files()
+    done = {at for at, r in rows_so_far(f["raw_schedule"]).items() if "error" not in r}
+    jobs = [(c["key"], s) for s in range(seeds) for c in listed() if c.get("clock") == "ibm" and not c["conditional"] and (c["key"], s) not in done]
+
+    def one(j):
+        server = Server()
+        row = server.ask(*j)
+        server.close()
+        return row
+    with ThreadPoolExecutor(workers) as pool, open(f["raw_schedule"], "a") as fh:
+        for row in pool.map(one, jobs):
+            fh.write(json.dumps(row) + "\n")
+            print(json.dumps(row)[:300], flush=True)
+
+
 def add_qlin(seeds):
     """The arm qlin for the circuits of the suite: its programs were made for Section 16 and are in results/final_21_qlin_suite.tgz."""
     import tarfile
@@ -464,7 +486,7 @@ def verify(workers):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--part", required=True, choices=["select", "run", "without", "clock", "qlin", "verify", "summary", "serve"])
+    ap.add_argument("--part", required=True, choices=["select", "run", "without", "clock", "schedule", "qlin", "verify", "summary", "serve"])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seeds", type=int, default=SEEDS)
     ap.add_argument("--heavy", type=int, default=2, help="how many of the heaviest circuits may run at once")
@@ -480,6 +502,8 @@ def main():
         without(a.workers)
     elif a.part == "clock":
         by_the_clock(a.workers, a.share)
+    elif a.part == "schedule":
+        by_the_schedule(a.workers, a.seeds)
     elif a.part == "qlin":
         add_qlin(a.seeds)
     elif a.part == "verify":
