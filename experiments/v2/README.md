@@ -3057,8 +3057,9 @@ level 3 is above 0 with its whole 95% interval. Claim 2, judged only if 1 holds:
 
 Of 256 circuits screened 88 fit, and the rule took 40. All 120 compiled circuits give the exact answers of their programs in simulation, before and after both placements. By the model the final
 version is 44% shorter than level 3 without feed-forward and 37% with it (mean over the circuits). The step itself takes off 7% and 2%, and by the stored calibration it changes the chance of no
-error by only 0.01 and 0.001. That is too little for this test, so its effect on the answers has no claim. Estimated chip time: 64 s a day. The rehearsal
-(`results/kingston_known_rehearsal.json`) is a simulation, not a hardware result.
+error by only 0.01 and 0.001. That is too little for this test, so its effect on the answers has no claim. Estimated chip time: 64 s a day. In the rehearsal
+(`results/kingston_known_rehearsal.json`), a simulation of one day with 100 shots and not a hardware result, the gain is +0.070 (0.042 to 0.102), +0.107 without feed-forward and +0.034 (0.009 to 0.060) with it;
+the 10 circuits where ours has more CZ gates lose 0.025.
 
 ## 17. Limitations
 
