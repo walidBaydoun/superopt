@@ -5,7 +5,7 @@ answers were not shown. This test has known algorithms, half of them with feed-f
 
 CIRCUITS    From the 615 circuits of the final comparison (results/final_21_circuits.json), by a rule that sees the program and level 3's circuit, never ours:
             at most 12 qubits; no random circuit (critical_test.RANDOM); not one of the 12 circuits of the first chip test (Section 16.16);
-            at most 64 possible answers, a uniform guess has fidelity at most 0.5; level 3's circuit within IBM's documented rules, and with a rough chance of 0.30 to 0.90
+            at most 64 possible answers, a uniform guess has fidelity at most 0.5; level 3's circuit within IBM's documented rules, at most 100 conditionals, and with a rough chance of 0.30 to 0.90
             of no error on its best qubits of the stored calibration.
             N = 20 of each kind, "feedback" (the program or level 3's circuit has a conditional) and "plain" (neither has), in the order of a hash of the name, each algorithm
             once and at most 8 from one library. The answer is the measurement of every qubit at the end, as in Section 16.16 (kingston_test.with_answer).
@@ -91,8 +91,11 @@ def baseline(c):
 
     from superopt.kingston import BACKEND
     row = {"key": c["key"], "algorithm": algorithm(c["family"]), "library": library(c["key"])}
+    program = P.load(os.path.join(P.PRE, c["key"]))
+    if program.count_ops().get("if_else", 0) > R.MANY:                          # IBM refuses it, and its exact answer takes too long to compute
+        return {**row, "out": "too many conditionals"}, None
     try:
-        circ, exact, bits = T.with_answer(P.load(os.path.join(P.PRE, c["key"])), c["key"])
+        circ, exact, bits = T.with_answer(program, c["key"])
     except Exception as e:                                                      # a conditional that cannot be written as single-bit ones, or too large to simulate
         return {**row, "out": f"no answer: {type(e).__name__}"}, None
     uniform = sum(math.sqrt(p / 2 ** bits) for p in exact.values()) ** 2
