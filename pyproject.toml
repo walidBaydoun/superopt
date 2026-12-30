@@ -1,0 +1,49 @@
+[build-system]
+# Zig is a C++ compiler that comes as a Python package, so no compiler has to be installed first
+requires = ["setuptools>=77", "ziglang==0.17.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "superopt-quantum"
+dynamic = ["version"]
+description = "Compiles Qiskit circuits, also with mid-circuit measurements, so that they finish sooner, with exactly proved rewrite rules"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Al Waleed Baydoun" }, { name = "Rayen Tabet" }]
+requires-python = ">=3.12"
+keywords = ["quantum computing", "Qiskit", "compiler", "superoptimization", "dynamic circuits"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Software Development :: Compilers",
+]
+# Qiskit below 2.7: the search puts its own steps into Qiskit's level-3 pass manager, whose inside may change with a minor version
+dependencies = [
+    "qiskit>=2.6.2,<2.7",
+    "qiskit-ibm-runtime>=0.52.1",
+    "numba>=0.68",
+    "numpy>=2.0",
+    "scipy>=1.14",
+]
+
+[project.urls]
+Repository = "https://github.com/walidBaydoun/superopt"
+Results = "https://github.com/walidBaydoun/superopt/blob/superopt2.1/experiments/v2/README.md"
+
+[tool.setuptools]
+packages = ["superopt", "superopt.native", "superopt.data"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = { attr = "superopt.__version__" }
+
+[tool.setuptools.package-data]
+"superopt.native" = ["*.cpp", "*.c"]
+"superopt.data" = ["*.npz", "*.md"]

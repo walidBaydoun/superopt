@@ -1,0 +1,76 @@
+# On every change: the whole test suite on Linux, and on every system the wheel is built, installed in a clean environment and tried.
+name: tests
+
+on:
+  push:
+    branches: [main, "superopt*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  suite:
+    name: test suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt setuptools
+      - run: python -m pytest -q -n 4 --durations=15
+
+  wheel:
+    name: wheel, ${{ matrix.system }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, macos-15]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: |
+            3.14
+            3.12
+      - name: Build
+        run: |
+          python -m pip install build
+          python -m build
+          ls -l dist
+      - name: Check that the wheel runs on the Linux versions it names
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install auditwheel
+          python -m auditwheel show dist/*.whl | tee found.txt
+          tr -d '\n' < found.txt | grep -q "manylinux_2_28\|manylinux_2_1[0-9]\|manylinux_2_[5-9]_"
+      # outside the repository, so that Python cannot pick up the source folder instead of the installed package
+      - name: Install and test with Python 3.12 and 3.14
+        env:
+          SUPEROPT_WHEEL: "1"
+        run: |
+          mkdir "$RUNNER_TEMP/try" && cp tests/test_package.py "$RUNNER_TEMP/try" && cp dist/*.whl "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/try"
+          for version in 3.12 3.14; do
+            if [ "$RUNNER_OS" = Windows ]; then py -$version -m venv ../v$version; bin=../v$version/Scripts; else python$version -m venv ../v$version; bin=../v$version/bin; fi
+            "$bin/python" -m pip install -q ../*.whl pytest
+            "$bin/python" -m pytest -q -p no:cacheprovider test_package.py
+          done
+      - uses: actions/upload-artifact@v5
+        with:
+          name: wheel-${{ matrix.system }}
+          path: dist/*.whl
+          if-no-files-found: error

@@ -41,6 +41,34 @@ This compiler    2.55 us  {'rz': 11, 'sx': 7, 'measure': 5, 'cz': 3}
 To compile your own circuit, change `build()` in [`examples/compile_circuit.py`](examples/compile_circuit.py). Part of the search is C++, compiled on first
 use with your C++ compiler, or with `pip install ziglang`. Without either it runs in Python, slower. To run the tests: `python -m pytest -q -n 4` (about 6 minutes).
 
+## Use it in your own code
+
+```bash
+pip install "git+https://github.com/walidBaydoun/superopt.git@superopt2.1"
+```
+
+You need Python 3.12 or newer, on Windows, Linux or a Mac with Apple silicon. No C++ compiler is needed.
+
+```python
+from superopt import optimize
+
+result = optimize(circuit)       # your QuantumCircuit
+result.circuit                   # the compiled circuit, ready for the device
+print(result)                    # 2.45 us instead of 5.52 us with Qiskit level 3 (56% shorter)
+```
+
+Where a program already uses one of Qiskit's pass managers, this one takes its place:
+
+```python
+from superopt import pass_manager
+
+compiled = pass_manager(backend).run(circuits)
+```
+
+The times are estimates from a model of the chip's schedule, for IBM Kingston unless you pass another `backend` with the same gates (IBM's Heron chips).
+Circuits that act on a measured bit are timed by a model of IBM's own schedule, so the example's times differ a little from those above. `result.check()` simulates small circuits
+to confirm that the compiled one gives the same answers. `result.two_qubit_gates` compares the two-qubit gates: a shorter circuit can have more of them, and they add errors.
+
 ## How it works
 
 1. **Find the rules, once.** List every short circuit, group the ones that do exactly the same thing, and keep the fastest of each group.

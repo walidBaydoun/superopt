@@ -22,33 +22,17 @@ discover       all pieces with up to `bits` measured qubits and `targets` target
 """
 import ctypes
 import functools
-import hashlib
 import itertools
-import os
-import subprocess
-import tempfile
 from fractions import Fraction
-
-SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "native", "walk.c")
 
 
 @functools.lru_cache(maxsize=None)
 def _library():
-    """The compiled walk, or None without a C compiler (then the same search runs in Python, slowly on four wires)."""
-    with open(SOURCE, "rb") as fh:
-        name = "walk-" + hashlib.sha256(fh.read()).hexdigest()[:12]
-    path = os.path.join(tempfile.gettempdir(), name + (".dll" if os.name == "nt" else ".so"))
-    if not os.path.exists(path):
-        for cc in (["cc"], ["gcc"], ["clang"], ["zig", "cc"]):
-            part = f"{path}.{os.getpid()}"
-            try:
-                subprocess.run([*cc, "-O2", "-shared", "-fPIC", SOURCE, "-o", part], check=True, capture_output=True)
-                os.replace(part, path)
-                break
-            except (OSError, subprocess.CalledProcessError):
-                continue
-        else:
-            return None
+    """The compiled walk, or None without a C++ compiler (then the same search runs in Python, slowly on four wires)."""
+    from .native import walk_library
+    path = walk_library()
+    if path is None:
+        return None
     lib = ctypes.CDLL(path)
     lib.walk.argtypes, lib.walk.restype = [ctypes.c_int, ctypes.POINTER(ctypes.c_int), ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_int)], ctypes.c_int
     return lib
