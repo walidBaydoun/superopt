@@ -98,6 +98,11 @@ def test_nothing_is_sent_without_run(monkeypatch, tmp_path, capsys):
     Q.check_or_submit(False)
     assert not sent and "Nothing was sent" in capsys.readouterr().out and Q.sent_days() == []
     monkeypatch.setattr("builtins.input", lambda text: "RUN")
+    monkeypatch.setattr(service, "usage", lambda: {})
+    with pytest.raises(SystemExit):                                  # the time left is unknown
+        Q.check_or_submit(True)
+    assert not sent
+    monkeypatch.setattr(service, "usage", lambda: {"usage_remaining_seconds": 100})
     Q.check_or_submit(True)
     assert sent == [(False, False, False)] * 2 and len(Q.sent_days()) == 1
     with pytest.raises(SystemExit):                                  # one set of jobs a day

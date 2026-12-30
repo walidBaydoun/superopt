@@ -250,6 +250,8 @@ def check_or_submit(submit):
     total = sum(K.seconds(backend, jobs))
     if submit and total > MOST_ESTIMATE:
         raise SystemExit(f"Not sent: the estimate is {total:.0f} s, more than the {MOST_ESTIMATE} s of the plan.")
+    if submit and K.left(service) is None:
+        raise SystemExit("Not sent: IBM did not say how much chip time is left. Try again later.")
     K.send(service, backend, chip, "known", jobs, submit, MOST_SECONDS)
 
 
