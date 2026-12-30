@@ -1,0 +1,1406 @@
+{
+ "seeds": [
+  0
+ ],
+ "groups": {
+  "all": {
+   "circuits": 615,
+   "rules": {
+    "cut": [
+     19.08,
+     1.45
+    ],
+    "median": 17.34,
+    "shorter_same_longer": [
+     496,
+     117,
+     2
+    ]
+   },
+   "mapping": {
+    "cut": [
+     6.04,
+     0.73
+    ],
+    "median": 2.56,
+    "shorter_same_longer": [
+     379,
+     234,
+     2
+    ]
+   },
+   "router": {
+    "cut": [
+     30.66,
+     1.82
+    ],
+    "median": 28.78,
+    "shorter_same_longer": [
+     535,
+     79,
+     1
+    ]
+   },
+   "own": {
+    "cut": [
+     35.89,
+     1.93
+    ],
+    "median": 36.96,
+    "shorter_same_longer": [
+     554,
+     60,
+     1
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     14.08,
+     1.31
+    ],
+    "shorter_same_longer": [
+     483,
+     118,
+     14
+    ]
+   },
+   "cz": {
+    "o3": 432.3,
+    "rules": 438.5,
+    "mapping": 418.9,
+    "router": 493.1,
+    "own": 485.5
+   },
+   "cpu": {
+    "rules": [
+     12.9,
+     2.5
+    ],
+    "mapping": [
+     3.3,
+     0.6
+    ],
+    "router": [
+     13.7,
+     3.4
+    ],
+    "own": [
+     21.4,
+     6.5
+    ]
+   }
+  },
+  "all without conditionals": {
+   "circuits": 435,
+   "rules": {
+    "cut": [
+     20.34,
+     1.64
+    ],
+    "median": 19.22,
+    "shorter_same_longer": [
+     353,
+     82,
+     0
+    ]
+   },
+   "mapping": {
+    "cut": [
+     7.09,
+     0.84
+    ],
+    "median": 4.1,
+    "shorter_same_longer": [
+     295,
+     140,
+     0
+    ]
+   },
+   "router": {
+    "cut": [
+     32.88,
+     2.09
+    ],
+    "median": 33.35,
+    "shorter_same_longer": [
+     380,
+     55,
+     0
+    ]
+   },
+   "own": {
+    "cut": [
+     39.84,
+     2.21
+    ],
+    "median": 43.71,
+    "shorter_same_longer": [
+     395,
+     40,
+     0
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     14.49,
+     1.5
+    ],
+    "shorter_same_longer": [
+     341,
+     85,
+     9
+    ]
+   },
+   "cz": {
+    "o3": 590.8,
+    "rules": 586.5,
+    "mapping": 572.8,
+    "router": 662.2,
+    "own": 651.3
+   },
+   "cpu": {
+    "rules": [
+     13.7,
+     3.1
+    ],
+    "mapping": [
+     3.1,
+     0.7
+    ],
+    "router": [
+     16.2,
+     4.9
+    ],
+    "own": [
+     26.1,
+     11.1
+    ]
+   }
+  },
+  "all with conditionals": {
+   "circuits": 180,
+   "rules": {
+    "cut": [
+     16.04,
+     2.93
+    ],
+    "median": 10.12,
+    "shorter_same_longer": [
+     143,
+     35,
+     2
+    ]
+   },
+   "mapping": {
+    "cut": [
+     3.5,
+     1.41
+    ],
+    "median": 0.0,
+    "shorter_same_longer": [
+     84,
+     94,
+     2
+    ]
+   },
+   "router": {
+    "cut": [
+     25.3,
+     3.51
+    ],
+    "median": 19.88,
+    "shorter_same_longer": [
+     155,
+     24,
+     1
+    ]
+   },
+   "own": {
+    "cut": [
+     26.34,
+     3.51
+    ],
+    "median": 21.01,
+    "shorter_same_longer": [
+     159,
+     20,
+     1
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     13.08,
+     2.66
+    ],
+    "shorter_same_longer": [
+     142,
+     33,
+     5
+    ]
+   },
+   "cz": {
+    "o3": 49.2,
+    "rules": 80.9,
+    "mapping": 47.1,
+    "router": 84.4,
+    "own": 84.8
+   },
+   "cpu": {
+    "rules": [
+     11.1,
+     1.7
+    ],
+    "mapping": [
+     3.9,
+     0.5
+    ],
+    "router": [
+     7.6,
+     2.1
+    ],
+    "own": [
+     10.0,
+     3.0
+    ]
+   }
+  },
+  "suite": {
+   "circuits": 180,
+   "rules": {
+    "cut": [
+     21.1,
+     2.99
+    ],
+    "median": 19.43,
+    "shorter_same_longer": [
+     138,
+     42,
+     0
+    ]
+   },
+   "mapping": {
+    "cut": [
+     6.69,
+     1.34
+    ],
+    "median": 3.13,
+    "shorter_same_longer": [
+     102,
+     78,
+     0
+    ]
+   },
+   "o3_time": {
+    "cut": [
+     6.13,
+     1.21
+    ],
+    "median": 3.16,
+    "shorter_same_longer": [
+     109,
+     68,
+     3
+    ]
+   },
+   "router": {
+    "cut": [
+     35.01,
+     3.89
+    ],
+    "median": 32.12,
+    "shorter_same_longer": [
+     153,
+     27,
+     0
+    ]
+   },
+   "own": {
+    "cut": [
+     39.71,
+     3.93
+    ],
+    "median": 42.64,
+    "shorter_same_longer": [
+     159,
+     21,
+     0
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     15.93,
+     2.72
+    ],
+    "shorter_same_longer": [
+     138,
+     42,
+     0
+    ]
+   },
+   "rules_against_o3_time": {
+    "cut": [
+     16.38,
+     2.78
+    ],
+    "shorter_same_longer": [
+     135,
+     43,
+     2
+    ]
+   },
+   "cz": {
+    "o3": 391.8,
+    "rules": 449.2,
+    "mapping": 371.1,
+    "router": 564.3,
+    "own": 561.3
+   },
+   "cpu": {
+    "rules": [
+     10.6,
+     2.8
+    ],
+    "mapping": [
+     3.8,
+     0.5
+    ],
+    "router": [
+     18.0,
+     4.7
+    ],
+    "own": [
+     25.1,
+     9.5
+    ]
+   }
+  },
+  "suite, outside the design set": {
+   "circuits": 120,
+   "rules": {
+    "cut": [
+     16.56,
+     3.64
+    ],
+    "median": 9.86,
+    "shorter_same_longer": [
+     78,
+     42,
+     0
+    ]
+   },
+   "mapping": {
+    "cut": [
+     4.71,
+     1.49
+    ],
+    "median": 0.0,
+    "shorter_same_longer": [
+     51,
+     69,
+     0
+    ]
+   },
+   "o3_time": {
+    "cut": [
+     4.83,
+     1.43
+    ],
+    "median": 0.0,
+    "shorter_same_longer": [
+     57,
+     63,
+     0
+    ]
+   },
+   "router": {
+    "cut": [
+     27.86,
+     4.72
+    ],
+    "median": 22.05,
+    "shorter_same_longer": [
+     93,
+     27,
+     0
+    ]
+   },
+   "own": {
+    "cut": [
+     31.99,
+     4.86
+    ],
+    "median": 29.34,
+    "shorter_same_longer": [
+     99,
+     21,
+     0
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     12.86,
+     3.3
+    ],
+    "shorter_same_longer": [
+     78,
+     42,
+     0
+    ]
+   },
+   "rules_against_o3_time": {
+    "cut": [
+     12.77,
+     3.31
+    ],
+    "shorter_same_longer": [
+     75,
+     43,
+     2
+    ]
+   },
+   "cz": {
+    "o3": 404.9,
+    "rules": 467.3,
+    "mapping": 383.0,
+    "router": 614.7,
+    "own": 617.5
+   },
+   "cpu": {
+    "rules": [
+     9.9,
+     1.8
+    ],
+    "mapping": [
+     2.6,
+     0.4
+    ],
+    "router": [
+     15.5,
+     3.5
+    ],
+    "own": [
+     22.5,
+     6.4
+    ]
+   }
+  },
+  "suite, with conditionals": {
+   "circuits": 20,
+   "rules": {
+    "cut": [
+     29.65,
+     13.38
+    ],
+    "median": 16.32,
+    "shorter_same_longer": [
+     20,
+     0,
+     0
+    ]
+   },
+   "mapping": {
+    "cut": [
+     1.16,
+     1.78
+    ],
+    "median": 0.0,
+    "shorter_same_longer": [
+     4,
+     16,
+     0
+    ]
+   },
+   "o3_time": {
+    "cut": [
+     0.99,
+     1.05
+    ],
+    "median": 0.0,
+    "shorter_same_longer": [
+     4,
+     16,
+     0
+    ]
+   },
+   "router": {
+    "cut": [
+     52.96,
+     15.04
+    ],
+    "median": 67.75,
+    "shorter_same_longer": [
+     20,
+     0,
+     0
+    ]
+   },
+   "own": {
+    "cut": [
+     53.3,
+     15.16
+    ],
+    "median": 67.75,
+    "shorter_same_longer": [
+     20,
+     0,
+     0
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     29.07,
+     13.15
+    ],
+    "shorter_same_longer": [
+     20,
+     0,
+     0
+    ]
+   },
+   "rules_against_o3_time": {
+    "cut": [
+     29.09,
+     13.28
+    ],
+    "shorter_same_longer": [
+     20,
+     0,
+     0
+    ]
+   },
+   "cz": {
+    "o3": 90.0,
+    "rules": 439.6,
+    "mapping": 82.0,
+    "router": 451.1,
+    "own": 451.3
+   },
+   "cpu": {
+    "rules": [
+     14.2,
+     2.8
+    ],
+    "mapping": [
+     5.6,
+     0.4
+    ],
+    "router": [
+     23.7,
+     6.6
+    ],
+    "own": [
+     30.8,
+     9.7
+    ]
+   }
+  },
+  "blind": {
+   "circuits": 97,
+   "rules": {
+    "cut": [
+     17.31,
+     2.56
+    ],
+    "median": 17.53,
+    "shorter_same_longer": [
+     80,
+     17,
+     0
+    ]
+   },
+   "mapping": {
+    "cut": [
+     6.39,
+     1.78
+    ],
+    "median": 3.22,
+    "shorter_same_longer": [
+     65,
+     32,
+     0
+    ]
+   },
+   "o3_time": {
+    "cut": [
+     6.75,
+     1.84
+    ],
+    "median": 3.5,
+    "shorter_same_longer": [
+     64,
+     32,
+     1
+    ]
+   },
+   "router": {
+    "cut": [
+     29.81,
+     3.7
+    ],
+    "median": 31.72,
+    "shorter_same_longer": [
+     83,
+     14,
+     0
+    ]
+   },
+   "own": {
+    "cut": [
+     36.85,
+     4.2
+    ],
+    "median": 40.53,
+    "shorter_same_longer": [
+     88,
+     9,
+     0
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     11.73,
+     2.03
+    ],
+    "shorter_same_longer": [
+     79,
+     18,
+     0
+    ]
+   },
+   "rules_against_o3_time": {
+    "cut": [
+     11.25,
+     2.19
+    ],
+    "shorter_same_longer": [
+     74,
+     18,
+     5
+    ]
+   },
+   "cz": {
+    "o3": 351.3,
+    "rules": 310.0,
+    "mapping": 342.9,
+    "router": 323.9,
+    "own": 307.3
+   },
+   "cpu": {
+    "rules": [
+     19.1,
+     2.2
+    ],
+    "mapping": [
+     6.4,
+     0.7
+    ],
+    "router": [
+     12.7,
+     2.9
+    ],
+    "own": [
+     20.4,
+     8.0
+    ]
+   }
+  },
+  "blind, revlib": {
+   "circuits": 25,
+   "rules": {
+    "cut": [
+     20.6,
+     2.91
+    ],
+    "median": 20.59,
+    "shorter_same_longer": [
+     25,
+     0,
+     0
+    ]
+   },
+   "mapping": {
+    "cut": [
+     2.76,
+     1.17
+    ],
+    "median": 2.79,
+    "shorter_same_longer": [
+     20,
+     5,
+     0
+    ]
+   },
+   "o3_time": {
+    "cut": [
+     3.19,
+     1.34
+    ],
+    "median": 2.5,
+    "shorter_same_longer": [
+     18,
+     7,
+     0
+    ]
+   },
+   "router": {
+    "cut": [
+     40.44,
+     4.96
+    ],
+    "median": 44.23,
+    "shorter_same_longer": [
+     25,
+     0,
+     0
+    ]
+   },
+   "own": {
+    "cut": [
+     53.34,
+     5.53
+    ],
+    "median": 57.44,
+    "shorter_same_longer": [
+     25,
+     0,
+     0
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     18.43,
+     2.34
+    ],
+    "shorter_same_longer": [
+     25,
+     0,
+     0
+    ]
+   },
+   "rules_against_o3_time": {
+    "cut": [
+     18.09,
+     2.18
+    ],
+    "shorter_same_longer": [
+     25,
+     0,
+     0
+    ]
+   },
+   "cz": {
+    "o3": 631.5,
+    "rules": 529.8,
+    "mapping": 633.9,
+    "router": 433.8,
+    "own": 384.2
+   },
+   "cpu": {
+    "rules": [
+     5.1,
+     2.2
+    ],
+    "mapping": [
+     1.3,
+     0.7
+    ],
+    "router": [
+     4.2,
+     2.9
+    ],
+    "own": [
+     14.2,
+     11.8
+    ]
+   }
+  },
+  "wide": {
+   "circuits": 100,
+   "rules": {
+    "cut": [
+     24.26,
+     4.0
+    ],
+    "median": 20.26,
+    "shorter_same_longer": [
+     87,
+     13,
+     0
+    ]
+   },
+   "mapping": {
+    "cut": [
+     7.87,
+     1.74
+    ],
+    "median": 5.66,
+    "shorter_same_longer": [
+     72,
+     28,
+     0
+    ]
+   },
+   "router": {
+    "cut": [
+     37.24,
+     4.67
+    ],
+    "median": 37.96,
+    "shorter_same_longer": [
+     91,
+     9,
+     0
+    ]
+   },
+   "own": {
+    "cut": [
+     44.49,
+     4.74
+    ],
+    "median": 48.5,
+    "shorter_same_longer": [
+     92,
+     8,
+     0
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     17.89,
+     3.95
+    ],
+    "shorter_same_longer": [
+     81,
+     14,
+     5
+    ]
+   },
+   "cz": {
+    "o3": 1095.7,
+    "rules": 1082.7,
+    "mapping": 1068.4,
+    "router": 1234.8,
+    "own": 1217.6
+   },
+   "cpu": {
+    "rules": [
+     29.8,
+     10.8
+    ],
+    "mapping": [
+     4.9,
+     2.7
+    ],
+    "router": [
+     28.1,
+     15.4
+    ],
+    "own": [
+     45.2,
+     21.7
+    ]
+   }
+  },
+  "wide, logic": {
+   "circuits": 50,
+   "rules": {
+    "cut": [
+     21.48,
+     2.94
+    ],
+    "median": 18.85,
+    "shorter_same_longer": [
+     50,
+     0,
+     0
+    ]
+   },
+   "mapping": {
+    "cut": [
+     7.64,
+     1.86
+    ],
+    "median": 7.09,
+    "shorter_same_longer": [
+     48,
+     2,
+     0
+    ]
+   },
+   "router": {
+    "cut": [
+     40.14,
+     3.85
+    ],
+    "median": 40.12,
+    "shorter_same_longer": [
+     50,
+     0,
+     0
+    ]
+   },
+   "own": {
+    "cut": [
+     49.13,
+     3.88
+    ],
+    "median": 49.88,
+    "shorter_same_longer": [
+     50,
+     0,
+     0
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     14.95,
+     2.78
+    ],
+    "shorter_same_longer": [
+     49,
+     0,
+     1
+    ]
+   },
+   "cz": {
+    "o3": 1225.0,
+    "rules": 1138.3,
+    "mapping": 1175.0,
+    "router": 1516.2,
+    "own": 1483.9
+   },
+   "cpu": {
+    "rules": [
+     30.7,
+     22.0
+    ],
+    "mapping": [
+     5.7,
+     4.3
+    ],
+    "router": [
+     33.4,
+     22.5
+    ],
+    "own": [
+     58.8,
+     39.7
+    ]
+   }
+  },
+  "wide, other": {
+   "circuits": 50,
+   "rules": {
+    "cut": [
+     27.04,
+     7.52
+    ],
+    "median": 23.14,
+    "shorter_same_longer": [
+     37,
+     13,
+     0
+    ]
+   },
+   "mapping": {
+    "cut": [
+     8.1,
+     3.01
+    ],
+    "median": 0.0,
+    "shorter_same_longer": [
+     24,
+     26,
+     0
+    ]
+   },
+   "router": {
+    "cut": [
+     34.34,
+     8.61
+    ],
+    "median": 31.24,
+    "shorter_same_longer": [
+     41,
+     9,
+     0
+    ]
+   },
+   "own": {
+    "cut": [
+     39.85,
+     8.64
+    ],
+    "median": 39.73,
+    "shorter_same_longer": [
+     42,
+     8,
+     0
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     20.83,
+     7.45
+    ],
+    "shorter_same_longer": [
+     32,
+     14,
+     4
+    ]
+   },
+   "cz": {
+    "o3": 966.4,
+    "rules": 1027.2,
+    "mapping": 961.8,
+    "router": 953.5,
+    "own": 951.3
+   },
+   "cpu": {
+    "rules": [
+     28.8,
+     5.5
+    ],
+    "mapping": [
+     4.1,
+     0.9
+    ],
+    "router": [
+     22.8,
+     9.5
+    ],
+    "own": [
+     31.5,
+     12.3
+    ]
+   }
+  },
+  "parity, without conditionals": {
+   "circuits": 93,
+   "rules": {
+    "cut": [
+     20.32,
+     3.09
+    ],
+    "median": 19.55,
+    "shorter_same_longer": [
+     83,
+     10,
+     0
+    ]
+   },
+   "mapping": {
+    "cut": [
+     5.99,
+     1.49
+    ],
+    "median": 4.02,
+    "shorter_same_longer": [
+     69,
+     24,
+     0
+    ]
+   },
+   "router": {
+    "cut": [
+     32.05,
+     3.75
+    ],
+    "median": 31.79,
+    "shorter_same_longer": [
+     88,
+     5,
+     0
+    ]
+   },
+   "own": {
+    "cut": [
+     40.45,
+     4.14
+    ],
+    "median": 42.27,
+    "shorter_same_longer": [
+     91,
+     2,
+     0
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     15.27,
+     2.94
+    ],
+    "shorter_same_longer": [
+     80,
+     11,
+     2
+    ]
+   },
+   "cz": {
+    "o3": 486.1,
+    "rules": 485,
+    "mapping": 477.9,
+    "router": 439.1,
+    "own": 430.6
+   },
+   "cpu": {
+    "rules": [
+     9.7,
+     1.6
+    ],
+    "mapping": [
+     1.4,
+     0.4
+    ],
+    "router": [
+     8.2,
+     2.8
+    ],
+    "own": [
+     17.4,
+     7.9
+    ]
+   }
+  },
+  "three dynamic sets": {
+   "circuits": 135,
+   "rules": {
+    "cut": [
+     13.23,
+     3.03
+    ],
+    "median": 8.31,
+    "shorter_same_longer": [
+     99,
+     34,
+     2
+    ]
+   },
+   "mapping": {
+    "cut": [
+     3.22,
+     1.69
+    ],
+    "median": 0.0,
+    "shorter_same_longer": [
+     63,
+     70,
+     2
+    ]
+   },
+   "router": {
+    "cut": [
+     19.91,
+     3.42
+    ],
+    "median": 18.49,
+    "shorter_same_longer": [
+     110,
+     24,
+     1
+    ]
+   },
+   "own": {
+    "cut": [
+     21.18,
+     3.47
+    ],
+    "median": 19.8,
+    "shorter_same_longer": [
+     114,
+     20,
+     1
+    ]
+   },
+   "rules_against_mapping": {
+    "cut": [
+     10.33,
+     2.69
+    ],
+    "shorter_same_longer": [
+     96,
+     33,
+     6
+    ]
+   },
+   "cz": {
+    "o3": 45.5,
+    "rules": 37.4,
+    "mapping": 43.8,
+    "router": 41.0,
+    "own": 40.5
+   },
+   "cpu": {
+    "rules": [
+     2.2,
+     1.6
+    ],
+    "mapping": [
+     0.6,
+     0.4
+    ],
+    "router": [
+     2.7,
+     1.9
+    ],
+    "own": [
+     3.7,
+     2.9
+    ]
+   }
+  }
+ },
+ "checks": {
+  "outputs": 615,
+  "not_legal": [],
+  "simulated": {
+   "rules": 264,
+   "own": 264
+  },
+  "above_1e-9": [
+   [
+    "blind_veriq_HFVQE_hf_10_2_5",
+    0,
+    "rules",
+    [
+     2.4139014746798533e-13,
+     2.219634049474159e-07
+    ]
+   ],
+   [
+    "blind_veriq_HFVQE_hf_10_2_5",
+    0,
+    "own",
+    [
+     1.0957497326196634e-10,
+     2.3970641398690714e-06
+    ]
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_3_2",
+    0,
+    "rules",
+    [
+     1.6080886622305002e-15,
+     0.22460023086089934
+    ]
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_3_2",
+    0,
+    "own",
+    [
+     1.3097162243624894e-15,
+     0.2246002308608993
+    ]
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    0,
+    "rules",
+    [
+     1.2363366797399123e-09,
+     1.2181194526798933e-09
+    ]
+   ],
+   [
+    "dynamic_bqcp_random_dynamic_8",
+    0,
+    "rules",
+    [
+     9.18626882461665e-15,
+     0.3147162434873081
+    ]
+   ],
+   [
+    "dynamic_bqcp_random_dynamic_8",
+    0,
+    "own",
+    [
+     8.443698756681328e-15,
+     0.3147162434873081
+    ]
+   ],
+   [
+    "dynamic_qiskit_qiskit_random_3_3",
+    0,
+    "rules",
+    [
+     1.6246769554695284e-15,
+     0.6272070065603998
+    ]
+   ],
+   [
+    "dynamic_qiskit_qiskit_random_3_3",
+    0,
+    "own",
+    [
+     1.4913200882538113e-15,
+     0.6272070065603997
+    ]
+   ]
+  ],
+  "compiled_again": [
+   "mqt_bv_128",
+   "parity_adder_ripple_r25_34",
+   "parity_adder_ripple_v95_60",
+   "parity_cnot_phase_aam_48",
+   "parity_mcmt_vchain_10",
+   "parity_mcx_1_clean_b95_18",
+   "parity_mcx_1_dirty_kg24_48",
+   "parity_mcx_2_dirty_kg24_48",
+   "parity_mcx_n_clean_m15_10",
+   "parity_multiplier_qft_r17_10",
+   "parity_random_clifford_18",
+   "parity_random_pauli_strings_18",
+   "parity_state_preparation_6",
+   "qasmbench_qram_20",
+   "qasmbench_square_root_18",
+   "wide_mqt_half_adder_50",
+   "wide_pennylane_mera_100",
+   "wide_pennylane_random_layers_50",
+   "wide_pennylane_swap_network_20",
+   "wide_pennylane_ttn_50",
+   "wide_qiskit_adder_ripple_v95_20",
+   "wide_qiskit_adder_ripple_v95_50",
+   "wide_qiskit_cnot_phase_aam_50",
+   "wide_qiskit_cnot_pmh_50",
+   "wide_qiskit_integer_comparator_2s_100",
+   "wide_qiskit_ising_2d_100",
+   "wide_qiskit_mcmt_vchain_100",
+   "wide_qiskit_mcmt_vchain_20",
+   "wide_qiskit_mcx_1_clean_b95_50",
+   "wide_qiskit_mcx_1_clean_kg24_20",
+   "wide_qiskit_mcx_1_clean_kg24_50",
+   "wide_qiskit_mcx_1_dirty_kg24_20",
+   "wide_qiskit_mcx_2_dirty_kg24_20",
+   "wide_qiskit_mcx_2_dirty_kg24_50",
+   "wide_qiskit_mcx_n_clean_m15_100",
+   "wide_qiskit_mcx_n_clean_m15_20",
+   "wide_qiskit_mcx_n_dirty_i15_50",
+   "wide_qiskit_mcx_n_dirty_m15_20",
+   "wide_qiskit_multiplier_cumulative_h18_20",
+   "wide_qiskit_multiplier_qft_r17_20",
+   "wide_qiskit_random_pauli_strings_50",
+   "wide_qiskit_weighted_sum_carry_20",
+   "wide_qualtran_add_100",
+   "wide_qualtran_add_50",
+   "wide_qualtran_comparator_100",
+   "wide_qualtran_comparator_20",
+   "wide_qualtran_controlled_add_100",
+   "wide_qualtran_controlled_greater_than_20",
+   "wide_qualtran_controlled_greater_than_50",
+   "wide_qualtran_hamming_weight_100",
+   "wide_qualtran_hamming_weight_50",
+   "wide_qualtran_less_than_equal_50",
+   "wide_qualtran_multi_and_20",
+   "wide_qualtran_multi_and_50",
+   "wide_qualtran_qrom_20",
+   "wide_qualtran_subtract_from_100",
+   "wide_tket_pf1_20_before",
+   "wide_veriq_hwb14ps",
+   "wide_veriq_mod1024adder",
+   "wide_veriq_permanent3x3p3"
+  ]
+ }
+}
