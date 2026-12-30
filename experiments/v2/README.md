@@ -3046,6 +3046,20 @@ Cut against O3 with the same seed in %, mean over the circuits ± 95%:
 * **Checked.** All outputs of the three arms with our steps use only Kingston's gates and couplers. 264 outputs of *rules and search* and 264 of *own steps*, all with at most 10 qubits and 12 bits, were simulated. 9 of them, from 5 circuits, differ from the program by more than 1e-9: `bqcp_random_3_2`, `random_dynamic_8` and `qiskit_random_3_3` begin with a reset and agree from |0...0>, where the device starts (Section 16.25); `HFVQE_hf_10_2_5` (2e-6) has tiny rotations that Qiskit's passes round off; `bqcp_random_7_1` differs by 1.2e-9.
 * **Limits.** Kingston's time model, no chip, one seed.
 
+### 16.27 The final version on known algorithms, on the real chip (`kingston_known.py`)
+
+**Status: prepared, not run.** The rules were pushed before the circuits were chosen (9cfc67d; 5 lines were added before any was chosen, so that a program with 1,950 conditionals does not block the choice).
+
+No chip run so far has the step on the slowest path, and the 40 circuits that nobody picked (Section 16.22) were random. Here a fixed rule takes 40 known algorithms with at most 12 qubits
+from the 615 circuits of Section 16.25, 20 with feed-forward, and looks only at the program and at level 3's circuit. Level 3, 2.1 without the step and the final version run next to each other on two days,
+2 x 750 shots each. The second pass of a circuit uses none of the qubits of its first, so one bad spot of the chip cannot spoil both. Claim 1: the mean gain in answer quality of the final version over
+level 3 is above 0 with its whole 95% interval. Claim 2, judged only if 1 holds: the same for the 20 with feed-forward, where Section 16.22 did not show a gain. The script's docstring has all rules.
+
+Of 256 circuits screened 88 fit, and the rule took 40. All 120 compiled circuits give the exact answers of their programs in simulation, before and after both placements. By the model the final
+version is 44% shorter than level 3 without feed-forward and 37% with it (mean over the circuits). The step itself takes off 7% and 2%, and by the stored calibration it changes the chance of no
+error by only 0.01 and 0.001. That is too little for this test, so its effect on the answers has no claim. Estimated chip time: 64 s a day. The rehearsal
+(`results/kingston_known_rehearsal.json`) is a simulation, not a hardware result.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
