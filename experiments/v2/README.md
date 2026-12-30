@@ -2856,7 +2856,9 @@ simulation.
 **What is known.** Building groups of CNOTs and rotations again is known (Section 16.14), also after routing and for depth: SSR (arXiv 2503.03227) does it with SAT for blocks of CNOTs only, HOPPS (arXiv 2511.18770) for the number or the
 depth of CNOTs. quspect (arXiv 2611.22315) keeps a new region only if it has fewer two-qubit gates. Picking groups on the slowest path by the time that the whole circuit saves is known too: PAQOC (Chen et al., HPCA 2023) does it, but merges
 each group into one pulse from optimal control instead of building it from the device's gates again. We found no earlier work that rebuilds the groups on the slowest path with the device's own gates by their times, with measurements and
-feed-forward in the clock and a proof for every output, but this was a short search.
+feed-forward in the clock and a proof for every output. A second, longer search on 2026-12-30 (HOPPS in full, the method sections of SSR, a summary of PAQOC's text, about a dozen web searches) found none either. It did find that SSR
+picks its blocks by the expected drop in the depth of the whole circuit, and that Dubal et al. (arXiv 2503.14448), who rebuild blocks with rotations after routing by reinforcement learning, name picking blocks on the critical path as future work.
+So the parts are known, and only the combination is ours.
 
 **While building it**, on 43 circuits of the suite with seed 0, the outputs became 8.8% shorter than 2.1's (34 shorter, 9 the same) with as many CZ gates, in 1.9 times the processor time. On 13 dynamic circuits (Fourier transform, GHZ, phase estimation; `gates=4, feedforward=True`) they became 5.4% shorter
 (9 shorter, 4 the same) in 1.5 times the processor time. These circuits were used for tuning, so this is no evidence.
