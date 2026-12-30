@@ -448,11 +448,6 @@
   ],
   "longer_than_without_the_step": [
    [
-    "mqt_iqpe_64",
-    0,
-    "option"
-   ],
-   [
     "parity_state_preparation_6",
     2,
     "final"
@@ -12750,20 +12745,20 @@
    "option / final, both without the step": {
     "circuits": 20,
     "families": 4,
-    "ratio": 0.9831,
+    "ratio": 0.9915,
     "ci95": [
-     0.9566,
-     0.998
+     0.9746,
+     0.9986
     ],
     "win": 7,
     "tie": 13,
     "loss": 0,
     "per_circuit": {
-     "mqt_iqpe_64": 0.8377,
      "qasmbench_cc_12": 0.8865,
      "mqt_iqpe_4": 0.9851,
      "mqt_dynamic_qft_4": 0.9856,
      "mqt_iqpe_16": 0.9907,
+     "mqt_iqpe_64": 0.9944,
      "mqt_dynamic_qft_8": 0.996,
      "mqt_dynamic_qft_64": 0.9992,
      "mqt_ghz_dynamic_4": 1.0,
@@ -13960,10 +13955,10 @@
    "option / final, both without the step": {
     "circuits": 180,
     "families": 81,
-    "ratio": 0.863,
+    "ratio": 0.8638,
     "ci95": [
-     0.8354,
-     0.888
+     0.8361,
+     0.8888
     ],
     "win": 82,
     "tie": 98,
@@ -14011,7 +14006,6 @@
      "blind_qlin_dynamarq_repetition3_0": 0.7604,
      "dynamic_qiskit_qiskit_random_3_3": 0.7815,
      "dynamic_bqcp_random_dynamic_3": 0.8187,
-     "mqt_iqpe_64": 0.8377,
      "dynamic_pennylane_pennylane_select_8": 0.8586,
      "dynamic_dynamarq_fanout_9": 0.8602,
      "dynamic_dynamarq_fanout_8": 0.873,
@@ -14042,6 +14036,7 @@
      "parity_logical_teleport_3": 0.9931,
      "dynamic_dynamarq_tfim_3_3": 0.9933,
      "dynamic_dynamarq_tfim_4_2": 0.994,
+     "mqt_iqpe_64": 0.9944,
      "dynamic_dynamarq_tfim_3_4": 0.995,
      "dynamic_textbook_random_blocks_5_1": 0.9959,
      "mqt_dynamic_qft_8": 0.996,
