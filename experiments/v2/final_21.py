@@ -28,6 +28,10 @@ ARMS        o3        level 3 with the four extra passes, same seed (physical_se
                       worse. All other outputs of circuits without a conditional are the same with that option.
                       Four circuits of the dynamic test (color_code_3_2, 3_3 and 3_4, mlqae_3) have no conditional but resets after measurements, which the four extra passes turn into
                       conditionals, in level 3's outputs as well. They are timed by IBM's schedule in every arm now ("clock" in the list; --part schedule repeats their rows)
+            PROOF. Changed after all three seeds were seen: conversion_proof.py gave up on a condition that reads more than 10 bits, so on the dynamic GHZ programs with 32 qubits and
+                      more faster candidates were dropped. Now it reads a condition that is one XOR of any number of bits. --part proof compiles every arm of a program with a conditional
+                      again that had dropped a candidate for want of a proof, for whatever reason, and its rows replace the old ones, better or worse. The proof is asked only at the end, for
+                      the fastest candidate first, so all other outputs stay as they are. The rows that came from the laptop are repeated whole, in the cloud
             router, rules     suite and blind, seed 0, to see where the saving comes from: no rule, no rewrite by parities and no step; then with the rules
             quspect, MIRAGE and version 2.0 are not run again: their stored rows count, since the time of a finished circuit does not depend on the machine
 RESULTS     The measures of the report's tables, fixed here before the run:
@@ -48,6 +52,7 @@ CHECKS      Every output on Kingston's gates and couplers. Inputs with at most 1
   python experiments/v2/final_21.py --part without --workers 4
   python experiments/v2/final_21.py --part clock --workers 6 --share light
   python experiments/v2/final_21.py --part schedule --workers 4
+  python experiments/v2/final_21.py --part proof --workers 4
   python experiments/v2/final_21.py --part qlin
   python experiments/v2/final_21.py --part verify --workers 4
   python experiments/v2/final_21.py --part summary
@@ -79,7 +84,8 @@ def files():
     import physical_search as P
     return {k: os.path.join(P.RESULTS, "final_21" + v) for k, v in {"list": "_circuits.json", "rows": "_rows.jsonl.gz", "verify": "_verify.json", "out": ".json", "suite_qlin": "_qlin_suite.tgz"}.items()} | {
         "raw": os.path.join(P.CKPT, "final_21.jsonl"), "raw_qlin": os.path.join(P.CKPT, "final_21_qlin.jsonl"), "raw_without": os.path.join(P.CKPT, "final_21_without.jsonl"),
-        "raw_clock": os.path.join(P.CKPT, "final_21_clock.jsonl"), "raw_schedule": os.path.join(P.CKPT, "final_21_schedule.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
+        "raw_clock": os.path.join(P.CKPT, "final_21_clock.jsonl"), "raw_schedule": os.path.join(P.CKPT, "final_21_schedule.jsonl"),
+        "raw_proof": os.path.join(P.CKPT, "final_21_proof.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
 
 
 def listed():
@@ -201,16 +207,38 @@ def serve():
                         qpy.dump(out, fh)
         return row
 
-    def job(key, seed, again=None, clock=None):
+    def one_arm(key, seed, arm):
+        """One arm of a program with a conditional, as in its row."""
+        pre, options = P.load(os.path.join(P.PRE, key)), {"final": {"critical": True}, "option": {"critical": True, "conditionals": True}, "no_step": {},
+                                                          "router": {"rules": False, "parity": 0}, "rules": {"parity": 0}}[arm]
+        out, x = compiled(pre, seed, {**DYNAMIC, **options})
+        if seed == 0 and arm in ("final", "option"):
+            try:
+                with open(os.path.join(f["outputs"], f"{key}.{arm}.qpy"), "wb") as fh:
+                    qpy.dump(out, fh)
+            except Exception as e:                                   # a condition on more than 63 bits
+                x["not_saved"] = f"{type(e).__name__}: {e}"[:100]
+        return {arm: x}
+
+    def job(key, seed, again=None, clock=None, proof=None):
         if clock:
             return by_the_clock(key, seed, clock)
+        if proof:                                                    # --part proof: these arms, or the whole row
+            row = job(key, seed) if proof == "all" else {"key": key, "seed": seed}
+            for arm in () if proof == "all" else proof:
+                row |= one_arm(key, seed, arm)
+            left = [a for a in ("final", "normal", "option") if row.get(a, {}).get("unproved")]
+            for a, ns in (job(key, seed, left) if left else {}).items():
+                if a in left:
+                    row[a]["without"] = ns
+            return row
         c, pre = info[key], P.load(os.path.join(P.PRE, key))
         ibm = c.get("clock") == "ibm"
         base = {"feedforward": ibm} if not c["conditional"] else DYNAMIC if ibm else {**DYNAMIC, "feedforward": False}
         if again:                                                    # these arms without the step
             return {"key": key, "seed": seed, **{a: compiled(pre, seed, {**base, **{"final": {}, "normal": {"gates": 0}, "option": {"conditionals": True}}[a]})[1]["ns"] for a in again}}
         row = {"key": key, "seed": seed, "o3": described(*level_3(pre, seed, ibm))}
-        arms = {"final": {"critical": True}}
+        arms = {"final": {"critical": True}}                         # one_arm has the same options
         if c["conditional"]:
             arms |= {"normal": {"critical": True, "gates": 0}, "option": {"critical": True, "conditionals": True}}
         if seed == 0:
@@ -402,6 +430,34 @@ def by_the_clock(workers, share=None):
         list(pool.map(one, jobs))
 
 
+def by_the_proof(workers):
+    """The arms of programs with a conditional that lost a candidate for want of a proof, compiled again with the extended proof; see PROOF above."""
+    from concurrent.futures import ThreadPoolExecutor
+    f, info = files(), {c["key"]: c for c in listed()}
+    done = {at for at, r in rows_so_far(f["raw_proof"]).items() if "error" not in r}
+    jobs = []
+    for at, r in rows_so_far(f["raw"]).items():
+        arms = [a for a, x in r.items() if isinstance(x, dict) and x.get("unproved")]
+        if arms and info[at[0]]["conditional"] and at not in done:
+            jobs.append((*at, None, None, arms if info[at[0]]["cost"] >= HEAVY else "all"))
+    jobs.sort(key=lambda j: -info[j[0]]["cost"])
+    lock, start = threading.Lock(), time.time()
+    print(len(jobs), "jobs", [(j[0], j[1], j[4]) for j in jobs], flush=True)
+
+    def one(j):
+        server = Server()
+        try:
+            row = server.ask(*j)
+        except (RuntimeError, OSError, ValueError):
+            row = {"key": j[0], "seed": j[1], "error": "crashed"}
+        server.close()
+        with lock, open(f["raw_proof"], "a") as fh:
+            fh.write(json.dumps(row) + "\n")
+        print(f"{time.time() - start:7.0f} s ", json.dumps({k: x if not isinstance(x, dict) else {y: x.get(y) for y in ("ns", "unproved", "without")} for k, x in row.items()}), flush=True)
+    with ThreadPoolExecutor(workers) as pool:
+        list(pool.map(one, jobs))
+
+
 def by_the_schedule(workers, seeds):
     """The rows of the circuits without a conditional that level 3 gives one, with every arm timed by IBM's schedule; see CLOCK above."""
     from concurrent.futures import ThreadPoolExecutor
@@ -486,7 +542,7 @@ def verify(workers):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--part", required=True, choices=["select", "run", "without", "clock", "schedule", "qlin", "verify", "summary", "serve"])
+    ap.add_argument("--part", required=True, choices=["select", "run", "without", "clock", "schedule", "proof", "qlin", "verify", "summary", "serve"])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seeds", type=int, default=SEEDS)
     ap.add_argument("--heavy", type=int, default=2, help="how many of the heaviest circuits may run at once")
@@ -504,6 +560,8 @@ def main():
         by_the_clock(a.workers, a.share)
     elif a.part == "schedule":
         by_the_schedule(a.workers, a.seeds)
+    elif a.part == "proof":
+        by_the_proof(a.workers)
     elif a.part == "qlin":
         add_qlin(a.seeds)
     elif a.part == "verify":

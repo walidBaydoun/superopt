@@ -28,6 +28,9 @@ splits[i] says how the converter read the conditional at position i of the sourc
 block that the program runs then. They must agree up to a phase, which depends on measured bits alone.
 zs lists (i, j) where the target has H, CX's onto the same wire and H again at positions i to j; this is a Z on the XOR of the controls, and is read as one.
 
+Conditions: a condition is read as its truth table over the XORs that it depends on, at most MOST_BITS of them. If there are more, it has to be one XOR (`_as_parity`),
+as in a dynamic GHZ program; then the table has that XOR as its only argument.
+
 Numbers: XORs, conditions and spans are exact. Angles and matrices are floats, compared to TOL; the result is the sum of all differences that were accepted.
 """
 import math
@@ -76,6 +79,27 @@ def _evaluate(e, value):
         if name in ("EQUAL", "NOT_EQUAL"):
             return int((x == y) == (name == "EQUAL"))
     raise NotProved(f"an expression that is not understood: {e!r}")
+
+
+def _as_parity(e, value):
+    """The XOR that a condition or a Boolean expression is, with value(clbit) as an XOR (bit 0: the constant 1); None if it is not seen to be one."""
+    if isinstance(e, tuple):
+        return value(e[0]) ^ (not int(e[1])) if isinstance(e[0], Clbit) else None
+    if e.type.kind.__name__ != "Bool":
+        return None
+    if isinstance(e, expr.Var):
+        return value(e.var) if isinstance(e.var, Clbit) else None
+    if isinstance(e, expr.Value):
+        return int(bool(e.value))
+    if isinstance(e, expr.Cast):
+        return _as_parity(e.operand, value)
+    if isinstance(e, expr.Unary):                               # of a Bool, LOGIC_NOT and BIT_NOT are the same
+        x = _as_parity(e.operand, value) if e.op.name in ("LOGIC_NOT", "BIT_NOT") else None
+        return None if x is None else x ^ 1
+    if isinstance(e, expr.Binary) and e.op.name in ("BIT_XOR", "EQUAL", "NOT_EQUAL"):
+        x, y = _as_parity(e.left, value), _as_parity(e.right, value)
+        return None if x is None or y is None else x ^ y ^ (e.op.name == "EQUAL")
+    return None
 
 
 def _reads(e):
@@ -265,8 +289,11 @@ class _Run:
         index = lambda c: self.circuit.find_bit(c).index        # noqa: E731
         reads = _reads(e) if table is None else [self.circuit.clbits[b] for b in e]
         live = sorted({self.bit[index(c)] & ~1 for c in reads} - {0})
-        if len(live) > MOST_BITS:
-            raise NotProved("a condition on too many bits")
+        if len(live) > MOST_BITS:                               # too many for a table, unless the condition is one XOR: then that is the only thing it depends on
+            p = _as_parity(e, lambda c: self.bit[index(c)]) if table is None else None
+            if p is None:
+                raise NotProved("a condition on too many bits")
+            return [p & 1, 1 ^ p & 1] if p & ~1 else [p & 1], [p & ~1] if p & ~1 else []
         out = []
         for x in range(1 << len(live)):
             at = dict(zip(live, (x >> i & 1 for i in range(len(live)))))

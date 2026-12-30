@@ -43,6 +43,9 @@ def measured():
         for at, r in T.rows_so_far(f["raw_schedule"]).items():       # conditionals that level 3 makes too: every arm by IBM's schedule
             if at in rows and "error" not in r:
                 rows[at] = r
+        for at, r in T.rows_so_far(f["raw_proof"]).items():          # arms that had dropped a candidate, with the extended proof: see final_21.py
+            if at in rows and "error" not in r:
+                rows[at] |= r
         with open(f["rows"], "wb") as out, gzip.GzipFile("", "wb", fileobj=out, mtime=0) as fh:
             fh.write("".join(json.dumps(rows[k]) + "\n" for k in sorted(rows)).encode())
     with gzip.open(f["rows"], "rt") as fh:
