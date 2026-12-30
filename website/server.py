@@ -2,7 +2,7 @@
 
     uvicorn server:app                 (in this folder; see README.md)
 
-POST /api/optimize {"qasm": "..."}     what work.answer returns; 400 with {"error"} if the program is refused, 503 if too many are waiting, 504 if it takes too long
+POST /api/optimize {"qasm": "..."}     what work.answer returns; 400 with {"error"} if the program is refused, 503 if too many are waiting or today's computing time is used up, 504 if it takes too long
 GET  /api/health                       {"ready": true} once the first request will not have to wait for the rules
 
 Programs come from strangers. They are read and compiled in a process of their own, one at a time, with a limit on its memory; it is stopped
@@ -13,6 +13,7 @@ import json
 import multiprocessing
 import os
 import threading
+import time
 from collections import OrderedDict
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -24,7 +25,8 @@ from fastapi.staticfiles import StaticFiles
 HERE = Path(__file__).resolve().parent
 TIME_LIMIT = float(os.environ.get("DEMO_TIME_LIMIT", 60))        # seconds for one circuit
 WAITING = int(os.environ.get("DEMO_WAITING", 6))                 # how many requests may wait for the worker
-MEMORY = int(os.environ.get("DEMO_MEMORY_MB", 3000)) * 2**20
+A_DAY = float(os.environ.get("DEMO_SECONDS_A_DAY", 2400))        # seconds of compiling a day: a host that bills by use stays inside its free allowance
+MEMORY = int(os.environ.get("DEMO_MEMORY_MB", 3000)) * 2**20     # reserved, not in use: 1,750 are reserved at the start, of which 500 are used
 MAX_BODY, REMEMBERED = 64_000, 200
 
 
@@ -60,6 +62,7 @@ class Worker:
     def __init__(self):
         self.context, self.process, self.pipe, self.ready = multiprocessing.get_context("spawn"), None, None, False
         self.lock = threading.Lock()
+        self.day, self.used = None, 0.0                          # seconds of compiling today (UTC); starts again with the server
 
     def start(self):
         self.stop()
@@ -94,6 +97,11 @@ class Worker:
 
     def ask(self, text):
         with self.lock:
+            if self.day != time.gmtime().tm_yday:
+                self.day, self.used = time.gmtime().tm_yday, 0.0
+            if self.used >= A_DAY:
+                return "spent", None
+            start = time.monotonic()
             try:
                 if self.process is None or not self.process.is_alive():
                     self.start()
@@ -105,6 +113,8 @@ class Worker:
             except (TooSlow, EOFError, OSError) as error:         # EOFError: the process died, for example for lack of memory
                 self.start()                                      # the next visitor finds it warm, or at least starting
                 return ("slow" if isinstance(error, TooSlow) else "failed"), None
+            finally:
+                self.used += time.monotonic() - start
 
 
 worker, answers, waiting = Worker(), OrderedDict(), 0
@@ -169,6 +179,8 @@ async def optimize(request: Request):
         return Response(answers[text], media_type="application/json")
     if kind == "refused":
         return refuse(400, found)
+    if kind == "spent":
+        return refuse(503, "This demo has used up its computing time for today. The ready examples still work, and so does the Python package.")
     if kind == "slow":
         return refuse(504, f"This circuit takes longer than {TIME_LIMIT:.0f} seconds, so the demo stopped. Try a smaller one, or use the Python package.")
     return refuse(500, "Something went wrong with this circuit. The mistake is ours, not yours.")

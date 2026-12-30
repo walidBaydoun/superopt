@@ -6,6 +6,7 @@
 !LICENSE
 !superopt
 !website
+website/deploy.sh
 **/__pycache__
 superopt/native/*.so
 superopt/native/*.dll

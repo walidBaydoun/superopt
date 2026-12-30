@@ -26,6 +26,20 @@ docker run --rm -p 8080:8080 superopt-demo
 If the server does not answer within 15 seconds, a ready example shows its saved result and the page says so. Pasted circuits need the server.
 
 Limits, set in `work.py` and by environment variables: 10 qubits, 150 operations, `DEMO_TIME_LIMIT` (60 seconds a circuit), `DEMO_WAITING` (6 visitors in the
-queue), `DEMO_MEMORY_MB` (3000).
+queue), `DEMO_MEMORY_MB` (3000), `DEMO_SECONDS_A_DAY` (2400 seconds of compiling a day).
+
+## Put it online with Google Cloud Run
+
+You need a Google Cloud project with billing on. In [Cloud Shell](https://shell.cloud.google.com), which has everything installed:
+
+```bash
+gcloud config set project YOUR_PROJECT_ID
+git clone -b claude/project-thread-50vzl7 https://github.com/walidBaydoun/superopt.git
+bash superopt/website/deploy.sh
+```
+
+It prints the address at the end. Run it again to publish a newer version. It runs at most one server, which sleeps when nobody visits, and 2400 seconds of compiling a
+day on two processors are about 149,000 of the 180,000 processor-seconds that [Google gives free each month](https://cloud.google.com/run/pricing).
+To take the site down: `gcloud run services delete superopt-demo --region europe-west1`.
 
 The font is [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), under the SIL Open Font License (`static/font-license.txt`).

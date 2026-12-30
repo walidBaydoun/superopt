@@ -163,3 +163,12 @@ def test_too_many_at_once(client, monkeypatch):
     monkeypatch.setattr(server, "WAITING", 0)
     answer = client.post("/api/optimize", json={"qasm": BELL + "// busy\n"})
     assert answer.status_code == 503 and "Try again" in answer.json()["error"]
+
+
+def test_the_daily_limit(client, monkeypatch):
+    monkeypatch.setattr(server, "A_DAY", server.worker.used)
+    answer = client.post("/api/optimize", json={"qasm": BELL + "// spent\n"})
+    assert answer.status_code == 503 and "today" in answer.json()["error"]
+    server.worker.day = -1                                       # the next day
+    monkeypatch.setattr(server, "A_DAY", 1)
+    assert client.post("/api/optimize", json={"qasm": BELL + "// spent\n"}).status_code == 200 and server.worker.used > 0

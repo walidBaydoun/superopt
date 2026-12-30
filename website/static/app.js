@@ -186,7 +186,7 @@ async function optimize() {
   if (id !== run) return;                       // another circuit was chosen in the meantime
   $("go").disabled = false;
   if (error) { clear(); $("status").className = "bad"; $("status").textContent = error; return; }
-  $("status").textContent = live ? `Found in ${result.seconds.toFixed(1)} s.` : `Saved result: the server is not answering, so this is the run of this example from before, which took ${result.seconds.toFixed(1)} s.`;
+  $("status").textContent = live ? `Found in ${result.seconds.toFixed(1)} s.` : `Saved result: the server is asleep or busy, so this is the run of this example from before, which took ${result.seconds.toFixed(1)} s.`;
   show(result);
 }
 
