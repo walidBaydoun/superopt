@@ -3,7 +3,6 @@
 CI also runs this file alone, outside the repository, against the built wheel; the tests that need the repository's files are then skipped.
 """
 import hashlib
-import importlib.util
 import json
 import os
 import platform
@@ -224,12 +223,20 @@ def test_alternatives_are_equal_circuits():
 
 
 @in_repository
-def test_setup_names_the_libraries_as_the_package_looks_for_them():
+@pytest.mark.parametrize("line_end", [b"\n", b"\r\n"])
+def test_setup_names_the_libraries_as_the_package_looks_for_them(tmp_path, line_end):
+    """Also with Windows line ends, and with setup.py run as setuptools runs it: with the escape for them replaced in its text (build_meta.run_setup)."""
     pytest.importorskip("setuptools")
-    spec = importlib.util.spec_from_file_location("superopt_setup", os.path.join(ROOT, "setup.py"))
-    setup = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(setup)
+    path = os.path.join(ROOT, "setup.py")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read().replace(r"\r\n", r"\n")
+    setup = {"__file__": path, "__name__": "superopt_setup"}
+    exec(compile(text, path, "exec"), setup)
     end = ".dll" if platform.system() == "Windows" else ".so"
-    walk = [os.path.join(ROOT, "superopt", "native", "walk.c")]
-    assert setup.library_name("native", native._SOURCES, end) == native._name("native", native._SOURCES)
-    assert setup.library_name("walk", walk, end) == native._name("walk", walk)
+    for start, sources in (("native", native._SOURCES), ("walk", [os.path.join(ROOT, "superopt", "native", "walk.c")])):
+        copies = []
+        for source in sources:
+            copies.append(str(tmp_path / os.path.basename(source)))
+            with open(source, "rb") as fh, open(copies[-1], "wb") as out:
+                out.write(fh.read().replace(b"\r\n", b"\n").replace(b"\n", line_end))
+        assert setup["library_name"](start, copies, end) == native._name(start, sources)

@@ -49,7 +49,7 @@ def library_name(start, files, end):
     text = b""
     for name in files:
         with open(name, "rb") as fh:
-            text += fh.read().replace(b"\r\n", b"\n")
+            text += fh.read().replace(bytes([13, 10]), bytes([10]))      # Windows line ends. Not typed as an escape: setuptools changes those in this file
     return f"{start}-{hashlib.sha256(text).hexdigest()[:16]}-{SYSTEM}-{MACHINE}{end}"
 
 
