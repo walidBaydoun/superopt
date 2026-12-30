@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>superopt demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try superopt: pick a quantum circuit, press Optimize, and see it finish sooner on a model of IBM's Kingston chip.">
+<meta property="og:title" content="Quantum circuits that finish sooner">
+<meta property="og:description" content="Pick a circuit, press Optimize, and watch both versions run side by side.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="#top">superopt</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#python">Use it in Python</a>
+    <a href="https://github.com/walidBaydoun/superopt/tree/superopt2.1">Code</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="intro">
+    <h1>Quantum circuits that finish sooner</h1>
+    <p>A quantum chip loses its information in a fraction of a millisecond, so programs should finish quickly. Pick a circuit and press Optimize: superopt finds a version that does the same job in less time on IBM’s Kingston chip.</p>
+  </section>
+
+  <section class="tool" aria-label="Optimizer">
+    <div class="input">
+      <div id="choices" role="group" aria-label="Choose a circuit"></div>
+      <p id="about"></p>
+      <div id="drawing" class="scroll" tabindex="0" role="img" aria-label="Circuit diagram"></div>
+      <details id="code">
+        <summary>The circuit as code</summary>
+        <label for="qasm">OpenQASM 2 or 3, up to 10 qubits and 150 operations</label>
+        <textarea id="qasm" spellcheck="false" autocomplete="off" autocapitalize="off" rows="12"></textarea>
+      </details>
+      <button id="go" type="button">Optimize</button>
+      <p id="status" role="status"></p>
+    </div>
+
+    <div class="output">
+      <div id="verdict">
+        <p id="number">?</p>
+        <div>
+          <p id="claim">Press Optimize to see how much sooner this circuit can finish.</p>
+          <p id="check"></p>
+        </div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="one"></i>Gate on one qubit</span>
+        <span><i class="two"></i>Gate on two qubits</span>
+        <span><i class="read"></i>Measurement</span>
+        <span><i class="idle"></i>Waiting</span>
+      </div>
+      <figure id="before"><figcaption><b>Before</b> Qiskit, highest optimization level <output></output></figcaption><div class="chart"></div></figure>
+      <figure id="after"><figcaption><b>After</b> superopt <output></output></figcaption><div class="chart"></div></figure>
+      <div class="row">
+        <button id="again" type="button" class="quiet" hidden>Play again</button>
+        <button id="copy" type="button" class="quiet" hidden>Copy the optimized circuit</button>
+      </div>
+      <p id="note"></p>
+      <details id="numbers" hidden><summary>Every operation as a table</summary><div class="scroll"><table><thead><tr><th>Version</th><th>Chip qubit</th><th>Operation</th><th>Start (µs)</th><th>End (µs)</th></tr></thead><tbody></tbody></table></div></details>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><h3>Find the rules</h3><p>A program listed all 15 million circuits of up to four operations on four qubits, grouped the ones that do exactly the same thing, and kept the fastest of each group.</p></li>
+      <li><h3>Prove them</h3><p>Every rewrite rule is checked in exact integer arithmetic, with no rounding.</p></li>
+      <li><h3>Search</h3><p>For your circuit, it tries many rewrites and many places on the chip, and keeps the version that finishes first.</p></li>
+    </ol>
+  </section>
+
+  <section id="average">
+    <p class="big">35.7%</p>
+    <div>
+      <h2>shorter on average, on 120 benchmark circuits that were not used to design it</h2>
+      <p>The gain depends on the circuit. Some more than halve, and 21 of the 120 do not get shorter at all. All times, here and above, are estimates from a model of the chip’s schedule, compared with Qiskit’s highest optimization level.</p>
+      <p>A shorter version can use more two-qubit gates, which make errors of their own. The demo shows both counts.</p>
+      <p><a href="https://github.com/walidBaydoun/superopt/blob/superopt2.1/report/final/report.pdf">Read the paper</a></p>
+    </div>
+  </section>
+
+  <section id="python">
+    <h2>Use it in Python</h2>
+    <p>It takes a Qiskit circuit and returns one that is ready for the chip. You need Python 3.12 or newer.</p>
+    <pre class="scroll" tabindex="0"><code>pip install "git+https://github.com/walidBaydoun/superopt.git@claude/project-thread-9dflss"</code></pre>
+    <pre class="scroll" tabindex="0"><code>from superopt import optimize
+
+result = optimize(circuit)
+print(result)          # 2.45 us instead of 5.52 us with Qiskit level 3 (56% shorter)
+result.circuit         # the optimized circuit</code></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Made by Al Waleed Baydoun and Rayen Tabet.</p>
+  <p>Not affiliated with IBM. Pasted circuits are compiled and not stored on disk.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# On every change of the website or the package: the website's tests, and its image built, started and asked for one circuit.
+name: website
+
+on:
+  push:
+    branches: [main, "superopt*"]
+    paths: [website/**, superopt/**, pyproject.toml, setup.py, .github/workflows/website.yml]
+  pull_request:
+    paths: [website/**, superopt/**, pyproject.toml, setup.py, .github/workflows/website.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install . -r website/requirements.txt pytest pytest-xdist httpx
+      - run: python -m pytest -q -n 3 website --durations=5
+
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -f website/Dockerfile -t superopt-demo .
+      - name: Start it and optimize one example
+        run: |
+          docker run -d --name demo --memory 2g -p 8080:8080 superopt-demo
+          timeout 90 sh -c 'until curl -s localhost:8080/api/health | grep -q true; do sleep 1; done'
+          jq -Rs '{qasm: .}' website/examples/teleportation.qasm | curl -sf localhost:8080/api/optimize -d @- | jq -e '.checked and .after.time < .before.time'
+      - if: always()
+        run: docker logs demo
