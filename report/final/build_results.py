@@ -112,11 +112,17 @@ def counts(g):
     return f"{g['win']} / {g['tie']} / {g['loss']}"
 
 
-def table_router(R):
-    t = R["final_21"]["where_from_seed_0"]
-    rows = [("Suite", "suite"), ("\\quad outside the design set", "suite, outside the design set"), ("\\quad with conditionals", "suite, with conditionals"),
-            ("Blind-test circuits", "blind"), ("\\quad RevLib", "blind, revlib")]
-    return [f"{name} & {t[k]['circuits']} & " + " & ".join(pm(t[k][x]) for x in ("router", "rules", "no_step", "final")) + "\\\\" for name, k in rows]
+STEPS = ("mapping", "rules", "router", "own")
+GROUPS = (("All circuits", "all"), ("\\quad without conditionals", "all without conditionals"), ("\\quad with conditionals", "all with conditionals"), None,
+          ("Suite", "suite"), ("\\quad outside the design set", "suite, outside the design set"), ("\\quad with conditionals", "suite, with conditionals"),
+          ("Blind-test circuits", "blind"), ("\\quad RevLib", "blind, revlib"), ("Wide test", "wide"), ("\\quad reversible logic", "wide, logic"),
+          ("Parity test, no conditionals", "parity, without conditionals"), ("Three dynamic sets", "three dynamic sets"))
+
+
+def table_steps(R):
+    """The rules and the search, our router and our step on the slowest path, one at a time."""
+    t = R["rules_search"]["groups"]
+    return ["\\midrule" if r is None else f"{r[0]} & {t[r[1]]['circuits']} & " + " & ".join(pm(t[r[1]][x]["cut"]) for x in STEPS) + f" & {t[r[1]]['cz']['o3']:,.0f} & {t[r[1]]['cz']['own']:,.0f}\\\\" for r in GROUPS]
 
 
 def table_final(R):
@@ -133,7 +139,7 @@ def table_final(R):
         name, k = r
         arm = "final"
         if k == ("option",):
-            g, arm = t["all with conditionals"], "option"
+            g, arm, k = t["all with conditionals"], "option", None
         elif isinstance(k, tuple):
             keys = {c["key"] for c in R["final_21_circuits"] if c["set"] in ("dynamic", "conditionals", "if_option")}
             mine = [v for c, v in final_cuts(R).items() if c in keys]
@@ -142,7 +148,8 @@ def table_final(R):
             g = {"circuits": len(mine), "final": {"cut": (st.mean(mine), t_half(mine))}, "cz": {"o3": cz("o3"), "final": cz("final")}}
         else:
             g = t[k]
-        out.append(f"{name} & {g['circuits']} & {pm(g[arm]['cut'])} & {g['cz']['o3']:,.0f} & {g['cz'][arm]:,.0f}\\\\")
+        own = "" if k is None else pm(R["rules_search"]["groups"]["three dynamic sets" if isinstance(k, tuple) else k]["own"]["cut"])
+        out.append(f"{name} & {g['circuits']} & {own} & {pm(g[arm]['cut'])} & {g['cz']['o3']:,.0f} & {g['cz'][arm]:,.0f}\\\\")
     return out
 
 
@@ -236,8 +243,8 @@ def table_census(R):
     return [f"{name} & {t[k]['qiskit_misses']:,} / {t[k]['circuits']:,} & {t[k]['miss_rate_pct']:.1f}\\\\" for name, k in names]
 
 
-TABLES = {"census": table_census, "router": table_router, "final": table_final, "planned": table_planned, "tools": table_tools, "chip": table_chip}
-RESULTS = ("final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test",
+TABLES = {"census": table_census, "steps": table_steps, "final": table_final, "planned": table_planned, "tools": table_tools, "chip": table_chip}
+RESULTS = ("rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test",
            "rules_test", "blind_test", "blind_test_verify", "wide_test_verify", "standard_suites", "physical_search", "time_search", "follow_up", "quspect_steps",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford_t", "census_search", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "alternatives",
            "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary")
@@ -306,32 +313,96 @@ def claims(R):
     yield f"the mean cut on the 180 circuits would be {R['time_search']['all']['cut_if_measure'][0]:.1f}\\%"
 
 
+def claims_steps(R):
+    """The paper's first part: our own steps against O3, without anything taken from another compiler."""
+    S, c = R["rules_search"], {x["key"]: x for x in R["final_21_circuits"]}
+    t, every, w = S["groups"], S["groups"]["all"], R["final_21"]["where_from_seed_0"]
+    assert S["seeds"] == [0] and not S["checks"]["not_legal"]
+    rows = {r["key"]: r for r in R["rules_search_rows"]}
+    cut = {a: {k: 100 * (1 - r[a]["ns"] / r["o3"]["ns"]) for k, r in rows.items()} for a in STEPS}
+    n, own, rules = every["circuits"], every["own"]["cut"], every["rules"]["cut"]
+    step = lambda g, a, b: f"{g[b]['cut'][0] - g[a]['cut'][0]:.1f}"
+    yield f"With only our own rules, search and routing, {n} benchmark circuits take {own[0]:.1f}\\% less time on average"
+    yield f"The rules and the search alone shorten the {n} circuits by {cutm(rules)}"
+    x = every["rules"]["shorter_same_longer"]
+    if sorted(k for k, v in cut["rules"].items() if v < -0.05) == ["dynamic_qiskit_qiskit_random_7_0", "dynamic_qiskit_qiskit_random_7_1"]:
+        yield f"{x[0]} circuits get shorter, {x[1]} stay as long as they were, and two get longer, \\texttt{{qiskit\\_random\\_7\\_0}} and \\texttt{{7\\_1}}"
+    m, a, v = every["mapping"]["cut"], every["rules_against_mapping"]["cut"], every["rules_against_mapping"]["shorter_same_longer"]
+    yield f"alone saves only {cutm(m)}. Against it the rules and the search make a circuit {cutm(a)} shorter, with {v[0]} circuits shorter, {v[1]} the same and {v[2]} longer"
+    yield f"our router in place of SABRE adds {step(every, 'rules', 'router')} points, and the step on the slowest path {step(every, 'router', 'own')}"
+    yield f"All our steps together save {cutm(own)}"
+    late = lambda g: f"{w[g]['rules'][0] - w[g]['router'][0]:.1f}"
+    yield f"the rules and the search alone save {rules[0]:.1f}\\%"
+    yield f"save {rules[0]:.1f}\\% of the modeled time of Qiskit's O3 over {n} circuits. Our router and the step on the slowest path raise this to {own[0]:.1f}\\%"
+    known = {"blind_veriq_HFVQE_hf_10_2_5", "dynamic_bqcp_bqcp_random_3_2", "dynamic_bqcp_random_dynamic_8", "dynamic_qiskit_qiskit_random_3_3"}
+    assert all(k in known or max(d) < 2e-9 for k, _, _, d in S["checks"]["above_1e-9"])
+    yield f"{sum(S['checks']['simulated'].values())} small ones among them were simulated"
+    yield f"Added to the finished compiler's router instead of to Qiskit's mapping, they bring only {late('suite')} points on the suite and {late('blind')} on the circuits of the blind test"
+    d = [k for k in rows if c[k]["set"] == "suite" and c[k]["conditional"]]
+    qft = [k for k in d if "dynamic_qft" in k]
+    yield f"on the {len(d)} programs with conditionals of the suite, {sum(cut['rules'][k] for k in qft) / len(d):.1f} of the {st.mean(cut['rules'][k] for k in d):.1f} points come from {['none', 'one', 'two', 'three', 'four', 'five'][len(qft)]} dynamic QFTs"
+    o = t["suite, outside the design set"]
+    yield f"On the {o['circuits']} suite circuits outside the design set the rules and the search save {cutm(o['rules']['cut'])} and all our steps {cutm(o['own']['cut'])}"
+    designed = {x["family"] for x in c.values() if x["group"] == "design"}
+    new = [k for k in o_keys(c) if c[k]["family"] not in designed]
+    vals = [[cut[a][k] for k in new] for a in ("rules", "own")]
+    yield f"On the {len(new)} of them from families of which no width was used for the design it is {cutm((st.mean(vals[0]), t_half(vals[0])))} and {cutm((st.mean(vals[1]), t_half(vals[1])))}, with medians of {st.median(vals[0]):.1f}\\% and {st.median(vals[1]):.1f}\\%"
+    s, b = t["suite"], t["blind"]
+    yield f"O3 then saves {cutm(s['o3_time']['cut'])} on the suite, where the rules and the search save {cutm(s['rules']['cut'])}, and {cutm(b['o3_time']['cut'])} against {cutm(b['rules']['cut'])} on the circuits of the blind test"
+    sl, bl = (g["rules_against_o3_time"]["shorter_same_longer"] for g in (s, b))
+    yield f"Ours is shorter on {sl[0] + bl[0]} of these {sum(sl) + sum(bl)} circuits and longer on {sl[2] + bl[2]}"
+    cpu = every["cpu"]
+    yield f"The rules and the search take {cpu['rules'][0]:.0f}~s of processor time per circuit on average (median {cpu['rules'][1]:.1f}~s), and all our steps {cpu['own'][0]:.0f}~s (median {cpu['own'][1]:.1f}~s)"
+    z = every["cz"]
+    yield f"{z['rules']:.0f} CZ gates on average with the rules and the search and {z['own']:.0f} with all our steps, against O3's {z['o3']:.0f}"
+    F = {}
+    for r in R["final_21_rows"]:
+        if r["seed"] == 0:
+            F[r["key"]] = 100 * (1 - r["final"]["ns"] / r["o3"]["ns"])
+    both = lambda keys: (st.mean(cut["own"][k] for k in keys), st.mean(F[k] for k in keys))
+    x, y = both([k for k in rows if not c[k]["conditional"]]), both([k for k in rows if c[k]["conditional"]])
+    yield f"With the same seed the extensions raise the mean cut from {both(rows)[0]:.1f}\\% to {both(rows)[1]:.1f}\\%"
+    yield f"from {x[0]:.1f}\\% to {x[1]:.1f}\\% on circuits without conditionals, where only the rewrites by parities act, and from {y[0]:.1f}\\% to {y[1]:.1f}\\% on programs with conditionals"
+    rv = both([k for k in rows if c[k]["set"] == "blind" and c[k]["group"] == "revlib"])
+    yield f"RevLib's small reversible circuits ({rv[0]:.1f}\\% to {rv[1]:.1f}\\%)"
+
+
+def o_keys(circuits):
+    return [k for k, x in circuits.items() if x["set"] == "suite" and x["group"] == "outside"]
+
+
 def claims_final(R):
     """The final comparison: against O3, step by step, and against the other compilers."""
     F, cuts = R["final_21"], final_cuts(R)
     t, a = F["cut_against_o3"], F["against_o3"]["all"]
     c = {x["key"]: x for x in R["final_21_circuits"]}
     everything = t["all"]["final"]["cut"]
-    for text in (f"{t['all']['circuits']} benchmark circuits take {everything[0]:.1f}\\% less time on average", f"they take {everything[0]:.1f}\\% less modeled time than Qiskit's O3 on {t['all']['circuits']} circuits",
+    for text in (f"which raises the saving to {everything[0]:.1f}\\%", f"and two methods of other compilers to {everything[0]:.1f}\\%",
                  f"shortens the {t['all']['circuits']} circuits by {cutm(everything)}"):
         yield text
     yield f"The {t['all']['circuits']} circuits, of up to {max(x['qubits_used'] for x in c.values())} qubits"
     if a["loss"] == 1 and [k for k, v in cuts.items() if v < -0.05] == ["dynamic_qiskit_qiskit_random_7_0"]:
         yield f"It is shorter than O3 on {a['win']}, equal on {a['tie']} and longer on one, \\texttt{{qiskit\\_random\\_7\\_0}}"
-    if max(F["cut_by_seed"].values()) - min(F["cut_by_seed"].values()) < 0.1 and len(F["seeds"]) == 3:
-        yield "The three seeds differ by less than 0.1 points"
+    if max(F["cut_by_seed"].values()) - min(F["cut_by_seed"].values()) < 0.2 and len(F["seeds"]) == 3:
+        yield "The three seeds differ by less than 0.2 points"
+    readme(R, "The mean cut over all circuits was 42.6% before and is 42.8% now")
+    ghz = [r["final"]["ns"] / 1000 for r in sorted(R["final_21_rows"], key=lambda r: r["seed"]) if r["key"] == "mqt_ghz_dynamic_128"]
+    yield f"from 42.6\\% to {everything[0]:.1f}\\%. Nearly all of the gain is on two GHZ programs"
+    yield f"its circuits take {ghz[0]:.1f}, {ghz[1]:.1f} and {ghz[2]:.1f}~$\\mu$s"
     outside = [k for k, x in c.items() if x["set"] == "suite" and x["group"] == "outside"]
     designed = {x["family"] for x in c.values() if x["group"] == "design"}
     new = [cuts[k] for k in outside if c[k]["family"] not in designed]
     yield f"On the {len(outside)} suite circuits outside the design set the cut is {cutm(t['suite, outside the design set']['final']['cut'])}"
     yield f"{len(new)} come from families of which no width was used for the design; their cut is {cutm((st.mean(new), t_half(new)))}, with a median of {st.median(new):.1f}\\%"
     blind = R["blind_test"]["cut_against_o3"]["all"]["cut"]
-    yield f"in a blind test an earlier version saved {blind[0]:.1f}\\%"
     yield f"an earlier version saved {blind[0]:.1f}\\% in a blind test"
     yield f"the cut was {cutm(blind)} on {R['blind_test']['circuits']} circuits; the final version reaches {cutm(t['blind']['final']['cut'])} on them"
     dyn = t["suite, with conditionals"]
     yield f"On average ours has {t['all']['cz']['final']:.0f} CZ gates and O3 {t['all']['cz']['o3']:.0f}"
     yield f"on the {dyn['circuits']} of the suite, ours has {dyn['cz']['final']:.0f} CZ gates and O3 {dyn['cz']['o3']:.0f}"
+    part = t["all with conditionals"]
+    if (part["cz"]["final"] - part["cz"]["o3"]) * part["circuits"] > 0.5 * (t["all"]["cz"]["final"] - t["all"]["cz"]["o3"]) * t["all"]["circuits"]:
+        yield "More than half of the difference comes from programs with conditionals"
     huge = {r["key"] for r in R["final_21_rows"] if c[r["key"]]["set"] == "suite" and c[r["key"]]["conditional"] and r["final"]["cz"] > 6000}
     if huge == {"mqt_dynamic_qft_64", "mqt_iqpe_64"}:
         yield "a dynamic QFT and an iterative phase estimation on 64 qubits, come out with more than 6,000 CZ gates"
@@ -350,15 +421,11 @@ def claims_final(R):
     yield f"it then cuts {cutm(t['suite']['o3_time']['cut'])} on the suite and {cutm(t['blind']['o3_time']['cut'])} on the circuits of the blind test"
     if o["suite"]["loss"] == o["blind"]["loss"] == 0:
         yield "Ours is never longer than it"
-    w = F["where_from_seed_0"]
-    gain = lambda g, x, y: f"{w[g][y][0] - w[g][x][0]:.1f}"
-    yield (f"The rules add {gain('suite', 'router', 'rules')} points there and {gain('blind', 'router', 'rules')} on the circuits of the blind test, the rewrites by parities "
-           f"{gain('suite', 'rules', 'no_step')} and {gain('blind', 'rules', 'no_step')}, and the step on the slowest path {gain('suite', 'no_step', 'final')} and {gain('blind', 'no_step', 'final')}")
     q, l = F["quspect"], F["qlin"]["final"]["together"]
     g, m = q["together"], F["mirage"]
     yield f"On the {g['circuits']} circuits that quspect ran, ours takes {g['ratio']:.3f} times as long. It is shorter on {g['win']}, equal on {g['tie']} and longer on {g['loss']}"
     yield f"On average ours takes {g['ratio']:.3f} times as long as quspect and {l['ratio']:.3f} times as long as qlin"
-    yield f"The circuits take {g['ratio']:.2f} times as long as those of quspect and {l['ratio']:.2f} times as long as those of qlin"
+    yield f"The final circuits take {g['ratio']:.2f} times as long as those of quspect and {l['ratio']:.2f} times as long as those of qlin"
     yield f"the ratio is {q['1 to 8 qubits']['ratio']:.2f} for up to 8 qubits, {q['9 to 16 qubits']['ratio']:.2f} for 9 to 16, and {q['65 to 156 qubits']['ratio']:.2f} above 64"
     yield f"for the {g['circuits']} circuits that quspect ran, by the number of qubits used"
     yield f"It needs fewer CZ gates, {g['cz'][1]:.0f} on average against our {g['cz'][0]:.0f}"
@@ -482,7 +549,7 @@ def check(R):
     tex = (HERE / "report.tex").read_text(encoding="utf-8")
     flat = " ".join(tex.split())
     found, missing = 0, []
-    for claim in (*claims(R), *claims_final(R), *claims_tests(R), *claims_chip(R), *claims_checks(R), *claims_schedule(R)):
+    for claim in (*claims(R), *claims_steps(R), *claims_final(R), *claims_tests(R), *claims_chip(R), *claims_checks(R), *claims_schedule(R)):
         if claim in flat:
             found += 1
         else:

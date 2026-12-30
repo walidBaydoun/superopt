@@ -3009,6 +3009,39 @@ runs) and 16.15 (14 runs) have a few such outputs and were not repeated.
 * **Limits.** Kingston's time model, no chip. Three seeds. The laptop compiled 588 light circuits and a cloud machine the 27 heavy ones, each circuit on one machine for all seeds, except seed 2 of `iqpe_32`, repeated in the cloud. The other compilers' runs are the stored ones. `qlin_hand_decode_reset` has a conditional inside a
   conditional; IBM's schedule cannot time it, so all its arms use the usual clock.
 
+### 16.26 The rules and the search alone, and with our own router and slowest-path step (`rules_search.py`)
+
+**Status: ran on 2026-12-30 with one seed on the 615 circuits of Section 16.25. This is no new evidence for a claim:** the circuits were used before, and the first search was designed on 60 circuits of the suite. The paper's first part needs numbers without anything
+taken from another compiler, and no stored run had them on all circuits by the right clock. The plan is in the script's docstring; the last two columns were added while the first arms were running, before any summary was made.
+
+* *Mapping*: no rule, the fastest of 100 of Qiskit's own SABRE mappings by scheduled time. *Rules and search*: `search_mappings(angles=True, fast=True)`, the rules and the search before and after routing over such mappings. *Router*: `search_times(parity=0, gates=0)`, our router in place of SABRE. *Own steps*: the same with the step on the slowest path.
+* No arm has rewrites by parities (from quspect) or gates in place of feed-forward (from qlin). The rules do have one rule for deferred measurement that was added by hand (Section 16.3), and it can also turn a conditional into gates.
+
+Cut against O3 with the same seed in %, mean over the circuits ± 95%:
+
+| Circuits | Number | Mapping | Rules and search | Shorter / same / longer than O3 | Router | Own steps | Shorter / same / longer | CZ gates: O3, rules, own steps |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **All** | 615 | 6.0 ± 0.7 | **19.1 ± 1.4** | 496 / 117 / 2 | 30.7 ± 1.8 | **35.9 ± 1.9** | 554 / 60 / 1 | 432, 438, 486 |
+| without conditionals | 435 | 7.1 ± 0.8 | **20.3 ± 1.6** | 353 / 82 / 0 | 32.9 ± 2.1 | **39.8 ± 2.2** | 395 / 40 / 0 | 591, 586, 651 |
+| with conditionals | 180 | 3.5 ± 1.4 | **16.0 ± 2.9** | 143 / 35 / 2 | 25.3 ± 3.5 | **26.3 ± 3.5** | 159 / 20 / 1 | 49, 81, 85 |
+| Suite | 180 | 6.7 ± 1.3 | **21.1 ± 3.0** | 138 / 42 / 0 | 35.0 ± 3.9 | **39.7 ± 3.9** | 159 / 21 / 0 | 392, 449, 561 |
+| of these, not used for the design | 120 | 4.7 ± 1.5 | **16.6 ± 3.6** | 78 / 42 / 0 | 27.9 ± 4.7 | **32.0 ± 4.9** | 99 / 21 / 0 | 405, 467, 618 |
+| of these, with conditionals | 20 | 1.2 ± 1.8 | **29.6 ± 13.4** | 20 / 0 / 0 | 53.0 ± 15.0 | **53.3 ± 15.2** | 20 / 0 / 0 | 90, 440, 451 |
+| Blind test | 97 | 6.4 ± 1.8 | **17.3 ± 2.6** | 80 / 17 / 0 | 29.8 ± 3.7 | **36.9 ± 4.2** | 88 / 9 / 0 | 351, 310, 307 |
+| of these, RevLib | 25 | 2.8 ± 1.2 | **20.6 ± 2.9** | 25 / 0 / 0 | 40.4 ± 5.0 | **53.3 ± 5.5** | 25 / 0 / 0 | 632, 530, 384 |
+| Wide test | 100 | 7.9 ± 1.7 | **24.3 ± 4.0** | 87 / 13 / 0 | 37.2 ± 4.7 | **44.5 ± 4.7** | 92 / 8 / 0 | 1096, 1083, 1218 |
+| of these, logic | 50 | 7.6 ± 1.9 | **21.5 ± 2.9** | 50 / 0 / 0 | 40.1 ± 3.9 | **49.1 ± 3.9** | 50 / 0 / 0 | 1225, 1138, 1484 |
+| of these, others | 50 | 8.1 ± 3.0 | **27.0 ± 7.5** | 37 / 13 / 0 | 34.3 ± 8.6 | **39.9 ± 8.6** | 42 / 8 / 0 | 966, 1027, 951 |
+| Parity test, without conditionals | 93 | 6.0 ± 1.5 | **20.3 ± 3.1** | 83 / 10 / 0 | 32.0 ± 3.8 | **40.5 ± 4.1** | 91 / 2 / 0 | 486, 485, 431 |
+| Three dynamic sets (16.10, 16.13, 16.23) | 135 | 3.2 ± 1.7 | **13.2 ± 3.0** | 99 / 34 / 2 | 19.9 ± 3.4 | **21.2 ± 3.5** | 114 / 20 / 1 | 46, 37, 40 |
+
+* **The rules and the search against the mapping alone:** 14.1 ± 1.3% shorter, 483 / 118 / 14.
+* **Against O3 with the same compile time as the rules and the search:** on the suite O3 cuts 6.1 ± 1.2% and the rules and the search 21.1 ± 3.0% (135 / 43 / 2), on the blind test 6.8 ± 1.8% and 17.3 ± 2.6% (74 / 18 / 5). This does not separate the rules from the rest of the search; Section 16.11 does, and there the claim after O3 failed.
+* **Compile time**, mean processor time per circuit: rules and search 13 s (median 2.5), router 14 s (3.4), own steps 21 s (6.5). The runs shared the machine with others.
+* **Longer than O3:** `qiskit_random_7_0` and `7_1`, where O3 keeps an `if` with nothing in it (Section 16.25).
+* **Checked.** All outputs of the three arms with our steps use only Kingston's gates and couplers. 264 outputs of *rules and search* and 264 of *own steps*, all with at most 10 qubits and 12 bits, were simulated. 9 of them, from 5 circuits, differ from the program by more than 1e-9: `bqcp_random_3_2`, `random_dynamic_8` and `qiskit_random_3_3` begin with a reset and agree from |0...0>, where the device starts (Section 16.25); `HFVQE_hf_10_2_5` (2e-6) has tiny rotations that Qiskit's passes round off; `bqcp_random_7_1` differs by 1.2e-9.
+* **Limits.** Kingston's time model, no chip, one seed.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
@@ -3139,6 +3172,7 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/timing_test.py --part circuits` (cloud, needs the outputs of `order_test.py --part run`), `check`, `timing --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 1 min; about 5 s of chip time | `results/timing_test_circuits.json`, `timing_test_circuits.qpy.gz`, `checkpoints/v2/kingston/` |
 | `python experiments/v2/critical_test.py --part run`, then `--part verify`, `--part summary` (cloud, 4 cores; needs the inputs of Sections 12, 16.7, 16.9, 16.10, 16.13, 16.14 and 16.23 in `checkpoints/v2/physical/pre/`) | about 4 h | `results/critical_test.json`, `critical_test_rows.jsonl.gz`, `critical_test_verify.json` |
 | `python experiments/v2/final_21.py --part run --workers 6 --share light --full-speed` (laptop), `--part run --workers 4 --share heavy` (cloud, 4 cores, 16 GB; the largest circuits run alone), then `--part without`, `clock`, `schedule`, `proof`, `qlin`, `verify`, `summary` | about 5 h and 11 h | `results/final_21.json`, `final_21_rows.jsonl.gz`, `final_21_verify.json` |
+| `python experiments/v2/rules_search.py --part run --seeds 1 --workers 4`, then `--part own`, `--part summary` (cloud, 4 cores; needs the inputs of `final_21.py`) | about 2.6 h | `results/rules_search.json`, `rules_search_rows.jsonl.gz` |
 | `python experiments/v2/clock_check.py --part run --workers 4`, then `--part summary` (needs the raw rows of `final_21.py`) | about 4 h on two machines | `results/clock_check.json`, `clock_check_rows.jsonl.gz` |
 | `python experiments/v2/order_test.py --part chip`, `--part unpack`, `--part run --workers 2`, then `--part summary` (cloud, 4 cores; 4 workers run out of 16 GB on the largest circuits; needs the suites) | about 100 min | `results/order_test_chip.json`, `order_test.json`, `order_test_rows.jsonl.gz` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
