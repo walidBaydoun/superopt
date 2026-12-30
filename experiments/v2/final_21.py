@@ -1,4 +1,4 @@
-"""The final version of 2.1 on all circuits of the paper, ten seeds (README Section 16.25).
+"""The final version of 2.1 on all circuits of the paper, three seeds (README Section 16.25).
 
 The report's tables are for version 2.0 (Sections 16.6, 16.7, 16.9 and 16.10). Since then came the rewrites by parities (16.14), conditionals on several qubits (16.13), the
 choice by IBM's schedule (16.21) and the step on the slowest path (16.24). Here the version with all of them runs on the circuits of all those tests, side by side with O3.
@@ -7,7 +7,7 @@ This is NO NEW EVIDENCE. The claims were decided in the planned tests of their t
 of the suite and the blind test. Nothing in superopt/ is changed because of these results, and all of them are reported, better or worse.
 
 CIRCUITS    suite 180 (Section 12), blind 97 (16.7), wide 100 (16.9), parity 103 (16.14), dynamic 50 (16.10), conditionals 27 (16.13), if_option 58 (16.23); results/final_21_circuits.json
-SEEDS       0 to 9, one after the other: if the run has to stop early, the seeds that are complete count, and the README says how many
+SEEDS       Planned: 0 to 9, one after the other, and if the run has to stop early, the seeds that are complete count. It was stopped after 0, 1 and 2
 CLOCK       Kingston's model (hardware.py). A circuit with a conditional is timed by the model of IBM's schedule (feedforward_time.py) in every arm. One circuit has a conditional
             inside a conditional, which that model cannot time; there every arm is timed by the usual model ("clock" in the list)
 ARMS        o3        level 3 with the four extra passes, same seed (physical_search.plain)
