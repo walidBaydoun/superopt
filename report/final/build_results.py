@@ -247,7 +247,7 @@ TABLES = {"census": table_census, "steps": table_steps, "final": table_final, "p
 RESULTS = ("rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test",
            "rules_test", "blind_test", "blind_test_verify", "wide_test_verify", "standard_suites", "physical_search", "time_search", "follow_up", "quspect_steps",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford_t", "census_search", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "alternatives",
-           "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary")
+           "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary", "fallback_check")
 
 
 def fill(tex, name, rows):
@@ -425,7 +425,7 @@ def claims_final(R):
     g, m = q["together"], F["mirage"]
     yield f"On the {g['circuits']} circuits that quspect ran, ours takes {g['ratio']:.3f} times as long. It is shorter on {g['win']}, equal on {g['tie']} and longer on {g['loss']}"
     yield f"On average ours takes {g['ratio']:.3f} times as long as quspect and {l['ratio']:.3f} times as long as qlin"
-    yield f"The final circuits take {g['ratio']:.2f} times as long as those of quspect and {l['ratio']:.2f} times as long as those of qlin"
+    yield f"The final circuits take {g['ratio']:.3f} times as long as those of quspect and {l['ratio']:.3f} times as long as those of qlin"
     yield f"the ratio is {q['1 to 8 qubits']['ratio']:.2f} for up to 8 qubits, {q['9 to 16 qubits']['ratio']:.2f} for 9 to 16, and {q['65 to 156 qubits']['ratio']:.2f} above 64"
     yield f"for the {g['circuits']} circuits that quspect ran, by the number of qubits used"
     yield f"It needs fewer CZ gates, {g['cz'][1]:.0f} on average against our {g['cz'][0]:.0f}"
@@ -507,6 +507,12 @@ def claims_chip(R):
 
 def claims_checks(R):
     """Legal outputs and simulations."""
+    B = R["fallback_check"]
+    if not any("," in v for r in B["programs"].values() for v in r):
+        yield f"In the final comparison {len(B['programs'])} programs took this path, and none of the circuits returned for them contains such a replacement"
+    rules = R["rules_test"]
+    if [rules[x]["verdict"] for x in ("qiskit", "quspect", "qlin")].count("holds") == 1:
+        yield "at equal compile time, adding the rules was shown to help in only one of three planned tests"
     F, V = R["final_21"]["checks"], R["final_21_verify"]
     off = V["over_1e-9"]
     zero = {k for k, _, d in off if d[0] < 1e-9 and d[1] > 0.01}

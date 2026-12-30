@@ -1,0 +1,89 @@
+{
+ "programs": {
+  "blind_qlin_hand_decode_reset": [
+   "greedy",
+   "greedy",
+   "greedy"
+  ],
+  "blind_qlin_hand_mbqc_chain4": [
+   "input",
+   "input",
+   "input"
+  ],
+  "dynamic_bqcp_bqcp_random_3_3": [
+   "search",
+   "search",
+   "search"
+  ],
+  "dynamic_bqcp_bqcp_random_4_1": [
+   "input",
+   "input",
+   "input"
+  ],
+  "dynamic_bqcp_bqcp_random_4_2": [
+   "search",
+   "search",
+   "search"
+  ],
+  "dynamic_bqcp_bqcp_random_5_1": [
+   "greedy",
+   "search",
+   "greedy"
+  ],
+  "dynamic_bqcp_bqcp_random_5_3": [
+   "input",
+   "search",
+   "search"
+  ],
+  "dynamic_bqcp_bqcp_random_6_0": [
+   "greedy",
+   "search",
+   "search"
+  ],
+  "dynamic_bqcp_bqcp_random_6_1": [
+   "search",
+   "input",
+   "greedy"
+  ],
+  "dynamic_bqcp_bqcp_random_7_1": [
+   "greedy",
+   "search",
+   "greedy"
+  ],
+  "dynamic_bqcp_bqcp_random_8_0": [
+   "greedy",
+   "search",
+   "greedy"
+  ],
+  "dynamic_bqcp_random_dynamic_3": [
+   "greedy",
+   "greedy",
+   "greedy"
+  ],
+  "dynamic_bqcp_random_dynamic_4": [
+   "input",
+   "search",
+   "input"
+  ],
+  "dynamic_bqcp_random_dynamic_8": [
+   "greedy",
+   "greedy",
+   "search"
+  ],
+  "dynamic_qiskit_qiskit_random_7_0": [
+   "input",
+   "input",
+   "greedy"
+  ],
+  "dynamic_qiskit_qiskit_random_7_3": [
+   "greedy",
+   "input",
+   "greedy"
+  ],
+  "dynamic_qiskit_qiskit_random_8_0": [
+   "input",
+   "input",
+   "search"
+  ]
+ }
+}
