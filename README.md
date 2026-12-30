@@ -44,7 +44,7 @@ use with your C++ compiler, or with `pip install ziglang`. Without either it run
 ## Use it in your own code
 
 ```bash
-pip install "git+https://github.com/walidBaydoun/superopt.git@superopt2.1"
+pip install "git+https://github.com/walidBaydoun/superopt.git@claude/project-thread-9dflss"
 ```
 
 You need Python 3.12 or newer, on Windows, Linux or a Mac with Apple silicon. No C++ compiler is needed.
