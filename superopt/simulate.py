@@ -45,10 +45,11 @@ class TooLarge(NotSimulated):
     pass
 
 
-def distribution(circ, outputs, limit=2**25):
+def distribution(circ, outputs, limit=2**25, work=math.inf):
     """{values of the outputs clbits: probability}, exact, from |0...0>, on the qubits circ uses. A
     measurement whose qubit and bit are not used again is read off at the end; every other one splits
-    the state into branches (psi: one row per branch, not normalized). TooLarge above `limit` amplitudes."""
+    the state into branches (psi: one row per branch, not normalized). TooLarge above `limit` amplitudes,
+    or if the gates change more than `work` amplitudes in all."""
     used = sorted({circ.find_bit(q).index for inst in circ.data for q in inst.qubits if inst.operation.name != "barrier"})
     n = len(used)
     final, busy = {}, set()                              # instruction index -> (qubit, bit)
@@ -80,15 +81,33 @@ def distribution(circ, outputs, limit=2**25):
         except (KeyError, AttributeError) as error:
             raise NotSimulated(f"the expression {e}") from error
 
+    done = 0
+
     def gate(rows, mat, qs):
-        nonlocal psi
-        k = len(qs)
-        t = psi[rows].reshape([-1] + [2] * n)
-        axes = [n - q for q in reversed(qs)]                        # axis 0 is the branch
-        t = np.moveaxis(t, axes, range(1, k + 1))
-        shape = t.shape
-        t = np.einsum("ab,rbc->rac", mat, t.reshape(shape[0], 2**k, -1)).reshape(shape)
-        psi[rows] = np.moveaxis(t, range(1, k + 1), axes).reshape(len(t), -1)
+        nonlocal psi, done
+        k, t = len(qs), psi[rows]
+        done += t.size
+        if done > work:
+            raise TooLarge(f"more than {work} steps")
+        if np.count_nonzero(mat - np.diag(np.diagonal(mat))) == 0:          # only phases: rz, cz, t, ...
+            t = t.reshape([-1] + [2] * n)
+            for v, phase in enumerate(np.diagonal(mat)):
+                if phase != 1:
+                    at = [slice(None)] * (n + 1)
+                    for j, q in enumerate(qs):
+                        at[n - q] = v >> j & 1                              # axis 0 is the branch
+                    t[tuple(at)] *= phase
+        elif k == 1:
+            t = t.reshape(len(t), -1, 2, 2**qs[0])
+            zero, one = t[:, :, 0], t[:, :, 1]
+            t[:, :, 0], t[:, :, 1] = mat[0, 0] * zero + mat[0, 1] * one, mat[1, 0] * zero + mat[1, 1] * one
+        else:
+            axes = [n - q for q in reversed(qs)]
+            t = np.moveaxis(t.reshape([-1] + [2] * n), axes, range(1, k + 1))
+            shape = t.shape
+            t = np.einsum("ab,rbc->rac", mat, t.reshape(shape[0], 2**k, -1)).reshape(shape)
+            t = np.moveaxis(t, range(1, k + 1), axes)
+        psi[rows] = t.reshape(len(t), -1)
 
     def split(q, c, reset=False):
         nonlocal psi, bits
@@ -174,11 +193,11 @@ def _with_readout(circuit, qubits, angles):
     return out
 
 
-def compare(program, compiled, seed=0, limit=2**22):
+def compare(program, compiled, seed=0, limit=2**18, work=2**30):
     """The largest total variation distance between the answers of a program and of its compiled version, from |0...0> and from a random product state.
 
     0 means the same distribution up to rounding (about 1e-12). If the program measures nothing, its qubits are read at the end, each in a random
-    basis. `compiled` needs its layout (compiled.layout). TooLarge if a simulation would need more than `limit` amplitudes,
+    basis. `compiled` needs its layout (compiled.layout). TooLarge if a simulation would need more than `limit` amplitudes or `work` steps (distribution),
     NotSimulated if a circuit has an instruction that the simulator does not know."""
     rng = np.random.default_rng(seed)
     first = {}
@@ -196,7 +215,7 @@ def compare(program, compiled, seed=0, limit=2**22):
     angles = {q: rng.uniform(0, math.pi, 3) for q in range(program.num_qubits) if first.get(q) != "reset"}
     bits, worst = list(range(program.num_clbits)), 0.0
     for start in ({}, angles):
-        a = distribution(_started(program, start), bits, limit)
-        b = distribution(_started(compiled, {where[q]: x for q, x in start.items()}), bits, limit)
+        a = distribution(_started(program, start), bits, limit, work)
+        b = distribution(_started(compiled, {where[q]: x for q, x in start.items()}), bits, limit, work)
         worst = max(worst, distance(a, b))
     return float(worst)

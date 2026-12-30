@@ -65,15 +65,16 @@ class Result:
         """(ours, Qiskit's). Fewer is better for the errors, and a shorter circuit can have more of them."""
         return tuple(_two_qubit_gates(c) for c in (self.circuit, self.qiskit_circuit))
 
-    def distance(self, limit=2**22):
+    def distance(self, limit=2**18):
         """How far the answers of the compiled circuit are from the program's, by exact simulation: the largest total variation distance from two start
-        states (simulate.compare). None if the circuit is too large for it or has an instruction that the simulator does not know."""
+        states (simulate.compare). None if it needs more than `limit` amplitudes (2^18: about 18 qubits, some seconds)
+        or has an instruction that the simulator does not know."""
         try:
             return compare(self.program, self.circuit, limit=limit)
         except NotSimulated:
             return None
 
-    def check(self, limit=2**22):
+    def check(self, limit=2**18):
         """True if the simulation gives the program's answers (up to TOLERANCE), False if not, None if it was not possible."""
         far = self.distance(limit)
         return None if far is None else far <= TOLERANCE

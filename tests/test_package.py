@@ -159,6 +159,17 @@ def test_the_check_finds_a_wrong_circuit(result):
     assert compare(example(), wrong) > 0.01
 
 
+def test_the_simulator_against_qiskit():
+    from qiskit.circuit.random import random_circuit
+    from qiskit.quantum_info import Statevector
+    for seed in range(5):
+        qc = random_circuit(5, 8, max_operands=3, seed=seed)
+        there = Statevector(qc).probabilities_dict()
+        qc.measure_all()
+        here = {"".join(map(str, reversed(k))): p for k, p in distribution(qc, list(range(5))).items()}
+        assert all(abs(here.get(k, 0) - there.get(k, 0)) < 1e-12 for k in set(here) | set(there))
+
+
 def test_the_simulator_says_what_it_cannot_do():
     with pytest.raises(TooLarge):
         qc = QuantumCircuit(60, 1)
