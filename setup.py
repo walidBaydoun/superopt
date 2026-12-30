@@ -5,8 +5,10 @@ fixed target, not for the machine that builds them: old enough systems and every
 """
 import os
 import platform
+import shutil
 import subprocess
 import sys
+import tempfile
 
 from setuptools import Distribution, setup
 from setuptools.command.bdist_wheel import bdist_wheel
@@ -33,13 +35,11 @@ def compile_libraries(folder):
     for start, names, language, flags in (("native", ("search.cpp", "mapper.cpp", "parity.cpp", "critical.cpp"), "c++", ["-O3", "-std=c++17", "-ffp-contract=off"]),
                                           ("walk", ("walk.c",), "cc", ["-O2"])):
         files = [os.path.join(source, n) for n in names]
-        out = os.path.join(folder, library_name(start, files, end))
-        subprocess.run([sys.executable, "-m", "ziglang", language, "-target", TARGETS[SYSTEM, MACHINE][0], *flags, "-shared", "-s", *files, "-o", out]
-                       + ([] if SYSTEM == "windows" else ["-fPIC"]), check=True)
-        for extra in (".pdb", ".lib"):               # Zig leaves these beside a DLL
-            if os.path.exists(os.path.splitext(out)[0] + extra):
-                os.remove(os.path.splitext(out)[0] + extra)
-        made.append(out)
+        name = library_name(start, files, end)
+        with tempfile.TemporaryDirectory() as work:              # Zig leaves more files beside a DLL
+            subprocess.run([sys.executable, "-m", "ziglang", language, "-target", TARGETS[SYSTEM, MACHINE][0], *flags, "-shared", "-s", *files,
+                            "-o", os.path.join(work, name)] + ([] if SYSTEM == "windows" else ["-fPIC"]), check=True)
+            made.append(shutil.copy(os.path.join(work, name), os.path.join(folder, name)))
     return made
 
 
