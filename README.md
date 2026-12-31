@@ -8,6 +8,9 @@ It finds its own rewrite rules by checking all 15 million circuits of up to four
   <img src="docs/figures/run_time_saved.svg" alt="Run time saved against Qiskit's highest optimization level on 615 benchmark circuits, sorted: 574 finish sooner, 40 take the same time, 1 takes longer. The average saving is 42.8%.">
 </picture>
 
+**On the real chip:** we ran 40 known algorithms on `ibm_kingston`, chosen by a rule fixed beforehand. Our circuits gave better answers than Qiskit's on 35 of them, and on IBM's own
+schedule all 40 were shorter, by 43% on average ([details](experiments/v2/README.md#1627-the-final-version-on-known-algorithms-on-the-real-chip-kingston_knownpy)).
+
 [**Try it in your browser**](https://walidbaydoun.github.io/superopt) · [**Paper (PDF)**](report/final/report.pdf) · [Results in detail](docs/results.md) · [Every experiment](experiments/v2/README.md)
 
 ## Use it
@@ -51,7 +54,7 @@ the other qubits wait for that result. Our compiler finds an equal circuit that 
 * **They are modeled.** All run times come from a model of the 156-qubit IBM Kingston chip and its schedule, not from a stopwatch.
 * **Parts of the compiler were tuned on some of the 615 circuits.** In a blind test on 97 circuits never used before, an earlier version saved 27.7%.
 * **Against other research compilers**, our circuits take 24% less time than quspect's (370 circuits) and 32% less than qlin's (159). They have more two-qubit gates than quspect's, 654 against 472 on average.
-* **On the real chip**, an earlier version gave better answers than Qiskit on 17 of 20 random circuits that do not act on measured bits. For 20 that do, a gain was not shown
+* **The chip test is small**: one chip, two days in a row, at most 12 qubits. On 20 random circuits that act on measured bits, an earlier version showed no clear gain
   ([details](experiments/v2/README.md#1622-better-answers-on-circuits-that-nobody-picked-kingston_randompy)).
 
 ## How it works
