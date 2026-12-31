@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 name = "superopt-quantum"
 dynamic = ["version"]
 description = "Compiles Qiskit circuits, also with mid-circuit measurements, so that they finish sooner, with exactly proved rewrite rules"
-readme = "README.md"
+readme = "docs/pypi.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Al Waleed Baydoun" }, { name = "Rayen Tabet" }]

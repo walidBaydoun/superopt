@@ -49,7 +49,8 @@ use with your C++ compiler, or with `pip install ziglang`. Without either it run
 pip install "git+https://github.com/walidBaydoun/superopt.git@claude/project-thread-9dflss"
 ```
 
-You need Python 3.12 or newer, on Windows, Linux or a Mac with Apple silicon. No C++ compiler is needed.
+You need Python 3.12 or newer, on Windows, Linux or a Mac with Apple silicon. No C++ compiler is needed. The first call after installing takes
+half a minute, because part of the code is compiled for your machine then; after that a small circuit takes a few seconds.
 
 ```python
 from superopt import optimize

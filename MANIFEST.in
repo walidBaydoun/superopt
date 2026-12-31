@@ -4,4 +4,5 @@ prune report
 prune tests
 prune benchmarks
 prune docs
+include docs/pypi.md
 prune examples
