@@ -1,54 +1,20 @@
-# Exact dynamic-circuit superoptimization
+# superopt
 
-A compiler that makes quantum circuits finish sooner, including circuits that measure a qubit midway and act on the result.
+A compiler that makes quantum circuits finish sooner on the chip, including circuits that measure a qubit midway and act on the result.
 It finds its own rewrite rules by checking all 15 million circuits of up to four operations on four qubits (from a universal gate set), and proves each rule exactly.
 
-**Result: 33.5% less run time on average than Qiskit's highest optimization level, on 180 benchmark circuits.**
-On 97 further circuits, never used while building it, the cut is 27.7%. Times are computed on a model of the 156-qubit IBM Kingston chip.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/run_time_saved_dark.svg">
+  <img src="docs/figures/run_time_saved.svg" alt="Run time saved against Qiskit's highest optimization level on 615 benchmark circuits, sorted: 574 finish sooner, 40 take the same time, 1 takes longer. The average saving is 42.8%.">
+</picture>
 
-![Schedules of one five-qubit circuit. Compiled by Qiskit it takes 5.76 microseconds, because one qubit waits for another's measurement. Compiled by this compiler it takes 2.55 microseconds, with no waiting.](docs/figures/example_schedule.svg)
+[**Try it in your browser**](https://walidbaydoun.github.io/superopt) · [**Paper (PDF)**](report/final/report.pdf) · [Results in detail](docs/results.md) · [Every experiment](experiments/v2/README.md)
 
-*One five-qubit circuit, compiled both ways. Qubit 3 must be flipped if qubit 0 is measured as 1, so in Qiskit's version it waits for that result.
-Our compiler finds an equal circuit in which nothing waits. This is one small example; the average is the 33.5% above.*
-
-**On the real chip:** we ran 12 circuits on `ibm_kingston`. On IBM's own schedule ours were shorter on all 12, and the answers were closer to the
-exact ones on average, on 8 of 12 circuits on the first day and 10 of 12 on a second. The circuits were picked because the model already showed a clear gain
-([details](experiments/v2/README.md#1616-a-test-on-the-real-chip-kingston_testpy-kingston_runpy)).
-
-[**Read the report (PDF)**](report/final/report.pdf) · [All results, including where other compilers do better](docs/results.md) · [Every experiment](experiments/v2/README.md)
-
-## Try it
-
-You need Python 3.12 or newer. No IBM account is needed.
-
-```bash
-git clone -b superopt2.0 https://github.com/walidBaydoun/superopt.git
-cd superopt
-python -m venv .venv
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
-python -m pip install -r requirements.txt
-python examples/compile_circuit.py
-```
-
-This compiles the circuit in the picture and takes under a minute after the installation:
-
-```
-Qiskit level 3   5.76 us  {'rz': 14, 'sx': 14, 'cz': 7, 'measure': 5, 'if_else': 1}
-This compiler    2.55 us  {'rz': 11, 'sx': 7, 'measure': 5, 'cz': 3}
-56% less time on the chip model
-```
-
-To compile your own circuit, change `build()` in [`examples/compile_circuit.py`](examples/compile_circuit.py). Part of the search is C++, compiled on first
-use with your C++ compiler, or with `pip install ziglang`. Without either it runs in Python, slower. To run the tests: `python -m pytest -q -n 4` (about 6 minutes).
-
-## Use it in your own code
+## Use it
 
 ```bash
 pip install superopt-quantum
 ```
-
-You need Python 3.12 or newer, on Windows, Linux or a Mac with Apple silicon. No C++ compiler is needed. The first call after installing takes
-half a minute, because part of the code is compiled for your machine then; after that a small circuit takes a few seconds.
 
 ```python
 from superopt import optimize
@@ -66,24 +32,58 @@ from superopt import pass_manager
 compiled = pass_manager(backend).run(circuits)
 ```
 
-The times are estimates from a model of the chip's schedule, for IBM Kingston unless you pass another `backend` with the same gates (IBM's Heron chips).
-Circuits that act on a measured bit are timed by a model of IBM's own schedule, so the example's times differ a little from those above. `result.check()` simulates small circuits
-to confirm that the compiled one gives the same answers. `result.two_qubit_gates` compares the two-qubit gates: a shorter circuit can have more of them, and they add errors.
+You need Python 3.12 or newer, on Windows, Linux or a Mac with Apple silicon. No C++ compiler and no IBM account are needed. The first call after installing takes
+about half a minute, because part of the code is compiled for your machine then; after that a small circuit takes a few seconds.
+
+* `result.check()` simulates small circuits to confirm that the compiled one gives the same answers.
+* `result.two_qubit_gates` compares the two-qubit gates: a shorter circuit can have more of them, and they add errors.
+* Without a `backend` it compiles for IBM Kingston. IBM's other Heron chips have the same gates and work too, but the gain on them was not measured.
+
+## Where the time goes
+
+![Schedules of one five-qubit circuit. Compiled by Qiskit it takes 5.52 microseconds, because four qubits wait for the measurement of the fifth. Compiled by this compiler it takes 2.45 microseconds, with almost no waiting.](docs/figures/example_schedule.svg)
+
+*The circuit of the example above ([`examples/compile_circuit.py`](examples/compile_circuit.py)). Qubit 3 must be flipped if qubit 0 is measured as 1, so in Qiskit's version
+the other qubits wait for that result. Our compiler finds an equal circuit that does not need it, with 3 two-qubit gates instead of 7.*
+
+## How far to trust the numbers
+
+* **They are modeled.** All run times come from a model of the 156-qubit IBM Kingston chip and its schedule, not from a stopwatch.
+* **Parts of the compiler were tuned on some of the 615 circuits.** In a blind test on 97 circuits never used before, an earlier version saved 27.7%.
+* **Against other research compilers**, our circuits take 24% less time than quspect's (370 circuits) and 32% less than qlin's (159). They have more two-qubit gates than quspect's, 654 against 472 on average.
+* **On the real chip**, an earlier version gave better answers than Qiskit on 17 of 20 random circuits that do not act on measured bits. For 20 that do, a gain was not shown
+  ([details](experiments/v2/README.md#1622-better-answers-on-circuits-that-nobody-picked-kingston_randompy)).
 
 ## How it works
 
 1. **Find the rules, once.** List every short circuit, group the ones that do exactly the same thing, and keep the fastest of each group.
 2. **Prove them.** Each rule is checked in exact integer arithmetic, with no rounding.
-3. **Compile.** Apply the rules, place the circuit on the chip, and apply them again. Every choice is made by the scheduled time on the chip.
+3. **Compile.** Apply the rules, place the circuit on the chip, apply them again, and rebuild the slowest path. Every choice is made by the scheduled time on the chip.
 
-The current code also includes two steps adapted from [quspect](docs/results.md), another compiler. The averages above were measured before they were added.
+It also uses methods of two other compilers, each with a proof: rewrites by parities (quspect) and gates in place of acting on a measured bit (qlin).
+Without them the average saving is 35.9%.
+
+## Work on the code
+
+```bash
+git clone -b superopt2.1 https://github.com/walidBaydoun/superopt.git
+cd superopt
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt
+python examples/compile_circuit.py   # the circuit in the picture
+python -m pytest -q -n 4             # all tests, about 6 minutes
+```
+
+Part of the search is C++, compiled on first use with your C++ compiler, or with `pip install ziglang`. Without either it runs in Python, slower.
+The tests run on GitHub on every change, and the package is built and tested on Windows, Linux and macOS.
 
 ## Repository structure
 
 | Path | Contents |
 |---|---|
 | `superopt/` | The compiler: exact channels and proofs, enumeration, rule tables, matchers, search, router. Main entry: `time_search.py` |
-| `examples/` | The example above, and the script that draws its picture |
+| `examples/` | The example above, and the scripts that draw the two pictures |
 | `superopt/native/` | The C++ part of the search |
 | `experiments/v2/` | Scripts, rule tables and results behind the report, with [one README section each](experiments/v2/README.md) |
 | `report/final/` | Report source and PDF; `build_results.py` fills its tables and checks its numbers against `experiments/v2/results/` |

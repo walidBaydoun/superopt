@@ -3,6 +3,30 @@
 The short version is in the [README](../README.md). Every experiment, with its script, numbers and limits, is in
 [`experiments/v2/README.md`](../experiments/v2/README.md); the section numbers below refer to it.
 
+## Version 2.1 (the package and the paper)
+
+Mean cut in modeled Kingston time against Qiskit's level 3 (O3) with the same seed, 3 seeds, ± the 95% interval over circuits (Section 16.25). A higher cut is better.
+
+| Circuits | Count | Our cut | Shorter / same / longer |
+|---|---:|---:|---:|
+| All | 615 | 42.8% ± 2.0 | 574 / 40 / 1 |
+| Suite (MQT Bench and QASMBench) | 180 | 43.9% ± 4.0 | 159 / 21 / 0 |
+| … not used to design the search | 120 | 35.7% ± 5.1 | 99 / 21 / 0 |
+| Without conditionals | 435 | 42.2% ± 2.3 | 397 / 38 / 0 |
+| With conditionals | 180 | 44.2% ± 4.1 | 177 / 2 / 1 |
+
+Against other compilers, on the circuits that each one handles:
+
+| Compiler | Count | Its cut | Our cut | Our time / its time | We win / tie / lose | CZ gates: ours, its |
+|---|---:|---:|---:|---:|---:|---:|
+| quspect | 370 | 26.1% | 40.6% | 0.765 (0.736 to 0.792) | 334 / 16 / 20 | 654, 472 |
+| MIRAGE | 103 | -5.9% | 29.5% | 0.652 (0.580 to 0.724) | 86 / 17 / 0 | |
+| qlin | 159 | 19.1% | 42.3% | 0.675 (0.638 to 0.719) | 152 / 1 / 6 | 43, 60 |
+
+These numbers describe one version and are no blind test: parts of 2.1 were tuned on circuits of the suite and of the blind test below.
+
+## Version 2.0
+
 Mean cut in modeled Kingston time against Qiskit's level 3 (O3), 10 seeds, ± the 95% interval over circuits. A higher cut is better.
 
 | Circuits | Count | Our cut |
@@ -45,5 +69,4 @@ file of every experiment.
 
 ## The published settings
 
-[`examples/compile_circuit.py`](../examples/compile_circuit.py) shows how to call the compiler. Loading the table takes about 17 seconds. The published results also use the alternative pieces: build their index once with
-`python experiments/v2/alternatives.py` (about 20 minutes) and pass it as `alternatives=`.
+[`examples/compile_circuit.py`](../examples/compile_circuit.py) shows how to call the compiler. It uses the settings and rule files of version 2.1's results; both files are in `superopt/data/`.
