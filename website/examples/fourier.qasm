@@ -1,4 +1,5 @@
-// The quantum Fourier transform on 4 qubits. Each qubit is measured as soon as it is done, and the results steer the ones after it.
+// The same QFT on 4 qubits without two-qubit gates. Each qubit is measured as soon as it is done, and the results steer the ones after it.
+// The bits of the result come out in reverse order.
 OPENQASM 3.0;
 include "stdgates.inc";
 qubit[4] q;

@@ -12,7 +12,8 @@ EXAMPLES = {
     "grover": ("Grover’s search", "Finds one marked entry among eight."),
     "adder": ("Adder", "Adds two numbers, for four inputs at once."),
     "teleportation": ("Teleportation", "Moves a qubit’s state with two measurements."),
-    "fourier": ("Fourier transform", "Each measured qubit steers the next ones."),
+    "qft": ("QFT", "The quantum Fourier transform, a building block of Shor’s algorithm."),
+    "fourier": ("QFT with measurements", "The same transform, but each measured qubit steers the next ones."),
     "correction": ("Error correction", "Finds a flipped qubit and flips it back."),
     "secret": ("Secret string", "Almost nothing to gain: it is already short."),
 }
