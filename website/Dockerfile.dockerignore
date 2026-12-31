@@ -5,6 +5,9 @@
 !README.md
 !LICENSE
 !superopt
+!docs
+docs/*
+!docs/pypi.md
 !website
 website/deploy*.sh
 **/__pycache__

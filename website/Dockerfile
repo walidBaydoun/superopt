@@ -4,6 +4,7 @@
 FROM python:3.12-slim AS build
 WORKDIR /src
 COPY pyproject.toml setup.py MANIFEST.in README.md LICENSE ./
+COPY docs/pypi.md docs/
 COPY superopt superopt
 RUN pip wheel --no-cache-dir --no-deps -w /wheels .
 

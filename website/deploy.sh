@@ -23,6 +23,7 @@ gcloud projects add-iam-policy-binding "$project" --member "serviceAccount:$numb
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 cp -r "$root"/{pyproject.toml,setup.py,MANIFEST.in,README.md,LICENSE,superopt,website} "$stage"
+mkdir "$stage/docs" && cp "$root/docs/pypi.md" "$stage/docs"
 rm -f "$stage"/superopt/native/*.so
 cp "$root/website/Dockerfile" "$stage/Dockerfile"
 

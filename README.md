@@ -1,6 +1,6 @@
 # Exact dynamic-circuit superoptimization
 
-**[Try it in your browser](https://superopt-demo.graybay-7a0d4fbf.germanywestcentral.azurecontainerapps.io)**: pick a circuit, press Optimize, and watch both versions run side by side.
+**[Try it in your browser](https://walidbaydoun.github.io/superopt)**: pick a circuit, press Optimize, and watch both versions run side by side.
 
 A compiler that makes quantum circuits finish sooner, including circuits that measure a qubit midway and act on the result.
 It finds its own rewrite rules by checking all 15 million circuits of up to four operations on four qubits (from a universal gate set), and proves each rule exactly.
