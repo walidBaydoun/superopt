@@ -3091,7 +3091,7 @@ not built from: the mean error is 0.4% for the 60 without feed-forward and 0.9% 
 **Status: run on ibm_kingston on 2026-12-31. Both claims fail. The rules, the circuits and the predictions were pushed before the job.**
 
 An outside reader noticed that the model of IBM's schedule gives a circuit with feed-forward a different time when independent instructions are written in another order. Every compiler
-now gets the quicker of two orders, as written and in time order (`feedforward_time.quickest_order`). On the chip only three circuits have been run in both orders (Section 16.17): one became
+then got the quicker of two orders, as written and in time order (`feedforward_time.quickest_order`; since Section 16.29 it is the time order alone). On the chip only three circuits have been run in both orders (Section 16.17): one became
 much shorter and two did not, and the model was built with those three. This job tested the rest.
 
 It takes the seed-0 circuits of level 3 and of the final version from Section 16.25 that keep a conditional, in both orders: all 58 for which the model says that the time order is at least 5%
@@ -3123,7 +3123,7 @@ claims are judged on the first. The docstring has all rules. If claim 1 fails, t
 
 ### 16.29 The corrected model of IBM's schedule, on circuits it was not corrected with (`clock_test.py`)
 
-**Status: planned. The rules, the circuits and the predictions are pushed before the job.**
+**Status: run on ibm_kingston on 2026-12-31. Both claims fail. The rules, the circuits and the predictions were pushed before the job (8cecd90).**
 
 The failed test of Section 16.28 left 142 schedules on which the model was wrong. They show two mistakes, and `superopt/feedforward_time.py` now corrects both. `earlier()` gives the old model back, for
 the stored predictions of the earlier tests.
@@ -3151,6 +3151,24 @@ of the model differ by more than 2%. 10 shots each, about 5 s of chip time, for 
 * **Claim 2**: IBM's time of the order that the model picks is on average at most 1% longer than that of the better order.
 
 If claim 1 holds, the paper's circuits with feed-forward are timed by this model in the quicker order. If it fails, they are timed in time order only, and the paper states both failed tests.
+
+**Result.** IBM refused one of the 146 circuits (`iqft_5` of level 3), so there are 145. (`results/ibm_schedules/clock_*`, summary under `clock_test` in `results/ibm_schedules.json`.)
+
+| 145 circuits | mean error | within 5% | largest | mean error of the earlier model |
+|---|---|---|---|---|
+| the quicker order by the model (the claims) | 3.3% | 87.6% | 31% | |
+| as written | 4.3% | 82.8% | 31% | 48% |
+| in time order | 1.7% | 93.1% | 9.8% | 2.9% |
+
+* **Claim 1 fails**: the mean error is within its limit, but 87.6% of the circuits are within 5%, not 90%.
+* **Claim 2 fails**: IBM's time of the order that the model picks is 2.4% longer than that of the better order, not at most 1%.
+* **Where the model is wrong.** The eight largest errors are fan-out circuits as written: IBM needs 8.0 to 9.1 us, the model says 5.5 to 6.3, so it is now too short there, where the earlier one
+  was far too long. The likely cause is again `groups`, now with too many readouts merged; this was not examined.
+* **What is used now**: every compiler's circuit is written and timed in time order (`feedforward_time.sorted_order`), also where that is longer. On IBM's schedule the time order is 2.1% shorter on average
+  than the written one (16 of 145 more than 0.5% shorter, 37 longer, by up to 23%). That the model is accurate there was no claim of this test, only its result.
+* **The comparison**: for the 59 programs with both versions, ours are 12.5% shorter than level 3's on IBM's schedule in the order that the model picks (the model says 13.3%), and 10.8% in time order
+  (the model says 11.0%).
+* **IBM's compiler did not change**: the two circuits of an earlier day that were run again have the same length to within 0.01 us.
 
 ## 17. Limitations
 

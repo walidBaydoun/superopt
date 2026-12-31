@@ -10,7 +10,7 @@ import hardware as hw  # noqa: E402
 import kingston_run as K  # noqa: E402
 import order_check as O  # noqa: E402
 
-from superopt.feedforward_time import earlier, fastest, length, quickest_order  # noqa: E402
+from superopt.feedforward_time import earlier, fastest, length, quickest_order, sorted_order  # noqa: E402
 from superopt.time_order import same_circuit  # noqa: E402
 
 INFO, PAIRS = O.stored()
@@ -37,9 +37,20 @@ def test_the_quickest_order_is_never_longer():
         assert same_circuit(out, pair["written"]) and length(out, hw.TARGET)[0] == end
 
 
+def test_the_time_order_is_used_also_where_it_is_longer():
+    longer = 0
+    for i, pair in zip(INFO, PAIRS):
+        out, end = sorted_order(pair["written"], hw.TARGET)
+        assert same_circuit(out, pair["written"]) and end == length(out, hw.TARGET)[0] == length(pair["sorted"], hw.TARGET)[0]
+        again = sorted_order(out, hw.TARGET)[0]
+        assert [i.operation.name for i in again.data] == [i.operation.name for i in out.data] and again == out
+        longer += end > length(pair["written"], hw.TARGET)[0] + 1e-9
+    assert longer                                       # so the test would notice the quicker order
+
+
 def test_the_four_passes_choose_by_the_schedule():
     for i, pair in list(zip(INFO, PAIRS))[:10]:
-        assert fastest(pair["written"], hw.TARGET)[1] <= min(length(c, hw.TARGET)[0] for c in pair.values()) + 1e-9
+        assert fastest(pair["written"], hw.TARGET)[1] <= length(pair["sorted"], hw.TARGET)[0] + 1e-9
 
 
 def test_verdicts():

@@ -52,7 +52,7 @@ def _measure(mapped):
 
 
 def _measure_ibm(mapped):
-    """The same by IBM's schedule, in the written or the time order, whichever is shorter (feedforward_time.fastest): for circuits with a conditional."""
+    """The same by IBM's schedule, in time order (feedforward_time.fastest): for circuits with a conditional."""
     import hardware as hw
     from superopt.feedforward_time import fastest
     out, d = fastest(mapped, hw.TARGET)

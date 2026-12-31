@@ -2,7 +2,8 @@
 
 Read from schedules of ibm_kingston. A first version failed its test on 61 other circuits (experiments/v2/README.md, Section 16.19); this one was corrected with those and
 passed on 114 new compiled circuits (Section 16.20). It then failed on circuits whose conditionals read several bits (Section 16.28): it merged too few readouts, and such conditionals start later
-than it said. Both are corrected with those circuits (`_closer`, XOR); the test of this third version is Section 16.29. Its known weakness is still `groups`.
+than it said. Both are corrected with those circuits (`_closer`, XOR), but this third version failed its test too (Section 16.29): 87.6% of 145 circuits within 5% in the order it picks, not 90%.
+Its known weakness is still `groups`, for circuits as the compilers write them. In time order it was within 5% on 93% of them, so only circuits in time order are timed with it (`sorted_order`).
 
 What the schedules show (E = start of a group + GROUP_BUSY, when its bits are known everywhere):
   * Readouts are merged into groups that start together, one group after the other. No conditional runs between BROADCAST and E.
@@ -20,9 +21,10 @@ Not from any schedule: a copy of a bit (`store`) takes kingston.T_COPY, starts w
 groups      which readouts are merged (read off the schedules; IBM's patent US12106179B2 describes something similar).
 ordered     the written order with every group at the place of its first readout, after all that its other readouts depend on.
 length      list schedule of that order, in seconds, with the latest start of every operation.
-quickest_order  the circuit as it is written or in time order (time_order.in_time_order), whichever is shorter. The written order of independent instructions
-            decides which readouts are merged, so it can cost whole rounds of feed-forward. Every compiler that is compared gets this.
-fastest     Qiskit's four extra passes (device_time.extra_passes) with their choice made by this schedule, and then the quickest order.
+sorted_order    the circuit in time order (time_order.in_time_order) and its length. The written order of independent instructions decides which readouts are merged, so it can
+            cost whole rounds of feed-forward, and there this model is not reliable. Every compiler that is compared gets the time order, also where it is longer.
+quickest_order  the shorter of the written and the time order by this model. Only for the tests that were judged with it (Sections 16.28 and 16.29).
+fastest     Qiskit's four extra passes (device_time.extra_passes) with their choice made by this schedule, in time order.
 """
 from contextlib import contextmanager
 
@@ -348,27 +350,30 @@ def length(circ, target, order=None):
     return end, list(zip(late, order))
 
 
-def quickest_order(circ, target):
-    """(circuit, seconds): as written, or in time order if that is shorter on IBM's schedule. Only instructions that commute exactly change places."""
-    end = length(circ, target)[0]
+def sorted_order(circ, target):
+    """(circuit in time order, seconds on IBM's schedule). Only instructions that commute exactly change places. Without a conditional the circuit stays as it is."""
     if "if_else" not in circ.count_ops():
-        return circ, end
+        return circ, length(circ, target)[0]
     try:
         moved = in_time_order(circ, target)
     except ValueError:                               # a measurement inside a conditional: not known there
-        return circ, end
-    sooner = length(moved, target)[0]
-    if sooner >= end - 1e-12:
-        return circ, end
+        return circ, length(circ, target)[0]
     if not same_circuit(circ, moved):
         raise RuntimeError("the time order changed the circuit")
-    return moved, sooner
+    return moved, length(moved, target)[0]
+
+
+def quickest_order(circ, target):
+    """(circuit, seconds): as written, or in time order if that is shorter by this model."""
+    end = length(circ, target)[0]
+    moved, sooner = sorted_order(circ, target)
+    return (moved, sooner) if sooner < end - 1e-12 else (circ, end)
 
 
 def fastest(mapped, target):
-    """(circuit, seconds) of a compiled circuit after the four extra passes, all by IBM's schedule."""
-    out = extra_passes(mapped, target, lambda c: quickest_order(c, target)[1])[0]
-    return quickest_order(out, target)
+    """(circuit, seconds) of a compiled circuit after the four extra passes, in time order and all by IBM's schedule."""
+    out = extra_passes(mapped, target, lambda c: sorted_order(c, target)[1])[0]
+    return sorted_order(out, target)
 
 
 class _Flat:

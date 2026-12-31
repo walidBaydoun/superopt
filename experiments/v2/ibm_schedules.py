@@ -34,6 +34,7 @@ def only(kind):
 
 
 def summaries():
+    import clock_test
     import feedforward_test
     import kingston_known
     import kingston_random
@@ -45,7 +46,7 @@ def summaries():
         waited, known = only("wait"), kingston_known.summary(rows("known"))
         return {"timing_test": timing_test.summary(only("timing")), "timing_test_2": timing_test_2.summary(only("timing2")), "choice": feedforward_test.verdict(only("choice")),
                 "wait": kingston_wait.summary(waited), "random": kingston_random.summary(rows("random")), "known": known, "model_on_known": model_on_known(known),
-                "order_check": order_check.summary(only("sorted"))}
+                "order_check": order_check.summary(only("sorted")), "clock_test": clock_test.summary(only("clock"))}
 
 
 def model_on_known(known):

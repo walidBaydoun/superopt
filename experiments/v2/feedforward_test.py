@@ -22,7 +22,7 @@ A first run was stopped after 154 rows, when its simulations showed a bug of 2.0
 again from the start with the fix; circuits, options and claim stayed.
 
 REPEATED    after all results were seen, because the time of a circuit with feed-forward depends on the order of independent instructions (Section 16.28): --part sorted runs dynamic_test again
-            with the present code, for v21, v21_normal, o3 and qlin, and gives every compiler's circuit the quicker of the written and the time order. The rows above stay as they are; the
+            with the present code, for v21, v21_normal, o3 and qlin, and writes every compiler's circuit in time order. The rows above stay as they are; the
             repetition has its own files (feedforward_test_sorted*), the same measure and the same verdict rule.
 
 NOTHING IS SENT TO THE CHIP unless --submit is given and the question that follows is answered with RUN.

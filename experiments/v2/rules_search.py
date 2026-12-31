@@ -19,7 +19,7 @@ ARMS        o3        level 3 with the four extra passes, same seed
                       conditional is compiled with feedforward=True, which compiles it again without the rules that put one in, as in final_21.py
 SEEDS       0 for all circuits. 1 and 2 follow if there is time; only complete seeds count
 RESULTS     cut 100 (1 - arm / O3) per circuit (mean over its seeds), mean over circuits with a 95% interval (families as units: family_interval.py; until 2026-12-31 circuits were); shorter / same / longer by more than 0.05%; CZs; compile times
-ORDER       Changed after all results were seen, as in final_21.py: every finished circuit of every arm is timed as written and in time order, and the shorter one counts. --part order and
+ORDER       Changed after all results were seen, as in final_21.py: every finished circuit of every arm is written and timed in time order. --part order and
             --part order-own repeat all rows of the 184 circuits that are timed by IBM's schedule, and these replace the old ones, better or worse
 CHECKS      every output on Kingston's gates and couplers; inputs with at most 10 qubits and 12 bits are simulated against their outputs, as in final_21.py
 

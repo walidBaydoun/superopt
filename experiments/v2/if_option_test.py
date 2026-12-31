@@ -43,7 +43,7 @@ CHANGED AFTER THE FIRST RUN (161 of 174 runs finished; the claims, the circuits 
             The summary also gives the claims without these runs.
 
 REPEATED    after all results were seen, because the time of a circuit with feed-forward depends on the order of independent instructions (Section 16.28): with --sorted all arms run again
-            with the present code, and every compiler's circuit is timed as written and in time order, and the shorter one counts. The rows above stay as they are; the repetition has its own files
+            with the present code, and every compiler's circuit is written and timed in time order. The rows above stay as they are; the repetition has its own files
             (if_option_test_sorted*), and the same measure and rules.
 
   python experiments/v2/if_option_test.py --part select --circuits DIR --qlin CLONE
@@ -320,7 +320,7 @@ def main():
     ap.add_argument("--qlin")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--only", nargs="*")
-    ap.add_argument("--sorted", action="store_true", help="the repetition with the quicker order for every compiler")
+    ap.add_argument("--sorted", action="store_true", help="the repetition with every compiler's circuit in time order")
     a = ap.parse_args()
     if a.sorted:
         use_sorted()

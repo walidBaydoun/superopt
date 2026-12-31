@@ -20,15 +20,15 @@ With critical=True groups of CZs on the slowest path are built again so that the
 All other candidates stay as they are, so for a given seed the output is never slower than without the option.
 
 With feedforward=True a circuit with a conditional is timed the way IBM schedules feed-forward (feedforward_time.py), every finished circuit is written
-in time order if that is shorter on this schedule (feedforward_time.quickest_order), and more pairs of version and
+in time order (feedforward_time.sorted_order), the only order in which that model is reliable, and more pairs of version and
 routing are finished before the fastest is taken (FEEDFORWARD): the router's own clock, which ranks them, does not know that schedule. A circuit
 without a conditional is compiled as without the option. But some rules put a conditional where the program has none (CNOT and measurement of its
 control: measure first, then X if the bit is 1), and the usual clock then gives a shorter time than the device needs. An output with such a conditional
 is not used: the circuit is compiled again without these rules. If even level 3's own output has a conditional (the passes in `measure` may turn a reset
 after a measurement into one), the program counts as one with a conditional.
 
-With time_order=True the output is always written in time order (time_order.py), also where that is not shorter. That changes neither the circuit nor
-the time returned here. It is off: always sorting can make a circuit longer on IBM's schedule.
+With time_order=True the output is written in time order (time_order.py) without feedforward=True as well. That changes neither the circuit nor
+the time returned here.
 
 The router takes conditionals on one qubit only, so a conditional block of one-qubit gates on several qubits is
 first written as one conditional per qubit (feedforward.one_qubit_conditionals).
@@ -52,7 +52,7 @@ from . import conditionals as split_conditionals
 from . import critical_path
 from .conversion_proof import NotProved, check as check_conversion, check_separate
 from .feedforward import gate_versions, one_qubit_conditionals
-from .feedforward_time import length, quickest_order, waiting
+from .feedforward_time import length, sorted_order, waiting
 from .mapping_search import SEARCH, VERSIONS, UseMapping, _pass_manager, check_proof, circuit_versions, search_mappings
 from .parity import check as check_parity, rewrite
 from .physical_search import PhysicalSearchPass, kingston_couplings
@@ -151,7 +151,7 @@ def search_times(circuit, target, seed, table, alternatives=None, measure=None, 
         finish, within = max(finish, FEEDFORWARD["finish"]), max(within, FEEDFORWARD["within"])
 
         def measure(c):
-            return quickest_order(usual(c)[0], target)
+            return sorted_order(usual(c)[0], target)
     device = Device(target)
     pairs, pair_ps = kingston_couplings(target)
     options = dict(SEARCH, alternatives=alternatives, alt_strict=False)

@@ -33,8 +33,9 @@ ARMS        o3        level 3 with the four extra passes, same seed (physical_se
                       again that had dropped a candidate for want of a proof, for whatever reason, and its rows replace the old ones, better or worse. The proof is asked only at the end, for
                       the fastest candidate first, so all other outputs stay as they are. The rows that came from the laptop are repeated whole, in the cloud
             ORDER.    Changed after all results were seen, on the word of an outside reader: on IBM's schedule the time of a circuit with a conditional depends on the order in which independent
-                      instructions are written, and no compiler here chooses that order. Now every finished circuit of every arm is timed as written and in time order
-                      (feedforward_time.quickest_order), and the shorter one counts; the choice about resets in the four extra passes is made by the same clock. --part order repeats all
+                      instructions are written, and no compiler here chooses that order. Now every finished circuit of every arm is written in time order, also where that is
+                      longer, and timed so (feedforward_time.sorted_order): the model of IBM's schedule failed two tests on circuits as the compilers write them (Sections
+                      16.28 and 16.29); the choice about resets in the four extra passes is made by the same clock. --part order repeats all
                       rows of the 184 circuits that are timed by IBM's schedule, all arms and seeds, and its rows replace the old ones, better or worse. All other circuits stay as they are
             router, rules     suite and blind, seed 0, to see where the saving comes from: no rule, no rewrite by parities and no step; then with the rules
             quspect, MIRAGE and version 2.0 are not run again: their stored rows count, since the time of a finished circuit does not depend on the machine
@@ -148,7 +149,7 @@ def described(out, end, s):
 
 
 def level_3(circ, seed, ibm):
-    """(circuit, seconds on the device, compile seconds) of O3; ibm: timed by the model of IBM's schedule, in the written or the time order, whichever is shorter."""
+    """(circuit, seconds on the device, compile seconds) of O3; ibm: timed by the model of IBM's schedule, in time order."""
     import hardware as hw
     import physical_search as P
     from superopt.feedforward_time import fastest
