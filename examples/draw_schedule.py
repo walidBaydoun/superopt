@@ -7,32 +7,40 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
-from compile_circuit import ROOT, build, compile_both, hw  # noqa: E402
+from compile_circuit import ROOT, build  # noqa: E402  (first: it finds superopt)
+from superopt import optimize  # noqa: E402
+from superopt.device_time import duration, gate_time  # noqa: E402
+from superopt.feedforward_time import length  # noqa: E402
+from superopt.kingston import TARGET  # noqa: E402
 
 INK, SOFT, LINE, WAIT = "#0b0b0b", "#52514e", "#e1e0d9", "#d9d8d2"
-KINDS = {"Gates": "#2a78d6", "Measurement": "#1baf7a", "Waiting for a measured bit": WAIT}
+KINDS = {"Gates": "#2a78d6", "Measurement": "#1baf7a", "Waiting": WAIT}
 
 
-def schedule(circuit):
-    """[(kind, program qubit, start, end)] in us, by the rules of hardware.duration for circuits like this one."""
-    qubit_end, bit_end, bars = {}, {}, []
+def schedule(circuit, seconds):
+    """[(kind, program qubit, start, end)] in us. `seconds` is the time the compiler gave; the last bar must end there."""
     where = {p: v for v, p in enumerate(circuit.layout.final_index_layout())}
-    for inst in circuit.data:
-        op, qs = inst.operation, [circuit.find_bit(q).index for q in inst.qubits]
-        start = max(qubit_end.get(q, 0.0) for q in qs)
-        if op.name == "if_else":
-            ready = max(bit_end[c] for c in inst.clbits) + hw.T_FF
-            bars += [("Waiting for a measured bit", where[q], start, ready) for q in qs]
-            start = max(start, ready)
-            end = start + sum(hw._dur(i.operation.name, qs) for i in op.blocks[0].data)
+    target, free, bars = TARGET, {}, []
+    if "if_else" in circuit.count_ops() or abs(duration(circuit, target) - seconds) > 1e-12:         # IBM's schedule
+        total, items = length(circuit, target)
+        steps = [(start, circuit.data[n]) for start, item in items for n in item.index]
+    else:
+        total, steps = duration(circuit, target), [(None, inst) for inst in circuit.data]
+    assert abs(total - seconds) < 1e-12
+    for start, inst in sorted(steps, key=lambda s: s[0] or 0.0):
+        name, qs = inst.operation.name, [circuit.find_bit(q).index for q in inst.qubits]
+        before = max(free.get(q, 0.0) for q in qs)
+        start = before if start is None else start
+        if name == "if_else":
+            end = start + sum(gate_time(i.operation.name, qs, target) for i in inst.operation.blocks[0].data)
         else:
-            end = start + hw._dur(op.name, qs)
-        if op.name == "measure":
-            bit_end[inst.clbits[0]] = end
+            end = start + gate_time(name, qs, target)
+        end = min(end, total)                    # IBM's schedule counts a final measurement a little shorter
         if end > start:
-            bars += [("Measurement" if op.name == "measure" else "Gates", where[q], start, end) for q in qs]
-        qubit_end.update((q, end) for q in qs)
-    assert abs(max(qubit_end.values()) - hw.duration(circuit)) < 1e-12
+            bars += [("Waiting", where[q], free[q], start) for q in qs if q in free and start - free[q] > 1e-12]
+            bars += [("Measurement" if name == "measure" else "Gates", where[q], start, end) for q in qs]
+            free.update((q, end) for q in qs)
+    assert abs(max(free.values()) - total) < 1e-12
     return [(kind, q, 1e6 * a, 1e6 * b) for kind, q, a, b in bars]
 
 
@@ -41,7 +49,7 @@ def draw(results, path):
     fig, axes = plt.subplots(2, 1, figsize=(9, 4.9), sharex=True, facecolor="white")
     fig.subplots_adjust(left=0.09, right=0.97, top=0.85, bottom=0.11, hspace=0.42)
     for ax, name, (circuit, seconds) in zip(axes, ("Qiskit, highest optimization level", "This compiler"), results):
-        for kind, q, a, b in schedule(circuit):
+        for kind, q, a, b in schedule(circuit, seconds):
             ax.barh(q, b - a, left=a, height=0.62, color=KINDS[kind], edgecolor="white", linewidth=0.5)
         end = seconds * 1e6
         ax.axvline(end, color=INK, linewidth=1.2)
@@ -62,5 +70,6 @@ def draw(results, path):
 
 if __name__ == "__main__":
     out = ROOT / "docs/figures/example_schedule.svg"
-    draw(compile_both(build()), out)
+    result = optimize(build())
+    draw(((result.qiskit_circuit, result.qiskit_time), (result.circuit, result.time)), out)
     print("Wrote", out)

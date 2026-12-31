@@ -10,13 +10,11 @@ readout errors. F_idle: also T1/T2 decay (per-qubit values) wherever a qubit wai
 """
 import numpy as np
 from qiskit import QuantumCircuit, transpile
-from qiskit.transpiler import PassManager
-from qiskit.transpiler.passes import (OptimizeSwapBeforeMeasure, RemoveFinalReset, RemoveResetInZeroState,
-                                      ResetAfterMeasureSimplification)
 from qiskit_aer.noise import NoiseModel, ReadoutError, depolarizing_error, thermal_relaxation_error
 
-from superopt import kingston as _k
-from superopt.qiskit_fixes import ResetAfterMeasureSimplificationFixed, condition_clbits
+from superopt import device_time as _device_time, kingston as _k
+from superopt.device_time import extra_passes, gate_time
+from superopt.qiskit_fixes import condition_clbits
 
 BACKEND, TARGET, PROPS, SNAPSHOT = _k.BACKEND, _k.TARGET, _k.PROPS, _k.SNAPSHOT
 T_FF = _k.T_FF
@@ -25,60 +23,13 @@ SEEDS = (0, 1, 2)
 
 
 def _dur(name, qargs):
-    if name in ("rz", "barrier", "delay", "id"):
-        return 0.0
-    return TARGET[name][tuple(qargs)].duration
+    return gate_time(name, qargs, TARGET)
 
 
 def duration(circ, t_copy=None):
-    """Seconds, ASAP schedule on the device. Works on circuits mapped to the device
+    """Seconds, ASAP schedule on the device (superopt/device_time.py). Works on circuits mapped to the device
     (qubit index = physical qubit)."""
-    t_copy = T_COPY if t_copy is None else t_copy
-    qt = [0.0] * circ.num_qubits
-    bt = [0.0] * circ.num_clbits
-
-    def sched(cc, qmap, cmap, floor):
-        for inst in cc.data:
-            op = inst.operation
-            if op.name == "store":
-                dst = cmap[cc.find_bit(op.lvalue.var).index]
-                src = cmap[cc.find_bit(op.rvalue.var).index]
-                bt[dst] = max(bt[dst], bt[src], floor) + t_copy
-                continue
-            qs = [qmap[cc.find_bit(q).index] for q in inst.qubits]
-            cs = [cmap[cc.find_bit(c).index] for c in inst.clbits]
-            if op.name in ("barrier", "delay"):
-                continue
-            if op.name == "if_else":
-                # condition bits too: Qiskit 2.6.2's ResetAfterMeasureSimplification leaves them
-                # out of the instruction (see superopt/qiskit_fixes.py)
-                ready = max([bt[c] for c in cs] + [bt[cmap[cc.find_bit(c).index]] for c in condition_clbits(op)] or [0.0])
-                start = max([qt[q] for q in qs] + [ready + T_FF, floor])
-                end = start
-                for b in op.blocks:
-                    if b is None:
-                        continue
-                    saved = qt[:]
-                    for q in qs:
-                        qt[q] = start
-                    sched(b, qs, cs, start)
-                    end = max([end] + [qt[q] for q in qs])   # a block can act on no qubit
-                    qt[:] = saved
-                for q in qs:
-                    qt[q] = end
-                continue
-            start = max([qt[q] for q in qs] + [floor])
-            if op.name == "measure":
-                start = max(start, bt[cs[0]])
-                end = start + _dur("measure", qs)
-                bt[cs[0]] = end
-            else:
-                end = start + _dur(op.name, qs)
-            for q in qs:
-                qt[q] = end
-
-    sched(circ, list(range(circ.num_qubits)), list(range(circ.num_clbits)), 0.0)
-    return max(qt + bt)
+    return _device_time.duration(circ, TARGET, T_COPY if t_copy is None else t_copy, T_FF)
 
 
 def own_passes(mapped):
@@ -88,10 +39,7 @@ def own_passes(mapped):
 
 def _own_passes(mapped):
     """own_passes and the duration of its result."""
-    a = PassManager([RemoveResetInZeroState(), RemoveFinalReset(), OptimizeSwapBeforeMeasure()]).run(mapped)
-    b = PassManager([ResetAfterMeasureSimplificationFixed()]).run(a)
-    da, db = duration(a), duration(b)
-    return (b, db) if db < da else (a, da)
+    return extra_passes(mapped, TARGET, duration)
 
 
 def to_device(circ, with_own_passes=True):

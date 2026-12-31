@@ -35,3 +35,7 @@ experiments/final_100/regenerated/
 !experiments/census/results/*.log
 superopt/native/*.so
 superopt/native/*.dll
+
+# Built packages
+/build/
+/dist/

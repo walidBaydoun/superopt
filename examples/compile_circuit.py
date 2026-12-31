@@ -2,23 +2,18 @@
 
     python examples/compile_circuit.py
 
-To try your own circuit, change build(). It takes about 40 seconds the first time: 15 to load the rules,
-the rest to compile the C++ part of the search and to run it.
+To try your own circuit, change build(). The first run on a machine takes about half a minute, later ones a few seconds.
 """
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT), str(ROOT / "benchmarks")]
+if (ROOT / "superopt/__init__.py").exists():
+    sys.path.insert(0, str(ROOT))
 
-from qiskit import QuantumCircuit, transpile  # noqa: E402
+from qiskit import QuantumCircuit  # noqa: E402
 
-import hardware as hw  # noqa: E402  (the model of IBM Kingston)
-from superopt.packed_table import PackedTable  # noqa: E402
-from superopt.time_search import search_times  # noqa: E402
-
-RULES = ROOT / "experiments/v2/rules/clifford_t_4q/ecc_kingston5_rules.json.gz"
-SEED = 0
+from superopt import optimize  # noqa: E402
 
 
 def build():
@@ -34,26 +29,11 @@ def build():
     return qc
 
 
-def measure(circuit):
-    """Qiskit's extra passes for dynamic circuits, then the scheduled time in seconds. Both compilers get them."""
-    out, seconds = hw._own_passes(circuit)
-    out._layout = circuit._layout
-    return out, seconds
-
-
-def compile_both(circuit):
-    """((circuit, seconds) from Qiskit level 3, (circuit, seconds) from this compiler)"""
-    qiskit = measure(transpile(circuit, target=hw.TARGET, optimization_level=3, seed_transpiler=SEED))
-    table = PackedTable.from_file(str(RULES), 4)
-    out, seconds, _ = search_times(circuit, hw.TARGET, SEED, table, measure=measure)
-    return qiskit, (out, seconds)
-
-
 if __name__ == "__main__":
     circuit = build()
     print(circuit)
-    print("Loading the rules and compiling ...", flush=True)
-    results = compile_both(circuit)
-    for name, (out, seconds) in zip(("Qiskit level 3", "This compiler"), results):
+    result = optimize(circuit)
+    for name, out, seconds in (("Qiskit level 3", result.qiskit_circuit, result.qiskit_time), ("This compiler", result.circuit, result.time)):
         print(f"{name:15} {seconds * 1e6:5.2f} us  {dict(out.count_ops())}")
-    print(f"{100 * (1 - results[1][1] / results[0][1]):.0f}% less time on the chip model")
+    print(f"{100 * result.saving:.0f}% less time on the chip model")
+    print("Same answers in an exact simulation:", result.check())

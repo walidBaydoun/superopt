@@ -43,16 +43,24 @@ def _compilers():
         yield [sys.executable, "-m", "ziglang", "c++"]
 
 
-def _build():
-    """Path of the compiled library, or None."""
+def _name(start, sources):
+    """File name of the library made from these sources on this machine."""
     text = b""
-    for source in _SOURCES:
+    for source in sources:
         with open(source, "rb") as fh:
             text += fh.read().replace(b"\r\n", b"\n")
     tag = hashlib.sha256(text).hexdigest()[:16]
-    name = f"native-{tag}-{platform.system().lower()}-{platform.machine().lower()}" + (".dll" if os.name == "nt" else ".so")
-    cache = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), ".cache"), "superopt")
-    folders = [_HERE, cache]
+    return f"{start}-{tag}-{platform.system().lower()}-{platform.machine().lower()}" + (".dll" if os.name == "nt" else ".so")
+
+
+def _folders():
+    """Where compiled libraries are looked for and kept: this folder (a wheel has them here), then the user's cache folder."""
+    return [_HERE, os.path.join(os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), ".cache"), "superopt")]
+
+
+def _build(start="native", sources=_SOURCES, flags=("-O3", "-std=c++17", "-ffp-contract=off")):
+    """Path of the compiled library, or None."""
+    name, folders = _name(start, sources), _folders()
     for folder in folders:
         if os.path.exists(os.path.join(folder, name)):
             return os.path.join(folder, name)
@@ -64,10 +72,10 @@ def _build():
             continue
         try:
             made, path = os.path.join(work, name), os.path.join(folder, name)
-            flags = ["-O3", "-std=c++17", "-ffp-contract=off", "-shared", *_SOURCES, "-o", made] + ([] if os.name == "nt" else ["-fPIC"])
+            command = [*flags, "-shared", *sources, "-o", made] + ([] if os.name == "nt" else ["-fPIC"])
             for compiler in _compilers():
                 try:
-                    done = subprocess.run(compiler + flags, capture_output=True, timeout=300)
+                    done = subprocess.run(compiler + command, capture_output=True, timeout=300)
                 except (OSError, subprocess.TimeoutExpired):
                     continue
                 if done.returncode == 0:
@@ -80,6 +88,11 @@ def _build():
         finally:
             shutil.rmtree(work, ignore_errors=True)
     return None
+
+
+def walk_library():
+    """Path of the compiled walk.c (free_phases.py), or None."""
+    return _build("walk", [os.path.join(_HERE, "walk.c")], ("-O2", "-x", "c"))
 
 
 def library():
