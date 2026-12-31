@@ -93,7 +93,7 @@ def groups(todo):
     def final(x):
         return last.issuperset(x.index)
 
-    known = {}                                              # levels and heights of all items; only a merge changes them, not a new place among items that don't clash
+    known = {}                                              # levels and heights of all items; a new place among items that don't clash changes none
 
     def place():
         before, slow = _before(out), [x.kind in ("measure", "reset") for x in out]
@@ -104,6 +104,16 @@ def groups(todo):
             for p in before[j]:
                 heights[p] = max(heights[p], heights[j] + slow[j])
         known.update((id(x), at) for x, at in zip(out, zip(levels, heights)))
+
+    def merge(a, b):
+        """Both as one item. If they have the same level and height, so has it, and no other item gets a new one."""
+        both = a.merge(b)
+        if known and known[id(a)] == known[id(b)]:
+            known[id(both)] = known.pop(id(a))
+            del known[id(b)]
+        else:
+            known.clear()
+        return both
 
     def level(x):
         """How many readouts and resets, one after the other, must come before x."""
@@ -126,8 +136,7 @@ def groups(todo):
         a, b = out[k], out[k + 1]
         if not a.clash(b):
             if b.kind == "measure" and joins(a, b):
-                out[k:k + 2] = [a.merge(b)]
-                known.clear()
+                out[k:k + 2] = [merge(a, b)]
             else:
                 out[k], out[k + 1] = b, a                   # also: a readout that ends its qubit goes past one that conditionals need
                 k += 1
@@ -147,8 +156,7 @@ def groups(todo):
         j = h + 1
         while j < len(out) and out[j].kind != "if_else":    # readouts with no conditional written between them
             if out[j].kind == "measure" and joins(out[h], out[j]) and not any(out[j].clash(y) for y in out[h + 1:j]):
-                out[h] = out[h].merge(out.pop(j))
-                known.clear()
+                out[h] = merge(out[h], out.pop(j))
             elif out[j].kind == "measure":
                 break
             else:
@@ -160,8 +168,7 @@ def groups(todo):
             out[h - 1], out[h] = out[h], out[h - 1]
             h -= 1
         if h - 1 == k:
-            out[k:k + 2] = [out[k].merge(out[h])]
-            known.clear()
+            out[k:k + 2] = [merge(out[k], out[h])]
         else:
             k = h
     merged = [sorted(x.index) for x in out if x.kind == "measure"]
