@@ -1,0 +1,36 @@
+# A tag such as v2.1.0 (made by publishing a release on GitHub) runs all tests and then puts the tested wheels on PyPI.
+# PyPI trusts this workflow by its name and environment ("trusted publishing"), so there is no password or token anywhere.
+name: release
+
+on:
+  push:
+    tags: ["v[2-9]*"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  publish:
+    needs: tests
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/superopt-quantum/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: wheel-*
+          path: dist
+          merge-multiple: true
+      - name: Four wheels and the source, all of the tag's version
+        run: |
+          ls -l dist
+          test "$(ls dist/superopt_quantum-"${GITHUB_REF_NAME#v}"-*.whl | wc -l)" = 4
+          test -f dist/superopt_quantum-"${GITHUB_REF_NAME#v}".tar.gz
+          test "$(ls dist | wc -l)" = 5
+      - uses: pypa/gh-action-pypi-publish@release/v1
