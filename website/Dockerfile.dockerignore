@@ -1,0 +1,15 @@
+*
+!pyproject.toml
+!setup.py
+!MANIFEST.in
+!README.md
+!LICENSE
+!superopt
+!docs
+docs/*
+!docs/pypi.md
+!website
+website/deploy*.sh
+**/__pycache__
+superopt/native/*.so
+superopt/native/*.dll
