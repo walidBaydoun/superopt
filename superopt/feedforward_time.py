@@ -93,22 +93,29 @@ def groups(todo):
     def final(x):
         return last.issuperset(x.index)
 
+    known = {}                                              # levels and heights of all items; only a merge changes them, not a new place among items that don't clash
+
+    def place():
+        before, slow = _before(out), [x.kind in ("measure", "reset") for x in out]
+        levels, heights = [], [0] * len(out)
+        for b in before:
+            levels.append(max((levels[p] + slow[p] for p in b), default=0))
+        for j in reversed(range(len(out))):
+            for p in before[j]:
+                heights[p] = max(heights[p], heights[j] + slow[j])
+        known.update((id(x), at) for x, at in zip(out, zip(levels, heights)))
+
     def level(x):
         """How many readouts and resets, one after the other, must come before x."""
-        levels = []
-        for y, before in zip(out, _before(out)):
-            levels.append(max((levels[p] + (out[p].kind in ("measure", "reset")) for p in before), default=0))
-            if y is x:
-                return levels[-1]
+        if not known:
+            place()
+        return known[id(x)][0]
 
     def height(x):
         """How many readouts and resets, one after the other, x is followed by."""
-        heights = [0] * len(out)
-        for j, before in reversed(list(enumerate(_before(out)))):
-            if out[j] is x:
-                return heights[j]
-            for p in before:
-                heights[p] = max(heights[p], heights[j] + (out[j].kind in ("measure", "reset")))
+        if not known:
+            place()
+        return known[id(x)][1]
 
     def joins(a, b):
         """Independent, and not a readout that ends its qubit and can only come on a later level than the other."""
@@ -120,6 +127,7 @@ def groups(todo):
         if not a.clash(b):
             if b.kind == "measure" and joins(a, b):
                 out[k:k + 2] = [a.merge(b)]
+                known.clear()
             else:
                 out[k], out[k + 1] = b, a                   # also: a readout that ends its qubit goes past one that conditionals need
                 k += 1
@@ -140,6 +148,7 @@ def groups(todo):
         while j < len(out) and out[j].kind != "if_else":    # readouts with no conditional written between them
             if out[j].kind == "measure" and joins(out[h], out[j]) and not any(out[j].clash(y) for y in out[h + 1:j]):
                 out[h] = out[h].merge(out.pop(j))
+                known.clear()
             elif out[j].kind == "measure":
                 break
             else:
@@ -152,6 +161,7 @@ def groups(todo):
             h -= 1
         if h - 1 == k:
             out[k:k + 2] = [out[k].merge(out[h])]
+            known.clear()
         else:
             k = h
     merged = [sorted(x.index) for x in out if x.kind == "measure"]
@@ -299,18 +309,21 @@ def length(circ, target, order=None):
     if order is None:
         todo = items(circ)
         order = ordered(todo, groups(todo)) if any(x.kind == "if_else" for x in todo) else todo
-    spans, needed = [span(x) for x in order], set().union(*(x.read for x in order), set())
+    spans = [span(x) for x in order]
     two = [x.kind == "cz" or x.kind == "if_else" and any(i.operation.name == "cz" for b in circ.data[x.index[0]].operation.blocks if b for i in b.data) for x in order]
     used = set()                                                       # bits that a conditional reads, itself or as a copy
     for x in reversed(order):
         if x.kind == "if_else" or x.kind == "store" and x.written & used:
             used |= x.read
     copies = {}                                                        # bit: the copy that wrote it last
+    asked = {}                                                         # bit: the last conditional that reads it, or the last copy of it that one reads
+    for k, x in enumerate(order):
+        if x.kind == "if_else" or x.kind == "store":
+            asked.update(dict.fromkeys(x.read if x.kind == "if_else" else x.read & used, k))
     edges, on, source, conditionals, group = [], {}, {}, [], None      # edges: (from, least step between the two starts) for every item
     for k, x in enumerate(order):
         e, cond = [], x.kind == "if_else"
-        fed = x.kind == "measure" and bool(x.written & needed) and (any(y.kind == "if_else" and y.read & x.written for y in order[k + 1:])
-                                                                    or any(y.kind == "store" and y.read & x.written & used for y in order[k + 1:]))
+        fed = x.kind == "measure" and any(asked.get(b, -1) > k for b in x.written)
         prev = {on[q] for q in x.qubits if q in on}
         for p in prev:
             was, readout = order[p].kind == "if_else", order[p].kind == "measure"
