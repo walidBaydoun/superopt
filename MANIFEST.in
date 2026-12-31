@@ -1,0 +1,8 @@
+include superopt/data/*.npz superopt/data/README.md superopt/native/*.cpp superopt/native/*.c
+prune experiments
+prune report
+prune tests
+prune benchmarks
+prune docs
+include docs/pypi.md
+prune examples

@@ -15,6 +15,18 @@ import numpy as np
 from .circuit import OP_ARGS
 from .enumerate import Alphabet
 
+def uses(codes, offsets, marked):
+    """For every circuit code, whether the circuit has an operation i with marked[i]."""
+    codes, marked, n = np.asarray(codes, dtype=np.int64), np.asarray(marked), len(marked)
+    offsets = np.array([o for o in offsets if o < 2 ** 63], dtype=np.int64)          # the last ones can be larger than any code
+    length = np.searchsorted(offsets, codes, side="right") - 1
+    rest, found = codes - offsets[length], np.zeros(len(codes), bool)
+    for step in range(int(length.max(initial=0))):
+        found |= (step < length) & marked[rest % n]
+        rest = rest // n
+    return found
+
+
 class PackedTable:
     def __init__(self, keys, values, n_qubits, gates="clifford+t"):
         self.alpha = Alphabet(n_qubits, gates)
@@ -70,6 +82,11 @@ class PackedTable:
 
     def __len__(self):
         return len(self._d)
+
+    def without(self, name):
+        """The table without the rules whose right side has an operation `name` ("copy" for a device without copies of bits)."""
+        keep = ~uses(self.values, self.offsets, [op[0] == name for op in self.ops])
+        return PackedTable(self.keys[keep], self.values[keep], self.n_qubits, "clifford+t" if "t" in self.gate_names else "clifford")
 
     # ----- building and storing -----
     @classmethod

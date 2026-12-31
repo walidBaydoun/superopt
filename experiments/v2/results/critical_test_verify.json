@@ -1,0 +1,3379 @@
+{
+ "outputs": 413,
+ "simulated": 398,
+ "largest": 0.6272070065603997,
+ "over_1e-9": [
+  [
+   "dynamic_bqcp_bqcp_random_3_2",
+   [
+    1.3097162243624894e-15,
+    0.2246002308608993
+   ]
+  ],
+  [
+   "dynamic_qiskit_qiskit_random_3_3",
+   [
+    1.4913200882538113e-15,
+    0.6272070065603997
+   ]
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_8",
+   [
+    8.443698756681328e-15,
+    0.3147162434873081
+   ]
+  ],
+  [
+   "blind_veriq_HFVQE_hf_10_2_5",
+   [
+    1.0957497326196634e-10,
+    2.3970641398690714e-06
+   ]
+  ],
+  [
+   "blind_veriq_HFVQE_hf_12_2_5",
+   [
+    4.4942586695939437e-10,
+    1.1662026289236438e-05
+   ]
+  ],
+  [
+   "blind_veriq_qv_quantum_volume_n16_d5_i0",
+   [
+    1.3077604859278739e-05,
+    1.2312442029676061e-05
+   ]
+  ],
+  [
+   "wide_mqt_hhl_20",
+   [
+    9.559543861086499e-09,
+    2.223838720616828e-05
+   ]
+  ]
+ ],
+ "not_simulated": [
+  [
+   "blind_qlin_hand_decode_reset",
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/superopt/experiments/checkpoints/v2/critical/blind_qlin_hand_decode_reset.qpy'"
+  ],
+  [
+   "dynamic_qiskit_qiskit_random_7_3",
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "dynamic_stim_color_code_3_3",
+   "too wide"
+  ],
+  [
+   "blind_qlin_qec_repetition7_1",
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition7_0",
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_dynamarq_steane",
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition9_1",
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition9_0",
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "dynamic_mqt_shors_nine_qubit_code_17",
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "qasmbench_square_root_18",
+   "too wide"
+  ],
+  [
+   "blind_qlin_qec_surface3_0",
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_surface3_1",
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "wide_qiskit_multiplier_cumulative_h18_20",
+   "too wide"
+  ],
+  [
+   "blind_qlin_qec_repetition11_0",
+   "ValueError: a condition that is no parity"
+  ],
+  [
+   "blind_qlin_qec_repetition11_1",
+   "ValueError: a condition that is no parity"
+  ]
+ ],
+ "rows": [
+  {
+   "key": "dynamic_qlin_jeff_iqft_5",
+   "distance": [
+    4.440892098500626e-16,
+    3.7296554733501353e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_dqc_state_injection_T",
+   "distance": [
+    0.0,
+    0.0
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_dqc_state_injection_S",
+   "distance": [
+    2.220446049250313e-16,
+    0.0
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_veriq_veriq_state_injection_T_1",
+   "distance": [
+    1.1102230246251565e-16,
+    1.179069862577986e-18
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_veriq_veriq_state_injection_S_1",
+   "distance": [
+    0.0,
+    5.709679690851788e-17
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qasmbench_qasmbench_ipea_2",
+   "distance": [
+    2.9976021664879227e-15,
+    2.162345518299299e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_3_GD",
+   "distance": [
+    1.0547118733938987e-15,
+    8.023096076392733e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_dqc_teleportation",
+   "distance": [
+    2.7755575615628914e-17,
+    1.942890293094024e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_hand_teleportation",
+   "distance": [
+    1.6653345369377348e-16,
+    1.5265566588595902e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_jeff_teleportation",
+   "distance": [
+    2.7755575615628914e-16,
+    3.209238430557093e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_random_dynamic_3",
+   "distance": [
+    1.627170620466245e-15,
+    1.4883927423881005e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_mqt_mlqae_3",
+   "distance": [
+    1.6793439536655526e-14,
+    1.7198285710059297e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_3_2",
+   "distance": [
+    2.706168622523819e-15,
+    2.2724877535296173e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_3_2",
+   "distance": [
+    1.3097162243624894e-15,
+    0.2246002308608993
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_3_1",
+   "distance": [
+    2.0816681711721685e-15,
+    1.7243151351209463e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_veriq_veriq_teleportation_1",
+   "distance": [
+    1.3877787807814457e-16,
+    8.500145032286355e-17
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_3_1",
+   "distance": [
+    1.366962099069724e-15,
+    1.909232591901927e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_3_3",
+   "distance": [
+    1.4913200882538113e-15,
+    0.6272070065603997
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_3_3",
+   "distance": [
+    3.6637359812630166e-15,
+    3.858025010572419e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ghz_4",
+   "distance": [
+    0.0,
+    1.724457436656085e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_graphstate_4",
+   "distance": [
+    4.163336342344337e-16,
+    4.2240516640035253e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_wstate_4",
+   "distance": [
+    1.3600232051658168e-15,
+    1.8652531325030465e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_bv_4",
+   "distance": [
+    3.3306690738754696e-16,
+    3.3849067110705306e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_dj_4",
+   "distance": [
+    3.885780586188048e-16,
+    6.589780804366896e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qft_4",
+   "distance": [
+    7.216449660063518e-16,
+    6.245004513516506e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qftentangled_4",
+   "distance": [
+    5.672545766444159e-16,
+    9.258544451939965e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qpeexact_4",
+   "distance": [
+    4.440892098500626e-16,
+    1.6363660101416377e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qpeinexact_4",
+   "distance": [
+    8.569533971325427e-16,
+    8.334262099896073e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ae_4",
+   "distance": [
+    3.5309212151335423e-15,
+    2.989362229977033e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qaoa_4",
+   "distance": [
+    1.3617579286417936e-15,
+    1.7095699855751434e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_real_amp_4",
+   "distance": [
+    2.8531457795313853e-15,
+    3.2532570387600046e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_su2_4",
+   "distance": [
+    3.314622881722684e-15,
+    3.3840118207617564e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_two_local_4",
+   "distance": [
+    2.5418171257021727e-15,
+    2.6233355765459265e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qnn_4",
+   "distance": [
+    2.3445871979999033e-15,
+    2.3430693149584236e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_cdkm_ripple_carry_adder_4",
+   "distance": [
+    4.440892098500626e-16,
+    8.595554823465079e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_draper_qft_adder_4",
+   "distance": [
+    1.1102230246251565e-15,
+    6.162605148407607e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vbe_ripple_carry_adder_4",
+   "distance": [
+    2.220446049250313e-16,
+    5.065392549852277e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_modular_adder_4",
+   "distance": [
+    6.661338147750939e-16,
+    8.612902058224847e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_multiplier_4",
+   "distance": [
+    5.551115123125783e-16,
+    1.4029576111962427e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_rg_qft_multiplier_4",
+   "distance": [
+    6.661338147750939e-16,
+    1.6458188978329957e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_randomcircuit_4",
+   "distance": [
+    1.5456386170953351e-15,
+    1.6813468477726301e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_4",
+   "distance": [
+    2.3315107219717552e-15,
+    2.6367796834847468e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_hand_mbqc_chain4",
+   "distance": [
+    6.175615574477433e-16,
+    7.379486561751025e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt11_84",
+   "distance": [
+    1.1102230246251565e-16,
+    8.740483219531474e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_random_dynamic_4",
+   "distance": [
+    1.8153881176097286e-14,
+    1.2711186270220054e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_cutting_gate_cut_4",
+   "distance": [
+    1.908060298302927e-15,
+    2.369307007532573e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_lookup_4",
+   "distance": [
+    7.216449660063518e-16,
+    2.6522830333974606e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qasmbench_qasmbench_inverseqft_4",
+   "distance": [
+    0.0,
+    5.466106896539341e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_4_0",
+   "distance": [
+    1.8886801844697487e-15,
+    1.8492152253912764e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_4_0",
+   "distance": [
+    1.1102230246251565e-16,
+    2.5711490561024214e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_4_1",
+   "distance": [
+    2.2551405187698492e-15,
+    2.6237692574149207e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_4_2",
+   "distance": [
+    3.804248582817138e-15,
+    3.866698627952303e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_3",
+   "distance": [
+    8.881784197001252e-16,
+    1.2388282123690668e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_tof_3",
+   "distance": [
+    3.3306690738754696e-16,
+    5.21139135071854e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_mod5_4",
+   "distance": [
+    6.661338147750939e-16,
+    7.758375152405837e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Ourense_5QBT_4CYC_4GN_1_0P2_0",
+   "distance": [
+    0.0,
+    1.240848574545448e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n5_d3_i0",
+   "distance": [
+    6.166291435794058e-15,
+    6.275978814331701e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Ourense_5QBT_16CYC_16GN_1_0P2_0",
+   "distance": [
+    2.220446049250313e-16,
+    1.9935462051495058e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_long_range_cnot3",
+   "distance": [
+    2.7755575615628914e-16,
+    3.2605940381491214e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_hand_decode_reset",
+   "distance": null,
+   "method": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/superopt/experiments/checkpoints/v2/critical/blind_qlin_hand_decode_reset.qpy'"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition3_1",
+   "distance": [
+    4.440892098500626e-16,
+    1.7650253517458906e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition3_0",
+   "distance": [
+    4.440892098500626e-16,
+    1.7975998235299024e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_hand_repetition3",
+   "distance": [
+    2.220446049250313e-16,
+    1.1666015375944028e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_alu_v3_34",
+   "distance": [
+    0.0,
+    8.585596925466145e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_alu_v2_31",
+   "distance": [
+    9.992007221626409e-16,
+    8.020790492414976e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt5_76",
+   "distance": [
+    2.220446049250313e-16,
+    1.1450856368021676e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt13_v1_93",
+   "distance": [
+    7.771561172376096e-16,
+    1.3317884868347277e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4mod5_v0_19",
+   "distance": [
+    5.551115123125783e-16,
+    4.3847632286402484e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4mod5_v1_24",
+   "distance": [
+    5.551115123125783e-16,
+    1.182971190453921e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt5_77",
+   "distance": [
+    1.9984014443252818e-15,
+    2.8013654378558682e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_one_two_three_v0_98",
+   "distance": [
+    7.771561172376096e-16,
+    2.4039226401222878e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_alu_v1_29",
+   "distance": [
+    2.220446049250313e-16,
+    9.60569627316071e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_alu_v1_28",
+   "distance": [
+    2.220446049250313e-16,
+    5.119173781872555e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_mod5d1_63",
+   "distance": [
+    5.551115123125783e-16,
+    6.41275872697573e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4mod7_v1_96",
+   "distance": [
+    1.5543122344752192e-15,
+    2.899480374335437e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_decod24_v1_41",
+   "distance": [
+    6.661338147750939e-16,
+    1.6976314201430636e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_mod10_171",
+   "distance": [
+    3.774758283725532e-15,
+    4.8443577041533236e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt5_75",
+   "distance": [
+    4.440892098500626e-16,
+    1.5696311231113337e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_alu_v2_33",
+   "distance": [
+    4.440892098500626e-16,
+    1.1576942549263623e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt13_91",
+   "distance": [
+    6.661338147750939e-16,
+    1.5749125952218684e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_one_two_three_v3_101",
+   "distance": [
+    7.771561172376096e-16,
+    1.1759471598126473e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt11_83",
+   "distance": [
+    1.1102230246251565e-16,
+    1.8792960851181306e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_decod24_v3_45",
+   "distance": [
+    2.220446049250313e-15,
+    3.1569782281733443e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_integer_comparator_2s_6",
+   "distance": [
+    5.551115123125783e-16,
+    8.054507730758842e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_measured_uncompute_3_6",
+   "distance": [
+    4.109559914589056e-15,
+    4.0505793164058446e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_cutting_wire_cut_4",
+   "distance": [
+    1.6453852169640015e-15,
+    1.9036015168685805e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_3_ahead",
+   "distance": [
+    9.072603779358701e-16,
+    8.679309441289584e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_semi_adder_2",
+   "distance": [
+    3.608224830031759e-16,
+    9.854969996254872e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qasmbench_shor_n5_5",
+   "distance": [
+    2.366162821232365e-15,
+    2.733205330624254e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_openqasm_chain_teleport_2",
+   "distance": [
+    6.730727086790012e-16,
+    5.022024462952857e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_5",
+   "distance": [
+    3.9044017585004864e-15,
+    4.935234079045392e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_2",
+   "distance": [
+    1.294103713078698e-15,
+    1.6896206656014101e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_3",
+   "distance": [
+    2.7076865055652988e-15,
+    2.6424175347816714e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_5_1",
+   "distance": [
+    1.1102230246251565e-16,
+    3.6987132729329713e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_4",
+   "distance": [
+    3.6491568501748756e-15,
+    2.9400310311289424e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_3_2",
+   "distance": [
+    1.809126850063625e-15,
+    2.042196435830118e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_4_3_3",
+   "distance": [
+    2.1419498119623626e-15,
+    2.3982009954293115e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_5_1",
+   "distance": [
+    6.194697532713178e-15,
+    6.289239962153914e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_5_1",
+   "distance": [
+    2.4224600190386747e-15,
+    2.9524993561125257e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_toffoli_3",
+   "distance": [
+    8.049116928532385e-16,
+    9.591232242600444e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_5_0",
+   "distance": [
+    4.801714581503802e-15,
+    3.913536161803677e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_5_0",
+   "distance": [
+    1.9532986339498848e-15,
+    1.870221642483183e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_from_2",
+   "distance": [
+    2.220446049250313e-16,
+    1.4604140614788101e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_5_3",
+   "distance": [
+    5.750630675939292e-15,
+    6.025812584359227e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_lookup_3",
+   "distance": [
+    3.608224830031759e-16,
+    6.830343455343038e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_5_2",
+   "distance": [
+    3.600418574389863e-15,
+    4.2630829422130034e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qasmbench_qasmbench_qec_sm_5",
+   "distance": [
+    1.1102230246251565e-16,
+    2.028053334803911e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_negate_2",
+   "distance": [
+    2.498001805406602e-16,
+    4.34607523038498e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_dqc_bitflip_code",
+   "distance": [
+    2.220446049250313e-16,
+    1.0408340855860843e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt12_v0_88",
+   "distance": [
+    1.3322676295501878e-15,
+    3.028707155842842e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt4_v1_74",
+   "distance": [
+    2.55351295663786e-15,
+    5.418260538589572e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_4gt4_v0_79",
+   "distance": [
+    1.1102230246251565e-15,
+    3.3529062174320276e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_xor5_254",
+   "distance": [
+    0.0,
+    2.0713598732619026e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_decod24_bdd_294",
+   "distance": [
+    9.992007221626409e-16,
+    1.1362761194379054e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_mod5adder_127",
+   "distance": [
+    9.769962616701378e-15,
+    1.0485475295986975e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_n_dirty_m15_6",
+   "distance": [
+    4.440892098500626e-16,
+    1.845753239815243e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_1_clean_kg24_6",
+   "distance": [
+    9.992007221626409e-16,
+    1.638684075034067e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_pauli_feature_map_6",
+   "distance": [
+    1.9492701452527433e-15,
+    3.1015500497749704e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_hidden_linear_function_6",
+   "distance": [
+    5.672545766444159e-16,
+    7.298035873543052e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_fermi_hubbard_6",
+   "distance": [
+    4.3298697960381105e-15,
+    3.963790110403572e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_cnot_kms_6",
+   "distance": [
+    2.220446049250313e-16,
+    6.344489726379557e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_quantum_volume_6",
+   "distance": [
+    2.646266452493995e-14,
+    2.6267589449055495e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_random_clifford_6",
+   "distance": [
+    7.91033905045424e-16,
+    1.2225912624408593e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_clifford_layers_6",
+   "distance": [
+    2.373101715136272e-15,
+    2.898370562651187e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_phase_gradient_iqp_6",
+   "distance": [
+    7.671814572507429e-16,
+    9.92912349562225e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_grover_operator_6",
+   "distance": [
+    3.4590386110977533e-15,
+    1.9881557337952938e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_state_preparation_6",
+   "distance": [
+    1.162736356849492e-14,
+    1.0894344644072837e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_cycle_walk_6",
+   "distance": [
+    2.0993948766923065e-15,
+    4.5619060016089535e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_random_blocks_6_3",
+   "distance": [
+    4.440892098500626e-16,
+    3.191891195797325e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_fourier_2_ahead",
+   "distance": [
+    5.620504062164855e-16,
+    9.535964682824694e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_4_2",
+   "distance": [
+    1.960785452291547e-15,
+    1.9416434605956656e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_5_3_4",
+   "distance": [
+    2.2288011822420295e-15,
+    2.1047481249189537e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_2",
+   "distance": [
+    3.7470027081099033e-16,
+    3.3143975709587145e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_6_2",
+   "distance": [
+    8.326672684688674e-17,
+    2.50142330566153e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_veriq_veriq_phaseflip_code_1",
+   "distance": [
+    2.8449465006019636e-16,
+    3.9497485143646927e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_6_0",
+   "distance": [
+    7.041296799098484e-15,
+    3.177132493724366e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_6_0",
+   "distance": [
+    2.660603146870764e-15,
+    2.5680766293747137e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_veriq_veriq_bitflip_code_1",
+   "distance": [
+    2.220446049250313e-16,
+    1.2067596239817675e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_6_1",
+   "distance": [
+    9.950400963257278e-15,
+    9.881499915195824e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_6_1",
+   "distance": [
+    4.281107803330575e-15,
+    4.677248172102466e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_6_3",
+   "distance": [
+    5.586243273514313e-15,
+    5.273993047838488e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_hwb6",
+   "distance": [
+    4.218847493575595e-15,
+    3.382673944215687e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_tof_4",
+   "distance": [
+    7.771561172376096e-16,
+    2.139107288557084e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_4",
+   "distance": [
+    1.4432899320127035e-15,
+    2.6161242689052484e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n7_d5_i0",
+   "distance": [
+    1.3806279592341354e-14,
+    1.325133865128853e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_cnot_ladder4",
+   "distance": [
+    4.371503159461554e-16,
+    4.355340712036758e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_C17_204",
+   "distance": [
+    4.6629367034256575e-15,
+    9.02099354163759e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_rd53_130",
+   "distance": [
+    1.0103029524088925e-14,
+    1.361671301852291e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_ham7_104",
+   "distance": [
+    2.7755575615628914e-15,
+    5.183174316268176e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_n_dirty_i15_6",
+   "distance": [
+    1.3322676295501878e-15,
+    1.863315986919336e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_adder_qft_d00_6",
+   "distance": [
+    1.1102230246251565e-16,
+    5.86946128010726e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_pauli_gadget_6_3_4",
+   "distance": [
+    2.0712598303163077e-15,
+    2.5292268279741847e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_1_ahead",
+   "distance": [
+    9.935628708657163e-16,
+    1.262580534913682e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_3",
+   "distance": [
+    1.1093556628871681e-15,
+    1.0918771380205756e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_cutting_wire_cut_6",
+   "distance": [
+    1.8310168919261072e-14,
+    1.0250155758895207e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_openqasm_chain_teleport_3",
+   "distance": [
+    4.974319567363494e-16,
+    8.313899427844079e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_4_2",
+   "distance": [
+    2.4208066107256343e-15,
+    2.0751358530829433e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_4_3",
+   "distance": [
+    4.0501727405911625e-15,
+    3.98509350518772e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_2_3",
+   "distance": [
+    5.551115123125783e-17,
+    4.74503770779633e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_6_4_3",
+   "distance": [
+    2.825485071605849e-15,
+    2.9826198477168886e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_7_1",
+   "distance": [
+    3.4183132669937666e-15,
+    3.259949446076261e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_7_1",
+   "distance": [
+    1.4701557048111977e-14,
+    1.3633517058353473e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_wide_adder_2",
+   "distance": [
+    1.3877787807814457e-16,
+    5.256128450483057e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_fourier_7",
+   "distance": [
+    3.3306690738754696e-16,
+    6.374900393769984e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_7_3",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_7_0",
+   "distance": [
+    2.413488246061357e-15,
+    2.3536944962487816e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_ghz_8",
+   "distance": [
+    2.7755575615628914e-16,
+    2.791947340450496e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_graphstate_8",
+   "distance": [
+    2.458970527197124e-16,
+    5.838699749377563e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_wstate_8",
+   "distance": [
+    3.670674875166924e-15,
+    3.458366723126927e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_bv_8",
+   "distance": [
+    5.551115123125783e-16,
+    7.861521118727203e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_dj_8",
+   "distance": [
+    1.1657341758564144e-15,
+    1.323881156339423e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qftentangled_8",
+   "distance": [
+    1.5184752233889554e-15,
+    1.2938229216566833e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qpeinexact_8",
+   "distance": [
+    1.2764244414036063e-15,
+    9.232887823967632e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_real_amp_8",
+   "distance": [
+    5.83803538437934e-15,
+    6.322054111174774e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_vqe_su2_8",
+   "distance": [
+    6.5420953905353206e-15,
+    6.7834506525918555e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_qnn_8",
+   "distance": [
+    4.725190131037941e-15,
+    4.160199594052197e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_cdkm_ripple_carry_adder_8",
+   "distance": [
+    3.3306690738754696e-16,
+    1.6241348543832856e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_draper_qft_adder_8",
+   "distance": [
+    7.771561172376096e-16,
+    3.0596185307540935e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_modular_adder_8",
+   "distance": [
+    4.440892098500626e-16,
+    1.6254358969902682e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_8_1_3",
+   "distance": [
+    1.6315254498855375e-14,
+    1.5998541694779396e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_8",
+   "distance": [
+    6.292384148454122e-15,
+    6.022959908591474e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_rd53_251",
+   "distance": [
+    1.3322676295501878e-14,
+    1.489323571773557e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_rd53_138",
+   "distance": [
+    1.3322676295501878e-15,
+    2.618277888257878e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_f2_232",
+   "distance": [
+    1.3766765505351941e-14,
+    1.711148292617969e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_cm82a_208",
+   "distance": [
+    6.661338147750939e-15,
+    8.255359767671335e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_multiplier_cumulative_h18_6",
+   "distance": [
+    1.887379141862766e-15,
+    3.519340941308426e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_measured_uncompute_6_2",
+   "distance": [
+    1.7763568394002505e-15,
+    2.0261570199409107e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_select_8",
+   "distance": [
+    1.474514954580286e-15,
+    2.1633872269629466e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_random_dynamic_8",
+   "distance": [
+    8.443698756681328e-15,
+    0.3147162434873081
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_constant_3",
+   "distance": [
+    6.522560269672795e-16,
+    1.7786705098956756e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ansatz_2_ahead",
+   "distance": [
+    1.0750948742366262e-15,
+    1.2205677007298688e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_cutting_gate_cut_8",
+   "distance": [
+    4.582900458496383e-15,
+    4.7846540673966795e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_long_range_cnot_6",
+   "distance": [
+    3.5735303605122226e-16,
+    6.538097136943929e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "distance": [
+    3.7470027081099033e-16,
+    8.294969637598723e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_2",
+   "distance": [
+    3.122502256758253e-16,
+    4.495413480133102e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_6_2",
+   "distance": [
+    1.661575226046808e-15,
+    2.0375895559789e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_8_3",
+   "distance": [
+    8.465450562766819e-16,
+    8.412661351911562e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_8_0",
+   "distance": [
+    3.826654721854382e-15,
+    4.675577823130481e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_8_0",
+   "distance": [
+    8.835922445105115e-15,
+    8.835922445105115e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_veriq_veriq_qft_8",
+   "distance": [
+    1.5439038936193583e-15,
+    1.651438961438028e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_8_3",
+   "distance": [
+    1.0257071782909539e-14,
+    1.021112448068573e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_graphix_pattern_layers_2_ahead",
+   "distance": [
+    9.518210872250243e-16,
+    1.103629720163729e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "mqt_hrs_cumulative_multiplier_9",
+   "distance": [
+    2.120525977034049e-14,
+    2.5534641675400982e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_mod_mult_55",
+   "distance": [
+    1.9984014443252818e-15,
+    1.6723946541248688e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_5",
+   "distance": [
+    1.3322676295501878e-15,
+    2.3555771609191524e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_tof_5",
+   "distance": [
+    2.4424906541753444e-15,
+    3.15380207762346e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_9_GD",
+   "distance": [
+    2.527492104498208e-15,
+    2.2843631554501226e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_fanout4",
+   "distance": [
+    1.249000902703301e-16,
+    7.020459049096561e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition5_0",
+   "distance": [
+    4.440892098500626e-16,
+    4.605575832599481e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition5_1",
+   "distance": [
+    0.0,
+    3.550686868301304e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_pauli_gadget_8_4_3",
+   "distance": [
+    2.338407245616736e-15,
+    2.1441182163073336e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_logical_teleport_3",
+   "distance": [
+    1.8041124150158794e-16,
+    3.859217632962153e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_5_2",
+   "distance": [
+    2.7692691889624754e-15,
+    2.7542936464550194e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_cnot_ladder_5",
+   "distance": [
+    6.626643678231403e-16,
+    7.477896967145398e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_multi_and_5",
+   "distance": [
+    1.9290125052862095e-15,
+    1.2513326892813218e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_7_ahead",
+   "distance": [
+    1.1868761182198817e-15,
+    1.051012033480292e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "distance": [
+    5.828670879282072e-16,
+    1.6336462223351592e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_cutting_wire_cut_8",
+   "distance": [
+    4.11241592439874e-15,
+    4.317627417093207e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_8_4_4",
+   "distance": [
+    3.866929020913956e-15,
+    3.9299749007879554e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_3",
+   "distance": [
+    3.3176586478056436e-16,
+    4.54865215944591e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_and_ladder_5",
+   "distance": [
+    1.2004286453759505e-15,
+    1.925157312168169e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_veriq_veriq_pe_8",
+   "distance": [
+    1.3322676295501878e-15,
+    2.1025764419660766e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_toffoli_5",
+   "distance": [
+    1.0894063429134349e-15,
+    1.1447074948040541e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n10_d15_i0",
+   "distance": [
+    7.44771023756456e-14,
+    7.491607489768931e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_10_2_5",
+   "distance": [
+    1.0957497326196634e-10,
+    2.3970641398690714e-06
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_10_AG",
+   "distance": [
+    2.0911007300727924e-15,
+    1.4962572315451199e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_10_1_3",
+   "distance": [
+    2.334851093158128e-14,
+    2.3730519787706598e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_sys6_v0_111",
+   "distance": [
+    1.3322676295501878e-15,
+    3.595158489396417e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_revlib_rd73_140",
+   "distance": [
+    1.4432899320127035e-15,
+    3.888515537021088e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_weighted_sum_carry_6",
+   "distance": [
+    4.6629367034256575e-15,
+    5.46570345877241e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_noaux_hp24_10",
+   "distance": [
+    4.218847493575595e-15,
+    5.3298134296675345e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_noaux_v24_10",
+   "distance": [
+    5.218048215738236e-15,
+    1.1583626349287509e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcmt_vchain_10",
+   "distance": [
+    1.4432899320127035e-15,
+    2.2376752360507274e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_ising_2d_10",
+   "distance": [
+    3.5955998039529334e-15,
+    3.798858594536404e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_cnot_pmh_10",
+   "distance": [
+    1.6653345369377348e-15,
+    2.2737018519603e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_quantum_volume_10",
+   "distance": [
+    5.131646196437087e-14,
+    5.151316429642612e-14
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_real_amplitudes_full_10",
+   "distance": [
+    3.8877355893208305e-15,
+    8.169937046384248e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_clifford_layers_10",
+   "distance": [
+    6.503369891219801e-15,
+    6.930389057842085e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_grover_operator_10",
+   "distance": [
+    9.334926494991569e-15,
+    9.707397375085386e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_random_blocks_10_2",
+   "distance": [
+    4.440892098500626e-16,
+    6.938893903907228e-17
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_stim_color_code_3_4",
+   "distance": [
+    2.8102520310824275e-16,
+    5.31832525675523e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_2_ahead",
+   "distance": [
+    8.023638177478976e-16,
+    9.672375103815262e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_stim_color_code_3_2",
+   "distance": [
+    4.579669976578771e-16,
+    1.4744960448178928e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_stim_color_code_3_3",
+   "distance": null,
+   "method": "too wide"
+  },
+  {
+   "key": "dynamic_cutting_gate_cut_10",
+   "distance": [
+    4.764664462899934e-15,
+    4.890207759715599e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+   "distance": [
+    9.08995101411847e-16,
+    9.312817967964849e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_10_4",
+   "distance": [
+    4.144254384108592e-15,
+    3.2350456633035534e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_greater_than_ab_2",
+   "distance": [
+    2.914335439641036e-16,
+    8.066056686183818e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_hamming_weight_4",
+   "distance": [
+    5.967448757360216e-16,
+    7.226249193511459e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_equal_2",
+   "distance": [
+    4.926614671774132e-16,
+    9.524642609163847e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_wide_adder_3",
+   "distance": [
+    1.6653345369377348e-16,
+    8.838398951224523e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_mod_red_21",
+   "distance": [
+    3.219646771412954e-15,
+    4.510396552421075e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_11_GD",
+   "distance": [
+    2.876767834364413e-15,
+    3.055074609273658e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_qlin_dynamarq_five_qubit_code",
+   "distance": [
+    1.9650080174127282e-15,
+    2.3900723695115257e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_mcx_n_clean_m15_10",
+   "distance": [
+    1.9984014443252818e-15,
+    3.1281449413124613e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "parity_adder_qft_d00_10",
+   "distance": [
+    3.1086244689504383e-15,
+    3.40285254141233e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_5",
+   "distance": [
+    3.972516759986888e-16,
+    6.406231460207087e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_toffoli_1_ahead",
+   "distance": [
+    1.2467240781410815e-15,
+    1.6043383841518624e-15
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "distance": [
+    2.1510571102112408e-16,
+    8.280966465740733e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_constant_4",
+   "distance": [
+    3.2612801348363973e-16,
+    9.612798509360353e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_4",
+   "distance": [
+    4.371503159461554e-16,
+    9.93596857745262e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_3",
+   "distance": [
+    2.2898349882893854e-16,
+    4.2040866077946903e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_negate_4",
+   "distance": [
+    3.3306690738754696e-16,
+    8.894377901886183e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_hamming_weight_5",
+   "distance": [
+    2.7755575615628914e-16,
+    6.780802126802276e-16
+   ],
+   "method": "branches"
+  },
+  {
+   "key": "blind_feynman_gf2_4_mult",
+   "distance": [
+    3.885780586188052e-15,
+    3.942558264598571e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_12_1_3",
+   "distance": [
+    1.2279365857586051e-15,
+    2.8332745675676274e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_12_2_5",
+   "distance": [
+    4.4942586695939437e-10,
+    1.1662026289236438e-05
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_revlib_sym9_146",
+   "distance": [
+    3.996802888650572e-15,
+    3.339408540195842e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_multiplier_qft_r17_10",
+   "distance": [
+    8.781864124784992e-14,
+    8.806385875871903e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "distance": [
+    8.945968965612396e-15,
+    8.826386007385183e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ansatz_3_ahead",
+   "distance": [
+    1.161197890907394e-15,
+    1.0144483740044024e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_mqt_teleportation_12",
+   "distance": [
+    1.5699247457590104e-16,
+    4.127704048533513e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_1",
+   "distance": [
+    1.3439837892766093e-15,
+    1.4369909979702265e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_graphix_pattern_qaoa_3_ahead",
+   "distance": [
+    1.742583941727327e-15,
+    1.6215338809000637e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_greater_than_2",
+   "distance": [
+    1.2059797604990763e-14,
+    1.1076806044452447e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_gcm_13",
+   "distance": [
+    2.275957200481571e-15,
+    1.7208456881689926e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_multiply_13",
+   "distance": [
+    1.8873791418627677e-15,
+    1.6774776012695725e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n13_d5_i0",
+   "distance": [
+    1.1099510266293615e-14,
+    1.146599138929687e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_rand_cliff_rand_cliff_13_GD",
+   "distance": [
+    3.891016605054795e-14,
+    3.9060822807186715e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_qlin_qec_repetition7_1",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition7_0",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "parity_revlib_ising_model_13",
+   "distance": [
+    1.206630899882261e-14,
+    1.0471336966138541e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_long_range_cnot_sparse_6",
+   "distance": [
+    1.97758476261356e-16,
+    5.76423602897293e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_6",
+   "distance": [
+    2.42861286636754e-16,
+    7.63049440253415e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_ghz_reset_13",
+   "distance": [
+    1.3314870039859983e-14,
+    1.264962602438577e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_bv_14",
+   "distance": [
+    2.220446049250319e-16,
+    7.799017381401874e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_qlin_dynamarq_steane",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "parity_revlib_cm42a_207",
+   "distance": [
+    1.4577228313328305e-13,
+    1.4173129918585156e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_long_range_cnot_12",
+   "distance": [
+    2.601543112878968e-16,
+    6.352387500689889e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_csla_mux_3",
+   "distance": [
+    2.0539125955565396e-14,
+    2.1354126326443088e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_gf2_5_mult",
+   "distance": [
+    4.596323321948148e-14,
+    4.5861331126244724e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_ghz_fusion_2_7",
+   "distance": [
+    3.941291737419306e-15,
+    2.581268532253489e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_logical_teleport_5",
+   "distance": [
+    9.403935963270271e-15,
+    9.06202603191339e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_cnot_ladder_8",
+   "distance": [
+    3.4152368433293398e-15,
+    2.2273893292794184e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_7",
+   "distance": [
+    7.634951698642922e-15,
+    7.282489737891487e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_ghz_16",
+   "distance": [
+    5.440092820663267e-15,
+    4.464155157160565e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_graphstate_16",
+   "distance": [
+    2.5116288714620294e-15,
+    5.675199175733591e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_bv_16",
+   "distance": [
+    1.110223024625157e-15,
+    7.923530245340749e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_qpeexact_16",
+   "distance": [
+    5.895284260759581e-14,
+    5.629687607750147e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_ae_16",
+   "distance": [
+    5.248424368955501e-14,
+    5.069241325135072e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_multiplier_16",
+   "distance": [
+    1.7419399256368721e-13,
+    1.7631332490189184e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_rg_qft_multiplier_16",
+   "distance": [
+    1.505462421391713e-13,
+    1.530915456524843e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "mqt_randomcircuit_16",
+   "distance": [
+    4.100654972352386e-13,
+    4.1233028840725707e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_alu_v4_36",
+   "distance": [
+    7.105427357601002e-15,
+    6.836992654972371e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_cm152a_212",
+   "distance": [
+    7.160938508832265e-14,
+    7.610314753584675e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_hwb4_49",
+   "distance": [
+    1.6875389974302383e-14,
+    1.6333677930342552e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_sym6_316",
+   "distance": [
+    2.964295475749168e-14,
+    2.887651903400716e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_dc1_220",
+   "distance": [
+    1.6875389974302387e-13,
+    1.7148541711222264e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4gt11_82",
+   "distance": [
+    2.3314683517128287e-15,
+    1.9959960991306844e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_cnt3_5_180",
+   "distance": [
+    3.9634961979118095e-14,
+    3.9357888948772184e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_con1_216",
+   "distance": [
+    8.759659664292486e-14,
+    8.749930395793672e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_rd53_311",
+   "distance": [
+    2.3425705819590806e-14,
+    2.236688194868897e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_decod24_v2_43",
+   "distance": [
+    1.7763568394002505e-15,
+    1.6505788159796884e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_mod8_10_177",
+   "distance": [
+    2.5646151868841126e-14,
+    2.620722531936712e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_z4_268",
+   "distance": [
+    3.040900864448306e-13,
+    3.102866490864061e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_one_two_three_v2_100",
+   "distance": [
+    4.4408920985006285e-15,
+    4.6307027214170226e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_ham3_102",
+   "distance": [
+    1.5543122344752194e-15,
+    1.19120666522802e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_pm1_249",
+   "distance": [
+    1.48991929904696e-13,
+    1.4904907963263929e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4_49_16",
+   "distance": [
+    1.3988810110276976e-14,
+    1.3150930493704922e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4gt4_v0_72",
+   "distance": [
+    1.1657341758564147e-14,
+    1.1066889619072215e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_mini_alu_305",
+   "distance": [
+    1.0880185641326536e-14,
+    9.878549342499857e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_ex3_229",
+   "distance": [
+    2.664535259100376e-14,
+    2.7331469759464868e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4gt12_v0_86",
+   "distance": [
+    2.1094237467877984e-14,
+    2.0756298176282284e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4mod5_v1_22",
+   "distance": [
+    4.440892098500641e-16,
+    3.581189583043892e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_sf_274",
+   "distance": [
+    3.808064974464288e-14,
+    3.772061152555361e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_miller_11",
+   "distance": [
+    1.7763568394002532e-15,
+    1.5634518398892296e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_majority_239",
+   "distance": [
+    4.2965631052993564e-14,
+    4.414080147119572e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_3_17_13",
+   "distance": [
+    2.220446049250313e-15,
+    1.4781489705208466e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_rd32_270",
+   "distance": [
+    2.3314683517128287e-15,
+    1.5125522476755039e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_ex2_227",
+   "distance": [
+    2.8754776337791554e-14,
+    2.845385569426964e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_4mod7_v0_94",
+   "distance": [
+    8.326672684688676e-15,
+    7.874746248889227e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_mod5mils_65",
+   "distance": [
+    1.6653345369377378e-15,
+    8.577685830791183e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_decod24_enable_126",
+   "distance": [
+    2.1316282072803015e-14,
+    2.1237983514250854e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_revlib_squar5_261",
+   "distance": [
+    1.9428902930940247e-13,
+    1.9724546523548527e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_16",
+   "distance": [
+    3.165870343657673e-14,
+    2.942091015256665e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_qv_quantum_volume_n16_d5_i0",
+   "distance": [
+    1.3077604859278739e-05,
+    1.2312442029676061e-05
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_revlib_ising_model_16",
+   "distance": [
+    1.7192676441492454e-14,
+    2.0799591580929718e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_ham15_low",
+   "distance": [
+    1.2168044349891716e-13,
+    1.2101441038322576e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_ham15_med",
+   "distance": [
+    1.2989609388114334e-13,
+    1.2968933349928005e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_qlin_qec_repetition9_1",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition9_0",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "wide_veriq_hwb13ps",
+   "distance": [
+    3.1064040229011905e-13,
+    3.0942943342664455e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_mqt_shors_nine_qubit_code_17",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_8",
+   "distance": [
+    1.4067987362054515e-14,
+    1.2840428541479298e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_square_root_18",
+   "distance": null,
+   "method": "too wide"
+  },
+  {
+   "key": "blind_feynman_gf2_6_mult",
+   "distance": [
+    9.35918009759007e-14,
+    9.369928567668416e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_qlin_qec_surface3_0",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_surface3_1",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "wide_veriq_hwb14ps",
+   "distance": [
+    2.587929870401241e-13,
+    2.582731380631485e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_adder_ripple_c04_18",
+   "distance": [
+    2.1094237467877977e-14,
+    2.1311456363014764e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_mcx_1_clean_b95_18",
+   "distance": [
+    6.217248937900877e-14,
+    6.302939405436493e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_mcx_2_clean_kg24_18",
+   "distance": [
+    2.864375403532904e-14,
+    2.9001169464934676e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_pauli_two_design_18",
+   "distance": [
+    1.6822667038846732e-15,
+    2.2548441260380883e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_heisenberg_2d_18",
+   "distance": [
+    1.4474795221577916e-14,
+    1.2268560496520923e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_random_pauli_strings_18",
+   "distance": [
+    6.063542905464644e-14,
+    6.03379966627918e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_random_clifford_18",
+   "distance": [
+    1.1162202847070954e-13,
+    1.1205056177267644e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_phase_gradient_iqp_18",
+   "distance": [
+    8.60954363119473e-14,
+    8.411694063839039e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_dicke_exchange_18",
+   "distance": [
+    7.518291544883482e-15,
+    7.942103086838326e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_bv_19",
+   "distance": [
+    7.549516567451064e-15,
+    4.5837488836079956e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_tof_10",
+   "distance": [
+    1.0436096431476473e-14,
+    9.926965379150666e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_10",
+   "distance": [
+    3.0420110874729296e-14,
+    3.0667965315882844e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "parity_ghz_fusion_4_4",
+   "distance": [
+    4.2396641752873165e-15,
+    1.6653345369377348e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_9",
+   "distance": [
+    1.3910097032554525e-14,
+    1.3091467229373569e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_4_4",
+   "distance": [
+    7.528699885739343e-15,
+    5.629066651243022e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_veriq_qubit_mapping_Tokyo_20QBT_16CYC_32GN_1_0P2_0",
+   "distance": [
+    2.3800406090401793e-15,
+    1.584427575330959e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qualtran_qrom_20",
+   "distance": [
+    1.1712852909795402e-13,
+    1.1617857851274874e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_mcx_n_clean_m15_20",
+   "distance": [
+    1.942890293094024e-14,
+    1.850466447288542e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_veriq_permanent3x3p3",
+   "distance": [
+    3.073097332162435e-13,
+    3.083206477672221e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_mcmt_vchain_20",
+   "distance": [
+    9.325873406851315e-15,
+    8.757412277739913e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qualtran_less_than_constant_20",
+   "distance": [
+    4.3298697960381105e-14,
+    4.3670451593672306e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_veriq_mod1024adder",
+   "distance": [
+    3.117506253147441e-13,
+    3.120414402254771e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_mcx_1_clean_kg24_20",
+   "distance": [
+    3.108624468950439e-14,
+    3.1129153713926235e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_multiplier_cumulative_h18_20",
+   "distance": null,
+   "method": "too wide"
+  },
+  {
+   "key": "wide_qualtran_comparator_20",
+   "distance": [
+    5.129230373768223e-14,
+    5.125009756748785e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_mcx_1_dirty_kg24_20",
+   "distance": [
+    5.229150445984488e-14,
+    5.3532161970340587e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_multiplier_qft_r17_20",
+   "distance": [
+    3.09530179265494e-13,
+    3.086292297946406e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_mcx_2_clean_kg24_20",
+   "distance": [
+    3.297362383136715e-14,
+    3.226770598372014e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_mcx_n_dirty_m15_20",
+   "distance": [
+    2.4313884239290935e-14,
+    2.3052270697521177e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_adder_ripple_c04_20",
+   "distance": [
+    3.108624468950438e-14,
+    2.949899194174457e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_mcx_2_dirty_kg24_20",
+   "distance": [
+    5.351274978693255e-14,
+    5.2693820279880397e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_pauli_two_design_20",
+   "distance": [
+    1.8019213404890477e-15,
+    2.3883177772492678e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_heisenberg_2d_20",
+   "distance": [
+    2.47827823943123e-14,
+    2.2681520248225334e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_mqt_bmw_quark_copula_20",
+   "distance": [
+    8.320215174176239e-14,
+    8.273102326574035e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_pennylane_random_layers_20",
+   "distance": [
+    2.6222233631340008e-14,
+    2.499543872916127e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_mqt_hhl_20",
+   "distance": [
+    9.559543861086499e-09,
+    2.223838720616828e-05
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_cz_depth_line_20",
+   "distance": [
+    2.3869795029440866e-14,
+    2.3862254837024054e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_pennylane_particle_conserving_u2_20",
+   "distance": [
+    1.0547118733939019e-14,
+    1.186201700852721e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_random_iqp_20",
+   "distance": [
+    8.637008286098313e-14,
+    8.503570676756718e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_tket_pf1_20_before",
+   "distance": [
+    5.107076884322791e-15,
+    4.191641229932891e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_cnot_pmh_20",
+   "distance": [
+    1.5898393712632242e-13,
+    1.5905783946171546e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_pennylane_qaoa_embedding_20",
+   "distance": [
+    1.4389712418762875e-13,
+    1.8090185826447805e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_pennylane_fermionic_double_20",
+   "distance": [
+    1.2212453270876725e-14,
+    1.2869525768294107e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_hidden_linear_function_20",
+   "distance": [
+    4.2522516354549337e-14,
+    4.0998290992841624e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_cnot_kms_20",
+   "distance": [
+    8.415490526658687e-14,
+    8.564910962286952e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_pennylane_swap_network_20",
+   "distance": [
+    4.3298697960381105e-14,
+    4.0431412538157555e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_mqt_bmw_quark_cardinality_20",
+   "distance": [
+    5.837139607227593e-13,
+    6.196236596905919e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_pennylane_particle_conserving_u1_20",
+   "distance": [
+    9.992007221626462e-16,
+    2.27770908724271e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_pauli_feature_map_20",
+   "distance": [
+    5.621582752246972e-15,
+    2.7806136965225837e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_pennylane_strongly_entangling_20",
+   "distance": [
+    4.1501856490546875e-14,
+    4.131569537537576e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_zz_feature_map_20",
+   "distance": [
+    2.1681907867891824e-15,
+    6.483244804104611e-16
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_pennylane_simplified_two_design_20",
+   "distance": [
+    3.2047645208653004e-15,
+    3.61845081195353e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_fermi_hubbard_20",
+   "distance": [
+    2.2204460492510364e-16,
+    8.211110984003061e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_unitary_overlap_20",
+   "distance": [
+    3.289790811522427e-15,
+    4.002372849599414e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_feynman_gf2_7_mult",
+   "distance": [
+    1.035838081975271e-13,
+    1.0379870148104768e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "blind_qlin_qec_repetition11_0",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "blind_qlin_qec_repetition11_1",
+   "distance": null,
+   "method": "ValueError: a condition that is no parity"
+  },
+  {
+   "key": "wide_qualtran_multi_and_20",
+   "distance": [
+    9.43689570931383e-15,
+    8.596000898020161e-15
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qualtran_controlled_greater_than_20",
+   "distance": [
+    2.1871393585115584e-14,
+    2.0852392943626642e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_adder_ripple_r25_20",
+   "distance": [
+    1.3800072196090698e-13,
+    1.3811551682812623e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_weighted_sum_carry_20",
+   "distance": [
+    3.91797705390218e-13,
+    3.939634489190621e-13
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "wide_qiskit_adder_ripple_v95_20",
+   "distance": [
+    1.4988010832439613e-14,
+    1.4068418094023184e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_10",
+   "distance": [
+    1.721409473298685e-14,
+    1.628680326650372e-14
+   ],
+   "method": "aer"
+  },
+  {
+   "key": "qasmbench_cat_state_22",
+   "distance": [
+    9.18709552877317e-15,
+    7.124751627288223e-15
+   ],
+   "method": "aer"
+  }
+ ]
+}

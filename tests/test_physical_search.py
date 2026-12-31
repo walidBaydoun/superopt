@@ -8,7 +8,7 @@ import pytest
 from qiskit import QuantumCircuit, QuantumRegister
 from qiskit.circuit import IfElseOp, Measure, Parameter, Reset
 from qiskit.circuit.library import CZGate, IGate, RZGate, SXGate, XGate
-from qiskit.quantum_info import random_density_matrix
+from qiskit.quantum_info import Operator, random_density_matrix
 from qiskit.transpiler import InstructionProperties, Layout, PassManager, Target
 from qiskit.transpiler.basepasses import AnalysisPass
 
@@ -233,3 +233,46 @@ def test_pairs_inside_a_conditional_block():
     assert set(gate_pairs(qc)) == {frozenset((0, 1))}
     qc.if_test((qc.clbits[0], 1), together, [5, 2], [])
     assert set(gate_pairs(qc)) == {frozenset((0, 1)), frozenset((2, 5))}
+
+
+@pytest.mark.parametrize("seed", range(30))
+def test_a_conditional_block_is_rewritten_on_its_own_couplers(table, alternatives, seed):
+    """The block's qubits 0, 1, 2 are the device's 2, 5, 3: in the block 0-1 and 0-2 are couplers and 1-2 is not, but the device's own qubits 1 and 2 are coupled."""
+    rng, wires = random.Random(seed), [2, 5, 3]
+    body = QuantumCircuit(3)
+    for _ in range(14):
+        a, b = rng.choice([(0, 1), (1, 0), (0, 2), (2, 0)])
+        body.cx(a, b) if rng.random() < 0.7 else body.h(a)
+    qc = QuantumCircuit(7, 1)
+    qc.h(6)
+    qc.measure(6, 0)
+    qc.if_test((qc.clbits[0], 1), body, wires, [])
+    pairs, ps = kingston_couplings(small_target())
+    sp = PhysicalSearchPass(table, pairs, ps, dict(alternatives=alternatives, alt_strict=False), False)
+    out = PassManager([sp]).run(qc)                  # it raises if a gate is off the couplers
+    new = next(i for i in out.data if i.operation.name == "if_else")
+    assert [out.find_bit(q).index for q in new.qubits] == wires
+    assert Operator(body).equiv(Operator(new.operation.blocks[0]))
+    assert new.operation.blocks[0].count_ops().get("cx", 0) <= body.count_ops().get("cx", 0)
+
+
+def test_the_block_sees_its_couplers_and_their_durations(table):
+    seen = []
+
+    class Look(SearchRewriter):
+        def rewrite_items(self, items, allow_discard=True):
+            seen.append((sorted(tuple(sorted(p)) for p in self.keep_couplings), dict(self.pair_ps)))
+            return items
+    body = QuantumCircuit(3)
+    body.cx(0, 1)
+    apart = QuantumCircuit(2)
+    apart.x([0, 1])
+    qc = QuantumCircuit(7, 1)
+    qc.if_test((qc.clbits[0], 1), body, [4, 3, 2], [])
+    qc.if_test((qc.clbits[0], 1), apart, [0, 4], [])
+    pairs, ps = kingston_couplings(small_target())
+    look = Look(table, keep_couplings=pairs, pair_ps=ps)
+    look.rewrite_circuit(qc)
+    inside, none, whole = seen
+    assert inside[0] == [(0, 1), (1, 2)] and {tuple(sorted(k)): v for k, v in inside[1].items()} == {(0, 1): ps[(3, 4)], (1, 2): ps[(2, 3)]}
+    assert none == ([], {}) and whole == (sorted(pairs), ps)

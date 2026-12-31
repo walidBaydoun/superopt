@@ -53,3 +53,21 @@ def test_duration_waits_for_feed_forward_even_without_listed_bit():
         transpile(qc, target=hw.TARGET, initial_layout=[0], optimization_level=0))
     t_meas = hw.TARGET["measure"][(0,)].duration
     assert hw.duration(buggy) >= t_meas + hw.T_FF - 1e-12
+
+
+def test_a_conditional_that_does_nothing_is_dropped():
+    from qiskit import QuantumCircuit
+
+    from superopt.qiskit_fixes import attach_condition_bits
+    qc = QuantumCircuit(2, 2)
+    qc.h(0)
+    qc.measure(0, 0)
+    with qc.if_test((qc.clbits[0], 1)):                          # a block with nothing in it, as Qiskit's random_circuit writes them
+        pass
+    with qc.if_test((qc.clbits[0], 1)) as other:
+        pass
+    with other:
+        qc.x(1)
+    with qc.if_test((qc.cregs[0], 2)):
+        qc.store(qc.clbits[1], True)                             # no qubit, but it writes a bit
+    assert [i.operation.name for i in attach_condition_bits(qc).data] == ["h", "measure", "if_else", "if_else"]

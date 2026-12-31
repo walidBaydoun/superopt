@@ -244,6 +244,19 @@ class Alternatives:
     def __len__(self):
         return len(self._pos)
 
+    def without(self, name):
+        """The index without the alternatives that have an operation `name`, as PackedTable.without."""
+        import copy
+
+        import numpy as np
+
+        from .packed_table import uses
+        keep = ~uses(self.values, self.offsets, [op[0] == name for op in self.ops])
+        out = copy.copy(self)
+        out.values = np.asarray(self.values)[keep].tolist()
+        out.start = np.concatenate([[0], np.cumsum(keep)])[np.asarray(self.start)].tolist()
+        return out
+
 
 class _Proto:
     """What the search needs to know about an instruction: a function of the op alone, so equal
@@ -701,6 +714,18 @@ class SearchRewriter(GraphRewriter):
         return out
 
     # ----- driver -----
+    def rewrite_block(self, block, qubits):
+        """The couplers and their durations are given for the circuit's qubits, so they are renumbered to the block's."""
+        saved, at = (self.keep_couplings, self.pair_ps), {q: k for k, q in enumerate(qubits)}
+        try:
+            if not isinstance(self.keep_couplings, bool):
+                self.keep_couplings = [(at[a], at[b]) for a, b in map(tuple, self.keep_couplings) if a in at and b in at]
+            if self.pair_ps:
+                self.pair_ps = {(at[a], at[b]): ps for (a, b), ps in self.pair_ps.items() if a in at and b in at}
+            return super().rewrite_block(block, qubits)
+        finally:
+            self.keep_couplings, self.pair_ps = saved
+
     def rewrite_items(self, items, allow_discard=True):
         """Search passes until `idle` (4) in a row change nothing (or max_passes). The passes cycle
         through two window orders (the list's own order and a schedule order) and two window
@@ -708,7 +733,7 @@ class SearchRewriter(GraphRewriter):
         W = max(1, self.window)
         if self.keep_couplings is True:
             self._pairs = {frozenset(it.op[1:3]) for it in items if it.op is not None and it.op[0] == "cx"}
-        elif self.keep_couplings:
+        elif self.keep_couplings is not False:         # an empty collection: no CX at all
             self._pairs = {frozenset(p) for p in self.keep_couplings}
         else:
             self._pairs = None

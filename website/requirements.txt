@@ -1,0 +1,4 @@
+# besides the superopt package itself (pip install .. from this folder)
+fastapi==0.170.8
+uvicorn==0.58.0
+qiskit-qasm3-import==0.6.0

@@ -1868,6 +1868,8 @@ difference in. Larger outputs, and IQPE-32, IQPE-64, QAOA-16 and random circuit 
 
 ### 16.6 The best version against O3, quspect, MIRAGE and qlin (`final_compare.py`)
 
+**Correction, 2026-12-30:** 29 of the 1,800 runs of ours (4 circuits) were timed too short (Section 16.25). With the mistake fixed the numbers below change by at most 0.1 points.
+
 Section 16 compared the older joint search. This is the same test with the current best version, `search_times` (Section 16.5: router by
 device time, any-angle rules) at its default settings, on all 180 circuits. **Its circuits are shorter on average than those of all four; on adders and
 multipliers it is only even with quspect, which wins 11 of 20.**
@@ -2177,6 +2179,9 @@ Every circuit of both tests, each in one kind:
 
 ### 16.9 A test of the claim about wide circuits (`wide_test.py`)
 
+**Correction, 2026-12-30:** 376 of our 1,000 runs were timed too short, because our rules had put a conditional into them (Section 16.25). For the same circuits with the right time R is 0.859 (0.788 to 0.929), with 63 wins, 1 tie and 36 losses:
+the claim still holds, but on reversible logic quspect is ahead (1.066, 1.009 to 1.126). With the mistake fixed and those runs repeated R is 0.824 (0.755 to 0.891), 71 / 1 / 28, and the halves are 0.993 and 0.683. The text below is as it was written.
+
 **The claim holds: on 100 new wide circuits ours are 18% shorter than quspect's on average (R = 0.823, 0.754 to 0.890), with 72 wins, 1 tie and 27 losses. The lead
 comes from one half of them. On reversible logic the two are level.** Section 16.8 had found after the fact that ours wins on wide circuits, so this test was written
 down first: claim, verdict and circuits were committed before any compiler ran on them (the plan below is as committed), and the search was not changed.
@@ -2398,6 +2403,8 @@ an `if` on one qubit, apply to them now too, which is why the normal version gai
 
 ### 16.14 Rewrites by parities, from quspect's method (`parity_test.py`)
 
+**Correction, 2026-12-30:** 53 outputs of 11 circuits were timed too short (Section 16.25). With those runs repeated all three claims hold and no R of a claim changes by more than 0.001.
+
 **All three claims hold: on 93 new circuits the new version is 12% shorter than the old one (R = 0.876, 0.857 to 0.895) and 13% shorter than quspect (R = 0.868, 0.826 to 0.906).** Given the same
 processor time, the old version stays 11% behind (R = 0.893, 0.875 to 0.910). On small reversible circuits, where the old version lost to quspect on 36 of 40, the new one wins 39 of 40.
 Compile time doubles. All results of the sections above are from the old version.
@@ -2481,7 +2488,7 @@ This section shows that the gain there is not special to that list.
 
 ### 16.16 A test on the real chip (`kingston_test.py`, `kingston_run.py`)
 
-**Result: both claims, fixed before the run, hold on `ibm_kingston` (2026-12-25).** On IBM's own schedule ours is shorter on 12 of 12 circuits, by 38% on average. The answers are better by 0.077 on average (95% interval 0.022 to 0.148), but only on 8 of 12 circuits,
+**Result: both claims, fixed before the run, hold on `ibm_kingston` (2026-12-25), and again in a repeat (2026-12-27, below).** On IBM's own schedule ours is shorter on 12 of 12 circuits, by 38% on average. The answers are better by 0.077 on average (95% interval 0.022 to 0.148), but only on 8 of 12 circuits,
 and a large part comes from one circuit. The claims, the circuits and the scripts were committed before any run. All results in the sections above are from the model.
 
 **Questions.** Does the real chip's schedule agree with the model's times? And are the answers of our shorter circuits closer to the exact ones? The second question is about errors, which the other tests leave out.
@@ -2551,8 +2558,529 @@ candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's for
 * **Shorter is not shown to mean more accurate.** Of the four circuits where ours has more CZ gates, only `tfim_3_4` gains; the other three, shorter by 16% to 51%, lose 0.009 on average.
 * **Three of our four dynamic circuits have no feed-forward left**: the gates option replaced all of it by CZ gates. Only `random_blocks_10_2` still has a conditional.
 * **Where the model is wrong: repeated feed-forward.** O3's `tfim_3_4` takes 24.84 us, not 14.76. IBM's schedule runs its seven rounds of readout, broadcast and conditional strictly one after another, about 3.2 us each. The model lets the rounds on the two measured qubits overlap.
-  With one or two rounds the model is off by at most 0.6 us. So the model's times for circuits with many rounds of feed-forward are too short, for every tool that keeps the feed-forward, ours included. The model was not changed.
-* **Limits.** One chip, one day, 12 circuits of at most 10 qubits, chosen among those where the model already had ours clearly shorter; no error mitigation or dynamical decoupling.
+  With one or two rounds the model is off by at most 0.6 us. So the model's times for circuits with many rounds of feed-forward are too short, for every tool that keeps the feed-forward, ours included. Section 16.17 looked for a better rule, which a later check did not confirm.
+* **A repeat on a second day, fixed before it runs** (written on 2026-12-25 for 2026-12-26; moved to 2026-12-27 on the 27th, before any result of a repeat was seen). The same 72 compiled circuits, shots, order and script, once, with that day's calibration and choice of qubits. The two claims are judged on that day alone, by the same rules,
+  and reported next to the first day whatever they show. Two days and the same circuits: it tests whether the result depends on the day, not whether it holds for other circuits.
+* **The repeat (2026-12-27): both claims hold again**, judged on that day alone. 82 s of chip time.
+
+| Circuit | Answer quality 2026-12-25, O3 / ours | Gain | Answer quality 2026-12-27, O3 / ours | Gain |
+|---|---:|---:|---:|---:|
+| `cnot_pmh_10` | 0.373 / 0.549 | +0.176 | 0.410 / 0.595 | +0.185 |
+| `tfim_3_4` * | 0.336 / 0.719 | +0.383 | 0.570 / 0.714 | +0.144 |
+| `mcmt_vchain_10` | 0.489 / 0.643 | +0.155 | 0.555 / 0.694 | +0.139 |
+| `fermi_hubbard_6` | 0.844 / 0.826 | -0.018 | 0.798 / 0.883 | +0.086 |
+| `integer_comparator_2s_6` | 0.854 / 0.873 | +0.019 | 0.788 / 0.870 | +0.082 |
+| `random_blocks_10_2` | 0.753 / 0.805 | +0.052 | 0.705 / 0.786 | +0.081 |
+| `ghz_fusion_3_2` * | 0.861 / 0.857 | -0.004 | 0.784 / 0.856 | +0.072 |
+| `revlib_alu_v3_34` | 0.735 / 0.849 | +0.113 | 0.781 / 0.845 | +0.065 |
+| `logical_teleport_2` * | 0.898 / 0.880 | -0.018 | 0.838 / 0.888 | +0.050 |
+| `adder_qft_d00_6` | 0.741 / 0.804 | +0.064 | 0.724 / 0.759 | +0.035 |
+| `mcx_n_dirty_m15_6` * | 0.811 / 0.804 | -0.006 | 0.786 / 0.763 | -0.023 |
+| `mcx_n_dirty_i15_6` | 0.822 / 0.830 | +0.008 | 0.813 / 0.782 | -0.031 |
+
+  * Time: shorter on 12 of 12, 38% on average, as on the first day. This is no new evidence: the same compiled circuits get nearly the same schedule every day.
+  * Answers: +0.074 on average (0.039 to 0.108), better on 10 of 12; without `tfim_3_4` +0.067 (0.033 to 0.103). The gain of `tfim_3_4` fell from 0.383 to 0.144, so the first day's average leaned on it and the second day's does not.
+  * Single circuits change with the day: five of the twelve changed sign or stayed negative (`fermi_hubbard_6`, `logical_teleport_2` and `ghz_fusion_3_2` from loss to gain, `mcx_n_dirty_i15_6` from gain to loss, `mcx_n_dirty_m15_6` a loss on both). Only the average is a claim.
+  * On the four circuits where ours has more CZ gates: +0.089, 1 of 4 better, then +0.061, 3 of 4 better. Whether a shorter time alone gives better answers stays open.
+* **Limits.** One chip, two days, 12 circuits of at most 10 qubits, chosen among those where the model already had ours clearly shorter; no error mitigation or dynamical decoupling.
+
+### 16.17 Conditionals start in the order in which they are written (`time_order.py`, `order_test.py`): not confirmed
+
+**Correction, 2026-12-27: a check on the chip did not confirm the rule of this section. Do not use its `written` and `sorted` numbers.** The rule was read off the schedules of one circuit, O3's `tfim_3_4`. Three circuits with 16 to 18 conditionals then ran on `ibm_kingston`, as written and sorted (the plan is in Section 16.18).
+The predicted length was right for `tfim_3_4` only. For the other two it was wrong, and sorting did not make them shorter.
+
+* IBM's schedules show something else: readouts are merged into groups, and no conditional starts between a group's broadcast and about 2.7 us after its readouts begin. The number of groups sets the time. Which readouts are merged is not understood yet, so there is no corrected model to replace this one.
+* The usual model of the earlier sections has no such groups either, so **its times for circuits with many conditionals are not reliable**, for any tool; the repetition codes are the extreme case. Circuits without conditionals are not affected (Section 16.16).
+* `search_times` no longer sorts its output unless `time_order=True` is given.
+
+The rest of the section is kept as it was written before the check.
+
+---
+
+**What IBM's schedules show** (the compiled circuits of Section 16.16, both days). Two things are missing in the time model of all earlier sections:
+
+* A conditional does not start before one that is written earlier, even if it acts on other qubits and its bit was ready long ago. A circuit has many equal written orders, and Qiskit does not choose among them by time, so the order can cost whole rounds of feed-forward.
+* At least 28 ns pass between a conditional's gate and the next gate on that qubit, and at least 56 ns between the gates of two conditionals.
+
+`time_order.written_duration` adds both. Error against IBM's schedule on the 15 compiled circuits with a conditional, two days (`--part chip`):
+
+| time model | largest error | mean error | O3's `tfim_3_4` (IBM: 24.84 us) |
+|---|---:|---:|---:|
+| usual | 40.8% | 11.6% | 14.72 us |
+| corrected | 12.0% | 4.7% | 23.41 us |
+
+This is a fit, not a test: the two rules were read off the same schedules, and the large improvement comes from one circuit, `tfim_3_4`. The remaining 12% is ours of `random_blocks_10_2`, where IBM starts the final readouts together with an earlier one.
+
+**The pass.** `time_order.in_time_order` sorts the instructions by when they could start. Only instructions that share no qubit, and no bit that one of them writes, change places, and `same_circuit` checks this on every output.
+`search_times` now does it as its last step (`time_order=False` turns it off). The time that the optimizer reports does not change, because it never contained the waiting.
+
+**The earlier comparisons with the corrected time.** All dynamic circuits of Sections 12, 16.7, 16.10 and 16.13, seeds 0 to 2, today's optimizer. `written` is the tool's own order, `sorted` the order after the pass, which every tool could use. The numbers under `usual` differ from those sections because the optimizer has improved since.
+The circuits were all used before, so this corrects results and is no new evidence. Two of the 124 circuits have a measurement or a reset inside a conditional, which IBM's chips do not run, and are left out.
+
+Ratio of ours to qlin's length (95% interval), wins / ties / losses, verdict by the rule of Section 16.10:
+
+| circuits | ours | usual | written | sorted |
+|---|---|---:|---:|---:|
+| dynamic test, 50 | with gates | 0.726 (0.673 to 0.766), 45/5/0, holds | 0.733 (0.676 to 0.775), 45/5/0, holds | 0.727 (0.673 to 0.766), 45/5/0, holds |
+| | normal | 1.007 (0.893 to 1.094), 29/5/16, fails | 1.030 (0.903 to 1.126), 29/5/16, fails | 1.011 (0.896 to 1.099), 29/5/16, fails |
+| conditionals test, 27 | with gates | 0.677 (0.561 to 0.813), 27/0/0, holds | 0.680 (0.566 to 0.812), 27/0/0, holds | 0.677 (0.560 to 0.812), 27/0/0, holds |
+| | normal | 0.875 (0.752 to 1.086), 19/0/8, not shown | 0.898 (0.757 to 1.149), 19/0/8, not shown | 0.878 (0.753 to 1.094), 19/0/8, not shown |
+| blind test, 23 dynamic | with gates | 0.670 (0.579 to 0.787), 23/0/0, holds | **1.046 (0.615 to 1.372), 17/0/6, fails** | 0.666 (0.583 to 0.788), 23/0/0, holds |
+| | normal | 0.755 (0.632 to 1.093), 17/2/4, not shown | **1.180 (0.723 to 1.478), 11/2/10, fails** | 0.752 (0.631 to 1.100), 17/2/4, not shown |
+
+Mean cut against O3, both sides timed the same way:
+
+| circuits | with gates: usual / written / sorted | normal: usual / written / sorted |
+|---|---:|---:|
+| dynamic test, 50 | 38.1 / 37.9 / 38.2% | 20.3 / 19.5 / 20.3% |
+| conditionals test, 27 | 39.5 / 39.6 / 39.8% | 22.2 / 19.6 / 22.2% |
+| blind test, 23 dynamic | 37.6 / **-27.8** / 38.2% | 28.7 / **-36.8** / 29.2% |
+| suite, 22 dynamic | 61.4 / 62.4 / 62.5% | 42.1 / 41.6 / 41.8% |
+
+* **The loss is in the repetition codes.** For `qec_repetition11_0` ours takes 18.2 us by the usual time, 378.6 us as written and 39.8 us sorted; O3's takes 37.0, 81.9 and 81.5 us. Our optimizer writes one conditional per qubit (4,246 where O3 has 1,023), so a bad order costs it more.
+  On the 12 other circuits of the blind test ours with gates cuts 41.6% (usual), 40.5% (written) and 41.7% (sorted).
+* **Even sorted, circuits with very many conditionals take longer than we said**, for every tool: up to 2.2 times on the largest repetition codes, because of the 28 ns.
+
+**What was changed after seeing results.** A first run was stopped after 134 of its rows had been looked at. The pass then kept the order of two reads of one bit, so it could not help repetition codes, and the time lacked the 28 ns. Both were changed, the optimizer was not, and all rows were computed again. The questions about `written` were fixed before any run; the comparisons under `sorted` were added then.
+
+**Limits.** (1) Whether IBM's compiler keeps the order of a sorted circuit is not known; a chip job of a few seconds can show it. If it does not, the time of a circuit with many conditionals is not ours to choose, and `written` is the better guess. (2) The rules come from circuits with at most 16 conditionals; using them for thousands is an extrapolation.
+(3) The report's dynamic numbers use the usual time and were not changed.
+
+### 16.18 Is a shorter time alone worth it? (`kingston_wait.py`)
+
+**Status: the jobs ran on 2026-12-27, after this plan was pushed. The check of the order is used in Section 16.17; the results of the test on waiting are not published here yet.**
+
+**The plan, written on 2026-12-27 before anything of this ran on the chip.** The tests of Section 16.16 compared circuits that differ in time and in gates. Here our circuit runs twice on the same qubits with the same gates in the same order: `fast`, as it is, and `slow`,
+with waiting added until it takes as long as O3's circuit took on IBM's schedule. Every start time is multiplied by one factor, so the waiting is spread evenly. O3's circuit runs next to them.
+
+* **Circuits:** 11 of the 12 of Section 16.16 (`random_blocks_10_2` has a conditional left, around which waiting is not under our control), seeds 0 to 2, 2 x 1,000 shots, in the order o3 fast slow, slow fast o3.
+* **Claim:** a shorter time alone gives better answers. It holds if the mean of `fast - slow` over the circuits is above 0 with its 95% interval and `fast` is better on more than half of them. It is invalid if one of IBM's schedules is more than 5% off the planned length.
+* **Without a claim:** `slow - o3`, what is left at equal time, and the share of time in our lead.
+* **The order of conditionals** (open in Section 16.17): three circuits with 16 to 18 conditionals, as written and in time order, 100 shots, for IBM's schedule only. The rule is in the docstring. The repetition codes cannot be tested: ours condition on an XOR of bits, which IBM's documentation does not allow for.
+
+| predicted length (us) | conditionals | as written | in time order |
+|---|---:|---:|---:|
+| `dynamarq_tfim_3_4`, O3's | 16 | 24.3 | 15.4 |
+| `stim_color_code_3_3`, ours | 18 | 16.7 | 10.1 |
+| `textbook_random_blocks_10_4`, ours | 18 | 16.5 | 14.1 |
+
+A rehearsal on a simulator with the stored calibration's noise (`results/kingston_wait_rehearsal.json`; **not a hardware result**) gives +0.055 (0.030 to 0.085) for `fast - slow`, better on 11 of 11, and -0.017 (-0.034 to 0.001) for `slow - o3`. So a positive sign is expected, because qubits do decay;
+the open questions are how large the effect is on the chip and how much of our lead it explains. The estimate is about 75 s of chip time.
+
+### 16.19 A model of IBM's schedule with groups of readouts, and its test (`feedforward_time.py`, `timing_test.py`)
+
+**Status: ran on 2026-12-27, and the claim failed.** Too few circuits were within 5%. The model was corrected afterwards, so `feedforward_time.py` is no longer the version
+that was tested (that one is in 8253b63), and these 61 circuits are no test of the new one. The schedules are not published here yet.
+
+`superopt/feedforward_time.py` replaces the wrong rule of Section 16.17. IBM's schedules show that readouts are merged into groups that start together,
+that such a group is a boundary for all qubits, and that the number of groups decides the time. The model's rules and constants were read from the schedules
+of six families of circuits, and it fits those within 2%. That proves nothing, and two of its rules rest on one circuit each.
+
+The test: 61 compiled circuits that the model was not built from, with the predictions stored in `results/timing_test_circuits.json` before the job is sent.
+Dynamic circuits of our earlier comparisons, as O3 and as our optimizer compile them, 10 shots each, IBM's schedule only. The claim holds if the mean error is at most
+5%, at least 90% of the circuits are within 5%, and the model is nearer than the usual one on at least 90% of the 27 circuits where the two differ by more than 5%.
+Six circuits with 120 or 496 conditionals go in a second job, because IBM may refuse them, and do not count.
+
+**Limit.** Our circuits for repetition codes condition on an XOR of bits, which IBM's documentation does not allow for, so their times stay unchecked either way.
+
+### 16.20 The second and last test of the timing model (`timing_export.py`, `timing_test_2.py`)
+
+**Status: ran on 2026-12-27, and the claim held.** The schedules are not published here yet. In every circuit that was more than 5% off, the model had merged the wrong readouts.
+
+The correction replaced several rules by one: a CZ gate, alone or inside a conditional, cannot start until about 450 ns after the bits of a readout group are known or after a conditional,
+while everything else starts within about 80 ns. The corrected model fits the schedules it was read from, which again proves nothing.
+
+The test: 114 compiled circuits from 67 new inputs, chosen and compiled before the corrected model was written (2e294f1): 24 random dynamic circuits, 16 known constructions
+at new sizes, and arithmetic of Qualtran and PennyLane at sizes that no chip test had. Claim as in 16.19: mean error at most 5%, at least 90% of the circuits within 5%, and nearer than the usual
+model on at least 90% of the 91 circuits where the two differ by more than 5%. The predictions are in `results/timing_test_2_circuits.json`. If the claim fails, the model does not go into the optimizer.
+
+### 16.21 Version 2.1: choosing by IBM's time (`feedforward_test.py`)
+
+**Status: ran on 2026-12-27, and the claim held** on IBM's schedule. The timing model passed its second test (Section 16.20), so `search_times(feedforward=True)` now chooses with it. For a circuit with a conditional it finishes up to 10
+pairs of version and routing instead of 3 and takes the fastest by `feedforward_time.py`. A circuit without a conditional takes the same path as before. Built on the inputs of Section 16.20 only.
+There, writing the output in another order did not shorten it, and nearly all outputs already have as few readout rounds as their longest chain of readouts, so neither is used.
+
+The test: 51 new circuits, the 50 of the qlin comparison and the 27 of Section 16.13. By the model's own clock 2.1 wins almost by construction, so the claim, that 2.1 is shorter than 2.0,
+is decided by IBM's schedule only. The script's docstring has the rule. The qlin comparison is repeated with the new times and reported whichever way it goes.
+
+**The claim, on IBM's schedule** (one job, seed 0, 81 circuits; the raw schedules are not published here): R = 0.972, 95% interval 0.958 to 0.985. 2.1 is shorter on 33 circuits and longer on 3;
+on 44 both compile to the same circuit and 1 is a tie. The model had predicted 0.969. Without the gates option (no claim): 0.966 (0.949 to 0.979), 61 circuits, 29 shorter, 1 longer.
+
+**By the model**, 3 seeds, 384 runs without an error (`results/feedforward_test.json`; R is the first length over the second, below 1 is shorter):
+
+| | circuits | R of 2.1 over 2.0 | 95% interval | shorter / same / longer |
+|---|---:|---:|---|---:|
+| new circuits | 51 | 0.947 | 0.927 to 0.964 | 42 / 9 / 0 |
+| circuits of the qlin comparison | 50 | 0.984 | 0.975 to 0.991 | 27 / 23 / 0 |
+| circuits of Section 16.13 | 27 | 0.864 | 0.698 to 0.994 | 15 / 12 / 0 |
+
+2.1 picks by this same model, so it can hardly lose here: these rows show a size and are no evidence. Compile time grows by about a quarter to a half.
+
+**Against qlin**, by the model and not on the chip (the 50 circuits of Section 16.10, 3 seeds, today's versions):
+
+| | R by the usual model | R by the new model | shorter / same / longer (new model) |
+|---|---:|---:|---:|
+| 2.0, main version (gates option) | 0.726 | 0.743 (0.667 to 0.823) | 45 / 5 / 0 |
+| 2.1, main version | 0.729 | 0.731 (0.656 to 0.809) | 45 / 5 / 0 |
+| 2.0 without the gates option | 1.007 | 1.168 (0.962 to 1.406) | 25 / 5 / 20 |
+| 2.1 without the gates option | 1.015 | 1.127 (0.934 to 1.353) | 26 / 5 / 19 |
+
+So the claim of Section 16.10 stands for the main version. Without the gates option ours is not shown to be shorter than qlin's.
+
+* **Simulation:** of 422 outputs of seed 0 (inputs with up to 11 qubits), 418 give the exact answers of their input from a random start state. The other 4 are `random_dynamic_8`, which is right only from |0>,
+  where the device starts (Section 16.10).
+* **Circuits without a conditional:** 10 of 10 come out the same with and without the option.
+* **A bug found here:** a copy of a bit (`store`) has no `clbits` in Qiskit, so `parity.py`, its proof included, could move it before the readout that it copies. Fixed here, not in superopt2.0. In the 732 stored
+  outputs of `order_test.py`, 12 have such a copy, all after the readout. Other earlier results were not checked.
+* **Limits:** the length of a schedule, not the quality of the answers; one chip, one job, one seed. 20 of the 101 circuits could not go to the chip, because our output copies a bit or uses a condition that
+  is not one bit. Where the model was more than 5% off, it had merged the wrong readouts.
+
+### 16.22 Better answers on circuits that nobody picked? (`kingston_random.py`)
+
+**Status: ran on 2026-12-28 and 2026-12-29, and both claims held.** With feed-forward alone, a gain is not shown. The rules were pushed first (79b882e). Of 51 circuits drawn, 40 were kept; every compiled circuit gives the exact answers of its program in
+simulation, before and after placement. Two of the 20 with feed-forward come out the same as O3's and count as no gain. Estimated chip time: about 87 s a day. After the draw only the rehearsal's
+number of shots was changed (100 instead of 1,000, it took too long); its result is a simulation, not a hardware result (`results/kingston_random_rehearsal.json`).
+
+The chip tests of Section 16.16 used 12 circuits chosen because ours were shorter. Here a fixed rule draws 40 random circuits, 20 with feed-forward, and looks only at the program and at
+O3's circuit, so our output cannot keep one out. 2.1 runs against O3 on two days, 2 x 1,000 shots for each circuit and version a day. The circuits without feed-forward run once more with
+dynamical decoupling in both versions; IBM does not allow it with conditionals. The claim: the mean gain in answer quality over the 40 circuits is above 0 with its whole 95% interval.
+The script's docstring has all rules.
+
+For this 2.1 has a new option, `search_times(accept=...)`: a function that says which finished circuits the device takes. Before, 9 of 20 trial circuits with feed-forward came out with a copy of a
+bit or a condition on several bits, which IBM does not document. The rules that write such copies are left out with `PackedTable.without("copy")` and `Alternatives.without("copy")`.
+In a trial with 5 other random circuits with feed-forward this left no candidate refused, where filtering alone had returned O3's circuit for two of the five.
+
+**Results**, answer quality of ours minus O3's, mean of both days (`results/kingston_random_summary.json` has every circuit; IBM's raw results are not published here):
+
+| | circuits | mean gain | 95% interval | better / worse |
+|---|---:|---:|---|---:|
+| **claim 1: all, no error suppression** | 40 | **+0.037** | 0.007 to 0.067 | 29 / 9 |
+| of these, without feed-forward | 20 | +0.030 | 0.018 to 0.042 | 17 / 3 |
+| of these, with feed-forward | 20 | +0.044 | -0.015 to 0.104 | 12 / 6 |
+| **claim 2: without feed-forward, decoupling in both** | 20 | **+0.033** | 0.018 to 0.046 | 16 / 4 |
+
+Two circuits are the same in both versions and count as no gain. On IBM's own schedule ours are shorter on all 38 circuits that ran: 30% on average without feed-forward, 26% with it.
+
+* **By day**, all 40: +0.027 (0.002 to 0.060), then +0.047 (-0.001 to 0.095). Without feed-forward the two days agree: +0.032 and +0.029.
+* **Claim 1 leans on a bad spot of the chip.** On the second day six circuits with feed-forward, five of O3's and one of ours, lost more than 0.2 against the first day, and all six were placed on qubit 79. The
+  calibration did not show it, and that this qubit is the cause is not proved. Two checks made after the data were seen, which do not change the verdict: without the 8 circuits that touched
+  qubit 79 the gain is +0.026 (0.004 to 0.052); with only the first day for those 8 it is +0.020 (-0.001 to 0.043), which includes 0.
+* **Single circuits repeat poorly** (correlation of the gains between the days 0.19). The largest gain of the first day, 0.51 on `feedback_14`, was 0.14 on the second, when O3's circuit was on other qubits.
+  `feedback_6` loses about 0.095 on both days; ours has 79 CZ gates there, O3's 31.
+* **Decoupling** did not raise the mean quality of either version on either day.
+* So the supported statement is: better answers than O3's on random circuits without feed-forward, with and without decoupling; with feed-forward shorter, but no better answers shown. One chip, two days, at most
+  10 qubits.
+
+### 16.23 The option for conditionals against 2.1 and qlin (`if_option_test.py`)
+
+**Status: done, by the timing model of Section 16.19, not on the chip.** The rules, the 58 circuits and what counts as "clearly better" were committed before any of our versions compiled one of them
+(76d63c6). The script's docstring has all rules.
+
+`search_times(..., conditionals=True)` (experiments/v3) against plain 2.1 and against qlin on 58 fresh dynamic circuits, 3 seeds. Every conditional comes from a public library, generator or collection.
+
+| | circuits | ratio of lengths (95% interval) | shorter / same / longer | rule fixed before |
+|---|---:|---:|---:|---|
+| **Claim 1: option / 2.1 at the same compile time** | 58 | **0.783 (0.727 to 0.835)** | 28 / 10 / 20 | **clearly better** |
+| arithmetic (Qualtran, PennyLane) | 15 | 0.556 (0.500 to 0.614) | 15 / 0 / 0 | |
+| programs (Fourier, phase estimation, codes, patterns) | 15 | 0.821 (0.666 to 0.963) | 7 / 3 / 5 | |
+| random, Qiskit's generator | 15 | 0.946 (0.848 to 1.009) | 2 / 6 / 7 | |
+| random, bqcp's generator | 13 | 0.883 (0.755 to 1.018) | 4 / 1 / 8 | |
+| **Claim 2: option / qlin** | 58 | **0.574 (0.527 to 0.623)** | 55 / 2 / 1 | **holds** |
+| option / qlin at the same compile time | 58 | 0.617 (0.563 to 0.674) | 52 / 2 / 4 | |
+| plain 2.1 / qlin | 58 | 0.743 (0.679 to 0.816) | 53 / 2 / 3 | |
+
+| | Qiskit O3 | 2.1 | option | qlin |
+|---|---:|---:|---:|---:|
+| mean cut against O3 | 0 | 27.0% | 42.7% | 7.1% |
+| CZ gates, mean | 54.7 | 53.5 | 58.6 | 60.0 |
+| circuits whose output breaks IBM's documented rules (seed 0, of 58) | 40 | 31 | 23 | 30 |
+| compile time, mean | 0.05 s | 3.8 s | 9.8 s | 0.1 s, qlin's own search not counted |
+
+**What the average hides.**
+* The gain is uneven. The median circuit gains nothing (ratio 1.00). Without the arithmetic circuits the ratio is 0.882 (0.805 to 0.956). On the 28 random circuits it is 0.916 (0.838 to 0.993): on 19 of
+  them the option gives the same circuit as 2.1.
+* The option costs CZ gates where it helps: 45.5 instead of 36.9 on the 32 circuits that it makes shorter than 2.1 with the same seed.
+* **It can be longer than 2.1**, against what was written before: `bqcp_random_5_3` (31.8 us instead of 25.2) and, by 0.2%, `bqcp_random_4_1`. The time router cannot read these programs. 2.1 then falls back to
+  `search_mappings`; with the option there are converted forms to try, so the fallback is skipped. Not fixed here.
+* The 20 losses in claim 1 are mostly the other way round: the option gives the same circuit as one run of 2.1, and 2.1 gets at least as much compile time for more runs.
+
+**IBM's rules.** The programs themselves are often outside them (conditions on registers or on XORs). Where O3's circuit is allowed (18 circuits), so is every other one. When both versions may only return allowed circuits
+(`accept=`), both find one on 27 circuits, and there the option's is shorter, 0.702 (0.661 to 0.740), 22 / 5 / 0, with 46.0 CZ gates instead of 43.8. On 11 more only the option finds one, but
+`accept=` takes the shortest allowed circuit however long it is: 180 us with 2,313 CZ gates for `bqcp_random_5_3`.
+
+**Correct outputs.** 827 of the 870 outputs were small enough for a second simulator that shares no code with the optimizer (`if_option_verify.py`); none differs from its program (largest distance 1.2e-9).
+The converted circuits are also proved as in experiments/v3.
+
+**Limits.**
+* The clock is our model of IBM's schedule. Our versions search with it and qlin does not. By the usual clock (`hardware.duration`) the option is still shorter than qlin, 0.601 (0.560 to 0.644), and than
+  2.1 with the same seed, 0.796 (0.744 to 0.844).
+* Only circuits with a conditional that qlin can compile: at most 12 qubits, or Clifford. 16 others were left out for that.
+* A shorter time with more CZ gates need not mean better answers. This test does not measure that.
+
+**Changed after the first run.** 13 of 174 runs had stopped, all in plain 2.1. 12 (four random circuits) because of an `if` with nothing in it, which is now dropped (`qiskit_fixes.py`); no other circuit of
+the list has one. One extra run of 2.1 refused its own result, because the search had used a coupler that the chip does not have: inside a conditional block it compares the block's own qubit numbers with the
+chip's couplers. That is not fixed; the run counts as one without a circuit. On the 161 runs of the first go alone both verdicts are the same (0.781 and 0.568).
+
+The numbers under "What the average hides", IBM's rules where both are allowed, and the usual clock were looked at after the verdict (`if_option_extra.py`).
+
+**After the test: both open bugs are fixed.** A conditional block is now searched on its own couplers (`search_rewrite.rewrite_block`), and with the option a program that the time router cannot read also competes as it
+is, through the same fallback as in 2.1. The text above describes the test as it was run. The 36 circuits that the fixes can touch (a two-qubit gate inside a conditional, or not readable for the router) were
+run again with all seeds (`if_option_fixed.py`, 108 runs, no error, no refused run). Three circuits change: `bqcp_random_5_3` (31.8 to 25.2 us with the option), `bqcp_random_4_1` (0.2% shorter) and one seed of
+`bqcp_random_8_0` (4 ns, in both versions). The option is no longer slower than 2.1 with the same seed on any circuit. The verdicts stay: option / 2.1 0.781 (0.727 to 0.832), option / qlin 0.571 (0.525 to 0.620).
+Of the earlier tests' stored inputs, 15 circuits have a two-qubit gate inside a conditional (14 of Section 16.10, 1 of the blind test). Compiled before and after the fixes with seeds 0 to 2 (the blind test's circuit with seed 0 only), only `random_dynamic_8`
+changes, by 0.6% in one seed of three. `feedforward_time.length` still cannot time a conditional inside a conditional, so `feedforward=True` stops on such a program (`qlin_hand_decode_reset`).
+
+### 16.24 The slowest path, built again (`critical_test.py`)
+
+**Correction, 2026-12-30:** 137 outputs of 63 circuits were timed too short (Section 16.25). With those runs repeated all three claims hold: 0.931 (0.920 to 0.942), 0.937 (0.911 to 0.959) and 0.938 (0.926 to 0.948).
+
+**Status: ran on 2026-12-29. All three claims hold, and by the rule fixed before, the step is worth adding.** On 350 known circuits that were not used to build it the outputs are 6.8% shorter than those of 2.1 with the same compile time, by
+Kingston's model. It is an option, off by default, so that every earlier result of 2.1 can be repeated.
+
+**The idea.** A circuit takes as long as its slowest chain of gates. The rules and the parity rewrites replace pieces by cheaper ones, and count every gate. But a gate beside the slowest chain costs no
+time. So a piece of the slowest chain may be built with more gates if they run side by side, and nothing else needs to change.
+
+**The change** (`superopt/critical_path.py`, `superopt/native/critical.cpp`, `search_times(..., critical=True)`, off by default). The step takes a circuit in the device's gates and
+1. picks a group of neighbouring CZs, at most 10 of them on at most 4 wires, that holds a piece of the slowest chain. The group may have Hadamards inside as long as every CZ in it can be read as a CNOT or a CZ, and rotations about Z;
+2. searches for another network of CNOTs and CZs on the same couplers that moves the same parities and turns the same phases, for the earliest end of the whole circuit. The clock is the device's: each coupler's
+   own CZ time, 32 ns for a pulse, measurements, resets and conditionals. Up to 3 more CZs than before are allowed;
+3. goes on until 1,000 groups in a row bring nothing. With more effort it then writes commuting CZs in another order and starts again, 12 times.
+
+In the joint search the step is used twice. *At the end*: every finished circuit within 10% of the fastest gets it, and the best two get it again with more effort. *At the start*: it makes a shallower version of the input, as if every
+pair of qubits had a coupler. If a short routing search finds that promising, it is routed and finished beside the input, in places of its own. All candidates of 2.1 stay in the race.
+
+**Proof.** The compiled search is not trusted. It returns every step, and `critical_path.check` proves in Python that each new group does the same as the old one and that the steps join up, for any width and with measurements and conditionals
+in the circuit. An output without that proof is not used. The tests compare the proof's normal form with exact matrices on all 19,607 lists of up to 5 gates from a small set, and 60 random circuits with conditionals, resets and copied bits by
+simulation.
+
+**What is known.** Building groups of CNOTs and rotations again is known (Section 16.14), also after routing and for depth: SSR (arXiv 2503.03227) does it with SAT for blocks of CNOTs only, HOPPS (arXiv 2511.18770) for the number or the
+depth of CNOTs. quspect (arXiv 2611.22315) keeps a new region only if it has fewer two-qubit gates. Picking groups on the slowest path by the time that the whole circuit saves is known too: PAQOC (Chen et al., HPCA 2023) does it, but merges
+each group into one pulse from optimal control instead of building it from the device's gates again. We found no earlier work that rebuilds the groups on the slowest path with the device's own gates by their times, with measurements and
+feed-forward in the clock and a proof for every output. A second, longer search on 2026-12-30 (HOPPS in full, the method sections of SSR, a summary of PAQOC's text, about a dozen web searches) found none either. It did find that SSR
+picks its blocks by the expected drop in the depth of the whole circuit, and that Dubal et al. (arXiv 2503.14448), who rebuild blocks with rotations after routing by reinforcement learning, name picking blocks on the critical path as future work.
+So the parts are known, and only the combination is ours.
+
+**While building it**, on 43 circuits of the suite with seed 0, the outputs became 8.8% shorter than 2.1's (34 shorter, 9 the same) with as many CZ gates, in 1.9 times the processor time. On 13 dynamic circuits (Fourier transform, GHZ, phase estimation; `gates=4, feedforward=True`) they became 5.4% shorter
+(9 shorter, 4 the same) in 1.5 times the processor time. These circuits were used for tuning, so this is no evidence.
+No gain on Deutsch-Jozsa, Bernstein-Vazirani, W states, VQE's ansatz circuits and graph states: their chains of CZs are already as short as the coupling map lets them be. Tried and dropped: the rule pass once more after the step, random kicks, leaving out phases of qubits
+that are measured next, and an exact pulse count in the router (three times the compile time for a small gain).
+
+**The test.** The claims, the rule, the circuits and the code were pushed (f3ca53a) before any circuit of the list was compiled with the step. With the same seed the new version cannot lose, because every candidate of 2.1 stays in the race, so
+that comparison is no evidence. Therefore 2.1 also got further seeds until it had used at least the processor time of the new version, and its fastest result counts. The known circuits are 114 of MQT Bench and QASMBench (seeds 0 and 1) and 236 of
+Sections 16.7, 16.9, 16.10 and 16.14 (seed 0). Circuits with conditionals (`gates=4, feedforward=True`) and random circuits ran beside them, without a claim.
+
+| Circuits | Number (families) | New / 2.1, same compile time (95%) | Shorter / same / longer | New / 2.1, same seed | Cut against O3: 2.1, 2.1 with the compile time, new | CZ gates: 2.1, new |
+|---|---:|---:|---:|---:|---:|---:|
+| Known circuits (claim 1) | 350 (148) | 0.932 (0.921 to 0.942) | 264 / 63 / 23 | 0.917, 290 / 60 / 0 | 38.9%, 39.8%, 43.3% | 596.8, 591.8 |
+| of these, suite (claim 2) | 114 (25) | 0.937 (0.911 to 0.959) | 81 / 29 / 4 | 0.927, 88 / 26 / 0 | 34.1%, 34.7%, 38.0% | 670.4, 668.1 |
+| of these, library | 236 (130) | 0.930 (0.918 to 0.941) | 183 / 34 / 19 | 0.912, 202 / 34 / 0 | 41.2%, 42.2%, 45.8% | 561.2, 555.0 |
+| library, algorithms not used to build it (claim 3) | 185 (101) | 0.939 (0.928 to 0.950) | 141 / 29 / 15 | 0.923, 158 / 27 / 0 | 41.1%, 42.0%, 45.2% | 455.1, 446.3 |
+| library, algorithms used to build it, other circuits | 51 (29) | 0.897 (0.868 to 0.927) | 42 / 5 / 4 | 0.873, 44 / 7 / 0 | 41.4%, 42.9%, 48.3% | 946.0, 949.1 |
+| Known circuits with a conditional | 126 (63) | 0.980 (0.972 to 0.986) | 77 / 39 / 10 | 0.971, 89 / 37 / 0 | 45.1%, 45.6%, 46.4% | 38.2, 38.6 |
+| Random circuits | 90 (35) | 0.950 (0.931 to 0.967) | 66 / 19 / 5 | 0.934, 71 / 19 / 0 | 27.3%, 28.3%, 31.1% | 634.9, 621.2 |
+
+* **Where it helps.** Cut at the same compile time: amplitude estimation 20% (3 circuits), Grover 17% (2), Cuccaro's adder 15% (12), Draper's 11% (5), the ripple-carry adder of Vedral, Barenco and Ekert 10% (7), phase estimation 11% (6), swap test 10% (7), QFT 7% (6),
+  QAOA 7% (2), GHZ 6% (12). The most is 31% on `draper_qft_adder_32`. The gain grows with the circuit: 2% up to 5 qubits, 5% for 6 to 9, 7% for 10 to 16, 8% from 17 on.
+* **Where it does not.** Bernstein-Vazirani, Deutsch-Jozsa, W states, VQE's ansatz circuits and the examples of wire and gate cutting stay as they are, within 0.5% on average. Circuits with conditionals gain 2%. They have few CZ gates, 38 on average.
+* **Longer circuits.** None with the same seed. Against 2.1 with more seeds 23 of 350, where one of those seeds did better: `mcmt_vchain_20` 12.6%, `n_local_sca_60` 12.3%, `rd32_270` 4.8%, `barenco_tof_4` 4.1%, `qaoa_embedding_20` 3.9% and 18 by at most 3.2%.
+* **What does the work.** In 289 of the 464 runs on known circuits the fastest circuit came from the usual input with the step at the end, in 75 from the shallower input (68 of them with the step at the end as well), and in 100 the step found nothing better.
+* **Against the stored runs of quspect**, on the 306 known circuits that have some: 0.768 (0.735 to 0.799), 276 / 12 / 18. For 2.1 it is 0.839 (0.803 to 0.872), 256 / 12 / 38.
+* **CZ gates.** As many as before.
+* **Compile time.** 1.84 times that of 2.1 on a typical known circuit, by processor time: median 17.6 s against 9.9 s, mean 37 s against 24 s. In the comparison at the same compile time 2.1 used 52 s on average, because its last seed was always finished.
+* **Checked.** All outputs use only Kingston's gates and couplers, and every step in them is proved. Besides that, `--part verify` compared the exact distributions of the measured bits of program and output for seed 0 and up to 22 qubits, from |0...0> and from a random product
+  state: 398 of 413 outputs could be simulated, and 391 of them agree to 6.2e-13. In the other seven the difference does not come from the step. Three random circuits with resets agree from |0...0>, where the device starts, to 1e-14, and only from there (Section 16.10); 2.1's own
+  outputs do the same. `HFVQE_hf_10_2_5`, `HFVQE_hf_12_2_5`, `quantum_volume_n16_d5_i0` and `hhl_20` are off by 2e-6 to 2e-5. There the circuit was off by as much before the step, and plain O3's outputs are off as well: Qiskit's passes drop tiny rotations (on `hhl_20`
+  those by 2.4e-5 and less). Not simulated: 11 with a condition that is no parity, 3 that are too wide for the simulator once all measurements are last, and the first one below.
+* **Not run.** `qlin_hand_decode_reset` has a conditional inside a conditional, which `feedforward_time.length` cannot time (Section 16.23), so 2.1 stops on it as well. `qlin_qec_repetition11_0` ran out of memory beside three other runs and was repeated alone,
+  with the same settings.
+* **Limits.** Modeled time, no run on the chip, and time only: whether the answers get better was not measured. A typical known circuit gets 0.5 us shorter per run (2.2 us on average), so the longer compile time can only pay off through less decoherence, not through time saved. All circuits were in
+  earlier tests of this project, so 2.1 is not blind to them; the step is. One seed for most circuits.
+
+### 16.25 The final version on all circuits of the paper (`final_21.py`)
+
+**Status: ran on 2026-12-29 and 2026-12-30 with three seeds. This is no new evidence.** The claims were decided in Sections 16.9, 16.10, 16.14, 16.21, 16.23 and 16.24, and parts of 2.1 were tuned on circuits of the suite and the blind test. This section gives one
+set of numbers for one version: 2.1 with the step on the slowest path (`critical=True`), and for programs with a conditional also `gates=4, feedforward=True`. On the 615 circuits of all tests its outputs are 42.8% shorter than O3's on average, and on the
+370 circuits that quspect ran they take 0.765 times as long as quspect's. All times are modeled.
+
+**The chip tests do not cover this version.** On both days of Section 16.22 the chip ran 2.1 without the option for conditionals (Section 16.23) and without the step on the slowest path (Section 16.24). Whether these two give better answers was not measured. The final version, with the step and without the option, ran later (Section 16.27).
+
+**A mistake in the clock, found during this run.** Some rules turn a CNOT whose control is measured next into a measurement and an X that depends on the bit. So a program without a conditional can come out with one. The usual clock lets such conditionals overlap
+freely, but IBM's schedule does not (Section 16.17), so the times of these outputs were too short, and the search chose by them. Now `search_times(feedforward=True)` compiles such a program again without these rules. In four programs of the dynamic test (`color_code_3_2`, `3_3`,
+`3_4`, `mlqae_3`) O3's own passes make conditionals from resets; there every arm is timed by IBM's schedule. The mistake was found after the first 25 heavy circuits. All affected runs of this test were repeated, better or worse. `clock_check.py` repeats the affected
+runs of the earlier tests, with the claims and rules of those tests. **All claims still hold**:
+
+| Test | Our affected outputs | IBM's schedule / the time given | As published | The same outputs, right time | Repeated with the fix |
+|---|---:|---:|---:|---:|---:|
+| Wide test (16.9), ours / quspect, all 100 | 376 of 1,000 runs, 57 circuits | 1.12, at most 2.35 | 0.823 (0.754 to 0.890), 72 / 1 / 27 | 0.859 (0.788 to 0.929), 63 / 1 / 36 | 0.824 (0.755 to 0.891), 71 / 1 / 28 |
+| of these, logic, 50 |  |  | 0.991 (0.936 to 1.050), 28 / 0 / 22 | 1.066 (1.009 to 1.126), 19 / 0 / 31 | 0.993 (0.938 to 1.051), 27 / 0 / 23 |
+| of these, others, 50 |  |  | 0.683 (0.580 to 0.787), 44 / 1 / 5 | 0.693 (0.587 to 0.797), 44 / 1 / 5 | 0.683 (0.580 to 0.787), 44 / 1 / 5 |
+| Final comparison (16.6), cut against O3; ours / quspect | 29 of 1,800 runs, 4 circuits | 1.13, at most 1.72 | 33.5%; 0.867 | 33.4%; 0.869 | 33.5%; 0.867 |
+| Parity test (16.14), new / old | 53 outputs, 11 circuits | 1.06, at most 1.66 | 0.876 (0.857 to 0.895) |  | 0.875 (0.857 to 0.894) |
+| new / old, same processor time |  |  | 0.893 (0.875 to 0.910) |  | 0.892 (0.875 to 0.910) |
+| new / quspect |  |  | 0.868 (0.826 to 0.906) |  | 0.869 (0.826 to 0.906) |
+| Slowest path (16.24), claim 1 | 137 outputs, 63 circuits | 1.16, at most 2.75 | 0.932 (0.921 to 0.942) |  | 0.931 (0.920 to 0.942) |
+| claim 2 |  |  | 0.937 (0.911 to 0.959) |  | 0.937 (0.911 to 0.959) |
+| claim 3 |  |  | 0.939 (0.928 to 0.950) |  | 0.938 (0.926 to 0.948) |
+
+Not affected: the blind test (16.7, none of 720 runs), the comparisons with qlin by IBM's schedule (16.21 and 16.23), 2.1 against 2.0 (16.21) and the chip tests. The other compilers never make such a conditional. The tests of Sections 16.5 (3 of 160
+runs) and 16.15 (14 runs) have a few such outputs and were not repeated.
+
+**Against O3 with the same seed**, cut in % (mean over the circuits ± 95%):
+
+| Circuits | Number | 2.1 without the step | **Final** | Final / without the step | Shorter / same / longer than O3 | CZ gates: O3, final |
+|---|---:|---:|---:|---:|---:|---:|
+| Suite (16.6) | 180 | 39.9 ± 4.0 | **43.9 ± 4.0** | 0.924 (0.910 to 0.937) | 159 / 21 / 0 | 393, 592 |
+| of these, not used for the design | 120 | 32.1 ± 5.0 | **35.7 ± 5.1** | 0.935 (0.916 to 0.952) | 99 / 21 / 0 | 404, 659 |
+| of these, without conditionals | 160 | 35.6 ± 3.9 | **39.9 ± 4.0** | 0.922 (0.906 to 0.936) | 139 / 21 / 0 | 430, 547 |
+| of these, with conditionals | 20 | 74.6 ± 6.0 | **75.9 ± 6.1** | 0.945 (0.921 to 0.972) | 20 / 0 / 0 | 95, 949 |
+| Blind test (16.7) | 97 | 37.1 ± 4.1 | **40.8 ± 4.2** | 0.933 (0.919 to 0.946) | 92 / 5 / 0 | 348, 274 |
+| Wide test (16.9) | 100 | 40.8 ± 4.8 | **46.8 ± 4.8** | 0.885 (0.871 to 0.900) | 93 / 7 / 0 | 1096, 1191 |
+| of these, logic | 50 | 44.8 ± 4.5 | **52.8 ± 4.1** | 0.851 (0.832 to 0.870) | 50 / 0 / 0 | 1225, 1443 |
+| of these, others | 50 | 36.7 ± 8.6 | **40.9 ± 8.6** | 0.921 (0.898 to 0.943) | 43 / 7 / 0 | 967, 940 |
+| Parity test (16.14) | 93 | 39.2 ± 4.4 | **43.8 ± 4.3** | 0.917 (0.905 to 0.929) | 92 / 1 / 0 | 490, 396 |
+| Dynamic test (16.10) | 50 | 41.9 ± 8.6 | **43.4 ± 8.6** | 0.967 (0.953 to 0.975) | 45 / 5 / 0 | 44, 40 |
+| Conditionals test (16.13) | 27 | 55.9 ± 6.7 | **57.2 ± 6.5** | 0.968 (0.957 to 0.976) | 27 / 0 / 0 | 27, 39 |
+| Option test (16.23) | 58 | 26.9 ± 6.8 | **28.4 ± 6.8** | 0.975 (0.967 to 0.983) | 56 / 1 / 1 | 55, 53 |
+| All without conditionals | 435 | 37.4 ± 2.2 | **42.2 ± 2.3** | 0.912 (0.904 to 0.919) | 397 / 38 / 0 | 591, 620 |
+| All with conditionals | 180 | 42.9 ± 4.1 | **44.2 ± 4.1** | 0.970 (0.965 to 0.974) | 177 / 2 / 1 | 50, 144 |
+| **All** | 615 | 39.0 ± 2.0 | **42.8 ± 2.0** | 0.929 (0.923 to 0.934) | 574 / 40 / 1 | 433, 481 |
+
+**Against the other compilers** (their stored runs; cuts are against O3; below 1 ours is shorter; intervals over whole families):
+
+| Compiler | Circuits | Its cut | Our cut | Ours / its time | Shorter / same / longer | CZ gates: ours, its |
+|---|---|---:|---:|---:|---:|---:|
+| O3, same compile time | suite, 180 | 7.6 ± 1.2 | 43.9 ± 4.0 | 0.527 (0.463 to 0.591) | 159 / 21 / 0 | |
+| O3, same compile time | blind test, 97 | 7.6 ± 1.7 | 40.8 ± 4.2 | 0.604 (0.555 to 0.636) | 92 / 5 / 0 | |
+| quspect | suite, 105 | 15.5 ± 3.7 | 30.5 ± 5.0 | 0.779 (0.715 to 0.839) | 92 / 11 / 2 | 574, 341 |
+| quspect | blind test, 72 | 32.8 ± 4.3 | 42.5 ± 4.8 | 0.837 (0.794 to 0.882) | 55 / 5 / 12 | 359, 271 |
+| quspect | wide test, 100 | 27.3 ± 4.2 | 46.8 ± 4.8 | 0.677 (0.616 to 0.736) | 98 / 0 / 2 | 1191, 842 |
+| quspect | of these, logic, 50 | 38.1 ± 4.7 | 52.8 ± 4.1 | 0.756 (0.719 to 0.792) | 50 / 0 / 0 | 1443, 826 |
+| quspect | of these, others, 50 | 16.5 ± 5.8 | 40.9 ± 8.6 | 0.605 (0.505 to 0.710) | 48 / 0 / 2 | 940, 858 |
+| quspect | parity test, 93 | 31.7 ± 4.2 | 43.8 ± 4.3 | 0.796 (0.757 to 0.832) | 89 / 0 / 4 | 396, 376 |
+| quspect | RevLib, all tests, 65 | 46.9 ± 3.9 | 54.6 ± 3.7 | 0.843 (0.822 to 0.865) | 59 / 0 / 6 | 203, 184 |
+| quspect | **together**, 370 | 26.1 ± 2.1 | 40.6 ± 2.5 | 0.765 (0.736 to 0.792) | 334 / 16 / 20 | 654, 472 |
+| MIRAGE | suite, 103 | -5.9 ± 11.5 | 29.5 ± 4.9 | 0.652 (0.580 to 0.724) | 86 / 17 / 0 |  |
+| qlin | suite, 9 | 13.7 ± 20.7 | 68.8 ± 12.2 | 0.354 (0.238 to 0.581) | 9 / 0 / 0 | 52, 44 |
+| qlin | dynamic test, 50 | 25.6 ± 8.3 | 43.4 ± 8.6 | 0.704 (0.646 to 0.744) | 45 / 5 / 0 | 40, 67 |
+| qlin | conditionals test, 27 | 35.0 ± 12.0 | 57.2 ± 6.5 | 0.687 (0.576 to 0.800) | 25 / 0 / 2 | 39, 65 |
+| qlin | option test, 58 | 7.3 ± 4.9 | 28.4 ± 6.8 | 0.727 (0.662 to 0.800) | 54 / 1 / 3 | 53, 60 |
+| qlin | blind, 25 | 10.8 ± 8.8 | 35.6 ± 8.7 | 0.705 (0.627 to 0.852) | 24 / 0 / 1 | 30, 47 |
+| qlin | **together**, 159 | 19.1 ± 4.3 | 42.3 ± 4.3 | 0.675 (0.638 to 0.719) | 152 / 1 / 6 | 43, 60 |
+
+* **quspect by size:** 1 to 8 qubits 0.901 (80 / 14 / 4); 9 to 16 qubits 0.830 (63 / 0 / 10); 17 to 32 qubits 0.702 (95 / 0 / 2); 33 to 64 qubits 0.676 (60 / 1 / 1); 65 to 156 qubits 0.654 (36 / 1 / 3). It is still shorter on 20 circuits, most on `qasmbench_gcm_13` (41%), `revlib_miller_11` (29%), `veriq_QCNN_qcnn_4` (20%), `excitation_preserving_48` (15%). It uses fewer CZ gates, 472 against our 654.
+* **Against version 2.0**, on its 425 stored circuits without a conditional: 0.833 (0.816 to 0.847), 370 / 51 / 4. A few of those runs have the mistake in the clock, which makes 2.0 look faster than it is.
+* **2.1 without the step against quspect** on the same 370 circuits: 0.838 (0.808 to 0.866), 315 / 16 / 39.
+
+**Programs with a conditional.** The main version puts gates in place of feed-forward where that is faster. *Normal* is without that, *option* is with the option for conditionals of Section 16.23 (`conditionals=True`), both with the step. Cuts against O3 in %:
+
+| Circuits | Number | Normal | **Main version** | Option | Option / main version | Shorter / same / longer | Option / qlin | CZ gates: O3, normal, main, option, qlin |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| suite | 20 | 49.5 ± 14.4 | **75.9 ± 6.1** | 76.9 ± 5.4 | 0.969 (0.923 to 1.003) | 6 / 11 / 3 | 0.345 (0.237 to 0.552), 9 circuits | 95, 448, 949, 942, 44 |
+| dynamic test | 40 | 23.6 ± 6.8 | **50.6 ± 9.0** | 63.7 ± 5.7 | 0.793 (0.725 to 0.835) | 20 / 18 / 2 | 0.535 (0.473 to 0.580), 40 circuits | 42, 32, 39, 43, 70 |
+| conditionals test | 27 | 27.8 ± 6.9 | **57.2 ± 6.5** | 59.0 ± 6.8 | 0.929 (0.884 to 0.997) | 8 / 19 / 0 | 0.638 (0.520 to 0.789), 27 circuits | 27, 34, 39, 48, 65 |
+| option test | 58 | 19.1 ± 5.2 | **28.4 ± 6.8** | 45.3 ± 6.8 | 0.750 (0.696 to 0.805) | 32 / 24 / 2 | 0.545 (0.499 to 0.596), 58 circuits | 55, 48, 53, 60, 60 |
+| blind | 25 | 28.6 ± 8.5 | **35.6 ± 8.7** | 37.8 ± 8.3 | 0.970 (0.953 to 0.998) | 4 / 21 / 0 | 0.684 (0.613 to 0.849), 25 circuits | 44, 30, 30, 31, 47 |
+| parity | 10 | 27.8 ± 12.2 | **33.5 ± 13.5** | 34.4 ± 13.5 | 0.986 (0.973 to 0.997) | 5 / 5 / 0 |  | 36, 42, 46, 45, – |
+| **together** | 180 | 26.6 ± 3.3 | **44.2 ± 4.1** | 53.3 ± 3.5 | 0.849 (0.821 to 0.875) | 75 / 98 / 7 | 0.563 (0.529 to 0.603), 159 circuits | 50, 84, 144, 147, 60 |
+
+* **It costs CZ gates.** On the suite's 20 programs with a conditional the main version uses 949 CZ gates on average, O3 95. The time is shorter, but the errors of the CZs are not in this measure.
+
+**Where the saving comes from** (seed 0, cut in %):
+
+| Circuits | Number | Our routing alone | With the rules | With the rewrites by parities | With the step (final) |
+|---|---:|---:|---:|---:|---:|
+| suite | 180 | 32.5 ± 4.1 | 37.2 ± 4.0 | 40.0 ± 4.0 | 43.9 ± 4.0 |
+| suite, outside the design set | 120 | 25.5 ± 5.0 | 30.1 ± 5.0 | 32.3 ± 5.0 | 35.7 ± 5.2 |
+| suite, with conditionals | 20 | 73.8 ± 6.4 | 75.0 ± 6.4 | 75.1 ± 6.4 | 76.2 ± 6.5 |
+| blind | 97 | 26.3 ± 3.3 | 31.2 ± 3.7 | 37.5 ± 4.2 | 41.1 ± 4.3 |
+| blind, revlib | 25 | 29.7 ± 3.4 | 40.1 ± 4.9 | 53.7 ± 5.7 | 57.3 ± 5.8 |
+
+* **Compile time**, mean processor time per circuit with seed 0: 31 s (median 10), without the step 21 s (median 6). The runs shared the machine with others.
+* **The seed hardly matters:** the mean cut is 42.7%, 42.8%, 42.8% for the three seeds.
+* **A fix made after all results were seen: wide GHZ programs with feed-forward.** 2.1 uses a circuit with gates in place of feed-forward only with a proof, and the proof gave up on a condition that reads more than 10 bits. So faster circuits were found and thrown away, and the
+  results jumped between seeds. Now `conversion_proof.py` reads a condition that is one XOR of any number of bits. Every arm of a program with a conditional that had dropped a candidate without a proof, 15 runs of 7 circuits, was compiled again (`--part proof`), and the new times count, better or worse.
+  The final version in us, seeds 0, 1 and 2: `ghz_dynamic_32` 8.2, 42.3, 8.2 before, 6.6, 6.2, 6.9 now; `ghz_dynamic_64` 8.2, 8.2, 8.2 before, 7.1, 7.1, 6.4 now; `ghz_dynamic_128` 24.4, 158.1, 160.6 before, 8.0, 79.2, 6.8 now. The mean cut over all circuits was 42.6% before and is 42.8% now, on the suite 43.4% and 43.9%, on the suite's programs with a conditional 72.1% and 75.9%. No
+  comparison with quspect, MIRAGE or qlin has one of these circuits. The new outputs with seed 0 were compared with their programs in a stabilizer simulator: the measured bits have the same distribution (at 128 qubits after the ten free angles, which come in five pairs, were set to multiples of 90 degrees at random, six times). Nearly all
+  of the gain comes from `ghz_dynamic_32` and `128`, which belong to the design set. On the suite's circuits outside the design set, where `ghz_dynamic_64` is, the mean cut stays 35.7%. So this is no evidence for new circuits. `ghz_dynamic_128` still depends on the seed. The other runs hardly change, because their proofs fail for other reasons: `dynamic_qft_32`, `dynamic_qft_64` and `iqpe_64` not
+  at all, and `iqpe_32` with seed 2 from 18.9 to 18.7 us, where the main version had dropped nothing and only the machine is another one. On `iqpe_64` with seed 0 the option is still longer than the main version, 88.5 instead of 75.2 us.
+* **One circuit is longer than O3's**, `qiskit_random_7_0`. O3's circuit keeps an `if` with nothing in it. In the model of IBM's schedule this splits the readouts into other groups, and O3's circuit then takes 14.5 us, without the empty `if` 25.4 us; ours takes 22.9 us. The same
+  holds for `qiskit_random_7_1`. Whether the chip would behave like this was not tested. Both stay in, against us.
+* **Checked.** All 2,925 outputs of the main version, the normal version and the option use only Kingston's gates and couplers. Programs with at most 10 qubits and 12 bits were simulated for every seed, and with seed 0 all up to 22 qubits (`--part verify`): 739 of 787 outputs could be
+  simulated, from |0...0> and from a random product state. 726 agree with the program to 1e-9. The other 13 belong to 7 circuits: three random circuits with resets agree from |0...0>, where the device starts, to 1e-13, and only from there (Section 16.10; the first reset of a qubit
+  that starts in |0> is dropped). `HFVQE_hf_10_2_5` (6e-7), `qft_18` (6e-6), `hhl_20` (2e-5) and `copula_20` (2.5e-5) have tiny rotations that Qiskit's level 3 passes round off (Section 16.9).
+* **The path without a proof was not used** (`fallback_check.py`, checked on 2026-12-30). The time router cannot read 17 of the 615 programs. They go through `search_mappings`, whose forms with gates in place of feed-forward are only tested, not proved. None of the 51 circuits
+  that the main version returned for them comes from such a form.
+* **Limits.** Kingston's time model, no chip. Three seeds. The laptop compiled 588 light circuits and a cloud machine the 27 heavy ones, each circuit on one machine for all seeds, except seed 2 of `iqpe_32`, repeated in the cloud. The other compilers' runs are the stored ones. `qlin_hand_decode_reset` has a conditional inside a
+  conditional; IBM's schedule cannot time it, so all its arms use the usual clock.
+
+### 16.26 The rules and the search alone, and with our own router and slowest-path step (`rules_search.py`)
+
+**Status: ran on 2026-12-30 with one seed on the 615 circuits of Section 16.25. This is no new evidence for a claim:** the circuits were used before, and the first search was designed on 60 circuits of the suite. The paper's first part needs numbers without anything
+taken from another compiler, and no stored run had them on all circuits by the right clock. The plan is in the script's docstring; the last two columns were added while the first arms were running, before any summary was made.
+
+* *Mapping*: no rule, the fastest of 100 of Qiskit's own SABRE mappings by scheduled time. *Rules and search*: `search_mappings(angles=True, fast=True)`, the rules and the search before and after routing over such mappings. *Router*: `search_times(parity=0, gates=0)`, our router in place of SABRE. *Own steps*: the same with the step on the slowest path.
+* No arm has rewrites by parities (from quspect) or gates in place of feed-forward (from qlin). The rules do have one rule for deferred measurement that was added by hand (Section 16.3), and it can also turn a conditional into gates.
+
+Cut against O3 with the same seed in %, mean over the circuits ± 95%:
+
+| Circuits | Number | Mapping | Rules and search | Shorter / same / longer than O3 | Router | Own steps | Shorter / same / longer | CZ gates: O3, rules, own steps |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **All** | 615 | 6.0 ± 0.7 | **19.1 ± 1.4** | 496 / 117 / 2 | 30.7 ± 1.8 | **35.9 ± 1.9** | 554 / 60 / 1 | 432, 438, 486 |
+| without conditionals | 435 | 7.1 ± 0.8 | **20.3 ± 1.6** | 353 / 82 / 0 | 32.9 ± 2.1 | **39.8 ± 2.2** | 395 / 40 / 0 | 591, 586, 651 |
+| with conditionals | 180 | 3.5 ± 1.4 | **16.0 ± 2.9** | 143 / 35 / 2 | 25.3 ± 3.5 | **26.3 ± 3.5** | 159 / 20 / 1 | 49, 81, 85 |
+| Suite | 180 | 6.7 ± 1.3 | **21.1 ± 3.0** | 138 / 42 / 0 | 35.0 ± 3.9 | **39.7 ± 3.9** | 159 / 21 / 0 | 392, 449, 561 |
+| of these, not used for the design | 120 | 4.7 ± 1.5 | **16.6 ± 3.6** | 78 / 42 / 0 | 27.9 ± 4.7 | **32.0 ± 4.9** | 99 / 21 / 0 | 405, 467, 618 |
+| of these, with conditionals | 20 | 1.2 ± 1.8 | **29.6 ± 13.4** | 20 / 0 / 0 | 53.0 ± 15.0 | **53.3 ± 15.2** | 20 / 0 / 0 | 90, 440, 451 |
+| Blind test | 97 | 6.4 ± 1.8 | **17.3 ± 2.6** | 80 / 17 / 0 | 29.8 ± 3.7 | **36.9 ± 4.2** | 88 / 9 / 0 | 351, 310, 307 |
+| of these, RevLib | 25 | 2.8 ± 1.2 | **20.6 ± 2.9** | 25 / 0 / 0 | 40.4 ± 5.0 | **53.3 ± 5.5** | 25 / 0 / 0 | 632, 530, 384 |
+| Wide test | 100 | 7.9 ± 1.7 | **24.3 ± 4.0** | 87 / 13 / 0 | 37.2 ± 4.7 | **44.5 ± 4.7** | 92 / 8 / 0 | 1096, 1083, 1218 |
+| of these, logic | 50 | 7.6 ± 1.9 | **21.5 ± 2.9** | 50 / 0 / 0 | 40.1 ± 3.9 | **49.1 ± 3.9** | 50 / 0 / 0 | 1225, 1138, 1484 |
+| of these, others | 50 | 8.1 ± 3.0 | **27.0 ± 7.5** | 37 / 13 / 0 | 34.3 ± 8.6 | **39.9 ± 8.6** | 42 / 8 / 0 | 966, 1027, 951 |
+| Parity test, without conditionals | 93 | 6.0 ± 1.5 | **20.3 ± 3.1** | 83 / 10 / 0 | 32.0 ± 3.8 | **40.5 ± 4.1** | 91 / 2 / 0 | 486, 485, 431 |
+| Three dynamic sets (16.10, 16.13, 16.23) | 135 | 3.2 ± 1.7 | **13.2 ± 3.0** | 99 / 34 / 2 | 19.9 ± 3.4 | **21.2 ± 3.5** | 114 / 20 / 1 | 46, 37, 40 |
+
+* **The rules and the search against the mapping alone:** 14.1 ± 1.3% shorter, 483 / 118 / 14.
+* **Against O3 with the same compile time as the rules and the search:** on the suite O3 cuts 6.1 ± 1.2% and the rules and the search 21.1 ± 3.0% (135 / 43 / 2), on the blind test 6.8 ± 1.8% and 17.3 ± 2.6% (74 / 18 / 5). This does not separate the rules from the rest of the search; Section 16.11 does, and there the claim after O3 failed.
+* **Compile time**, mean processor time per circuit: rules and search 13 s (median 2.5), router 14 s (3.4), own steps 21 s (6.5). The runs shared the machine with others.
+* **Longer than O3:** `qiskit_random_7_0` and `7_1`, where O3 keeps an `if` with nothing in it (Section 16.25).
+* **Checked.** All outputs of the three arms with our steps use only Kingston's gates and couplers. 264 outputs of *rules and search* and 264 of *own steps*, all with at most 10 qubits and 12 bits, were simulated. 9 of them, from 5 circuits, differ from the program by more than 1e-9: `bqcp_random_3_2`, `random_dynamic_8` and `qiskit_random_3_3` begin with a reset and agree from |0...0>, where the device starts (Section 16.25); `HFVQE_hf_10_2_5` (2e-6) has tiny rotations that Qiskit's passes round off; `bqcp_random_7_1` differs by 1.2e-9.
+* **Limits.** Kingston's time model, no chip, one seed.
+
+### 16.27 The final version on known algorithms, on the real chip (`kingston_known.py`)
+
+**Status: ran on 2026-12-30 and 2026-12-31, and both claims held.** The step on the slowest path alone shows no better answers. The rules were pushed before the circuits were chosen (9cfc67d; a line was added before any was chosen, so that a program with 1,950 conditionals does not block the choice), and the circuits before the first run (410de9e).
+
+No earlier chip run has the step on the slowest path, and the 40 circuits that nobody picked (Section 16.22) were random. Here a fixed rule takes 40 known algorithms with at most 12 qubits
+from the 615 circuits of Section 16.25, 20 with feed-forward, and looks only at the program and at level 3's circuit. Level 3, 2.1 without the step and the final version run next to each other on two days,
+2 x 750 shots each. The second pass of a circuit uses none of the qubits of its first, so one bad spot of the chip cannot spoil both. Claim 1: the mean gain in answer quality of the final version over
+level 3 is above 0 with its whole 95% interval. Claim 2, judged only if 1 holds: the same for the 20 with feed-forward, where Section 16.22 did not show a gain. The script's docstring has all rules.
+
+Of 256 circuits screened 88 fit, and the rule took 40. All 120 compiled circuits give the exact answers of their programs in simulation, before and after both placements. By the model the final
+version is 44% shorter than level 3 without feed-forward and 37% with it (mean over the circuits). The step itself takes off 7% and 2%, and by the stored calibration it changes the chance of no
+error by only 0.01 and 0.001. That is too little for this test, so its effect on the answers has no claim. Estimated chip time: 64 s a day. In the rehearsal
+(`results/kingston_known_rehearsal.json`), a simulation of one day with 100 shots and not a hardware result, the gain is +0.070 (0.042 to 0.102), +0.107 without feed-forward and +0.034 (0.009 to 0.060) with it;
+the 10 circuits where ours has more CZ gates lose 0.025.
+
+**Results**, answer quality of the final version minus level 3's, mean of both days (`results/kingston_known_summary.json` has every circuit; IBM's raw results are not published here):
+
+| | circuits | mean gain | 95% interval | better / worse |
+|---|---:|---:|---|---:|
+| **claim 1: all** | 40 | **+0.118** | 0.084 to 0.154 | 35 / 5 |
+| **claim 2: with feed-forward** | 20 | **+0.088** | 0.042 to 0.133 | 16 / 4 |
+| without feed-forward | 20 | +0.149 | 0.102 to 0.200 | 19 / 1 |
+| ours has more CZ gates than level 3 | 10 | +0.094 | 0.056 to 0.142 | 10 / 0 |
+| the step on the slowest path alone (final minus 2.1 without it), circuits that it changed | 35 | -0.010 | -0.055 to 0.024 | 21 / 14 |
+
+The mean quality is 0.489 for level 3, 0.616 for 2.1 without the step and 0.607 for the final version. On IBM's own schedule the final version is shorter than level 3 on all 40, by 43% on average (ratio 0.568, 0.514 to 0.626), and
+the step shortens the 35 circuits that it changed by 5.4% (0.946, 0.931 to 0.960; 34 shorter, 1 longer).
+
+* **By day**: +0.104 (0.069 to 0.141), then +0.132 (0.095 to 0.171). By pass: +0.134 (0.093 to 0.178) on the best qubits, +0.102 (0.065 to 0.141) on the second-best. The gains of single circuits agree between the days (correlation 0.77; 0.19 in Section 16.22).
+* **The step does not give better answers here.** It loses most on `tfim_3_5`, by 0.58, in all four passes. Without this circuit, a choice made after the data were seen, it is at +0.006 (-0.019 to 0.030). So the gain over level 3 is
+  that of 2.1 as a whole, and the step is a gain in time only.
+* **Checks made after the data were seen.** Without the three largest gains: +0.100 (0.070 to 0.130) for all and +0.058 (0.019 to 0.097) with feed-forward. Runs on physical qubit 149 fell further below the calibration's chance of no error than the others on
+  both days (0.24 against 0.14, then 0.26 against 0.16). Without every pass in which level 3's or the final version's circuit touches qubits 148 to 153: +0.097 (0.065 to 0.131) for the 38 circuits left and +0.055 (0.017 to 0.096) for the 18 with feed-forward.
+* **Day 1 alone, with feed-forward**: +0.107 in the first pass and +0.015 (-0.026 to 0.057) in the second. Day 2: +0.099 and +0.129. So the size of this gain is uncertain.
+* So the supported statement is: better answers than level 3's on small known algorithms, with and without feed-forward. One chip, two days in a row, at most 12 qubits, one compiler seed, and only outputs within IBM's documented rules (`accept`).
 
 ## 17. Limitations
 
@@ -2582,6 +3110,8 @@ candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's for
   multiples of π/4 are opaque to the rules unless `angles=True` (Section 16.3). The search after routing (Section 13) works on
   the routed circuit but does not choose the SWAPs; its numbers are from the Linux cloud
   machine, whose Qiskit mapping differs from the laptop's on 100 of the 180 circuits.
+* The time model lets conditionals on different qubits overlap. IBM merges readouts into groups and lets no conditional run
+  while a group is processed, so the model's times for circuits with many conditionals are not reliable (Section 16.17).
 * Until 2026-12-28 the bits of an instruction were read from its list of bits, which a
   `store` never fills in and an `if_else` or `switch` built by hand need not. A measurement
   could then pass an instruction that reads its bit, and the replay accepted it, since it
@@ -2591,6 +3121,8 @@ candidate was dropped are in `results/kingston_test_circuits.json`. By IBM's for
   input and output circuits (`tests/test_missing_bits.py`). None of the stored circuits that
   were scanned has such an `if_else`, or a `store` of an expression. A program with a `store`
   of an expression still stops at the time estimate of the full compilers.
+* The rules may give a program without a conditional one (a CNOT's control is measured first). The usual clock is too short for such outputs. Only
+  `search_times(feedforward=True)` leaves these rules out; the default and the older searches do not (Section 16.25).
 * Durations are modeled; the noise simulations of the report were not redone.
 * The population gains (Section 8) hold for the stated populations: every circuit of
   at most 4 operations on up to 4 qubits (exact), and the random and uniform pools
@@ -2674,7 +3206,16 @@ From the repository root (times on the laptop used):
 | `python experiments/v2/conditionals_test.py --part unpack`, `--part run --version new`, `--version old` in a checkout of 71bba5e, then `--part summary`, `conditionals_test_verify.py` (cloud, 4 cores) | 20 min, 5 min | `results/conditionals_test.json`, `conditionals_test_rows.jsonl.gz`, `conditionals_test_verify.json` |
 | `python experiments/v2/parity_test.py --part unpack`, `--part run --old DIR` and `--part time --old DIR` with a checkout of 1d2ee96 in DIR, then `--part verify`, `--part summary` (cloud, 4 cores; needs `quspect==0.6.4`) | 60 min, 10 min, 2 min | `results/parity_test.json`, `parity_test_both.json` (`--part both`), `parity_test_rows.jsonl.gz`, `parity_test_verify.json` |
 | `python experiments/v2/kingston_test.py --part compile`, `--part select`, `--part verify` (cloud, 4 cores; needs `alternatives.py`'s index and the inputs of `parity_test.py` and `conditionals_test.py`), then `kingston_run.py --part rehearse` | 5 min, 2 min | `results/kingston_test_circuits.json`, `kingston_test_circuits.qpy.gz`, `kingston_test_verify.json`, `kingston_test_rehearsal.json` |
-| `python experiments/v2/kingston_run.py --part check`, `pilot --submit`, `run --submit`, `fetch`, `summary` (needs an IBM account saved on the computer; **uses real chip time**) | 85 s of chip time | `checkpoints/v2/kingston/`; the raw results are in `results/kingston_run_results.json.gz` and `kingston_pilot_results.json.gz` (whose stored IBM times are from before the fix) |
+| `python experiments/v2/kingston_run.py --part check`, `pilot --submit`, `run --submit`, `fetch`, `summary` (needs an IBM account saved on the computer; **uses real chip time**) | 167 s of chip time | `checkpoints/v2/kingston/`; the raw results are in `results/kingston_run_results.json.gz` (first day), `kingston_run_2_results.json.gz` (repeat) and `kingston_pilot_results.json.gz` (whose stored IBM times are from before the fix) |
+| `python experiments/v2/kingston_wait.py --part order`, `rehearse` (cloud, 4 cores), `check`, `wait --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 3 min; about 75 s of chip time | `results/kingston_wait_order.json`, `kingston_wait_order.qpy.gz`, `kingston_wait_rehearsal.json`, `checkpoints/v2/kingston/` |
+| `timing_export.py --library qualtran`, `pennylane`, `own` (one environment each), then `python experiments/v2/timing_test_2.py --part compile --inputs DIR`, `choose`, `predict`, `check`, `timing2 --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 3 min; about 5 s of chip time | `results/timing_test_2_circuits.json`, `timing_test_2_circuits.qpy.gz`, `checkpoints/v2/kingston/` |
+| `python experiments/v2/timing_test.py --part circuits` (cloud, needs the outputs of `order_test.py --part run`), `check`, `timing --submit`, `fetch`, `summary` (IBM account; **uses real chip time**) | 1 min; about 5 s of chip time | `results/timing_test_circuits.json`, `timing_test_circuits.qpy.gz`, `checkpoints/v2/kingston/` |
+| `python experiments/v2/critical_test.py --part run`, then `--part verify`, `--part summary` (cloud, 4 cores; needs the inputs of Sections 12, 16.7, 16.9, 16.10, 16.13, 16.14 and 16.23 in `checkpoints/v2/physical/pre/`) | about 4 h | `results/critical_test.json`, `critical_test_rows.jsonl.gz`, `critical_test_verify.json` |
+| `python experiments/v2/final_21.py --part run --workers 6 --share light --full-speed` (laptop), `--part run --workers 4 --share heavy` (cloud, 4 cores, 16 GB; the largest circuits run alone), then `--part without`, `clock`, `schedule`, `proof`, `qlin`, `verify`, `summary` | about 5 h and 11 h | `results/final_21.json`, `final_21_rows.jsonl.gz`, `final_21_verify.json` |
+| `python experiments/v2/rules_search.py --part run --seeds 1 --workers 4`, then `--part own`, `--part summary` (cloud, 4 cores; needs the inputs of `final_21.py`) | about 2.6 h | `results/rules_search.json`, `rules_search_rows.jsonl.gz` |
+| `python experiments/v2/fallback_check.py` (needs the inputs of `final_21.py`) | 30 s | `results/fallback_check.json` |
+| `python experiments/v2/clock_check.py --part run --workers 4`, then `--part summary` (needs the raw rows of `final_21.py`) | about 4 h on two machines | `results/clock_check.json`, `clock_check_rows.jsonl.gz` |
+| `python experiments/v2/order_test.py --part chip`, `--part unpack`, `--part run --workers 2`, then `--part summary` (cloud, 4 cores; 4 workers run out of 16 GB on the largest circuits; needs the suites) | about 100 min | `results/order_test_chip.json`, `order_test.json`, `order_test_rows.jsonl.gz` |
 | `python experiments/v2/compile_time.py --part run --arm quick --workers 4` (also `--arm default`, and `--arm before --root DIR` with a checkout of c3c378c), then `--part verify`, `--part summary` (Linux cloud, 4 cores) | 4 min, 25 min, 80 min, 8 min | `results/compile_time.json`, `compile_time_rows.jsonl.gz` |
 
 The rule tables are gzipped JSON in the format of `experiments/rules/copy_aware/` with

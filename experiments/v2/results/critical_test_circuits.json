@@ -1,0 +1,5105 @@
+[
+ {
+  "key": "mqt_ghz_4",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 8
+ },
+ {
+  "key": "mqt_ghz_8",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 16
+ },
+ {
+  "key": "mqt_ghz_16",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 32
+ },
+ {
+  "key": "mqt_ghz_64",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 128
+ },
+ {
+  "key": "mqt_ghz_128",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 128,
+  "ops": 256
+ },
+ {
+  "key": "mqt_graphstate_4",
+  "half": "suite",
+  "family": "graphstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 12
+ },
+ {
+  "key": "mqt_graphstate_8",
+  "half": "suite",
+  "family": "graphstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 24
+ },
+ {
+  "key": "mqt_graphstate_16",
+  "half": "suite",
+  "family": "graphstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 48
+ },
+ {
+  "key": "mqt_graphstate_64",
+  "half": "suite",
+  "family": "graphstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 192
+ },
+ {
+  "key": "mqt_graphstate_128",
+  "half": "suite",
+  "family": "graphstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 128,
+  "ops": 384
+ },
+ {
+  "key": "mqt_wstate_4",
+  "half": "suite",
+  "family": "wstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 47
+ },
+ {
+  "key": "mqt_wstate_8",
+  "half": "suite",
+  "family": "wstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 107
+ },
+ {
+  "key": "mqt_wstate_32",
+  "half": "suite",
+  "family": "wstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 467
+ },
+ {
+  "key": "mqt_wstate_64",
+  "half": "suite",
+  "family": "wstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 947
+ },
+ {
+  "key": "mqt_wstate_128",
+  "half": "suite",
+  "family": "wstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 128,
+  "ops": 1907
+ },
+ {
+  "key": "mqt_bv_4",
+  "half": "suite",
+  "family": "bv",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 9
+ },
+ {
+  "key": "mqt_bv_8",
+  "half": "suite",
+  "family": "bv",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 19
+ },
+ {
+  "key": "mqt_bv_16",
+  "half": "suite",
+  "family": "bv",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 39
+ },
+ {
+  "key": "mqt_bv_32",
+  "half": "suite",
+  "family": "bv",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 79
+ },
+ {
+  "key": "mqt_bv_64",
+  "half": "suite",
+  "family": "bv",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 159
+ },
+ {
+  "key": "mqt_bv_128",
+  "half": "suite",
+  "family": "bv",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 128,
+  "ops": 319
+ },
+ {
+  "key": "mqt_dj_4",
+  "half": "suite",
+  "family": "dj",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 18
+ },
+ {
+  "key": "mqt_dj_8",
+  "half": "suite",
+  "family": "dj",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 40
+ },
+ {
+  "key": "mqt_dj_32",
+  "half": "suite",
+  "family": "dj",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 162
+ },
+ {
+  "key": "mqt_dj_64",
+  "half": "suite",
+  "family": "dj",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 322
+ },
+ {
+  "key": "mqt_dj_128",
+  "half": "suite",
+  "family": "dj",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 128,
+  "ops": 636
+ },
+ {
+  "key": "mqt_qft_4",
+  "half": "suite",
+  "family": "qft",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 35
+ },
+ {
+  "key": "mqt_qft_32",
+  "half": "suite",
+  "family": "qft",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 1767
+ },
+ {
+  "key": "mqt_qftentangled_4",
+  "half": "suite",
+  "family": "qft",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 39
+ },
+ {
+  "key": "mqt_qftentangled_8",
+  "half": "suite",
+  "family": "qft",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 143
+ },
+ {
+  "key": "mqt_qftentangled_32",
+  "half": "suite",
+  "family": "qft",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 1799
+ },
+ {
+  "key": "mqt_qpeexact_4",
+  "half": "suite",
+  "family": "qpe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 26
+ },
+ {
+  "key": "mqt_qpeexact_16",
+  "half": "suite",
+  "family": "qpe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 526
+ },
+ {
+  "key": "mqt_qpeexact_32",
+  "half": "suite",
+  "family": "qpe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 1814
+ },
+ {
+  "key": "mqt_qpeinexact_4",
+  "half": "suite",
+  "family": "qpe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 35
+ },
+ {
+  "key": "mqt_qpeinexact_8",
+  "half": "suite",
+  "family": "qpe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 135
+ },
+ {
+  "key": "mqt_qpeinexact_32",
+  "half": "suite",
+  "family": "qpe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 1815
+ },
+ {
+  "key": "mqt_ae_4",
+  "half": "suite",
+  "family": "ae",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 102
+ },
+ {
+  "key": "mqt_ae_16",
+  "half": "suite",
+  "family": "ae",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 846
+ },
+ {
+  "key": "mqt_ae_32",
+  "half": "suite",
+  "family": "ae",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 2468
+ },
+ {
+  "key": "mqt_qaoa_4",
+  "half": "suite",
+  "family": "qaoa",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 39
+ },
+ {
+  "key": "mqt_qaoa_32",
+  "half": "suite",
+  "family": "qaoa",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 1582
+ },
+ {
+  "key": "mqt_vqe_real_amp_4",
+  "half": "suite",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 87
+ },
+ {
+  "key": "mqt_vqe_real_amp_8",
+  "half": "suite",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 183
+ },
+ {
+  "key": "mqt_vqe_real_amp_32",
+  "half": "suite",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 759
+ },
+ {
+  "key": "mqt_vqe_real_amp_64",
+  "half": "suite",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 1527
+ },
+ {
+  "key": "mqt_vqe_su2_4",
+  "half": "suite",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 90
+ },
+ {
+  "key": "mqt_vqe_su2_8",
+  "half": "suite",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 186
+ },
+ {
+  "key": "mqt_vqe_su2_32",
+  "half": "suite",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 762
+ },
+ {
+  "key": "mqt_vqe_su2_64",
+  "half": "suite",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 1530
+ },
+ {
+  "key": "mqt_vqe_two_local_4",
+  "half": "suite",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 96
+ },
+ {
+  "key": "mqt_vqe_two_local_32",
+  "half": "suite",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 2154
+ },
+ {
+  "key": "mqt_qnn_4",
+  "half": "suite",
+  "family": "qnn",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 57
+ },
+ {
+  "key": "mqt_qnn_8",
+  "half": "suite",
+  "family": "qnn",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 117
+ },
+ {
+  "key": "mqt_qnn_32",
+  "half": "suite",
+  "family": "qnn",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 477
+ },
+ {
+  "key": "mqt_qnn_64",
+  "half": "suite",
+  "family": "qnn",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 957
+ },
+ {
+  "key": "mqt_qnn_128",
+  "half": "suite",
+  "family": "qnn",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 128,
+  "ops": 1917
+ },
+ {
+  "key": "mqt_cdkm_ripple_carry_adder_4",
+  "half": "suite",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 36
+ },
+ {
+  "key": "mqt_cdkm_ripple_carry_adder_8",
+  "half": "suite",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 104
+ },
+ {
+  "key": "mqt_cdkm_ripple_carry_adder_32",
+  "half": "suite",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 512
+ },
+ {
+  "key": "mqt_cdkm_ripple_carry_adder_64",
+  "half": "suite",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 1056
+ },
+ {
+  "key": "mqt_cdkm_ripple_carry_adder_128",
+  "half": "suite",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 128,
+  "ops": 2144
+ },
+ {
+  "key": "mqt_draper_qft_adder_4",
+  "half": "suite",
+  "family": "draper_qft_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 29
+ },
+ {
+  "key": "mqt_draper_qft_adder_8",
+  "half": "suite",
+  "family": "draper_qft_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 107
+ },
+ {
+  "key": "mqt_draper_qft_adder_32",
+  "half": "suite",
+  "family": "draper_qft_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 1581
+ },
+ {
+  "key": "mqt_vbe_ripple_carry_adder_4",
+  "half": "suite",
+  "family": "vbe_ripple_carry_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 26
+ },
+ {
+  "key": "mqt_vbe_ripple_carry_adder_34",
+  "half": "suite",
+  "family": "vbe_ripple_carry_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 34,
+  "ops": 556
+ },
+ {
+  "key": "mqt_vbe_ripple_carry_adder_64",
+  "half": "suite",
+  "family": "vbe_ripple_carry_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 1086
+ },
+ {
+  "key": "mqt_vbe_ripple_carry_adder_130",
+  "half": "suite",
+  "family": "vbe_ripple_carry_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 130,
+  "ops": 2252
+ },
+ {
+  "key": "mqt_modular_adder_4",
+  "half": "suite",
+  "family": "modular_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 31
+ },
+ {
+  "key": "mqt_modular_adder_8",
+  "half": "suite",
+  "family": "modular_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 89
+ },
+ {
+  "key": "mqt_modular_adder_32",
+  "half": "suite",
+  "family": "modular_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 437
+ },
+ {
+  "key": "mqt_modular_adder_64",
+  "half": "suite",
+  "family": "modular_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 901
+ },
+ {
+  "key": "mqt_modular_adder_128",
+  "half": "suite",
+  "family": "modular_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 128,
+  "ops": 1829
+ },
+ {
+  "key": "mqt_multiplier_4",
+  "half": "suite",
+  "family": "multiplier",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 47
+ },
+ {
+  "key": "mqt_multiplier_16",
+  "half": "suite",
+  "family": "multiplier",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 1555
+ },
+ {
+  "key": "mqt_hrs_cumulative_multiplier_9",
+  "half": "suite",
+  "family": "hrs_cumulative_multiplier",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 9,
+  "ops": 1286
+ },
+ {
+  "key": "mqt_rg_qft_multiplier_4",
+  "half": "suite",
+  "family": "rg_qft_multiplier",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 40
+ },
+ {
+  "key": "mqt_rg_qft_multiplier_16",
+  "half": "suite",
+  "family": "rg_qft_multiplier",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 1219
+ },
+ {
+  "key": "mqt_randomcircuit_4",
+  "half": "random",
+  "family": "randomcircuit",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 146
+ },
+ {
+  "key": "mqt_randomcircuit_16",
+  "half": "random",
+  "family": "randomcircuit",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 2590
+ },
+ {
+  "key": "qasmbench_adder_118",
+  "half": "suite",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 118,
+  "ops": 1900
+ },
+ {
+  "key": "qasmbench_adder_64",
+  "half": "suite",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 1024
+ },
+ {
+  "key": "qasmbench_bv_140",
+  "half": "suite",
+  "family": "bv",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 140,
+  "ops": 491
+ },
+ {
+  "key": "qasmbench_bv_70",
+  "half": "suite",
+  "family": "bv",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 70,
+  "ops": 245
+ },
+ {
+  "key": "qasmbench_cat_130",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 130,
+  "ops": 260
+ },
+ {
+  "key": "qasmbench_cat_65",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 65,
+  "ops": 130
+ },
+ {
+  "key": "qasmbench_cc_151",
+  "half": "dynamic",
+  "family": "cc",
+  "new_algorithm": false,
+  "conditional": true,
+  "qubits": 151,
+  "ops": 754
+ },
+ {
+  "key": "qasmbench_cc_32",
+  "half": "dynamic",
+  "family": "cc",
+  "new_algorithm": false,
+  "conditional": true,
+  "qubits": 32,
+  "ops": 159
+ },
+ {
+  "key": "qasmbench_cc_64",
+  "half": "dynamic",
+  "family": "cc",
+  "new_algorithm": false,
+  "conditional": true,
+  "qubits": 64,
+  "ops": 319
+ },
+ {
+  "key": "qasmbench_dnn_33",
+  "half": "suite",
+  "family": "dnn",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 33,
+  "ops": 1018
+ },
+ {
+  "key": "qasmbench_dnn_51",
+  "half": "suite",
+  "family": "dnn",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 51,
+  "ops": 1606
+ },
+ {
+  "key": "qasmbench_ghz_127",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 127,
+  "ops": 254
+ },
+ {
+  "key": "qasmbench_ghz_40",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 40,
+  "ops": 80
+ },
+ {
+  "key": "qasmbench_ghz_78",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 78,
+  "ops": 156
+ },
+ {
+  "key": "qasmbench_ising_42",
+  "half": "suite",
+  "family": "ising",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 42,
+  "ops": 269
+ },
+ {
+  "key": "qasmbench_ising_66",
+  "half": "suite",
+  "family": "ising",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 66,
+  "ops": 425
+ },
+ {
+  "key": "qasmbench_ising_98",
+  "half": "suite",
+  "family": "ising",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 98,
+  "ops": 633
+ },
+ {
+  "key": "qasmbench_knn_129",
+  "half": "suite",
+  "family": "swap_test",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 129,
+  "ops": 1926
+ },
+ {
+  "key": "qasmbench_knn_31",
+  "half": "suite",
+  "family": "swap_test",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 31,
+  "ops": 450
+ },
+ {
+  "key": "qasmbench_knn_41",
+  "half": "suite",
+  "family": "swap_test",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 41,
+  "ops": 602
+ },
+ {
+  "key": "qasmbench_knn_67",
+  "half": "suite",
+  "family": "swap_test",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 67,
+  "ops": 998
+ },
+ {
+  "key": "qasmbench_qft_29",
+  "half": "suite",
+  "family": "qft",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 29,
+  "ops": 1530
+ },
+ {
+  "key": "qasmbench_qugan_39",
+  "half": "suite",
+  "family": "qugan",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 39,
+  "ops": 1574
+ },
+ {
+  "key": "qasmbench_qugan_71",
+  "half": "suite",
+  "family": "qugan",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 71,
+  "ops": 2950
+ },
+ {
+  "key": "qasmbench_swap_test_115",
+  "half": "suite",
+  "family": "swap_test",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 115,
+  "ops": 1715
+ },
+ {
+  "key": "qasmbench_swap_test_41",
+  "half": "suite",
+  "family": "swap_test",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 41,
+  "ops": 606
+ },
+ {
+  "key": "qasmbench_swap_test_83",
+  "half": "suite",
+  "family": "swap_test",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 83,
+  "ops": 1237
+ },
+ {
+  "key": "qasmbench_wstate_118",
+  "half": "suite",
+  "family": "wstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 118,
+  "ops": 1757
+ },
+ {
+  "key": "qasmbench_wstate_36",
+  "half": "suite",
+  "family": "wstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 36,
+  "ops": 527
+ },
+ {
+  "key": "qasmbench_wstate_76",
+  "half": "suite",
+  "family": "wstate",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 76,
+  "ops": 1127
+ },
+ {
+  "key": "qasmbench_bv_14",
+  "half": "suite",
+  "family": "bv",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 14,
+  "ops": 54
+ },
+ {
+  "key": "qasmbench_bv_19",
+  "half": "suite",
+  "family": "bv",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 19,
+  "ops": 74
+ },
+ {
+  "key": "qasmbench_cat_state_22",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 22,
+  "ops": 44
+ },
+ {
+  "key": "qasmbench_gcm_13",
+  "half": "suite",
+  "family": "gcm",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 13,
+  "ops": 2868
+ },
+ {
+  "key": "qasmbench_ghz_state_23",
+  "half": "suite",
+  "family": "ghz",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 23,
+  "ops": 46
+ },
+ {
+  "key": "qasmbench_ising_26",
+  "half": "suite",
+  "family": "ising",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 26,
+  "ops": 165
+ },
+ {
+  "key": "qasmbench_multiply_13",
+  "half": "suite",
+  "family": "multiply",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 13,
+  "ops": 99
+ },
+ {
+  "key": "qasmbench_square_root_18",
+  "half": "suite",
+  "family": "square_root",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 2253
+ },
+ {
+  "key": "blind_feynman_qcla_mod_7",
+  "half": "library",
+  "family": "qcla",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 26,
+  "ops": 853
+ },
+ {
+  "key": "blind_feynman_gf2_7_mult",
+  "half": "library",
+  "family": "gf",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 21,
+  "ops": 648
+ },
+ {
+  "key": "blind_feynman_tof_10",
+  "half": "library",
+  "family": "tof",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 19,
+  "ops": 266
+ },
+ {
+  "key": "blind_feynman_ham15_low",
+  "half": "library",
+  "family": "ham",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 17,
+  "ops": 442
+ },
+ {
+  "key": "blind_feynman_mod_red_21",
+  "half": "library",
+  "family": "mod",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 11,
+  "ops": 272
+ },
+ {
+  "key": "blind_feynman_csla_mux_3",
+  "half": "library",
+  "family": "csla",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 15,
+  "ops": 207
+ },
+ {
+  "key": "blind_feynman_barenco_tof_3",
+  "half": "library",
+  "family": "barenco",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 61
+ },
+ {
+  "key": "blind_feynman_csum_mux_9",
+  "half": "library",
+  "family": "csum",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 30,
+  "ops": 450
+ },
+ {
+  "key": "blind_feynman_hwb6",
+  "half": "library",
+  "family": "hwb",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 7,
+  "ops": 268
+ },
+ {
+  "key": "blind_feynman_qcla_adder_10",
+  "half": "library",
+  "family": "qcla",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 36,
+  "ops": 531
+ },
+ {
+  "key": "blind_feynman_gf2_6_mult",
+  "half": "library",
+  "family": "gf",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 483
+ },
+ {
+  "key": "blind_feynman_tof_3",
+  "half": "library",
+  "family": "tof",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 49
+ },
+ {
+  "key": "blind_feynman_ham15_med",
+  "half": "library",
+  "family": "ham",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 17,
+  "ops": 1192
+ },
+ {
+  "key": "blind_feynman_mod_mult_55",
+  "half": "library",
+  "family": "mod",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 9,
+  "ops": 126
+ },
+ {
+  "key": "blind_feynman_barenco_tof_5",
+  "half": "library",
+  "family": "barenco",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 9,
+  "ops": 171
+ },
+ {
+  "key": "blind_feynman_qcla_com_7",
+  "half": "library",
+  "family": "qcla",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 24,
+  "ops": 430
+ },
+ {
+  "key": "blind_feynman_gf2_9_mult",
+  "half": "library",
+  "family": "gf",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 27,
+  "ops": 1050
+ },
+ {
+  "key": "blind_feynman_tof_4",
+  "half": "library",
+  "family": "tof",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 7,
+  "ops": 80
+ },
+ {
+  "key": "blind_feynman_mod5_4",
+  "half": "library",
+  "family": "mod",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 65
+ },
+ {
+  "key": "blind_feynman_barenco_tof_4",
+  "half": "library",
+  "family": "barenco",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 7,
+  "ops": 116
+ },
+ {
+  "key": "blind_feynman_gf2_10_mult",
+  "half": "library",
+  "family": "gf",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 30,
+  "ops": 1287
+ },
+ {
+  "key": "blind_feynman_tof_5",
+  "half": "library",
+  "family": "tof",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 9,
+  "ops": 111
+ },
+ {
+  "key": "blind_feynman_barenco_tof_10",
+  "half": "library",
+  "family": "barenco",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 19,
+  "ops": 446
+ },
+ {
+  "key": "blind_feynman_gf2_8_mult",
+  "half": "library",
+  "family": "gf",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 24,
+  "ops": 843
+ },
+ {
+  "key": "blind_feynman_gf2_5_mult",
+  "half": "library",
+  "family": "gf",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 15,
+  "ops": 342
+ },
+ {
+  "key": "blind_feynman_gf2_4_mult",
+  "half": "library",
+  "family": "gf",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 12,
+  "ops": 225
+ },
+ {
+  "key": "blind_revlib_alu_v4_36",
+  "half": "library",
+  "family": "alu",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 123
+ },
+ {
+  "key": "blind_revlib_cm152a_212",
+  "half": "library",
+  "family": "cm152a",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 1163
+ },
+ {
+  "key": "blind_revlib_hwb4_49",
+  "half": "library",
+  "family": "hwb4",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 248
+ },
+ {
+  "key": "blind_revlib_sym6_316",
+  "half": "library",
+  "family": "sym6",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 278
+ },
+ {
+  "key": "blind_revlib_dc1_220",
+  "half": "library",
+  "family": "dc1",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 1814
+ },
+ {
+  "key": "blind_revlib_4gt11_82",
+  "half": "library",
+  "family": "4gt11",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 41
+ },
+ {
+  "key": "blind_revlib_cnt3_5_180",
+  "half": "library",
+  "family": "cnt3-5",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 477
+ },
+ {
+  "key": "blind_revlib_con1_216",
+  "half": "library",
+  "family": "con1",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 912
+ },
+ {
+  "key": "blind_revlib_rd53_311",
+  "half": "library",
+  "family": "rd53",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 281
+ },
+ {
+  "key": "blind_revlib_decod24_v2_43",
+  "half": "library",
+  "family": "decod24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 68
+ },
+ {
+  "key": "blind_revlib_mod8_10_177",
+  "half": "library",
+  "family": "mod8-10",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 448
+ },
+ {
+  "key": "blind_revlib_z4_268",
+  "half": "library",
+  "family": "z4",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 2907
+ },
+ {
+  "key": "blind_revlib_one_two_three_v2_100",
+  "half": "library",
+  "family": "one-two-three",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 85
+ },
+ {
+  "key": "blind_revlib_ham3_102",
+  "half": "library",
+  "family": "ham3",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 34
+ },
+ {
+  "key": "blind_revlib_pm1_249",
+  "half": "library",
+  "family": "pm1",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 1696
+ },
+ {
+  "key": "blind_revlib_4_49_16",
+  "half": "library",
+  "family": "4_49",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 223
+ },
+ {
+  "key": "blind_revlib_4gt4_v0_72",
+  "half": "library",
+  "family": "4gt4",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 260
+ },
+ {
+  "key": "blind_revlib_mini_alu_305",
+  "half": "library",
+  "family": "mini_alu",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 183
+ },
+ {
+  "key": "blind_revlib_ex3_229",
+  "half": "library",
+  "family": "ex3",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 399
+ },
+ {
+  "key": "blind_revlib_4gt12_v0_86",
+  "half": "library",
+  "family": "4gt12",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 285
+ },
+ {
+  "key": "blind_revlib_4mod5_v1_22",
+  "half": "library",
+  "family": "4mod5",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 37
+ },
+ {
+  "key": "blind_revlib_sf_274",
+  "half": "library",
+  "family": "sf",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 755
+ },
+ {
+  "key": "blind_revlib_miller_11",
+  "half": "library",
+  "family": "miller",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 66
+ },
+ {
+  "key": "blind_revlib_majority_239",
+  "half": "library",
+  "family": "majority",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 592
+ },
+ {
+  "key": "blind_revlib_3_17_13",
+  "half": "library",
+  "family": "3_17",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 52
+ },
+ {
+  "key": "blind_revlib_rd32_270",
+  "half": "library",
+  "family": "rd32",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 94
+ },
+ {
+  "key": "blind_revlib_ex2_227",
+  "half": "library",
+  "family": "ex2",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 613
+ },
+ {
+  "key": "blind_revlib_4mod7_v0_94",
+  "half": "library",
+  "family": "4mod7",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 185
+ },
+ {
+  "key": "blind_revlib_mod5mils_65",
+  "half": "library",
+  "family": "mod5mils",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 49
+ },
+ {
+  "key": "blind_revlib_decod24_enable_126",
+  "half": "library",
+  "family": "decod24-enable",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 340
+ },
+ {
+  "key": "blind_revlib_squar5_261",
+  "half": "library",
+  "family": "squar5",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 1889
+ },
+ {
+  "key": "blind_veriq_qv_quantum_volume_n10_d15_i0",
+  "half": "random",
+  "family": "qv",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 2135
+ },
+ {
+  "key": "blind_veriq_qubit_mapping_Rochester_53QBT_8CYC_16GN_1_0P2_0",
+  "half": "random",
+  "family": "queko",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 53,
+  "ops": 68
+ },
+ {
+  "key": "blind_veriq_rand_cliff_rand_cliff_3_GD",
+  "half": "random",
+  "family": "rand_cliff",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 3,
+  "ops": 26
+ },
+ {
+  "key": "blind_veriq_HFVQE_hf_10_2_5",
+  "half": "library",
+  "family": "hfvqe",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 623
+ },
+ {
+  "key": "blind_veriq_dqc_teleportation",
+  "half": "dynamic",
+  "family": "dynamic",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 8
+ },
+ {
+  "key": "blind_veriq_supre_circuit_inst_10x10_10_0",
+  "half": "random",
+  "family": "supremacy",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 1447
+ },
+ {
+  "key": "blind_veriq_QCNN_qcnn_4",
+  "half": "library",
+  "family": "qcnn",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 130
+ },
+ {
+  "key": "blind_veriq_qv_quantum_volume_n7_d5_i0",
+  "half": "random",
+  "family": "qv",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 7,
+  "ops": 441
+ },
+ {
+  "key": "blind_veriq_qubit_mapping_Ourense_5QBT_4CYC_4GN_1_0P2_0",
+  "half": "random",
+  "family": "queko",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 7
+ },
+ {
+  "key": "blind_veriq_rand_cliff_rand_cliff_9_GD",
+  "half": "random",
+  "family": "rand_cliff",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 9,
+  "ops": 143
+ },
+ {
+  "key": "blind_veriq_HFVQE_hf_8_1_3",
+  "half": "library",
+  "family": "hfvqe",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 440
+ },
+ {
+  "key": "blind_veriq_dqc_state_injection_T",
+  "half": "dynamic",
+  "family": "dynamic",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 2,
+  "ops": 3
+ },
+ {
+  "key": "blind_veriq_supre_circuit_inst_12x12_10_0",
+  "half": "random",
+  "family": "supremacy",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 144,
+  "ops": 2094
+ },
+ {
+  "key": "blind_veriq_QCNN_qcnn_8",
+  "half": "library",
+  "family": "qcnn",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 302
+ },
+ {
+  "key": "blind_veriq_qv_quantum_volume_n5_d3_i0",
+  "half": "random",
+  "family": "qv",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 190
+ },
+ {
+  "key": "blind_veriq_qubit_mapping_Tokyo_20QBT_16CYC_32GN_1_0P2_0",
+  "half": "random",
+  "family": "queko",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 48
+ },
+ {
+  "key": "blind_veriq_rand_cliff_rand_cliff_10_AG",
+  "half": "random",
+  "family": "rand_cliff",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 200
+ },
+ {
+  "key": "blind_veriq_HFVQE_hf_12_1_3",
+  "half": "library",
+  "family": "hfvqe",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 12,
+  "ops": 984
+ },
+ {
+  "key": "blind_veriq_dqc_state_injection_S",
+  "half": "dynamic",
+  "family": "dynamic",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 2,
+  "ops": 3
+ },
+ {
+  "key": "blind_veriq_supre_circuit_inst_7x7_10_0",
+  "half": "random",
+  "family": "supremacy",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 49,
+  "ops": 1031
+ },
+ {
+  "key": "blind_veriq_QCNN_qcnn_16",
+  "half": "library",
+  "family": "qcnn",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 646
+ },
+ {
+  "key": "blind_veriq_qv_quantum_volume_n13_d5_i0",
+  "half": "random",
+  "family": "qv",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 13,
+  "ops": 850
+ },
+ {
+  "key": "blind_veriq_qubit_mapping_Ourense_5QBT_16CYC_16GN_1_0P2_0",
+  "half": "random",
+  "family": "queko",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 9
+ },
+ {
+  "key": "blind_veriq_rand_cliff_rand_cliff_13_GD",
+  "half": "random",
+  "family": "rand_cliff",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 13,
+  "ops": 269
+ },
+ {
+  "key": "blind_veriq_HFVQE_hf_10_1_3",
+  "half": "library",
+  "family": "hfvqe",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 655
+ },
+ {
+  "key": "blind_veriq_dqc_bitflip_code",
+  "half": "dynamic",
+  "family": "dynamic",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 12
+ },
+ {
+  "key": "blind_veriq_supre_circuit_inst_8x8_10_0",
+  "half": "random",
+  "family": "supremacy",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 1348
+ },
+ {
+  "key": "blind_veriq_qv_quantum_volume_n16_d5_i0",
+  "half": "random",
+  "family": "qv",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 1134
+ },
+ {
+  "key": "blind_veriq_qubit_mapping_Rochester_53QBT_4CYC_8GN_1_0P2_0",
+  "half": "random",
+  "family": "queko",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 53,
+  "ops": 61
+ },
+ {
+  "key": "blind_veriq_rand_cliff_rand_cliff_11_GD",
+  "half": "random",
+  "family": "rand_cliff",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 11,
+  "ops": 212
+ },
+ {
+  "key": "blind_veriq_HFVQE_hf_12_2_5",
+  "half": "library",
+  "family": "hfvqe",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 12,
+  "ops": 952
+ },
+ {
+  "key": "blind_qlin_qec_repetition11_0",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 21,
+  "ops": 1075
+ },
+ {
+  "key": "blind_qlin_hand_teleportation",
+  "half": "dynamic",
+  "family": "teleportation",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 8
+ },
+ {
+  "key": "blind_qlin_qec_surface3_0",
+  "half": "dynamic",
+  "family": "surface",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 18,
+  "ops": 104
+ },
+ {
+  "key": "blind_qlin_hand_mbqc_chain4",
+  "half": "dynamic",
+  "family": "mbqc",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 4,
+  "ops": 16
+ },
+ {
+  "key": "blind_qlin_dynamarq_long_range_cnot3",
+  "half": "dynamic",
+  "family": "long",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 16
+ },
+ {
+  "key": "blind_qlin_dynamarq_cnot_ladder4",
+  "half": "dynamic",
+  "family": "cnot",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 26
+ },
+ {
+  "key": "blind_qlin_dynamarq_five_qubit_code",
+  "half": "dynamic",
+  "family": "five",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 11,
+  "ops": 99
+ },
+ {
+  "key": "blind_qlin_dynamarq_fanout4",
+  "half": "dynamic",
+  "family": "fanout",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 33
+ },
+ {
+  "key": "blind_qlin_dynamarq_steane",
+  "half": "dynamic",
+  "family": "steane",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 14,
+  "ops": 91
+ },
+ {
+  "key": "blind_qlin_hand_decode_reset",
+  "half": "dynamic",
+  "family": "decode",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 13
+ },
+ {
+  "key": "blind_qlin_qec_repetition7_1",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 13,
+  "ops": 102
+ },
+ {
+  "key": "blind_qlin_jeff_teleportation",
+  "half": "dynamic",
+  "family": "teleportation",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 11
+ },
+ {
+  "key": "blind_qlin_qec_surface3_1",
+  "half": "dynamic",
+  "family": "surface",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 18,
+  "ops": 102
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition3_1",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 18
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition3_0",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 15
+ },
+ {
+  "key": "blind_qlin_qec_repetition9_1",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 17,
+  "ops": 306
+ },
+ {
+  "key": "blind_qlin_qec_repetition9_0",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 17,
+  "ops": 297
+ },
+ {
+  "key": "blind_qlin_qec_repetition7_0",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 13,
+  "ops": 95
+ },
+ {
+  "key": "blind_qlin_qec_repetition11_1",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 21,
+  "ops": 1086
+ },
+ {
+  "key": "blind_qlin_hand_repetition3",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 12
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition5_0",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 37
+ },
+ {
+  "key": "blind_qlin_dynamarq_repetition5_1",
+  "half": "dynamic",
+  "family": "repetition",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 42
+ },
+ {
+  "key": "wide_qiskit_adder_ripple_v95_50",
+  "half": "library",
+  "family": "vbe_ripple_carry_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 51,
+  "ops": 883
+ },
+ {
+  "key": "wide_qualtran_qrom_20",
+  "half": "library",
+  "family": "qualtran_qrom",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 748
+ },
+ {
+  "key": "wide_qiskit_mcx_n_clean_m15_20",
+  "half": "library",
+  "family": "mcx_n_clean_m15",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 233
+ },
+ {
+  "key": "wide_veriq_permanent3x3p3",
+  "half": "library",
+  "family": "permanent",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 1681
+ },
+ {
+  "key": "wide_qiskit_mcmt_vchain_20",
+  "half": "library",
+  "family": "mcmt_vchain",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 255
+ },
+ {
+  "key": "wide_qualtran_multi_and_20",
+  "half": "library",
+  "family": "qualtran_multi_and",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 21,
+  "ops": 171
+ },
+ {
+  "key": "wide_qiskit_adder_ripple_c04_50",
+  "half": "library",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 843
+ },
+ {
+  "key": "wide_veriq_hwb14ps",
+  "half": "library",
+  "family": "hwb_ps",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 2815
+ },
+ {
+  "key": "wide_qualtran_less_than_constant_20",
+  "half": "library",
+  "family": "qualtran_less_than_constant",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 415
+ },
+ {
+  "key": "wide_qualtran_controlled_greater_than_20",
+  "half": "library",
+  "family": "qualtran_controlled_greater_than",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 21,
+  "ops": 261
+ },
+ {
+  "key": "wide_qiskit_mcx_2_dirty_kg24_50",
+  "half": "library",
+  "family": "mcx_2_dirty_kg24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 1848
+ },
+ {
+  "key": "wide_veriq_mod1024adder",
+  "half": "library",
+  "family": "mod1024adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 2291
+ },
+ {
+  "key": "wide_qiskit_mcx_1_clean_kg24_20",
+  "half": "library",
+  "family": "mcx_1_clean_kg24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 353
+ },
+ {
+  "key": "wide_veriq_adder_n70",
+  "half": "library",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 70,
+  "ops": 622
+ },
+ {
+  "key": "wide_qualtran_add_50",
+  "half": "library",
+  "family": "qualtran_add",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 605
+ },
+ {
+  "key": "wide_qiskit_multiplier_cumulative_h18_20",
+  "half": "library",
+  "family": "hrs_cumulative_multiplier",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 2916
+ },
+ {
+  "key": "wide_qualtran_comparator_20",
+  "half": "library",
+  "family": "qualtran_comparator",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 342
+ },
+ {
+  "key": "wide_qualtran_hamming_weight_100",
+  "half": "library",
+  "family": "qualtran_hamming_weight",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 1022
+ },
+ {
+  "key": "wide_qiskit_mcx_1_dirty_kg24_20",
+  "half": "library",
+  "family": "mcx_1_dirty_kg24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 666
+ },
+ {
+  "key": "wide_qiskit_mcx_n_dirty_i15_50",
+  "half": "library",
+  "family": "mcx_n_dirty_i15",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 51,
+  "ops": 556
+ },
+ {
+  "key": "wide_qualtran_subtract_from_100",
+  "half": "library",
+  "family": "qualtran_subtract_from",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 101,
+  "ops": 1317
+ },
+ {
+  "key": "wide_qiskit_integer_comparator_2s_100",
+  "half": "library",
+  "family": "integer_comparator_2s",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 99,
+  "ops": 1623
+ },
+ {
+  "key": "wide_qiskit_multiplier_qft_r17_20",
+  "half": "library",
+  "family": "rg_qft_multiplier",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 2766
+ },
+ {
+  "key": "wide_mqt_half_adder_50",
+  "half": "library",
+  "family": "half_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 51,
+  "ops": 2629
+ },
+ {
+  "key": "wide_qiskit_adder_ripple_r25_20",
+  "half": "library",
+  "family": "adder_ripple_r25",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 21,
+  "ops": 718
+ },
+ {
+  "key": "wide_mqt_full_adder_100",
+  "half": "library",
+  "family": "full_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 1718
+ },
+ {
+  "key": "wide_qualtran_greater_than_100",
+  "half": "library",
+  "family": "qualtran_greater_than",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 102,
+  "ops": 867
+ },
+ {
+  "key": "wide_qualtran_subtract_50",
+  "half": "library",
+  "family": "qualtran_subtract",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 656
+ },
+ {
+  "key": "wide_qualtran_controlled_add_100",
+  "half": "library",
+  "family": "qualtran_controlled_add",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 1636
+ },
+ {
+  "key": "wide_qualtran_less_than_equal_50",
+  "half": "library",
+  "family": "qualtran_less_than_equal",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 752
+ },
+ {
+  "key": "wide_qiskit_mcx_2_clean_kg24_20",
+  "half": "library",
+  "family": "mcx_2_clean_kg24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 331
+ },
+ {
+  "key": "wide_qualtran_out_of_place_adder_50",
+  "half": "library",
+  "family": "qualtran_out_of_place_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 52,
+  "ops": 392
+ },
+ {
+  "key": "wide_qiskit_mcx_1_clean_b95_50",
+  "half": "library",
+  "family": "mcx_1_clean_b95",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 1914
+ },
+ {
+  "key": "wide_qiskit_weighted_sum_carry_20",
+  "half": "library",
+  "family": "weighted_sum_carry",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 21,
+  "ops": 2857
+ },
+ {
+  "key": "wide_qualtran_add_constant_50",
+  "half": "library",
+  "family": "qualtran_add_constant",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 623
+ },
+ {
+  "key": "wide_qiskit_mcx_n_dirty_m15_20",
+  "half": "library",
+  "family": "mcx_n_dirty_m15",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 254
+ },
+ {
+  "key": "wide_qiskit_adder_ripple_v95_20",
+  "half": "library",
+  "family": "vbe_ripple_carry_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 21,
+  "ops": 333
+ },
+ {
+  "key": "wide_qiskit_mcx_n_clean_m15_100",
+  "half": "library",
+  "family": "mcx_n_clean_m15",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 101,
+  "ops": 1286
+ },
+ {
+  "key": "wide_qiskit_mcmt_vchain_100",
+  "half": "library",
+  "family": "mcmt_vchain",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 1495
+ },
+ {
+  "key": "wide_qualtran_multi_and_50",
+  "half": "library",
+  "family": "qualtran_multi_and",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 51,
+  "ops": 426
+ },
+ {
+  "key": "wide_qiskit_adder_ripple_c04_20",
+  "half": "library",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 318
+ },
+ {
+  "key": "wide_veriq_hwb13ps",
+  "half": "library",
+  "family": "hwb_ps",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 17,
+  "ops": 2695
+ },
+ {
+  "key": "wide_qualtran_less_than_constant_100",
+  "half": "library",
+  "family": "qualtran_less_than_constant",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 2312
+ },
+ {
+  "key": "wide_qualtran_controlled_greater_than_50",
+  "half": "library",
+  "family": "qualtran_controlled_greater_than",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 51,
+  "ops": 661
+ },
+ {
+  "key": "wide_qiskit_mcx_2_dirty_kg24_20",
+  "half": "library",
+  "family": "mcx_2_dirty_kg24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 618
+ },
+ {
+  "key": "wide_qiskit_mcx_1_clean_kg24_50",
+  "half": "library",
+  "family": "mcx_1_clean_kg24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 983
+ },
+ {
+  "key": "wide_veriq_adder_n79",
+  "half": "library",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 79,
+  "ops": 703
+ },
+ {
+  "key": "wide_qualtran_add_100",
+  "half": "library",
+  "family": "qualtran_add",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 101,
+  "ops": 1251
+ },
+ {
+  "key": "wide_qualtran_comparator_100",
+  "half": "library",
+  "family": "qualtran_comparator",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 1792
+ },
+ {
+  "key": "wide_qualtran_hamming_weight_50",
+  "half": "library",
+  "family": "qualtran_hamming_weight",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 51,
+  "ops": 493
+ },
+ {
+  "key": "wide_pennylane_mera_20",
+  "half": "library",
+  "family": "pennylane_mera",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 32,
+  "ops": 613
+ },
+ {
+  "key": "wide_pennylane_simplified_two_design_50",
+  "half": "library",
+  "family": "pennylane_simplified_two_design",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 1917
+ },
+ {
+  "key": "wide_qiskit_pauli_two_design_20",
+  "half": "random",
+  "family": "pauli_two_design",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 411
+ },
+ {
+  "key": "wide_qiskit_heisenberg_2d_20",
+  "half": "library",
+  "family": "heisenberg_2d",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 1004
+ },
+ {
+  "key": "wide_mqt_bmw_quark_copula_20",
+  "half": "library",
+  "family": "bmw_quark_copula",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 890
+ },
+ {
+  "key": "wide_pennylane_random_layers_20",
+  "half": "random",
+  "family": "pennylane_random_layers",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 205
+ },
+ {
+  "key": "wide_qiskit_fermi_hubbard_50",
+  "half": "library",
+  "family": "fermi_hubbard",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 1517
+ },
+ {
+  "key": "wide_mqt_hhl_20",
+  "half": "library",
+  "family": "hhl",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 1496
+ },
+ {
+  "key": "wide_qiskit_cz_depth_line_20",
+  "half": "random",
+  "family": "cz_depth_line",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 606
+ },
+ {
+  "key": "wide_qiskit_unitary_overlap_100",
+  "half": "library",
+  "family": "unitary_overlap",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 2196
+ },
+ {
+  "key": "wide_pennylane_particle_conserving_u2_20",
+  "half": "library",
+  "family": "pennylane_particle_conserving_u2",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 364
+ },
+ {
+  "key": "wide_benchpress_square_heisenberg_N36",
+  "half": "library",
+  "family": "square_heisenberg",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 36,
+  "ops": 2292
+ },
+ {
+  "key": "wide_qiskit_random_iqp_20",
+  "half": "random",
+  "family": "random_iqp",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 659
+ },
+ {
+  "key": "wide_tket_pf1_20_before",
+  "half": "library",
+  "family": "product_formula_1",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 358
+ },
+ {
+  "key": "wide_qiskit_cnot_pmh_20",
+  "half": "random",
+  "family": "cnot_pmh",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 314
+ },
+ {
+  "key": "wide_qiskit_ising_2d_100",
+  "half": "library",
+  "family": "ising_2d",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 1780
+ },
+ {
+  "key": "wide_pennylane_qdrift_50",
+  "half": "random",
+  "family": "pennylane_qdrift",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 848
+ },
+ {
+  "key": "wide_pennylane_qaoa_embedding_20",
+  "half": "library",
+  "family": "pennylane_qaoa_embedding",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 740
+ },
+ {
+  "key": "wide_pennylane_fermionic_single_100",
+  "half": "library",
+  "family": "pennylane_fermionic_single",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 101,
+  "ops": 1553
+ },
+ {
+  "key": "wide_pennylane_basis_rotation_20",
+  "half": "library",
+  "family": "pennylane_basis_rotation",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 24,
+  "ops": 2028
+ },
+ {
+  "key": "wide_pennylane_fermionic_double_20",
+  "half": "library",
+  "family": "pennylane_fermionic_double",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 740
+ },
+ {
+  "key": "wide_qiskit_hidden_linear_function_20",
+  "half": "random",
+  "family": "hidden_linear_function",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 148
+ },
+ {
+  "key": "wide_qiskit_cnot_kms_20",
+  "half": "random",
+  "family": "cnot_kms",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 779
+ },
+ {
+  "key": "wide_pennylane_iqp_embedding_50",
+  "half": "library",
+  "family": "pennylane_iqp_embedding",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 450
+ },
+ {
+  "key": "wide_qiskit_cnot_phase_aam_50",
+  "half": "random",
+  "family": "cnot_phase_aam",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 1354
+ },
+ {
+  "key": "wide_pennylane_swap_network_20",
+  "half": "library",
+  "family": "pennylane_swap_network",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 548
+ },
+ {
+  "key": "wide_pennylane_mps_50",
+  "half": "library",
+  "family": "pennylane_mps",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 589
+ },
+ {
+  "key": "wide_mqt_simon_50",
+  "half": "library",
+  "family": "simon",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 311
+ },
+ {
+  "key": "wide_mqt_bmw_quark_cardinality_20",
+  "half": "library",
+  "family": "bmw_quark_cardinality",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 491
+ },
+ {
+  "key": "wide_qiskit_random_pauli_strings_50",
+  "half": "random",
+  "family": "random_pauli_strings",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 49,
+  "ops": 1253
+ },
+ {
+  "key": "wide_pennylane_ttn_50",
+  "half": "library",
+  "family": "pennylane_ttn",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 64,
+  "ops": 757
+ },
+ {
+  "key": "wide_tket_pf2_30_before",
+  "half": "library",
+  "family": "product_formula_2",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 30,
+  "ops": 1092
+ },
+ {
+  "key": "wide_pennylane_particle_conserving_u1_20",
+  "half": "library",
+  "family": "pennylane_particle_conserving_u1",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 662
+ },
+ {
+  "key": "wide_qiskit_excitation_preserving_50",
+  "half": "library",
+  "family": "excitation_preserving",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 1530
+ },
+ {
+  "key": "wide_qiskit_pauli_feature_map_20",
+  "half": "library",
+  "family": "pauli_feature_map",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 277
+ },
+ {
+  "key": "wide_pennylane_strongly_entangling_20",
+  "half": "library",
+  "family": "pennylane_strongly_entangling",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 380
+ },
+ {
+  "key": "wide_pennylane_basic_entangler_100",
+  "half": "library",
+  "family": "pennylane_basic_entangler",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 1300
+ },
+ {
+  "key": "wide_qiskit_zz_feature_map_20",
+  "half": "library",
+  "family": "zz_feature_map",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 117
+ },
+ {
+  "key": "wide_pennylane_mera_100",
+  "half": "library",
+  "family": "pennylane_mera",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 128,
+  "ops": 2533
+ },
+ {
+  "key": "wide_pennylane_simplified_two_design_20",
+  "half": "library",
+  "family": "pennylane_simplified_two_design",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 747
+ },
+ {
+  "key": "wide_qiskit_pauli_two_design_100",
+  "half": "random",
+  "family": "pauli_two_design",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 2087
+ },
+ {
+  "key": "wide_qiskit_heisenberg_2d_50",
+  "half": "library",
+  "family": "heisenberg_2d",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 2720
+ },
+ {
+  "key": "wide_pennylane_random_layers_50",
+  "half": "random",
+  "family": "pennylane_random_layers",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 539
+ },
+ {
+  "key": "wide_qiskit_fermi_hubbard_20",
+  "half": "library",
+  "family": "fermi_hubbard",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 572
+ },
+ {
+  "key": "wide_qiskit_unitary_overlap_20",
+  "half": "library",
+  "family": "unitary_overlap",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 20,
+  "ops": 436
+ },
+ {
+  "key": "wide_pennylane_particle_conserving_u2_100",
+  "half": "library",
+  "family": "pennylane_particle_conserving_u2",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 100,
+  "ops": 1884
+ },
+ {
+  "key": "wide_benchpress_square_heisenberg_N25",
+  "half": "library",
+  "family": "square_heisenberg",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 25,
+  "ops": 1530
+ },
+ {
+  "key": "wide_tket_pf1_30_before",
+  "half": "library",
+  "family": "product_formula_1",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 30,
+  "ops": 538
+ },
+ {
+  "key": "wide_qiskit_cnot_pmh_50",
+  "half": "random",
+  "family": "cnot_pmh",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 2084
+ },
+ {
+  "key": "wide_qiskit_ising_2d_50",
+  "half": "library",
+  "family": "ising_2d",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 50,
+  "ops": 860
+ },
+ {
+  "key": "parity_revlib_alu_v3_34",
+  "half": "library",
+  "family": "alu",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 57
+ },
+ {
+  "key": "parity_revlib_alu_v2_31",
+  "half": "library",
+  "family": "alu",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 436
+ },
+ {
+  "key": "parity_revlib_C17_204",
+  "half": "library",
+  "family": "C17",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 7,
+  "ops": 450
+ },
+ {
+  "key": "parity_revlib_4gt12_v0_88",
+  "half": "library",
+  "family": "4gt12",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 194
+ },
+ {
+  "key": "parity_revlib_rd53_251",
+  "half": "library",
+  "family": "rd53",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 1227
+ },
+ {
+  "key": "parity_revlib_rd53_138",
+  "half": "library",
+  "family": "rd53",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 136
+ },
+ {
+  "key": "parity_revlib_4gt4_v1_74",
+  "half": "library",
+  "family": "4gt4",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 269
+ },
+ {
+  "key": "parity_revlib_4gt11_84",
+  "half": "library",
+  "family": "4gt11",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 22
+ },
+ {
+  "key": "parity_revlib_4gt5_76",
+  "half": "library",
+  "family": "4gt5",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 92
+ },
+ {
+  "key": "parity_revlib_4gt13_v1_93",
+  "half": "library",
+  "family": "4gt13",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 71
+ },
+ {
+  "key": "parity_revlib_4gt4_v0_79",
+  "half": "library",
+  "family": "4gt4",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 223
+ },
+ {
+  "key": "parity_revlib_rd53_130",
+  "half": "library",
+  "family": "rd53",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 7,
+  "ops": 994
+ },
+ {
+  "key": "parity_revlib_xor5_254",
+  "half": "library",
+  "family": "xor5",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 13
+ },
+ {
+  "key": "parity_revlib_4mod5_v0_19",
+  "half": "library",
+  "family": "4mod5",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 38
+ },
+ {
+  "key": "parity_revlib_f2_232",
+  "half": "library",
+  "family": "f2",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 1148
+ },
+ {
+  "key": "parity_revlib_4mod5_v1_24",
+  "half": "library",
+  "family": "4mod5",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 41
+ },
+ {
+  "key": "parity_revlib_decod24_bdd_294",
+  "half": "library",
+  "family": "decod24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 79
+ },
+ {
+  "key": "parity_revlib_sym9_146",
+  "half": "library",
+  "family": "sym9",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 12,
+  "ops": 330
+ },
+ {
+  "key": "parity_revlib_sys6_v0_111",
+  "half": "library",
+  "family": "sys6",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 221
+ },
+ {
+  "key": "parity_revlib_4gt5_77",
+  "half": "library",
+  "family": "4gt5",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 132
+ },
+ {
+  "key": "parity_revlib_one_two_three_v0_98",
+  "half": "library",
+  "family": "one-two-three",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 147
+ },
+ {
+  "key": "parity_revlib_alu_v1_29",
+  "half": "library",
+  "family": "alu",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 42
+ },
+ {
+  "key": "parity_revlib_alu_v1_28",
+  "half": "library",
+  "family": "alu",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 42
+ },
+ {
+  "key": "parity_revlib_mod5adder_127",
+  "half": "library",
+  "family": "mod5adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 541
+ },
+ {
+  "key": "parity_revlib_ising_model_16",
+  "half": "library",
+  "family": "ising",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 16,
+  "ops": 556
+ },
+ {
+  "key": "parity_revlib_mod5d1_63",
+  "half": "library",
+  "family": "mod5d1",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 27
+ },
+ {
+  "key": "parity_revlib_4mod7_v1_96",
+  "half": "library",
+  "family": "4mod7",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 157
+ },
+ {
+  "key": "parity_revlib_decod24_v1_41",
+  "half": "library",
+  "family": "decod24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 88
+ },
+ {
+  "key": "parity_revlib_mod10_171",
+  "half": "library",
+  "family": "mod10",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 243
+ },
+ {
+  "key": "parity_revlib_cm42a_207",
+  "half": "library",
+  "family": "cm42a",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 14,
+  "ops": 1694
+ },
+ {
+  "key": "parity_revlib_4gt5_75",
+  "half": "library",
+  "family": "4gt5",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 86
+ },
+ {
+  "key": "parity_revlib_ising_model_13",
+  "half": "library",
+  "family": "ising",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 13,
+  "ops": 450
+ },
+ {
+  "key": "parity_revlib_alu_v2_33",
+  "half": "library",
+  "family": "alu",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 42
+ },
+ {
+  "key": "parity_revlib_4gt13_91",
+  "half": "library",
+  "family": "4gt13",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 116
+ },
+ {
+  "key": "parity_revlib_one_two_three_v3_101",
+  "half": "library",
+  "family": "one-two-three",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 75
+ },
+ {
+  "key": "parity_revlib_4gt11_83",
+  "half": "library",
+  "family": "4gt11",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 28
+ },
+ {
+  "key": "parity_revlib_rd73_140",
+  "half": "library",
+  "family": "rd73",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 232
+ },
+ {
+  "key": "parity_revlib_ham7_104",
+  "half": "library",
+  "family": "ham7",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 7,
+  "ops": 319
+ },
+ {
+  "key": "parity_revlib_cm82a_208",
+  "half": "library",
+  "family": "cm82a",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 618
+ },
+ {
+  "key": "parity_revlib_decod24_v3_45",
+  "half": "library",
+  "family": "decod24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 151
+ },
+ {
+  "key": "parity_adder_ripple_c04_18",
+  "half": "library",
+  "family": "cuccaro_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 283
+ },
+ {
+  "key": "parity_adder_ripple_v95_60",
+  "half": "library",
+  "family": "vbe_ripple_carry_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 60,
+  "ops": 1048
+ },
+ {
+  "key": "parity_adder_ripple_r25_34",
+  "half": "library",
+  "family": "adder_ripple_r25",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 35,
+  "ops": 1454
+ },
+ {
+  "key": "parity_multiplier_cumulative_h18_6",
+  "half": "library",
+  "family": "hrs_cumulative_multiplier",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 290
+ },
+ {
+  "key": "parity_multiplier_qft_r17_10",
+  "half": "library",
+  "family": "rg_qft_multiplier",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 12,
+  "ops": 752
+ },
+ {
+  "key": "parity_integer_comparator_2s_6",
+  "half": "library",
+  "family": "integer_comparator_2s",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 54
+ },
+ {
+  "key": "parity_weighted_sum_carry_6",
+  "half": "library",
+  "family": "weighted_sum_carry",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 391
+ },
+ {
+  "key": "parity_mcx_n_clean_m15_10",
+  "half": "library",
+  "family": "mcx_n_clean_m15",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 11,
+  "ops": 116
+ },
+ {
+  "key": "parity_mcx_n_dirty_i15_6",
+  "half": "library",
+  "family": "mcx_n_dirty_i15",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 7,
+  "ops": 72
+ },
+ {
+  "key": "parity_mcx_n_dirty_m15_6",
+  "half": "library",
+  "family": "mcx_n_dirty_m15",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 60
+ },
+ {
+  "key": "parity_mcx_1_clean_b95_18",
+  "half": "library",
+  "family": "mcx_1_clean_b95",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 602
+ },
+ {
+  "key": "parity_mcx_1_clean_kg24_6",
+  "half": "library",
+  "family": "mcx_1_clean_kg24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 59
+ },
+ {
+  "key": "parity_mcx_1_dirty_kg24_48",
+  "half": "library",
+  "family": "mcx_1_dirty_kg24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 48,
+  "ops": 1814
+ },
+ {
+  "key": "parity_mcx_2_clean_kg24_18",
+  "half": "library",
+  "family": "mcx_2_clean_kg24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 289
+ },
+ {
+  "key": "parity_mcx_2_dirty_kg24_48",
+  "half": "library",
+  "family": "mcx_2_dirty_kg24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 48,
+  "ops": 1766
+ },
+ {
+  "key": "parity_mcx_noaux_hp24_10",
+  "half": "library",
+  "family": "mcx_noaux_hp24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 812
+ },
+ {
+  "key": "parity_mcx_noaux_v24_10",
+  "half": "library",
+  "family": "mcx_noaux_v24",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 1081
+ },
+ {
+  "key": "parity_mcmt_vchain_10",
+  "half": "library",
+  "family": "mcmt_vchain",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 100
+ },
+ {
+  "key": "parity_zz_feature_map_60",
+  "half": "library",
+  "family": "zz_feature_map",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 60,
+  "ops": 357
+ },
+ {
+  "key": "parity_pauli_feature_map_6",
+  "half": "library",
+  "family": "pauli_feature_map",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 71
+ },
+ {
+  "key": "parity_excitation_preserving_48",
+  "half": "library",
+  "family": "excitation_preserving",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 48,
+  "ops": 1788
+ },
+ {
+  "key": "parity_pauli_two_design_18",
+  "half": "random",
+  "family": "pauli_two_design",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 385
+ },
+ {
+  "key": "parity_random_iqp_34",
+  "half": "random",
+  "family": "random_iqp",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 34,
+  "ops": 1779
+ },
+ {
+  "key": "parity_hidden_linear_function_6",
+  "half": "random",
+  "family": "hidden_linear_function",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 24
+ },
+ {
+  "key": "parity_unitary_overlap_90",
+  "half": "library",
+  "family": "unitary_overlap",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 90,
+  "ops": 1976
+ },
+ {
+  "key": "parity_ising_2d_10",
+  "half": "library",
+  "family": "ising_2d",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 148
+ },
+ {
+  "key": "parity_heisenberg_2d_18",
+  "half": "library",
+  "family": "heisenberg_2d",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 864
+ },
+ {
+  "key": "parity_fermi_hubbard_6",
+  "half": "library",
+  "family": "fermi_hubbard",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 123
+ },
+ {
+  "key": "parity_random_pauli_strings_18",
+  "half": "random",
+  "family": "random_pauli_strings",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 477
+ },
+ {
+  "key": "parity_cnot_pmh_10",
+  "half": "random",
+  "family": "cnot_pmh",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 63
+ },
+ {
+  "key": "parity_cnot_kms_6",
+  "half": "random",
+  "family": "cnot_kms",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 47
+ },
+ {
+  "key": "parity_cnot_phase_aam_48",
+  "half": "random",
+  "family": "cnot_phase_aam",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 48,
+  "ops": 1252
+ },
+ {
+  "key": "parity_cz_depth_line_34",
+  "half": "random",
+  "family": "cz_depth_line",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 34,
+  "ops": 1699
+ },
+ {
+  "key": "parity_quantum_volume_10",
+  "half": "random",
+  "family": "quantum_volume",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 1148
+ },
+ {
+  "key": "parity_quantum_volume_6",
+  "half": "random",
+  "family": "quantum_volume",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 689
+ },
+ {
+  "key": "parity_real_amplitudes_full_10",
+  "half": "library",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 153
+ },
+ {
+  "key": "parity_real_amplitudes_full_48",
+  "half": "library",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 48,
+  "ops": 1654
+ },
+ {
+  "key": "parity_n_local_sca_34",
+  "half": "library",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 34,
+  "ops": 816
+ },
+ {
+  "key": "parity_n_local_sca_60",
+  "half": "library",
+  "family": "vqe",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 60,
+  "ops": 1440
+ },
+ {
+  "key": "parity_random_clifford_6",
+  "half": "random",
+  "family": "random_clifford",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 64
+ },
+ {
+  "key": "parity_random_clifford_18",
+  "half": "random",
+  "family": "random_clifford",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 484
+ },
+ {
+  "key": "parity_clifford_layers_10",
+  "half": "random",
+  "family": "clifford_layers",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 602
+ },
+ {
+  "key": "parity_clifford_layers_6",
+  "half": "random",
+  "family": "clifford_layers",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 234
+ },
+ {
+  "key": "parity_adder_qft_d00_6",
+  "half": "library",
+  "family": "draper_qft_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 7,
+  "ops": 105
+ },
+ {
+  "key": "parity_adder_qft_d00_10",
+  "half": "library",
+  "family": "draper_qft_adder",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 11,
+  "ops": 233
+ },
+ {
+  "key": "parity_phase_gradient_iqp_6",
+  "half": "random",
+  "family": "phase_gradient_iqp",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 56
+ },
+ {
+  "key": "parity_phase_gradient_iqp_18",
+  "half": "random",
+  "family": "phase_gradient_iqp",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 508
+ },
+ {
+  "key": "parity_grover_operator_6",
+  "half": "library",
+  "family": "grover",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 422
+ },
+ {
+  "key": "parity_grover_operator_10",
+  "half": "library",
+  "family": "grover",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 1328
+ },
+ {
+  "key": "parity_state_preparation_6",
+  "half": "random",
+  "family": "state_preparation",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 363
+ },
+ {
+  "key": "parity_dicke_exchange_48",
+  "half": "random",
+  "family": "dicke_exchange",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 48,
+  "ops": 904
+ },
+ {
+  "key": "parity_dicke_exchange_18",
+  "half": "random",
+  "family": "dicke_exchange",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 18,
+  "ops": 334
+ },
+ {
+  "key": "parity_cycle_walk_6",
+  "half": "library",
+  "family": "qwalk",
+  "new_algorithm": false,
+  "conditional": false,
+  "qubits": 6,
+  "ops": 873
+ },
+ {
+  "key": "parity_pauli_gadget_6_3_4",
+  "half": "dynamic",
+  "family": "pauli_gadget",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 77
+ },
+ {
+  "key": "parity_pauli_gadget_8_4_3",
+  "half": "dynamic",
+  "family": "pauli_gadget",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 75
+ },
+ {
+  "key": "parity_ghz_fusion_2_7",
+  "half": "dynamic",
+  "family": "ghz_fusion",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 15,
+  "ops": 18
+ },
+ {
+  "key": "parity_ghz_fusion_4_4",
+  "half": "dynamic",
+  "family": "ghz_fusion",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 19,
+  "ops": 28
+ },
+ {
+  "key": "parity_logical_teleport_5",
+  "half": "dynamic",
+  "family": "logical_teleport",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 15,
+  "ops": 41
+ },
+ {
+  "key": "parity_logical_teleport_3",
+  "half": "dynamic",
+  "family": "logical_teleport",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 27
+ },
+ {
+  "key": "parity_measured_uncompute_3_6",
+  "half": "dynamic",
+  "family": "measured_uncompute",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 161
+ },
+ {
+  "key": "parity_measured_uncompute_6_2",
+  "half": "dynamic",
+  "family": "measured_uncompute",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 96
+ },
+ {
+  "key": "parity_random_blocks_6_3",
+  "half": "random",
+  "family": "random_blocks",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 41
+ },
+ {
+  "key": "parity_random_blocks_10_2",
+  "half": "random",
+  "family": "random_blocks",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 10,
+  "ops": 38
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_5",
+  "half": "dynamic",
+  "family": "fanout",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 11,
+  "ops": 40
+ },
+ {
+  "key": "dynamic_stim_color_code_3_4",
+  "half": "library",
+  "family": "color_code",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 142
+ },
+ {
+  "key": "dynamic_graphix_mbqc_ising_2_2_ahead",
+  "half": "dynamic",
+  "family": "mbqc_ising",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 10,
+  "ops": 59
+ },
+ {
+  "key": "dynamic_pennylane_pennylane_select_8",
+  "half": "dynamic",
+  "family": "pennylane_select",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 148
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_5_2",
+  "half": "dynamic",
+  "family": "tfim",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 98
+ },
+ {
+  "key": "dynamic_bqcp_random_dynamic_3",
+  "half": "random",
+  "family": "random_dynamic",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 47
+ },
+ {
+  "key": "dynamic_dynamarq_cnot_ladder_8",
+  "half": "dynamic",
+  "family": "cnot_ladder",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 15,
+  "ops": 50
+ },
+ {
+  "key": "dynamic_mqt_shors_nine_qubit_code_17",
+  "half": "dynamic",
+  "family": "shors_nine_qubit_code",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 17,
+  "ops": 79
+ },
+ {
+  "key": "dynamic_graphix_mbqc_toffoli_1_ahead",
+  "half": "dynamic",
+  "family": "mbqc_toffoli",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 11,
+  "ops": 69
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_add_4",
+  "half": "dynamic",
+  "family": "qualtran_add",
+  "new_algorithm": false,
+  "conditional": true,
+  "qubits": 11,
+  "ops": 74
+ },
+ {
+  "key": "dynamic_cutting_wire_cut_4",
+  "half": "library",
+  "family": "wire_cut",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 5,
+  "ops": 76
+ },
+ {
+  "key": "dynamic_bqcp_random_dynamic_4",
+  "half": "random",
+  "family": "random_dynamic",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 4,
+  "ops": 75
+ },
+ {
+  "key": "dynamic_dynamarq_long_range_cnot_12",
+  "half": "dynamic",
+  "family": "long_range_cnot",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 14,
+  "ops": 43
+ },
+ {
+  "key": "dynamic_stim_color_code_3_2",
+  "half": "library",
+  "family": "color_code",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 85
+ },
+ {
+  "key": "dynamic_graphix_mbqc_rotation_3_ahead",
+  "half": "dynamic",
+  "family": "mbqc_rotation",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 29
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_controlled_add_3",
+  "half": "dynamic",
+  "family": "qualtran_controlled_add",
+  "new_algorithm": false,
+  "conditional": true,
+  "qubits": 12,
+  "ops": 101
+ },
+ {
+  "key": "dynamic_mqt_mlqae_3",
+  "half": "library",
+  "family": "mlqae",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 3,
+  "ops": 642
+ },
+ {
+  "key": "dynamic_bqcp_random_dynamic_8",
+  "half": "random",
+  "family": "random_dynamic",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 354
+ },
+ {
+  "key": "dynamic_dynamarq_long_range_cnot_sparse_12",
+  "half": "dynamic",
+  "family": "long_range_cnot_sparse",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 25,
+  "ops": 93
+ },
+ {
+  "key": "dynamic_stim_color_code_3_3",
+  "half": "library",
+  "family": "color_code",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 103
+ },
+ {
+  "key": "dynamic_graphix_mbqc_fourier_2_ahead",
+  "half": "dynamic",
+  "family": "mbqc_fourier",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 31
+ },
+ {
+  "key": "dynamic_pennylane_pennylane_semi_adder_2",
+  "half": "dynamic",
+  "family": "pennylane_semi_adder",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 21
+ },
+ {
+  "key": "dynamic_qasmbench_shor_n5_5",
+  "half": "dynamic",
+  "family": "shor_n5",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 98
+ },
+ {
+  "key": "dynamic_openqasm_chain_teleport_2",
+  "half": "dynamic",
+  "family": "chain_teleport",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 20
+ },
+ {
+  "key": "dynamic_graphix_mbqc_ansatz_3_ahead",
+  "half": "dynamic",
+  "family": "mbqc_ansatz",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 12,
+  "ops": 71
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_add_constant_4",
+  "half": "dynamic",
+  "family": "qualtran_add_constant",
+  "new_algorithm": false,
+  "conditional": true,
+  "qubits": 11,
+  "ops": 80
+ },
+ {
+  "key": "dynamic_cutting_gate_cut_10",
+  "half": "library",
+  "family": "gate_cut",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 10,
+  "ops": 179
+ },
+ {
+  "key": "dynamic_mqt_teleportation_12",
+  "half": "dynamic",
+  "family": "teleportation",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 12,
+  "ops": 36
+ },
+ {
+  "key": "dynamic_graphix_mbqc_ising_2_1_ahead",
+  "half": "dynamic",
+  "family": "mbqc_ising",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 35
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_less_than_constant_3",
+  "half": "dynamic",
+  "family": "qualtran_less_than_constant",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 89
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_3_5",
+  "half": "dynamic",
+  "family": "tfim",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 117
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_8",
+  "half": "dynamic",
+  "family": "fanout",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 17,
+  "ops": 69
+ },
+ {
+  "key": "dynamic_graphix_mbqc_rotation_3",
+  "half": "dynamic",
+  "family": "mbqc_rotation",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 36
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+  "half": "dynamic",
+  "family": "qualtran_out_of_place_adder",
+  "new_algorithm": false,
+  "conditional": true,
+  "qubits": 10,
+  "ops": 74
+ },
+ {
+  "key": "dynamic_cutting_wire_cut_6",
+  "half": "library",
+  "family": "wire_cut",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 7,
+  "ops": 106
+ },
+ {
+  "key": "dynamic_dynamarq_cnot_ladder_5",
+  "half": "dynamic",
+  "family": "cnot_ladder",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 32
+ },
+ {
+  "key": "dynamic_graphix_mbqc_ansatz_2_ahead",
+  "half": "dynamic",
+  "family": "mbqc_ansatz",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 47
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_multi_and_5",
+  "half": "dynamic",
+  "family": "qualtran_multi_and",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 73
+ },
+ {
+  "key": "dynamic_cutting_gate_cut_8",
+  "half": "library",
+  "family": "gate_cut",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 8,
+  "ops": 144
+ },
+ {
+  "key": "dynamic_dynamarq_long_range_cnot_6",
+  "half": "dynamic",
+  "family": "long_range_cnot",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 25
+ },
+ {
+  "key": "dynamic_graphix_mbqc_ising_2_1",
+  "half": "dynamic",
+  "family": "mbqc_ising",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 12,
+  "ops": 61
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_subtract_4",
+  "half": "dynamic",
+  "family": "qualtran_subtract",
+  "new_algorithm": false,
+  "conditional": true,
+  "qubits": 11,
+  "ops": 86
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_3_2",
+  "half": "dynamic",
+  "family": "tfim",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 54
+ },
+ {
+  "key": "dynamic_dynamarq_long_range_cnot_sparse_6",
+  "half": "dynamic",
+  "family": "long_range_cnot_sparse",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 13,
+  "ops": 49
+ },
+ {
+  "key": "dynamic_graphix_mbqc_rotation_7_ahead",
+  "half": "dynamic",
+  "family": "mbqc_rotation",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 56
+ },
+ {
+  "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+  "half": "dynamic",
+  "family": "pennylane_controlled_semi_adder",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 96
+ },
+ {
+  "key": "dynamic_cutting_wire_cut_8",
+  "half": "library",
+  "family": "wire_cut",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 9,
+  "ops": 146
+ },
+ {
+  "key": "dynamic_openqasm_chain_teleport_3",
+  "half": "dynamic",
+  "family": "chain_teleport",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 28
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_qrom_6",
+  "half": "dynamic",
+  "family": "qualtran_qrom",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 98
+ },
+ {
+  "key": "dynamic_cutting_gate_cut_4",
+  "half": "library",
+  "family": "gate_cut",
+  "new_algorithm": true,
+  "conditional": false,
+  "qubits": 4,
+  "ops": 70
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_3_3",
+  "half": "dynamic",
+  "family": "tfim",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 75
+ },
+ {
+  "key": "dynamic_textbook_measured_uncompute_4_2",
+  "half": "dynamic",
+  "family": "measured_uncompute",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 75
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_11",
+  "half": "dynamic",
+  "family": "fanout",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 23,
+  "ops": 81
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_8_4_4",
+  "half": "dynamic",
+  "family": "pauli_gadget",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 104
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_4_2",
+  "half": "dynamic",
+  "family": "tfim",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 76
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_5_1",
+  "half": "random",
+  "family": "random_blocks",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 15
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_9",
+  "half": "dynamic",
+  "family": "fanout",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 19,
+  "ops": 68
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_3_2",
+  "half": "dynamic",
+  "family": "ghz_fusion",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 20
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_3_4",
+  "half": "dynamic",
+  "family": "tfim",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 96
+ },
+ {
+  "key": "dynamic_textbook_logical_teleport_3",
+  "half": "dynamic",
+  "family": "logical_teleport",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 30
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_12",
+  "half": "dynamic",
+  "family": "fanout",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 25,
+  "ops": 87
+ },
+ {
+  "key": "dynamic_textbook_measured_uncompute_3_2",
+  "half": "dynamic",
+  "family": "measured_uncompute",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 61
+ },
+ {
+  "key": "dynamic_dynamarq_tfim_4_3",
+  "half": "dynamic",
+  "family": "tfim",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 106
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_5_3_4",
+  "half": "dynamic",
+  "family": "pauli_gadget",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 80
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_10",
+  "half": "dynamic",
+  "family": "fanout",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 21,
+  "ops": 74
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_10_4",
+  "half": "random",
+  "family": "random_blocks",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 10,
+  "ops": 92
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_6",
+  "half": "dynamic",
+  "family": "fanout",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 13,
+  "ops": 46
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_4_4",
+  "half": "dynamic",
+  "family": "ghz_fusion",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 19,
+  "ops": 44
+ },
+ {
+  "key": "dynamic_dynamarq_fanout_7",
+  "half": "dynamic",
+  "family": "fanout",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 15,
+  "ops": 53
+ },
+ {
+  "key": "dynamic_textbook_logical_teleport_2",
+  "half": "dynamic",
+  "family": "logical_teleport",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 22
+ },
+ {
+  "key": "dynamic_textbook_measured_uncompute_6_2",
+  "half": "dynamic",
+  "family": "measured_uncompute",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 103
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_4_3_3",
+  "half": "dynamic",
+  "family": "pauli_gadget",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 60
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_8_3",
+  "half": "random",
+  "family": "random_blocks",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 62
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_2_3",
+  "half": "dynamic",
+  "family": "ghz_fusion",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 16
+ },
+ {
+  "key": "dynamic_textbook_pauli_gadget_6_4_3",
+  "half": "dynamic",
+  "family": "pauli_gadget",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 77
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_6_2",
+  "half": "random",
+  "family": "random_blocks",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 42
+ },
+ {
+  "key": "dynamic_textbook_ghz_fusion_3_3",
+  "half": "dynamic",
+  "family": "ghz_fusion",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 11,
+  "ops": 26
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_8_0",
+  "half": "random",
+  "family": "qiskit_random_8",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 189
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_8_0",
+  "half": "random",
+  "family": "bqcp_random_8",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 468
+ },
+ {
+  "key": "dynamic_veriq_veriq_phaseflip_code_1",
+  "half": "dynamic",
+  "family": "veriq_phaseflip_code",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 21
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_greater_than_ab_2",
+  "half": "dynamic",
+  "family": "qualtran_greater_than_ab",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 10,
+  "ops": 89
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_3_2",
+  "half": "random",
+  "family": "qiskit_random_3",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 78
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_6_0",
+  "half": "random",
+  "family": "bqcp_random_6",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 299
+ },
+ {
+  "key": "dynamic_veriq_veriq_qft_8",
+  "half": "dynamic",
+  "family": "veriq_qft",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 44
+ },
+ {
+  "key": "dynamic_pennylane_pennylane_lookup_4",
+  "half": "dynamic",
+  "family": "pennylane_lookup",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 4,
+  "ops": 26
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_7_1",
+  "half": "random",
+  "family": "qiskit_random_7",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 189
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_5_1",
+  "half": "random",
+  "family": "bqcp_random_5",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 209
+ },
+ {
+  "key": "dynamic_qasmbench_qasmbench_inverseqft_4",
+  "half": "dynamic",
+  "family": "qasmbench_inverseqft",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 4,
+  "ops": 16
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_hamming_weight_4",
+  "half": "dynamic",
+  "family": "qualtran_hamming_weight",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 10,
+  "ops": 78
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_5_1",
+  "half": "random",
+  "family": "qiskit_random_5",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 111
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_4_0",
+  "half": "random",
+  "family": "bqcp_random_4",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 4,
+  "ops": 85
+ },
+ {
+  "key": "dynamic_veriq_veriq_state_injection_T_1",
+  "half": "dynamic",
+  "family": "veriq_state_injection_T",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 2,
+  "ops": 4
+ },
+ {
+  "key": "dynamic_pennylane_pennylane_toffoli_3",
+  "half": "dynamic",
+  "family": "pennylane_toffoli",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 32
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_6_0",
+  "half": "random",
+  "family": "qiskit_random_6",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 93
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_3_2",
+  "half": "random",
+  "family": "bqcp_random_3",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 62
+ },
+ {
+  "key": "dynamic_veriq_veriq_bitflip_code_1",
+  "half": "dynamic",
+  "family": "veriq_bitflip_code",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 15
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_negate_4",
+  "half": "dynamic",
+  "family": "qualtran_negate",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 11,
+  "ops": 80
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_4_0",
+  "half": "random",
+  "family": "qiskit_random_4",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 4,
+  "ops": 32
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_7_1",
+  "half": "random",
+  "family": "bqcp_random_7",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 406
+ },
+ {
+  "key": "dynamic_graphix_pattern_qaoa_3_ahead",
+  "half": "dynamic",
+  "family": "pattern_qaoa",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 12,
+  "ops": 71
+ },
+ {
+  "key": "dynamic_pennylane_pennylane_wide_adder_2",
+  "half": "dynamic",
+  "family": "pennylane_wide_adder",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 45
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_8_3",
+  "half": "random",
+  "family": "qiskit_random_8",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 360
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_6_1",
+  "half": "random",
+  "family": "bqcp_random_6",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 335
+ },
+ {
+  "key": "dynamic_dynamarq_fourier_7",
+  "half": "dynamic",
+  "family": "fourier",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 46
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_controlled_greater_than_2",
+  "half": "dynamic",
+  "family": "qualtran_controlled_greater_than",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 12,
+  "ops": 103
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_3_1",
+  "half": "random",
+  "family": "qiskit_random_3",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 59
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_5_0",
+  "half": "random",
+  "family": "bqcp_random_5",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 134
+ },
+ {
+  "key": "dynamic_veriq_veriq_teleportation_1",
+  "half": "dynamic",
+  "family": "veriq_teleportation",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 9
+ },
+ {
+  "key": "dynamic_pennylane_pennylane_and_ladder_5",
+  "half": "dynamic",
+  "family": "pennylane_and_ladder",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 61
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_7_3",
+  "half": "random",
+  "family": "qiskit_random_7",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 262
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_4_1",
+  "half": "random",
+  "family": "bqcp_random_4",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 4,
+  "ops": 87
+ },
+ {
+  "key": "dynamic_veriq_veriq_pe_8",
+  "half": "dynamic",
+  "family": "veriq_pe",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 92
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_less_than_equal_2",
+  "half": "dynamic",
+  "family": "qualtran_less_than_equal",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 10,
+  "ops": 90
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_5_0",
+  "half": "random",
+  "family": "qiskit_random_5",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 90
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_3_1",
+  "half": "random",
+  "family": "bqcp_random_3",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 49
+ },
+ {
+  "key": "dynamic_qlin_jeff_iqft_5",
+  "half": "dynamic",
+  "family": "jeff_iqft",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 1,
+  "ops": 25
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_subtract_from_2",
+  "half": "dynamic",
+  "family": "qualtran_subtract_from",
+  "new_algorithm": false,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 26
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_6_1",
+  "half": "random",
+  "family": "qiskit_random_6",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 179
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_5_3",
+  "half": "random",
+  "family": "bqcp_random_5",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 219
+ },
+ {
+  "key": "dynamic_dynamarq_ghz_reset_13",
+  "half": "dynamic",
+  "family": "ghz_reset",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 13,
+  "ops": 56
+ },
+ {
+  "key": "dynamic_pennylane_pennylane_lookup_3",
+  "half": "dynamic",
+  "family": "pennylane_lookup",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 32
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_3_3",
+  "half": "random",
+  "family": "qiskit_random_3",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 68
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_4_2",
+  "half": "random",
+  "family": "bqcp_random_4",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 4,
+  "ops": 117
+ },
+ {
+  "key": "dynamic_graphix_pattern_layers_2_ahead",
+  "half": "dynamic",
+  "family": "pattern_layers",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 8,
+  "ops": 46
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_hamming_weight_5",
+  "half": "dynamic",
+  "family": "qualtran_hamming_weight",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 11,
+  "ops": 79
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_7_0",
+  "half": "random",
+  "family": "qiskit_random_7",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 7,
+  "ops": 115
+ },
+ {
+  "key": "dynamic_bqcp_bqcp_random_3_3",
+  "half": "random",
+  "family": "bqcp_random_3",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 3,
+  "ops": 120
+ },
+ {
+  "key": "dynamic_veriq_veriq_state_injection_S_1",
+  "half": "dynamic",
+  "family": "veriq_state_injection_S",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 2,
+  "ops": 4
+ },
+ {
+  "key": "dynamic_pennylane_pennylane_toffoli_5",
+  "half": "dynamic",
+  "family": "pennylane_toffoli",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 9,
+  "ops": 62
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_5_2",
+  "half": "random",
+  "family": "qiskit_random_5",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 135
+ },
+ {
+  "key": "dynamic_qasmbench_qasmbench_qec_sm_5",
+  "half": "dynamic",
+  "family": "qasmbench_qec_sm",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 13
+ },
+ {
+  "key": "dynamic_qualtran_qualtran_negate_2",
+  "half": "dynamic",
+  "family": "qualtran_negate",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 5,
+  "ops": 28
+ },
+ {
+  "key": "dynamic_qiskit_qiskit_random_6_3",
+  "half": "random",
+  "family": "qiskit_random_6",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 6,
+  "ops": 202
+ },
+ {
+  "key": "dynamic_qasmbench_qasmbench_ipea_2",
+  "half": "dynamic",
+  "family": "qasmbench_ipea",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 2,
+  "ops": 80
+ },
+ {
+  "key": "dynamic_pennylane_pennylane_wide_adder_3",
+  "half": "dynamic",
+  "family": "pennylane_wide_adder",
+  "new_algorithm": true,
+  "conditional": true,
+  "qubits": 10,
+  "ops": 67
+ }
+]

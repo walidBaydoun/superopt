@@ -1,0 +1,4554 @@
+{
+ "screened": [
+  {
+   "key": "blind_veriq_HFVQE_hf_8_1_3",
+   "algorithm": "hfvqe",
+   "library": "veriq",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0325,
+   "answers": 36,
+   "kind": "plain",
+   "chance_o3": 0.8469
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_8",
+   "algorithm": "qcnn",
+   "library": "veriq",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.1345,
+   "answers": 128,
+   "out": "too many answers"
+  },
+  {
+   "key": "parity_multiplier_cumulative_h18_6",
+   "algorithm": "hrs_cumulative_multiplier",
+   "library": "qiskit",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4723
+  },
+  {
+   "key": "parity_measured_uncompute_6_2",
+   "algorithm": "measured_uncompute",
+   "library": "qiskit",
+   "qubits": 8,
+   "answer_bits": 7,
+   "uniform": 0.1439,
+   "answers": 128,
+   "out": "too many answers"
+  },
+  {
+   "key": "mqt_iqpe_16",
+   "algorithm": "iqpe",
+   "library": "mqt",
+   "out": "too many conditionals"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "algorithm": "qualtran_add",
+   "library": "qualtran",
+   "qubits": 11,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5782
+  },
+  {
+   "key": "parity_revlib_4mod7_v1_96",
+   "algorithm": "4mod7",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.6478
+  },
+  {
+   "key": "dynamic_veriq_veriq_state_injection_S_1",
+   "algorithm": "veriq_state_injection_S",
+   "library": "veriq",
+   "qubits": 2,
+   "answer_bits": 1,
+   "uniform": 0.5,
+   "answers": 1,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_10_2_5",
+   "algorithm": "hfvqe",
+   "library": "veriq",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.0318,
+   "answers": 100,
+   "out": "too many answers"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition3_1",
+   "algorithm": "repetition",
+   "library": "dynamarq",
+   "qubits": 5,
+   "answer_bits": 3,
+   "uniform": 0.125,
+   "answers": 1,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_8_0",
+   "algorithm": "qiskit_random_8",
+   "library": "qiskit",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.2931,
+   "answers": 128,
+   "out": "too many answers"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_4_2",
+   "algorithm": "tfim",
+   "library": "dynamarq",
+   "qubits": 7,
+   "answer_bits": 4,
+   "uniform": 0.9877,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_grover_operator_10",
+   "algorithm": "grover",
+   "library": "qiskit",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.9961,
+   "answers": 1024,
+   "out": "too many answers"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_3",
+   "algorithm": "barenco",
+   "library": "feynman",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8783
+  },
+  {
+   "key": "dynamic_graphix_mbqc_fourier_2_ahead",
+   "algorithm": "mbqc_fourier",
+   "library": "graphix",
+   "qubits": 6,
+   "answer_bits": 2,
+   "uniform": 0.25,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.917,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_dynamarq_cnot_ladder_5",
+   "algorithm": "cnot_ladder",
+   "library": "dynamarq",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.0625,
+   "answers": 2,
+   "kind": "feedback",
+   "chance_o3": 0.8768
+  },
+  {
+   "key": "mqt_bv_4",
+   "algorithm": "bv",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9841,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "parity_revlib_4gt13_91",
+   "algorithm": "4gt13",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7525
+  },
+  {
+   "key": "blind_veriq_dqc_teleportation",
+   "algorithm": "dynamic",
+   "library": "veriq",
+   "qubits": 3,
+   "answer_bits": 1,
+   "uniform": 0.5,
+   "answers": 1,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "dynamic_cutting_wire_cut_8",
+   "algorithm": "wire_cut",
+   "library": "qiskit",
+   "qubits": 9,
+   "answer_bits": 8,
+   "uniform": 0.6646,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "mqt_multiplier_8",
+   "algorithm": "multiplier",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4617
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_5",
+   "algorithm": "tfim",
+   "library": "dynamarq",
+   "qubits": 5,
+   "answer_bits": 3,
+   "uniform": 0.4508,
+   "answers": 8,
+   "kind": "feedback",
+   "chance_o3": 0.7869
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_hamming_weight_5",
+   "algorithm": "qualtran_hamming_weight",
+   "library": "qualtran",
+   "qubits": 11,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.6116
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_7_1",
+   "algorithm": "bqcp_random_7",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "dynamic_qasmbench_qasmbench_qec_sm_5",
+   "algorithm": "qec_sm",
+   "library": "qasmbench",
+   "qubits": 5,
+   "answer_bits": 3,
+   "uniform": 0.125,
+   "answers": 1,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "parity_revlib_xor5_254",
+   "algorithm": "xor5",
+   "library": "revlib",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9238,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_qasmbench_qasmbench_ipea_2",
+   "algorithm": "ipea",
+   "library": "qasmbench",
+   "qubits": 2,
+   "answer_bits": 2,
+   "uniform": 0.4037,
+   "answers": 2,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "mqt_qnn_4",
+   "algorithm": "qnn",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.4792,
+   "answers": 16,
+   "kind": "plain",
+   "chance_o3": 0.9669,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_5_1",
+   "algorithm": "bqcp_random_5",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_3",
+   "algorithm": "mbqc_rotation",
+   "library": "graphix",
+   "qubits": 7,
+   "answer_bits": 1,
+   "uniform": 0.9535,
+   "answers": 2,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_ghz_dynamic_8",
+   "algorithm": "ghz_dynamic",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0078,
+   "answers": 2,
+   "kind": "feedback",
+   "chance_o3": 0.8522
+  },
+  {
+   "key": "parity_revlib_ham7_104",
+   "algorithm": "ham7",
+   "library": "revlib",
+   "qubits": 7,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.3085
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_5_3_4",
+   "algorithm": "pauli_gadget",
+   "library": "textbook",
+   "qubits": 6,
+   "answer_bits": 5,
+   "uniform": 0.8437,
+   "answers": 32,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_mcx_1_clean_kg24_6",
+   "algorithm": "mcx_1_clean_kg24",
+   "library": "qiskit",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8888
+  },
+  {
+   "key": "blind_qlin_dynamarq_long_range_cnot3",
+   "algorithm": "long",
+   "library": "dynamarq",
+   "qubits": 5,
+   "answer_bits": 2,
+   "uniform": 0.25,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.9453,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "mqt_qft_8",
+   "algorithm": "qft",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 1.0,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "parity_revlib_4mod5_v0_19",
+   "algorithm": "4mod5",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8891
+  },
+  {
+   "key": "mqt_dj_4",
+   "algorithm": "dj",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.125,
+   "answers": 2,
+   "kind": "plain",
+   "chance_o3": 0.9671,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_4_0",
+   "algorithm": "bqcp_random_4",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "parity_revlib_mod5d1_63",
+   "algorithm": "mod5d1",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9087,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "mqt_ae_4",
+   "algorithm": "ae",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.5252,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_revlib_mod5adder_127",
+   "algorithm": "mod5adder",
+   "library": "revlib",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.1923,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "mqt_qft_4",
+   "algorithm": "qft",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 1.0,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_modular_adder_8",
+   "algorithm": "modular_adder",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.6652
+  },
+  {
+   "key": "blind_veriq_QCNN_qcnn_4",
+   "algorithm": "qcnn",
+   "library": "veriq",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.1663,
+   "answers": 8,
+   "kind": "plain",
+   "chance_o3": 0.9168,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "parity_measured_uncompute_3_6",
+   "algorithm": "measured_uncompute",
+   "library": "qiskit",
+   "qubits": 5,
+   "answer_bits": 4,
+   "uniform": 0.6391,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_cutting_gate_cut_4",
+   "algorithm": "gate_cut",
+   "library": "qiskit",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.5984,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "blind_feynman_barenco_tof_5",
+   "algorithm": "barenco",
+   "library": "feynman",
+   "qubits": 9,
+   "answer_bits": 9,
+   "uniform": 0.002,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.6321
+  },
+  {
+   "key": "blind_qlin_hand_repetition3",
+   "algorithm": "repetition",
+   "library": "qiskit",
+   "qubits": 5,
+   "answer_bits": 3,
+   "uniform": 0.125,
+   "answers": 1,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "mqt_rg_qft_multiplier_4",
+   "algorithm": "rg_qft_multiplier",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9206,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_stim_color_code_3_2",
+   "algorithm": "color_code",
+   "library": "stim",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0625,
+   "answers": 8,
+   "kind": "feedback",
+   "chance_o3": 0.5936
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_2",
+   "algorithm": "tfim",
+   "library": "dynamarq",
+   "qubits": 5,
+   "answer_bits": 3,
+   "uniform": 0.9909,
+   "answers": 8,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_weighted_sum_carry_6",
+   "algorithm": "weighted_sum_carry",
+   "library": "qiskit",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.001,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.3035
+  },
+  {
+   "key": "dynamic_qasmbench_shor_n5_5",
+   "algorithm": "shor_n5",
+   "library": "qasmbench",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.25,
+   "answers": 8,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "parity_grover_operator_6",
+   "algorithm": "grover",
+   "library": "qiskit",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.9385,
+   "answers": 64,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition3_0",
+   "algorithm": "repetition",
+   "library": "dynamarq",
+   "qubits": 5,
+   "answer_bits": 3,
+   "uniform": 0.125,
+   "answers": 1,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "mqt_ghz_4",
+   "algorithm": "ghz",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.125,
+   "answers": 2,
+   "kind": "plain",
+   "chance_o3": 0.9688,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "mqt_vqe_su2_4",
+   "algorithm": "vqe",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.731,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_revlib_4gt4_v0_79",
+   "algorithm": "4gt4",
+   "library": "revlib",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4653
+  },
+  {
+   "key": "dynamic_veriq_veriq_phaseflip_code_1",
+   "algorithm": "veriq_phaseflip_code",
+   "library": "veriq",
+   "qubits": 6,
+   "answer_bits": 3,
+   "uniform": 0.5,
+   "answers": 4,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "blind_feynman_tof_5",
+   "algorithm": "tof",
+   "library": "feynman",
+   "qubits": 9,
+   "answer_bits": 9,
+   "uniform": 0.002,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7334
+  },
+  {
+   "key": "mqt_iqpe_4",
+   "algorithm": "iqpe",
+   "library": "mqt",
+   "qubits": 2,
+   "answer_bits": 2,
+   "uniform": 0.25,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.9667,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_12_1_3",
+   "algorithm": "hfvqe",
+   "library": "veriq",
+   "qubits": 12,
+   "answer_bits": 12,
+   "uniform": 0.008,
+   "answers": 376,
+   "out": "too many answers"
+  },
+  {
+   "key": "dynamic_dynamarq_fourier_7",
+   "algorithm": "fourier",
+   "library": "dynamarq",
+   "qubits": 7,
+   "answer_bits": 1,
+   "uniform": 0.5,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.8983
+  },
+  {
+   "key": "blind_feynman_mod_red_21",
+   "algorithm": "mod",
+   "library": "feynman",
+   "qubits": 11,
+   "answer_bits": 11,
+   "uniform": 0.0005,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4015
+  },
+  {
+   "key": "blind_veriq_dqc_state_injection_S",
+   "algorithm": "dynamic",
+   "library": "veriq",
+   "qubits": 2,
+   "answer_bits": 1,
+   "uniform": 0.5,
+   "answers": 1,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_cdkm_ripple_carry_adder_4",
+   "algorithm": "cuccaro_adder",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9213,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "parity_revlib_alu_v1_29",
+   "algorithm": "alu",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8789
+  },
+  {
+   "key": "qasmbench_seca_11",
+   "algorithm": "seca",
+   "library": "qasmbench",
+   "qubits": 11,
+   "answer_bits": 11,
+   "uniform": 0.002,
+   "answers": 4,
+   "kind": "plain",
+   "chance_o3": 0.5827
+  },
+  {
+   "key": "parity_revlib_mod10_171",
+   "algorithm": "mod10",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.5192
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_3_3",
+   "algorithm": "bqcp_random_3",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "mqt_bv_8",
+   "algorithm": "bv",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9568,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_veriq_veriq_teleportation_1",
+   "algorithm": "veriq_teleportation",
+   "library": "veriq",
+   "qubits": 3,
+   "answer_bits": 1,
+   "uniform": 0.5,
+   "answers": 1,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "parity_pauli_gadget_6_3_4",
+   "algorithm": "pauli_gadget",
+   "library": "qiskit",
+   "qubits": 7,
+   "answer_bits": 6,
+   "uniform": 0.801,
+   "answers": 64,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "algorithm": "qualtran_qrom",
+   "library": "qualtran",
+   "qubits": 8,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5611
+  },
+  {
+   "key": "mqt_qpeexact_8",
+   "algorithm": "qpe",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.1043,
+   "answers": 64,
+   "kind": "plain",
+   "chance_o3": 0.6844
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_3_3",
+   "algorithm": "qiskit_random_3",
+   "library": "qiskit",
+   "qubits": 3,
+   "answer_bits": 3,
+   "uniform": 0.6384,
+   "answers": 8,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_openqasm_chain_teleport_3",
+   "algorithm": "chain_teleport",
+   "library": "qiskit",
+   "qubits": 7,
+   "answer_bits": 1,
+   "uniform": 0.8536,
+   "answers": 2,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_mcx_noaux_hp24_10",
+   "algorithm": "mcx_noaux_hp24",
+   "library": "qiskit",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.001,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.0654,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_5_1",
+   "algorithm": "qiskit_random_5",
+   "library": "qiskit",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.4677,
+   "answers": 32,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_6_0",
+   "algorithm": "qiskit_random_6",
+   "library": "qiskit",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.6914,
+   "answers": 64,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_6_3",
+   "algorithm": "qiskit_random_6",
+   "library": "qiskit",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.759,
+   "answers": 64,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_toffoli_3",
+   "algorithm": "pennylane_toffoli",
+   "library": "pennylane",
+   "qubits": 5,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.8915
+  },
+  {
+   "key": "mqt_graphstate_8",
+   "algorithm": "graphstate",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 1.0,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "dynamic_veriq_veriq_state_injection_T_1",
+   "algorithm": "veriq_state_injection_T",
+   "library": "veriq",
+   "qubits": 2,
+   "answer_bits": 1,
+   "uniform": 0.5,
+   "answers": 1,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_hrs_cumulative_multiplier_9",
+   "algorithm": "hrs_cumulative_multiplier",
+   "library": "mqt",
+   "qubits": 9,
+   "answer_bits": 9,
+   "uniform": 0.002,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.1113,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "dynamic_veriq_veriq_pe_8",
+   "algorithm": "veriq_pe",
+   "library": "veriq",
+   "qubits": 9,
+   "answer_bits": 2,
+   "uniform": 0.5,
+   "answers": 2,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_4_0",
+   "algorithm": "qiskit_random_4",
+   "library": "qiskit",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.1218,
+   "answers": 2,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "mqt_vbe_ripple_carry_adder_10",
+   "algorithm": "vbe_ripple_carry_adder",
+   "library": "mqt",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.001,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.668
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_6_2",
+   "algorithm": "measured_uncompute",
+   "library": "textbook",
+   "qubits": 8,
+   "answer_bits": 7,
+   "uniform": 0.2387,
+   "answers": 128,
+   "out": "too many answers"
+  },
+  {
+   "key": "parity_revlib_one_two_three_v3_101",
+   "algorithm": "one-two-three",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8145
+  },
+  {
+   "key": "mqt_multiplier_4",
+   "algorithm": "multiplier",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9168,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_constant_3",
+   "algorithm": "qualtran_less_than_constant",
+   "library": "qualtran",
+   "qubits": 8,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.7374
+  },
+  {
+   "key": "dynamic_dynamarq_long_range_cnot_6",
+   "algorithm": "long_range_cnot",
+   "library": "dynamarq",
+   "qubits": 8,
+   "answer_bits": 2,
+   "uniform": 0.25,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.8977
+  },
+  {
+   "key": "parity_multiplier_qft_r17_10",
+   "algorithm": "rg_qft_multiplier",
+   "library": "qiskit",
+   "qubits": 12,
+   "answer_bits": 12,
+   "uniform": 0.0002,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.0557,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "mqt_qftentangled_4",
+   "algorithm": "qft",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.8054,
+   "answers": 15,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_graphix_pattern_qaoa_3_ahead",
+   "algorithm": "pattern_qaoa",
+   "library": "graphix",
+   "qubits": 12,
+   "answer_bits": 3,
+   "uniform": 0.9933,
+   "answers": 8,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "qasmbench_cc_12",
+   "algorithm": "cc",
+   "library": "qasmbench",
+   "qubits": 12,
+   "answer_bits": 12,
+   "uniform": 0.0014,
+   "answers": 6,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_4_1",
+   "algorithm": "bqcp_random_4",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "blind_qlin_dynamarq_five_qubit_code",
+   "algorithm": "five",
+   "library": "dynamarq",
+   "qubits": 11,
+   "answer_bits": 6,
+   "uniform": 0.25,
+   "answers": 16,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "parity_revlib_rd53_138",
+   "algorithm": "rd53",
+   "library": "revlib",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.5837
+  },
+  {
+   "key": "parity_revlib_4gt11_83",
+   "algorithm": "4gt11",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9096,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_negate_4",
+   "algorithm": "qualtran_negate",
+   "library": "qualtran",
+   "qubits": 11,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5915
+  },
+  {
+   "key": "parity_mcx_noaux_v24_10",
+   "algorithm": "mcx_noaux_v24",
+   "library": "qiskit",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.001,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.0672,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "mqt_vqe_two_local_8",
+   "algorithm": "vqe",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.4457,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_5_0",
+   "algorithm": "qiskit_random_5",
+   "library": "qiskit",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.3334,
+   "answers": 12,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_3_ahead",
+   "algorithm": "mbqc_rotation",
+   "library": "graphix",
+   "qubits": 5,
+   "answer_bits": 1,
+   "uniform": 0.9535,
+   "answers": 2,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "blind_feynman_mod5_4",
+   "algorithm": "mod",
+   "library": "feynman",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8497
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_7_1",
+   "algorithm": "qiskit_random_7",
+   "library": "qiskit",
+   "qubits": 7,
+   "answer_bits": 7,
+   "uniform": 0.5808,
+   "answers": 128,
+   "out": "too many answers"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_lookup_3",
+   "algorithm": "pennylane_lookup",
+   "library": "pennylane",
+   "qubits": 5,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.9005,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "parity_revlib_rd53_130",
+   "algorithm": "rd53",
+   "library": "revlib",
+   "qubits": 7,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.0366,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_3_2",
+   "algorithm": "bqcp_random_3",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "mqt_qpeexact_4",
+   "algorithm": "qpe",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9525,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "algorithm": "pennylane_controlled_semi_adder",
+   "library": "pennylane",
+   "qubits": 9,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.704
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition5_1",
+   "algorithm": "repetition",
+   "library": "dynamarq",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "parity_cycle_walk_6",
+   "algorithm": "qwalk",
+   "library": "qiskit",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.0494,
+   "answers": 6,
+   "kind": "plain",
+   "chance_o3": 0.1822,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "algorithm": "qualtran_controlled_add",
+   "library": "qualtran",
+   "qubits": 12,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.4226
+  },
+  {
+   "key": "blind_veriq_dqc_state_injection_T",
+   "algorithm": "dynamic",
+   "library": "veriq",
+   "qubits": 2,
+   "answer_bits": 1,
+   "uniform": 0.5,
+   "answers": 1,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_qpeinexact_8",
+   "algorithm": "qpe",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0641,
+   "answers": 128,
+   "out": "too many answers"
+  },
+  {
+   "key": "parity_revlib_decod24_bdd_294",
+   "algorithm": "decod24",
+   "library": "revlib",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7816
+  },
+  {
+   "key": "parity_mcx_n_clean_m15_10",
+   "algorithm": "mcx_n_clean_m15",
+   "library": "qiskit",
+   "qubits": 11,
+   "answer_bits": 11,
+   "uniform": 0.0005,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.6427
+  },
+  {
+   "key": "parity_revlib_decod24_v3_45",
+   "algorithm": "decod24",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.6564
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_toffoli_5",
+   "algorithm": "pennylane_toffoli",
+   "library": "pennylane",
+   "qubits": 9,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.7402
+  },
+  {
+   "key": "parity_revlib_4mod5_v1_24",
+   "algorithm": "4mod5",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8846
+  },
+  {
+   "key": "mqt_qaoa_8",
+   "algorithm": "qaoa",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.7621,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_10_1_3",
+   "algorithm": "hfvqe",
+   "library": "veriq",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.0156,
+   "answers": 99,
+   "out": "too many answers"
+  },
+  {
+   "key": "blind_feynman_tof_4",
+   "algorithm": "tof",
+   "library": "feynman",
+   "qubits": 7,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8214
+  },
+  {
+   "key": "parity_revlib_4gt5_75",
+   "algorithm": "4gt5",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7733
+  },
+  {
+   "key": "mqt_wstate_8",
+   "algorithm": "wstate",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0312,
+   "answers": 8,
+   "kind": "plain",
+   "chance_o3": 0.8896
+  },
+  {
+   "key": "parity_revlib_4gt5_77",
+   "algorithm": "4gt5",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.6888
+  },
+  {
+   "key": "dynamic_graphix_pattern_layers_2_ahead",
+   "algorithm": "pattern_layers",
+   "library": "graphix",
+   "qubits": 8,
+   "answer_bits": 2,
+   "uniform": 0.933,
+   "answers": 4,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_6_0",
+   "algorithm": "bqcp_random_6",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_7_3",
+   "algorithm": "qiskit_random_7",
+   "library": "qiskit",
+   "qubits": 7,
+   "answer_bits": 7,
+   "uniform": 0.7335,
+   "answers": 128,
+   "out": "too many answers"
+  },
+  {
+   "key": "mqt_iqpe_32",
+   "algorithm": "iqpe",
+   "library": "mqt",
+   "out": "too many conditionals"
+  },
+  {
+   "key": "parity_revlib_sym9_146",
+   "algorithm": "sym9",
+   "library": "revlib",
+   "qubits": 12,
+   "answer_bits": 12,
+   "uniform": 0.0002,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.2549,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ansatz_2_ahead",
+   "algorithm": "mbqc_ansatz",
+   "library": "graphix",
+   "qubits": 8,
+   "answer_bits": 2,
+   "uniform": 0.8196,
+   "answers": 4,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_qpeinexact_4",
+   "algorithm": "qpe",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.3269,
+   "answers": 8,
+   "kind": "plain",
+   "chance_o3": 0.9382,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "mqt_draper_qft_adder_8",
+   "algorithm": "draper_qft_adder",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7123
+  },
+  {
+   "key": "dynamic_mqt_teleportation_12",
+   "algorithm": "teleportation",
+   "library": "mqt",
+   "qubits": 12,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.8976
+  },
+  {
+   "key": "parity_revlib_4gt5_76",
+   "algorithm": "4gt5",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7472
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_3",
+   "algorithm": "logical_teleport",
+   "library": "textbook",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.0992,
+   "answers": 4,
+   "kind": "feedback",
+   "chance_o3": 0.8315
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_from_2",
+   "algorithm": "qualtran_subtract_from",
+   "library": "qualtran",
+   "qubits": 5,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.9297,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_1_ahead",
+   "algorithm": "mbqc_ising",
+   "library": "graphix",
+   "qubits": 7,
+   "answer_bits": 2,
+   "uniform": 0.9122,
+   "answers": 4,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_iqpe_64",
+   "algorithm": "iqpe",
+   "library": "mqt",
+   "out": "too many conditionals"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_semi_adder_2",
+   "algorithm": "pennylane_semi_adder",
+   "library": "pennylane",
+   "qubits": 5,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.931,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_qasmbench_qasmbench_inverseqft_4",
+   "algorithm": "inverseqft",
+   "library": "qasmbench",
+   "qubits": 4,
+   "answer_bits": 1,
+   "uniform": 1.0,
+   "answers": 2,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_3_1",
+   "algorithm": "qiskit_random_3",
+   "library": "qiskit",
+   "qubits": 3,
+   "answer_bits": 3,
+   "uniform": 0.7889,
+   "answers": 8,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_grover_4",
+   "algorithm": "grover",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.1582,
+   "answers": 8,
+   "kind": "plain",
+   "chance_o3": 0.8094
+  },
+  {
+   "key": "dynamic_cutting_wire_cut_6",
+   "algorithm": "wire_cut",
+   "library": "qiskit",
+   "qubits": 7,
+   "answer_bits": 6,
+   "uniform": 0.7487,
+   "answers": 64,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "blind_qlin_dynamarq_cnot_ladder4",
+   "algorithm": "cnot",
+   "library": "dynamarq",
+   "qubits": 7,
+   "answer_bits": 4,
+   "uniform": 0.125,
+   "answers": 2,
+   "kind": "feedback",
+   "chance_o3": 0.9183,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "mqt_vqe_two_local_4",
+   "algorithm": "vqe",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.5655,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_qwalk_4",
+   "algorithm": "qwalk",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.2812,
+   "answers": 5,
+   "kind": "plain",
+   "chance_o3": 0.6594
+  },
+  {
+   "key": "parity_revlib_sys6_v0_111",
+   "algorithm": "sys6",
+   "library": "revlib",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.001,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.447
+  },
+  {
+   "key": "mqt_modular_adder_4",
+   "algorithm": "modular_adder",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9228,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "blind_qlin_jeff_teleportation",
+   "algorithm": "teleportation",
+   "library": "qiskit",
+   "qubits": 3,
+   "answer_bits": 1,
+   "uniform": 0.5,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.975,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "blind_qlin_hand_decode_reset",
+   "algorithm": "decode",
+   "library": "qiskit",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0313,
+   "answers": 1,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_5_2",
+   "algorithm": "qiskit_random_5",
+   "library": "qiskit",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.9071,
+   "answers": 32,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_wide_adder_3",
+   "algorithm": "pennylane_wide_adder",
+   "library": "pennylane",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.6445
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_equal_2",
+   "algorithm": "qualtran_less_than_equal",
+   "library": "qualtran",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5413
+  },
+  {
+   "key": "dynamic_graphix_mbqc_toffoli_1_ahead",
+   "algorithm": "mbqc_toffoli",
+   "library": "graphix",
+   "qubits": 11,
+   "answer_bits": 3,
+   "uniform": 1.0,
+   "answers": 8,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_hrs_cumulative_multiplier_5",
+   "algorithm": "hrs_cumulative_multiplier",
+   "library": "mqt",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.6365
+  },
+  {
+   "key": "parity_adder_qft_d00_10",
+   "algorithm": "draper_qft_adder",
+   "library": "qiskit",
+   "qubits": 11,
+   "answer_bits": 11,
+   "uniform": 0.0005,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4774
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_7_0",
+   "algorithm": "qiskit_random_7",
+   "library": "qiskit",
+   "qubits": 7,
+   "answer_bits": 7,
+   "uniform": 0.7848,
+   "answers": 128,
+   "out": "too many answers"
+  },
+  {
+   "key": "dynamic_openqasm_chain_teleport_2",
+   "algorithm": "chain_teleport",
+   "library": "qiskit",
+   "qubits": 5,
+   "answer_bits": 1,
+   "uniform": 0.8536,
+   "answers": 2,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_greater_than_ab_2",
+   "algorithm": "qualtran_greater_than_ab",
+   "library": "qualtran",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5413
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_6_1",
+   "algorithm": "qiskit_random_6",
+   "library": "qiskit",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.7415,
+   "answers": 64,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_rg_qft_multiplier_8",
+   "algorithm": "rg_qft_multiplier",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.5315
+  },
+  {
+   "key": "mqt_qaoa_4",
+   "algorithm": "qaoa",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.8974,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_multi_and_5",
+   "algorithm": "qualtran_multi_and",
+   "library": "qualtran",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.653
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_8_3",
+   "algorithm": "qiskit_random_8",
+   "library": "qiskit",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.4431,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "parity_revlib_decod24_v1_41",
+   "algorithm": "decod24",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7766
+  },
+  {
+   "key": "dynamic_qiskit_qiskit_random_3_2",
+   "algorithm": "qiskit_random_3",
+   "library": "qiskit",
+   "qubits": 3,
+   "answer_bits": 3,
+   "uniform": 0.9921,
+   "answers": 8,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_veriq_veriq_bitflip_code_1",
+   "algorithm": "veriq_bitflip_code",
+   "library": "veriq",
+   "qubits": 6,
+   "answer_bits": 3,
+   "uniform": 0.125,
+   "answers": 1,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "parity_revlib_C17_204",
+   "algorithm": "C17",
+   "library": "revlib",
+   "qubits": 7,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.2066,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_4_3",
+   "algorithm": "tfim",
+   "library": "dynamarq",
+   "qubits": 7,
+   "answer_bits": 4,
+   "uniform": 0.6869,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_vqe_real_amp_8",
+   "algorithm": "vqe",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.4457,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "mqt_dynamic_qft_8",
+   "algorithm": "dynamic_qft",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 1,
+   "uniform": 1.0,
+   "answers": 2,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_4_2",
+   "algorithm": "measured_uncompute",
+   "library": "textbook",
+   "qubits": 6,
+   "answer_bits": 5,
+   "uniform": 0.5586,
+   "answers": 32,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_5_2",
+   "algorithm": "tfim",
+   "library": "dynamarq",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.9844,
+   "answers": 32,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_3",
+   "algorithm": "ghz_fusion",
+   "library": "textbook",
+   "qubits": 11,
+   "answer_bits": 9,
+   "uniform": 0.0039,
+   "answers": 2,
+   "kind": "feedback",
+   "chance_o3": 0.8383
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ansatz_3_ahead",
+   "algorithm": "mbqc_ansatz",
+   "library": "graphix",
+   "qubits": 12,
+   "answer_bits": 3,
+   "uniform": 0.4749,
+   "answers": 8,
+   "kind": "feedback",
+   "chance_o3": 0.6806
+  },
+  {
+   "key": "parity_revlib_4gt13_v1_93",
+   "algorithm": "4gt13",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8169
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_greater_than_2",
+   "algorithm": "qualtran_controlled_greater_than",
+   "library": "qualtran",
+   "qubits": 12,
+   "answer_bits": 9,
+   "uniform": 0.002,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.558
+  },
+  {
+   "key": "parity_revlib_alu_v1_28",
+   "algorithm": "alu",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8761
+  },
+  {
+   "key": "dynamic_mqt_mlqae_3",
+   "algorithm": "mlqae",
+   "library": "mqt",
+   "qubits": 3,
+   "answer_bits": 3,
+   "uniform": 0.8793,
+   "answers": 8,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_8_0",
+   "algorithm": "bqcp_random_8",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_constant_4",
+   "algorithm": "qualtran_add_constant",
+   "library": "qualtran",
+   "qubits": 11,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5579
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+   "algorithm": "qualtran_out_of_place_adder",
+   "library": "qualtran",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5642
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_6_4_3",
+   "algorithm": "pauli_gadget",
+   "library": "textbook",
+   "qubits": 7,
+   "answer_bits": 6,
+   "uniform": 0.958,
+   "answers": 64,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_5_3",
+   "algorithm": "bqcp_random_5",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "dynamic_cutting_gate_cut_8",
+   "algorithm": "gate_cut",
+   "library": "qiskit",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.6791,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "parity_revlib_rd53_251",
+   "algorithm": "rd53",
+   "library": "revlib",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.0151,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "qasmbench_sat_11",
+   "algorithm": "sat",
+   "library": "qasmbench",
+   "qubits": 11,
+   "answer_bits": 11,
+   "uniform": 0.0081,
+   "answers": 32,
+   "kind": "plain",
+   "chance_o3": 0.1565,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "mqt_ghz_8",
+   "algorithm": "ghz",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0078,
+   "answers": 2,
+   "kind": "plain",
+   "chance_o3": 0.9137,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "parity_pauli_gadget_8_4_3",
+   "algorithm": "pauli_gadget",
+   "library": "qiskit",
+   "qubits": 9,
+   "answer_bits": 8,
+   "uniform": 0.9633,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "mqt_ghz_dynamic_4",
+   "algorithm": "ghz_dynamic",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.125,
+   "answers": 2,
+   "kind": "feedback",
+   "chance_o3": 0.9449,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "mqt_draper_qft_adder_4",
+   "algorithm": "draper_qft_adder",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9513,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_cutting_gate_cut_10",
+   "algorithm": "gate_cut",
+   "library": "qiskit",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.6689,
+   "answers": 1024,
+   "out": "too many answers"
+  },
+  {
+   "key": "blind_qlin_dynamarq_fanout4",
+   "algorithm": "fanout",
+   "library": "dynamarq",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.8556
+  },
+  {
+   "key": "parity_pauli_feature_map_6",
+   "algorithm": "pauli_feature_map",
+   "library": "qiskit",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.6345,
+   "answers": 64,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_real_amplitudes_full_10",
+   "algorithm": "vqe",
+   "library": "qiskit",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.2974,
+   "answers": 1024,
+   "out": "too many answers"
+  },
+  {
+   "key": "mqt_vqe_real_amp_4",
+   "algorithm": "vqe",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.5655,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_dynamic_qft_4",
+   "algorithm": "dynamic_qft",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 1,
+   "uniform": 1.0,
+   "answers": 2,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_revlib_alu_v2_31",
+   "algorithm": "alu",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.2966,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "mqt_graphstate_4",
+   "algorithm": "graphstate",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 1.0,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_2_3",
+   "algorithm": "ghz_fusion",
+   "library": "textbook",
+   "qubits": 7,
+   "answer_bits": 6,
+   "uniform": 0.0312,
+   "answers": 2,
+   "kind": "feedback",
+   "chance_o3": 0.9218,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "mqt_cdkm_ripple_carry_adder_8",
+   "algorithm": "cuccaro_adder",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7196
+  },
+  {
+   "key": "blind_feynman_tof_3",
+   "algorithm": "tof",
+   "library": "feynman",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9057,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "blind_qlin_hand_mbqc_chain4",
+   "algorithm": "mbqc",
+   "library": "qiskit",
+   "qubits": 4,
+   "answer_bits": 3,
+   "uniform": 0.9701,
+   "answers": 8,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_revlib_one_two_three_v0_98",
+   "algorithm": "one-two-three",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.6679
+  },
+  {
+   "key": "mqt_vbe_ripple_carry_adder_4",
+   "algorithm": "vbe_ripple_carry_adder",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9406,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "parity_ising_2d_10",
+   "algorithm": "ising_2d",
+   "library": "qiskit",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.5804,
+   "answers": 1024,
+   "out": "too many answers"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_5_0",
+   "algorithm": "bqcp_random_5",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "parity_revlib_f2_232",
+   "algorithm": "f2",
+   "library": "revlib",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.0193,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_and_ladder_5",
+   "algorithm": "pennylane_and_ladder",
+   "library": "pennylane",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.6727
+  },
+  {
+   "key": "parity_revlib_alu_v2_33",
+   "algorithm": "alu",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8806
+  },
+  {
+   "key": "mqt_dj_8",
+   "algorithm": "dj",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0078,
+   "answers": 2,
+   "kind": "plain",
+   "chance_o3": 0.8707
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_hamming_weight_4",
+   "algorithm": "qualtran_hamming_weight",
+   "library": "qualtran",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.6352
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_3_1",
+   "algorithm": "bqcp_random_3",
+   "library": "bqcp",
+   "qubits": 3,
+   "answer_bits": 3,
+   "uniform": 0.4675,
+   "answers": 4,
+   "kind": "feedback",
+   "chance_o3": 0.9101,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_2_ahead",
+   "algorithm": "mbqc_ising",
+   "library": "graphix",
+   "qubits": 10,
+   "answer_bits": 2,
+   "uniform": 0.9824,
+   "answers": 4,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "blind_qlin_hand_teleportation",
+   "algorithm": "teleportation",
+   "library": "qiskit",
+   "qubits": 3,
+   "answer_bits": 1,
+   "uniform": 0.5,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.9761,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "parity_revlib_rd73_140",
+   "algorithm": "rd73",
+   "library": "revlib",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.001,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4355
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_1",
+   "algorithm": "mbqc_ising",
+   "library": "graphix",
+   "qubits": 12,
+   "answer_bits": 2,
+   "uniform": 0.9122,
+   "answers": 4,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_7_ahead",
+   "algorithm": "mbqc_rotation",
+   "library": "graphix",
+   "qubits": 9,
+   "answer_bits": 1,
+   "uniform": 0.8568,
+   "answers": 2,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_wide_adder_2",
+   "algorithm": "pennylane_wide_adder",
+   "library": "pennylane",
+   "qubits": 7,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.7952
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_8_4_4",
+   "algorithm": "pauli_gadget",
+   "library": "textbook",
+   "qubits": 9,
+   "answer_bits": 8,
+   "uniform": 0.9293,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_lookup_4",
+   "algorithm": "pennylane_lookup",
+   "library": "pennylane",
+   "qubits": 4,
+   "answer_bits": 3,
+   "uniform": 0.125,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.9294,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_4_3_3",
+   "algorithm": "pauli_gadget",
+   "library": "textbook",
+   "qubits": 5,
+   "answer_bits": 4,
+   "uniform": 0.9697,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_revlib_4gt12_v0_88",
+   "algorithm": "4gt12",
+   "library": "revlib",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.5482
+  },
+  {
+   "key": "blind_feynman_barenco_tof_4",
+   "algorithm": "barenco",
+   "library": "feynman",
+   "qubits": 7,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7421
+  },
+  {
+   "key": "mqt_qnn_8",
+   "algorithm": "qnn",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.5076,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "parity_revlib_4gt11_84",
+   "algorithm": "4gt11",
+   "library": "revlib",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.9402,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "parity_logical_teleport_3",
+   "algorithm": "logical_teleport",
+   "library": "qiskit",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.101,
+   "answers": 4,
+   "kind": "feedback",
+   "chance_o3": 0.8315
+  },
+  {
+   "key": "blind_qlin_dynamarq_repetition5_0",
+   "algorithm": "repetition",
+   "library": "dynamarq",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.0313,
+   "answers": 1,
+   "kind": "feedback",
+   "out": "level 3's circuit outside IBM's rules"
+  },
+  {
+   "key": "dynamic_cutting_wire_cut_4",
+   "algorithm": "wire_cut",
+   "library": "qiskit",
+   "qubits": 5,
+   "answer_bits": 4,
+   "uniform": 0.89,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_wstate_4",
+   "algorithm": "wstate",
+   "library": "mqt",
+   "qubits": 4,
+   "answer_bits": 4,
+   "uniform": 0.25,
+   "answers": 4,
+   "kind": "plain",
+   "chance_o3": 0.9599,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "blind_feynman_mod_mult_55",
+   "algorithm": "mod",
+   "library": "feynman",
+   "qubits": 9,
+   "answer_bits": 9,
+   "uniform": 0.002,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7031
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_negate_2",
+   "algorithm": "qualtran_negate",
+   "library": "qualtran",
+   "qubits": 5,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.9296,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "mqt_qftentangled_8",
+   "algorithm": "qft",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.8105,
+   "answers": 255,
+   "out": "too many answers"
+  },
+  {
+   "key": "dynamic_stim_color_code_3_4",
+   "algorithm": "color_code",
+   "library": "stim",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0625,
+   "answers": 8,
+   "kind": "feedback",
+   "chance_o3": 0.3993
+  },
+  {
+   "key": "mqt_vqe_su2_8",
+   "algorithm": "vqe",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.7308,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_6_1",
+   "algorithm": "bqcp_random_6",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "dynamic_stim_color_code_3_3",
+   "algorithm": "color_code",
+   "library": "stim",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0625,
+   "answers": 8,
+   "kind": "feedback",
+   "chance_o3": 0.4421
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_4",
+   "algorithm": "qualtran_subtract",
+   "library": "qualtran",
+   "qubits": 11,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5867
+  },
+  {
+   "key": "mqt_iqpe_8",
+   "algorithm": "iqpe",
+   "library": "mqt",
+   "qubits": 2,
+   "answer_bits": 2,
+   "uniform": 0.25,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.9049,
+   "out": "chance of no error above 0.90"
+  },
+  {
+   "key": "parity_revlib_4gt4_v1_74",
+   "algorithm": "4gt4",
+   "library": "revlib",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4231
+  },
+  {
+   "key": "dynamic_bqcp_bqcp_random_4_2",
+   "algorithm": "bqcp_random_4",
+   "library": "bqcp",
+   "out": "no answer: ValueError"
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_3_2",
+   "algorithm": "measured_uncompute",
+   "library": "textbook",
+   "qubits": 5,
+   "answer_bits": 4,
+   "uniform": 0.5926,
+   "answers": 16,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_qlin_jeff_iqft_5",
+   "algorithm": "jeff_iqft",
+   "library": "qiskit",
+   "qubits": 1,
+   "answer_bits": 0,
+   "uniform": 1.0,
+   "answers": 1,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "mqt_ae_8",
+   "algorithm": "ae",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0546,
+   "answers": 256,
+   "out": "too many answers"
+  },
+  {
+   "key": "blind_feynman_hwb6",
+   "algorithm": "hwb",
+   "library": "feynman",
+   "qubits": 7,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4805
+  },
+  {
+   "key": "dynamic_dynamarq_fanout_5",
+   "algorithm": "fanout",
+   "library": "dynamarq",
+   "qubits": 11,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.824
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_3",
+   "algorithm": "tfim",
+   "library": "dynamarq",
+   "qubits": 5,
+   "answer_bits": 3,
+   "uniform": 0.7526,
+   "answers": 8,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "dynamic_veriq_veriq_qft_8",
+   "algorithm": "veriq_qft",
+   "library": "veriq",
+   "qubits": 8,
+   "answer_bits": 1,
+   "uniform": 1.0,
+   "answers": 2,
+   "out": "answer near uniform"
+  },
+  {
+   "key": "parity_revlib_cm82a_208",
+   "algorithm": "cm82a",
+   "library": "revlib",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.1156,
+   "out": "chance of no error below 0.30"
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_select_8",
+   "algorithm": "pennylane_select",
+   "library": "pennylane",
+   "qubits": 8,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.4545
+  }
+ ],
+ "circuits": [
+  {
+   "key": "blind_veriq_HFVQE_hf_8_1_3",
+   "algorithm": "hfvqe",
+   "library": "veriq",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0325,
+   "answers": 36,
+   "kind": "plain",
+   "chance_o3": 0.8469,
+   "answer": {
+    "11110000": 7.675769381315439e-10,
+    "11011000": 5.54398194501382e-09,
+    "01111000": 6.664693081999492e-10,
+    "11100100": 1.1910474790908019e-08,
+    "10110100": 7.131744824684965e-08,
+    "11001100": 8.602584824665504e-08,
+    "01101100": 1.0341589878341349e-08,
+    "10011100": 5.151049045421331e-07,
+    "00111100": 6.192329137892624e-08,
+    "11010010": 1.0968552218486903e-05,
+    "01110010": 1.6056071453712498e-05,
+    "01011010": 5.9025427247638335e-05,
+    "11000110": 0.0001701987881619457,
+    "01100110": 0.00024914171438757647,
+    "10010110": 0.001019114978999986,
+    "00110110": 0.0014918088181951317,
+    "01001110": 0.0009158962813120475,
+    "00011110": 0.005484196624287074,
+    "11100001": 8.595711007046788e-07,
+    "10110001": 2.8739805730141095e-06,
+    "11001001": 6.208428661708587e-06,
+    "01101001": 7.463457125611802e-07,
+    "10011001": 2.075791443903454e-05,
+    "00111001": 2.495410882118703e-06,
+    "10100101": 5.1018513636991445e-06,
+    "10001101": 3.684916839130584e-05,
+    "00101101": 4.429819578973365e-06,
+    "11000011": 0.012283134152690956,
+    "01100011": 0.017980393009274367,
+    "10010011": 0.04106872474146624,
+    "00110011": 0.06011754020283976,
+    "01001011": 0.06609962981993801,
+    "00011011": 0.22100446586697348,
+    "10000111": 0.07290464357867925,
+    "00100111": 0.10671984262734309,
+    "00001111": 0.39232413265220933
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 32,
+    "old": 32,
+    "final": 32
+   },
+   "us": {
+    "o3": 3.9,
+    "old": 3.9,
+    "final": 3.58
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.61035187810517e-14,
+    "old": 1.61035187810517e-14,
+    "final": 1.5967792559557973e-14
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "o3",
+    "final": "final"
+   }
+  },
+  {
+   "key": "parity_multiplier_cumulative_h18_6",
+   "algorithm": "hrs_cumulative_multiplier",
+   "library": "qiskit",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4723,
+   "answer": {
+    "01001011": 0.9999999999999856
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 229,
+    "old": 188,
+    "final": 173
+   },
+   "us": {
+    "o3": 22.06,
+    "old": 15.732,
+    "final": 13.464
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 5.773159728050814e-15,
+    "old": 6.439293542825908e-15,
+    "final": 4.107825191113079e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "parity_revlib_4mod7_v1_96",
+   "algorithm": "4mod7",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.6478,
+   "answer": {
+    "10111": 0.999999999999992
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 163,
+    "old": 56,
+    "final": 58
+   },
+   "us": {
+    "o3": 17.6,
+    "old": 7.444,
+    "final": 7.084
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.9984014443252818e-15,
+    "old": 3.9968028886505635e-15,
+    "final": 3.774758283725532e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "blind_feynman_barenco_tof_3",
+   "algorithm": "barenco",
+   "library": "feynman",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8783,
+   "answer": {
+    "10101": 0.9999999999999969
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 36,
+    "old": 22,
+    "final": 22
+   },
+   "us": {
+    "o3": 6.088,
+    "old": 4.24,
+    "final": 4.24
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.1102230246251565e-15,
+    "old": 1.4432899320127035e-15,
+    "final": 1.4432899320127035e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "old"
+   }
+  },
+  {
+   "key": "parity_revlib_4gt13_91",
+   "algorithm": "4gt13",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7525,
+   "answer": {
+    "10111": 0.9999999999999938
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 100,
+    "old": 40,
+    "final": 34
+   },
+   "us": {
+    "o3": 11.816,
+    "old": 5.536,
+    "final": 5.112
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.887379141862766e-15,
+    "old": 3.3306690738754696e-15,
+    "final": 2.886579864025407e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "mqt_multiplier_8",
+   "algorithm": "multiplier",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4617,
+   "answer": {
+    "10010111": 0.9999999999999982
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 226,
+    "old": 114,
+    "final": 122
+   },
+   "us": {
+    "o3": 21.36,
+    "old": 8.744,
+    "final": 7.32
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.3322676295501878e-15,
+    "old": 1.1102230246251565e-15,
+    "final": 2.1094237467877974e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "parity_revlib_ham7_104",
+   "algorithm": "ham7",
+   "library": "revlib",
+   "qubits": 7,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.3085,
+   "answer": {
+    "0100110": 0.9999999999999845
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 346,
+    "old": 145,
+    "final": 145
+   },
+   "us": {
+    "o3": 35.068,
+    "old": 14.652,
+    "final": 13.44
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 5.662137425588298e-15,
+    "old": 7.216449660063518e-15,
+    "final": 5.10702591327572e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "parity_mcx_1_clean_kg24_6",
+   "algorithm": "mcx_1_clean_kg24",
+   "library": "qiskit",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8888,
+   "answer": {
+    "010110": 0.9999999999999969
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 25,
+    "old": 27,
+    "final": 29
+   },
+   "us": {
+    "o3": 4.916,
+    "old": 4.428,
+    "final": 4.364
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.9984014443252818e-15,
+    "old": 1.3322676295501878e-15,
+    "final": 3.3306690738754696e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "parity_revlib_4mod5_v0_19",
+   "algorithm": "4mod5",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8891,
+   "answer": {
+    "11010": 0.9999999999999984
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 37,
+    "old": 13,
+    "final": 13
+   },
+   "us": {
+    "o3": 5.644,
+    "old": 3.076,
+    "final": 3.076
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 5.551115123125783e-16,
+    "old": 5.551115123125783e-16,
+    "final": 5.551115123125783e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "old"
+   }
+  },
+  {
+   "key": "mqt_modular_adder_8",
+   "algorithm": "modular_adder",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.6652,
+   "answer": {
+    "10011100": 0.9999999999999962
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 89,
+    "old": 70,
+    "final": 67
+   },
+   "us": {
+    "o3": 9.892,
+    "old": 6.828,
+    "final": 6.696
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.2212453270876722e-15,
+    "old": 1.2212453270876722e-15,
+    "final": 1.2212453270876722e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "parity_weighted_sum_carry_6",
+   "algorithm": "weighted_sum_carry",
+   "library": "qiskit",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.001,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.3035,
+   "answer": {
+    "0110000110": 0.9999999999999776
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 330,
+    "old": 285,
+    "final": 292
+   },
+   "us": {
+    "o3": 30.448,
+    "old": 18.664,
+    "final": 16.16
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 8.881784197001252e-15,
+    "old": 9.658940314238862e-15,
+    "final": 5.329070518200751e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "parity_revlib_4gt4_v0_79",
+   "algorithm": "4gt4",
+   "library": "revlib",
+   "qubits": 6,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4653,
+   "answer": {
+    "111010": 0.9999999999999887
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 251,
+    "old": 115,
+    "final": 105
+   },
+   "us": {
+    "o3": 25.812,
+    "old": 11.084,
+    "final": 9.676
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 3.885780586188048e-15,
+    "old": 5.440092820663267e-15,
+    "final": 3.552713678800501e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "blind_feynman_tof_5",
+   "algorithm": "tof",
+   "library": "feynman",
+   "qubits": 9,
+   "answer_bits": 9,
+   "uniform": 0.002,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.7334,
+   "answer": {
+    "111111010": 0.9999999999999925
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 60,
+    "old": 39,
+    "final": 39
+   },
+   "us": {
+    "o3": 8.508,
+    "old": 4.764,
+    "final": 4.764
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 3.4416913763379853e-15,
+    "old": 3.3306690738754696e-15,
+    "final": 3.3306690738754696e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "old"
+   }
+  },
+  {
+   "key": "blind_feynman_mod_red_21",
+   "algorithm": "mod",
+   "library": "feynman",
+   "qubits": 11,
+   "answer_bits": 11,
+   "uniform": 0.0005,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.4015,
+   "answer": {
+    "00011010010": 0.9999999999999862
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 195,
+    "old": 167,
+    "final": 168
+   },
+   "us": {
+    "o3": 17.972,
+    "old": 11.864,
+    "final": 10.236
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 7.771561172376096e-15,
+    "old": 5.551115123125783e-15,
+    "final": 2.3314683517128287e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "parity_revlib_alu_v1_29",
+   "algorithm": "alu",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8789,
+   "answer": {
+    "00110": 0.9999999999999982
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 38,
+    "old": 17,
+    "final": 11
+   },
+   "us": {
+    "o3": 5.556,
+    "old": 3.472,
+    "final": 3.364
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 4.440892098500626e-16,
+    "old": 2.220446049250313e-16,
+    "final": 4.440892098500626e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "qasmbench_seca_11",
+   "algorithm": "seca",
+   "library": "qasmbench",
+   "qubits": 11,
+   "answer_bits": 11,
+   "uniform": 0.002,
+   "answers": 4,
+   "kind": "plain",
+   "chance_o3": 0.5827,
+   "answer": {
+    "10000000000": 0.24999999999999734,
+    "11000000000": 0.24999999999999734,
+    "10000000001": 0.24999999999999734,
+    "11000000001": 0.24999999999999734
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 123,
+    "old": 57,
+    "final": 62
+   },
+   "us": {
+    "o3": 10.308,
+    "old": 7.68,
+    "final": 7.484
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 4.690692279041286e-15,
+    "old": 4.912736883966318e-15,
+    "final": 4.6074255521944e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "parity_revlib_mod10_171",
+   "algorithm": "mod10",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.5192,
+   "answer": {
+    "11100": 0.9999999999999871
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 266,
+    "old": 97,
+    "final": 91
+   },
+   "us": {
+    "o3": 27.8,
+    "old": 11.056,
+    "final": 10.356
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 5.10702591327572e-15,
+    "old": 4.9960036108132044e-15,
+    "final": 4.6629367034256575e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "mqt_qpeexact_8",
+   "algorithm": "qpe",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.1043,
+   "answers": 64,
+   "kind": "plain",
+   "chance_o3": 0.6844,
+   "answer": {
+    "01000000": 4.0658090162542453e-07,
+    "01100000": 0.000131651738642853,
+    "01010000": 0.00041272598981369565,
+    "01110000": 2.9061487860784148e-05,
+    "01001000": 6.53292624836321e-05,
+    "01101000": 0.005361985478596375,
+    "01011000": 0.017151306307891828,
+    "01111000": 0.00496061413932153,
+    "01000100": 0.005166546320882787,
+    "01100100": 0.019381699686182165,
+    "01010100": 0.006578888961265443,
+    "01110100": 8.713234036915473e-05,
+    "01001100": 4.220554082172446e-05,
+    "01101100": 0.0006541400354444175,
+    "01011100": 0.00022836974497322064,
+    "01111100": 7.746612336232597e-07,
+    "01000010": 8.546055663571517e-07,
+    "01100010": 0.0003069118703579999,
+    "01010010": 0.001074057874514735,
+    "01110010": 8.509017630048182e-05,
+    "01001010": 0.0002172894105073822,
+    "01101010": 0.020500452947517026,
+    "01011010": 0.0764959473302298,
+    "01111010": 0.02629448083835249,
+    "01000110": 0.0333380593918317,
+    "01100110": 0.1571572578047125,
+    "01010110": 0.07001487670861695,
+    "01110110": 0.0012955452609719248,
+    "01001110": 0.0009652426132291564,
+    "01101110": 0.027131034347775904,
+    "01011110": 0.024195388470100793,
+    "01111110": 0.0006746720727285769,
+    "01000001": 0.0006746720727285767,
+    "01100001": 0.02419538847010074,
+    "01010001": 0.027131034347775914,
+    "01110001": 0.0009652426132291588,
+    "01001001": 0.0012955452609719252,
+    "01101001": 0.07001487670861689,
+    "01011001": 0.15715725780471257,
+    "01111001": 0.03333805939183172,
+    "01000101": 0.026294480838352462,
+    "01100101": 0.07649594733022982,
+    "01010101": 0.020500452947517057,
+    "01110101": 0.0002172894105073821,
+    "01001101": 8.509017630048201e-05,
+    "01101101": 0.0010740578745147358,
+    "01011101": 0.0003069118703580041,
+    "01111101": 8.546055663571711e-07,
+    "01000011": 7.746612336231793e-07,
+    "01100011": 0.00022836974497321872,
+    "01010011": 0.000654140035444413,
+    "01110011": 4.220554082172358e-05,
+    "01001011": 8.713234036915387e-05,
+    "01101011": 0.006578888961265454,
+    "01011011": 0.019381699686182176,
+    "01111011": 0.005166546320882781,
+    "01000111": 0.0049606141393215225,
+    "01100111": 0.017151306307891797,
+    "01010111": 0.005361985478596381,
+    "01110111": 6.532926248363195e-05,
+    "01001111": 2.9061487860784053e-05,
+    "01101111": 0.00041272598981369294,
+    "01011111": 0.0001316517386428548,
+    "01111111": 4.065809016254349e-07
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 94,
+    "old": 96,
+    "final": 88
+   },
+   "us": {
+    "o3": 10.444,
+    "old": 6.348,
+    "final": 5.704
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.4128373770232373e-15,
+    "old": 1.7709839241273592e-15,
+    "final": 1.1285393444859223e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "mqt_vbe_ripple_carry_adder_10",
+   "algorithm": "vbe_ripple_carry_adder",
+   "library": "mqt",
+   "qubits": 10,
+   "answer_bits": 10,
+   "uniform": 0.001,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.668,
+   "answer": {
+    "1100100101": 0.9999999999999933
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 96,
+    "old": 49,
+    "final": 49
+   },
+   "us": {
+    "o3": 9.84,
+    "old": 5.272,
+    "final": 4.916
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 2.4424906541753444e-15,
+    "old": 3.1086244689504383e-15,
+    "final": 2.1094237467877974e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "parity_revlib_one_two_three_v3_101",
+   "algorithm": "one-two-three",
+   "library": "revlib",
+   "qubits": 5,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "plain",
+   "chance_o3": 0.8145,
+   "answer": {
+    "00111": 0.9999999999999962
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 66,
+    "old": 30,
+    "final": 30
+   },
+   "us": {
+    "o3": 8.48,
+    "old": 5.136,
+    "final": 4.808
+   },
+   "if_else": {
+    "o3": 0,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.887379141862766e-15,
+    "old": 1.6653345369377348e-15,
+    "final": 7.771561172376096e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "algorithm": "qualtran_add",
+   "library": "qualtran",
+   "qubits": 11,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5782,
+   "answer": {
+    "10001010": 0.9999999999999972
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 83,
+    "old": 66,
+    "final": 68
+   },
+   "us": {
+    "o3": 19.348,
+    "old": 15.024,
+    "final": 14.696
+   },
+   "if_else": {
+    "o3": 4,
+    "old": 8,
+    "final": 8
+   },
+   "distance": {
+    "o3": 1.0547118733938987e-15,
+    "old": 2.220446049250313e-16,
+    "final": 5.551115123125783e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_dynamarq_cnot_ladder_5",
+   "algorithm": "cnot_ladder",
+   "library": "dynamarq",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.0625,
+   "answers": 2,
+   "kind": "feedback",
+   "chance_o3": 0.8768,
+   "answer": {
+    "00000": 0.49999999999999917,
+    "01100": 0.49999999999999917
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 8,
+    "old": 13,
+    "final": 13
+   },
+   "us": {
+    "o3": 5.276,
+    "old": 2.712,
+    "final": 2.68
+   },
+   "if_else": {
+    "o3": 10,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 7.494005416219807e-16,
+    "old": 5.551115123125783e-16,
+    "final": 7.494005416219807e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_5",
+   "algorithm": "tfim",
+   "library": "dynamarq",
+   "qubits": 5,
+   "answer_bits": 3,
+   "uniform": 0.4508,
+   "answers": 8,
+   "kind": "feedback",
+   "chance_o3": 0.7869,
+   "answer": {
+    "000": 0.0008814677093197134,
+    "100": 0.008243046576273129,
+    "010": 0.004284672126747365,
+    "110": 0.058466677659453944,
+    "001": 0.008243046576273127,
+    "101": 0.05907407297201068,
+    "011": 0.05846667765945399,
+    "111": 0.8023403387204592
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 20,
+    "old": 41,
+    "final": 46
+   },
+   "us": {
+    "o3": 31.376,
+    "old": 13.264,
+    "final": 12.692
+   },
+   "if_else": {
+    "o3": 20,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 3.6757164152689814e-15,
+    "old": 3.7956833856545025e-15,
+    "final": 4.0588192529167344e-15
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_hamming_weight_5",
+   "algorithm": "qualtran_hamming_weight",
+   "library": "qualtran",
+   "qubits": 11,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.6116,
+   "answer": {
+    "01010110": 0.9999999999999972
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 90,
+    "old": 63,
+    "final": 86
+   },
+   "us": {
+    "o3": 16.536,
+    "old": 13.712,
+    "final": 13.41
+   },
+   "if_else": {
+    "o3": 6,
+    "old": 6,
+    "final": 8
+   },
+   "distance": {
+    "o3": 6.106226635438361e-16,
+    "old": 6.106226635438361e-16,
+    "final": 3.3306690738754696e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "mqt_ghz_dynamic_8",
+   "algorithm": "ghz_dynamic",
+   "library": "mqt",
+   "qubits": 8,
+   "answer_bits": 8,
+   "uniform": 0.0078,
+   "answers": 2,
+   "kind": "feedback",
+   "chance_o3": 0.8522,
+   "answer": {
+    "00000000": 0.4999999999999996,
+    "11111111": 0.4999999999999996
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 10,
+    "old": 21,
+    "final": 21
+   },
+   "us": {
+    "o3": 6.082,
+    "old": 2.88,
+    "final": 2.88
+   },
+   "if_else": {
+    "o3": 10,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 3.608224830031759e-16,
+    "old": 2.220446049250313e-16,
+    "final": 2.220446049250313e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "old"
+   }
+  },
+  {
+   "key": "dynamic_stim_color_code_3_2",
+   "algorithm": "color_code",
+   "library": "stim",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0625,
+   "answers": 8,
+   "kind": "feedback",
+   "chance_o3": 0.5936,
+   "answer": {
+    "0000000": 0.12499999999999958,
+    "1111000": 0.12499999999999958,
+    "1100110": 0.12499999999999958,
+    "0011110": 0.12499999999999958,
+    "0110101": 0.12499999999999958,
+    "1001101": 0.12499999999999958,
+    "1010011": 0.12499999999999958,
+    "0101011": 0.12499999999999958
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 75,
+    "old": 56,
+    "final": 59
+   },
+   "us": {
+    "o3": 12.732,
+    "old": 7.49,
+    "final": 7.358
+   },
+   "if_else": {
+    "o3": 3,
+    "old": 6,
+    "final": 6
+   },
+   "distance": {
+    "o3": 1.394717674685353e-15,
+    "old": 1.4988010832439613e-15,
+    "final": 6.314393452555578e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_dynamarq_fourier_7",
+   "algorithm": "fourier",
+   "library": "dynamarq",
+   "qubits": 7,
+   "answer_bits": 1,
+   "uniform": 0.5,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.8983,
+   "answer": {
+    "0": 0.9999999999999984
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 0,
+    "old": 54,
+    "final": 54
+   },
+   "us": {
+    "o3": 18.836,
+    "old": 5.076,
+    "final": 4.752
+   },
+   "if_else": {
+    "o3": 21,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 3.3306690738754696e-16,
+    "old": 5.551115123125783e-16,
+    "final": 3.3306690738754696e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "algorithm": "qualtran_qrom",
+   "library": "qualtran",
+   "qubits": 8,
+   "answer_bits": 6,
+   "uniform": 0.0156,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5611,
+   "answer": {
+    "111000": 0.9999999999999964
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 110,
+    "old": 63,
+    "final": 65
+   },
+   "us": {
+    "o3": 24.186,
+    "old": 18.5,
+    "final": 18.104
+   },
+   "if_else": {
+    "o3": 8,
+    "old": 8,
+    "final": 8
+   },
+   "distance": {
+    "o3": 1.3322676295501878e-15,
+    "old": 8.881784197001252e-16,
+    "final": 4.996003610813204e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_toffoli_3",
+   "algorithm": "pennylane_toffoli",
+   "library": "pennylane",
+   "qubits": 5,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.8915,
+   "answer": {
+    "0010": 0.9999999999999976
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 19,
+    "old": 17,
+    "final": 12
+   },
+   "us": {
+    "o3": 7.506,
+    "old": 6.454,
+    "final": 6.358
+   },
+   "if_else": {
+    "o3": 1,
+    "old": 2,
+    "final": 2
+   },
+   "distance": {
+    "o3": 9.992007221626409e-16,
+    "old": 1.2212453270876722e-15,
+    "final": 6.661338147750939e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_constant_3",
+   "algorithm": "qualtran_less_than_constant",
+   "library": "qualtran",
+   "qubits": 8,
+   "answer_bits": 5,
+   "uniform": 0.0312,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.7374,
+   "answer": {
+    "01100": 0.9999999999999949
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 49,
+    "old": 47,
+    "final": 50
+   },
+   "us": {
+    "o3": 15.65,
+    "old": 13.914,
+    "final": 13.546
+   },
+   "if_else": {
+    "o3": 6,
+    "old": 6,
+    "final": 6
+   },
+   "distance": {
+    "o3": 2.3314683517128287e-15,
+    "old": 2.1094237467877974e-15,
+    "final": 7.771561172376096e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_dynamarq_long_range_cnot_6",
+   "algorithm": "long_range_cnot",
+   "library": "dynamarq",
+   "qubits": 8,
+   "answer_bits": 2,
+   "uniform": 0.25,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.8977,
+   "answer": {
+    "11": 0.9999999999999996
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 7,
+    "old": 7,
+    "final": 7
+   },
+   "us": {
+    "o3": 5.364,
+    "old": 2.412,
+    "final": 2.412
+   },
+   "if_else": {
+    "o3": 6,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.6653345369377348e-16,
+    "old": 1.6653345369377348e-16,
+    "final": 1.6653345369377348e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "old"
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_negate_4",
+   "algorithm": "qualtran_negate",
+   "library": "qualtran",
+   "qubits": 11,
+   "answer_bits": 8,
+   "uniform": 0.0039,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5915,
+   "answer": {
+    "01011100": 0.9999999999999972
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 64,
+    "old": 58,
+    "final": 57
+   },
+   "us": {
+    "o3": 18.4,
+    "old": 14.728,
+    "final": 14.396
+   },
+   "if_else": {
+    "o3": 4,
+    "old": 6,
+    "final": 6
+   },
+   "distance": {
+    "o3": 1.0547118733938987e-15,
+    "old": 7.771561172376096e-16,
+    "final": 1.1102230246251565e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "algorithm": "pennylane_controlled_semi_adder",
+   "library": "pennylane",
+   "qubits": 9,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.704,
+   "answer": {
+    "0111101": 0.9999999999999953
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 69,
+    "old": 78,
+    "final": 76
+   },
+   "us": {
+    "o3": 14.376,
+    "old": 12.796,
+    "final": 12.304
+   },
+   "if_else": {
+    "o3": 3,
+    "old": 6,
+    "final": 6
+   },
+   "distance": {
+    "o3": 1.4432899320127035e-15,
+    "old": 1.4432899320127035e-15,
+    "final": 7.771561172376096e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "algorithm": "qualtran_controlled_add",
+   "library": "qualtran",
+   "qubits": 12,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.4226,
+   "answer": {
+    "1111111": 0.9999999999999957
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 153,
+    "old": 83,
+    "final": 83
+   },
+   "us": {
+    "o3": 24.044,
+    "old": 15.868,
+    "final": 15.336
+   },
+   "if_else": {
+    "o3": 10,
+    "old": 10,
+    "final": 10
+   },
+   "distance": {
+    "o3": 7.216449660063518e-16,
+    "old": 1.3322676295501878e-15,
+    "final": 4.440892098500626e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_mqt_teleportation_12",
+   "algorithm": "teleportation",
+   "library": "mqt",
+   "qubits": 12,
+   "answer_bits": 4,
+   "uniform": 0.0625,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.8976,
+   "answer": {
+    "1110": 0.9999999999999999
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 8,
+    "old": 8,
+    "final": 8
+   },
+   "us": {
+    "o3": 5.24,
+    "old": 2.38,
+    "final": 2.348
+   },
+   "if_else": {
+    "o3": 8,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 0.0,
+    "old": 5.551115123125783e-17,
+    "final": 5.551115123125783e-17
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_3",
+   "algorithm": "logical_teleport",
+   "library": "textbook",
+   "qubits": 9,
+   "answer_bits": 5,
+   "uniform": 0.0992,
+   "answers": 4,
+   "kind": "feedback",
+   "chance_o3": 0.8315,
+   "answer": {
+    "00000": 0.04775366010063447,
+    "11100": 0.45224633989936514,
+    "00011": 0.04775366010063447,
+    "11111": 0.45224633989936514
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 22,
+    "old": 30,
+    "final": 30
+   },
+   "us": {
+    "o3": 9.074,
+    "old": 3.112,
+    "final": 3.048
+   },
+   "if_else": {
+    "o3": 6,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 2.3592239273284576e-16,
+    "old": 7.389922007661198e-16,
+    "final": 1.8041124150158794e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_wide_adder_3",
+   "algorithm": "pennylane_wide_adder",
+   "library": "pennylane",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.6445,
+   "answer": {
+    "0110011": 0.9999999999999972
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 51,
+    "old": 56,
+    "final": 56
+   },
+   "us": {
+    "o3": 16.592,
+    "old": 14.728,
+    "final": 14.628
+   },
+   "if_else": {
+    "o3": 4,
+    "old": 6,
+    "final": 6
+   },
+   "distance": {
+    "o3": 1.4988010832439613e-15,
+    "old": 8.326672684688674e-16,
+    "final": 9.43689570931383e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_equal_2",
+   "algorithm": "qualtran_less_than_equal",
+   "library": "qualtran",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5413,
+   "answer": {
+    "0001000": 0.9999999999999972
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 146,
+    "old": 77,
+    "final": 87
+   },
+   "us": {
+    "o3": 19.092,
+    "old": 13.136,
+    "final": 12.454
+   },
+   "if_else": {
+    "o3": 5,
+    "old": 5,
+    "final": 5
+   },
+   "distance": {
+    "o3": 7.771561172376096e-16,
+    "old": 9.992007221626409e-16,
+    "final": 4.440892098500626e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_greater_than_ab_2",
+   "algorithm": "qualtran_greater_than_ab",
+   "library": "qualtran",
+   "qubits": 10,
+   "answer_bits": 7,
+   "uniform": 0.0078,
+   "answers": 1,
+   "kind": "feedback",
+   "chance_o3": 0.5413,
+   "answer": {
+    "1011010": 0.9999999999999972
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 146,
+    "old": 87,
+    "final": 96
+   },
+   "us": {
+    "o3": 19.092,
+    "old": 13.486,
+    "final": 13.162
+   },
+   "if_else": {
+    "o3": 5,
+    "old": 5,
+    "final": 3
+   },
+   "distance": {
+    "o3": 2.7755575615628914e-16,
+    "old": 8.881784197001252e-16,
+    "final": 1.6653345369377348e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_3",
+   "algorithm": "ghz_fusion",
+   "library": "textbook",
+   "qubits": 11,
+   "answer_bits": 9,
+   "uniform": 0.0039,
+   "answers": 2,
+   "kind": "feedback",
+   "chance_o3": 0.8383,
+   "answer": {
+    "000000000": 0.4999999999999998,
+    "111111111": 0.4999999999999998
+   },
+   "refused": {
+    "old": 0,
+    "final": 0
+   },
+   "cz": {
+    "o3": 10,
+    "old": 18,
+    "final": 26
+   },
+   "us": {
+    "o3": 5.428,
+    "old": 3.112,
+    "final": 3.016
+   },
+   "if_else": {
+    "o3": 2,
+    "old": 0,
+    "final": 0
+   },
+   "distance": {
+    "o3": 1.1102230246251565e-16,
+    "old": 0.0,
+    "final": 2.220446049250313e-16
+   },
+   "same_as": {
+    "o3": "o3",
+    "old": "old",
+    "final": "final"
+   }
+  }
+ ]
+}

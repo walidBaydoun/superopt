@@ -1,0 +1,1024 @@
+{
+ "note": "a simulation with the stored calibration's noise, not a hardware result",
+ "days": [
+  "simulated"
+ ],
+ "invalid_days": {},
+ "claim_1": {
+  "mean_gain": 0.0704,
+  "ci95": [
+   0.0418,
+   0.1022
+  ],
+  "better": 31,
+  "worse": 9,
+  "circuits": 40
+ },
+ "claim_2": {
+  "mean_gain": 0.0337,
+  "ci95": [
+   0.0085,
+   0.0596
+  ],
+  "better": 13,
+  "worse": 7,
+  "circuits": 20
+ },
+ "verdict": {
+  "1": "holds",
+  "2": "holds"
+ },
+ "plain": {
+  "mean_gain": 0.1071,
+  "ci95": [
+   0.0594,
+   0.1589
+  ],
+  "better": 18,
+  "worse": 2,
+  "circuits": 20
+ },
+ "more_cz": {
+  "mean_gain": -0.0245,
+  "ci95": [
+   -0.0407,
+   -0.0078
+  ],
+  "better": 2,
+  "worse": 8,
+  "circuits": 10
+ },
+ "step": {
+  "answers": {
+   "mean_gain": -0.0051,
+   "ci95": [
+    -0.0216,
+    0.0114
+   ],
+   "better": 20,
+   "worse": 15,
+   "circuits": 35
+  },
+  "ibm_schedule": null
+ },
+ "ibm_schedule": {
+  "old": null,
+  "final": null
+ },
+ "by_day": {
+  "simulated": {
+   "mean_gain": 0.0704,
+   "ci95": [
+    0.0418,
+    0.1022
+   ],
+   "better": 31,
+   "worse": 9,
+   "circuits": 40
+  }
+ },
+ "by_pass": {
+  "0": {
+   "mean_gain": 0.0767,
+   "ci95": [
+    0.0435,
+    0.1124
+   ],
+   "better": 30,
+   "worse": 9,
+   "circuits": 40
+  },
+  "1": {
+   "mean_gain": 0.064,
+   "ci95": [
+    0.0331,
+    0.0967
+   ],
+   "better": 30,
+   "worse": 9,
+   "circuits": 40
+  }
+ },
+ "circuits": [
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_constant_3",
+   "kind": "feedback",
+   "gain": -0.0619,
+   "by_day": [
+    [
+     -0.0206,
+     -0.1032
+    ]
+   ],
+   "step": 0.0361,
+   "quality_o3": 0.8606,
+   "cz": {
+    "o3": 49,
+    "old": 47,
+    "final": 50
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_mcx_1_clean_kg24_6",
+   "kind": "plain",
+   "gain": -0.061,
+   "by_day": [
+    [
+     -0.0711,
+     -0.0508
+    ]
+   ],
+   "step": -0.0203,
+   "quality_o3": 0.9238,
+   "cz": {
+    "o3": 25,
+    "old": 27,
+    "final": 29
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "mqt_modular_adder_8",
+   "kind": "plain",
+   "gain": -0.0502,
+   "by_day": [
+    [
+     -0.1405,
+     0.0402
+    ]
+   ],
+   "step": -0.0853,
+   "quality_o3": 0.7189,
+   "cz": {
+    "o3": 89,
+    "old": 70,
+    "final": 67
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_dynamarq_tfim_3_5",
+   "kind": "feedback",
+   "gain": -0.0444,
+   "by_day": [
+    [
+     0.0202,
+     -0.109
+    ]
+   ],
+   "step": -0.0732,
+   "quality_o3": 0.9277,
+   "cz": {
+    "o3": 20,
+    "old": 41,
+    "final": 46
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "kind": "feedback",
+   "gain": -0.0302,
+   "by_day": [
+    [
+     -0.0806,
+     0.0202
+    ]
+   ],
+   "step": -0.0454,
+   "quality_o3": 0.7027,
+   "cz": {
+    "o3": 69,
+    "old": 78,
+    "final": 76
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "mqt_ghz_dynamic_8",
+   "kind": "feedback",
+   "gain": -0.0284,
+   "by_day": [
+    [
+     -0.041,
+     -0.0157
+    ]
+   ],
+   "step": 0.0,
+   "quality_o3": 0.8933,
+   "cz": {
+    "o3": 10,
+    "old": 21,
+    "final": 21
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_wide_adder_3",
+   "kind": "feedback",
+   "gain": -0.0252,
+   "by_day": [
+    [
+     0.0202,
+     -0.0706
+    ]
+   ],
+   "step": -0.0151,
+   "quality_o3": 0.7228,
+   "cz": {
+    "o3": 51,
+    "old": 56,
+    "final": 56
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_3",
+   "kind": "feedback",
+   "gain": -0.0193,
+   "by_day": [
+    [
+     -0.0604,
+     0.0218
+    ]
+   ],
+   "step": -0.0736,
+   "quality_o3": 0.8263,
+   "cz": {
+    "o3": 10,
+    "old": 18,
+    "final": 26
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_textbook_logical_teleport_3",
+   "kind": "feedback",
+   "gain": -0.0088,
+   "by_day": [
+    [
+     0.0184,
+     -0.036
+    ]
+   ],
+   "step": 0.0031,
+   "quality_o3": 0.845,
+   "cz": {
+    "o3": 22,
+    "old": 30,
+    "final": 30
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_dynamarq_cnot_ladder_5",
+   "kind": "feedback",
+   "gain": 0.0142,
+   "by_day": [
+    [
+     0.0412,
+     -0.0129
+    ]
+   ],
+   "step": 0.0101,
+   "quality_o3": 0.9289,
+   "cz": {
+    "o3": 8,
+    "old": 13,
+    "final": 13
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_dynamarq_fourier_7",
+   "kind": "feedback",
+   "gain": 0.02,
+   "by_day": [
+    [
+     -0.02,
+     0.06
+    ]
+   ],
+   "step": 0.0,
+   "quality_o3": 0.87,
+   "cz": {
+    "o3": 0,
+    "old": 54,
+    "final": 54
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_hamming_weight_5",
+   "kind": "feedback",
+   "gain": 0.0201,
+   "by_day": [
+    [
+     0.1104,
+     -0.0703
+    ]
+   ],
+   "step": -0.1205,
+   "quality_o3": 0.7139,
+   "cz": {
+    "o3": 90,
+    "old": 63,
+    "final": 86
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "blind_veriq_HFVQE_hf_8_1_3",
+   "kind": "plain",
+   "gain": 0.0214,
+   "by_day": [
+    [
+     0.0254,
+     0.0174
+    ]
+   ],
+   "step": 0.0214,
+   "quality_o3": 0.7876,
+   "cz": {
+    "o3": 32,
+    "old": 32,
+    "final": 32
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "mqt_qpeexact_8",
+   "kind": "plain",
+   "gain": 0.0312,
+   "by_day": [
+    [
+     -0.0089,
+     0.0713
+    ]
+   ],
+   "step": 0.0149,
+   "quality_o3": 0.6938,
+   "cz": {
+    "o3": 94,
+    "old": 96,
+    "final": 88
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "blind_feynman_mod_red_21",
+   "kind": "plain",
+   "gain": 0.035,
+   "by_day": [
+    [
+     -0.06,
+     0.1301
+    ]
+   ],
+   "step": -0.035,
+   "quality_o3": 0.4347,
+   "cz": {
+    "o3": 195,
+    "old": 167,
+    "final": 168
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_revlib_one_two_three_v3_101",
+   "kind": "plain",
+   "gain": 0.0361,
+   "by_day": [
+    [
+     0.0516,
+     0.0206
+    ]
+   ],
+   "step": 0.0103,
+   "quality_o3": 0.8452,
+   "cz": {
+    "o3": 66,
+    "old": 30,
+    "final": 30
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_toffoli_3",
+   "kind": "feedback",
+   "gain": 0.0373,
+   "by_day": [
+    [
+     0.032,
+     0.0427
+    ]
+   ],
+   "step": 0.032,
+   "quality_o3": 0.8987,
+   "cz": {
+    "o3": 19,
+    "old": 17,
+    "final": 12
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_equal_2",
+   "kind": "feedback",
+   "gain": 0.0403,
+   "by_day": [
+    [
+     0.0706,
+     0.0101
+    ]
+   ],
+   "step": -0.0101,
+   "quality_o3": 0.617,
+   "cz": {
+    "o3": 146,
+    "old": 77,
+    "final": 87
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_dynamarq_long_range_cnot_6",
+   "kind": "feedback",
+   "gain": 0.0467,
+   "by_day": [
+    [
+     0.0667,
+     0.0267
+    ]
+   ],
+   "step": 0.0,
+   "quality_o3": 0.92,
+   "cz": {
+    "o3": 7,
+    "old": 7,
+    "final": 7
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_weighted_sum_carry_6",
+   "kind": "plain",
+   "gain": 0.05,
+   "by_day": [
+    [
+     0.1001,
+     0.0
+    ]
+   ],
+   "step": 0.01,
+   "quality_o3": 0.3744,
+   "cz": {
+    "o3": 330,
+    "old": 285,
+    "final": 292
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "qasmbench_seca_11",
+   "kind": "plain",
+   "gain": 0.0526,
+   "by_day": [
+    [
+     0.1308,
+     -0.0255
+    ]
+   ],
+   "step": -0.0731,
+   "quality_o3": 0.6196,
+   "cz": {
+    "o3": 123,
+    "old": 57,
+    "final": 62
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "blind_feynman_barenco_tof_3",
+   "kind": "plain",
+   "gain": 0.0568,
+   "by_day": [
+    [
+     0.0619,
+     0.0516
+    ]
+   ],
+   "step": 0.0,
+   "quality_o3": 0.8245,
+   "cz": {
+    "o3": 36,
+    "old": 22,
+    "final": 22
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_revlib_4mod5_v0_19",
+   "kind": "plain",
+   "gain": 0.0619,
+   "by_day": [
+    [
+     0.1032,
+     0.0206
+    ]
+   ],
+   "step": 0.0,
+   "quality_o3": 0.8968,
+   "cz": {
+    "o3": 37,
+    "old": 13,
+    "final": 13
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_revlib_alu_v1_29",
+   "kind": "plain",
+   "gain": 0.0671,
+   "by_day": [
+    [
+     0.0,
+     0.1342
+    ]
+   ],
+   "step": 0.031,
+   "quality_o3": 0.8761,
+   "cz": {
+    "o3": 38,
+    "old": 17,
+    "final": 11
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_greater_than_ab_2",
+   "kind": "feedback",
+   "gain": 0.0706,
+   "by_day": [
+    [
+     0.1008,
+     0.0403
+    ]
+   ],
+   "step": -0.0706,
+   "quality_o3": 0.5616,
+   "cz": {
+    "o3": 146,
+    "old": 87,
+    "final": 96
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_stim_color_code_3_2",
+   "kind": "feedback",
+   "gain": 0.0736,
+   "by_day": [
+    [
+     0.0792,
+     0.068
+    ]
+   ],
+   "step": 0.0244,
+   "quality_o3": 0.6374,
+   "cz": {
+    "o3": 75,
+    "old": 56,
+    "final": 59
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "blind_feynman_tof_5",
+   "kind": "plain",
+   "gain": 0.0751,
+   "by_day": [
+    [
+     0.0601,
+     0.0902
+    ]
+   ],
+   "step": 0.0,
+   "quality_o3": 0.7545,
+   "cz": {
+    "o3": 60,
+    "old": 39,
+    "final": 39
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_mqt_teleportation_12",
+   "kind": "feedback",
+   "gain": 0.0853,
+   "by_day": [
+    [
+     0.0747,
+     0.096
+    ]
+   ],
+   "step": 0.0267,
+   "quality_o3": 0.9093,
+   "cz": {
+    "o3": 8,
+    "old": 8,
+    "final": 8
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "mqt_vbe_ripple_carry_adder_10",
+   "kind": "plain",
+   "gain": 0.1051,
+   "by_day": [
+    [
+     0.0901,
+     0.1201
+    ]
+   ],
+   "step": 0.005,
+   "quality_o3": 0.6597,
+   "cz": {
+    "o3": 96,
+    "old": 49,
+    "final": 49
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_multiplier_cumulative_h18_6",
+   "kind": "plain",
+   "gain": 0.1104,
+   "by_day": [
+    [
+     0.1606,
+     0.0602
+    ]
+   ],
+   "step": 0.0602,
+   "quality_o3": 0.4478,
+   "cz": {
+    "o3": 229,
+    "old": 188,
+    "final": 173
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_negate_4",
+   "kind": "feedback",
+   "gain": 0.1155,
+   "by_day": [
+    [
+     0.1506,
+     0.0803
+    ]
+   ],
+   "step": -0.0502,
+   "quality_o3": 0.5583,
+   "cz": {
+    "o3": 64,
+    "old": 58,
+    "final": 57
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "kind": "feedback",
+   "gain": 0.1159,
+   "by_day": [
+    [
+     0.0806,
+     0.1512
+    ]
+   ],
+   "step": 0.0302,
+   "quality_o3": 0.5263,
+   "cz": {
+    "o3": 153,
+    "old": 83,
+    "final": 83
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_revlib_4gt13_91",
+   "kind": "plain",
+   "gain": 0.1187,
+   "by_day": [
+    [
+     0.0826,
+     0.1548
+    ]
+   ],
+   "step": -0.0465,
+   "quality_o3": 0.6852,
+   "cz": {
+    "o3": 100,
+    "old": 40,
+    "final": 34
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "kind": "feedback",
+   "gain": 0.1219,
+   "by_day": [
+    [
+     0.1829,
+     0.061
+    ]
+   ],
+   "step": 0.1117,
+   "quality_o3": 0.6241,
+   "cz": {
+    "o3": 110,
+    "old": 63,
+    "final": 65
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "kind": "feedback",
+   "gain": 0.1305,
+   "by_day": [
+    [
+     0.1807,
+     0.0803
+    ]
+   ],
+   "step": 0.0502,
+   "quality_o3": 0.6436,
+   "cz": {
+    "o3": 83,
+    "old": 66,
+    "final": 68
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_revlib_4gt4_v0_79",
+   "kind": "plain",
+   "gain": 0.2286,
+   "by_day": [
+    [
+     0.2235,
+     0.2337
+    ]
+   ],
+   "step": -0.0559,
+   "quality_o3": 0.3803,
+   "cz": {
+    "o3": 251,
+    "old": 115,
+    "final": 105
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "mqt_multiplier_8",
+   "kind": "plain",
+   "gain": 0.2409,
+   "by_day": [
+    [
+     0.2409,
+     0.2409
+    ]
+   ],
+   "step": 0.0351,
+   "quality_o3": 0.4679,
+   "cz": {
+    "o3": 226,
+    "old": 114,
+    "final": 122
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_revlib_4mod7_v1_96",
+   "kind": "plain",
+   "gain": 0.289,
+   "by_day": [
+    [
+     0.2581,
+     0.32
+    ]
+   ],
+   "step": 0.0103,
+   "quality_o3": 0.5355,
+   "cz": {
+    "o3": 163,
+    "old": 56,
+    "final": 58
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_revlib_mod10_171",
+   "kind": "plain",
+   "gain": 0.3148,
+   "by_day": [
+    [
+     0.3406,
+     0.289
+    ]
+   ],
+   "step": 0.0877,
+   "quality_o3": 0.4581,
+   "cz": {
+    "o3": 266,
+    "old": 97,
+    "final": 91
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  },
+  {
+   "key": "parity_revlib_ham7_104",
+   "kind": "plain",
+   "gain": 0.3578,
+   "by_day": [
+    [
+     0.4132,
+     0.3024
+    ]
+   ],
+   "step": -0.0151,
+   "quality_o3": 0.229,
+   "cz": {
+    "o3": 346,
+    "old": 145,
+    "final": 145
+   },
+   "ibm_us": {
+    "o3": null,
+    "old": null,
+    "final": null
+   }
+  }
+ ]
+}

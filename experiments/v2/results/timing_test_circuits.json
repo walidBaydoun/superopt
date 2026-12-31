@@ -1,0 +1,2333 @@
+{
+ "circuits": [
+  {
+   "key": "dynamic_stim_color_code_3_4",
+   "arm": "o3",
+   "seen_family": true,
+   "conditionals": 9,
+   "cz": 161,
+   "predicted_us": 22.348,
+   "usual_us": 21.068,
+   "groups": [
+    10,
+    3,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_stim_color_code_3_4",
+   "arm": "ours",
+   "seen_family": true,
+   "conditionals": 13,
+   "cz": 139,
+   "predicted_us": 16.708,
+   "usual_us": 13.76,
+   "groups": [
+    10,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_select_8",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 8,
+   "cz": 94,
+   "predicted_us": 26.676,
+   "usual_us": 26.504,
+   "groups": [
+    6,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_select_8",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 10,
+   "cz": 80,
+   "predicted_us": 23.816,
+   "usual_us": 22.072,
+   "groups": [
+    5,
+    2,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_bqcp_random_dynamic_3",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 2,
+   "cz": 9,
+   "predicted_us": 6.484,
+   "usual_us": 6.348,
+   "groups": [
+    3,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_bqcp_random_dynamic_3",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 2,
+   "cz": 4,
+   "predicted_us": 5.856,
+   "usual_us": 5.72,
+   "groups": [
+    3,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 4,
+   "cz": 68,
+   "predicted_us": 18.432,
+   "usual_us": 17.596,
+   "groups": [
+    8,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 6,
+   "cz": 50,
+   "predicted_us": 15.068,
+   "usual_us": 13.984,
+   "groups": [
+    8,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_stim_color_code_3_2",
+   "arm": "o3",
+   "seen_family": true,
+   "conditionals": 3,
+   "cz": 75,
+   "predicted_us": 12.796,
+   "usual_us": 12.572,
+   "groups": [
+    10,
+    2,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_stim_color_code_3_2",
+   "arm": "ours",
+   "seen_family": true,
+   "conditionals": 6,
+   "cz": 56,
+   "predicted_us": 7.436,
+   "usual_us": 6.724,
+   "groups": [
+    10,
+    3
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 10,
+   "cz": 76,
+   "predicted_us": 22.236,
+   "usual_us": 22.052,
+   "groups": [
+    7,
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 10,
+   "cz": 79,
+   "predicted_us": 15.164,
+   "usual_us": 13.684,
+   "groups": [
+    7,
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_mqt_mlqae_3",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 3,
+   "cz": 120,
+   "predicted_us": 30.696,
+   "usual_us": 30.36,
+   "groups": [
+    3,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_mqt_mlqae_3",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 4,
+   "cz": 100,
+   "predicted_us": 22.472,
+   "usual_us": 21.008,
+   "groups": [
+    3,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_semi_adder_2",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 1,
+   "cz": 9,
+   "predicted_us": 6.64,
+   "usual_us": 6.156,
+   "groups": [
+    4,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_semi_adder_2",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 2,
+   "cz": 7,
+   "predicted_us": 6.44,
+   "usual_us": 5.956,
+   "groups": [
+    4,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_openqasm_chain_teleport_2",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 4,
+   "cz": 4,
+   "predicted_us": 8.94,
+   "usual_us": 8.468,
+   "groups": [
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_constant_4",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 4,
+   "cz": 63,
+   "predicted_us": 17.604,
+   "usual_us": 16.896,
+   "groups": [
+    8,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_constant_4",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 6,
+   "cz": 44,
+   "predicted_us": 14.928,
+   "usual_us": 13.712,
+   "groups": [
+    8,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_mqt_teleportation_12",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 8,
+   "cz": 8,
+   "predicted_us": 5.292,
+   "usual_us": 5.436,
+   "groups": [
+    8,
+    4
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_constant_3",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 6,
+   "cz": 28,
+   "predicted_us": 15.004,
+   "usual_us": 14.888,
+   "groups": [
+    5,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_less_than_constant_3",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 6,
+   "cz": 44,
+   "predicted_us": 13.38,
+   "usual_us": 13.312,
+   "groups": [
+    5,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 5,
+   "cz": 66,
+   "predicted_us": 18.988,
+   "usual_us": 18.06,
+   "groups": [
+    7,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 7,
+   "cz": 63,
+   "predicted_us": 16.572,
+   "usual_us": 13.42,
+   "groups": [
+    5,
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_multi_and_5",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 6,
+   "cz": 29,
+   "predicted_us": 17.388,
+   "usual_us": 17.976,
+   "groups": [
+    5,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_multi_and_5",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 9,
+   "cz": 26,
+   "predicted_us": 15.888,
+   "usual_us": 15.824,
+   "groups": [
+    5,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_4",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 5,
+   "cz": 69,
+   "predicted_us": 17.944,
+   "usual_us": 17.096,
+   "groups": [
+    8,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_4",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 6,
+   "cz": 44,
+   "predicted_us": 14.556,
+   "usual_us": 13.712,
+   "groups": [
+    8,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 3,
+   "cz": 67,
+   "predicted_us": 13.784,
+   "usual_us": 13.156,
+   "groups": [
+    7,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 5,
+   "cz": 72,
+   "predicted_us": 17.0,
+   "usual_us": 11.324,
+   "groups": [
+    4,
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_openqasm_chain_teleport_3",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 6,
+   "cz": 6,
+   "predicted_us": 12.524,
+   "usual_us": 11.48,
+   "groups": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 8,
+   "cz": 70,
+   "predicted_us": 23.004,
+   "usual_us": 22.652,
+   "groups": [
+    6,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 8,
+   "cz": 54,
+   "predicted_us": 18.352,
+   "usual_us": 17.124,
+   "groups": [
+    6,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_4_2",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 3,
+   "cz": 23,
+   "predicted_us": 10.512,
+   "usual_us": 10.556,
+   "groups": [
+    5,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_8_4_4",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 7,
+   "cz": 44,
+   "predicted_us": 18.308,
+   "usual_us": 18.128,
+   "groups": [
+    8,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_8_4_4",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 3,
+   "cz": 53,
+   "predicted_us": 14.044,
+   "usual_us": 12.084,
+   "groups": [
+    9,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_5_1",
+   "arm": "o3",
+   "seen_family": true,
+   "conditionals": 1,
+   "cz": 4,
+   "predicted_us": 5.324,
+   "usual_us": 5.492,
+   "groups": [
+    4,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_5_1",
+   "arm": "ours",
+   "seen_family": true,
+   "conditionals": 1,
+   "cz": 4,
+   "predicted_us": 3.148,
+   "usual_us": 3.244,
+   "groups": [
+    5
+   ]
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_3_2",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 3,
+   "cz": 16,
+   "predicted_us": 9.748,
+   "usual_us": 9.792,
+   "groups": [
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_5_3_4",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 7,
+   "cz": 27,
+   "predicted_us": 16.772,
+   "usual_us": 16.592,
+   "groups": [
+    5,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_5_3_4",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 4,
+   "cz": 35,
+   "predicted_us": 12.244,
+   "usual_us": 10.716,
+   "groups": [
+    6,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_4_4",
+   "arm": "o3",
+   "seen_family": true,
+   "conditionals": 3,
+   "cz": 18,
+   "predicted_us": 5.636,
+   "usual_us": 5.756,
+   "groups": [
+    16,
+    3
+   ]
+  },
+  {
+   "key": "dynamic_textbook_measured_uncompute_6_2",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 3,
+   "cz": 40,
+   "predicted_us": 12.156,
+   "usual_us": 12.2,
+   "groups": [
+    7,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_4_3_3",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 5,
+   "cz": 12,
+   "predicted_us": 12.352,
+   "usual_us": 12.284,
+   "groups": [
+    4,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_4_3_3",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 4,
+   "cz": 22,
+   "predicted_us": 10.14,
+   "usual_us": 8.668,
+   "groups": [
+    5,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_8_3",
+   "arm": "o3",
+   "seen_family": true,
+   "conditionals": 5,
+   "cz": 64,
+   "predicted_us": 11.668,
+   "usual_us": 11.14,
+   "groups": [
+    7,
+    2,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_8_3",
+   "arm": "ours",
+   "seen_family": true,
+   "conditionals": 9,
+   "cz": 30,
+   "predicted_us": 12.956,
+   "usual_us": 8.936,
+   "groups": [
+    5,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_2_3",
+   "arm": "o3",
+   "seen_family": true,
+   "conditionals": 1,
+   "cz": 6,
+   "predicted_us": 5.424,
+   "usual_us": 5.592,
+   "groups": [
+    6,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_6_4_3",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 5,
+   "cz": 27,
+   "predicted_us": 13.284,
+   "usual_us": 13.216,
+   "groups": [
+    6,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_pauli_gadget_6_4_3",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 2,
+   "cz": 27,
+   "predicted_us": 10.08,
+   "usual_us": 8.872,
+   "groups": [
+    7,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_6_2",
+   "arm": "o3",
+   "seen_family": true,
+   "conditionals": 3,
+   "cz": 36,
+   "predicted_us": 11.288,
+   "usual_us": 10.972,
+   "groups": [
+    5,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_random_blocks_6_2",
+   "arm": "ours",
+   "seen_family": true,
+   "conditionals": 5,
+   "cz": 20,
+   "predicted_us": 9.248,
+   "usual_us": 8.572,
+   "groups": [
+    5,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "dynamic_textbook_ghz_fusion_3_3",
+   "arm": "o3",
+   "seen_family": true,
+   "conditionals": 2,
+   "cz": 10,
+   "predicted_us": 5.48,
+   "usual_us": 5.624,
+   "groups": [
+    9,
+    2
+   ]
+  },
+  {
+   "key": "blind_qlin_hand_teleportation",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 2,
+   "cz": 2,
+   "predicted_us": 2.972,
+   "usual_us": 3.144,
+   "groups": [
+    2
+   ]
+  },
+  {
+   "key": "blind_qlin_jeff_teleportation",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 2,
+   "cz": 2,
+   "predicted_us": 5.324,
+   "usual_us": 5.456,
+   "groups": [
+    2,
+    1
+   ]
+  },
+  {
+   "key": "mqt_dynamic_qft_4",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 6,
+   "cz": 0,
+   "predicted_us": 10.58,
+   "usual_us": 11.048,
+   "groups": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_dynamic_qft_8",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 28,
+   "cz": 0,
+   "predicted_us": 21.604,
+   "usual_us": 22.696,
+   "groups": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_dynamic_qft_16",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 120,
+   "cz": 0,
+   "predicted_us": 43.652,
+   "usual_us": 45.992,
+   "groups": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_dynamic_qft_32",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 496,
+   "cz": 0,
+   "predicted_us": 87.748,
+   "usual_us": 92.584,
+   "groups": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_iqpe_4",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 6,
+   "cz": 1,
+   "predicted_us": 9.176,
+   "usual_us": 8.932,
+   "groups": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_iqpe_4",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 6,
+   "cz": 1,
+   "predicted_us": 9.304,
+   "usual_us": 8.736,
+   "groups": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_iqpe_8",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 28,
+   "cz": 13,
+   "predicted_us": 26.32,
+   "usual_us": 22.1,
+   "groups": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_iqpe_8",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 28,
+   "cz": 13,
+   "predicted_us": 24.208,
+   "usual_us": 20.516,
+   "groups": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_iqpe_16",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 120,
+   "cz": 29,
+   "predicted_us": 60.752,
+   "usual_us": 47.508,
+   "groups": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_iqpe_16",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 120,
+   "cz": 29,
+   "predicted_us": 55.824,
+   "usual_us": 43.812,
+   "groups": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_iqpe_32",
+   "arm": "o3",
+   "seen_family": false,
+   "conditionals": 496,
+   "cz": 61,
+   "predicted_us": 140.368,
+   "usual_us": 98.324,
+   "groups": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "key": "mqt_iqpe_32",
+   "arm": "ours",
+   "seen_family": false,
+   "conditionals": 496,
+   "cz": 61,
+   "predicted_us": 129.808,
+   "usual_us": 90.404,
+   "groups": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "left_out": [
+  [
+   "dynamic_dynamarq_fanout_5",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_5",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ising_2_2_ahead",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ising_2_2_ahead",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_5_2",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_5_2",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_cnot_ladder_8",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_cnot_ladder_8",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_mqt_shors_nine_qubit_code_17",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_mqt_shors_nine_qubit_code_17",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_toffoli_1_ahead",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_toffoli_1_ahead",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_cutting_wire_cut_4",
+   "o3",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_cutting_wire_cut_4",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_4",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_4",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_12",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_12",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_3_ahead",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_3_ahead",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_8",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_8",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_sparse_12",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_sparse_12",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_fourier_2_ahead",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_fourier_2_ahead",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_qasmbench_shor_n5_5",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_qasmbench_shor_n5_5",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_openqasm_chain_teleport_2",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ansatz_3_ahead",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ansatz_3_ahead",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_cutting_gate_cut_10",
+   "o3",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_cutting_gate_cut_10",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_mqt_teleportation_12",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ising_2_1_ahead",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ising_2_1_ahead",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_5",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_5",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_8",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_8",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_3",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_3",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_cutting_wire_cut_6",
+   "o3",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_cutting_wire_cut_6",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_cnot_ladder_5",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_cnot_ladder_5",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ansatz_2_ahead",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ansatz_2_ahead",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_cutting_gate_cut_8",
+   "o3",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_cutting_gate_cut_8",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_6",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_6",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ising_2_1",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ising_2_1",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_2",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_2",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_sparse_6",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_sparse_6",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_7_ahead",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_7_ahead",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_cutting_wire_cut_8",
+   "o3",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_cutting_wire_cut_8",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_openqasm_chain_teleport_3",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_cutting_gate_cut_4",
+   "o3",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_cutting_gate_cut_4",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_3",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_3",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_textbook_measured_uncompute_4_2",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_11",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_11",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_4_2",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_4_2",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_9",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_9",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_textbook_logical_teleport_3",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_textbook_logical_teleport_3",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_12",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_12",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_textbook_measured_uncompute_3_2",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_4_3",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_4_3",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_10",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_10",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_6",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_6",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_textbook_ghz_fusion_4_4",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_7",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_7",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_textbook_measured_uncompute_6_2",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_textbook_ghz_fusion_2_3",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "dynamic_textbook_ghz_fusion_3_3",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "blind_veriq_dqc_teleportation",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_veriq_dqc_teleportation",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_veriq_dqc_state_injection_T",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_veriq_dqc_state_injection_T",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_veriq_dqc_state_injection_S",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_veriq_dqc_state_injection_S",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition11_0",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition11_0",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_hand_teleportation",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "blind_qlin_qec_surface3_0",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_surface3_0",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_hand_mbqc_chain4",
+   "o3",
+   [
+    "a condition that is not one bit",
+    "measure inside an if"
+   ]
+  ],
+  [
+   "blind_qlin_hand_mbqc_chain4",
+   "ours",
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/superopt/experiments/checkpoints/v2/order_test_outpu"
+  ],
+  [
+   "blind_qlin_dynamarq_long_range_cnot3",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_long_range_cnot3",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_cnot_ladder4",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_cnot_ladder4",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_five_qubit_code",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_five_qubit_code",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_fanout4",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_fanout4",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_steane",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_steane",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_hand_decode_reset",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit",
+    "if_else inside an if",
+    "reset inside an if"
+   ]
+  ],
+  [
+   "blind_qlin_hand_decode_reset",
+   "ours",
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/superopt/experiments/checkpoints/v2/order_test_outpu"
+  ],
+  [
+   "blind_qlin_qec_repetition7_1",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition7_1",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_jeff_teleportation",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "blind_qlin_qec_surface3_1",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_surface3_1",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_repetition3_1",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_repetition3_1",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_repetition3_0",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_repetition3_0",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition9_1",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition9_1",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition9_0",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition9_0",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition7_0",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition7_0",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition11_1",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_qec_repetition11_1",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_hand_repetition3",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_hand_repetition3",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_repetition5_0",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_repetition5_0",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_repetition5_1",
+   "o3",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "blind_qlin_dynamarq_repetition5_1",
+   "ours",
+   [
+    "a bit outside the registers",
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_4",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_4",
+   "ours",
+   [
+    "a condition that is not one bit",
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_8",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_8",
+   "ours",
+   [
+    "a condition that is not one bit",
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_16",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_16",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_32",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_32",
+   "ours",
+   [
+    "a condition that is not one bit",
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_64",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_64",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_128",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "mqt_ghz_dynamic_128",
+   "ours",
+   [
+    "a condition that is not one bit",
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mqt_dynamic_qft_4",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "mqt_dynamic_qft_8",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "mqt_dynamic_qft_16",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "mqt_dynamic_qft_32",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "mqt_dynamic_qft_64",
+   "o3",
+   [
+    "a conditional without a qubit"
+   ]
+  ],
+  [
+   "mqt_dynamic_qft_64",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "mqt_iqpe_64",
+   "o3",
+   [
+    "a conditional without a qubit"
+   ]
+  ],
+  [
+   "mqt_iqpe_64",
+   "ours",
+   [
+    "a conditional without a qubit"
+   ]
+  ],
+  [
+   "qasmbench_cc_151",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "qasmbench_cc_151",
+   "ours",
+   "error: unpack requires a buffer of 7 bytes"
+  ],
+  [
+   "qasmbench_cc_32",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "qasmbench_cc_32",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "qasmbench_cc_64",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "qasmbench_cc_64",
+   "ours",
+   "error: unpack requires a buffer of 7 bytes"
+  ],
+  [
+   "qasmbench_cc_12",
+   "o3",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "qasmbench_cc_12",
+   "ours",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "qasmbench_seca_11",
+   "o3",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "qasmbench_seca_11",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "qasmbench_square_root_18",
+   "o3",
+   [
+    "no conditional left"
+   ]
+  ],
+  [
+   "qasmbench_square_root_18",
+   "ours",
+   [
+    "no conditional left"
+   ]
+  ]
+ ]
+}

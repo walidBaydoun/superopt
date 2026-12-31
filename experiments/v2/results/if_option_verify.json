@@ -1,0 +1,58 @@
+{
+ "outputs": 870,
+ "v21": {
+  "outputs": 174,
+  "simulated": 164,
+  "largest_distance": [
+   1.2314936847757243e-09,
+   "dynamic_bqcp_bqcp_random_7_1.2.v21"
+  ],
+  "above_1e-6": []
+ },
+ "new": {
+  "outputs": 174,
+  "simulated": 165,
+  "largest_distance": [
+   1.2314936847757243e-09,
+   "dynamic_bqcp_bqcp_random_7_1.2.new"
+  ],
+  "above_1e-6": []
+ },
+ "v21_ibm": {
+  "outputs": 174,
+  "simulated": 163,
+  "largest_distance": [
+   1.2314941078550176e-09,
+   "dynamic_bqcp_bqcp_random_7_1.0.v21_ibm"
+  ],
+  "above_1e-6": []
+ },
+ "new_ibm": {
+  "outputs": 174,
+  "simulated": 162,
+  "largest_distance": [
+   1.2314941078550176e-09,
+   "dynamic_bqcp_bqcp_random_7_1.0.new_ibm"
+  ],
+  "above_1e-6": []
+ },
+ "qlin": {
+  "outputs": 174,
+  "simulated": 173,
+  "largest_distance": [
+   1.5447946546425146e-14,
+   "dynamic_bqcp_bqcp_random_7_1.2.qlin"
+  ],
+  "above_1e-6": []
+ },
+ "too_large": [
+  "dynamic_bqcp_bqcp_random_5_0",
+  "dynamic_bqcp_bqcp_random_5_3",
+  "dynamic_dynamarq_ghz_reset_13",
+  "dynamic_graphix_pattern_qaoa_3_ahead",
+  "dynamic_pennylane_pennylane_lookup_4",
+  "dynamic_qiskit_qiskit_random_7_0",
+  "dynamic_qiskit_qiskit_random_8_3",
+  "dynamic_qualtran_qualtran_negate_4"
+ ]
+}

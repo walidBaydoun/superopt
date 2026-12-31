@@ -1,0 +1,29 @@
+[
+ {
+  "key": "dynamic_dynamarq_tfim_3_4",
+  "arm": "o3",
+  "conditionals": 16,
+  "predicted_us": {
+   "written": 24.276,
+   "sorted": 15.372
+  }
+ },
+ {
+  "key": "dynamic_stim_color_code_3_3",
+  "arm": "ours",
+  "conditionals": 18,
+  "predicted_us": {
+   "written": 16.668,
+   "sorted": 10.056
+  }
+ },
+ {
+  "key": "dynamic_textbook_random_blocks_10_4",
+  "arm": "ours",
+  "conditionals": 18,
+  "predicted_us": {
+   "written": 16.496,
+   "sorted": 14.076
+  }
+ }
+]

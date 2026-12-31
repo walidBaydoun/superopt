@@ -1,0 +1,2248 @@
+{
+ "circuits": [
+  {
+   "key": "mixed_29",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_29",
+   "predicted_us": 5.354,
+   "usual_us": 5.192
+  },
+  {
+   "key": "mixed_29",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_29",
+   "predicted_us": 5.722,
+   "usual_us": 5.192
+  },
+  {
+   "key": "mixed_29",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_29",
+   "predicted_us": 5.488,
+   "usual_us": 5.724
+  },
+  {
+   "key": "mixed_29",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_29",
+   "predicted_us": 5.354,
+   "usual_us": 5.192
+  },
+  {
+   "key": "mixed_29",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_29",
+   "predicted_us": 5.722,
+   "usual_us": 5.192
+  },
+  {
+   "key": "mixed_31",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_31",
+   "predicted_us": 21.122,
+   "usual_us": 16.12
+  },
+  {
+   "key": "mixed_31",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_31",
+   "predicted_us": 21.37,
+   "usual_us": 15.352
+  },
+  {
+   "key": "mixed_31",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_31",
+   "predicted_us": 25.436,
+   "usual_us": 21.54
+  },
+  {
+   "key": "mixed_31",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_31",
+   "predicted_us": 21.122,
+   "usual_us": 16.12
+  },
+  {
+   "key": "mixed_31",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_31",
+   "predicted_us": 21.37,
+   "usual_us": 15.352
+  },
+  {
+   "key": "mixed_35",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_35",
+   "predicted_us": 5.898,
+   "usual_us": 5.724
+  },
+  {
+   "key": "mixed_35",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_35",
+   "predicted_us": 6.734,
+   "usual_us": 5.624
+  },
+  {
+   "key": "mixed_35",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_35",
+   "predicted_us": 6.502,
+   "usual_us": 6.328
+  },
+  {
+   "key": "mixed_35",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_35",
+   "predicted_us": 5.898,
+   "usual_us": 5.724
+  },
+  {
+   "key": "mixed_35",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_35",
+   "predicted_us": 6.734,
+   "usual_us": 5.624
+  },
+  {
+   "key": "mixed_36",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_36",
+   "predicted_us": 13.982,
+   "usual_us": 11.948
+  },
+  {
+   "key": "mixed_36",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_36",
+   "predicted_us": 14.6,
+   "usual_us": 10.884
+  },
+  {
+   "key": "mixed_36",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_36",
+   "predicted_us": 14.806,
+   "usual_us": 12.82
+  },
+  {
+   "key": "mixed_36",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_36",
+   "predicted_us": 13.982,
+   "usual_us": 11.948
+  },
+  {
+   "key": "mixed_36",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_36",
+   "predicted_us": 14.6,
+   "usual_us": 10.884
+  },
+  {
+   "key": "mixed_37",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_37",
+   "predicted_us": 21.644,
+   "usual_us": 15.552
+  },
+  {
+   "key": "mixed_37",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_37",
+   "predicted_us": 22.022,
+   "usual_us": 15.22
+  },
+  {
+   "key": "mixed_37",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_37",
+   "predicted_us": 23.666,
+   "usual_us": 18.492
+  },
+  {
+   "key": "mixed_37",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_37",
+   "predicted_us": 21.94,
+   "usual_us": 16.02
+  },
+  {
+   "key": "mixed_37",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_37",
+   "predicted_us": 23.328,
+   "usual_us": 16.552
+  },
+  {
+   "key": "mixed_39",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_39",
+   "predicted_us": 5.838,
+   "usual_us": 5.324
+  },
+  {
+   "key": "mixed_39",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_39",
+   "predicted_us": 6.002,
+   "usual_us": 5.324
+  },
+  {
+   "key": "mixed_39",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_39",
+   "predicted_us": 9.538,
+   "usual_us": 8.86
+  },
+  {
+   "key": "mixed_39",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_39",
+   "predicted_us": 5.838,
+   "usual_us": 5.324
+  },
+  {
+   "key": "mixed_39",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_39",
+   "predicted_us": 6.002,
+   "usual_us": 5.324
+  },
+  {
+   "key": "mixed_40",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_40",
+   "predicted_us": 25.506,
+   "usual_us": 20.336
+  },
+  {
+   "key": "mixed_40",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_40",
+   "predicted_us": 27.444,
+   "usual_us": 20.632
+  },
+  {
+   "key": "mixed_40",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_40",
+   "predicted_us": 33.116,
+   "usual_us": 29.372
+  },
+  {
+   "key": "mixed_40",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_40",
+   "predicted_us": 25.506,
+   "usual_us": 20.336
+  },
+  {
+   "key": "mixed_40",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_40",
+   "predicted_us": 29.0,
+   "usual_us": 21.056
+  },
+  {
+   "key": "mixed_46",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_46",
+   "predicted_us": 11.07,
+   "usual_us": 9.296
+  },
+  {
+   "key": "mixed_46",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_46",
+   "predicted_us": 11.304,
+   "usual_us": 9.2
+  },
+  {
+   "key": "mixed_46",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_46",
+   "predicted_us": 11.416,
+   "usual_us": 9.264
+  },
+  {
+   "key": "mixed_46",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_46",
+   "predicted_us": 11.07,
+   "usual_us": 9.296
+  },
+  {
+   "key": "mixed_46",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_46",
+   "predicted_us": 11.416,
+   "usual_us": 9.232
+  },
+  {
+   "key": "mixed_48",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_48",
+   "predicted_us": 20.604,
+   "usual_us": 15.792
+  },
+  {
+   "key": "mixed_48",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_48",
+   "predicted_us": 21.232,
+   "usual_us": 15.692
+  },
+  {
+   "key": "mixed_48",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_48",
+   "predicted_us": 23.318,
+   "usual_us": 20.148
+  },
+  {
+   "key": "mixed_48",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_48",
+   "predicted_us": 20.604,
+   "usual_us": 15.792
+  },
+  {
+   "key": "mixed_48",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_48",
+   "predicted_us": 21.232,
+   "usual_us": 15.692
+  },
+  {
+   "key": "mixed_49",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_49",
+   "predicted_us": 15.972,
+   "usual_us": 14.044
+  },
+  {
+   "key": "mixed_49",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_49",
+   "predicted_us": 20.774,
+   "usual_us": 12.78
+  },
+  {
+   "key": "mixed_49",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_49",
+   "predicted_us": 22.122,
+   "usual_us": 18.796
+  },
+  {
+   "key": "mixed_49",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_49",
+   "predicted_us": 16.73,
+   "usual_us": 14.084
+  },
+  {
+   "key": "mixed_49",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_49",
+   "predicted_us": 20.178,
+   "usual_us": 13.184
+  },
+  {
+   "key": "mixed_51",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_51",
+   "predicted_us": 17.054,
+   "usual_us": 13.92
+  },
+  {
+   "key": "mixed_51",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_51",
+   "predicted_us": 17.598,
+   "usual_us": 12.648
+  },
+  {
+   "key": "mixed_51",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_51",
+   "predicted_us": 28.946,
+   "usual_us": 23.892
+  },
+  {
+   "key": "mixed_51",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_51",
+   "predicted_us": 17.054,
+   "usual_us": 13.92
+  },
+  {
+   "key": "mixed_51",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_51",
+   "predicted_us": 17.598,
+   "usual_us": 12.648
+  },
+  {
+   "key": "mixed_52",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_52",
+   "predicted_us": 2.968,
+   "usual_us": 3.044
+  },
+  {
+   "key": "mixed_52",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_52",
+   "predicted_us": 3.304,
+   "usual_us": 2.912
+  },
+  {
+   "key": "mixed_52",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_52",
+   "predicted_us": 5.092,
+   "usual_us": 5.328
+  },
+  {
+   "key": "mixed_54",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_54",
+   "predicted_us": 12.476,
+   "usual_us": 10.068
+  },
+  {
+   "key": "mixed_54",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_54",
+   "predicted_us": 13.198,
+   "usual_us": 9.736
+  },
+  {
+   "key": "mixed_54",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_54",
+   "predicted_us": 16.424,
+   "usual_us": 13.152
+  },
+  {
+   "key": "mixed_54",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_54",
+   "predicted_us": 12.476,
+   "usual_us": 10.068
+  },
+  {
+   "key": "mixed_54",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_54",
+   "predicted_us": 13.198,
+   "usual_us": 9.736
+  },
+  {
+   "key": "mixed_56",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_56",
+   "predicted_us": 6.398,
+   "usual_us": 5.824
+  },
+  {
+   "key": "mixed_56",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_56",
+   "predicted_us": 8.51,
+   "usual_us": 5.524
+  },
+  {
+   "key": "mixed_56",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_56",
+   "predicted_us": 9.04,
+   "usual_us": 8.696
+  },
+  {
+   "key": "mixed_57",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_57",
+   "predicted_us": 14.39,
+   "usual_us": 12.588
+  },
+  {
+   "key": "mixed_57",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_57",
+   "predicted_us": 17.284,
+   "usual_us": 12.112
+  },
+  {
+   "key": "mixed_57",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_57",
+   "predicted_us": 21.488,
+   "usual_us": 19.58
+  },
+  {
+   "key": "mixed_57",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_57",
+   "predicted_us": 14.39,
+   "usual_us": 12.588
+  },
+  {
+   "key": "mixed_57",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_57",
+   "predicted_us": 15.762,
+   "usual_us": 12.112
+  },
+  {
+   "key": "mixed_58",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_58",
+   "predicted_us": 20.418,
+   "usual_us": 14.992
+  },
+  {
+   "key": "mixed_58",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_58",
+   "predicted_us": 23.932,
+   "usual_us": 12.984
+  },
+  {
+   "key": "mixed_58",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_58",
+   "predicted_us": 29.27,
+   "usual_us": 24.98
+  },
+  {
+   "key": "mixed_58",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "mixed_58",
+   "predicted_us": 20.418,
+   "usual_us": 14.992
+  },
+  {
+   "key": "mixed_58",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "mixed_58",
+   "predicted_us": 23.894,
+   "usual_us": 13.612
+  },
+  {
+   "key": "mixed_59",
+   "arm": "v21",
+   "set": "new",
+   "family": "mixed_59",
+   "predicted_us": 14.816,
+   "usual_us": 13.232
+  },
+  {
+   "key": "mixed_59",
+   "arm": "v20",
+   "set": "new",
+   "family": "mixed_59",
+   "predicted_us": 15.174,
+   "usual_us": 12.608
+  },
+  {
+   "key": "mixed_59",
+   "arm": "o3",
+   "set": "new",
+   "family": "mixed_59",
+   "predicted_us": 29.06,
+   "usual_us": 25.872
+  },
+  {
+   "key": "pauli_gadget_6_3_2",
+   "arm": "v21",
+   "set": "new",
+   "family": "pauli_gadget",
+   "predicted_us": 6.154,
+   "usual_us": 6.06
+  },
+  {
+   "key": "pauli_gadget_6_3_2",
+   "arm": "v20",
+   "set": "new",
+   "family": "pauli_gadget",
+   "predicted_us": 6.23,
+   "usual_us": 5.72
+  },
+  {
+   "key": "pauli_gadget_6_3_2",
+   "arm": "o3",
+   "set": "new",
+   "family": "pauli_gadget",
+   "predicted_us": 9.142,
+   "usual_us": 9.248
+  },
+  {
+   "key": "pauli_gadget_6_3_2",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "pauli_gadget",
+   "predicted_us": 6.326,
+   "usual_us": 5.656
+  },
+  {
+   "key": "pauli_gadget_6_3_2",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "pauli_gadget",
+   "predicted_us": 6.474,
+   "usual_us": 5.732
+  },
+  {
+   "key": "ghz_fusion_3_5",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "ghz_fusion",
+   "predicted_us": 3.612,
+   "usual_us": 3.712
+  },
+  {
+   "key": "ghz_fusion_3_5",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "ghz_fusion",
+   "predicted_us": 3.616,
+   "usual_us": 3.716
+  },
+  {
+   "key": "ghz_fusion_3_5",
+   "arm": "o3",
+   "set": "new",
+   "family": "ghz_fusion",
+   "predicted_us": 5.628,
+   "usual_us": 5.824
+  },
+  {
+   "key": "random_blocks_7_5",
+   "arm": "v21",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 9.078,
+   "usual_us": 8.436
+  },
+  {
+   "key": "random_blocks_7_5",
+   "arm": "v20",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 10.43,
+   "usual_us": 8.832
+  },
+  {
+   "key": "random_blocks_7_5",
+   "arm": "o3",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 23.31,
+   "usual_us": 22.28
+  },
+  {
+   "key": "random_blocks_8_4",
+   "arm": "v21",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 8.236,
+   "usual_us": 8.472
+  },
+  {
+   "key": "random_blocks_8_4",
+   "arm": "v20",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 10.68,
+   "usual_us": 8.404
+  },
+  {
+   "key": "random_blocks_8_4",
+   "arm": "o3",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 16.448,
+   "usual_us": 16.424
+  },
+  {
+   "key": "random_blocks_8_4",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 11.718,
+   "usual_us": 11.816
+  },
+  {
+   "key": "random_blocks_8_4",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 13.41,
+   "usual_us": 11.752
+  },
+  {
+   "key": "random_blocks_11_3",
+   "arm": "v21",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 5.236,
+   "usual_us": 5.08
+  },
+  {
+   "key": "random_blocks_11_3",
+   "arm": "v20",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 5.44,
+   "usual_us": 4.984
+  },
+  {
+   "key": "random_blocks_11_3",
+   "arm": "o3",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 14.52,
+   "usual_us": 14.352
+  },
+  {
+   "key": "random_blocks_11_3",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 8.374,
+   "usual_us": 8.236
+  },
+  {
+   "key": "random_blocks_11_3",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 9.306,
+   "usual_us": 8.236
+  },
+  {
+   "key": "random_blocks_13_2",
+   "arm": "v21",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 5.824,
+   "usual_us": 6.06
+  },
+  {
+   "key": "random_blocks_13_2",
+   "arm": "v20",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 6.746,
+   "usual_us": 6.024
+  },
+  {
+   "key": "random_blocks_13_2",
+   "arm": "o3",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 11.424,
+   "usual_us": 11.104
+  },
+  {
+   "key": "random_blocks_13_2",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 6.99,
+   "usual_us": 6.328
+  },
+  {
+   "key": "random_blocks_13_2",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "random_blocks",
+   "predicted_us": 8.152,
+   "usual_us": 6.26
+  },
+  {
+   "key": "cnot_wire_10",
+   "arm": "v21",
+   "set": "new",
+   "family": "cnot_wire",
+   "predicted_us": 3.312,
+   "usual_us": 3.412
+  },
+  {
+   "key": "cnot_wire_10",
+   "arm": "v20",
+   "set": "new",
+   "family": "cnot_wire",
+   "predicted_us": 3.48,
+   "usual_us": 3.58
+  },
+  {
+   "key": "cnot_wire_10",
+   "arm": "o3",
+   "set": "new",
+   "family": "cnot_wire",
+   "predicted_us": 5.476,
+   "usual_us": 5.552
+  },
+  {
+   "key": "cluster_4",
+   "arm": "v21",
+   "set": "new",
+   "family": "cluster",
+   "predicted_us": 2.876,
+   "usual_us": 2.976
+  },
+  {
+   "key": "cluster_4",
+   "arm": "v20",
+   "set": "new",
+   "family": "cluster",
+   "predicted_us": 2.908,
+   "usual_us": 3.008
+  },
+  {
+   "key": "cluster_4",
+   "arm": "o3",
+   "set": "new",
+   "family": "cluster",
+   "predicted_us": 13.544,
+   "usual_us": 14.188
+  },
+  {
+   "key": "cluster_4",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "cluster",
+   "predicted_us": 2.876,
+   "usual_us": 2.976
+  },
+  {
+   "key": "cluster_4",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "cluster",
+   "predicted_us": 2.908,
+   "usual_us": 3.008
+  },
+  {
+   "key": "cluster_8",
+   "arm": "v21",
+   "set": "new",
+   "family": "cluster",
+   "predicted_us": 3.404,
+   "usual_us": 3.504
+  },
+  {
+   "key": "cluster_8",
+   "arm": "v20",
+   "set": "new",
+   "family": "cluster",
+   "predicted_us": 3.436,
+   "usual_us": 3.536
+  },
+  {
+   "key": "cluster_8",
+   "arm": "o3",
+   "set": "new",
+   "family": "cluster",
+   "predicted_us": 24.776,
+   "usual_us": 25.964
+  },
+  {
+   "key": "cluster_8",
+   "arm": "v21_normal",
+   "set": "new",
+   "family": "cluster",
+   "predicted_us": 3.404,
+   "usual_us": 3.504
+  },
+  {
+   "key": "cluster_8",
+   "arm": "v20_normal",
+   "set": "new",
+   "family": "cluster",
+   "predicted_us": 3.436,
+   "usual_us": 3.536
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_select_8",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "pennylane_select",
+   "predicted_us": 22.846,
+   "usual_us": 21.776
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_select_8",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "pennylane_select",
+   "predicted_us": 25.334,
+   "usual_us": 22.072
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_select_8",
+   "arm": "o3",
+   "set": "dynamic_test",
+   "family": "pennylane_select",
+   "predicted_us": 28.912,
+   "usual_us": 26.504
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_select_8",
+   "arm": "v21_normal",
+   "set": "dynamic_test",
+   "family": "pennylane_select",
+   "predicted_us": 22.846,
+   "usual_us": 21.776
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_select_8",
+   "arm": "v20_normal",
+   "set": "dynamic_test",
+   "family": "pennylane_select",
+   "predicted_us": 25.334,
+   "usual_us": 22.072
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "qualtran_add",
+   "predicted_us": 15.192,
+   "usual_us": 14.212
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "qualtran_add",
+   "predicted_us": 16.06,
+   "usual_us": 13.984
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "arm": "o3",
+   "set": "dynamic_test",
+   "family": "qualtran_add",
+   "predicted_us": 19.412,
+   "usual_us": 17.596
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "arm": "v21_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_add",
+   "predicted_us": 15.192,
+   "usual_us": 14.212
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_4",
+   "arm": "v20_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_add",
+   "predicted_us": 16.06,
+   "usual_us": 13.984
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "qualtran_controlled_add",
+   "predicted_us": 15.8,
+   "usual_us": 13.82
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "qualtran_controlled_add",
+   "predicted_us": 17.032,
+   "usual_us": 13.684
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "arm": "o3",
+   "set": "dynamic_test",
+   "family": "qualtran_controlled_add",
+   "predicted_us": 24.012,
+   "usual_us": 22.052
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "arm": "v21_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_controlled_add",
+   "predicted_us": 15.8,
+   "usual_us": 13.82
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_controlled_add_3",
+   "arm": "v20_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_controlled_add",
+   "predicted_us": 17.032,
+   "usual_us": 13.684
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_constant_4",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "qualtran_add_constant",
+   "predicted_us": 14.764,
+   "usual_us": 13.784
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_constant_4",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "qualtran_add_constant",
+   "predicted_us": 15.542,
+   "usual_us": 13.712
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_constant_4",
+   "arm": "o3",
+   "set": "dynamic_test",
+   "family": "qualtran_add_constant",
+   "predicted_us": 18.632,
+   "usual_us": 16.896
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_constant_4",
+   "arm": "v21_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_add_constant",
+   "predicted_us": 14.764,
+   "usual_us": 13.784
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_add_constant_4",
+   "arm": "v20_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_add_constant",
+   "predicted_us": 15.542,
+   "usual_us": 13.712
+  },
+  {
+   "key": "dynamic_mqt_teleportation_12",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "teleportation",
+   "predicted_us": 2.38,
+   "usual_us": 2.48
+  },
+  {
+   "key": "dynamic_mqt_teleportation_12",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "teleportation",
+   "predicted_us": 2.412,
+   "usual_us": 2.512
+  },
+  {
+   "key": "dynamic_mqt_teleportation_12",
+   "arm": "o3",
+   "set": "dynamic_test",
+   "family": "teleportation",
+   "predicted_us": 5.24,
+   "usual_us": 5.436
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_1_ahead",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "mbqc_ising",
+   "predicted_us": 2.844,
+   "usual_us": 2.944
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_1_ahead",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "mbqc_ising",
+   "predicted_us": 2.944,
+   "usual_us": 3.044
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "qualtran_out_of_place_adder",
+   "predicted_us": 15.116,
+   "usual_us": 13.716
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "qualtran_out_of_place_adder",
+   "predicted_us": 16.63,
+   "usual_us": 13.42
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+   "arm": "o3",
+   "set": "dynamic_test",
+   "family": "qualtran_out_of_place_adder",
+   "predicted_us": 19.578,
+   "usual_us": 18.06
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+   "arm": "v21_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_out_of_place_adder",
+   "predicted_us": 15.116,
+   "usual_us": 13.716
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_out_of_place_adder_3",
+   "arm": "v20_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_out_of_place_adder",
+   "predicted_us": 16.63,
+   "usual_us": 13.42
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_multi_and_5",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "qualtran_multi_and",
+   "predicted_us": 17.096,
+   "usual_us": 16.26
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_multi_and_5",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "qualtran_multi_and",
+   "predicted_us": 17.418,
+   "usual_us": 15.824
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_multi_and_5",
+   "arm": "o3",
+   "set": "dynamic_test",
+   "family": "qualtran_multi_and",
+   "predicted_us": 18.972,
+   "usual_us": 17.976
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_multi_and_5",
+   "arm": "v21_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_multi_and",
+   "predicted_us": 17.096,
+   "usual_us": 16.26
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_multi_and_5",
+   "arm": "v20_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_multi_and",
+   "predicted_us": 17.418,
+   "usual_us": 15.824
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_1",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "mbqc_ising",
+   "predicted_us": 4.712,
+   "usual_us": 4.812
+  },
+  {
+   "key": "dynamic_graphix_mbqc_ising_2_1",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "mbqc_ising",
+   "predicted_us": 4.812,
+   "usual_us": 4.912
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_4",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "qualtran_subtract",
+   "predicted_us": 15.092,
+   "usual_us": 14.112
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_4",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "qualtran_subtract",
+   "predicted_us": 15.542,
+   "usual_us": 13.712
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_4",
+   "arm": "o3",
+   "set": "dynamic_test",
+   "family": "qualtran_subtract",
+   "predicted_us": 18.6,
+   "usual_us": 17.096
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_4",
+   "arm": "v21_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_subtract",
+   "predicted_us": 15.092,
+   "usual_us": 14.112
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_subtract_4",
+   "arm": "v20_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_subtract",
+   "predicted_us": 15.542,
+   "usual_us": 13.712
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_7_ahead",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "mbqc_rotation",
+   "predicted_us": 5.348,
+   "usual_us": 5.448
+  },
+  {
+   "key": "dynamic_graphix_mbqc_rotation_7_ahead",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "mbqc_rotation",
+   "predicted_us": 5.444,
+   "usual_us": 5.544
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "pennylane_controlled_semi_adder",
+   "predicted_us": 12.796,
+   "usual_us": 11.528
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "pennylane_controlled_semi_adder",
+   "predicted_us": 14.478,
+   "usual_us": 11.324
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "arm": "o3",
+   "set": "dynamic_test",
+   "family": "pennylane_controlled_semi_adder",
+   "predicted_us": 14.312,
+   "usual_us": 13.156
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "arm": "v21_normal",
+   "set": "dynamic_test",
+   "family": "pennylane_controlled_semi_adder",
+   "predicted_us": 12.796,
+   "usual_us": 11.528
+  },
+  {
+   "key": "dynamic_pennylane_pennylane_controlled_semi_adder_3",
+   "arm": "v20_normal",
+   "set": "dynamic_test",
+   "family": "pennylane_controlled_semi_adder",
+   "predicted_us": 14.478,
+   "usual_us": 11.324
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "arm": "v21",
+   "set": "dynamic_test",
+   "family": "qualtran_qrom",
+   "predicted_us": 18.892,
+   "usual_us": 18.056
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "arm": "v20",
+   "set": "dynamic_test",
+   "family": "qualtran_qrom",
+   "predicted_us": 19.714,
+   "usual_us": 17.124
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "arm": "o3",
+   "set": "dynamic_test",
+   "family": "qualtran_qrom",
+   "predicted_us": 24.186,
+   "usual_us": 22.652
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "arm": "v21_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_qrom",
+   "predicted_us": 18.892,
+   "usual_us": 18.056
+  },
+  {
+   "key": "dynamic_qualtran_qualtran_qrom_6",
+   "arm": "v20_normal",
+   "set": "dynamic_test",
+   "family": "qualtran_qrom",
+   "predicted_us": 19.714,
+   "usual_us": 17.124
+  }
+ ],
+ "same_circuit": [
+  [
+   "mixed_24",
+   "v21",
+   "new",
+   "mixed_24"
+  ],
+  [
+   "mixed_24",
+   "v21_normal",
+   "new",
+   "mixed_24"
+  ],
+  [
+   "mixed_44",
+   "v21",
+   "new",
+   "mixed_44"
+  ],
+  [
+   "mixed_44",
+   "v21_normal",
+   "new",
+   "mixed_44"
+  ],
+  [
+   "mixed_52",
+   "v21_normal",
+   "new",
+   "mixed_52"
+  ],
+  [
+   "mixed_53",
+   "v21",
+   "new",
+   "mixed_53"
+  ],
+  [
+   "mixed_53",
+   "v21_normal",
+   "new",
+   "mixed_53"
+  ],
+  [
+   "mixed_55",
+   "v21",
+   "new",
+   "mixed_55"
+  ],
+  [
+   "mixed_55",
+   "v21_normal",
+   "new",
+   "mixed_55"
+  ],
+  [
+   "mixed_59",
+   "v21_normal",
+   "new",
+   "mixed_59"
+  ],
+  [
+   "pauli_gadget_5_4_4",
+   "v21",
+   "new",
+   "pauli_gadget"
+  ],
+  [
+   "pauli_gadget_5_4_4",
+   "v21_normal",
+   "new",
+   "pauli_gadget"
+  ],
+  [
+   "pauli_gadget_7_4_5",
+   "v21",
+   "new",
+   "pauli_gadget"
+  ],
+  [
+   "pauli_gadget_7_4_5",
+   "v21_normal",
+   "new",
+   "pauli_gadget"
+  ],
+  [
+   "ghz_fusion_3_5",
+   "v21",
+   "new",
+   "ghz_fusion"
+  ],
+  [
+   "ghz_fusion_5_3",
+   "v21",
+   "new",
+   "ghz_fusion"
+  ],
+  [
+   "ghz_fusion_5_3",
+   "v21_normal",
+   "new",
+   "ghz_fusion"
+  ],
+  [
+   "measured_uncompute_3_4",
+   "v21",
+   "new",
+   "measured_uncompute"
+  ],
+  [
+   "measured_uncompute_3_4",
+   "v21_normal",
+   "new",
+   "measured_uncompute"
+  ],
+  [
+   "measured_uncompute_5_2",
+   "v21",
+   "new",
+   "measured_uncompute"
+  ],
+  [
+   "measured_uncompute_5_2",
+   "v21_normal",
+   "new",
+   "measured_uncompute"
+  ],
+  [
+   "random_blocks_7_5",
+   "v21_normal",
+   "new",
+   "random_blocks"
+  ],
+  [
+   "cnot_wire_6",
+   "v21",
+   "new",
+   "cnot_wire"
+  ],
+  [
+   "cnot_wire_6",
+   "v21_normal",
+   "new",
+   "cnot_wire"
+  ],
+  [
+   "cnot_wire_10",
+   "v21_normal",
+   "new",
+   "cnot_wire"
+  ],
+  [
+   "dynamic_dynamarq_fanout_5",
+   "v21",
+   "dynamic_test",
+   "fanout"
+  ],
+  [
+   "dynamic_stim_color_code_3_4",
+   "v21",
+   "dynamic_test",
+   "color_code"
+  ],
+  [
+   "dynamic_stim_color_code_3_4",
+   "v21_normal",
+   "dynamic_test",
+   "color_code"
+  ],
+  [
+   "dynamic_graphix_mbqc_ising_2_2_ahead",
+   "v21",
+   "dynamic_test",
+   "mbqc_ising"
+  ],
+  [
+   "dynamic_dynamarq_tfim_5_2",
+   "v21",
+   "dynamic_test",
+   "tfim"
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_3",
+   "v21",
+   "dynamic_test",
+   "random_dynamic"
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_3",
+   "v21_normal",
+   "dynamic_test",
+   "random_dynamic"
+  ],
+  [
+   "dynamic_dynamarq_cnot_ladder_8",
+   "v21",
+   "dynamic_test",
+   "cnot_ladder"
+  ],
+  [
+   "dynamic_graphix_mbqc_toffoli_1_ahead",
+   "v21",
+   "dynamic_test",
+   "mbqc_toffoli"
+  ],
+  [
+   "dynamic_cutting_wire_cut_4",
+   "v21",
+   "dynamic_test",
+   "wire_cut"
+  ],
+  [
+   "dynamic_cutting_wire_cut_4",
+   "v21_normal",
+   "dynamic_test",
+   "wire_cut"
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_12",
+   "v21",
+   "dynamic_test",
+   "long_range_cnot"
+  ],
+  [
+   "dynamic_stim_color_code_3_2",
+   "v21",
+   "dynamic_test",
+   "color_code"
+  ],
+  [
+   "dynamic_stim_color_code_3_2",
+   "v21_normal",
+   "dynamic_test",
+   "color_code"
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_3_ahead",
+   "v21",
+   "dynamic_test",
+   "mbqc_rotation"
+  ],
+  [
+   "dynamic_mqt_mlqae_3",
+   "v21",
+   "dynamic_test",
+   "mlqae"
+  ],
+  [
+   "dynamic_mqt_mlqae_3",
+   "v21_normal",
+   "dynamic_test",
+   "mlqae"
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_sparse_12",
+   "v21",
+   "dynamic_test",
+   "long_range_cnot_sparse"
+  ],
+  [
+   "dynamic_stim_color_code_3_3",
+   "v21",
+   "dynamic_test",
+   "color_code"
+  ],
+  [
+   "dynamic_stim_color_code_3_3",
+   "v21_normal",
+   "dynamic_test",
+   "color_code"
+  ],
+  [
+   "dynamic_graphix_mbqc_fourier_2_ahead",
+   "v21",
+   "dynamic_test",
+   "mbqc_fourier"
+  ],
+  [
+   "dynamic_pennylane_pennylane_semi_adder_2",
+   "v21",
+   "dynamic_test",
+   "pennylane_semi_adder"
+  ],
+  [
+   "dynamic_pennylane_pennylane_semi_adder_2",
+   "v21_normal",
+   "dynamic_test",
+   "pennylane_semi_adder"
+  ],
+  [
+   "dynamic_openqasm_chain_teleport_2",
+   "v21",
+   "dynamic_test",
+   "chain_teleport"
+  ],
+  [
+   "dynamic_openqasm_chain_teleport_2",
+   "v21_normal",
+   "dynamic_test",
+   "chain_teleport"
+  ],
+  [
+   "dynamic_graphix_mbqc_ansatz_3_ahead",
+   "v21",
+   "dynamic_test",
+   "mbqc_ansatz"
+  ],
+  [
+   "dynamic_cutting_gate_cut_10",
+   "v21",
+   "dynamic_test",
+   "gate_cut"
+  ],
+  [
+   "dynamic_cutting_gate_cut_10",
+   "v21_normal",
+   "dynamic_test",
+   "gate_cut"
+  ],
+  [
+   "dynamic_mqt_teleportation_12",
+   "v21_normal",
+   "dynamic_test",
+   "teleportation"
+  ],
+  [
+   "dynamic_qualtran_qualtran_less_than_constant_3",
+   "v21",
+   "dynamic_test",
+   "qualtran_less_than_constant"
+  ],
+  [
+   "dynamic_qualtran_qualtran_less_than_constant_3",
+   "v21_normal",
+   "dynamic_test",
+   "qualtran_less_than_constant"
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_5",
+   "v21",
+   "dynamic_test",
+   "tfim"
+  ],
+  [
+   "dynamic_dynamarq_fanout_8",
+   "v21",
+   "dynamic_test",
+   "fanout"
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_3",
+   "v21",
+   "dynamic_test",
+   "mbqc_rotation"
+  ],
+  [
+   "dynamic_cutting_wire_cut_6",
+   "v21",
+   "dynamic_test",
+   "wire_cut"
+  ],
+  [
+   "dynamic_cutting_wire_cut_6",
+   "v21_normal",
+   "dynamic_test",
+   "wire_cut"
+  ],
+  [
+   "dynamic_dynamarq_cnot_ladder_5",
+   "v21",
+   "dynamic_test",
+   "cnot_ladder"
+  ],
+  [
+   "dynamic_graphix_mbqc_ansatz_2_ahead",
+   "v21",
+   "dynamic_test",
+   "mbqc_ansatz"
+  ],
+  [
+   "dynamic_cutting_gate_cut_8",
+   "v21",
+   "dynamic_test",
+   "gate_cut"
+  ],
+  [
+   "dynamic_cutting_gate_cut_8",
+   "v21_normal",
+   "dynamic_test",
+   "gate_cut"
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_6",
+   "v21",
+   "dynamic_test",
+   "long_range_cnot"
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_2",
+   "v21",
+   "dynamic_test",
+   "tfim"
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_sparse_6",
+   "v21",
+   "dynamic_test",
+   "long_range_cnot_sparse"
+  ],
+  [
+   "dynamic_cutting_wire_cut_8",
+   "v21",
+   "dynamic_test",
+   "wire_cut"
+  ],
+  [
+   "dynamic_cutting_wire_cut_8",
+   "v21_normal",
+   "dynamic_test",
+   "wire_cut"
+  ],
+  [
+   "dynamic_openqasm_chain_teleport_3",
+   "v21",
+   "dynamic_test",
+   "chain_teleport"
+  ],
+  [
+   "dynamic_openqasm_chain_teleport_3",
+   "v21_normal",
+   "dynamic_test",
+   "chain_teleport"
+  ],
+  [
+   "dynamic_cutting_gate_cut_4",
+   "v21",
+   "dynamic_test",
+   "gate_cut"
+  ],
+  [
+   "dynamic_cutting_gate_cut_4",
+   "v21_normal",
+   "dynamic_test",
+   "gate_cut"
+  ]
+ ],
+ "left_out": [
+  [
+   "mixed_25",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_25",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_26",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_26",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_27",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_27",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_28",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_28",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_30",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_30",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_32",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_32",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_33",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_33",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_34",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_34",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_38",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_38",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_41",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_41",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_42",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_42",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_43",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_43",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_45",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_45",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_47",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_47",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_50",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_50",
+   "v21_normal",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "mixed_56",
+   "v21",
+   [
+    "a copy of a bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_5",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ising_2_2_ahead",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_5_2",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_cnot_ladder_8",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_mqt_shors_nine_qubit_code_17",
+   "v21",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_mqt_shors_nine_qubit_code_17",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_toffoli_1_ahead",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_4",
+   "v21",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_4",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_12",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_3_ahead",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_8",
+   "v21",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_bqcp_random_dynamic_8",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_sparse_12",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_fourier_2_ahead",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_qasmbench_shor_n5_5",
+   "v21",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_qasmbench_shor_n5_5",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ansatz_3_ahead",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ising_2_1_ahead",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_5",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_fanout_8",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_3",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_cnot_ladder_5",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ansatz_2_ahead",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_6",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_ising_2_1",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_tfim_3_2",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_dynamarq_long_range_cnot_sparse_6",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ],
+  [
+   "dynamic_graphix_mbqc_rotation_7_ahead",
+   "v21_normal",
+   [
+    "a condition that is not one bit"
+   ]
+  ]
+ ]
+}

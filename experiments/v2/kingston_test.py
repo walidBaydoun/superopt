@@ -77,11 +77,15 @@ def answer(circ):
 
 
 def program(key):
-    """(circuit, exact answer, number of answer bits): the circuit of the earlier test in the form that IBM accepts, with its answer in the register
+    """with_answer for a circuit of the earlier tests."""
+    return with_answer(P.load(os.path.join(P.PRE, key)), key)
+
+
+def with_answer(pre, key):
+    """(circuit, exact answer, number of answer bits): the circuit in the form that IBM accepts, with its answer in the register
     `out` and the bits that it reads on the way in `mid`. A Pauli on the parity of several bits is written as one conditional for each bit."""
     from qiskit import ClassicalRegister, QuantumCircuit
     from superopt.qiskit_fixes import condition_clbits
-    pre = P.load(os.path.join(P.PRE, key))
     if any(i.operation.name == "if_else" and not isinstance(i.operation.condition, tuple) for i in pre.data):
         from conditionals_test_verify import single_bits
         pre = single_bits(pre)
