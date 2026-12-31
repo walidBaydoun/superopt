@@ -22,7 +22,7 @@ from qiskit.transpiler import PassManager
 
 from . import native
 from .device_time import extra_passes
-from .feedforward_time import length
+from .feedforward_time import fastest
 from .packed_table import PackedTable
 from .search_rewrite import Alternatives
 from .simulate import NotSimulated, compare
@@ -136,11 +136,18 @@ def optimize(circuit, backend=None, *, target=None, seed=0, effort=1.0, replace_
         out._layout = mapped._layout                 # these passes keep the qubits but drop the layout
         return out, seconds
 
-    usual, usual_time = measure(transpile(circuit, target=target, optimization_level=3, seed_transpiler=seed))
+    def by_ibm(mapped):
+        out, seconds = fastest(mapped, target)
+        out._layout = mapped._layout
+        return out, seconds
+
+    level_3 = transpile(circuit, target=target, optimization_level=3, seed_transpiler=seed)
+    usual, usual_time = measure(level_3)
     dynamic, by_schedule = "if_else" in circuit.count_ops(), True
     if dynamic or "if_else" in usual.count_ops():
         try:
-            usual_time = length(usual, target)[0]
+            usual, usual_time = by_ibm(level_3)
+            measure = by_ibm
         except KeyError:                             # a conditional inside a conditional: the model of IBM's schedule cannot time it
             by_schedule = False
     out, seconds, report = search_times(circuit, target, seed, table, alternatives, measure=measure, effort=effort, critical=True,

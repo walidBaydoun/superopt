@@ -57,7 +57,6 @@ def job(c, seed):
     import hardware as hw
     import physical_search as P
     import time_search as T
-    from superopt.feedforward_time import length
     from superopt.mapping_search import search_mappings
     from superopt.time_search import without_conditionals
     key, ibm, row = c["key"], c.get("clock") == "ibm", {"key": c["key"], "seed": seed}
@@ -66,8 +65,7 @@ def job(c, seed):
         row["o3"] = F.described(*F.level_3(pre, seed, ibm))
 
         def measure(circ):
-            out, end = T._measure(circ)
-            return out, length(out, hw.TARGET)[0] if ibm else end
+            return (T._measure_ibm if ibm else T._measure)(circ)
         for arm, options in ARMS.items():
             A._forget()
             cpu, t, again = time.process_time(), time.perf_counter(), False
@@ -108,7 +106,7 @@ def own(c, seed):
         for arm, options in {"router": {}, "own": {"critical": True}}.items():
             A._forget()
             cpu, t = time.process_time(), time.perf_counter()
-            out, end, _ = search_times(pre, hw.TARGET, seed, g["table"], g["alts"], measure=T._measure, parity=0, gates=0, feedforward=not c["conditional"] or c.get("clock") == "ibm", **options)
+            out, end, _ = search_times(pre, hw.TARGET, seed, g["table"], g["alts"], measure=T._measure_ibm if c.get("clock") == "ibm" else T._measure, parity=0, gates=0, feedforward=not c["conditional"] or c.get("clock") == "ibm", **options)
             row[arm] = {**F.described(out, end, time.perf_counter() - t), "cpu": round(time.process_time() - cpu, 3), "legal": C.legal(out)}
             if arm == "own" and pre.num_qubits <= F.CHECK_QUBITS and pre.num_clbits <= F.CHECK_BITS:
                 try:

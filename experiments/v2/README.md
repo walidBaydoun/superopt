@@ -3082,6 +3082,23 @@ the step shortens the 35 circuits that it changed by 5.4% (0.946, 0.931 to 0.960
 * **Day 1 alone, with feed-forward**: +0.107 in the first pass and +0.015 (-0.026 to 0.057) in the second. Day 2: +0.099 and +0.129. So the size of this gain is uncertain.
 * So the supported statement is: better answers than level 3's on small known algorithms, with and without feed-forward. One chip, two days in a row, at most 12 qubits, one compiler seed, and only outputs within IBM's documented rules (`accept`).
 
+### 16.28 Does the time order shorten circuits on IBM's own schedule too? (`order_check.py`)
+
+**Status: planned, not run. The rules, the circuits and the predictions were pushed before the job.**
+
+An outside reader noticed that the model of IBM's schedule gives a circuit with feed-forward a different time when independent instructions are written in another order. Every compiler
+now gets the quicker of two orders, as written and in time order (`feedforward_time.quickest_order`). On the chip only three circuits have been run in both orders (Section 16.17): one became
+much shorter and two did not, and the model was built with those three. This job tests the rest.
+
+It takes the seed-0 circuits of level 3 and of the final version from Section 16.25 that keep a conditional, in both orders: all 58 for which the model says that the time order is at least 5%
+shorter (42 of level 3, 16 of ours; predicted cut 37% on average), and all 13 others that IBM accepts and that the order changes. 10 shots each, about 5 s of chip time, for IBM's schedule only.
+
+* **Claim 1**: at least 90% of the 58 are shorter in time order on IBM's schedule, and their mean cut is within 5 points of the prediction.
+* **Claim 2**: over all circuits the mean error of the model is at most 5%, and at least 90% are within 5%.
+
+39 of the 58 have a condition on an XOR or another expression of several bits. IBM's documentation allows these (up to 32 bits), but we never ran one, so they are a second job; if IBM refuses it, the
+claims are judged on the first. The docstring has all rules. If claim 1 fails, the numbers with the time order are not the paper's main numbers.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),

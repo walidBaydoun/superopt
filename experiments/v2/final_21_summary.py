@@ -49,7 +49,13 @@ def measured():
         with open(f["rows"], "wb") as out, gzip.GzipFile("", "wb", fileobj=out, mtime=0) as fh:
             fh.write("".join(json.dumps(rows[k]) + "\n" for k in sorted(rows)).encode())
     with gzip.open(f["rows"], "rt") as fh:
-        return [json.loads(line) for line in fh]
+        rows = {(r["key"], r["seed"]): r for r in map(json.loads, fh)}
+    again = {at: r for at, r in T.rows_so_far(f["raw_order"]).items() if at in rows and "error" not in r}      # every compiler's circuits in the quicker order: see final_21.py
+    if again:
+        rows |= again
+        with open(f["rows"], "wb") as out, gzip.GzipFile("", "wb", fileobj=out, mtime=0) as fh:
+            fh.write("".join(json.dumps(rows[k]) + "\n" for k in sorted(rows)).encode())
+    return [rows[k] for k in sorted(rows)]
 
 
 def stored():

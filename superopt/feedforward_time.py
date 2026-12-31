@@ -18,9 +18,13 @@ Not from any schedule: a copy of a bit (`store`) takes kingston.T_COPY, starts w
 groups      which readouts are merged (read off the schedules; IBM's patent US12106179B2 describes something similar).
 ordered     the written order with every group at the place of its first readout, after all that its other readouts depend on.
 length      list schedule of that order, in seconds, with the latest start of every operation.
+quickest_order  the circuit as it is written or in time order (time_order.in_time_order), whichever is shorter. The written order of independent instructions
+            decides which readouts are merged, so it can cost whole rounds of feed-forward. Every compiler that is compared gets this.
+fastest     Qiskit's four extra passes (device_time.extra_passes) with their choice made by this schedule, and then the quickest order.
 """
 from .kingston import T_COPY
-from .time_order import _touched
+from .device_time import extra_passes
+from .time_order import _touched, in_time_order, same_circuit
 
 GROUP_BUSY, BROADCAST = 2.624e-6, 0.468e-6                 # start of a group to E; start of a group to the last end of a conditional
 TWO, WAIT, GAP, SHORTER = 450e-9, 80e-9, 40e-9, 100e-9
@@ -242,6 +246,29 @@ def length(circ, target, order=None):
         for p, d in edges[k]:
             late[p] = min(late[p], late[k] - d)
     return end, list(zip(late, order))
+
+
+def quickest_order(circ, target):
+    """(circuit, seconds): as written, or in time order if that is shorter on IBM's schedule. Only instructions that commute exactly change places."""
+    end = length(circ, target)[0]
+    if "if_else" not in circ.count_ops():
+        return circ, end
+    try:
+        moved = in_time_order(circ, target)
+    except ValueError:                               # a measurement inside a conditional: not known there
+        return circ, end
+    sooner = length(moved, target)[0]
+    if sooner >= end - 1e-12:
+        return circ, end
+    if not same_circuit(circ, moved):
+        raise RuntimeError("the time order changed the circuit")
+    return moved, sooner
+
+
+def fastest(mapped, target):
+    """(circuit, seconds) of a compiled circuit after the four extra passes, all by IBM's schedule."""
+    out = extra_passes(mapped, target, lambda c: quickest_order(c, target)[1])[0]
+    return quickest_order(out, target)
 
 
 class _Flat:
