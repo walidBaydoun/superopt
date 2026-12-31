@@ -2648,7 +2648,7 @@ Mean cut against O3, both sides timed the same way:
 
 ### 16.18 Is a shorter time alone worth it? (`kingston_wait.py`)
 
-**Status: the jobs ran on 2026-12-27, after this plan was pushed. The check of the order is used in Section 16.17; the results of the test on waiting are not published here yet.**
+**Status: the jobs ran on 2026-12-27, after this plan was pushed. The check of the order is used in Section 16.17.** The claim held: a shorter time alone gives answers that are better by 0.127 (0.057 to 0.210), on 11 of 11 circuits (`results/ibm_schedules.json`). O3's Ising circuit had one bit inverted in all runs on its placement, so this circuit counts too much.
 
 **The plan, written on 2026-12-27 before anything of this ran on the chip.** The tests of Section 16.16 compared circuits that differ in time and in gates. Here our circuit runs twice on the same qubits with the same gates in the same order: `fast`, as it is, and `slow`,
 with waiting added until it takes as long as O3's circuit took on IBM's schedule. Every start time is multiplied by one factor, so the waiting is spread evenly. O3's circuit runs next to them.
@@ -2656,7 +2656,7 @@ with waiting added until it takes as long as O3's circuit took on IBM's schedule
 * **Circuits:** 11 of the 12 of Section 16.16 (`random_blocks_10_2` has a conditional left, around which waiting is not under our control), seeds 0 to 2, 2 x 1,000 shots, in the order o3 fast slow, slow fast o3.
 * **Claim:** a shorter time alone gives better answers. It holds if the mean of `fast - slow` over the circuits is above 0 with its 95% interval and `fast` is better on more than half of them. It is invalid if one of IBM's schedules is more than 5% off the planned length.
 * **Without a claim:** `slow - o3`, what is left at equal time, and the share of time in our lead.
-* **The order of conditionals** (open in Section 16.17): three circuits with 16 to 18 conditionals, as written and in time order, 100 shots, for IBM's schedule only. The rule is in the docstring. The repetition codes cannot be tested: ours condition on an XOR of bits, which IBM's documentation does not allow for.
+* **The order of conditionals** (open in Section 16.17): three circuits with 16 to 18 conditionals, as written and in time order, 100 shots, for IBM's schedule only. The rule is in the docstring. The repetition codes cannot be tested: ours condition on an XOR of bits, which we took IBM's documentation not to allow for.
 
 | predicted length (us) | conditionals | as written | in time order |
 |---|---:|---:|---:|
@@ -2670,7 +2670,7 @@ the open questions are how large the effect is on the chip and how much of our l
 ### 16.19 A model of IBM's schedule with groups of readouts, and its test (`feedforward_time.py`, `timing_test.py`)
 
 **Status: ran on 2026-12-27, and the claim failed.** Too few circuits were within 5%. The model was corrected afterwards, so `feedforward_time.py` is no longer the version
-that was tested (that one is in 8253b63), and these 61 circuits are no test of the new one. The schedules are not published here yet.
+that was tested (that one is in 8253b63), and these 61 circuits are no test of the new one. The schedules are in `results/ibm_schedules`.
 
 `superopt/feedforward_time.py` replaces the wrong rule of Section 16.17. IBM's schedules show that readouts are merged into groups that start together,
 that such a group is a boundary for all qubits, and that the number of groups decides the time. The model's rules and constants were read from the schedules
@@ -2681,11 +2681,11 @@ Dynamic circuits of our earlier comparisons, as O3 and as our optimizer compile 
 5%, at least 90% of the circuits are within 5%, and the model is nearer than the usual one on at least 90% of the 27 circuits where the two differ by more than 5%.
 Six circuits with 120 or 496 conditionals go in a second job, because IBM may refuse them, and do not count.
 
-**Limit.** Our circuits for repetition codes condition on an XOR of bits, which IBM's documentation does not allow for, so their times stay unchecked either way.
+**Limit.** Our circuits for repetition codes condition on an XOR of bits. We took IBM's documentation not to allow this, so their times stayed unchecked. Its guide on control flow does show a condition on a parity (read on 2026-12-31), and Section 16.28 tries such circuits.
 
 ### 16.20 The second and last test of the timing model (`timing_export.py`, `timing_test_2.py`)
 
-**Status: ran on 2026-12-27, and the claim held.** The schedules are not published here yet. In every circuit that was more than 5% off, the model had merged the wrong readouts.
+**Status: ran on 2026-12-27, and the claim held.** The schedules are in `results/ibm_schedules`. In every circuit that was more than 5% off, the model had merged the wrong readouts.
 
 The correction replaced several rules by one: a CZ gate, alone or inside a conditional, cannot start until about 450 ns after the bits of a readout group are known or after a conditional,
 while everything else starts within about 80 ns. The corrected model fits the schedules it was read from, which again proves nothing.
@@ -2703,7 +2703,7 @@ There, writing the output in another order did not shorten it, and nearly all ou
 The test: 51 new circuits, the 50 of the qlin comparison and the 27 of Section 16.13. By the model's own clock 2.1 wins almost by construction, so the claim, that 2.1 is shorter than 2.0,
 is decided by IBM's schedule only. The script's docstring has the rule. The qlin comparison is repeated with the new times and reported whichever way it goes.
 
-**The claim, on IBM's schedule** (one job, seed 0, 81 circuits; the raw schedules are not published here): R = 0.972, 95% interval 0.958 to 0.985. 2.1 is shorter on 33 circuits and longer on 3;
+**The claim, on IBM's schedule** (one job, seed 0, 81 circuits; raw schedules in `results/ibm_schedules`): R = 0.972, 95% interval 0.958 to 0.985. 2.1 is shorter on 33 circuits and longer on 3;
 on 44 both compile to the same circuit and 1 is a tie. The model had predicted 0.969. Without the gates option (no claim): 0.966 (0.949 to 0.979), 61 circuits, 29 shorter, 1 longer.
 
 **By the model**, 3 seeds, 384 runs without an error (`results/feedforward_test.json`; R is the first length over the second, below 1 is shorter):
@@ -2750,7 +2750,7 @@ For this 2.1 has a new option, `search_times(accept=...)`: a function that says 
 bit or a condition on several bits, which IBM does not document. The rules that write such copies are left out with `PackedTable.without("copy")` and `Alternatives.without("copy")`.
 In a trial with 5 other random circuits with feed-forward this left no candidate refused, where filtering alone had returned O3's circuit for two of the five.
 
-**Results**, answer quality of ours minus O3's, mean of both days (`results/kingston_random_summary.json` has every circuit; IBM's raw results are not published here):
+**Results**, answer quality of ours minus O3's, mean of both days (`results/kingston_random_summary.json` has every circuit; IBM's raw results are in `results/ibm_schedules`):
 
 | | circuits | mean gain | 95% interval | better / worse |
 |---|---:|---:|---|---:|
@@ -3061,7 +3061,7 @@ error by only 0.01 and 0.001. That is too little for this test, so its effect on
 (`results/kingston_known_rehearsal.json`), a simulation of one day with 100 shots and not a hardware result, the gain is +0.070 (0.042 to 0.102), +0.107 without feed-forward and +0.034 (0.009 to 0.060) with it;
 the 10 circuits where ours has more CZ gates lose 0.025.
 
-**Results**, answer quality of the final version minus level 3's, mean of both days (`results/kingston_known_summary.json` has every circuit; IBM's raw results are not published here):
+**Results**, answer quality of the final version minus level 3's, mean of both days (`results/kingston_known_summary.json` has every circuit; IBM's raw results are in `results/ibm_schedules`):
 
 | | circuits | mean gain | 95% interval | better / worse |
 |---|---:|---:|---|---:|
@@ -3081,6 +3081,10 @@ the step shortens the 35 circuits that it changed by 5.4% (0.946, 0.931 to 0.960
   both days (0.24 against 0.14, then 0.26 against 0.16). Without every pass in which level 3's or the final version's circuit touches qubits 148 to 153: +0.097 (0.065 to 0.131) for the 38 circuits left and +0.055 (0.017 to 0.096) for the 18 with feed-forward.
 * **Day 1 alone, with feed-forward**: +0.107 in the first pass and +0.015 (-0.026 to 0.057) in the second. Day 2: +0.099 and +0.129. So the size of this gain is uncertain.
 * So the supported statement is: better answers than level 3's on small known algorithms, with and without feed-forward. One chip, two days in a row, at most 12 qubits, one compiler seed, and only outputs within IBM's documented rules (`accept`).
+
+**All results from the chip can be recomputed.** `results/ibm_schedules` has what every job of Sections 16.18 to 16.22 and 16.27 returned: IBM's schedule of each circuit, and the counts where answers were asked
+for. `ibm_schedules.py` computes the verdicts from them again (`results/ibm_schedules.json`). It also compares the present model with IBM's schedules of the 120 circuits of this section, which the model was
+not built from: the mean error is 0.4% for the 60 without feed-forward and 0.9% for the 60 with it, at most 4.3%.
 
 ### 16.28 Does the time order shorten circuits on IBM's own schedule too? (`order_check.py`)
 
