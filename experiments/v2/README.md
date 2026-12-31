@@ -3121,6 +3121,37 @@ claims are judged on the first. The docstring has all rules. If claim 1 fails, t
   says 42.9%, and 38.3% with the quicker of two orders, where the model says 38.1%. So the published times as written favoured us, and the times with two orders agree with the chip.
 * **Not known**: whether IBM's compiler changed between the earlier tests and this one. The circuits of the earlier jobs were not run again.
 
+### 16.29 The corrected model of IBM's schedule, on circuits it was not corrected with (`clock_test.py`)
+
+**Status: planned. The rules, the circuits and the predictions are pushed before the job.**
+
+The failed test of Section 16.28 left 142 schedules on which the model was wrong. They show two mistakes, and `superopt/feedforward_time.py` now corrects both. `earlier()` gives the old model back, for
+the stored predictions of the earlier tests.
+
+* **Groups.** A conditional that is written between two readouts does not keep them apart by itself. IBM's schedule still starts them together, unless the later one depends on the earlier one or on a
+  conditional written after it. One exception is seen but not understood: the last readout that a conditional needs, written right after a readout that ends its qubit, mostly stays on its own (GHZ,
+  fan-out and Ising circuits).
+* **Conditions on several bits start later.** On the schedules with one group, a conditional on an XOR of n bits starts about 28 + 32 n ns later than one on a single bit, and every further readout of a
+  group delays all its conditionals by about 8 ns. Our own circuits have many such conditions, so this correction mostly counts against us.
+
+| model against IBM's schedule | circuits | mean error before | mean error now | within 5% before | within 5% now |
+|---|---|---|---|---|---|
+| Section 16.28, as written | 64 | 48% | 5.5% | 41% | 78% |
+| Section 16.28, in time order | 64 | 3.3% | 1.9% | 80% | 92% |
+| Section 16.28, the quicker order by the model | 64 | | 1.8% | | 92% |
+| all earlier jobs | 513 | 1.3% | 1.2% | 96% | 96% |
+
+This is a fit, not a test: the rules were found with these schedules. (Different circuits only, without those of more than 600 instructions.) With IBM's own groups put in, the mean error is 0.7 to 1.4%, so what is
+left is again mostly `groups`.
+
+The new job has 146 compiled circuits of programs that were in no chip job of this project: 50 of the paper's own circuits and 96 of 53 fresh programs, as written and in time order. On 39 of them the two versions
+of the model differ by more than 2%. 10 shots each, about 5 s of chip time, for IBM's schedule only. The docstring has all rules.
+
+* **Claim 1**: for the quicker of the two orders by the model, which is the time that the paper uses, the mean error is at most 5% and at least 90% of the circuits are within 5%.
+* **Claim 2**: IBM's time of the order that the model picks is on average at most 1% longer than that of the better order.
+
+If claim 1 holds, the paper's circuits with feed-forward are timed by this model in the quicker order. If it fails, they are timed in time order only, and the paper states both failed tests.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),

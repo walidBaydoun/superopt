@@ -10,7 +10,7 @@ import hardware as hw  # noqa: E402
 import kingston_run as K  # noqa: E402
 import order_check as O  # noqa: E402
 
-from superopt.feedforward_time import fastest, length, quickest_order  # noqa: E402
+from superopt.feedforward_time import earlier, fastest, length, quickest_order  # noqa: E402
 from superopt.time_order import same_circuit  # noqa: E402
 
 INFO, PAIRS = O.stored()
@@ -23,7 +23,8 @@ def rows(of):
 def test_the_predictions_are_the_stored_ones_and_the_pairs_are_one_circuit():
     for i, pair in zip(INFO, PAIRS):
         assert same_circuit(pair["written"], pair["sorted"])
-        us = {o: round(length(c, hw.TARGET)[0] * 1e6, 3) for o, c in pair.items()}
+        with earlier():
+            us = {o: round(length(c, hw.TARGET)[0] * 1e6, 3) for o, c in pair.items()}
         assert us == i["predicted_us"]
         assert (i["group"] == "changed") == (us["sorted"] <= 0.95 * us["written"])
         assert O.job(pair["written"]) == O.job(pair["sorted"]) == i["job"]
@@ -32,13 +33,13 @@ def test_the_predictions_are_the_stored_ones_and_the_pairs_are_one_circuit():
 def test_the_quickest_order_is_never_longer():
     for i, pair in zip(INFO, PAIRS):
         out, end = quickest_order(pair["written"], hw.TARGET)
-        assert end * 1e6 == pytest.approx(min(i["predicted_us"].values()), abs=1e-3)
+        assert end == min(length(c, hw.TARGET)[0] for c in pair.values())
         assert same_circuit(out, pair["written"]) and length(out, hw.TARGET)[0] == end
 
 
 def test_the_four_passes_choose_by_the_schedule():
     for i, pair in list(zip(INFO, PAIRS))[:10]:
-        assert fastest(pair["written"], hw.TARGET)[1] <= min(i["predicted_us"].values()) * 1e-6 + 1e-9
+        assert fastest(pair["written"], hw.TARGET)[1] <= min(length(c, hw.TARGET)[0] for c in pair.values()) + 1e-9
 
 
 def test_verdicts():

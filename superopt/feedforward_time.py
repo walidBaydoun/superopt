@@ -1,11 +1,13 @@
 """Length of a circuit with feed-forward on IBM's schedule: groups of readouts, and one wait for two-qubit gates.
 
 Read from schedules of ibm_kingston. A first version failed its test on 61 other circuits (experiments/v2/README.md, Section 16.19); this one was corrected with those and
-passed on 114 new compiled circuits (Section 16.20). Its known weakness is `groups`: every circuit that was more than 5% off had a readout in the wrong group.
+passed on 114 new compiled circuits (Section 16.20). It then failed on circuits whose conditionals read several bits (Section 16.28): it merged too few readouts, and such conditionals start later
+than it said. Both are corrected with those circuits (`_closer`, XOR); the test of this third version is Section 16.29. Its known weakness is still `groups`.
 
 What the schedules show (E = start of a group + GROUP_BUSY, when its bits are known everywhere):
   * Readouts are merged into groups that start together, one group after the other. No conditional runs between BROADCAST and E.
   * A readout goes to the latest group it can join without waiting on a level (readouts one after the other) that the group does not have.
+  * Every further readout of a group delays E by PER_BIT, and a conditional on an XOR of n bits starts XOR + n XOR_BIT later than one on a single bit.
   * A cz, alone or inside a conditional, starts TWO or later
       after E of the last group written before it, whether it depends on that group or not;
       after the conditional before it, if it follows directly on a qubit or if both its qubits come from the same conditional with a cz inside;
@@ -22,12 +24,27 @@ quickest_order  the circuit as it is written or in time order (time_order.in_tim
             decides which readouts are merged, so it can cost whole rounds of feed-forward. Every compiler that is compared gets this.
 fastest     Qiskit's four extra passes (device_time.extra_passes) with their choice made by this schedule, and then the quickest order.
 """
+from contextlib import contextmanager
+
 from .kingston import T_COPY
 from .device_time import extra_passes
 from .time_order import _touched, in_time_order, same_circuit
 
 GROUP_BUSY, BROADCAST = 2.624e-6, 0.468e-6                 # start of a group to E; start of a group to the last end of a conditional
 TWO, WAIT, GAP, SHORTER = 450e-9, 80e-9, 40e-9, 100e-9
+PER_BIT, XOR, XOR_BIT = 8e-9, 28e-9, 32e-9                  # one more readout in a group; a condition on an XOR of bits, and each of its bits
+CORRECTED = True                                             # False: the clock as it was up to Section 16.28 (`earlier`)
+
+
+@contextmanager
+def earlier():
+    """The clock before its second correction, for the stored predictions of the tests that were judged with it."""
+    global CORRECTED
+    CORRECTED = False
+    try:
+        yield
+    finally:
+        CORRECTED = True
 
 
 class Item:
@@ -135,7 +152,83 @@ def groups(todo):
             out[k:k + 2] = [out[k].merge(out[h])]
         else:
             k = h
-    return [sorted(x.index) for x in out if x.kind == "measure"]
+    merged = [sorted(x.index) for x in out if x.kind == "measure"]
+    return _closer(todo, merged) if CORRECTED else merged
+
+
+def _needed(todo):
+    """Instruction numbers of the readouts whose bit a conditional reads, itself or as a copy."""
+    out, holds = set(), {}                                              # holds: bit -> the readouts that it comes from
+    for x in todo:
+        if x.kind == "if_else":
+            out |= set().union(*(holds.get(b, ()) for b in x.read), set())
+        elif x.kind == "store":
+            holds.update(dict.fromkeys(x.written, set().union(*(holds.get(b, ()) for b in x.read), set())))
+        elif x.kind == "measure":
+            holds.update(dict.fromkeys(x.written, set(x.index)))
+    return out
+
+
+def _closer(todo, merged):
+    """The groups after a second look, found with the 142 circuits of Section 16.28: conditionals written between two readouts don't keep them apart by themselves.
+
+    From the first group to the last, the needed readouts of a group join the group of needed readouts before it, unless
+      they depend on a readout in it, or on a conditional that is written after it;
+      it is the last needed readout of the circuit, on its own, and the readout written just before it ends its qubit (seen in fan-out, GHZ and Ising circuits; we don't know why).
+    """
+    needed = _needed(todo)
+    if len(needed) < 2:
+        return merged
+    before, at = _before(todo), {x.index[0]: k for k, x in enumerate(todo)}
+    readouts = [k for k, x in enumerate(todo) if x.kind == "measure"]
+    last = max(at[n] for n in needed)
+    ends = readouts[0] != last and todo[readouts[readouts.index(last) - 1]].index[0] not in needed
+    merged, prev = [list(g) for g in merged], None
+
+    def behind(ks):
+        seen, stack = set(), list(ks)
+        while stack:
+            for p in before[stack.pop()]:
+                if p not in seen:
+                    seen.add(p)
+                    stack.append(p)
+        return seen
+
+    def runs(some):
+        """Whether the groups can run one after the other."""
+        of = {at[n]: -1 - k for k, g in enumerate(some) for n in g}
+        need = {}
+        for k, b in enumerate(before):
+            need.setdefault(of.get(k, k), set()).update(of.get(p, p) for p in b)
+        left, after = {x: len(v) for x, v in need.items()}, {}
+        for x, v in need.items():
+            for p in v:
+                after.setdefault(p, []).append(x)
+        free = [x for x, n in left.items() if not n]
+        done = 0
+        while free:
+            done += 1
+            for y in after.get(free.pop(), ()):
+                left[y] -= 1
+                if not left[y]:
+                    free.append(y)
+        return done == len(need)
+
+    for k, g in enumerate(merged):
+        x = [n for n in g if n in needed]
+        if not x:
+            continue
+        if prev is not None and not (ends and [at[n] for n in x] == [last]):
+            there = {at[n] for n in merged[prev] if n in needed}
+            back = behind(at[n] for n in x)
+            if not back & there and not any(todo[p].kind == "if_else" and p > max(there) for p in back):
+                new = merged[:]
+                new[k], new[prev] = [n for n in g if n not in needed], merged[prev] + x
+                if runs(new):
+                    merged = new
+                    continue
+        prev = k
+    return [sorted(g) for g in merged if g]
 
 
 def ordered(todo, merged):
@@ -194,6 +287,13 @@ def length(circ, target, order=None):
             best = max(best, max(t, default=0.0))
         return best
 
+    def busy(k):
+        return GROUP_BUSY + (PER_BIT * (len(order[k].index) - 1) if CORRECTED else 0.0)
+
+    def xor(x):
+        cond = getattr(circ.data[x.index[0]].operation, "condition", None) if CORRECTED and x.kind == "if_else" and len(x.read) > 1 else None
+        return 0.0 if cond is None or isinstance(cond, tuple) else XOR + XOR_BIT * len(x.read)
+
     if order is None:
         todo = items(circ)
         order = ordered(todo, groups(todo)) if any(x.kind == "if_else" for x in todo) else todo
@@ -222,7 +322,7 @@ def length(circ, target, order=None):
             if b in copies:
                 e.append((copies[b], T_COPY + (TWO if two[k] else WAIT if cond else 0.0)))
         if group is not None and (cond or two[k] or x.kind in ("measure", "store")):
-            e.append((group, GROUP_BUSY + (TWO if two[k] else WAIT if cond else 0.0)))
+            e.append((group, busy(group) + xor(x) + (TWO if two[k] else WAIT if cond else 0.0)))
         if fed:
             e += [(c, spans[c] - BROADCAST) for c in conditionals]
             group = k
