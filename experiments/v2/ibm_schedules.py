@@ -38,12 +38,14 @@ def summaries():
     import kingston_known
     import kingston_random
     import kingston_wait
+    import order_check
     import timing_test
     import timing_test_2
     with contextlib.redirect_stdout(io.StringIO()):
         waited, known = only("wait"), kingston_known.summary(rows("known"))
         return {"timing_test": timing_test.summary(only("timing")), "timing_test_2": timing_test_2.summary(only("timing2")), "choice": feedforward_test.verdict(only("choice")),
-                "wait": kingston_wait.summary(waited), "random": kingston_random.summary(rows("random")), "known": known, "model_on_known": model_on_known(known)}
+                "wait": kingston_wait.summary(waited), "random": kingston_random.summary(rows("random")), "known": known, "model_on_known": model_on_known(known),
+                "order_check": order_check.summary(only("sorted"))}
 
 
 def model_on_known(known):

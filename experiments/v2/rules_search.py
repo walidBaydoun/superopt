@@ -18,11 +18,15 @@ ARMS        o3        level 3 with the four extra passes, same seed
                       Added at walid's wish while the first arms were running, before any summary was made. These two arms are a pass of their own (--part own): a program without a
                       conditional is compiled with feedforward=True, which compiles it again without the rules that put one in, as in final_21.py
 SEEDS       0 for all circuits. 1 and 2 follow if there is time; only complete seeds count
-RESULTS     cut 100 (1 - arm / O3) per circuit (mean over its seeds), mean over circuits with a 95% interval (Student's t); shorter / same / longer by more than 0.05%; CZs; compile times
+RESULTS     cut 100 (1 - arm / O3) per circuit (mean over its seeds), mean over circuits with a 95% interval (families as units: family_interval.py; until 2026-12-31 circuits were); shorter / same / longer by more than 0.05%; CZs; compile times
+ORDER       Changed after all results were seen, as in final_21.py: every finished circuit of every arm is timed as written and in time order, and the shorter one counts. --part order and
+            --part order-own repeat all rows of the 184 circuits that are timed by IBM's schedule, and these replace the old ones, better or worse
 CHECKS      every output on Kingston's gates and couplers; inputs with at most 10 qubits and 12 bits are simulated against their outputs, as in final_21.py
 
   python experiments/v2/rules_search.py --part run --seeds 1 --workers 4      # needs the inputs of final_21.py in checkpoints/v2/physical/pre/
   python experiments/v2/rules_search.py --part own --seeds 1 --workers 4
+  python experiments/v2/rules_search.py --part order --seeds 1 --workers 4
+  python experiments/v2/rules_search.py --part order-own --seeds 1 --workers 4
   python experiments/v2/rules_search.py --part summary
 """
 import argparse
@@ -46,7 +50,9 @@ ARMS = {"rules": {}, "mapping": {"versions": ("input",), "physical": False}}
 
 def files():
     import physical_search as P
-    return {"raw": os.path.join(P.CKPT, "rules_search.jsonl"), "raw_own": os.path.join(P.CKPT, "rules_search_own.jsonl"), "rows": os.path.join(P.RESULTS, "rules_search_rows.jsonl.gz"), "out": os.path.join(P.RESULTS, "rules_search.json")}
+    return {"raw": os.path.join(P.CKPT, "rules_search.jsonl"), "raw_own": os.path.join(P.CKPT, "rules_search_own.jsonl"),
+            "raw_order": os.path.join(P.CKPT, "rules_search_order.jsonl"), "raw_order-own": os.path.join(P.CKPT, "rules_search_order_own.jsonl"),
+            "rows": os.path.join(P.RESULTS, "rules_search_rows.jsonl.gz"), "out": os.path.join(P.RESULTS, "rules_search.json")}
 
 
 def job(c, seed):
@@ -120,11 +126,11 @@ def own(c, seed):
 
 def run(workers, seeds, only=None, part="run"):
     import final_21 as F
-    raw, done, work = files()["raw" if part == "run" else "raw_own"], {}, job if part == "run" else own
+    raw, done, work = files()["raw" if part == "run" else f"raw_{part}"], {}, own if part.endswith("own") else job
     if os.path.exists(raw):
         done = {at for at, r in F.rows_so_far(raw).items() if "error" not in r}
     order = lambda j: (j[1], hashlib.sha256(f"{j[0]['key']} {j[1]}".encode()).digest())          # noqa: E731
-    jobs = sorted(((c, s) for c in F.listed() for s in range(seeds) if (c["key"], s) not in done and (not only or c["key"] in only)), key=order)
+    jobs = sorted(((c, s) for c in F.listed() for s in range(seeds) if (c["key"], s) not in done and (not part.startswith("order") or c.get("clock") == "ibm") and (not only or c["key"] in only)), key=order)
     start = time.time()
     with ProcessPoolExecutor(workers, mp_context=get_context("spawn"), max_tasks_per_child=40) as pool, open(raw, "a") as fh:
         for n, f in enumerate(as_completed([pool.submit(work, *j) for j in jobs]), 1):
@@ -134,22 +140,21 @@ def run(workers, seeds, only=None, part="run"):
             print(f"{time.time() - start:7.0f} s  {n}/{len(jobs)}  {r['key']} {r['seed']}  {r.get('error', r.get('rules', r.get('own', {})).get('cpu'))}", flush=True)
 
 
-def interval(values):
-    from scipy.stats import t
-    return [round(st.mean(values), 2), round(t.ppf(0.975, len(values) - 1) * st.stdev(values) / math.sqrt(len(values)), 2)]
-
-
 def summary():
     import final_21 as F
+    from family_interval import mean_ci
     f, info = files(), {c["key"]: c for c in F.listed()}
     if os.path.exists(f["raw"]):
         added = F.rows_so_far(f["raw_own"])
         rows = [{**r, **added.get(at, {"error": "not run"})} for at, r in sorted(F.rows_so_far(f["raw"]).items())]
     else:
         rows = [json.loads(x) for x in gzip.open(f["rows"], "rt")]
+    first, second = F.rows_so_far(f["raw_order"]), F.rows_so_far(f["raw_order-own"])
+    again = {at: {**r, **second[at]} for at, r in first.items() if at in second and "error" not in {**r, **second[at]}}      # see ORDER
+    rows = [again.get((r["key"], r["seed"]), r) for r in rows]
     seeds = [s for s in range(10) if {r["key"] for r in rows if r["seed"] == s and "error" not in r} == set(info)]
     rows = [r for r in rows if r["seed"] in seeds]
-    if os.path.exists(f["raw"]):
+    if os.path.exists(f["raw"]) or again:
         with gzip.GzipFile(f["rows"], "wb", mtime=0) as fh:
             fh.write("".join(json.dumps(r) + "\n" for r in rows).encode())
     by = {}
@@ -170,12 +175,12 @@ def summary():
         for arm in ("rules", "mapping", "o3_time", "router", "own"):
             if all(arm in r for k in keys for r in by[k]):
                 cut = {k: st.mean(100 * (1 - r[arm]["ns"] / r["o3"]["ns"]) for r in by[k]) for k in keys}
-                g[arm] = {"cut": interval(list(cut.values())), "median": round(st.median(cut.values()), 2), "shorter_same_longer": [sum(v > 0.05 for v in cut.values()),
+                g[arm] = {"cut": mean_ci(cut.values(), [info[k]["family"] for k in cut]), "median": round(st.median(cut.values()), 2), "shorter_same_longer": [sum(v > 0.05 for v in cut.values()),
                           sum(abs(v) <= 0.05 for v in cut.values()), sum(v < -0.05 for v in cut.values())]}
         for other in ("mapping", "o3_time"):
             if other in g:
                 cut = [st.mean(100 * (1 - r["rules"]["ns"] / r[other]["ns"]) for r in by[k]) for k in keys]
-                g["rules_against_" + other] = {"cut": interval(cut), "shorter_same_longer": [sum(v > 0.05 for v in cut), sum(abs(v) <= 0.05 for v in cut), sum(v < -0.05 for v in cut)]}
+                g["rules_against_" + other] = {"cut": mean_ci(cut, [info[k]["family"] for k in keys]), "shorter_same_longer": [sum(v > 0.05 for v in cut), sum(abs(v) <= 0.05 for v in cut), sum(v < -0.05 for v in cut)]}
         g["cz"] = {a: round(st.mean(r[a]["cz"] for k in keys for r in by[k]), 1) for a in ("o3", "rules", "mapping", "router", "own")}
         g["cpu"] = {a: [round(st.mean(x), 1), round(st.median(x), 1)] for a in ("rules", "mapping", "router", "own") for x in [[r[a]["cpu"] for k in keys for r in by[k]]]}
         out["groups"][name] = g
@@ -188,7 +193,7 @@ def summary():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--part", choices=("run", "own", "summary"), required=True)
+    p.add_argument("--part", choices=("run", "own", "order", "order-own", "summary"), required=True)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--seeds", type=int, default=1)
     p.add_argument("--only", nargs="*")

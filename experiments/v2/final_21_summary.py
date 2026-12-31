@@ -14,7 +14,7 @@ import final_21 as T  # first: sets the paths
 import final_compare  # noqa: F401
 import physical_search as P
 import wide_test as W
-from mapping_search import _mean_ci
+from family_interval import mean_ci
 
 SAME = 5e-4                                                          # nearer than this counts as the same time
 WIDTHS = ((1, 8), (9, 16), (17, 32), (33, 64), (65, 156))
@@ -113,10 +113,10 @@ class Data:
         return [k for k, c in self.info.items() if all(c.get(a) in (v if isinstance(v, (tuple, list, set)) else (v,)) for a, v in want.items()) and (where is None or where(c))]
 
     def cut(self, arm, keys, base="o3"):
-        """[mean cut against O3 in %, half its 95% interval] over the circuits that have both; per circuit over the seeds that have both."""
+        """[mean cut against O3 in %, half its 95% interval, families as units (family_interval.py)] over the circuits that have both; per circuit over the seeds that have both."""
         a, b = self.ns.get(arm, {}), self.ns[base]
-        per = [100 * st.mean(1 - a[k][s] / b[k][s] for s in set(a[k]) & set(b[k])) for k in keys if k in a and k in b and set(a[k]) & set(b[k])]
-        return {"circuits": len(per), "cut": _mean_ci(per)} if per else None
+        per = {k: 100 * st.mean(1 - a[k][s] / b[k][s] for s in set(a[k]) & set(b[k])) for k in keys if k in a and k in b and set(a[k]) & set(b[k])}
+        return {"circuits": len(per), "cut": mean_ci(per.values(), [self.info[k]["family"] for k in per])} if per else None
 
     def ratio(self, ours, other, keys, paired=False):
         """R = ours / other, with its interval and the counts. paired: only seeds that both have (the same run); otherwise each arm's own mean over its seeds."""
@@ -208,8 +208,8 @@ def summary():
                      for s, ks in has_if.items()}
     first = {}                                                       # seed 0 alone: where the saving comes from
     for g in ("suite", "suite, outside the design set", "suite, with conditionals", "blind", "blind, revlib"):
-        per = {a: [100 * (1 - r[a]["ns"] / r["o3"]["ns"]) for r in zero if r["key"] in set(G[g])] for a in ("router", "rules", "no_step", "final")}
-        first[g] = {"circuits": len(per["final"]), **{a: _mean_ci(v) for a, v in per.items()}}
+        some = [r for r in zero if r["key"] in set(G[g])]
+        first[g] = {"circuits": len(some), **{a: mean_ci([100 * (1 - r[a]["ns"] / r["o3"]["ns"]) for r in some], [D.info[r["key"]]["family"] for r in some]) for a in ("router", "rules", "no_step", "final")}}
     res["where_from_seed_0"] = first
     res["no_step_cz_seed_0"] = {g: [round(st.mean(r[a]["cz"] for r in zero if r["key"] in set(ks)), 1) for a in ("o3", "no_step", "final")] for g, ks in G.items()}
     res["compile_time_seed_0"] = {g: {a: {f: [round(m(r[a][f] for r in zero if r["key"] in set(ks)), 2) for m in (st.mean, st.median)] for f in ("cpu", "s")} for a in ("no_step", "final")} for g, ks in G.items()}

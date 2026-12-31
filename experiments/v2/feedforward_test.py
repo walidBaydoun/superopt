@@ -21,11 +21,16 @@ ALSO        without a claim: the same for the normal versions, the cuts against 
 A first run was stopped after 154 rows, when its simulations showed a bug of 2.0 (parity.py could move the copy of a bit to before the readout that it copies). Both versions were run
 again from the start with the fix; circuits, options and claim stayed.
 
+REPEATED    after all results were seen, because the time of a circuit with feed-forward depends on the order of independent instructions (Section 16.28): --part sorted runs dynamic_test again
+            with the present code, for v21, v21_normal, o3 and qlin, and gives every compiler's circuit the quicker of the written and the time order. The rows above stay as they are; the
+            repetition has its own files (feedforward_test_sorted*), the same measure and the same verdict rule.
+
 NOTHING IS SENT TO THE CHIP unless --submit is given and the question that follows is answered with RUN.
 
   python experiments/v2/feedforward_test.py --part inputs              # writes the new inputs
   python experiments/v2/feedforward_test.py --part unpack
   python experiments/v2/feedforward_test.py --part run --workers 4
+  python experiments/v2/feedforward_test.py --part sorted --workers 4  # and --part sorted-summary
   python experiments/v2/feedforward_test.py --part same
   python experiments/v2/feedforward_test.py --part summary             # by the model
   python experiments/v2/feedforward_test.py --part choose              # the circuits of the chip job
@@ -56,6 +61,7 @@ ROWS, OUT = os.path.join(K.RESULTS, "feedforward_test_rows.jsonl.gz"), os.path.j
 CHIP, CHIP_INFO = (os.path.join(K.RESULTS, "feedforward_test_chip." + e) for e in ("qpy.gz", "json"))
 CKPT = os.path.join(K.ROOT, "experiments", "checkpoints", "v2")
 RAW, OUTPUTS = os.path.join(CKPT, "feedforward_test.jsonl"), os.path.join(CKPT, "feedforward_test_outputs")
+SORTED = {"raw": os.path.join(CKPT, "feedforward_test_sorted.jsonl"), "rows": os.path.join(K.RESULTS, "feedforward_test_sorted_rows.jsonl.gz"), "out": os.path.join(K.RESULTS, "feedforward_test_sorted.json")}
 
 
 # ---------- circuits ----------
@@ -170,6 +176,72 @@ def job(args):
         return {"set": group, "key": key, "seed": seed, **row, "wall_s": round(time.perf_counter() - t, 1)}
     except Exception as e:
         return {"set": group, "key": key, "seed": seed, "error": f"{type(e).__name__}: {e}"[:300], "traceback": traceback.format_exc()[-1500:]}
+
+
+def sorted_job(args):
+    key, seed = args
+    try:
+        import final_compare  # noqa: F401  first: sets the paths
+        import any_angle as A
+        import compare_tools as C
+        import final_21 as F
+        import hardware as hw
+        import physical_search as P
+        import time_search as TS
+
+        from superopt.time_search import search_times
+        g, pre, row = P._setup(), P.load(os.path.join(P.PRE, key)), {}
+        row["o3"] = timed(F.level_3(pre, seed, True)[0])
+        for arm in ("v21", "v21_normal"):
+            A._forget()
+            start = time.perf_counter()
+            out = search_times(pre, hw.TARGET, seed, g["table"], g["alts"], measure=TS._measure_ibm, gates=ARMS[arm][0], feedforward=True)[0]
+            row[arm] = {**timed(out), "legal": C.legal(out), "s": round(time.perf_counter() - start, 2)}
+            if seed == 0:
+                row[arm]["distance"] = distance(pre, out)
+        row["qlin"] = {"ibm": min(timed(F.level_3(c, seed, True)[0])["ibm"] for n, c in C.qlin_programs(key).items() if "fast" not in n)}
+        return {"key": key, "seed": seed, **row}
+    except Exception as e:
+        return {"key": key, "seed": seed, "error": f"{type(e).__name__}: {e}"[:300], "traceback": traceback.format_exc()[-1500:]}
+
+
+def run_sorted(workers):
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    os.environ.setdefault("SUPEROPT_THREADS", "1")
+    os.environ.setdefault("RAYON_NUM_THREADS", "1")
+    done = set()
+    if os.path.exists(SORTED["raw"]):
+        with open(SORTED["raw"]) as fh:
+            done = {(r["key"], r["seed"]) for r in map(json.loads, fh) if "error" not in r}
+    todo = [(key, s) for s in SEEDS for key, (group, _) in info().items() if group == "dynamic_test" and (key, s) not in done]
+    with open(SORTED["raw"], "a") as fh, ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn")) as pool:
+        for n, f in enumerate(as_completed([pool.submit(sorted_job, a) for a in todo]), 1):
+            r = f.result()
+            fh.write(json.dumps(r) + "\n")
+            fh.flush()
+            print(f"{n}/{len(todo)} {r['key']} {r['seed']} {r.get('error', '')}", flush=True)
+
+
+def summary_sorted():
+    if os.path.exists(SORTED["raw"]):
+        with open(SORTED["raw"]) as fh:
+            last = {(r["key"], r["seed"]): r for r in map(json.loads, fh)}
+        with open(SORTED["rows"], "wb") as f, gzip.GzipFile("", "wb", fileobj=f, mtime=0) as fh:
+            fh.write("".join(json.dumps(last[k]) + "\n" for k in sorted(last)).encode())
+    with gzip.open(SORTED["rows"], "rt") as fh:
+        rows = [json.loads(line) for line in fh]
+    good, kinds = [r for r in rows if "error" not in r], info()
+    per = {k: [r for r in good if r["key"] == k] for k in sorted({r["key"] for r in good})}
+    distances = [r[a]["distance"] for r in good for a in ("v21", "v21_normal") if r[a].get("distance") is not None]
+    res = {"runs": len(good), "errors": [[r["key"], r["seed"], r["error"]] for r in rows if "error" in r], "not_legal": [[r["key"], r["seed"]] for r in good if not (r["v21"]["legal"] and r["v21_normal"]["legal"])],
+           "simulated_outputs": len(distances), "largest_distance": max(distances, default=None),
+           "cut_against_o3": {a: round(100 * st.mean(st.mean(1 - r[a]["ibm"] / r["o3"]["ibm"] for r in rs) for rs in per.values()), 2) for a in ("v21", "v21_normal", "qlin")},
+           **{a + "_against_qlin": compared(per, kinds, a, "qlin", "ibm") for a in ("v21", "v21_normal")}}
+    with open(SORTED["out"], "w") as fh:
+        json.dump(res, fh, indent=1)
+        fh.write("\n")
+    print(json.dumps(res, indent=1))
 
 
 def run(workers):
@@ -357,7 +429,7 @@ def verdict(rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--part", required=True, choices=["inputs", "unpack", "run", "same", "summary", "choose", "check", "choice", "fetch", "verdict"])
+    ap.add_argument("--part", required=True, choices=["inputs", "unpack", "run", "sorted", "sorted-summary", "same", "summary", "choose", "check", "choice", "fetch", "verdict"])
     ap.add_argument("--submit", action="store_true", help="really send the job, after a question")
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
@@ -366,6 +438,10 @@ def main():
         order_test.unpack()
     elif a.part == "run":
         run(a.workers)
+    elif a.part == "sorted":
+        run_sorted(a.workers)
+    elif a.part == "sorted-summary":
+        summary_sorted()
     elif a.part in ("check", "choice"):
         service, backend = K.connect()
         jobs, chip = plan(backend)

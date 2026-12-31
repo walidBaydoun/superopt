@@ -2681,7 +2681,7 @@ Dynamic circuits of our earlier comparisons, as O3 and as our optimizer compile 
 5%, at least 90% of the circuits are within 5%, and the model is nearer than the usual one on at least 90% of the 27 circuits where the two differ by more than 5%.
 Six circuits with 120 or 496 conditionals go in a second job, because IBM may refuse them, and do not count.
 
-**Limit.** Our circuits for repetition codes condition on an XOR of bits. We took IBM's documentation not to allow this, so their times stayed unchecked. Its guide on control flow does show a condition on a parity (read on 2026-12-31), and Section 16.28 tries such circuits.
+**Limit.** Our circuits for repetition codes condition on an XOR of bits. We took IBM's documentation not to allow this, so their times stayed unchecked. Its guide on control flow does show a condition on a parity (read on 2026-12-31), and IBM ran 44 pairs of circuits with such conditions or a `store` in Section 16.28.
 
 ### 16.20 The second and last test of the timing model (`timing_export.py`, `timing_test_2.py`)
 
@@ -3088,11 +3088,11 @@ not built from: the mean error is 0.4% for the 60 without feed-forward and 0.9% 
 
 ### 16.28 Does the time order shorten circuits on IBM's own schedule too? (`order_check.py`)
 
-**Status: planned, not run. The rules, the circuits and the predictions were pushed before the job.**
+**Status: run on ibm_kingston on 2026-12-31. Both claims fail. The rules, the circuits and the predictions were pushed before the job.**
 
 An outside reader noticed that the model of IBM's schedule gives a circuit with feed-forward a different time when independent instructions are written in another order. Every compiler
 now gets the quicker of two orders, as written and in time order (`feedforward_time.quickest_order`). On the chip only three circuits have been run in both orders (Section 16.17): one became
-much shorter and two did not, and the model was built with those three. This job tests the rest.
+much shorter and two did not, and the model was built with those three. This job tested the rest.
 
 It takes the seed-0 circuits of level 3 and of the final version from Section 16.25 that keep a conditional, in both orders: all 58 for which the model says that the time order is at least 5%
 shorter (42 of level 3, 16 of ours; predicted cut 37% on average), and all 13 others that IBM accepts and that the order changes. 10 shots each, about 5 s of chip time, for IBM's schedule only.
@@ -3102,6 +3102,24 @@ shorter (42 of level 3, 16 of ours; predicted cut 37% on average), and all 13 ot
 
 39 of the 58 have a condition on an XOR or another expression of several bits. IBM's documentation allows these (up to 32 bits), but we never ran one, so they are a second job; if IBM refuses it, the
 claims are judged on the first. The docstring has all rules. If claim 1 fails, the numbers with the time order are not the paper's main numbers.
+
+**Result.** IBM refused none of the 142 circuits. (`results/ibm_schedules/sorted_*`, summary under `order_check` in `results/ibm_schedules.json`.)
+
+| | pairs | shorter on IBM's schedule | cut on IBM's schedule | cut predicted |
+|---|---|---|---|---|
+| time order at least 5% shorter by the model | 58 | 35 | 14.1% | 37.3% |
+| of these level 3 | 42 | 29 | 16.5% | 41.2% |
+| of these ours | 16 | 6 | 7.6% | 27.0% |
+| all others that change | 13 | 1 | -2.4% | -2.7% |
+
+* **Claim 1 fails**: 35 of 58 (60%, 90% needed), and the mean cut is 23 points from the prediction.
+* **Claim 2 fails**: the mean error of the model is 24.8%, and 59% of the circuits are within 5%.
+* **Where the model is wrong.** As written the mean error is 46%, in time order 3.3% (80% within 5%, largest 21%). `feedforward_time.groups` merges too few readouts when conditionals on other
+  bits are written between them, and IBM merges most of these: it runs level 3's fanout on 12 qubits in 8.4 us as written, the model says 34.1. The 58 circuits were picked because the model says that
+  their order matters, so its errors as written collect here. In the earlier tests (Sections 16.19 and 16.20) few circuits were like this.
+* **What it does to the comparison** (`order_effect.py`, 173 circuits, seed 0; IBM's time where the circuit ran, the model's elsewhere): our cut against level 3 is 39.9% as written, where the model
+  says 42.9%, and 38.3% with the quicker of two orders, where the model says 38.1%. So the published times as written favoured us, and the times with two orders agree with the chip.
+* **Not known**: whether IBM's compiler changed between the earlier tests and this one. The circuits of the earlier jobs were not run again.
 
 ## 17. Limitations
 
