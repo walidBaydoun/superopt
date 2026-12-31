@@ -3174,6 +3174,17 @@ from where all others begin it takes 13.96 us, against 13.84 by the model; with 
   level 3 is 40.0% as written and 36.8% in time order; by the model alone 39.9% and 36.8%. The search had not chosen these outputs for the time order. It costs ours 2.0% on average and saves level 3 3.3%.
 * **IBM's compiler did not change**: the two circuits of an earlier day that were run again have the same length to within 0.01 us.
 
+### 16.30 Which families of rules save the most time (`rule_families.py`)
+
+**Status: planned. The families, the circuits and the measures are pushed before the run.**
+
+Every rule and every alternative piece is put in one of 11 families by what it takes away (measurements, resets, conditionals, CX gates, copies, one-qubit gates, or nothing that takes time). The
+arm `rules` of Section 16.26 is then run with each family alone and with each family left out, on one circuit from each of the 264 families of programs in the paper, seed 0, with circuits with a
+conditional timed in time order. What a family gains alone and what is lost without it are both reported, since rules of different families can replace each other. A family is said to matter if the
+99.55% interval of either is above 0. Afterwards the best two, three and four families are run together. The docstring has all rules.
+
+The rules that turn a measurement into a copy of a bit save time only if such a copy is as fast as the model assumes, and nobody has measured that.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),
