@@ -218,6 +218,13 @@ def picked(R, day):
     return {k: st.mean(v["ours"]) - st.mean(v["o3"]) for k, v in quality.items()}
 
 
+def mean_gain(x):
+    """(mean, 95% interval) of gains in quality, as in kingston_run.interval."""
+    import numpy as np
+    x = np.array(x)
+    return (x.mean(), *np.quantile(x[np.random.default_rng(0).integers(0, len(x), (20_000, len(x)))].mean(1), (0.025, 0.975)))
+
+
 def table_chip(R):
     import numpy as np
     S = R["kingston_random_summary"]
@@ -231,6 +238,12 @@ def table_chip(R):
     signed = lambda v: ("$-$" if v < 0 else "") + f"{abs(v):.3f}"
     for name, g in (("Random, all$^{\\dagger}$", S["claim_1"]), ("\\quad without feed-forward", S["by_kind"]["plain"]), ("\\quad with feed-forward", S["by_kind"]["feedback"]),
                     ("\\quad without, decoupled$^{\\dagger}$", S["claim_2"])):
+        out.append(f"{name} & {g['circuits']} & {signed(g['mean_gain'])} ({signed(g['ci95'][0])} to {signed(g['ci95'][1])}) & {g['better']} / {g['worse']}\\\\")
+    K = R["kingston_known_summary"]
+    assert K["verdict"] == {"1": "holds", "2": "holds"} and len(K["days"]) == 2 and not K["invalid_days"]
+    out.append("\\midrule")
+    for name, g in (("Known, all$^{\\dagger}$", K["claim_1"]), ("\\quad with feed-forward$^{\\dagger}$", K["claim_2"]), ("\\quad without feed-forward", K["plain"]),
+                    ("\\quad slowest path alone", K["step"]["answers"])):
         out.append(f"{name} & {g['circuits']} & {signed(g['mean_gain'])} ({signed(g['ci95'][0])} to {signed(g['ci95'][1])}) & {g['better']} / {g['worse']}\\\\")
     return out
 
@@ -247,7 +260,7 @@ TABLES = {"census": table_census, "steps": table_steps, "final": table_final, "p
 RESULTS = ("rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test",
            "rules_test", "blind_test", "blind_test_verify", "wide_test_verify", "standard_suites", "physical_search", "time_search", "follow_up", "quspect_steps",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford_t", "census_search", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "alternatives",
-           "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary", "fallback_check")
+           "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary", "fallback_check", "kingston_known_summary", "kingston_known_circuits")
 
 
 def fill(tex, name, rows):
@@ -505,6 +518,38 @@ def claims_chip(R):
         yield "of the four picked circuits on which ours has more of them, one gained on the first day on the chip and three on the second"
 
 
+def claims_known(R):
+    """The final version on known algorithms on the chip. The numbers without some of the qubits are only in the README."""
+    K, info = R["kingston_known_summary"], {c["key"]: c for c in R["kingston_known_circuits"]["circuits"]}
+    rows, signed = K["circuits"], lambda v: ("$-$" if v < 0 else "") + f"{abs(v):.3f}"
+    gain = lambda part: [r["gain"] for r in part]
+    span = lambda x: f"{signed(x[0])} ({signed(x[1])} to {signed(x[2])})"
+    for part, g in ((rows, K["claim_1"]), ([r for r in rows if r["kind"] == "feedback"], K["claim_2"]), ([r for r in rows if r["kind"] == "plain"], K["plain"])):
+        assert len(part) == g["circuits"] and all(abs(a - b) < 1.5e-3 for a, b in zip(mean_gain(gain(part)), (g["mean_gain"], *g["ci95"])))
+    s = K["ibm_schedule"]["final"]
+    if s["shorter"] == s["circuits"] == 40:
+        yield f"ours is shorter on all 40 and takes {s['ratio']:.2f} times as long ({s['ci95'][0]:.2f} to {s['ci95'][1]:.2f})"
+    o3 = st.mean(r["quality_o3"] for r in rows)
+    yield f"The mean quality rises from {o3:.3f} to {o3 + K['claim_1']['mean_gain']:.3f}"
+    fed = [r for r in rows if r["kind"] == "feedback"]
+    none, kept = [r for r in fed if not info[r["key"]]["if_else"]["final"]], [r for r in fed if info[r["key"]]["if_else"]["final"]]
+    if min(gain(none)) > 0:
+        yield f"On {len(none)} of the {len(fed)} ours has no feed-forward left, because gates replace it, and is better on all {len(none)}; on the other {len(kept)} the mean gain is {span(mean_gain(gain(kept)))}"
+    a, b = K["step"]["answers"], K["step"]["ibm_schedule"]
+    yield f"The step changed {a['circuits']} of the {len(rows)} circuits and made them {less(b['ratio'])} shorter on IBM's schedule, but the answers did not get better: the mean change is {span((a['mean_gain'], *a['ci95']))}"
+    step = sorted((r["step"], r["key"]) for r in rows if r["step"])
+    assert "tfim" in step[0][1]
+    yield f"One Ising circuit lost {-step[0][0]:.2f}; without it, a choice made after the results were seen, the change is {span(mean_gain([r["step"] for r in rows if r["step"] and r["key"] != step[0][1]]))}"
+    more = [r for r in rows if r["cz"]["final"] > r["cz"]["o3"]]
+    if min(gain(more)) > 0:
+        yield f"ours was better on all {len(more)} known algorithms on which it has more of them"
+    readme(R, "and +0.058 (0.019 to 0.097) with feed-forward")
+    readme(R, "and +0.055 (0.017 to 0.096) for the 18 with feed-forward")
+    yield "holds without its three largest values (0.058, 0.019 to 0.097) and without the passes on a suspicious group of qubits (0.055, 0.017 to 0.096)"
+    design = {c["key"] for c in R["final_21_circuits"] if c["group"] == "design"}
+    yield f"{['none', 'one', 'two', 'three', 'four'][sum(r['key'] in design for r in rows)]} of them belong to the design set"
+
+
 def claims_checks(R):
     """Legal outputs and simulations."""
     B = R["fallback_check"]
@@ -555,7 +600,7 @@ def check(R):
     tex = (HERE / "report.tex").read_text(encoding="utf-8")
     flat = " ".join(tex.split())
     found, missing = 0, []
-    for claim in (*claims(R), *claims_steps(R), *claims_final(R), *claims_tests(R), *claims_chip(R), *claims_checks(R), *claims_schedule(R)):
+    for claim in (*claims(R), *claims_steps(R), *claims_final(R), *claims_tests(R), *claims_chip(R), *claims_known(R), *claims_checks(R), *claims_schedule(R)):
         if claim in flat:
             found += 1
         else:
