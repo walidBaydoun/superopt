@@ -95,11 +95,12 @@ def fig_quspect(plt, R):
     return fig
 
 
-def t_half(values):
-    """Half-width of the 95% t interval of the mean."""
-    from scipy.stats import t
-    n = len(values)
-    return float(t.ppf(0.975, n - 1) * st.stdev(values) / math.sqrt(n))
+def by_family(R, cuts):
+    """(mean, half of the 95% interval with whole families as units) of {circuit: cut}."""
+    sys.path.insert(0, str(HERE.parents[1] / "experiments" / "v2"))
+    from family_interval import mean_ci
+    family = {c["key"]: c["family"] for c in R["final_21_circuits"]}
+    return mean_ci(list(cuts.values()), [family[k] for k in cuts])
 
 
 # ---------------------------------------------------------------- tables
@@ -142,10 +143,10 @@ def table_final(R):
             g, arm, k = t["all with conditionals"], "option", None
         elif isinstance(k, tuple):
             keys = {c["key"] for c in R["final_21_circuits"] if c["set"] in ("dynamic", "conditionals", "if_option")}
-            mine = [v for c, v in final_cuts(R).items() if c in keys]
+            mine = {c: v for c, v in final_cuts(R).items() if c in keys}
             assert len(mine) == sum(t[x]["circuits"] for x in k)
             cz = lambda a: sum(t[x]["cz"][a] * t[x]["circuits"] for x in k) / len(mine)
-            g = {"circuits": len(mine), "final": {"cut": (st.mean(mine), t_half(mine))}, "cz": {"o3": cz("o3"), "final": cz("final")}}
+            g = {"circuits": len(mine), "final": {"cut": by_family(R, mine)}, "cz": {"o3": cz("o3"), "final": cz("final")}}
         else:
             g = t[k]
         own = "" if k is None else pm(R["rules_search"]["groups"]["three dynamic sets" if isinstance(k, tuple) else k]["own"]["cut"])
@@ -185,9 +186,9 @@ def readme(R, fragment):
 def table_planned(R):
     C, T = R["clock_check"], R["if_option_test"]
     crit = C["critical"]["repeated"]["groups"]
-    readme(R, "R = 0.972, 95% interval 0.958 to 0.985. 2.1 is shorter on 33 circuits and longer on 3")
-    readme(R, "on 44 both compile to the same circuit and 1 is a tie")
-    ibm = {"circuits": 81, "ratio": 0.972, "ci95": (0.958, 0.985), "win": 33, "tie": 45, "loss": 3}
+    x = R["ibm_schedules"]["choice"]["v21"]
+    assert x["verdict"] == "holds"
+    ibm = {**x, "win": x["won"], "tie": x["circuits"] - x["won"] - x["lost"], "loss": x["lost"]}
     assert C["wide"]["repeated"]["verdict"] == "holds" and all(C["parity"]["repeated"]["verdict"].values()) and set(C["critical"]["repeated"]["verdict"].values()) == {"holds"}
     option, against = T["claim_1_new_against_v21_same_compile_time"]["all"], T["claim_2_new_against_qlin"]["all"]
     assert option["verdict"] == "clearly better" and against["verdict"] == "holds"
@@ -260,7 +261,7 @@ TABLES = {"census": table_census, "steps": table_steps, "final": table_final, "p
 RESULTS = ("rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test",
            "rules_test", "blind_test", "blind_test_verify", "wide_test_verify", "standard_suites", "physical_search", "time_search", "follow_up", "quspect_steps",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford_t", "census_search", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "alternatives",
-           "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary", "fallback_check", "kingston_known_summary", "kingston_known_circuits")
+           "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary", "fallback_check", "kingston_known_summary", "kingston_known_circuits", "ibm_schedules", "order_effect", "order_check_circuits", "blind_test_rows")
 
 
 def fill(tex, name, rows):
@@ -358,8 +359,8 @@ def claims_steps(R):
     yield f"On the {o['circuits']} suite circuits outside the design set the rules and the search save {cutm(o['rules']['cut'])} and all our steps {cutm(o['own']['cut'])}"
     designed = {x["family"] for x in c.values() if x["group"] == "design"}
     new = [k for k in o_keys(c) if c[k]["family"] not in designed]
-    vals = [[cut[a][k] for k in new] for a in ("rules", "own")]
-    yield f"On the {len(new)} of them from families of which no width was used for the design it is {cutm((st.mean(vals[0]), t_half(vals[0])))} and {cutm((st.mean(vals[1]), t_half(vals[1])))}, with medians of {st.median(vals[0]):.1f}\\% and {st.median(vals[1]):.1f}\\%"
+    vals = [{k: cut[a][k] for k in new} for a in ("rules", "own")]
+    yield f"On the {len(new)} of them from families of which no width was used for the design it is {cutm(by_family(R, vals[0]))} and {cutm(by_family(R, vals[1]))}, with medians of {st.median(vals[0].values()):.1f}\\% and {st.median(vals[1].values()):.1f}\\%"
     s, b = t["suite"], t["blind"]
     yield f"O3 then saves {cutm(s['o3_time']['cut'])} on the suite, where the rules and the search save {cutm(s['rules']['cut'])}, and {cutm(b['o3_time']['cut'])} against {cutm(b['rules']['cut'])} on the circuits of the blind test"
     sl, bl = (g["rules_against_o3_time"]["shorter_same_longer"] for g in (s, b))
@@ -394,20 +395,27 @@ def claims_final(R):
                  f"shortens the {t['all']['circuits']} circuits by {cutm(everything)}"):
         yield text
     yield f"The {t['all']['circuits']} circuits, of up to {max(x['qubits_used'] for x in c.values())} qubits"
+    timed = [x for x in R["final_21_rows"] if "o3_time" in x]
+    capped = [x["key"] for x in timed if x["o3_time"]["runs"] == 300]
+    yield f"The limit of 300 applied in {len(capped)} of the {len(timed)} runs, on {len(set(capped))} circuits"
     if a["loss"] == 1 and [k for k, v in cuts.items() if v < -0.05] == ["dynamic_qiskit_qiskit_random_7_0"]:
         yield f"It is shorter than O3 on {a['win']}, equal on {a['tie']} and longer on one, \\texttt{{qiskit\\_random\\_7\\_0}}"
     if max(F["cut_by_seed"].values()) - min(F["cut_by_seed"].values()) < 0.2 and len(F["seeds"]) == 3:
         yield "The three seeds differ by less than 0.2 points"
     readme(R, "The mean cut over all circuits was 42.6% before and is 42.8% now")
     ghz = [r["final"]["ns"] / 1000 for r in sorted(R["final_21_rows"], key=lambda r: r["seed"]) if r["key"] == "mqt_ghz_dynamic_128"]
-    yield f"from 42.6\\% to {everything[0]:.1f}\\%. Nearly all of the gain is on two GHZ programs"
+    yield "from 42.6\\% to 42.8\\%, with the times as written. Nearly all of the gain is on two GHZ programs"
     yield f"its circuits take {ghz[0]:.1f}, {ghz[1]:.1f} and {ghz[2]:.1f}~$\\mu$s"
     outside = [k for k, x in c.items() if x["set"] == "suite" and x["group"] == "outside"]
     designed = {x["family"] for x in c.values() if x["group"] == "design"}
-    new = [cuts[k] for k in outside if c[k]["family"] not in designed]
+    new = {k: cuts[k] for k in outside if c[k]["family"] not in designed}
     yield f"On the {len(outside)} suite circuits outside the design set the cut is {cutm(t['suite, outside the design set']['final']['cut'])}"
-    yield f"{len(new)} come from families of which no width was used for the design; their cut is {cutm((st.mean(new), t_half(new)))}, with a median of {st.median(new):.1f}\\%"
-    blind = R["blind_test"]["cut_against_o3"]["all"]["cut"]
+    yield f"{len(new)} come from families of which no width was used for the design; their cut is {cutm(by_family(R, new))}, with a median of {st.median(new.values()):.1f}\\%"
+    first = {}
+    for x in (x for x in R["blind_test_rows"] if "ours" in x and "o3" in x):
+        first.setdefault(x["key"], []).append(100 * (1 - x["ours"]["ns"] / x["o3"]["ns"]))
+    blind = by_family(R, {k: st.mean(v) for k, v in first.items()})
+    assert abs(blind[0] - R["blind_test"]["cut_against_o3"]["all"]["cut"][0]) < 0.02
     yield f"an earlier version saved {blind[0]:.1f}\\% in a blind test"
     yield f"the cut was {cutm(blind)} on {R['blind_test']['circuits']} circuits; the final version reaches {cutm(t['blind']['final']['cut'])} on them"
     dyn = t["suite, with conditionals"]
@@ -502,11 +510,10 @@ def claims_chip(R):
     for fragment in ("without the 8 circuits that touched qubit 79 the gain is +0.026 (0.004 to 0.052); with only the first day for those 8 it is +0.020 (-0.001 to 0.043)",
                      "On IBM's own schedule ours are shorter on all 38 circuits that ran: 30% on average without feed-forward, 26% with it",
                      "six circuits with feed-forward, five of O3's and one of ours, lost more than 0.2 against the first day, and all six were placed on qubit 79",
-                     "61 compiled circuits that the model was not built from", "The test: 114 compiled circuits from 67 new inputs"):
+                     ):
         readme(R, fragment)
     yield "Without the eight circuits that touched this qubit the gain is 0.026 (0.004 to 0.052); with only the first day for these eight it is 0.020 ($-$0.001 to 0.043)"
     yield "ours is shorter on all 38 that differ from O3's, by 30\\% on average without feed-forward and 26\\% with it"
-    yield "The first version failed on 61 circuits. The corrected one passed on 114 others"
     ibm = {}
     for r in R["kingston_run_results"]["rows"]:
         ibm.setdefault(r["key"], {}).setdefault(r["arm"], []).append(r["ibm_us"])
@@ -585,7 +592,7 @@ def claims_checks(R):
 
 
 def claims_schedule(R):
-    """The model's times against IBM's own schedules for the same compiled circuits."""
+    """The model's times against IBM's own schedules for the same compiled circuits, and the two orders."""
     runs = {(r["key"], r["arm"], r["seed"]): r for r in R["kingston_run_results"]["rows"]}
     plain = [r for r in runs.values() if r["job"] == "ordinary"]
     off = max(abs(r["ibm_us"] / r["model_us"] - 1) for r in plain)
@@ -593,6 +600,22 @@ def claims_schedule(R):
     ising = [r for (key, arm, _), r in runs.items() if "tfim" in key and arm == "o3"]
     model, ibm = (st.mean(r[x] for r in ising) for x in ("model_us", "ibm_us"))
     yield f"it gives {model:.1f}~$\\mu$s and IBM's schedule {ibm:.1f}~$\\mu$s"
+    I, E = R["ibm_schedules"], R["order_effect"]
+    if (I["timing_test"]["verdict"], I["timing_test_2"]["verdict"], I["order_check"]["claim_1"], I["order_check"]["claim_2"]) == ("fails", "holds", "fails", "fails"):
+        yield f"The first version failed on {I['timing_test']['model']['circuits']} circuits. The corrected one passed on {I['timing_test_2']['model']['circuits']} others"
+        yield "passed one of three tests"
+    c, a, w, o = (I["order_check"][k] for k in ("changed", "alike", "model_written", "model_sorted"))
+    yield f"with the {c['pairs']} circuits whose order matters most by the model and {a['pairs']} others, each in both orders. It failed"
+    yield f"sorting shortens the {c['pairs']} by {c['cut_predicted']:.0f}\\%, and on IBM's schedule it is {c['cut_on_ibm']:.0f}\\%, with {c['shorter_on_ibm']} of the {c['pairs']} shorter"
+    yield f"(mean error {100 * w['mean']:.0f}\\%); once sorted the mean error is {100 * o['mean']:.1f}\\%, with {100 * o['within_5_percent']:.0f}\\% of the circuits within 5\\%"
+    ours, chip = E["cut_against_o3"], E["cut_against_o3_with_ibm_times"]
+    yield (f"our cut against O3 on {ours['circuits']} circuits with feed-forward is {chip['written'][0]:.1f}\\% as written, where the model says {ours['written'][0]:.1f}\\%, "
+           f"and {chip['two_orders'][0]:.1f}\\% with the shorter of two orders, where it says {ours['two_orders'][0]:.1f}\\%")
+    if max(E[a]["saved_more_by_the_best_of_all_orders"] for a in ("o3", "final", "qlin")) < 0.35:
+        yield "over up to ten others the shortest is at most 0.3\\% shorter on average"
+    sent = [c for c in R["order_check_circuits"]["circuits"] if c["job"] == "expressions"]
+    if not I["order_check"]["refused"]:
+        yield f"the chip accepted all {2 * len(sent)} such circuits that we sent"
 
 
 def check(R):
