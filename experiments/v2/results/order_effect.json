@@ -44,55 +44,58 @@
  ],
  "o3": {
   "circuits": 182,
-  "saved_by_two_orders": 10.71,
-  "saved_more_by_the_best_of_all_orders": 0.33
+  "saved_by_the_time_order": 3.3,
+  "saved_more_by_the_best_of_all_orders": 0.94
  },
  "final": {
   "circuits": 173,
-  "saved_by_two_orders": 2.8,
-  "saved_more_by_the_best_of_all_orders": 0.32
+  "saved_by_the_time_order": -2.01,
+  "saved_more_by_the_best_of_all_orders": 2.69
  },
  "qlin": {
   "circuits": 159,
-  "saved_by_two_orders": 3.45,
-  "saved_more_by_the_best_of_all_orders": 0.12
+  "saved_by_the_time_order": 0.45,
+  "saved_more_by_the_best_of_all_orders": 0.64
  },
  "cut_against_o3": {
   "circuits": 173,
   "written": [
-   42.89,
-   7.12
+   39.89,
+   5.49
   ],
-  "two_orders": [
-   38.07,
-   5.24
+  "time_order": [
+   36.81,
+   5.58
   ],
   "best_of_all_orders": [
-   38.19,
-   5.23
+   38.4,
+   5.22
   ]
  },
  "cut_against_o3_with_ibm_times": {
-  "circuits_of_o3_on_the_chip": 48,
-  "of_ours": 23,
+  "circuits_of_o3_on_the_chip": 80,
+  "of_ours": 40,
   "written": [
-   39.94,
-   5.52
+   40.02,
+   5.57
   ],
-  "two_orders": [
-   38.28,
-   5.19
+  "time_order": [
+   36.83,
+   5.55
   ]
  },
  "longer_than_o3": {
   "written": [
    "dynamic_qiskit_qiskit_random_7_0"
   ],
-  "two_orders": []
+  "time_order": [
+   "blind_qlin_dynamarq_repetition3_0",
+   "dynamic_pennylane_pennylane_lookup_4"
+  ]
  },
  "changed_by_more_than_5_percent": {
-  "circuits": 47,
-  "written": 52.3,
-  "two_orders": 34.6
+  "circuits": 31,
+  "written": 48.3,
+  "time_order": 39.9
  }
 }

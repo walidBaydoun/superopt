@@ -3118,7 +3118,8 @@ claims are judged on the first. The docstring has all rules. If claim 1 fails, t
   bits are written between them, and IBM merges most of these: it runs level 3's fanout on 12 qubits in 8.4 us as written, the model says 34.1. The 58 circuits were picked because the model says that
   their order matters, so its errors as written collect here. In the earlier tests (Sections 16.19 and 16.20) few circuits were like this.
 * **What it does to the comparison** (`order_effect.py`, 173 circuits, seed 0; IBM's time where the circuit ran, the model's elsewhere): our cut against level 3 is 39.9% as written, where the model
-  says 42.9%, and 38.3% with the quicker of two orders, where the model says 38.1%. So the published times as written favoured us, and the times with two orders agree with the chip.
+  says 42.9%, and 38.3% with the quicker of two orders, where the model says 38.1%. So the published times as written favoured us, and the times with two orders agree with the chip. (With the model
+  before its second correction; Section 16.29 has these numbers with the present one.)
 * **Not known**: whether IBM's compiler changed between the earlier tests and this one. The circuits of the earlier jobs were not run again.
 
 ### 16.29 The corrected model of IBM's schedule, on circuits it was not corrected with (`clock_test.py`)
@@ -3152,7 +3153,8 @@ of the model differ by more than 2%. 10 shots each, about 5 s of chip time, for 
 
 If claim 1 holds, the paper's circuits with feed-forward are timed by this model in the quicker order. If it fails, they are timed in time order only, and the paper states both failed tests.
 
-**Result.** IBM refused one of the 146 circuits (`iqft_5` of level 3), so there are 145. (`results/ibm_schedules/clock_*`, summary under `clock_test` in `results/ibm_schedules.json`.)
+**Result.** IBM took all 146 circuits. For one (`iqft_5` of level 3) its schedule lacks the preparation steps from which the length is counted, so the summary has 145 and lists it as refused. Counted
+from where all others begin it takes 13.96 us, against 13.84 by the model; with it 87.7% are within 5%, and the verdict stays. (`results/ibm_schedules/clock_*`, summary under `clock_test` in `results/ibm_schedules.json`.)
 
 | 145 circuits | mean error | within 5% | largest | mean error of the earlier model |
 |---|---|---|---|---|
@@ -3168,6 +3170,8 @@ If claim 1 holds, the paper's circuits with feed-forward are timed by this model
   than the written one (16 of 145 more than 0.5% shorter, 37 longer, by up to 23%). That the model is accurate there was no claim of this test, only its result.
 * **The comparison**: for the 59 programs with both versions, ours are 12.5% shorter than level 3's on IBM's schedule in the order that the model picks (the model says 13.3%), and 10.8% in time order
   (the model says 11.0%).
+* **The final comparison of Section 16.25 before the change** (`order_effect.py`, 173 circuits, seed 0; IBM's time where the circuit ran in one of the two jobs, the model's elsewhere): our cut against
+  level 3 is 40.0% as written and 36.8% in time order; by the model alone 39.9% and 36.8%. The search had not chosen these outputs for the time order. It costs ours 2.0% on average and saves level 3 3.3%.
 * **IBM's compiler did not change**: the two circuits of an earlier day that were run again have the same length to within 0.01 us.
 
 ## 17. Limitations

@@ -261,7 +261,7 @@ TABLES = {"census": table_census, "steps": table_steps, "final": table_final, "p
 RESULTS = ("rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test",
            "rules_test", "blind_test", "blind_test_verify", "wide_test_verify", "standard_suites", "physical_search", "time_search", "follow_up", "quspect_steps",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford_t", "census_search", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "alternatives",
-           "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary", "fallback_check", "kingston_known_summary", "kingston_known_circuits", "ibm_schedules", "order_effect", "order_check_circuits", "blind_test_rows")
+           "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary", "fallback_check", "kingston_known_summary", "kingston_known_circuits", "ibm_schedules", "order_effect", "order_check_circuits", "clock_test_circuits", "blind_test_rows")
 
 
 def fill(tex, name, rows):
@@ -601,21 +601,24 @@ def claims_schedule(R):
     model, ibm = (st.mean(r[x] for r in ising) for x in ("model_us", "ibm_us"))
     yield f"it gives {model:.1f}~$\\mu$s and IBM's schedule {ibm:.1f}~$\\mu$s"
     I, E = R["ibm_schedules"], R["order_effect"]
-    if (I["timing_test"]["verdict"], I["timing_test_2"]["verdict"], I["order_check"]["claim_1"], I["order_check"]["claim_2"]) == ("fails", "holds", "fails", "fails"):
+    if (I["timing_test"]["verdict"], I["timing_test_2"]["verdict"], *(I[k][c] for k in ("order_check", "clock_test") for c in ("claim_1", "claim_2"))) == ("fails", "holds", *4 * ["fails"]):
         yield f"The first version failed on {I['timing_test']['model']['circuits']} circuits. The corrected one passed on {I['timing_test_2']['model']['circuits']} others"
-        yield "passed one of three tests"
-    c, a, w, o = (I["order_check"][k] for k in ("changed", "alike", "model_written", "model_sorted"))
-    yield f"with the {c['pairs']} circuits whose order matters most by the model and {a['pairs']} others, each in both orders. It failed"
-    yield f"sorting shortens the {c['pairs']} by {c['cut_predicted']:.0f}\\%, and on IBM's schedule it is {c['cut_on_ibm']:.0f}\\%, with {c['shorter_on_ibm']} of the {c['pairs']} shorter"
-    yield f"(mean error {100 * w['mean']:.0f}\\%); once sorted the mean error is {100 * o['mean']:.1f}\\%, with {100 * o['within_5_percent']:.0f}\\% of the circuits within 5\\%"
-    ours, chip = E["cut_against_o3"], E["cut_against_o3_with_ibm_times"]
-    yield (f"our cut against O3 on {ours['circuits']} circuits with feed-forward is {chip['written'][0]:.1f}\\% as written, where the model says {ours['written'][0]:.1f}\\%, "
-           f"and {chip['two_orders'][0]:.1f}\\% with the shorter of two orders, where it says {ours['two_orders'][0]:.1f}\\%")
-    if max(E[a]["saved_more_by_the_best_of_all_orders"] for a in ("o3", "final", "qlin")) < 0.35:
-        yield "over up to ten others the shortest is at most 0.3\\% shorter on average"
+        yield "passed one of four tests"
+    c, w, t = I["order_check"]["changed"], I["order_check"]["model_written"], I["clock_test"]
+    error = st.mean(abs(x["predicted_us"][x["chosen"]] / x["ibm_us"][x["chosen"]] - 1) for x in t["table"])       # rounded once
+    yield (f"sorting should have shortened {c['pairs']} circuits by {c['cut_predicted']:.0f}\\%, and on IBM's schedule it was {c['cut_on_ibm']:.0f}\\%, "
+           f"with {c['shorter_on_ibm']} of the {c['pairs']} shorter")
+    yield f"than the model did (mean error {100 * w['mean']:.0f}\\%)"
+    yield f"tested it on {t['used']['circuits']} compiled circuits of programs that had never been on the chip"
+    yield f"the mean error is {100 * error:.1f}\\%, but only {100 * t['used']['within_5_percent']:.1f}\\% of the circuits are within 5\\%"
+    yield f"In time order the mean error is {100 * t['sorted']['mean']:.1f}\\%, with {100 * t['sorted']['within_5_percent']:.0f}\\% of the circuits within 5\\%"
+    chip = E["cut_against_o3_with_ibm_times"]
+    yield (f"our cut against O3 on {E['cut_against_o3']['circuits']} circuits with feed-forward is {chip['written'][0]:.1f}\\% as written "
+           f"and {chip['time_order'][0]:.1f}\\% in time order")
     sent = [c for c in R["order_check_circuits"]["circuits"] if c["job"] == "expressions"]
     if not I["order_check"]["refused"]:
-        yield f"the chip accepted all {2 * len(sent)} such circuits that we sent"
+        more = sum(c["job"] == "expressions" and 2 - c["same"] for c in R["clock_test_circuits"]["circuits"])
+        yield f"the chip accepted all {2 * len(sent) + more} such circuits that we sent"
 
 
 def check(R):
