@@ -60,7 +60,7 @@ the other qubits wait for that result. Our compiler finds an equal circuit that 
 2. **Prove them.** Each rule is checked in exact integer arithmetic, with no rounding.
 3. **Compile.** Apply the rules, place the circuit on the chip, apply them again, and rebuild the slowest path. Every choice is made by the scheduled time on the chip.
 
-It also uses methods of two other compilers, each with a proof: rewrites by parities (quspect) and gates in place of acting on a measured bit (qlin).
+It also uses methods of two other compilers: rewrites by parities (quspect) and gates in place of acting on a measured bit (qlin).
 Without them the average saving is 35.9%.
 
 ## Work on the code
