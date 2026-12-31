@@ -69,7 +69,7 @@ Without them the average saving is 35.9%.
 ## Work on the code
 
 ```bash
-git clone -b superopt2.1 https://github.com/walidBaydoun/superopt.git
+git clone -b superopt2.0 https://github.com/walidBaydoun/superopt.git
 cd superopt
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate

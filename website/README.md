@@ -35,7 +35,7 @@ queue), `DEMO_MEMORY_MB` (3000), `DEMO_SECONDS_A_DAY` (2400 seconds of compiling
 With an [Azure for Students](https://azure.microsoft.com/en-us/free/students/) account, open [Cloud Shell](https://shell.azure.com), choose Bash, and run:
 
 ```bash
-git clone -b claude/project-thread-50vzl7 https://github.com/walidBaydoun/superopt.git
+git clone -b superopt2.0 https://github.com/walidBaydoun/superopt.git
 bash superopt/website/deploy_azure.sh
 ```
 
@@ -49,7 +49,7 @@ You need a Google Cloud project with billing on. In [Cloud Shell](https://shell.
 
 ```bash
 gcloud config set project YOUR_PROJECT_ID
-git clone -b claude/project-thread-50vzl7 https://github.com/walidBaydoun/superopt.git
+git clone -b superopt2.0 https://github.com/walidBaydoun/superopt.git
 bash superopt/website/deploy.sh
 ```
 

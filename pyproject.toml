@@ -35,7 +35,7 @@ dependencies = [
 
 [project.urls]
 Repository = "https://github.com/walidBaydoun/superopt"
-Results = "https://github.com/walidBaydoun/superopt/blob/superopt2.1/experiments/v2/README.md"
+Results = "https://github.com/walidBaydoun/superopt/blob/superopt2.0/experiments/v2/README.md"
 
 [tool.setuptools]
 packages = ["superopt", "superopt.native", "superopt.data"]
