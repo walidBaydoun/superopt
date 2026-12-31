@@ -2902,7 +2902,7 @@ Sections 16.7, 16.9, 16.10 and 16.14 (seed 0). Circuits with conditionals (`gate
 set of numbers for one version: 2.1 with the step on the slowest path (`critical=True`), and for programs with a conditional also `gates=4, feedforward=True`. On the 615 circuits of all tests its outputs are 42.8% shorter than O3's on average, and on the
 370 circuits that quspect ran they take 0.765 times as long as quspect's. All times are modeled.
 
-**The chip tests do not cover this version.** On both days of Section 16.22 the chip ran 2.1 without the option for conditionals (Section 16.23) and without the step on the slowest path (Section 16.24). Whether these two give better answers was not measured.
+**The chip tests do not cover this version.** On both days of Section 16.22 the chip ran 2.1 without the option for conditionals (Section 16.23) and without the step on the slowest path (Section 16.24). Whether these two give better answers was not measured. The final version, with the step and without the option, ran later (Section 16.27).
 
 **A mistake in the clock, found during this run.** Some rules turn a CNOT whose control is measured next into a measurement and an X that depends on the bit. So a program without a conditional can come out with one. The usual clock lets such conditionals overlap
 freely, but IBM's schedule does not (Section 16.17), so the times of these outputs were too short, and the search chose by them. Now `search_times(feedforward=True)` compiles such a program again without these rules. In four programs of the dynamic test (`color_code_3_2`, `3_3`,
@@ -3048,9 +3048,9 @@ Cut against O3 with the same seed in %, mean over the circuits ± 95%:
 
 ### 16.27 The final version on known algorithms, on the real chip (`kingston_known.py`)
 
-**Status: prepared, not run.** The rules were pushed before the circuits were chosen (9cfc67d; 5 lines were added before any was chosen, so that a program with 1,950 conditionals does not block the choice).
+**Status: ran on 2026-12-30 and 2026-12-31, and both claims held.** The step on the slowest path alone shows no better answers. The rules were pushed before the circuits were chosen (9cfc67d; a line was added before any was chosen, so that a program with 1,950 conditionals does not block the choice), and the circuits before the first run (410de9e).
 
-No chip run so far has the step on the slowest path, and the 40 circuits that nobody picked (Section 16.22) were random. Here a fixed rule takes 40 known algorithms with at most 12 qubits
+No earlier chip run has the step on the slowest path, and the 40 circuits that nobody picked (Section 16.22) were random. Here a fixed rule takes 40 known algorithms with at most 12 qubits
 from the 615 circuits of Section 16.25, 20 with feed-forward, and looks only at the program and at level 3's circuit. Level 3, 2.1 without the step and the final version run next to each other on two days,
 2 x 750 shots each. The second pass of a circuit uses none of the qubits of its first, so one bad spot of the chip cannot spoil both. Claim 1: the mean gain in answer quality of the final version over
 level 3 is above 0 with its whole 95% interval. Claim 2, judged only if 1 holds: the same for the 20 with feed-forward, where Section 16.22 did not show a gain. The script's docstring has all rules.
@@ -3060,6 +3060,27 @@ version is 44% shorter than level 3 without feed-forward and 37% with it (mean o
 error by only 0.01 and 0.001. That is too little for this test, so its effect on the answers has no claim. Estimated chip time: 64 s a day. In the rehearsal
 (`results/kingston_known_rehearsal.json`), a simulation of one day with 100 shots and not a hardware result, the gain is +0.070 (0.042 to 0.102), +0.107 without feed-forward and +0.034 (0.009 to 0.060) with it;
 the 10 circuits where ours has more CZ gates lose 0.025.
+
+**Results**, answer quality of the final version minus level 3's, mean of both days (`results/kingston_known_summary.json` has every circuit; IBM's raw results are not published here):
+
+| | circuits | mean gain | 95% interval | better / worse |
+|---|---:|---:|---|---:|
+| **claim 1: all** | 40 | **+0.118** | 0.084 to 0.154 | 35 / 5 |
+| **claim 2: with feed-forward** | 20 | **+0.088** | 0.042 to 0.133 | 16 / 4 |
+| without feed-forward | 20 | +0.149 | 0.102 to 0.200 | 19 / 1 |
+| ours has more CZ gates than level 3 | 10 | +0.094 | 0.056 to 0.142 | 10 / 0 |
+| the step on the slowest path alone (final minus 2.1 without it), circuits that it changed | 35 | -0.010 | -0.055 to 0.024 | 21 / 14 |
+
+The mean quality is 0.489 for level 3, 0.616 for 2.1 without the step and 0.607 for the final version. On IBM's own schedule the final version is shorter than level 3 on all 40, by 43% on average (ratio 0.568, 0.514 to 0.626), and
+the step shortens the 35 circuits that it changed by 5.4% (0.946, 0.931 to 0.960; 34 shorter, 1 longer).
+
+* **By day**: +0.104 (0.069 to 0.141), then +0.132 (0.095 to 0.171). By pass: +0.134 (0.093 to 0.178) on the best qubits, +0.102 (0.065 to 0.141) on the second-best. The gains of single circuits agree between the days (correlation 0.77; 0.19 in Section 16.22).
+* **The step does not give better answers here.** It loses most on `tfim_3_5`, by 0.58, in all four passes. Without this circuit, a choice made after the data were seen, it is at +0.006 (-0.019 to 0.030). So the gain over level 3 is
+  that of 2.1 as a whole, and the step is a gain in time only.
+* **Checks made after the data were seen.** Without the three largest gains: +0.100 (0.070 to 0.130) for all and +0.058 (0.019 to 0.097) with feed-forward. Runs on physical qubit 149 fell further below the calibration's chance of no error than the others on
+  both days (0.24 against 0.14, then 0.26 against 0.16). Without every pass in which level 3's or the final version's circuit touches qubits 148 to 153: +0.097 (0.065 to 0.131) for the 38 circuits left and +0.055 (0.017 to 0.096) for the 18 with feed-forward.
+* **Day 1 alone, with feed-forward**: +0.107 in the first pass and +0.015 (-0.026 to 0.057) in the second. Day 2: +0.099 and +0.129. So the size of this gain is uncertain.
+* So the supported statement is: better answers than level 3's on small known algorithms, with and without feed-forward. One chip, two days in a row, at most 12 qubits, one compiler seed, and only outputs within IBM's documented rules (`accept`).
 
 ## 17. Limitations
 
