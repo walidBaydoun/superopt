@@ -1,0 +1,146 @@
+{
+ "times_ns": [
+  0,
+  600,
+  1200,
+  2280
+ ],
+ "final": {
+  "circuits": 615,
+  "not_stored": [
+   "blind_veriq_supre_circuit_inst_12x12_10_0",
+   "mqt_cdkm_ripple_carry_adder_128",
+   "mqt_randomcircuit_16",
+   "mqt_vqe_two_local_32",
+   "parity_cnot_phase_aam_48",
+   "parity_random_iqp_34",
+   "parity_real_amplitudes_full_48",
+   "qasmbench_cat_130",
+   "qasmbench_knn_129",
+   "qasmbench_swap_test_115",
+   "qasmbench_swap_test_83",
+   "wide_mqt_full_adder_100",
+   "wide_pennylane_basic_entangler_100",
+   "wide_qiskit_cnot_phase_aam_50",
+   "wide_qiskit_cnot_pmh_50",
+   "wide_qiskit_mcx_2_dirty_kg24_50",
+   "wide_qualtran_comparator_100",
+   "wide_qualtran_controlled_add_100",
+   "wide_qualtran_less_than_constant_100"
+  ],
+  "with_a_copy": 4,
+  "mean_cut_by_time_of_a_copy": [
+   41.18,
+   41.18,
+   41.17,
+   41.16
+  ],
+  "longer_than_o3": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "per_circuit": {
+   "dynamic_textbook_random_blocks_8_3": {
+    "copies": 1,
+    "ns": [
+     5782.0,
+     5782.0,
+     6360.0,
+     7440.0
+    ],
+    "row_ns": 5782.0,
+    "o3_ns": 12734.0
+   },
+   "mqt_ghz_dynamic_128": {
+    "copies": 1,
+    "ns": [
+     9174.0,
+     9174.0,
+     9174.0,
+     9174.0
+    ],
+    "row_ns": 9174.0,
+    "o3_ns": 39568.0
+   },
+   "mqt_ghz_dynamic_32": {
+    "copies": 1,
+    "ns": [
+     6302.0,
+     6302.0,
+     6302.0,
+     6302.0
+    ],
+    "row_ns": 6302.0,
+    "o3_ns": 8230.0
+   },
+   "mqt_ghz_dynamic_64": {
+    "copies": 1,
+    "ns": [
+     6954.0,
+     6954.0,
+     6954.0,
+     6954.0
+    ],
+    "row_ns": 6954.0,
+    "o3_ns": 11122.0
+   }
+  }
+ },
+ "option": {
+  "circuits": 180,
+  "not_stored": [
+   "qasmbench_cc_151",
+   "qasmbench_cc_64"
+  ],
+  "with_a_copy": 3,
+  "mean_cut_by_time_of_a_copy": [
+   48.39,
+   48.37,
+   48.35,
+   48.3
+  ],
+  "longer_than_o3": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "per_circuit": {
+   "dynamic_textbook_random_blocks_8_3": {
+    "copies": 1,
+    "ns": [
+     4944.0,
+     5360.0,
+     5960.0,
+     7040.0
+    ],
+    "row_ns": 5360.0,
+    "o3_ns": 12734.0
+   },
+   "mqt_ghz_dynamic_128": {
+    "copies": 1,
+    "ns": [
+     9174.0,
+     9174.0,
+     9174.0,
+     9174.0
+    ],
+    "row_ns": 9174.0,
+    "o3_ns": 39568.0
+   },
+   "mqt_ghz_dynamic_32": {
+    "copies": 1,
+    "ns": [
+     6302.0,
+     6302.0,
+     6302.0,
+     6302.0
+    ],
+    "row_ns": 6302.0,
+    "o3_ns": 8230.0
+   }
+  }
+ }
+}
