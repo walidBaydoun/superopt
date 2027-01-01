@@ -2835,6 +2835,12 @@ run again with all seeds (`if_option_fixed.py`, 108 runs, no error, no refused r
 Of the earlier tests' stored inputs, 15 circuits have a two-qubit gate inside a conditional (14 of Section 16.10, 1 of the blind test). Compiled before and after the fixes with seeds 0 to 2 (the blind test's circuit with seed 0 only), only `random_dynamic_8`
 changes, by 0.6% in one seed of three. `feedforward_time.length` still cannot time a conditional inside a conditional, so `feedforward=True` stops on such a program (`qlin_hand_decode_reset`).
 
+**Repeated in time order on 2026-12-31 and 2027-01-01** (`--part run --sorted`, `results/if_option_test_sorted.json`), after all results had been seen, because the time of a circuit with feed-forward depends on the
+order of independent instructions and both chip checks of the order failed (Sections 16.28 and 16.29). Every arm was compiled again with the present code and timed in time order by the corrected clock. By the same rules both verdicts stay:
+option / 2.1 at the same compile time 0.776 (0.722 to 0.825), 28 / 16 / 14, without the family that helps most 0.789, **clearly better**; option / qlin 0.583 (0.543 to 0.625), 57 / 1 / 0, **holds**. At the same compile time as qlin 0.623
+(0.577 to 0.670), and plain 2.1 / qlin 0.759 (0.701 to 0.824), 53 / 2 / 3. On the 15 arithmetic circuits option / 2.1 is 0.547 (0.493 to 0.603). The mean cuts against O3 are 26.7% for 2.1, 43.1% with the option and 7.1% for qlin, with
+50.6, 54.6 and 60.0 CZ gates against O3's 54.7. None of the 174 runs failed, all outputs are legal, and the 521 that were simulated agree with their programs to 1.3e-9. The compile times were taken on a machine that ran other jobs beside.
+
 ### 16.24 The slowest path, built again (`critical_test.py`)
 
 **Correction, 2026-12-30:** 137 outputs of 63 circuits were timed too short (Section 16.25). With those runs repeated all three claims hold: 0.931 (0.920 to 0.942), 0.937 (0.911 to 0.959) and 0.938 (0.926 to 0.948).
