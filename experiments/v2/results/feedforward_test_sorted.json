@@ -1,0 +1,38 @@
+{
+ "runs": 150,
+ "errors": [],
+ "not_legal": [],
+ "simulated_outputs": 78,
+ "largest_distance": 0.3147162434873082,
+ "cut_against_o3": {
+  "v21": 37.86,
+  "v21_normal": 19.75,
+  "qlin": 20.04
+ },
+ "v21_against_qlin": {
+  "circuits": 50,
+  "families": 30,
+  "ratio": 0.7322,
+  "ci95": [
+   0.6564,
+   0.8116
+  ],
+  "win": 45,
+  "tie": 5,
+  "loss": 0,
+  "verdict": "holds"
+ },
+ "v21_normal_against_qlin": {
+  "circuits": 50,
+  "families": 30,
+  "ratio": 1.0347,
+  "ci95": [
+   0.8834,
+   1.2081
+  ],
+  "win": 29,
+  "tie": 5,
+  "loss": 16,
+  "verdict": "fails"
+ }
+}

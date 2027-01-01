@@ -2727,6 +2727,11 @@ on 44 both compile to the same circuit and 1 is a tie. The model had predicted 0
 
 So the claim of Section 16.10 stands for the main version. Without the gates option ours is not shown to be shorter than qlin's.
 
+**Repeated in time order on 2026-12-31** (`--part sorted`, `results/feedforward_test_sorted.json`), after all results had been seen, because the time of a circuit with feed-forward depends on the order
+of independent instructions and both chip checks of the order failed (Sections 16.28 and 16.29). Every compiler's circuit is written and timed in time order, by the corrected clock. As in the first run, 2.1 is without the step on
+the slowest path. The main version takes 0.732 (0.656 to 0.812) times as long as qlin's, 45 / 5 / 0, so the verdict stays. Without the gates option 1.035 (0.883 to 1.208), 29 / 5 / 16. The mean cuts against O3 are 37.9% for the main
+version, 19.8% without the gates option and 20.0% for qlin. No run of the 150 failed. The claim on IBM's own schedules above is not touched by this.
+
 * **Simulation:** of 422 outputs of seed 0 (inputs with up to 11 qubits), 418 give the exact answers of their input from a random start state. The other 4 are `random_dynamic_8`, which is right only from |0>,
   where the device starts (Section 16.10).
 * **Circuits without a conditional:** 10 of 10 come out the same with and without the option.
@@ -3015,13 +3020,13 @@ runs) and 16.15 (14 runs) have a few such outputs and were not repeated.
 
 ### 16.26 The rules and the search alone, and with our own router and slowest-path step (`rules_search.py`)
 
-**Status: ran on 2026-12-30 with one seed on the 615 circuits of Section 16.25. This is no new evidence for a claim:** the circuits were used before, and the first search was designed on 60 circuits of the suite. The paper's first part needs numbers without anything
+**Status: ran on 2026-12-30 with one seed on the 615 circuits of Section 16.25. All arms of the 184 circuits that are timed by IBM's schedule were compiled and timed again on 2026-12-31 in time order, after all results had been seen and because both chip checks of the order failed (Sections 16.28 and 16.29); the new numbers count, better or worse. This is no new evidence for a claim:** the circuits were used before, and the first search was designed on 60 circuits of the suite. The paper's first part needs numbers without anything
 taken from another compiler, and no stored run had them on all circuits by the right clock. The plan is in the script's docstring; the last two columns were added while the first arms were running, before any summary was made.
 
 * *Mapping*: no rule, the fastest of 100 of Qiskit's own SABRE mappings by scheduled time. *Rules and search*: `search_mappings(angles=True, fast=True)`, the rules and the search before and after routing over such mappings. *Router*: `search_times(parity=0, gates=0)`, our router in place of SABRE. *Own steps*: the same with the step on the slowest path.
 * No arm has rewrites by parities (from quspect) or gates in place of feed-forward (from qlin). The rules do have one rule for deferred measurement that was added by hand (Section 16.3), and it can also turn a conditional into gates.
 
-Cut against O3 with the same seed in %, mean over the circuits ± 95%:
+Cut against O3 with the same seed in %, mean over the circuits ± 95%, with whole families of programs as units (`family_interval.py`). The suite's 20 programs with a conditional come from so few families that their mean says almost nothing about other programs:
 
 | Circuits | Number | Mapping | Rules and search | Shorter / same / longer than O3 | Router | Own steps | Shorter / same / longer | CZ gates: O3, rules, own steps |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -3039,11 +3044,12 @@ Cut against O3 with the same seed in %, mean over the circuits ± 95%:
 | Parity test, without conditionals | 93 | 6.0 ± 1.5 | **20.3 ± 3.1** | 83 / 10 / 0 | 32.0 ± 3.8 | **40.5 ± 4.1** | 91 / 2 / 0 | 486, 485, 431 |
 | Three dynamic sets (16.10, 16.13, 16.23) | 135 | 3.2 ± 1.7 | **13.2 ± 3.0** | 99 / 34 / 2 | 19.9 ± 3.4 | **21.2 ± 3.5** | 114 / 20 / 1 | 46, 37, 40 |
 
-* **The rules and the search against the mapping alone:** 14.1 ± 1.3% shorter, 483 / 118 / 14.
-* **Against O3 with the same compile time as the rules and the search:** on the suite O3 cuts 6.1 ± 1.2% and the rules and the search 21.1 ± 3.0% (135 / 43 / 2), on the blind test 6.8 ± 1.8% and 17.3 ± 2.6% (74 / 18 / 5). This does not separate the rules from the rest of the search; Section 16.11 does, and there the claim after O3 failed.
-* **Compile time**, mean processor time per circuit: rules and search 13 s (median 2.5), router 14 s (3.4), own steps 21 s (6.5). The runs shared the machine with others.
-* **Longer than O3:** `qiskit_random_7_0` and `7_1`, where O3 keeps an `if` with nothing in it (Section 16.25).
-* **Checked.** All outputs of the three arms with our steps use only Kingston's gates and couplers. 264 outputs of *rules and search* and 264 of *own steps*, all with at most 10 qubits and 12 bits, were simulated. 9 of them, from 5 circuits, differ from the program by more than 1e-9: `bqcp_random_3_2`, `random_dynamic_8` and `qiskit_random_3_3` begin with a reset and agree from |0...0>, where the device starts (Section 16.25); `HFVQE_hf_10_2_5` (2e-6) has tiny rotations that Qiskit's passes round off; `bqcp_random_7_1` differs by 1.2e-9.
+* **The rules and the search against the mapping alone:** 14.0 ± 2.1% shorter, 490 / 111 / 14.
+* **Against O3 with the same compile time as the rules and the search:** on the suite O3 cuts 6.1 ± 1.9% and the rules and the search 21.5 ± 5.6% (134 / 44 / 2), on the blind test 6.8 ± 2.4% and 17.2 ± 3.9% (74 / 19 / 4). This does not separate the rules from the rest of the search; Section 16.11 does, and there the claim after O3 failed.
+* **What the time order changed**, against the circuits as written and the clock before its correction: all circuits 19.1 to 19.2% for the rules and the search and 35.9 to 34.9% with our own steps; programs with a conditional 16.0 to 16.4% and 26.3 to 23.0%. So our router and the step lose there, and the rules and the search do not.
+* **Compile time**, mean processor time per circuit: rules and search 13 s (median 2.4), router 14 s (3.5), own steps 22 s (6.9). The runs shared the machines with others, and the repeated ones ran in the cloud.
+* **Longer than O3:** none. Before the time order `qiskit_random_7_0` and `7_1` were, where O3 keeps an `if` with nothing in it (Section 16.25).
+* **Checked.** All outputs of the three arms with our steps use only Kingston's gates and couplers. 263 outputs of *rules and search* and 263 of *own steps*, all with at most 10 qubits and 12 bits, were simulated. 10 of them, from 5 circuits, differ from the program by more than 1e-9: `bqcp_random_3_2`, `random_dynamic_8` and `qiskit_random_3_3` begin with a reset and agree from |0...0>, where the device starts (Section 16.25); `HFVQE_hf_10_2_5` (2e-6) has tiny rotations that Qiskit's passes round off; `bqcp_random_7_1` differs by 1.2e-9.
 * **Limits.** Kingston's time model, no chip, one seed.
 
 ### 16.27 The final version on known algorithms, on the real chip (`kingston_known.py`)

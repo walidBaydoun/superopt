@@ -40,7 +40,7 @@ ARMS        o3        level 3 with the four extra passes, same seed (physical_se
             router, rules     suite and blind, seed 0, to see where the saving comes from: no rule, no rewrite by parities and no step; then with the rules
             quspect, MIRAGE and version 2.0 are not run again: their stored rows count, since the time of a finished circuit does not depend on the machine
 RESULTS     The measures of the report's tables, fixed here before the run:
-            cut       100 (1 - ours / O3) at the same seed, per circuit the mean over the seeds, per group the mean over its circuits with a 95% interval (Student's t)
+            cut       100 (1 - ours / O3) at the same seed, per circuit the mean over the seeds, per group the mean over its circuits with a 95% interval (families as units: family_interval.py; until 2026-12-31 Student's t over circuits)
             ratio     exp of the mean over circuits of the mean over seeds of ln(ours / other), 95% interval from 20,000 resamples of whole families within each group (wide_test.ratio);
                       won or lost by more than 0.05%. Against O3, O3 with the same compile time, quspect (its runs of the suite, the blind, the wide and the parity test), MIRAGE (suite),
                       qlin, version 2.0, and final against itself without the step (same seed; the test at the same compile time is Section 16.24's)

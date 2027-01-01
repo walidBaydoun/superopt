@@ -184,7 +184,7 @@ def readme(R, fragment):
 
 
 def table_planned(R):
-    C, T = R["clock_check"], R["if_option_test"]
+    C, T = R["clock_check"], R["if_option_test_sorted"]
     crit = C["critical"]["repeated"]["groups"]
     x = R["ibm_schedules"]["choice"]["v21"]
     assert x["verdict"] == "holds"
@@ -192,7 +192,7 @@ def table_planned(R):
     assert C["wide"]["repeated"]["verdict"] == "holds" and all(C["parity"]["repeated"]["verdict"].values()) and set(C["critical"]["repeated"]["verdict"].values()) == {"holds"}
     option, against = T["claim_1_new_against_v21_same_compile_time"]["all"], T["claim_2_new_against_qlin"]["all"]
     assert option["verdict"] == "clearly better" and against["verdict"] == "holds"
-    dynamic = R["feedforward_test"]["dynamic_test"]["v21_against_qlin"]["ibm"]
+    dynamic = R["feedforward_test_sorted"]["v21_against_qlin"]
     assert dynamic["verdict"] == "holds"
     rules = [(f"Rules / no rules$^{{*}}$, after {name}", R["rules_test"][k]["on_against_control"], R["rules_test"][k]["verdict"]) for k, name in (("qiskit", "O3"), ("quspect", "quspect"), ("qlin", "qlin"))]
     rows = [("Ours / quspect, 17+ qubits", C["wide"]["repeated"]["tool"]["all"], "holds"), ("Ours / qlin, dynamic$^{a}$", dynamic, "holds"), *rules,
@@ -258,7 +258,7 @@ def table_census(R):
 
 
 TABLES = {"census": table_census, "steps": table_steps, "final": table_final, "planned": table_planned, "tools": table_tools, "chip": table_chip}
-RESULTS = ("rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test",
+RESULTS = ("rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test", "feedforward_test_sorted", "if_option_test_sorted",
            "rules_test", "blind_test", "blind_test_verify", "wide_test_verify", "standard_suites", "physical_search", "time_search", "follow_up", "quspect_steps",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford_t", "census_search", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "alternatives",
            "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary", "fallback_check", "kingston_known_summary", "kingston_known_circuits", "ibm_schedules", "order_effect", "order_check_circuits", "clock_test_circuits", "blind_test_rows")
@@ -341,6 +341,8 @@ def claims_steps(R):
     x = every["rules"]["shorter_same_longer"]
     if sorted(k for k, v in cut["rules"].items() if v < -0.05) == ["dynamic_qiskit_qiskit_random_7_0", "dynamic_qiskit_qiskit_random_7_1"]:
         yield f"{x[0]} circuits get shorter, {x[1]} stay as long as they were, and two get longer, \\texttt{{qiskit\\_random\\_7\\_0}} and \\texttt{{7\\_1}}"
+    if x[2] == 0:
+        yield f"{x[0]} circuits get shorter, {x[1]} stay as long as they were, and none gets longer"
     m, a, v = every["mapping"]["cut"], every["rules_against_mapping"]["cut"], every["rules_against_mapping"]["shorter_same_longer"]
     yield f"alone saves only {cutm(m)}. Against it the rules and the search make a circuit {cutm(a)} shorter, with {v[0]} circuits shorter, {v[1]} the same and {v[2]} longer"
     yield f"our router in place of SABRE adds {step(every, 'rules', 'router')} points, and the step on the slowest path {step(every, 'router', 'own')}"
@@ -475,12 +477,12 @@ def claims_tests(R):
            f"before them had lost {old['loss']} of {old['circuits']}")
     yield f"the rewrites by parities save {less(P['new / more']['all']['ratio'])} and the step on the slowest path {less(K['new / more']['ratio'])}, and both claims hold"
     yield f"disabling its steps one at a time on {R['quspect_steps']['circuits']} circuits"
-    d = R["feedforward_test"]["dynamic_test"]
-    g, n = d["v21_against_qlin"]["ibm"], d["v21_normal_against_qlin"]["ibm"]
+    d = R["feedforward_test_sorted"]
+    g, n = d["v21_against_qlin"], d["v21_normal_against_qlin"]
     span = lambda x: f"{x['ratio']:.2f} ({x['ci95'][0]:.2f} to {x['ci95'][1]:.2f})"
     yield f"In the planned test on {g['circuits']} new circuits the ratio is {span(g)}"
     yield f"without it ours is not shown to be shorter, with a ratio of {span(n)}"
-    T = R["if_option_test"]
+    T = R["if_option_test_sorted"]
     x, y, arms = T["claim_1_new_against_v21_same_compile_time"], T["claim_2_new_against_qlin"]["all"], T["arms"]
     yield f"the ratio is {span(x['all'])}, and {span(y)} against qlin"
     yield f"On {x['arithmetic']['circuits']} arithmetic circuits the ratio is {x['arithmetic']['ratio']:.2f}"
