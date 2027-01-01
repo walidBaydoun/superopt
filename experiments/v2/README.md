@@ -3245,7 +3245,7 @@ Points of the cut that a family gains alone, over no rule, and that are lost wit
 ### 16.31 Two checks after the second review: O3 without the limit of 300 runs, and copies in the final circuits
 
 **The limit (`cap_check.py`, `results/cap_check.json`).** In the comparison at the same compile time O3 gets at most 300 runs. 139 of the 831 runs, on 63 circuits, reached this. All of them now got the rest of our compile
-time: 38,344 more runs of O3, by its median compile time on that circuit, 14,547 s of processor time. No claim was planned. An earlier check on 12 of these circuits, with the times as written, is replaced by this one.
+time: 38,344 more runs of O3, by its median compile time on that circuit, 14,547 s of processor time. No claim was planned. The extra runs were made in the cloud, while the laptop made the first 300 for most circuits. An earlier check on 12 of these circuits, with the times as written, is replaced by this one.
 
 | Circuits | O3 with our compile time against one run of O3, limit / no limit | Ours against it, limit / no limit |
 |---|---:|---:|
