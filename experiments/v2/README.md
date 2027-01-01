@@ -3122,6 +3122,9 @@ shorter (42 of level 3, 16 of ours; predicted cut 37% on average), and all 13 ot
 39 of the 58 have a condition on an XOR or another expression of several bits. IBM's documentation allows these (up to 32 bits), but we never ran one, so they are a second job; if IBM refuses it, the
 claims are judged on the first. The docstring has all rules. If claim 1 fails, the numbers with the time order are not the paper's main numbers.
 
+**This last rule was not kept.** Claim 1 failed, and the paper's main numbers are in time order all the same. After this result, and before the next job, a new rule replaced it (Section 16.29): time order only, should that
+test fail as well. The reasons are that the model was wrong mostly on circuits as written and that the times as written favour us. But the switch was made with this result known, and the paper says so.
+
 **Result.** IBM refused none of the 142 circuits. (`results/ibm_schedules/sorted_*`, summary under `order_check` in `results/ibm_schedules.json`.)
 
 | | pairs | shorter on IBM's schedule | cut on IBM's schedule | cut predicted |
@@ -3188,7 +3191,8 @@ from where all others begin it takes 13.96 us, against 13.84 by the model; with 
 * **What is used now**: every compiler's circuit is written and timed in time order (`feedforward_time.sorted_order`), also where that is longer. On IBM's schedule the time order is 2.1% shorter on average
   than the written one (16 of 145 more than 0.5% shorter, 37 longer, by up to 23%). That the model is accurate there was no claim of this test, only its result.
 * **The comparison**: for the 59 programs with both versions, ours are 12.5% shorter than level 3's on IBM's schedule in the order that the model picks (the model says 13.3%), and 10.8% in time order
-  (the model says 11.0%).
+  (the model says 11.0%). With whole families as units the 10.8% is ± 4.4; the median is 4.6%, and 56 of the 59 are shorter. 43 of the 59 are the fresh programs, where ours ran without gates in place of feed-forward
+  (9.9%); on the 16 programs of the paper, with the final version, it is 13.3%. No claim was planned for this.
 * **The final comparison of Section 16.25 before the change** (`order_effect.py`, 173 circuits, seed 0; IBM's time where the circuit ran in one of the two jobs, the model's elsewhere): our cut against
   level 3 is 40.0% as written and 36.8% in time order; by the model alone 39.9% and 36.8%. The search had not chosen these outputs for the time order. It costs ours 2.0% on average and saves level 3 3.3%.
 * **IBM's compiler did not change**: the two circuits of an earlier day that were run again have the same length to within 0.01 us.
@@ -3230,13 +3234,30 @@ Points of the cut that a family gains alone, over no rule, and that are lost wit
 | copy removed | 0.5 ± 0.7 | 0.0 ± 0.0 | not shown | 2 and 0 | 1.7 ± 2.4 | 0.0 ± 0.0 |
 | reset to conditional | 0.5 ± 0.7 | -0.1 ± 0.1 | not shown | 16 and 18 | 1.7 ± 2.4 | -0.2 ± 0.4 |
 
-* **Two families are nearly all of it.** Together they cut 18.3%, every rule 19.2% and the search without rules 7.8%. With *feed-forward to CX* as a third they reach 19.1%; a fourth adds nothing.
+* **Two families are nearly all of it.** Together they cut 18.3%, every rule 19.2% and the search without rules 7.8%. So the rules add 11.4 points to the search, and these two families give 10.5 of them. With *feed-forward to CX* as a third they reach 19.1%; a fourth adds nothing.
 * **The rules for dynamic circuits help on few circuits.** *Feed-forward to CX* is the best of them, 4.1 ± 3.1 points on the circuits with conditionals, but it changes only 10 of them when it is alone. It gains 20 to 60 points on a teleportation chain and some
   measurement patterns. At the wider interval this is not shown to hold on average. Leaving it out changes 34 circuits, some for the better.
 * **About 0.5 points of every "alone" number belong to no family.** The one rule for deferred measurement that was added by hand (Section 16.3) is on whenever the rules are. It shortens `dynamic_qft_16` and `fourier_7` by 65 to 68 points in every arm with a family, so each family that does nothing else still shows 0.5 (1.7 with conditionals).
 * **Nothing here rests on the unmeasured copy time.** The rules that turn a measurement into a copy of a bit save time only if such a copy is as fast as the model assumes, and nobody has measured that. But none of the 264 outputs with every rule has a copy, and leaving those rules out changes none of them.
 * **Checked.** All 7,656 outputs use only Kingston's gates and couplers. 3,163 were simulated from |0...0> and a random start; those over 1e-9 are all of `bqcp_random_7_1` (1.2e-9). None of the runs failed.
 * **Limits.** The modeled clock, one seed, one circuit per family of programs. Our router, the step on the slowest path, parities and gates in place of feed-forward were off. A family is defined by what the rule removes; other ways to sort the rules would give other tables.
+
+### 16.31 Two checks after the second review: O3 without the limit of 300 runs, and copies in the final circuits
+
+**The limit (`cap_check.py`, `results/cap_check.json`).** In the comparison at the same compile time O3 gets at most 300 runs. 139 of the 831 runs, on 63 circuits, reached this. All of them now got the rest of our compile
+time: 38,344 more runs of O3, by its median compile time on that circuit, 14,547 s of processor time. No claim was planned. The extra runs were made in the cloud, while the laptop made the first 300 for most circuits. An earlier check on 12 of these circuits, with the times as written, is replaced by this one.
+
+| Circuits | O3 with our compile time against one run of O3, limit / no limit | Ours against it, limit / no limit |
+|---|---:|---:|
+| Suite, 180 | 7.70% / 7.76% | 38.81% / 38.79% |
+| Blind test, 97 | 7.54% / 7.61% | 35.50% / 35.44% |
+| the 63 circuits at the limit | 7.83% / 8.10% | 51.25% / 51.08% |
+
+O3 found a faster circuit in 31 of the 139 runs, at most 7.0% faster (`blind_veriq_supre_circuit_inst_10x10_10_0`). Ours is still never longer than it.
+
+**Copies (`copies.py`, `results/copies.json`).** IBM publishes no time for a copy of a bit, and the model assumes 600 ns. Of the 596 circuits of the final version with seed 0 that could be read, 4 copy a bit: three dynamic GHZ programs, whose
+length does not depend on the copy, and `random_blocks_8_3` (5.8 us; 7.4 us if a copy took as long as a measurement; O3 12.7 us). The mean cut with seed 0 would go from 41.18% to 41.16%; with the option for conditionals from
+48.37% to 48.30%. The circuits were not compiled again for another copy time. The 19 that could not be read are wide programs without a conditional, compiled on the laptop.
 
 ## 17. Limitations
 
