@@ -32,7 +32,7 @@ with circuit.if_test((circuit.clbits[0], 1)):
 circuit.measure(range(1, 5), range(1, 5))
 
 result = optimize(circuit)
-print(result)              # 2.45 us instead of 5.52 us with Qiskit level 3 (56% shorter)
+print(result)              # 2.45 us instead of 5.58 us with Qiskit level 3 (56% shorter)
 result.circuit             # the compiled circuit, ready for the device
 result.check()             # True: an exact simulation gives the same answers (small circuits only)
 result.two_qubit_gates     # (3, 7): ours, Qiskit's
