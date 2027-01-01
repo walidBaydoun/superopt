@@ -3195,14 +3195,48 @@ from where all others begin it takes 13.96 us, against 13.84 by the model; with 
 
 ### 16.30 Which families of rules save the most time (`rule_families.py`)
 
-**Status: planned. The families, the circuits and the measures are pushed before the run.**
+**Status: done on 2027-01-01 (`results/rule_families.json`). The families, the circuits and the measures were pushed before the run. Two of the 11 families are shown to matter: rules that remove a CX, and equal pieces that remove nothing but rearrange it.
+No family about measurements, resets or feed-forward is shown to matter on average.**
 
 Every rule and every alternative piece is put in one of 11 families by what it takes away (measurements, resets, conditionals, CX gates, copies, one-qubit gates, or nothing that takes time). The
 arm `rules` of Section 16.26 is then run with each family alone and with each family left out, on one circuit from each of the 264 families of programs in the paper, seed 0, with circuits with a
 conditional timed in time order. What a family gains alone and what is lost without it are both reported, since rules of different families can replace each other. A family is said to matter if the
 99.55% interval of either is above 0. Afterwards the best two, three and four families are run together. The docstring has all rules.
 
-The rules that turn a measurement into a copy of a bit save time only if such a copy is as fast as the model assumes, and nobody has measured that.
+Cut against O3 in %, mean ± 95%:
+
+| Rules | All 264 | 77 with conditionals | 187 without |
+|---|---:|---:|---:|
+| every rule | 19.2 ± 2.2 | 14.6 ± 4.4 | 21.1 ± 2.5 |
+| every rule, rotations by multiples of pi/4 only | 15.8 ± 1.8 | 12.6 ± 3.9 | 17.1 ± 2.0 |
+| best two families: rearranged + CX removed | 18.3 ± 2.2 | 11.7 ± 3.9 | 21.0 ± 2.5 |
+| best three: and feed-forward to CX | 19.1 ± 2.2 | 14.6 ± 4.3 | 21.0 ± 2.5 |
+| best four: and conditional removed | 19.1 ± 2.2 | 14.6 ± 4.3 | 21.0 ± 2.5 |
+| no rule, the same search | 7.8 ± 1.1 | 3.9 ± 1.5 | 9.3 ± 1.3 |
+
+Points of the cut that a family gains alone, over no rule, and that are lost without it:
+
+| Family | Alone, all | Lost without, all | Matters? | Circuits changed, alone and without | Alone, with conditionals | Lost without, with conditionals |
+|---|---:|---:|---|---:|---:|---:|
+| rearranged | 6.7 ± 1.6 | 5.2 ± 1.2 | **yes** | 198 and 195 | 5.8 ± 3.0 | 2.1 ± 1.3 |
+| CX removed | 5.1 ± 1.3 | 3.7 ± 0.8 | **yes** | 179 and 183 | 4.7 ± 2.8 | 1.6 ± 1.1 |
+| feed-forward to CX | 1.2 ± 0.9 | 0.5 ± 0.6 | not shown | 10 and 34 | 4.1 ± 3.1 | 1.9 ± 2.1 |
+| conditional removed | 0.6 ± 0.7 | 0.0 ± 0.1 | not shown | 6 and 5 | 1.9 ± 2.4 | 0.1 ± 0.5 |
+| CX to feed-forward | 0.6 ± 0.7 | 0.0 ± 0.1 | not shown | 18 and 28 | 2.1 ± 2.4 | -0.1 ± 0.5 |
+| one-qubit gates | 0.6 ± 0.7 | 0.1 ± 0.2 | not shown | 37 and 81 | 2.0 ± 2.4 | 0.1 ± 0.7 |
+| measurement to copy | 0.5 ± 0.7 | 0.0 ± 0.0 | not shown | 3 and 0 | 1.8 ± 2.4 | 0.0 ± 0.0 |
+| reset removed | 0.5 ± 0.7 | 0.0 ± 0.1 | not shown | 4 and 1 | 1.8 ± 2.4 | -0.1 ± 0.3 |
+| measurement removed | 0.5 ± 0.7 | 0.0 ± 0.0 | not shown | 2 and 0 | 1.7 ± 2.4 | 0.0 ± 0.0 |
+| copy removed | 0.5 ± 0.7 | 0.0 ± 0.0 | not shown | 2 and 0 | 1.7 ± 2.4 | 0.0 ± 0.0 |
+| reset to conditional | 0.5 ± 0.7 | -0.1 ± 0.1 | not shown | 16 and 18 | 1.7 ± 2.4 | -0.2 ± 0.4 |
+
+* **Two families are nearly all of it.** Together they cut 18.3%, every rule 19.2% and the search without rules 7.8%. With *feed-forward to CX* as a third they reach 19.1%; a fourth adds nothing.
+* **The rules for dynamic circuits help on few circuits.** *Feed-forward to CX* is the best of them, 4.1 ± 3.1 points on the circuits with conditionals, but it changes only 10 of them when it is alone. It gains 20 to 60 points on a teleportation chain and some
+  measurement patterns. At the wider interval this is not shown to hold on average. Leaving it out changes 34 circuits, some for the better.
+* **About 0.5 points of every "alone" number belong to no family.** The one rule for deferred measurement that was added by hand (Section 16.3) is on whenever the rules are. It shortens `dynamic_qft_16` and `fourier_7` by 65 to 68 points in every arm with a family, so each family that does nothing else still shows 0.5 (1.7 with conditionals).
+* **Nothing here rests on the unmeasured copy time.** The rules that turn a measurement into a copy of a bit save time only if such a copy is as fast as the model assumes, and nobody has measured that. But none of the 264 outputs with every rule has a copy, and leaving those rules out changes none of them.
+* **Checked.** All 7,656 outputs use only Kingston's gates and couplers. 3,163 were simulated from |0...0> and a random start; those over 1e-9 are all of `bqcp_random_7_1` (1.2e-9). None of the runs failed.
+* **Limits.** The modeled clock, one seed, one circuit per family of programs. Our router, the step on the slowest path, parities and gates in place of feed-forward were off. A family is defined by what the rule removes; other ways to sort the rules would give other tables.
 
 ## 17. Limitations
 

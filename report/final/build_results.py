@@ -258,7 +258,7 @@ def table_census(R):
 
 
 TABLES = {"census": table_census, "steps": table_steps, "final": table_final, "planned": table_planned, "tools": table_tools, "chip": table_chip}
-RESULTS = ("rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test", "feedforward_test_sorted", "if_option_test_sorted",
+RESULTS = ("rule_families", "rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test", "feedforward_test_sorted", "if_option_test_sorted",
            "rules_test", "blind_test", "blind_test_verify", "wide_test_verify", "standard_suites", "physical_search", "time_search", "follow_up", "quspect_steps",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford_t", "census_search", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "alternatives",
            "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary", "fallback_check", "kingston_known_summary", "kingston_known_circuits", "ibm_schedules", "order_effect", "order_check_circuits", "clock_test_circuits", "blind_test_rows")
@@ -357,6 +357,15 @@ def claims_steps(R):
     d = [k for k in rows if c[k]["set"] == "suite" and c[k]["conditional"]]
     qft = [k for k in d if "dynamic_qft" in k]
     yield f"on the {len(d)} programs with conditionals of the suite, {sum(cut['rules'][k] for k in qft) / len(d):.1f} of the {st.mean(cut['rules'][k] for k in d):.1f} points come from {['none', 'one', 'two', 'three', 'four', 'five'][len(qft)]} dynamic QFTs"
+    f = R["rule_families"]["groups"]
+    a, dyn, two = f["all"], f["with conditionals"]["families"], "only rearranged + CX removed"
+    assert all({x for x, y in g["families"].items() if y["matters"]} == {"rearranged", "CX removed"} for g in f.values())
+    yield f"With these two alone the cut is {cutm(a['cut'][two])}, against {cutm(a['cut']['all'])} with every rule and {cutm(a['cut']['none'])} for the same search without any"
+    yield f"closes the gap to {a['cut'][two + ' + feed-forward to CX'][0]:.1f}\\%"
+    yield f"Alone they add {a['families']['CX removed']['gains_alone'][0]:.1f} and {a['families']['rearranged']['gains_alone'][0]:.1f} points"
+    x, low = dyn["feed-forward to CX"], dyn["feed-forward to CX"]["wide"][0]
+    if x["circuits_changed"][0] == 10 and low[0] < low[1]:
+        yield f"adds {x['gains_alone'][0]:.1f} points on the {f['with conditionals']['circuits']} programs with conditionals, but through ten circuits"
     o = t["suite, outside the design set"]
     yield f"On the {o['circuits']} suite circuits outside the design set the rules and the search save {cutm(o['rules']['cut'])} and all our steps {cutm(o['own']['cut'])}"
     designed = {x["family"] for x in c.values() if x["group"] == "design"}
