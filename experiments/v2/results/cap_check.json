@@ -1,0 +1,45 @@
+{
+ "runs_at_the_limit": 139,
+ "circuits_at_the_limit": 63,
+ "extra_runs": 38344,
+ "processor_s": 14547,
+ "faster_with_more": 31,
+ "largest_gain": [
+  0.0697,
+  "blind_veriq_supre_circuit_inst_10x10_10_0",
+  2
+ ],
+ "ours_longer_than_it": [],
+ "cuts": {
+  "suite": {
+   "o3_with_our_time_against_o3": [
+    7.7,
+    7.76
+   ],
+   "ours_against_o3_with_our_time": [
+    38.81,
+    38.79
+   ]
+  },
+  "blind": {
+   "o3_with_our_time_against_o3": [
+    7.54,
+    7.61
+   ],
+   "ours_against_o3_with_our_time": [
+    35.5,
+    35.44
+   ]
+  },
+  "circuits at the limit": {
+   "o3_with_our_time_against_o3": [
+    7.83,
+    8.1
+   ],
+   "ours_against_o3_with_our_time": [
+    51.25,
+    51.08
+   ]
+  }
+ }
+}

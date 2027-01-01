@@ -3242,6 +3242,23 @@ Points of the cut that a family gains alone, over no rule, and that are lost wit
 * **Checked.** All 7,656 outputs use only Kingston's gates and couplers. 3,163 were simulated from |0...0> and a random start; those over 1e-9 are all of `bqcp_random_7_1` (1.2e-9). None of the runs failed.
 * **Limits.** The modeled clock, one seed, one circuit per family of programs. Our router, the step on the slowest path, parities and gates in place of feed-forward were off. A family is defined by what the rule removes; other ways to sort the rules would give other tables.
 
+### 16.31 Two checks after the second review: O3 without the limit of 300 runs, and copies in the final circuits
+
+**The limit (`cap_check.py`, `results/cap_check.json`).** In the comparison at the same compile time O3 gets at most 300 runs. 139 of the 831 runs, on 63 circuits, reached this. All of them now got the rest of our compile
+time: 38,344 more runs of O3, by its median compile time on that circuit, 14,547 s of processor time. No claim was planned. An earlier check on 12 of these circuits, with the times as written, is replaced by this one.
+
+| Circuits | O3 with our compile time against one run of O3, limit / no limit | Ours against it, limit / no limit |
+|---|---:|---:|
+| Suite, 180 | 7.70% / 7.76% | 38.81% / 38.79% |
+| Blind test, 97 | 7.54% / 7.61% | 35.50% / 35.44% |
+| the 63 circuits at the limit | 7.83% / 8.10% | 51.25% / 51.08% |
+
+O3 found a faster circuit in 31 of the 139 runs, at most 7.0% faster (`blind_veriq_supre_circuit_inst_10x10_10_0`). Ours is still never longer than it.
+
+**Copies (`copies.py`, `results/copies.json`).** IBM publishes no time for a copy of a bit, and the model assumes 600 ns. Of the 596 circuits of the final version with seed 0 that could be read, 4 copy a bit: three dynamic GHZ programs, whose
+length does not depend on the copy, and `random_blocks_8_3` (5.8 us; 7.4 us if a copy took as long as a measurement; O3 12.7 us). The mean cut with seed 0 would go from 41.18% to 41.16%; with the option for conditionals from
+48.37% to 48.30%. The circuits were not compiled again for another copy time. The 19 that could not be read are wide programs without a conditional, compiled on the laptop.
+
 ## 17. Limitations
 
 * Rules have at most 5 operations, and those of 5 are the minimal ones (Section 9),

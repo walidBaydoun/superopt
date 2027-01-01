@@ -260,7 +260,7 @@ def table_census(R):
 
 
 TABLES = {"census": table_census, "steps": table_steps, "final": table_final, "planned": table_planned, "tools": table_tools, "chip": table_chip}
-RESULTS = ("copies", "rule_families", "rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test", "feedforward_test_sorted", "if_option_test_sorted",
+RESULTS = ("copies", "cap_check", "rule_families", "rules_search", "rules_search_rows", "final_21", "final_21_rows", "final_21_circuits", "final_21_verify", "clock_check", "critical_test", "if_option_test", "if_option_verify", "feedforward_test", "feedforward_test_sorted", "if_option_test_sorted",
            "rules_test", "blind_test", "blind_test_verify", "wide_test_verify", "standard_suites", "physical_search", "time_search", "follow_up", "quspect_steps",
            "coverage_clifford_t", "coverage_clifford_t_4q", "census_clifford_t", "census_search", "five_ops_rules_clifford_t", "five_ops_rules_clifford_t_4q", "alternatives",
            "qcec_benchmarks", "qcec_random", "qcec_large", "random_sim_check", "kingston_test_circuits", "kingston_run_results", "kingston_run_2_results", "kingston_random_summary", "fallback_check", "kingston_known_summary", "kingston_known_circuits", "ibm_schedules", "order_effect", "order_check_circuits", "clock_test_circuits", "blind_test_rows")
@@ -414,6 +414,11 @@ def claims_final(R):
     timed = [x for x in R["final_21_rows"] if "o3_time" in x]
     capped = [x["key"] for x in timed if x["o3_time"]["runs"] == 300]
     yield f"The limit of 300 applied in {len(capped)} of the {len(timed)} runs, on {len(set(capped))} circuits"
+    more = R["cap_check"]
+    was, now = ([more["cuts"][g]["o3_with_our_time_against_o3"][i] for g in ("suite", "blind")] for i in (0, 1))
+    yield f"{more['extra_runs']:,} more runs, changes its cut on the suite from {was[0]:.2f}\\% to {now[0]:.2f}\\% and on the blind test from {was[1]:.2f}\\% to {now[1]:.2f}\\%"
+    if not more["ours_longer_than_it"]:
+        yield "and ours is still never longer"
     if a["loss"] == 0:
         yield f"It is shorter than O3 on {a['win']}, equal on {a['tie']} and longer on none"
     if a["loss"] == 1 and [k for k, v in cuts.items() if v < -0.05] == ["dynamic_qiskit_qiskit_random_7_0"]:
