@@ -31,87 +31,64 @@
 
 
 \begin{abstract}
-Dynamic circuits measure qubits during a computation and use the outcomes to choose later operations. On superconducting hardware one measurement lasts more than 30 times as long as a two-qubit gate, yet the rewrite rules that compilers have for such operations are few and mostly chosen by hand. We present a superoptimizer that derives them from a complete enumeration: all 15,018,571 circuits of up to four operations on four qubits and two bits, with Clifford and $T$ gates, measurement, reset, feed-forward and classical copy, and 506,879 rules of five operations that no shorter rule can improve in part. Each rule is proved in exact arithmetic. The compiler searches with these rules on the schedule, before and after routing, together with a router that selects SWAP gates by scheduled duration and a step that rebuilds the slowest path of the routed circuit. Our transformations are proved for each output, at any width, with rotation angles compared to $10^{-9}$; the passes of Qiskit that finish each compilation are not. All durations come from a timing model of the 156-qubit IBM Kingston processor. With only our own rules, search and routing, 615 benchmark circuits take 34.9\% less time on average than with Qiskit's highest optimization level (O3); the rules and the search alone save 19.2\%. On one circuit from each of 264 program families the same search saves 7.8\% without any rule and 19.2\% with all of them. Most of the difference comes from rules that remove a CX and from reordering; no family of rules for measurement, reset or feed-forward was shown to help on average. We then add two methods of other compilers, which raises the saving to 41.2\%. Parts of the compiler were tuned on some of these circuits; an earlier version saved 27.7\% in a blind test. The final circuits take 0.765 times as long as those of quspect and 0.689 times as long as those of qlin, but have more two-qubit gates than quspect's. The gain belongs to the whole compiler: at equal compile time, adding the rules was shown to help in only one of three planned tests. On the chip itself, the compiler gave better answers than O3 on average over 40 small known algorithms, and on 35 of them, but the step on the slowest path alone did not improve them.
+Dynamic circuits measure qubits during a computation and use the outcomes to choose later operations. On superconducting hardware one measurement lasts more than 30 times as long as a two-qubit gate, yet the rewrite rules that compilers have for such operations are few and mostly chosen by hand. We present a superoptimizer that takes its rules from a complete enumeration of all 15,018,571 circuits of up to four operations on four qubits and two bits, with Clifford and $T$ gates, measurement, reset, feed-forward and classical copy, and adds 506,879 minimal rules of five operations. Each rule is proved in exact arithmetic. A search applies the rules on the schedule of the IBM Kingston processor, before and after routing, and the rewriting of each circuit is proved by replay at any width. On 615 benchmark circuits the rules and the search alone save 19.2\% of the modeled time of Qiskit's highest optimization level (O3). On one circuit from each of 264 program families the same search saves 7.8\% without any rule and 19.2\% with all of them. Most of the difference comes from rules that remove a CX and from reordering; no family of rules for measurement, reset or feed-forward was shown to help on average. A router that selects SWAP gates by scheduled time and a step that rebuilds the slowest path raise the saving to 34.9\%, and two methods adopted from other compilers to 41.2\%. Parts of the compiler were tuned on some of these circuits; an earlier version saved 27.7\% in a blind test. At equal compile time, adding the rules was shown to help in only one of three planned tests, so the gain belongs to the whole compiler. On the chip itself, the compiler gave better answers than O3 on 35 of 40 small known algorithms.
 \end{abstract}
 \begin{IEEEkeywords}
-Dynamic quantum circuits, superoptimization, circuit equivalence checking, equivalence classes, quantum compilation, qubit mapping, mid-circuit measurement.
+Dynamic quantum circuits, superoptimization, circuit equivalence checking, quantum compilation, qubit mapping, mid-circuit measurement.
 \end{IEEEkeywords}
 
 \section{Introduction}
-Dynamic circuits measure qubits in the middle of a computation and use the outcomes, in real time, to choose later operations. They enable quantum error correction, teleportation, qubit reuse and adaptive algorithms such as iterative phase estimation~\cite{corcoles2021dynamic}. They are also slow. In the calibration data of IBM's Kingston processor a measurement takes 2280~ns and a reset 2312~ns, while the median CZ gate takes 68~ns~\cite{qiskitibmruntime}, and feeding an outcome forward adds about 600~ns by IBM's reported timing~\cite{ibm2025dynamic}. The qubits lose their state while they wait. One measurement removed, or moved so that it overlaps other work, is worth more than 30 two-qubit gates.
+Dynamic circuits measure qubits in the middle of a computation and use the outcomes, in real time, to choose later operations. They enable quantum error correction, teleportation, qubit reuse and adaptive algorithms such as iterative phase estimation~\cite{corcoles2021dynamic}. They are also slow. In the calibration data of IBM's Kingston processor a measurement takes 2280~ns and the median CZ gate 68~ns~\cite{qiskitibmruntime}, and feeding an outcome forward adds about 600~ns by IBM's reported timing~\cite{ibm2025dynamic}. The qubits lose their state while they wait.
 
-Compilers are not yet good at this. Superoptimizers such as Quartz~\cite{xu2022quartz} and Queso~\cite{xu2023queso} discover rewrite rules automatically, but only for unitary circuits. Optimizers for dynamic circuits do handle measurement and feed-forward, but with a small set of rules that their authors chose~\cite{malarchick2026qlin,chen2025reducing}. And the standard routing step, which makes a circuit fit the couplers of the chip, counts SWAP gates and does not look at the time~\cite{li2019sabre}, although several proposed mappers do (Section~\ref{sec:related}). Fig.~\ref{fig:example} shows what is missed. Measuring a qubit twice gives the same two bits as measuring it once and copying the bit, and the copy is almost four times as fast. Qiskit does not make this rewrite.
+Superoptimizers such as Quartz~\cite{xu2022quartz} and Queso~\cite{xu2023queso} discover rewrite rules automatically, but only for unitary circuits. Optimizers for dynamic circuits handle measurement and feed-forward with a small set of rules that their authors chose~\cite{malarchick2026qlin,chen2025reducing}. We ask how far one can get if the rules for dynamic circuits are \emph{enumerated} instead, and if they are applied where they shorten the schedule of a real device. Fig.~\ref{fig:example} shows one rule that the enumeration finds by itself.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=6mm,y=5mm,font=\footnotesize,
+\begin{tikzpicture}[x=6mm,y=5.5mm,font=\footnotesize,
  m/.style={draw,fill=white,minimum size=4mm,inner sep=1pt},
- c/.style={draw,fill=green!10,minimum size=4mm,inner sep=1pt}]
-\foreach \o/\lab in {0/{Before: 4.56 $\mu$s},7.5/{After: 2.88 $\mu$s}}{
+ g/.style={draw,fill=green!10,minimum size=4mm,inner sep=1pt}]
+\foreach \o/\lab in {0/{Before: 2.91 $\mu$s},7.5/{After: 2.41 $\mu$s}}{
  \begin{scope}[xshift=\o*6mm]
- \draw (0,2)--(5,2); \draw[double] (0,1)--(5,1); \draw[double] (0,0)--(5,0);
- \node[left] at (0,2) {$q$}; \node[left] at (0,1) {$c_0$}; \node[left] at (0,0) {$c_1$};
+ \draw (0,2)--(5,2); \draw (0,1)--(5,1); \draw[double] (0,0)--(5,0);
+ \node[left] at (0,2) {$q_0$}; \node[left] at (0,1) {$q_1$}; \node[left] at (0,0) {$c$};
  \node at (2.5,3) {\lab};
  \end{scope}}
-\node[m] (a1) at (1.5,2) {M}; \draw[->,double] (a1)--(1.5,1.2);
-\node[m] (a2) at (3.5,2) {M}; \draw[->,double] (a2)--(3.5,0.2);
-\node[m] (b1) at (9,2) {M}; \draw[->,double] (b1)--(9,1.2);
-\node[c] (b2) at (11,0.5) {copy}; \draw[double] (11,1)--(b2); \draw[->,double] (b2)--(11,0.05);
-\node at (6.2,1) {$\Longrightarrow$};
+\node[m] (a1) at (1.5,2) {M}; \draw[double] (a1)--(1.5,0);
+\node[g] (a2) at (3.6,1) {$X$}; \draw[double] (3.6,0)--(a2); \fill (3.6,0) circle (1.6pt);
+\fill (9,2) circle (1.6pt); \draw (9,2)--(9,0.78); \draw (9,1) circle (2.6pt);
+\node[m] (b1) at (11,2) {M}; \draw[double] (b1)--(11,0);
+\node at (6.1,1) {$\Longrightarrow$};
 \end{tikzpicture}
-\caption{One verified rule. Measuring $q$ twice equals measuring once and copying the result ($c_1 \leftarrow c_0$). The modeled time drops from two measurements to one measurement plus one copy, for which we assume 600~ns; IBM publishes no time for it.}
+\caption{One enumerated rule. An $X$ on $q_1$ that is conditioned on the outcome of $q_0$ equals a CX before the measurement. The times are sums of the operation times of Section~\ref{sec:model}. The identity is an instance of deferred measurement~\cite{nielsen2010}.}
 \label{fig:example}
 \end{figure}
 
-\textbf{Our approach.} We ask how far one can get if the rules for dynamic circuits are \emph{enumerated} and not chosen, and if every later step is judged by the time on the device. Three problems have to be solved. First, two dynamic circuits are equal only if they are the same quantum channel, for every input and every outcome, and there are 931 million circuits of up to five operations on four qubits. We sort them by fingerprints modulo a prime, for which we prove an error bound, and then prove each resulting rule exactly. Second, a rule that saves gate time can still make a circuit slower, because the machine waits for its longest path. We therefore search on the schedule instead of applying rules greedily. Third, most of the time that can be saved appears only when the circuit is laid out on the chip. We therefore apply the rules to the routed circuit too, build a router that chooses SWAP gates by device time, and rebuild the slowest path of the result.
+Three problems have to be solved. First, two dynamic circuits are equal only if they are the same quantum channel, for every input and every outcome, and there are 931 million circuits of up to five operations on four qubits. We sort them by fingerprints modulo a prime, for which we prove an error bound, and then prove each rule exactly. Second, a rule that saves gate time can still make a circuit slower, because the machine waits for its longest path. We therefore search on the schedule instead of applying rules greedily. Third, much of the time is lost when the circuit is laid out on the chip, so the same search runs again on the routed circuit.
 
-\textbf{Our own steps and extensions.} The paper keeps the two apart. Sections~\ref{sec:rules} to~\ref{sec:eval} cover what we designed ourselves and compare it with O3 only. Section~\ref{sec:ext} adds two methods of other compilers to the same search: rewrites that shorten small reversible circuits, from quspect~\cite{xu2026quspect}, and quantum gates in place of feed-forward, from qlin~\cite{malarchick2026qlin}. Section~\ref{sec:exteval} compares the result with quspect, qlin and MIRAGE~\cite{mckinney2024mirage}. quspect still needs fewer two-qubit gates than ours, and is the better choice where their number matters more than time.
-
-\textbf{Contributions.}
+This paper makes three contributions.
 \begin{itemize}
-\item \textbf{Complete rules for dynamic circuits} (Section~\ref{sec:rules}). We group every circuit of up to four operations on four qubits and two bits (Clifford+$T$, measurement, reset, feed-forward, copy) into 1,159,387 classes and add 506,879 minimal five-operation rules, those of which neither the first four nor the last four operations can be improved. To our knowledge, these are the first rewrite rules taken from a complete enumeration of short circuits that include measurement, reset, feed-forward and $T$.
-\item \textbf{Proofs that scale} (Sections~\ref{sec:rules} and~\ref{sec:apply}). Rules are proved by a compact exact test on Kraus operators. The rewriting of each circuit is proved by replaying its steps, so the proof does not need the state space of the whole circuit. To our knowledge, exact replay of gate-level rewrites in dynamic circuits, $T$ included, at any width has not been shown before.
-\item \textbf{Everything on one clock} (Section~\ref{sec:apply}). Rewrites, circuit version, order of commuting gates and SWAP gates are chosen by scheduled device time, with each coupler's own CZ duration and with a model of the way in which IBM schedules feed-forward. After routing, groups of gates on the slowest path are built again so that the circuit ends earlier.
-\item \textbf{An open evaluation} (Sections~\ref{sec:eval}, \ref{sec:exteval} and~\ref{sec:chip}). We report 615 circuits, the gain of each step, three recent compilers, tests whose claims were fixed before the run, failed ones included, and runs on the chip. We say where ours loses and what it costs in gates and compile time.
+\item \textbf{Complete rules for dynamic circuits} (Section~\ref{sec:rules}). We group every circuit of up to four operations on four qubits and two bits into 1,159,387 classes and add 506,879 minimal five-operation rules. To our knowledge, these are the first rewrite rules taken from a complete enumeration of short circuits that include measurement, reset, feed-forward and $T$.
+\item \textbf{A search with proofs that scale} (Sections~\ref{sec:search} and~\ref{sec:eval}). Rules are searched by scheduled device time, before and after routing. Each circuit's rewriting is proved by replaying its steps, without the state space of the whole circuit. To our knowledge, exact replay of gate-level rewrites in dynamic circuits, $T$ included, at any width has not been shown before.
+\item \textbf{A compiler built on this search} (Sections~\ref{sec:more} to~\ref{sec:chip}). We add our own routing and slowest-path steps and two known methods, report what each adds on 615 circuits, compare the result with three recent compilers, and run it on the chip. Claims fixed before a test are reported also where they failed.
 \end{itemize}
 
-\section{Background}\label{sec:bg}
-\textbf{Dynamic circuits as channels.} With $n$ qubits and $m$ classical bits, the state of a dynamic circuit is a classical--quantum state
-\[
-\rho=\sum_{v\in\{0,1\}^{m}}\ket{v}\!\langle v|\otimes\rho_v,
-\]
-where $\rho_v$ is the unnormalized density matrix of the quantum system in branch $v$ and $\operatorname{Tr}\rho_v$ is its probability~\cite{nielsen2010}. A gate acts as $\rho_v\mapsto U\rho_v U^\dagger$. Measurement splits each branch by its outcome and writes that outcome into a classical bit. Reset maps a qubit to $\ket{0}$; conditional gates depend on the classical branch, and copy overwrites one bit with the value of another. Each circuit $C$ thus defines a linear map $\Phi_C$ on the classical--quantum state. Equality of these maps ensures the same probabilities and the same post-measurement states for every input, entangled inputs included.
+\section{Setting}\label{sec:model}
+\textbf{Dynamic circuits as channels.} With $n$ qubits and $m$ classical bits, the state of a dynamic circuit is $\rho=\sum_{v\in\{0,1\}^{m}}\ket{v}\!\langle v|\otimes\rho_v$, where $\rho_v$ is the unnormalized density matrix in branch $v$ and $\operatorname{Tr}\rho_v$ its probability~\cite{nielsen2010}. Measurement splits each branch and writes the outcome into a bit, conditional gates depend on the branch, and copy overwrites one bit with another. Each circuit $C$ thus defines a linear map $\Phi_C$. Two circuits are equal if their maps are, which covers entangled inputs and the states after measurement. A \emph{rule} $C\to C'$ replaces a small circuit by an equal one. It is \emph{context-dependent} if it holds only when one bit is discarded, that is, overwritten by a measurement before it is next read.
 
-\textbf{Key terms.} A \emph{rule} $C\to C'$ replaces a small circuit $C$ by an equal circuit $C'$. A rule is \emph{context-dependent} if it holds only when one classical bit is overwritten before it is next read (the bit is \emph{discarded}). An \emph{equivalence class} is a set of small circuits that are the same channel. \emph{Serial duration} is the sum of the gate times of a circuit. \emph{Duration}, without qualifier, is the makespan: the time from the first to the last operation when independent operations run in parallel. A \emph{cut} of $x$\% means that the duration falls by $x$\% of the baseline's. \emph{Routing} inserts SWAP gates so that every two-qubit gate acts on a pair of qubits that the chip connects.
+\textbf{Operations.} The gate set is $H$, $S$, $T$, $T^\dagger$, $X$ and reset on each qubit; CX on each ordered pair; measurement into either of two bits; $X$ or $Z$ conditioned on either bit; and copy between the bits (Qiskit's \texttt{store}). These are 44 operations on three qubits and 62 on four.
 
-\textbf{Qiskit.} Qiskit~\cite{javadi2024qiskit} level~3 (O3) cancels and resynthesizes gates and maps the circuit with SABRE. In version 2.6.2 its default pipeline omits several passes for dynamic circuits, so our baselines add them (Section~\ref{sec:setup}).
+\textbf{Device.} All times refer to the 156-qubit IBM Kingston processor (Heron r2) in the calibration snapshot of 15 April 2026 shipped with qiskit-ibm-runtime~0.52.1~\cite{qiskitibmruntime}. The times used to rank rules are, in ns, $H$ and $X$: 32; $S$ and $T$: 0 (virtual); CX: 132 (one CZ and two SX); measurement: 2280; reset: 2312; conditional $X$: 632; conditional $Z$: 600; and copy: 600. IBM publishes no time for a copy; we assume the latency of feed-forward. On programs the CZ gate takes the time of its own coupler, 68~ns on 172 of 176 and up to 108~ns on the others.
 
-\section{System Model and Problem}\label{sec:model}
-\textbf{Gate set.} The operations are $H$, $S$, $T$, $T^\dagger$, $X$ and reset on each qubit; CX on each ordered pair; measurement of each qubit into either bit; $X$ or $Z$ on each qubit conditioned on either bit; and copy in both directions between the bits (Qiskit's \texttt{store}). With two bits these are 44 operations on three qubits and 62 on four. The $T$ gate is needed because Clifford gates alone are not universal: with it, circuits over this set approximate every unitary operation.
-
-A reusable rule $C\to C'$ requires $\Phi_C=\Phi_{C'}$. A context-dependent rule can instead satisfy $\operatorname{Tr}_c\circ\Phi_C=\operatorname{Tr}_c\circ\Phi_{C'}$ for one discarded bit $c$, and is legal only if the program overwrites $c$ by a measurement before reading it. All other bits and the quantum output stay live.
-
-\textbf{Device model.} All hardware numbers refer to the 156-qubit IBM Kingston processor (Heron r2) in the calibration snapshot of 15 April 2026 shipped with qiskit-ibm-runtime~0.52.1~\cite{qiskitibmruntime}. The operation times used to rank rules are, in ns, $H$ and $X$: 32; $S$ and $T$: 0 (virtual); CX: 132 (one CZ and two SX); measurement: 2280; reset: 2312; conditional $X$: 632; conditional $Z$: 600; and copy: 600. Feed-forward is taken as 600~ns, the latency that IBM reports~\cite{ibm2025dynamic}. IBM publishes no time for a copy; we assume the same 600~ns. The CZ gate takes 68~ns on 172 of the 176 couplers, 80~ns on three and 108~ns on one.
-
-\textbf{Objectives.} With $n_k(C)$ the number of operations of kind $k$, a short circuit has a weighted cost and a serial duration,
+\textbf{Objective.} With $\mu$ a mapping to Kingston and $D_K$ the length of the schedule there, we look for
 \begin{equation}
- W(C)=\sum_k\omega_k n_k(C),\qquad
- L(C)=\sum_{g\in C}\ell_g .
-\label{eq:cost}
-\end{equation}
-The weights $\omega_k$ are median error rates: CX 0.18\%, measurement and reset 0.95\%, one-qubit gate 0.024\%, conditional and copy 0.42\%. The rules that we apply are ranked by $L$; $W$ is used only to ask what Qiskit misses (Section~\ref{sec:rulesres}). The goal that matters is the scheduled duration on the device,
-\begin{equation}
-\min_{C',\,\mu} D_K\bigl(\mu(C')\bigr)\quad\text{s.t.}\quad \Phi_{C'}=\Phi_C ,
+\min_{C',\,\mu} D_K\bigl(\mu(C')\bigr)\quad\text{s.t.}\quad \Phi_{C'}=\Phi_C .
 \label{eq:goal}
 \end{equation}
-where $\mu$ ranges over mappings to Kingston and $D_K$ is the length of the schedule on Kingston with the calibrated gate times. We search heuristically and do not claim a shortest circuit. All results on programs are durations, except those of Section~\ref{sec:chip}.
+The search is heuristic and does not claim a shortest circuit. A \emph{cut} of $x$\% means that this duration falls by $x$\% of the baseline's. All durations are modeled, except where we say that they come from IBM's own schedule.
 
-\textbf{Schedule of feed-forward.}\label{par:ff} For a circuit without a conditional, $D_K$ is the as-soon-as-possible schedule. On 48 compiled circuits it agrees with IBM's own schedule to within 0.12\%. With conditionals it can be far too short, because it lets rounds of measurement and feed-forward on different qubits overlap: for one Ising circuit compiled by O3 it gives 14.8~$\mu$s and IBM's schedule 24.8~$\mu$s. IBM's schedules show what is missing. Readouts are merged into groups that start together, no conditional runs while a group is processed, and a CZ gate waits about 450~ns after the bits of a group are known or after a conditional. Circuits with a conditional are therefore timed by a model with these rules, whoever compiled them. We tested it twice on compiled circuits that it was not built from, with the claim that the mean error is at most 5\%, that at least 90\% of the circuits are within 5\%, and that it is nearer than the simple schedule on at least 90\% of the circuits on which the two differ. The first version failed on 61 circuits. The corrected one passed on 114 others. Where it was off by more than 5\%, it had merged the wrong readouts.
+\textbf{Timing model.}\label{par:ff} Without conditionals, $D_K$ is the as-soon-as-possible schedule. On 48 compiled circuits it agrees with IBM's own schedule to within 0.12\%. With conditionals this is far too short: for one Ising circuit compiled by O3 it gives 14.8~$\mu$s and IBM's schedule 24.8~$\mu$s. IBM merges readouts into groups that start together, runs no conditional while a group is processed, and delays a CZ gate by about 450~ns after the bits of a group are known or after a conditional. Our model for circuits with conditionals has these rules. We tested it on compiled circuits that it was not built from, with the claim that the mean error is at most 5\%, that at least 90\% of the circuits are within 5\%, and that it is nearer than the simple schedule on at least 90\% of the circuits on which the two differ. The first version failed on 61 circuits. The corrected one passed on 114 others.
 
-\textbf{Order of the instructions.}\label{par:order} A program lists its instructions in one of many valid orders, and with feed-forward this order can change the schedule, because it decides which readouts are merged. An outside reader pointed out that such a difference says nothing about a compiler. We tested the model on this point in two more jobs, with compiled circuits in two orders, as written and sorted by start time, and both tests failed. In the first, sorting should have shortened 58 circuits by 37\%, and on IBM's schedule it was 14\%, with 35 of the 58 shorter: IBM merges many more readouts in the circuits as written than the model did (mean error 46\%). We corrected the model with these circuits and tested it on 145 compiled circuits of programs that had never been on the chip. In the order that the model picks, the mean error is 3.3\%, but only 87.6\% of the circuits are within 5\%, not the 90\% that we had asked for. The second claim failed too: the order that the model picks takes 2.4\% longer on IBM's schedule than the better of the two, where we had allowed 1\%. The larger errors are again in circuits as written. In time order the mean error is 1.7\%, with 93\% of the circuits within 5\%. Every circuit with a conditional, whoever compiled it, is therefore written and timed in time order, also where that makes it longer. That the model is accurate there is an observation, not a claim that was tested. \emph{This departs from our first plan}, which said that sorted times would not be the main numbers of this paper if the first test failed. After seeing that result we replaced it by a new rule, fixed before the second job: time order only, should that test fail as well. We keep this rule because the model was wrong mostly on circuits as written, and because the times as written had favored us: with IBM's own times put in where we have them, our cut against O3 on 173 circuits with feed-forward is 40.0\% as written and 36.8\% in time order.
-
-\section{Overview of the Compiler}\label{sec:overview}
-Fig.~\ref{fig:system} shows the two parts of the system. The \emph{offline} part runs once. It enumerates all short circuits, groups those that are the same channel, picks the fastest member of each group, and proves the resulting rules (Section~\ref{sec:rules}). The \emph{online} part compiles one circuit. It rewrites the circuit in several ways, routes the most promising versions by device time, searches again on the routed circuits, shortens their slowest path, and returns the fastest result whose proofs a separate checker accepts (Section~\ref{sec:apply}). The extensions of Section~\ref{sec:ext} feed further versions of the circuit into the same search and are judged by the same clock.
+\textbf{Order of the instructions.}\label{par:order} Two further tests asked whether the model also predicts the effect of the order in which independent instructions are written, which decides what IBM merges. Both failed, so the model passed one of four tests. In the first, sorting should have shortened 58 circuits by 37\%, and on IBM's schedule it was 14\%, with 35 of the 58 shorter. We corrected the model and tested it on 145 compiled circuits of programs that had never been on the chip. In the order that the model picks, the mean error is 3.3\%, but only 87.6\% of the circuits are within 5\%, not 90\%; and the order that the model picks takes 2.4\% longer on IBM's schedule than the better of the two, where we had allowed 1\%. The larger errors are in circuits as written. In time order the mean error is 1.7\%, with 93\% of the circuits within 5\%, which is an observation and not a tested claim. Every circuit with a conditional, whoever compiled it, is therefore written and timed in time order. \emph{This departs from our first plan}, which said that sorted times would not be the main numbers if the first of these tests failed. We replaced that plan, before the second job, by time order only. The change does not favor us: with IBM's own times put in where we have them, our cut against O3 on 173 circuits with feed-forward is 40.0\% as written and 36.8\% in time order.
 
 \begin{figure*}[!t]
 \centering
@@ -128,23 +105,22 @@ arr/.style={-{Stealth[length=1.7mm]},thick},node distance=6mm and 5mm]
 \node[box,right=of a,fill=green!7] (m) {Route the versions\\by device time};
 \node[box,right=of m,fill=green!7] (p) {Rules after routing;\\slowest path rebuilt};
 \node[box,right=of p,fill=gray!8] (o) {Check the proofs;\\keep the fastest};
-\node[box,below=of m,fill=orange!10,dashed,text width=62mm] (x) {Extensions (Section~\ref{sec:ext}):\\parities, gates in place of feed-forward};
+\node[box,below=of m,fill=orange!10,dashed,text width=62mm] (x) {Adopted methods (Section~\ref{sec:ext}):\\parities, gates in place of feed-forward};
 \draw[arr,dashed] (x.north)--(m.south);\draw[arr,dashed] (x.east) -| (p.south);
 \draw[arr] (e)--(v);\draw[arr](v)--(g);\draw[arr](g)--(s);\draw[arr](s)--(r);
 \draw[arr](i)--(a);\draw[arr](a)--(m);\draw[arr](m)--(p);\draw[arr](p)--(o);
 \draw[arr](r.south) -- ++(0,-2.4mm) -| (a.north);
 \draw[arr](r.south) -- ++(0,-2.4mm) -| (p.north);
 \end{tikzpicture}
-\caption{The compiler. Top: rules are found and proved once, offline. Middle: how one circuit is compiled with our own steps. Dashed: the extensions, which take methods from other compilers.}
+\caption{The compiler. Top: rules are found and proved once, offline. Middle: how one circuit is compiled with our own steps. Dashed: the methods adopted from other compilers.}
 \label{fig:system}
 \end{figure*}
 
 \section{Finding and Proving Rules}\label{sec:rules}
-\subsection{Exact Channels}
-Write the Hadamard gate without its factor, $\left[\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right]$. The channel of a circuit with $h$ Hadamard gates is then $2^{-h}$ times a matrix with entries in $\mathbb{Z}[\omega]$, where $\omega=e^{i\pi/4}$. Two channels are compared by cross-multiplication in integers, so there are no rounding errors and no tolerances. For three qubits and two bits $\Phi_C$ is a $256\times256$ matrix, and the three-qubit circuits of up to four operations are grouped with these exact matrices.
+Fig.~\ref{fig:system} shows the system. This section describes its offline part, which runs once.
 
 \subsection{Fingerprints Modulo a Prime}
-At four qubits the matrices become too large to keep for millions of circuits. We instead map $\mathbb{Z}[\omega]$ to the integers modulo a prime $p\equiv1\pmod 8$, sending $\omega$ to an element of order 8, and compute $f(C)=Y\cdot\Phi_C(X) \bmod p$ for four pairs of random operators $X$, $Y$. The map respects addition and multiplication, so equal channels always get equal fingerprints. The converse holds with overwhelming probability:
+Write the Hadamard gate without its factor. The channel of a circuit with $h$ Hadamard gates is then $2^{-h}$ times a matrix over $\mathbb{Z}[\omega]$, $\omega=e^{i\pi/4}$. We map $\mathbb{Z}[\omega]$ to the integers modulo a prime $p\equiv1\pmod 8$, sending $\omega$ to an element of order 8, and compute $f(C)=Y\cdot\Phi_C(X) \bmod p$ for four pairs of random operators $X$, $Y$. Equal channels always get equal fingerprints. The converse holds with overwhelming probability:
 
 \begin{lemma}\label{lem:fp}
 Let $p=23{,}068{,}673$. If two circuits of at most five operations have different channels, one pair $X$, $Y$ with entries drawn independently and uniformly modulo $p$ gives them the same fingerprint with probability at most $2/p$.
@@ -153,90 +129,18 @@ Let $p=23{,}068{,}673$. If two circuits of at most five operations have differen
 Let $\Delta$ be a nonzero entry of the difference of the two channels, with bits discarded or not. Each operation contains at most one Hadamard gate, so $2^5\Delta\in\mathbb{Z}[\omega]$. An automorphism $\omega\mapsto\omega^k$, $k$ odd, turns the channel of a circuit into the channel of the same circuit with every $S$ and $T$ replaced by its $k$-th power. Entries of a channel have absolute value at most~1, so every conjugate of $\Delta$ is at most 2 in size and every conjugate of $2^5\Delta$ at most 64. The norm of $2^5\Delta$ is therefore a nonzero integer of size at most $64^4=16{,}777{,}216<p$. If $2^5\Delta$ were mapped to zero, $p$ would divide this norm, which is impossible. The difference of the fingerprints is thus a nonzero polynomial of degree 2 in the entries of $X$ and $Y$ over the field with $p$ elements, and by the Schwartz--Zippel lemma it vanishes with probability at most $2/p$.
 \end{IEEEproof}
 
-Four independent pairs give at most $(2/p)^4\approx6\cdot10^{-29}$ for two given circuits. Over all pairs among the 931,151,403 circuits, with no bit or either bit discarded, the chance of any collision is below $10^{-10}$. The norm argument follows an idea of Chuklanov~\cite{chuklanov2026parameterized}. At six operations the bound exceeds $p$ and a larger prime would be needed. Fingerprints only \emph{propose} equalities: every rule is proved as described next, so a collision could hide a better rule but could never create a wrong one.
+Over four independent pairs, all pairs among the 931,151,403 circuits, and no bit or either bit discarded, the chance of any collision is below $10^{-10}$. The norm argument follows an idea of Chuklanov~\cite{chuklanov2026parameterized}. Fingerprints only \emph{propose} equalities. Every rule is then proved exactly, so a collision could hide a better rule but never create a wrong one.
 
 \subsection{Exact Proof of a Rule}
-Run a circuit branch by branch. For each input value $a$ of the bits and each output value $b$, it applies a list of Kraus operators, with entries in $\mathbb{Z}[\omega]$ up to a power of two. Let $K_1,\dots,K_r$ and $L_1,\dots,L_s$ be the operators of two circuits with $h_1$ and $h_2$ Hadamard gates for the same $a,b$, let $M$ be the matrix whose columns are the operators written as vectors, let $G=M^\dagger M$, and let
-\[
-\mathsf{D}=\operatorname{diag}(\underbrace{2^{h_2},\dots,2^{h_2}}_{r},\underbrace{-2^{h_1},\dots,-2^{h_1}}_{s}).
-\]
-The two circuits act in the same way on this branch pair exactly when their Choi matrices agree, that is, when $M\mathsf{D}M^\dagger=0$~\cite{nielsen2010}. This holds if and only if
+For each input value $a$ and output value $b$ of the bits, a circuit applies a list of Kraus operators with entries in $\mathbb{Z}[\omega]$ up to a power of two. Let $K_1,\dots,K_r$ and $L_1,\dots,L_s$ be the lists of two circuits with $h_1$ and $h_2$ Hadamard gates for the same $a,b$. Let the columns of $M$ be these operators written as vectors, let $G=M^\dagger M$, and let $\mathsf{D}$ be diagonal with $r$ entries $2^{h_2}$ followed by $s$ entries $-2^{h_1}$. The circuits act alike on this pair exactly when their Choi matrices agree, $M\mathsf{D}M^\dagger=0$~\cite{nielsen2010}, and this holds if and only if
 \begin{equation}
 G\,\mathsf{D}\,G=0 .
 \label{eq:gram}
 \end{equation}
-One direction follows by multiplying by $M^\dagger$ and $M$. For the other, (\ref{eq:gram}) says that the Hermitian matrix $A=M\mathsf{D}M^\dagger$ satisfies $M^\dagger A M=0$; hence $A^3=M\mathsf{D}(M^\dagger A M)\mathsf{D}M^\dagger=0$, and so $A=0$. The entries of $G$ are $\operatorname{Tr}(K_i^\dagger L_j)$ and the like, all in $\mathbb{Z}[\omega]$. A discarded bit is handled by joining the lists of its two values. The test never forms the channel, and its cost grows as $4^k$ with the number $k$ of qubits that the rule itself uses. It is a compact form of a standard result.
+One direction is immediate. For the other, (\ref{eq:gram}) says that the Hermitian matrix $A=M\mathsf{D}M^\dagger$ satisfies $M^\dagger A M=0$; hence $A^3=M\mathsf{D}(M^\dagger A M)\mathsf{D}M^\dagger=0$, and so $A=0$. A discarded bit is handled by joining the lists of its two values. The test uses integers only, never forms the channel, and costs $4^k$ for a rule on $k$ qubits. A rule that holds on its own wires holds inside any larger circuit.
 
-A rule that holds on its own wires holds inside any larger circuit. Also, a connected rule of $L$ operations touches at most $L+1$ wires, since each operation joins at most two. A search on more qubits therefore only adds rules whose left side uses all of them.
-
-\subsection{Complete Tables and Five Operations}
-For every circuit that has a strictly better member in its class using only its own wires, the table stores the best one. ``Complete'' means that every circuit over the gate set up to the stated length is covered. \emph{Pure} rules lower a primary cost (CX, measurement or conditional) and raise none; \emph{secondary} rules keep the primary costs and lower another one; all others are \emph{trades}.
-
-At five operations and four qubits there are 931,151,403 circuits. We fingerprint only the extensions of one representative per class, and store nothing per circuit of length five. A new five-operation rule must be connected, must shorten the serial duration, and must be \emph{minimal}: neither its first four nor its last four operations can be improved by a circuit of at most four operations. This search is done for the duration objective only.
-
-\subsection{Alternative Equal Pieces}\label{sec:alt}
-The table offers one replacement per piece, the member of its class with the lowest serial duration. On a schedule another member can be better: one that costs as much in total but puts its work on other wires, or finishes one wire earlier. For every circuit of two to four operations we therefore also list the members of its class that finish earliest overall, earliest in sum, or earliest on one wire, whenever the circuit itself does not dominate them. Of 440,876 canonical pieces, 248,421 have such alternatives, 317,795 in all. A typical one moves a CX before a measurement of its control or turns it into a conditional $X$ after it, so that the long measurement overlaps other work.
-
-\subsection{Rotations by Any Angle}\label{sec:angles}
-The tables know only multiples of $\pi/4$. Other rotations, such as those of a QFT, would block every rule around them. We let a $z$-rotation by any angle take part in a rule and keep its angle as a symbol. Candidates come from the table: a $T$ stands in for each rotation, and the symbols are then put back into the phases of the result. Two rules for conditional rotations are added by hand. Two of them on the same bit and qubit add up, and one that directly follows its measurement can move in front of it as two CX gates and two rotations by half the angle. The second is deferred measurement~\cite{nielsen2010}, a known method, applied in one place at a time.
-
-Each such rule is proved for all angles at once. Let $x=e^{i\theta}$ and let the angles in the rule be integer multiples of $\theta$. Every entry of the channel is then a sum of powers $x^{-m},\dots,x^{m}$, where $m$ is the sum of the sizes of these multiples. Two such sums that agree at $2m+1$ different values of $x$ are equal. We test eighth roots of unity, at which every rotation is a power of $T$ and the exact test of (\ref{eq:gram}) applies. With several angles we test all combinations. A candidate that would need more than eight values is not used.
-
-\section{Applying Rules and Searching}\label{sec:apply}
-\subsection{Dependency-Graph Matcher}
-The matcher works on the graph whose nodes are the instructions, with an edge between two instructions that share a qubit, or a bit that at least one of them writes. Instructions without such a conflict commute exactly. A candidate is a set of operations that is connected and convex: no dependency path leaves it and comes back. The circuit can then be reordered, by exact commutations alone, so that the set is contiguous. A context-dependent rule is used only if the bit is overwritten by a measurement before any read. Every rewrite must strictly lower the table's objective, so the process ends, and it ends only when no candidate in the circuit has a rule. The pass keeps the rewrite with the largest gain at each node; we call it \emph{greedy}.
-
-\subsection{Proof of the Rewriting}\label{sec:proof}
-Every pass writes a record of its rewrites: the positions of the replaced instructions, those that move past them, the right side, and the discarded bit if any. An independent checker replays the record. For each step it checks that (1) the reordering exchanges only instructions that commute, (2) the right side uses only the wires of the replaced piece, (3) the piece and the right side are equal channels by (\ref{eq:gram}), with any discarded bit overwritten before it is read, and (4) the final circuit is exactly the one that the pass returns. Since a channel identity on some wires holds inside the whole circuit, the rewritten circuit equals the pass's input for every input state. The cost is linear in the circuit size per rewrite and does not depend on the size of the state space. If a record does not replay, the pass is dropped and its input is kept. The proof covers the rewriting by rules. The other steps of ours have their own proofs, given with each step below; angles there are compared as floating-point numbers. Qiskit's passes have none, and are checked by simulation where the circuit is small enough (Section~\ref{sec:checks}). One of Qiskit's passes also removes a reset that comes first on its qubit. This is right on the device, where every qubit starts in $\ket{0}$, but if the program itself begins with such a reset, the final circuit equals it only from that state.
-
-\subsection{Search on the Schedule}
-Greedy rewriting lowers the \emph{sum} of the gate times, but the machine waits for the longest path. A rewrite that lowers the sum can lengthen the schedule, for example by putting a measurement on the critical path in place of a reset that ran beside it, and a greedy choice is never undone. The search instead minimizes the modeled schedule. It cuts the circuit into windows of eight instructions, reopens up to five earlier instructions per wire, and explores replacements inside each part. A beam of four partial circuits is carried from window to window, and a replacement that is worse for the moment can be kept if a later one pays it back. A pass is kept only if it shortens the circuit, and passes repeat until four in a row change nothing. A second setting adds the alternatives of Section~\ref{sec:alt}, with one candidate instead of a beam, and takes an alternative only when it shortens the part. Settings were chosen on random circuits that are not used in the evaluation.
-
-\subsection{Search After Routing}
-The logical search does not know the chip. A rewrite that shortens the logical schedule may need connections that Kingston lacks, and routing then pays for them with SWAP gates. We therefore run the same search inside Qiskit's level-3 pipeline, after layout and routing and before translation to native gates. Four things change:
-\begin{itemize}
-\item a rewrite may place a CX only on a pair that a coupler joins, so no further routing is needed;
-\item each SWAP is written as its three CX gates, so rules can act on them;
-\item the schedule charges each CX the CZ time of its own coupler;
-\item physical qubits that hold no program qubit get an explicit reset at the start, because the device starts them in $\ket{0}$. This lets a rule see, for example, that a SWAP with such a qubit needs two CX and not three. The program's own qubits get none, so the rewriting is right for every state of the program's qubits.
-\end{itemize}
-
-\subsection{Joint Search Over Versions and Mappings}\label{sec:joint}
-The search after routing improves the one routed circuit that it is given. The mapping should be chosen by the same measure, and rewriting before routing changes which mapping is best. We therefore choose both together. Three \emph{versions} of a circuit compete: the input, the output of the graph matcher, and the output of the search with alternatives. Each is mapped by 100 runs of Qiskit's SABRE from random layouts, and each result is scored by its scheduled time with every coupler's own CZ duration, where Qiskit would count SWAP gates. The three fastest pairs of version and mapping, if within 5\% of the fastest, go through the rest of level~3 with the search after routing. Level~3's own result stays a candidate.
-
-\subsection{Routing by Device Time}\label{sec:router}
-The joint search still takes the mappings that Qiskit offers. SABRE counts SWAP gates and keeps commuting gates in the order in which they were written. Our router works on the schedule instead and changes the circuit while it routes:
-\begin{itemize}
-\item \emph{Commuting gates have no order.} Consecutive gates that are all diagonal on a qubit, or all functions of $X$ there, run in whatever order is fastest.
-\item \emph{A SWAP right after a gate on the same pair is cheap.} Together they need one CZ more than the gate alone, or none if the gate needs three. The router prices this. It also tries a SWAP after every gate along a line, and a network of SWAPs between neighbors, which suits the QFT~\cite{maslov2007linear}.
-\item \emph{Gathering.} The identity $\mathrm{CX}_{xt}\,\mathrm{CX}_{yt}=\mathrm{CX}_{xy}\,\mathrm{CX}_{yt}\,\mathrm{CX}_{xy}$ lets the parity of $x$ and $y$ travel through $y$. Repeated, it turns many CX gates with a common target, or a common control, into a tree along the couplers.
-\end{itemize}
-This router takes the place of SABRE in the joint search. For each version it tries up to 250 starting layouts with different weights and then improves the best routings in up to 3,000 local steps. The counts are fixed, so a seed always gives the same circuit. The three fastest pairs of version and routing (ten for a circuit with conditionals), if within 5\% of the fastest, go through the rest of level~3 with the search after routing. 
-
-The router is compiled code that we do not trust. Every routing that is finished is read back and proved equal to its input at any width: SWAPs are undone by tracking the qubits, each gathering is removed by moving its first CX through the gates in between, and what is left must be the input up to exchanges of commuting gates. During development this check stopped one faulty routing.
-
-\subsection{Rebuilding the Slowest Path}\label{sec:critical}
-A gate beside the slowest chain of a circuit costs no time, so a piece of that chain may use more gates if they run side by side. Our last step uses this. It picks a group of at most ten neighboring CZ gates on at most four wires that holds a piece of the slowest chain, and searches for another network on the same couplers that moves the same parities, turns the same phases and lets the whole circuit end earlier, with at most three more CZ gates. It stops after 1,000 groups in a row without a gain. Every finished circuit within 10\% of the fastest gets this step. It is also applied once to the input, as if all qubits were connected, which gives a shallower version that is routed if it looks promising. Each new group is proved to do the same as the old one by its parities and phases. Section~\ref{sec:related} says which parts of this are known.
-
-\section{Evaluation of Our Rules and Search}\label{sec:eval}
-This section compares our own steps with Qiskit's O3 and asks two questions. \textbf{Q1:} How many rewrites are there, and how often does a production compiler miss them? \textbf{Q2:} How much device time do the rules and the search save on named circuits, and what does each further step add?
-
-\subsection{Setup}\label{sec:setup}
-\textbf{Circuits.} The 615 circuits, of up to 151 qubits, come from seven sets:
-\begin{itemize}
-\item \emph{Suite}, 180: 125 circuits of MQT Bench~\cite{quetschlich2023mqtbench} and 55 of QASMBench~\cite{li2023qasmbench}, of which 20 have conditionals. We left out 40 circuits with more than 3,000 instructions after Qiskit's logical optimization, two that could not be read back from their files, and one that reached the memory limit. An early version of the search was designed on 60 of the 180.
-\item \emph{Blind test}, 97: Feynman~\cite{amy2019feynman}, RevLib~\cite{wille2008revlib} in the files of Zulehner et al.~\cite{zulehner2019efficient}, VeriQBench~\cite{chen2022veriqbench} and qlin's benchmarks~\cite{malarchick2026qlin}, at most 25 per source, chosen by a fixed rule and without any algorithm of the suite. The list was fixed before any compiler ran on it.
-\item \emph{Wide test}, 100: circuits of 17 to 128 qubits, 50 of reversible logic and 50 others, from Qiskit's circuit library~\cite{javadi2024qiskit}, Qualtran~\cite{harrigan2024qualtran}, PennyLane~\cite{bergholm2018pennylane}, MQT Bench, VeriQBench, TKET's collection~\cite{tketbenchmarking} and Benchpress~\cite{nation2025benchpress}.
-\item \emph{Parity test}, 103: 40 of RevLib, 53 of Qiskit's library, and 10 dynamic ones.
-\item Three sets of 50, 27 and 58 \emph{dynamic circuits} from dynamarq~\cite{shirgure2026dynamarq}, Graphix~\cite{sunami2022graphix}, Qualtran, circuit cutting~\cite{qiskitcutting}, Stim~\cite{gidney2021stim}, PennyLane, the examples of OpenQASM~3~\cite{cross2022openqasm3}, the random circuits of Qiskit and of Fulginiti and Chen~\cite{fulginiti2026bqcp}, and 17 written by us.
-\end{itemize}
-
-\textbf{Baseline.} O3 is Qiskit's level~3 plus four dynamic-circuit passes that Qiskit has but does not run by default (they remove resets of qubits in $\ket{0}$, final resets and SWAPs before measurements, and turn a reset after a measurement into a conditional~$X$). It starts from the same circuit as ours, translated to the same gate set. We corrected the last pass, which hides the measured bit from the scheduler (Qiskit issue \#17820). For every compiler the pass is kept only where it shortens the circuit on the clock of Section~\ref{sec:model}, and circuits with feed-forward are sorted by start time (Section~\ref{par:order}). Each run is compared with O3 at the same seed, and a circuit's value is the mean over its seeds. Because a slower compiler could simply be replaced by more tries of a faster one, we add an \emph{equal-time control}: the shortest of as many O3 runs as fit in our compile time, at most 300.
-
-\textbf{Timing and statistics.} All times are modeled as in Section~\ref{sec:model}, and are not measurements (Section~\ref{sec:limits}). All intervals are 95\% confidence intervals that treat a family of circuits as one unit, because its members, often one program at several widths, are not independent: those of a mean cut use a cluster-robust standard error, those of a ratio resample whole families. We used Python~3.13, Qiskit~2.6.2, Aer~0.18.4 and qiskit-ibm-runtime~0.52.1, on a laptop and a cloud machine. Every comparison with O3 uses runs on the same machine.
-
-\subsection{Q1: Rules and What Qiskit Misses}\label{sec:rulesres}
-\textbf{Coverage.} Table~\ref{tab:coverage} gives the enumerated universes. The four-qubit classes are found in about two minutes with 2.4~GB of memory. At five operations the four-qubit search takes 19~minutes and finds 506,879 new minimal rules, which save 0.74~$\mu$s of serial time on average. The Kraus test proves every distinct rewrite of the four-operation tables (531,086 proofs, summed over three and four qubits) and every new five-operation rule (965,387 proofs, summed over both), with no failure. As a check that shares no code, we rebuilt every operation from Qiskit's own matrices and fingerprinted all three-qubit circuits of up to four operations in floating point: no two classes were wrongly merged and none was wrongly split.
+\subsection{Tables}
+For every circuit of up to four operations that has a better member in its class on its own wires, the table stores the one with the lowest sum of operation times. At five operations we fingerprint only the extensions of one representative per class and keep \emph{minimal} rules, those in which neither the first four nor the last four operations can be improved by a circuit of at most four. Table~\ref{tab:coverage} gives the counts. The five-operation search on four qubits takes 19~minutes. The proof of (\ref{eq:gram}) was run on every distinct rewrite of the four-operation tables (531,086 proofs, summed over three and four qubits) and on every new five-operation rule (965,387 proofs, summed over both), with no failure. A floating-point enumeration from Qiskit's own matrices, which shares no code with ours, gives the same classes for all three-qubit circuits of up to four operations.
 
 \begin{table}[t]
 \centering
@@ -255,150 +159,130 @@ Qubits & Ops & Circuits & Classes & Rules\\
 \end{tabular}
 \end{table}
 
-\textbf{What Qiskit misses.} For every canonical circuit of two to four operations on three qubits whose weighted cost $W$ can be reduced, we ask whether Qiskit O3, with its channel-preserving dynamic passes, reaches a cost as low as the best circuit of the class. Table~\ref{tab:census} shows that it misses 78.4\% of these circuits. Rules that only remove expensive operations are missed most often.
+\textbf{Equal pieces.} On a schedule, a member of the class that costs as much in total can still be better, because it puts the work on other wires. For every circuit of two to four operations we therefore also list the members that finish earliest overall, in sum, or on one wire. Of 440,876 canonical pieces, 248,421 have such alternatives, 317,795 in all.
 
+\textbf{Rotations by any angle.}\label{sec:angles} The tables know only multiples of $\pi/4$. We let a $z$-rotation by any angle take part in a rule and keep its angle as a symbol. Let $x=e^{i\theta}$ and let the angles in a rule be integer multiples of $\theta$ whose sizes sum to $m$. Every entry of the channel is a sum of powers $x^{-m},\dots,x^{m}$, so two channels that agree at $2m+1$ values of $x$ agree for all angles. We test eighth roots of unity, where every rotation is a power of $T$ and (\ref{eq:gram}) applies. Two rules for conditional rotations are added by hand: two rotations on the same bit and qubit add up, and one that directly follows its measurement can move in front of it as two CX gates and two rotations by half the angle (deferred measurement~\cite{nielsen2010}).
+
+\section{Searching With the Rules}\label{sec:search}
+\textbf{Matching.} The matcher works on the graph of instructions, with an edge between two that share a qubit, or a bit that at least one of them writes. A candidate is a set of operations that is connected and convex, so that exact commutations alone can make it contiguous. Applying the rule with the largest gain at each node until none is left is our \emph{greedy} pass.
+
+\textbf{Proof by replay.}\label{sec:proof} Every pass writes a record of its rewrites, and an independent checker replays it. For each step it checks that the reordering exchanges only instructions that commute, that the right side uses only the wires of the piece, that both are equal by (\ref{eq:gram}), with any discarded bit overwritten before it is read, and that the final circuit is the one returned. The rewritten circuit then equals the pass's input for every input state, at a cost that does not depend on the size of the state space. If a record does not replay, the input is kept. Qiskit's own passes, which finish each compilation, have no such proof.
+
+\textbf{Search on the schedule.} Greedy rewriting lowers the \emph{sum} of the gate times, but the machine waits for the longest path. The search minimizes the schedule instead. It cuts the circuit into windows of eight instructions, reopens up to five earlier instructions per wire, and carries a beam of four partial circuits from window to window, so a replacement that is worse for the moment can be kept if a later one pays it back. A second setting also tries the equal pieces. A pass is kept only if it shortens the circuit. These settings were chosen on random circuits that are not used in the evaluation.
+
+\textbf{Before and after routing.}\label{sec:joint} Three versions of a circuit compete: the input, the output of the greedy pass, and the output of the search. Each is mapped by 100 runs of Qiskit's SABRE~\cite{li2019sabre,zou2024lightsabre}, scored by scheduled time where Qiskit would count SWAP gates. The three fastest go through the rest of Qiskit's level~3 with our search placed after routing. There a rewrite may place a CX only on a pair that a coupler joins, each SWAP is written as three CX gates that rules can act on, each coupler is charged its own CZ time, and qubits that hold no program qubit are known to start in $\ket{0}$. Level~3's own result stays a candidate.
+
+\section{Rules and Search Against Qiskit O3}\label{sec:eval}
+\subsection{Setup}\label{sec:setup}
+\textbf{Circuits.} The 615 circuits, of up to 151 qubits, come from seven sets. The \emph{suite} has 180 circuits of MQT Bench~\cite{quetschlich2023mqtbench} and QASMBench~\cite{li2023qasmbench}; an early version of the search was designed on 60 of them. The \emph{blind test} has 97 from Feynman~\cite{amy2019feynman}, RevLib~\cite{wille2008revlib,zulehner2019efficient}, VeriQBench~\cite{chen2022veriqbench} and qlin's benchmarks~\cite{malarchick2026qlin}, listed by a fixed rule before any compiler ran on them. The \emph{wide test} has 100 circuits of 17 to 128 qubits, half of them reversible logic, from Qiskit's library~\cite{javadi2024qiskit}, Qualtran~\cite{harrigan2024qualtran}, PennyLane~\cite{bergholm2018pennylane}, TKET's collection~\cite{tketbenchmarking}, Benchpress~\cite{nation2025benchpress} and two of the sources above. The \emph{parity test} has 103, from RevLib, Qiskit's library and ten dynamic programs. Three sets of 50, 27 and 58 \emph{dynamic circuits} come from dynamarq~\cite{shirgure2026dynamarq}, Graphix~\cite{sunami2022graphix}, Qualtran, circuit cutting~\cite{qiskitcutting}, Stim~\cite{gidney2021stim}, PennyLane, OpenQASM~3~\cite{cross2022openqasm3}, two generators of random circuits~\cite{javadi2024qiskit,fulginiti2026bqcp}, and 17 programs written by us.
+
+\textbf{Baseline.} O3 is level~3 of Qiskit~2.6.2~\cite{javadi2024qiskit} plus four passes for dynamic circuits that Qiskit has but does not run by default, one of which we corrected (issue \#17820). It starts from the same circuit as ours, in the same gate set, and each run is compared with O3 at the same seed. Because a slower compiler could be replaced by more tries of a faster one, an \emph{equal-time control} takes the shortest of as many O3 runs as fit in our compile time, at most 300.
+
+\textbf{Statistics.} Intervals are 95\% confidence intervals that treat a family of circuits, often one program at several widths, as one unit.
+
+\subsection{What Qiskit Misses}\label{sec:rulesres}
+We took every canonical circuit of two to four operations on three qubits that our tables can improve, here with operations weighted by their median error rates, and asked whether O3 reaches a cost as low as the best circuit of the class. It misses 78.4\% of these circuits, and 93.5\% of those on which the rule only removes expensive operations. Applying the rules well needs the search: over all four-qubit circuits of up to four operations the greedy pass shortens the schedule by 7.04\%, but it makes 5.21\% of the circuits longer. The search with alternatives cuts 11.46\% and makes none longer.
+
+\subsection{Device Time Saved}\label{sec:core}
 \begin{table}[t]
 \centering
-\caption{Reducible Three-Qubit Circuits on Which Qiskit O3 Misses the Cost of the Rule}
-\label{tab:census}
-\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrr@{}}
+\caption{Rules and Search Alone: Mean Duration Cut (\%) Against O3 and Mean Number of CZ Gates}
+\label{tab:core}
+\scriptsize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Rules & Missed / all & \%\\
+ & & \multicolumn{2}{c}{Cut} & \multicolumn{2}{c@{}}{CZ gates}\\
+Circuits & $n$ & No rules & Rules + search & O3 & Ours\\
 \midrule
-% BEGIN census
-All & 127,372 / 162,488 & 78.4\\
-\quad pure & 67,810 / 72,538 & 93.5\\
-\quad secondary & 44,942 / 72,838 & 61.7\\
-\quad trade & 14,620 / 17,112 & 85.4\\
-Non-redundant & 14,471 / 17,833 & 81.2\\
-% END census
+% BEGIN core
+All circuits & 615 & 6.3 $\pm$ 1.0 & 19.2 $\pm$ 2.3 & 432 & 439\\
+\quad without conditionals & 435 & 7.1 $\pm$ 1.2 & 20.4 $\pm$ 2.5 & 591 & 586\\
+\quad with conditionals & 180 & 4.4 $\pm$ 1.7 & 16.4 $\pm$ 4.8 & 49 & 81\\
+\midrule
+Suite & 180 & 6.8 $\pm$ 2.1 & 21.5 $\pm$ 5.6 & 392 & 449\\
+\quad outside the design set & 120 & 4.7 $\pm$ 2.0 & 16.4 $\pm$ 6.5 & 405 & 467\\
+Blind-test circuits & 97 & 6.4 $\pm$ 2.4 & 17.2 $\pm$ 3.9 & 351 & 310\\
+Wide test & 100 & 7.9 $\pm$ 1.8 & 24.3 $\pm$ 4.7 & 1,096 & 1,083\\
+Parity test, no conditionals & 93 & 6.0 $\pm$ 1.7 & 20.3 $\pm$ 3.5 & 486 & 485\\
+Three dynamic sets & 135 & 4.3 $\pm$ 1.8 & 13.5 $\pm$ 3.8 & 46 & 38\\
+% END core
 \bottomrule
 \end{tabular}
+
+\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize One seed. ``No rules'' is a control: the fastest of the 100 SABRE mappings of the input that our search also gets. An early version of the search was designed on 60 circuits of the suite.}
 \end{table}
 
-\textbf{Greedy rewriting against search.} We also applied the rules to \emph{all} circuits of up to four operations. The graph matcher shortens the average four-qubit circuit by 7.04\%, but it makes 5.21\% of the circuits longer on the schedule. The search with alternatives cuts 11.46\% and makes none longer. (Here a conditional operation frees its bit once it has started, as in the search.) This is why we search on the schedule.
+The rules and the search alone shorten the 615 circuits by \cut{19.2}{2.3} (Table~\ref{tab:core}). 505 circuits get shorter, 110 stay as long as they were, and none gets longer. Picking the fastest mapping alone saves only \cut{6.3}{1.0}. Against it the rules and the search make a circuit \cut{14.0}{2.1} shorter, with 490 circuits shorter, 111 the same and 14 longer. The number of CZ gates hardly changes.
 
-\emph{Answer to Q1.} Four operations already give hundreds of thousands of proved rules, and on roughly four of five of the three-qubit circuits that they improve, Qiskit does not reach the same cost. To use them without slowing a circuit down, one has to search on the schedule.
+\textbf{Equal compile time.} The rules and the search take 13~s of processor time per circuit on average (median 2.4~s), where O3 needs less than one second. Given the same time, O3 then saves \cut{6.1}{1.9} on the suite, where the rules and the search save \cut{21.5}{5.6}, and \cut{6.8}{2.4} against \cut{17.2}{3.9} on the circuits of the blind test. Ours is shorter on 208 of these 277 circuits and longer on 6.
 
-\subsection{Q2: Device Time Saved Against O3}\label{sec:core}
+\textbf{Which rules matter.} We sorted all rules and equal pieces into 11 families by what they take away, and ran the search with each family alone and without it, on one circuit from each of the 264 families of programs. Families and measures were fixed before the run. Two families are nearly all of the gain: rules that remove a CX, and equal pieces that remove nothing but use another order or other wires. With these two alone the cut is \cut{18.3}{2.2}, against \cut{19.2}{2.2} with every rule and \cut{7.8}{1.1} for the same search without any. No family of rules for measurement, reset or feed-forward is shown to matter on average. The best of them, which replaces feed-forward by a CX as in Fig.~\ref{fig:example}, adds 4.1 points on the 77 programs with conditionals, but through ten circuits, and its interval includes zero when corrected for 11 families.
+
+\textbf{How far this carries over.} On the 120 suite circuits outside the design set the cut is \cut{16.4}{6.5}. On the 45 of them from families of which no width was used for the design it is \cut{10.4}{15.8}, with a median of 0.0\%: at least half of these gain nothing. For the suite's 20 programs with conditionals we cannot claim a gain, \cut{33.0}{43.5}, because they come from only four families; half of it is from five dynamic QFTs, through the hand-added rule for deferred measurement.
+
+\textbf{Rules at equal compile time.}\label{sec:rulestest} The strictest question is whether the rules earn their own compile time. On an earlier version of the whole compiler we claimed beforehand that they do on the finished circuits of O3, quspect and qlin, each time against the compiler without rules for the same time. Only one of the claims holds (Table~\ref{tab:planned}). After quspect the rules take 4.8\% off the time. After O3 the claim fails: the mean is 3.5\% lower, but only 55 of 150 circuits are shorter and 74 are longer, mostly reversible logic, where more routings are the better use of the time. After qlin it is not shown. A few large gains carry these means; without the five best circuits every ratio is above 0.99. The gains that we report are therefore gains of the compiler as a whole, not of the rules alone.
+
+\section{Building on the Search}\label{sec:more}
+The search accepts any step that yields an equal circuit with a proof. We add two steps of our own and then two known methods.
+
+\subsection{Our Own Steps}
+\textbf{Routing by device time.}\label{sec:router} SABRE counts SWAP gates and keeps commuting gates in the order in which they were written. Our router, which takes its place, works on the schedule. Consecutive gates that are diagonal on a qubit, or functions of $X$ there, run in whatever order is fastest. A SWAP right after a gate on the same pair is priced at the one extra CZ gate that it needs, or none. The identity $\mathrm{CX}_{xt}\,\mathrm{CX}_{yt}=\mathrm{CX}_{xy}\,\mathrm{CX}_{yt}\,\mathrm{CX}_{xy}$ lets the parity of $x$ and $y$ travel through $y$, so that many CX gates with a common target become a tree along the couplers. The router tries up to 250 starting layouts and improves the best in up to 3,000 local steps. We do not trust its code: every finished routing is read back and proved equal to its input at any width, by tracking the SWAPs and undoing the trees.
+
+\textbf{Rebuilding the slowest path.}\label{sec:critical} A piece of the slowest chain may use more gates if they run side by side. This step picks at most ten neighboring CZ gates on at most four wires that hold a piece of that chain, and searches for another network on the same couplers that moves the same parities, turns the same phases and lets the whole circuit end earlier, with at most three more CZ gates. Each new group is proved by its parities and phases.
+
+\subsection{Methods Adopted From Other Compilers}\label{sec:ext}
+\textbf{Rewrites by parities.}\label{sec:parity} Following quspect~\cite{xu2026quspect}, we merge rotations that act on the same parity of qubits~\cite{amy2014tpar} and resynthesize groups of CX gates and rotations with fewer CX gates. A checker compares the parities and, to within $10^{-9}$, the phases of both sides.
+
+\textbf{Gates in place of feed-forward.}\label{sec:ff} Following qlin~\cite{malarchick2026qlin}, we offer the search forms of a program in which a gate conditioned on a measured bit becomes a controlled gate before the measurement. A form is used only if it is proved to be the same channel, at any width, by running both circuits on symbols as sums over paths. An \emph{option}, off by default, does the same for more kinds of conditionals, such as registers, \texttt{else} parts and blocks of several gates.
+
+\subsection{What Each Step Adds}\label{sec:main}
 \begin{table*}[t]
 \centering
-\caption{Mean Duration Cut (\%) Against O3 as Our Own Steps Are Added, and Mean Number of CZ Gates}
+\caption{Mean Duration Cut (\%) Against O3 as Steps Are Added to the Rules and the Search, and Mean Number of CZ Gates}
 \label{tab:steps}
-\footnotesize\setlength{\tabcolsep}{6pt}
+\footnotesize\setlength{\tabcolsep}{7pt}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
- & & Qiskit's mapping, & + rules & Our router & + slowest & \multicolumn{2}{c@{}}{CZ gates}\\
-Circuits & $n$ & picked by time & and search & in place of SABRE & path & O3 & All steps\\
+ & & Rules & + our & + slowest & + adopted methods & \multicolumn{2}{c@{}}{CZ gates}\\
+Circuits & $n$ & and search & router & path & (final compiler) & O3 & Final\\
 \midrule
 % BEGIN steps
-All circuits & 615 & 6.3 $\pm$ 1.0 & 19.2 $\pm$ 2.3 & 29.7 $\pm$ 2.9 & 34.9 $\pm$ 3.1 & 432 & 485\\
-\quad without conditionals & 435 & 7.1 $\pm$ 1.2 & 20.4 $\pm$ 2.5 & 32.9 $\pm$ 3.3 & 39.9 $\pm$ 3.5 & 591 & 651\\
-\quad with conditionals & 180 & 4.4 $\pm$ 1.7 & 16.4 $\pm$ 4.8 & 21.9 $\pm$ 5.4 & 23.0 $\pm$ 5.4 & 49 & 83\\
+All circuits & 615 & 19.2 $\pm$ 2.3 & 29.7 $\pm$ 2.9 & 34.9 $\pm$ 3.1 & 41.2 $\pm$ 3.0 & 433 & 478\\
+\quad without conditionals & 435 & 20.4 $\pm$ 2.5 & 32.9 $\pm$ 3.3 & 39.9 $\pm$ 3.5 & 42.2 $\pm$ 3.6 & 591 & 620\\
+\quad with conditionals & 180 & 16.4 $\pm$ 4.8 & 21.9 $\pm$ 5.4 & 23.0 $\pm$ 5.4 & 39.0 $\pm$ 5.6 & 50 & 135\\
 \midrule
-Suite & 180 & 6.8 $\pm$ 2.1 & 21.5 $\pm$ 5.6 & 33.6 $\pm$ 6.9 & 38.4 $\pm$ 7.0 & 392 & 562\\
-\quad outside the design set & 120 & 4.7 $\pm$ 2.0 & 16.4 $\pm$ 6.5 & 26.4 $\pm$ 7.9 & 30.6 $\pm$ 8.3 & 405 & 617\\
-\quad with conditionals & 20 & 2.2 $\pm$ 4.1 & 33.0 $\pm$ 43.5 & 40.6 $\pm$ 49.8 & 41.0 $\pm$ 50.5 & 90 & 452\\
-Blind-test circuits & 97 & 6.4 $\pm$ 2.4 & 17.2 $\pm$ 3.9 & 29.0 $\pm$ 5.2 & 36.0 $\pm$ 6.1 & 351 & 307\\
-\quad RevLib & 25 & 2.8 $\pm$ 1.2 & 20.6 $\pm$ 2.9 & 40.4 $\pm$ 5.0 & 53.3 $\pm$ 5.5 & 632 & 384\\
-Wide test & 100 & 7.9 $\pm$ 1.8 & 24.3 $\pm$ 4.7 & 37.2 $\pm$ 5.5 & 44.5 $\pm$ 5.8 & 1,096 & 1,218\\
-\quad reversible logic & 50 & 7.6 $\pm$ 2.0 & 21.5 $\pm$ 3.4 & 40.1 $\pm$ 4.5 & 49.1 $\pm$ 4.7 & 1,225 & 1,484\\
-Parity test, no conditionals & 93 & 6.0 $\pm$ 1.7 & 20.3 $\pm$ 3.5 & 32.0 $\pm$ 4.2 & 40.5 $\pm$ 4.7 & 486 & 431\\
-Three dynamic sets & 135 & 4.3 $\pm$ 1.8 & 13.5 $\pm$ 3.8 & 17.9 $\pm$ 4.7 & 19.3 $\pm$ 4.8 & 46 & 38\\
+Suite & 180 & 21.5 $\pm$ 5.6 & 33.6 $\pm$ 6.9 & 38.4 $\pm$ 7.0 & 42.7 $\pm$ 7.2 & 393 & 585\\
+\quad outside the design set & 120 & 16.4 $\pm$ 6.5 & 26.4 $\pm$ 7.9 & 30.6 $\pm$ 8.3 & 34.5 $\pm$ 8.7 & 404 & 652\\
+Blind-test circuits & 97 & 17.2 $\pm$ 3.9 & 29.0 $\pm$ 5.2 & 36.0 $\pm$ 6.1 & 40.2 $\pm$ 6.4 & 348 & 273\\
+Wide test & 100 & 24.3 $\pm$ 4.7 & 37.2 $\pm$ 5.5 & 44.5 $\pm$ 5.8 & 46.8 $\pm$ 5.9 & 1,096 & 1,191\\
+Parity test, no conditionals & 93 & 20.3 $\pm$ 3.5 & 32.0 $\pm$ 4.2 & 40.5 $\pm$ 4.7 & 43.8 $\pm$ 4.9 & 490 & 396\\
+Three dynamic sets & 135 & 13.5 $\pm$ 3.8 & 17.9 $\pm$ 4.7 & 19.3 $\pm$ 4.8 & 34.7 $\pm$ 6.0 & 45 & 43\\
+\midrule
+All with conditionals & 180 & 16.4 $\pm$ 4.8 & 21.9 $\pm$ 5.4 & 23.0 $\pm$ 5.4 & 39.0 $\pm$ 5.6 & 50 & 135\\
+\quad with the option & 180 & & & & 48.6 $\pm$ 5.0 & 50 & 140\\
 % END steps
 \bottomrule
 \end{tabular}
 
 \vspace{2pt}
-\parbox{\textwidth}{\scriptsize One seed. No column uses a method taken from another compiler. The first column is a control without any rule: the fastest of the 100 SABRE mappings of the input that the second column also gets. An early version of the search was designed on 60 circuits of the suite, and the later steps were tuned on some circuits of the suite and the blind test. The suite's programs with conditionals come from four families; their intervals include zero.}
+\parbox{\textwidth}{\scriptsize The first three columns use one seed, the final compiler three. Parts of the later steps were tuned on circuits of the suite and the blind test. The last row is the option for more kinds of conditionals, on the same circuits as the row above it.}
 \end{table*}
 
-\textbf{Rules and search.} The rules and the search alone shorten the 615 circuits by \cut{19.2}{2.3} (Table~\ref{tab:steps}). 505 circuits get shorter, 110 stay as long as they were, and none gets longer. Part of this could come from trying many mappings, so we also ran the search without any rule. Picking the fastest mapping alone saves only \cut{6.3}{1.0}. Against it the rules and the search make a circuit \cut{14.0}{2.1} shorter, with 490 circuits shorter, 111 the same and 14 longer.
-
-\textbf{Router and slowest path.} On all circuits, our router in place of SABRE adds 10.4 points, and the step on the slowest path 5.2. All our steps together save \cut{34.9}{3.1}. The router and the rules partly save the same time, so the order matters. Added to the finished compiler's router instead of to Qiskit's mapping, they bring only 4.8 points on the suite and 5.3 on the circuits of the blind test.
-
-\textbf{Dynamic circuits.} For the suite's 20 programs with conditionals we cannot claim a gain from our own steps: they come from only four families, and the intervals, \cut{33.0}{43.5} for the rules and the search and \cut{41.0}{50.5} for all steps, include zero. Of the 33.0 points, 16.6 come from five dynamic QFTs. There the rules turn feed-forward into gates by the one rule for deferred measurement that we added by hand (Section~\ref{sec:angles}), not by an enumerated one, and pay with CZ gates. Over all circuits the count changes less: there are 439 CZ gates on average with the rules and the search and 485 with all our steps, against O3's 432.
-
-\textbf{Which rules matter.} We sorted all rules and equal pieces into 11 families by what they take away, and ran the rules and the search with each family alone and without it, on one circuit from each of the 264 families of programs. Families and measures were fixed before the run. Two families are nearly all of the gain: rules that remove a CX, and equal pieces that remove nothing but use another order or other wires. With these two alone the cut is \cut{18.3}{2.2}, against \cut{19.2}{2.2} with every rule and \cut{7.8}{1.1} for the same search without any. Alone they add 5.1 and 6.7 points, each with about half a point from the hand-added rule for deferred measurement, which was on in every run with rules. A third family, which replaces feed-forward by a CX, closes the gap to 19.1\%. No family of rules for measurement, reset or feed-forward is shown to matter on average. The best of them, the third one above, adds 4.1 points on the 77 programs with conditionals, but through ten circuits, and the interval includes zero when it is corrected for 11 families. Rules that replace a measurement by a copy of a bit save time only under our assumption about the time of a copy, which nobody has measured; no output of this test contains such a copy.
-
-\textbf{How far this carries over.} On the 120 suite circuits outside the design set the rules and the search save \cut{16.4}{6.5} and all our steps \cut{30.6}{8.3}. On the 45 of them from families of which no width was used for the design it is \cut{10.4}{15.8} and \cut{18.9}{18.2}, with medians of 0.0\% and 2.3\%. So at least half of these gain almost nothing, and these few families are too different from each other to say how large the gain is on a new one.
-
-\textbf{Compile time.} The rules and the search take 13~s of processor time per circuit on average (median 2.4~s), and all our steps 22~s (median 6.9~s), where O3 needs less than one second. In the equal-time control O3 gets the compile time of the rules and the search. O3 then saves \cut{6.1}{1.9} on the suite, where the rules and the search save \cut{21.5}{5.6}, and \cut{6.8}{2.4} against \cut{17.2}{3.9} on the circuits of the blind test. Ours is shorter on 208 of these 277 circuits and longer on 6. This control does not separate the rules from the rest of the search. A planned test that did, on an earlier version, failed after O3 (Section~\ref{sec:main}).
-
-\textbf{The chip costs most.} On an imagined device with a coupler between every pair of qubits, the circuits of the suite show that Kingston's lattice accounts for 49.0\% of the device time of the unitary circuits and 24.1\% of that of the dynamic ones. So rules alone do little before mapping: the graph matcher cuts 2.5\%, and the search with alternatives makes the average circuit 4.5\% longer, because it turns chains of neighboring CX gates into fan-outs that the lattice does not fit. The gain comes from working after routing and on the routing itself. A circuit that measures cannot take less than one measurement, 2.28~$\mu$s. If every gate took no time at all, the mean cut on the 180 circuits would be 72.5\%, so a tenfold gain on average is out of reach on these circuits.
-
-\emph{Answer to Q2.} The rules and the search alone save about a fifth of the time of O3's circuits, about three times as much as picking the best of 100 mappings. With our router and the step on the slowest path it almost doubles. With the compile time of the rules and the search, O3 saves less than half as much as they do.
-
-\section{Extensions}\label{sec:ext}
-The clock and the search are open to other methods: any step that yields an equal circuit with a proof can compete. This section adds three. The first follows quspect, the second follows qlin, and the third extends the second.
-
-\subsection{Rewrites by Parities}\label{sec:parity}
-Our rules are too short for two steps that give quspect its lead on small reversible circuits, as we found by disabling its steps one at a time on 51 circuits that it had won. The first merges rotations that act on the same parity of qubits~\cite{amy2014tpar}. The second resynthesizes groups of CX gates and rotations with fewer CX gates~\cite{xu2026quspect}. We implemented both. The compiler makes eight such rewrites of the input, a short routing search keeps the best one or none, and its versions compete with those of the input. Both steps run again after routing. A checker proves each application: both sides must map the parities in the same way and give each parity the same phase, to within $10^{-9}$.
-
-\subsection{Gates in Place of Feed-Forward}\label{sec:ff}
-By the principle of deferred measurement~\cite{nielsen2010}, a gate conditioned on a measured bit can be replaced by a controlled gate before the measurement. qlin exploits this. Our compiler offers such forms of a program with conditionals to the search, which keeps one only if it is faster on the clock of Section~\ref{sec:model}. A form is used only if it is proved to be the same channel as the program, at any width: both circuits are run on symbols as sums over paths, and their phases may differ only by a function of values that were measured. A condition may read any number of bits if it is one parity, and at most ten bits otherwise.
-
-\subsection{An Option for More Kinds of Conditionals}\label{sec:optm}
-The step above treats conditions on one bit, and Pauli gates conditioned on a parity. An option, off by default, also splits conditions on a parity, a register or an expression, and blocks with several gates, an \texttt{else} part or a two-qubit gate, into forms that the rules and this step can use.
-
-\section{Evaluation of the Extended Compiler}\label{sec:exteval}
-We now switch on the first two extensions; the result is the \emph{final compiler}. Two questions remain. \textbf{Q3:} What do the extensions add, and at what cost? \textbf{Q4:} How does the compiler compare with quspect, qlin and MIRAGE?
-
-\subsection{Setup}\label{sec:setup2}
-\textbf{Two kinds of evidence.} \emph{Planned tests} decide our claims. For each we fixed the claim, the verdict rule and new circuits before any compiler ran on them, and used the version of the compiler of that time; the step on the slowest path was tested on circuits that were not used to build it. A claim holds if ours is shorter on more than half of the circuits and the whole 95\% interval of the mean ratio is below 1, when whole families of circuits are resampled. A stricter rule was set for the option of Section~\ref{sec:option}. The \emph{final comparison} then runs one version, with all steps and three seeds, on all 615 circuits. It describes the final compiler and is no new evidence, because its later steps were tuned on some circuits of the suite and the blind test.
-
-\textbf{Other compilers.} We compare with three recent compilers that have public code: quspect~\cite{xu2026quspect} (version 0.6.4, level~3) and MIRAGE~\cite{mckinney2024mirage} on circuits without conditionals, and qlin~\cite{malarchick2026qlin} on dynamic ones. All outputs use Kingston's gates and couplers, get the same four extra passes, and are timed by our clock and never by a tool's own estimate. All tools and O3 start from the same circuits. quspect and qlin also get the original circuit, and the better of their two results counts, which favors them.
-
-MIRAGE's published code counts costs but does not return circuits that compute the input, so we corrected three faults without changing any of its routing decisions. It stops with its own error on two circuits for every seed. quspect receives circuits without the final measurements, which are put back afterwards, because its results are better that way. qlin has no mapping, so its programs go through O3; on the suite its search handles nine of the 20 circuits with conditionals.
-
-\textbf{A correction.} Some rules turn a CX whose control is measured next into a measurement and a conditional~$X$, so a circuit without conditionals can come out with some. Our tests first timed such outputs by the simple schedule, which is too short for them. The compiler now does not use these rules on circuits without conditionals, and we repeated the affected runs. No verdict changes. The wide test was affected most: the ratio of ours to quspect was 0.823 as first computed, is 0.859 for the same circuits timed correctly, and 0.824 after the repetition. This paper gives the repeated values. The blind test and the comparisons with qlin were not affected.
-
-\textbf{A change after the results.} After the final comparison had been seen, we found that the proof of Section~\ref{sec:ff} gave up on conditions that read more than ten bits, so faster forms of dynamic GHZ programs on 32 or more qubits were thrown away. The proof now handles a condition that is one parity of any number of bits, and we ran the affected circuits again. This raised the mean cut over all circuits from 42.6\% to 42.8\%, with the times as written. Nearly all of the gain is on two GHZ programs of the suite, which belong to the design set, so it is no evidence for new circuits. The larger one, on 128 qubits, now hardly depends on the seed: in time order its circuits take 9.2, 8.6 and 8.5~$\mu$s.
-
-\subsection{Q3: What the Extensions Add}\label{sec:main}
-\begin{table}[t]
+\begin{figure}[t]
 \centering
-\caption{Final Comparison: Mean Duration Cut (\%) Against O3 and Mean Number of CZ Gates}
-\label{tab:final}
-\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
- & & \multicolumn{2}{c}{Cut} & \multicolumn{2}{c@{}}{CZ gates}\\
-Circuits & $n$ & Own steps & Final & O3 & Final\\
-\midrule
-% BEGIN final
-All circuits & 615 & 34.9 $\pm$ 3.1 & 41.2 $\pm$ 3.0 & 433 & 478\\
-\quad without conditionals & 435 & 39.9 $\pm$ 3.5 & 42.2 $\pm$ 3.6 & 591 & 620\\
-\midrule
-Suite & 180 & 38.4 $\pm$ 7.0 & 42.7 $\pm$ 7.2 & 393 & 585\\
-\quad outside the design set & 120 & 30.6 $\pm$ 8.3 & 34.5 $\pm$ 8.7 & 404 & 652\\
-\quad with conditionals & 20 & 41.0 $\pm$ 50.5 & 65.6 $\pm$ 25.0 & 95 & 889\\
-Blind test & 97 & 36.0 $\pm$ 6.1 & 40.2 $\pm$ 6.4 & 348 & 273\\
-Wide test & 100 & 44.5 $\pm$ 5.8 & 46.8 $\pm$ 5.9 & 1,096 & 1,191\\
-\quad reversible logic & 50 & 49.1 $\pm$ 4.7 & 52.8 $\pm$ 5.2 & 1,225 & 1,443\\
-Parity test, no conditionals & 93 & 40.5 $\pm$ 4.7 & 43.8 $\pm$ 4.9 & 490 & 396\\
-Three dynamic sets & 135 & 19.3 $\pm$ 4.8 & 34.7 $\pm$ 6.0 & 45 & 43\\
-\midrule
-All with conditionals & 180 & 23.0 $\pm$ 5.4 & 39.0 $\pm$ 5.6 & 50 & 135\\
-\quad with the option & 180 &  & 48.6 $\pm$ 5.0 & 50 & 140\\
-% END final
-\bottomrule
-\end{tabular}
+\includegraphics[width=\columnwidth]{figures/23_cut_by_step.pdf}
+\caption{Duration cut against O3 of every one of the 615 circuits, sorted separately for each version of the compiler. ``Own steps'' are our router and the step on the slowest path; the final compiler adds the two adopted methods.}
+\label{fig:steps}
+\end{figure}
 
-\vspace{2pt}
-\parbox{\columnwidth}{\scriptsize ``Own steps'' is the last step of Table~\ref{tab:steps}, one seed; ``Final'' adds the rewrites by parities and gates in place of feed-forward, three seeds. Parts of the compiler were tuned on circuits of the suite and the blind test. The last row is the option of Section~\ref{sec:option} on the same circuits as the row above it.}
-\end{table}
+Our router adds 10.4 points and the step on the slowest path 5.2, so that our own steps save \cut{34.9}{3.1} (Table~\ref{tab:steps}, Fig.~\ref{fig:steps}). The router and the rules partly save the same time: added last, to the finished compiler, the rules bring only 4.8 points on the suite and 5.3 on the circuits of the blind test. The adopted methods act mostly on programs with conditionals, where the cut rises from 23.0\% to 38.9\% with the same seed, and less on the others, from 39.8\% to 42.1\%.
 
-\textbf{All circuits.} With the same seed the extensions raise the mean cut from 34.9\% to 41.2\%: from 39.8\% to 42.1\% on circuits without conditionals, where only the rewrites by parities act, and from 23.0\% to 38.9\% on programs with conditionals. Parities help most on RevLib's small reversible circuits (53.3\% to 57.3\%). Over three seeds the final compiler shortens the 615 circuits by \cut{41.2}{3.0} (Table~\ref{tab:final}). It is shorter than O3 on 575, equal on 40 and longer on none. The three seeds differ by less than 0.2 points.
+\textbf{The final compiler} shortens the 615 circuits by \cut{41.2}{3.0}. It is shorter than O3 on 575, equal on 40 and longer on none. This describes the compiler and is no new evidence, because its later steps were tuned on some of the circuits. On the 45 suite circuits from unseen families the cut is \cut{19.6}{18.2}, with a median of 2.3\%. In the blind test, run once with an earlier version that had never seen the circuits, the cut was \cut{27.7}{5.3}.
 
-\textbf{How far this carries over.} On the 120 suite circuits outside the design set the cut is \cut{34.5}{8.7}. Of these, 45 come from families of which no width was used for the design; their cut is \cut{19.6}{18.2}, with a median of 2.3\%, so half of them gain almost nothing and the mean is uncertain. In the blind test, run once with an earlier version that had never seen the circuits, the cut was \cut{27.7}{5.3} on 97 circuits; the final version reaches \cut{40.2}{6.4} on them, but they are no longer blind to it.
+\textbf{Cost.} Shorter does not mean fewer gates. On average ours has 478 CZ gates and O3 433, although ours has fewer in 57\% of the runs and more in 31\%. More than half of the difference comes from programs with conditionals, where gates replace feed-forward: on the 20 of the suite, ours has 889 CZ gates and O3 95, and two programs on 64 qubits come out with more than 6,000, too many for a useful result at today's error rates. A circuit takes 36~s of processor time on average (median 12~s). With the same time O3 cuts \cut{7.7}{1.9} on the suite and \cut{7.5}{2.5} on the circuits of the blind test, and ours is never longer than it. Lifting the limit of 300 runs, which applied in 139 of 831 cases, changes these cuts by less than 0.1 points.
 
-\textbf{CZ gates.} Shorter does not mean fewer gates. On average ours has 478 CZ gates and O3 433, although ours has fewer in 57\% of the runs and more in 31\%. More than half of the difference comes from programs with conditionals, where gates replace feed-forward: on the 20 of the suite, ours has 889 CZ gates and O3 95. Two of them, a dynamic QFT and an iterative phase estimation on 64 qubits, come out with more than 6,000 CZ gates, too many for a useful result at today's error rates.
-
-\textbf{Compile time.} A circuit takes 36~s of processor time on average (median 12~s), of which the step on the slowest path takes about a third; O3 takes less than one second. Giving O3 the same time does not close the gap: it then cuts \cut{7.7}{1.9} on the suite and \cut{7.5}{2.5} on the circuits of the blind test. Ours is never longer than it. The limit of 300 applied in 139 of the 831 runs, on 63 circuits. Giving O3 the rest of our compile time there, 38,344 more runs, changes its cut on the suite from 7.70\% to 7.76\% and on the blind test from 7.54\% to 7.61\%, and ours is still never longer.
-
-\textbf{Planned tests of the steps.} More steps also mean more compile time. Table~\ref{tab:planned} therefore gives the version without a step the same processor time as the version with it. At equal time the rewrites by parities save 10.8\% and the step on the slowest path 6.9\%, and both claims hold. The step on the slowest path gains most on large circuits, amplitude estimation, Grover and adders, and nothing on Bernstein--Vazirani, W states and VQE circuits, whose chains the couplers do not allow to be shorter. On the chip a gain in the answers was not shown (Section~\ref{sec:chip}).
+\textbf{Planned tests.} For the claims in Table~\ref{tab:planned} we fixed the claim, the verdict rule and new circuits before any compiler ran on them, and used the version of that time. A claim holds if ours is shorter on more than half of the circuits and the whole interval of the mean ratio is below 1. At equal compile time the rewrites by parities save 10.8\%, the step on the slowest path 6.9\%, and the option 22\% on its 58 circuits, most of it on arithmetic.
 
 \begin{table}[t]
 \centering
@@ -418,7 +302,6 @@ Rules / no rules$^{*}$, after quspect & 100 & 0.95 (0.90--0.99) & 56 / 9 / 35 & 
 Rules / no rules$^{*}$, after qlin & 50 & 0.99 (0.98--1.00) & 28 / 9 / 13 & not shown\\
 Parities / none$^{*}$ & 93 & 0.89 (0.87--0.91) & 59 / 22 / 12 & holds\\
 With parities / quspect & 93 & 0.87 (0.83--0.91) & 82 / 1 / 10 & holds\\
-IBM's clock / simple clock$^{b}$ & 81 & 0.97 (0.96--0.99) & 33 / 45 / 3 & holds\\
 Slowest path / none$^{*}$ & 350 & 0.93 (0.92--0.94) & 265 / 63 / 22 & holds\\
 Option / none$^{*}$ & 58 & 0.78 (0.72--0.82) & 28 / 16 / 14 & holds\\
 Option / qlin & 58 & 0.58 (0.54--0.62) & 57 / 1 / 0 & holds\\
@@ -427,95 +310,47 @@ Option / qlin & 58 & 0.58 (0.54--0.62) & 57 / 1 / 0 & holds\\
 \end{tabular}
 
 \vspace{2pt}
-\parbox{\columnwidth}{\scriptsize Below 1 the first-named version is shorter. $^{*}$Both versions got the same processor time. $^{a}$Decided with the simple schedule and an earlier version (0.77); repeated here, and the option's tests too, in time order with the model of IBM's schedule. $^{b}$Lengths of IBM's own compiled schedules, not of our model.}
+\parbox{\columnwidth}{\scriptsize Below 1 the first-named version is shorter. $^{*}$Both versions got the same processor time. $^{a}$Decided with the simple schedule and an earlier version (0.77); repeated here, and the option's tests too, in time order with the model of IBM's schedule.}
 \end{table}
 
-\textbf{Other chips.} The modeled saving is not special to Kingston. With one seed, an earlier version cut 28.5\% on Kingston, 29.9\% on Fez, 28.5\% on Pittsburgh and 28.3\% on Nighthawk, whose couplers form a square grid, for the same 54 circuits.
+\textbf{Two changes after results were seen.} Our tests first timed some circuits by the simple schedule although rules had introduced conditionals into them. We repeated the affected runs; no verdict changes, and the largest change, in the wide test, is from a ratio of 0.823 to 0.824. Later the proof for gates in place of feed-forward was extended to parities of more than ten bits. This raised the mean cut over all circuits by 0.2 points, nearly all of it on two GHZ programs of the design set.
 
-\textbf{Rules at equal compile time.} In an earlier version we tested the rules alone in the same way. The finished circuits of O3, quspect and qlin from two planned tests went through our compiler with the rules, and without them for the same time. We claimed beforehand that the rules help after each of the three. Only one of the claims holds:
-\begin{itemize}
-\item after quspect they do: 4.8\% less time (95\% interval 1.0\% to 9.8\%), with 56 circuits shorter and 35 longer;
-\item after O3 the claim fails: the mean is 3.5\% lower, but only 55 of 150 circuits are shorter and 74 are longer;
-\item after qlin it is not shown: 1.1\% less time, with an interval that includes zero, 28 shorter and 13 longer.
-\end{itemize}
-A few large gains carry these means; without the five best circuits every ratio is above 0.99. Looking at the groups afterwards, the rules lose time after O3 on reversible logic (ratio 1.03, 5 circuits shorter and 45 longer), where more routings are the better use of the time, and gain on teleportation and long-range gates (0.76) and on measurement patterns (0.83).
+\section{Comparison With Other Compilers}\label{sec:tools}
+Three recent compilers with public code pursue other goals by other methods. quspect~\cite{xu2026quspect} resynthesizes unitary circuits to use fewer gates, MIRAGE~\cite{mckinney2024mirage} routes unitary circuits with mirrored gates, and qlin~\cite{malarchick2026qlin} applies a few control-flow rewrites to dynamic circuits. Table~\ref{tab:tools} compares final circuits on Kingston by our clock, which is not what quspect and MIRAGE optimize. All start from the same circuits and get the same extra passes. quspect and qlin also get the original circuit, and their better result counts. qlin has no mapping, so its programs go through O3. We corrected three faults in MIRAGE's code, which otherwise does not return equal circuits, without changing its routing decisions.
 
-\emph{Answer to Q3.} The rewrites by parities pay for their compile time, and so does our step on the slowest path. Gates in place of feed-forward shorten many dynamic programs, at the price of CZ gates. The rules alone are shown to pay for theirs only on quspect's circuits, not on those of O3 or qlin. What we can claim in general is a gain of the whole compiler, not of the rules alone.
-
-\subsection{Q4: Comparison With Other Compilers}\label{sec:tools}
 \begin{table}[t]
 \centering
 \caption{Final Comparison With Other Compilers}
 \label{tab:tools}
-\scriptsize\setlength{\tabcolsep}{2.6pt}
+\scriptsize\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
- & & Tool's & Our & Our duration / & Ours shorter /\\
+ & & Tool's & Our & Our time / & Ours shorter /\\
 Tool & $n$ & cut (\%) & cut (\%) & tool's & same / longer\\
 \midrule
 % BEGIN tools
-O3, same time & & & & & \\
-\quad suite & 180 & 7.7 $\pm$ 1.9 & 42.7 $\pm$ 7.2 & 0.55 (0.49--0.61) & 159 / 21 / 0\\
-\quad blind test & 97 & 7.5 $\pm$ 2.5 & 40.2 $\pm$ 6.4 & 0.61 (0.57--0.64) & 92 / 5 / 0\\
-\midrule
-quspect, together & 370 & 26.1 $\pm$ 3.2 & 40.6 $\pm$ 3.8 & 0.76 (0.74--0.79) & 334 / 16 / 20\\
-\quad suite & 105 & 15.5 $\pm$ 5.9 & 30.5 $\pm$ 8.2 & 0.78 (0.71--0.84) & 92 / 11 / 2\\
-\quad blind test & 72 & 32.8 $\pm$ 6.3 & 42.5 $\pm$ 7.5 & 0.84 (0.79--0.88) & 55 / 5 / 12\\
-\quad wide test, logic & 50 & 38.1 $\pm$ 5.9 & 52.8 $\pm$ 5.2 & 0.76 (0.72--0.79) & 50 / 0 / 0\\
-\quad wide test, others & 50 & 16.5 $\pm$ 6.3 & 40.9 $\pm$ 10.4 & 0.61 (0.51--0.71) & 48 / 0 / 2\\
-\quad parity test & 93 & 31.7 $\pm$ 4.8 & 43.8 $\pm$ 4.9 & 0.80 (0.76--0.83) & 89 / 0 / 4\\
-\midrule
-MIRAGE, suite & 103 & $-$5.9 $\pm$ 11.5 & 29.5 $\pm$ 8.0 & 0.65 (0.58--0.72) & 86 / 17 / 0\\
-\midrule
-qlin, together & 159 & 13.1 $\pm$ 5.7 & 37.2 $\pm$ 5.2 & 0.69 (0.65--0.73) & 154 / 1 / 4\\
-\quad suite & 9 & 13.6 $\pm$ 45.2 & 59.6 $\pm$ 24.2 & 0.46 (0.32--0.61) & 9 / 0 / 0\\
-\quad blind test & 25 & 8.7 $\pm$ 11.4 & 33.4 $\pm$ 10.1 & 0.71 (0.59--0.84) & 24 / 0 / 1\\
-\quad dynamic sets: 1 & 50 & 20.0 $\pm$ 11.5 & 39.2 $\pm$ 12.3 & 0.71 (0.65--0.75) & 45 / 5 / 0\\
-\quad\phantom{dynamic sets:} 2 & 27 & 12.4 $\pm$ 20.9 & 41.2 $\pm$ 15.4 & 0.66 (0.54--0.81) & 27 / 0 / 0\\
-\quad\phantom{dynamic sets:} 3 & 58 & 7.1 $\pm$ 5.2 & 27.9 $\pm$ 6.5 & 0.74 (0.68--0.81) & 54 / 1 / 3\\
-\quad with the option & 159 & 13.1 $\pm$ 5.7 & 48.1 $\pm$ 4.8 & 0.58 (0.54--0.61) & 158 / 0 / 1\\
+quspect & 370 & 26.1 $\pm$ 3.2 & 40.6 $\pm$ 3.8 & 0.76 (0.74--0.79) & 334 / 16 / 20\\
+MIRAGE & 103 & $-$5.9 $\pm$ 11.5 & 29.5 $\pm$ 8.0 & 0.65 (0.58--0.72) & 86 / 17 / 0\\
+qlin & 159 & 13.1 $\pm$ 5.7 & 37.2 $\pm$ 5.2 & 0.69 (0.65--0.73) & 154 / 1 / 4\\
+qlin, with the option & 159 & 13.1 $\pm$ 5.7 & 48.1 $\pm$ 4.8 & 0.58 (0.54--0.61) & 158 / 0 / 1\\
 % END tools
 \bottomrule
 \end{tabular}
 
 \vspace{2pt}
-\parbox{\columnwidth}{\scriptsize Mean cuts against O3 with the same seed. The ratio is a geometric mean over circuits; above 1 means that ours is longer. Differences within 0.05\% count as the same.}
+\parbox{\columnwidth}{\scriptsize Mean cuts against O3 with the same seed. The ratio is a geometric mean over circuits; below 1 ours is shorter.}
 \end{table}
 
-\textbf{quspect.} On the 370 circuits that quspect ran, ours takes 0.765 times as long. It is shorter on 334, equal on 16 and longer on 20 (Table~\ref{tab:tools}). The advantage grows with the size of the circuit (Fig.~\ref{fig:quspect}): the ratio is 0.90 for up to 8 qubits, 0.83 for 9 to 16, and 0.65 above 64. This rests on two planned tests of earlier versions. On circuits of 17 or more qubits ours took 17.6\% less time (95\% interval 10.9\% to 24.5\%), but on the half that is reversible logic the two were level. With the rewrites by parities ours took 13.1\% less time on 93 new circuits, and was shorter on 39 of 40 from RevLib, where the version before them had lost 36 of 40.
+\textbf{quspect.} On the 370 circuits that quspect ran, ours takes 0.765 times as long, and the advantage grows with size: the ratio is 0.90 for up to 8 qubits, 0.83 for 9 to 16, and 0.65 above 64. quspect needs fewer CZ gates, 472 on average against our 654, and is the better choice where their number matters more than time. Our lead on reversible logic rests on the rewrites that we took from it: before them, ours had lost 36 of 40 RevLib circuits, and with them it is shorter on 39 of 40.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/22_quspect_ratio.pdf}
-\caption{Duration of our circuit divided by that of quspect's, for the 370 circuits that quspect ran, by the number of qubits used. Below the line ours is shorter. The bars are geometric means over 1--8, 9--16, 17--32, 33--64 and 65--156 qubits.}
-\label{fig:quspect}
-\end{figure}
+\textbf{qlin.} On 159 dynamic circuits ours takes 0.689 times as long and is longer on four. This needs gates in place of feed-forward, qlin's idea: without them ours is not shown to be shorter in the planned test, with a ratio of 1.03 (0.88 to 1.21). We had first planned that claim without them, and changed it before the run but after they had done well in the blind test. The ratio holds for IBM's controller; qlin's own main results are for one that decides in 42~ns.
 
-quspect stays ahead in two respects. It needs fewer CZ gates, 472 on average against our 654, most clearly on wide circuits. And it still gives the shorter circuit on 20 of the 370, by most on \texttt{gcm\_13} (41\%), \texttt{miller\_11} (29\%) and \texttt{QCNN\_qcnn\_4} (20\%). It also resynthesizes two-qubit blocks with arbitrary angles, which ours does not.
-
-\textbf{MIRAGE.} Ours is shorter on 86 of 103 circuits and longer on none. Three circuits of 127 and 128 qubits, on which MIRAGE's output is 2.7 to 5.0 times as long as O3's, lower its mean cut.
-
-\textbf{qlin.} On 159 dynamic circuits ours takes 0.689 times as long and is longer on four. In the planned test on 50 new circuits the ratio is 0.73 (0.66 to 0.81). This needs the replacement of feed-forward by gates, an idea that we took from qlin: without it ours is not shown to be shorter, with a ratio of 1.03 (0.88 to 1.21) in that test. The claim was first planned for the compiler without this step. We changed it before any run of the test, but after the step had done well in the blind test.
-
-\subsection{Results of the Option for Conditionals}\label{sec:option}
-The option of Section~\ref{sec:optm} splits more kinds of conditionals. We tested it on 58 new circuits against the compiler without it at the same compile time, and called it clearly better only if the ratio is at most 0.90, its interval is below 1, and the ratio stays at most 0.95 without the best family. It is: the ratio is 0.78 (0.72 to 0.82), and 0.58 (0.54 to 0.62) against qlin.
-
-The gain is uneven. On 15 arithmetic circuits the ratio is 0.55, while the median circuit gains nothing, and on 28 random circuits the option mostly returns the same circuit. It also costs gates: 54.6 CZ gates on average instead of 50.6, against 54.7 for O3 and 60.0 for qlin. In the final comparison it raises the mean cut on the 180 programs with conditionals from 39.0\% to 48.6\%, with 140 CZ gates instead of 135, and takes 81~s instead of 43~s to compile. It is not on by default, and no circuit made with it has run on the chip.
-
-\emph{Answer to Q4.} On our clock the final compiler gives shorter circuits than O3, MIRAGE, quspect and qlin on most circuits of every set. Against quspect this costs CZ gates, and against qlin it rests on replacing feed-forward by gates. The ratio to qlin holds for IBM's controller: qlin's own main results are for a controller that decides in 42~ns, and its authors found their runs on IBM's chip too noisy to confirm a ranking.
+The methods are complementary. Two of them already run inside our search, and each made it better.
 
 \section{Runs on the Chip}\label{sec:chip}
-Do shorter schedules give better answers on the device? In three tests in December 2026 we ran circuits of up to 12 qubits, compiled by O3 and by ours, side by side on \texttt{ibm\_kingston}, on the qubits that were best in the day's calibration and without error mitigation. \emph{Quality} is the Hellinger fidelity to the exact answer, rescaled so that a uniformly random answer gives 0 and the exact one 1. All claims were fixed before the runs. The first two tests used earlier versions of the compiler, without the step on the slowest path; the third used the final one, limited to conditions on single bits. No test used the option of Section~\ref{sec:option}.
+Do shorter schedules give better answers? In December 2026 we ran circuits of up to 12 qubits, compiled by O3 and by ours, side by side on \texttt{ibm\_kingston}, without error mitigation. \emph{Quality} is the Hellinger fidelity to the exact answer, rescaled so that a uniformly random answer gives 0 and the exact one 1. All claims were fixed before the runs.
 
-\textbf{Picked circuits.} The first test has 12 circuits on which the model already had ours clearly shorter. On IBM's schedule ours is shorter on all 12, by 38\% on average. The gain in quality holds on two days (Table~\ref{tab:chip}), but for single circuits it changes with the day.
-
-\textbf{Random circuits.} The second test therefore has 40 random circuits that a fixed rule drew without looking at our output, 20 of them with feed-forward. On IBM's schedule ours is shorter on all 38 that differ from O3's, by 30\% on average without feed-forward and 26\% with it. Both planned claims hold: a gain over all 40, and a gain on the 20 without feed-forward when both versions use dynamical decoupling. With feed-forward alone a gain is not shown.
-
-\textbf{Known algorithms.} The third test has 40 known algorithms from our 615 circuits, 20 of them with feed-forward. A fixed rule chose them by the program and by O3's circuit, without looking at ours. Each circuit ran twice a day on different qubits, so that one bad spot of the chip cannot spoil both runs. On IBM's schedule ours is shorter on all 40 and takes 0.57 times as long (0.51 to 0.63). Both planned claims hold: a gain over all 40 and a gain on the 20 with feed-forward. The mean quality rises from 0.489 to 0.607. On 8 of the 20 ours has no feed-forward left, because gates replace it, and is better on all 8; on the other 12 the mean gain is 0.075 (0.015 to 0.134). This split was made after the results were seen.
-
-\textbf{New programs with feed-forward.} The last job for the order of the instructions (Section~\ref{par:order}) read only IBM's schedule, for 59 programs with feed-forward that had never been on the chip, compiled by O3 and by ours. In time order ours take \cut{10.8}{4.4} less time there (median 4.6\%), and 56 of the 59 are shorter; our model says 11.0\%. This comparison was not a planned claim. On 43 of the programs ours ran without gates in place of feed-forward, so it is not a measurement of the final compiler, and it should not be set against the 41.2\% over all circuits.
-
-\textbf{The step on the slowest path.} The third test also ran the compiler without this step. The step changed 35 of the 40 circuits and made them 5.4\% shorter on IBM's schedule, but the answers did not get better: the mean change is $-$0.010 ($-$0.055 to 0.024). One Ising circuit lost 0.58; without it, a choice made after the results were seen, the change is 0.006 ($-$0.019 to 0.030). The gain over O3 is therefore one of the compiler as a whole, and the step is shown to save time only.
+The first test has 12 circuits that we picked because the model had ours clearly shorter, and the second 40 random circuits drawn by a fixed rule; both used earlier versions of the compiler. The third has 40 known algorithms from our 615 circuits, chosen by a fixed rule without looking at our output, and the final compiler, limited to conditions on single bits. There ours is shorter on all 40 and takes 0.57 times as long (0.51 to 0.63) on IBM's schedule. The mean quality rises from 0.489 to 0.607. Table~\ref{tab:chip} shows that every planned claim holds.
 
 \begin{table}[t]
 \centering
@@ -544,63 +379,41 @@ Known, all$^{\dagger}$ & 40 & 0.118 (0.084 to 0.154) & 35 / 5\\
 \end{tabular}
 
 \vspace{2pt}
-\parbox{\columnwidth}{\scriptsize $^{\dagger}$Claims fixed before the run. Random circuits and known algorithms: mean of two days; two random circuits that both compilers compile alike count as no gain. Last row: the final compiler minus the same without the step, on the circuits that the step changed.}
+\parbox{\columnwidth}{\scriptsize $^{\dagger}$Claims fixed before the run. Random circuits and known algorithms: mean of two days. Last row: the final compiler minus the same without the step, on the circuits that the step changed.}
 \end{table}
 
-\textbf{Limits of the runs.} On random circuits with feed-forward the interval includes zero, and the result over all 40 leans on a bad spot of the chip. On the second day six circuits with feed-forward, five of O3's and one of ours, lost more than 0.2 in quality, and all six used qubit~79, although its calibration looked normal. Without the eight circuits that touched this qubit the gain is 0.026 (0.004 to 0.052); with only the first day for these eight it is 0.020 ($-$0.001 to 0.043). In the third test the gain with feed-forward holds without its three largest values (0.058, 0.019 to 0.097) and without the passes on a suspicious group of qubits (0.055, 0.017 to 0.096), but its size is uncertain. All these checks were made after the results were seen. The known algorithms were not new to us: their modeled times were known, and three of them belong to the design set. What the runs support is better answers than O3's on small known algorithms, with and without feed-forward, on one chip, on two days in a row, with one compiler seed and at most 12 qubits.
+Three limits apply. On random circuits with feed-forward alone no gain is shown, and the result over all 40 leans on one bad qubit: without the eight circuits that touched it the gain is 0.026 (0.004 to 0.052), and with only the first day for these eight it is 0.020 ($-$0.001 to 0.043). The step on the slowest path made 35 of the known algorithms 5.4\% shorter on IBM's schedule, but their answers did not get better. And the known algorithms were not new to us; three of them belong to the design set.
 
-\section{Checks of Correctness}\label{sec:checks}
-Every rewrite by a rule is proved by replaying its record, and the other steps by the proofs of Sections~\ref{sec:apply} and~\ref{sec:ext}; a result without its proof is not used. One path is not covered: a program that our router cannot read goes through an earlier search with Qiskit's mappings, whose replacement of feed-forward by gates is only tested. In the final comparison 17 programs took this path, and none of the circuits returned for them contains such a replacement. We also looked for errors with methods that share no code with the proofs:
-\begin{itemize}
-\item \textbf{Logical outputs.} Of 694 distinct changed outputs, on 100 small dynamic benchmarks, random circuits and large circuits, QCEC~\cite{burgholzer2021advanced} proves 256 equal and decides no other. An exact simulation on random inputs, modulo a prime, decides 200 of the other 438, 51 of them only for the all-zero input on which the circuits run. Neither method found an unequal pair. The other 238 outputs, on 16 or more qubits, rest on their replayed proofs.
-\item \textbf{Final comparison.} All 2,925 outputs of our compiler, with and without feed-forward replaced and with the option, use only Kingston's gates and couplers. For circuits of up to 22 qubits we simulated the outputs of the first seed. Of 787 outputs, 741 could be simulated, from $\ket{0}$ and from a random product state, and 725 agree with the input to within $10^{-9}$. The other 16 belong to eight circuits. Three begin with a reset that Qiskit's pass removes (Section~\ref{sec:proof}) and agree only from $\ket{0}$, the state in which the device starts. One differs by $1.2\cdot10^{-9}$. The other four have tiny rotations that Qiskit's passes round off, and differ by at most $2.6\cdot10^{-5}$. Wider outputs were \emph{not} simulated: they rest on our proofs and on trust in Qiskit's passes. The outputs behind Table~\ref{tab:steps} are legal too, and 526 small ones among them were simulated, with no other kind of difference.
-\item \textbf{Other compilers.} In the blind test all first-seed outputs of quspect and qlin use only allowed gates and couplers, and those that we could simulate are right, 61 of quspect's 72 among them. In the wide test all 90 outputs of quspect with at most 22 qubits agree with the input, one of them only to within $1.2\cdot10^{-5}$.
-\item \textbf{The option for conditionals.} A second simulator, written separately, compared 827 of the 870 outputs of its planned test with their programs and found no difference.
-\end{itemize}
-The implementation has 1,904 automated tests, and all pass.
+\textbf{IBM's own schedule.} The last test of Section~\ref{par:order} also gives IBM's schedule for 59 new programs with feed-forward. In time order ours take \cut{10.8}{4.4} less time there (median 4.6\%), and 56 of the 59 are shorter; our model says 11.0\%. This was not a planned claim. On 43 of the programs ours ran without gates in place of feed-forward, so the number should not be set against the 41.2\% of the final compiler.
 
-\section{Limitations}\label{sec:limits}
-\textbf{Modeled time.} Outside Section~\ref{sec:chip} all durations come from the calibrated gate times of one snapshot. For circuits with conditionals they also rest on a model of IBM's schedule that was read from schedules and passed one of four tests, so all of them are timed in the one order in which it was accurate; the time of a copy is an assumption. Little rests on it: of the 596 final circuits with the first seed that we could inspect, four copy a bit, and the mean cut with that seed would fall only from 41.18\% to 41.16\% if a copy took as long as a measurement. The model was never checked on the largest programs. The errors of the final compiler were tested only on circuits of up to 12 qubits.
+\section{Correctness and Limitations}\label{sec:limits}
+\textbf{Checks.}\label{sec:checks} Every rewrite is covered by one of the proofs above, except gates in place of feed-forward on a fallback path for programs that our router cannot read; none of the circuits that it returned in the final comparison contains such a replacement. We also checked outputs with code that the proofs do not share. All 2,925 outputs of the final comparison use only Kingston's gates and couplers. Of 787 outputs on up to 22 qubits, 741 could be simulated, and 725 agree with the input to within $10^{-9}$ from $\ket{0}$ and from a random product state. The other 16 belong to eight circuits: three begin with a reset that a Qiskit pass removes, so they agree only from $\ket{0}$, where the device starts, and five differ by at most $2.6\cdot10^{-5}$, four of them because Qiskit rounds off tiny rotations. Wider outputs were not simulated. They rest on our proofs and on trust in Qiskit's passes. Our checker is ordinary code, without a machine-checked proof.
 
-\textbf{CZ gates.} We minimize time and not gates. Whether a shorter circuit with more CZ gates gives better answers is not known in general. On the chip ours was better on all 10 known algorithms on which it has more of them, which was not a planned claim, but of the four picked circuits on which ours has more of them, one gained on the first day on the chip and three on the second. Programs that come out with thousands of CZ gates are far beyond what we could run.
+\textbf{Modeled time.} Outside Section~\ref{sec:chip} all durations come from one calibration snapshot and, with conditionals, from a model that passed one of four tests and is used only in the order in which it was accurate. It was never checked on the largest programs. The time of a copy is an assumption, but only four of the final circuits that we could inspect contain one.
 
-\textbf{Conditions that IBM allows.} Our outputs can copy a bit or test a parity of several bits. IBM's guide shows both, for conditions on at most 32 bits, and the chip accepted all 195 such circuits that we sent, but these runs were for the schedule only. In the test of Section~\ref{sec:option} this holds for 31 of 58 outputs, and for 40 of O3's. For the runs of Section~\ref{sec:chip} we used a setting that returns only conditions on single bits.
+\textbf{Time is not error.} Whether a shorter circuit with more CZ gates gives better answers is not known in general. Better answers are shown only for small circuits, on one chip, on two days in a row.
 
-\textbf{Short rules.} Rules have at most five operations on four qubits, and those of five are the minimal ones for the duration objective. Longer patterns are found only as chains of short rules, which is where resynthesis does better. The rewrites by parities close much of this gap for unitary parts of a circuit.
+\textbf{Value of the rules.} The complete tables show which rewrites exist. Most of them find little to do in our benchmarks, and the new rules for measurement, reset and feed-forward are not shown to shorten programs on average. Rules have at most five operations; longer patterns are found only as chains, which is where resynthesis does better.
 
-\textbf{Value of the rules.} Only one of our three claims about the rules at equal compile time holds, and a few circuits carry the mean gain (Section~\ref{sec:main}). Of the 11 families of rules only two are shown to shorten programs on average, and neither is about measurement or feed-forward (Section~\ref{sec:core}). The complete tables show which rewrites exist; most of them find little to do in our benchmarks.
-
-\textbf{Choice of circuits.} The averages depend on it. About two thirds of the 72 ordinary circuits of the blind test are small reversible or arithmetic circuits, and the suite has many widths of few families. Its 20 programs with conditionals come from only four, so even the final compiler's cut on them, \cut{65.6}{25.0}, says little about other programs.
-
-\textbf{Compile time.} The compiler takes about 50 times as long as O3, and minutes on the largest programs with conditionals. A typical circuit runs a few microseconds shorter, so the time spent pays off only through better answers, which we have shown for small circuits only.
-
-\textbf{Conditions on many bits.} The proof of Section~\ref{sec:ff} still fails for some programs, among them a phase estimation on 64 qubits, and the faster circuits found for them are thrown away.
-
-\textbf{Trust in the checker.} The checker is exact for rules and compares angles as floating-point numbers for the other steps. It is itself ordinary code, without a machine-checked proof, unlike qlin's. The proof of Lemma~\ref{lem:fp} concerns completeness only: an error in it could hide a rule but not make one wrong.
-
-\textbf{Comparison.} The other compilers aim at other goals, such as fewer two-qubit gates or lower depth, and are judged here by our clock. MIRAGE was designed for chips with $\sqrt{i\mathrm{SWAP}}$ gates; we ran its setting for CNOT, which does not show it at its best.
+\textbf{Choice of circuits.} The averages depend on it. The suite has many widths of few families, and about two thirds of the blind test's ordinary circuits are small reversible or arithmetic ones.
 
 \section{Related Work}\label{sec:related}
-\textbf{Superoptimizers.} Quartz~\cite{xu2022quartz} and Queso~\cite{xu2023queso} enumerate short unitary circuits to discover rewrite rules. Quartz proves its rules with an SMT solver; Queso groups circuits by random evaluation, and its rules are correct with high probability. QSymb~\cite{qiang2026qsymb} synthesizes compact unitary rule sets that are complete up to a chosen size, with rules of up to five gates on at most three qubits, and adds symbolic rules that go beyond this bound. GUOQ~\cite{xu2025guoq} combines such rules with resynthesis, and tzap~\cite{albarghouthi2026tzap} uses exact Clifford+$T$ tables with a hash filter. We extend enumeration to circuits with measurement, reset and feed-forward, where equality is between channels and not unitaries. Quartz, Queso and QSymb also handle symbolic rotation angles. That finitely many angles decide equality for all angles is known for unitary circuits~\cite{ross2025cutoff}; we use the same argument for channels.
+\textbf{Superoptimizers.} Quartz~\cite{xu2022quartz} and Queso~\cite{xu2023queso} enumerate short unitary circuits; Quartz proves its rules with an SMT solver, and Queso's are correct with high probability. QSymb~\cite{qiang2026qsymb} synthesizes compact unitary rule sets that are complete up to a chosen size, GUOQ~\cite{xu2025guoq} combines rules with resynthesis, and tzap~\cite{albarghouthi2026tzap} uses exact Clifford+$T$ tables. We extend enumeration to measurement, reset and feed-forward, where equality is between channels. That finitely many angles decide equality for all angles is known for unitary circuits~\cite{ross2025cutoff}.
 
-\textbf{Dynamic circuits.} The closest work is qlin~\cite{malarchick2026qlin}: it targets the latency of dynamic circuits with a small set of control-flow rewrites on the logical circuit and validates its outputs with a checker proved sound in Lean. Others remove measurements, resets and classical control by static analysis: with a probabilistic circuit model~\cite{chen2025reducing,fulginiti2026simplification}, by expanding branches~\cite{chen2025branch}, or by propagating known values across them~\cite{fulginiti2026bqcp}. LuWu~\cite{zhang2026luwu} rewrites circuits in the ZX-calculus at large scale and extends to dynamic ones; it is judged by gate counts and depth, not by time. AC/DC~\cite{niu2024acdc} numerically synthesizes dynamic circuits for target states and unitaries. DynamiQ~\cite{benbetka2026dynamiq} maps circuits with loops and conditionals onto the device but rewrites no gates; we found no public code to compare with. Our rules come from enumeration and act on routed circuits as well.
+\textbf{Dynamic circuits.} The closest work is qlin~\cite{malarchick2026qlin}, which targets latency with a small set of rewrites on the logical circuit and validates its outputs with a checker proved sound in Lean. Others remove measurements and classical control by static analysis~\cite{chen2025reducing,fulginiti2026simplification,chen2025branch,fulginiti2026bqcp}, rewrite in the ZX-calculus~\cite{zhang2026luwu}, synthesize dynamic circuits numerically~\cite{niu2024acdc}, or map them without rewriting gates~\cite{benbetka2026dynamiq}.
 
-\textbf{Mapping by time.} Routing by schedule length is not new. CODAR~\cite{deng2020codar} maps by gate duration, TOQM~\cite{zhang2021toqm} searches for time-optimal mappings, MIRAGE~\cite{mckinney2024mirage} selects among routing trials by the cost of the critical path, and SCOPE~\cite{zhang2026scope} searches gate order, layout and routing together, guided by execution latency. Closest to our router is SABRE-MS~\cite{cernatinschi2026sabrems}, which adds the later finish time of the two qubits to SABRE's score for a SWAP and keeps the trial with the shortest schedule; its gate times are whole cycles, the same for every coupler, and it leaves the circuit itself to Qiskit. We did not run it. CX trees that follow the couplers are known from circuit synthesis~\cite{kissinger2019cnot}. What we add is the combination: our router, which takes the place of Qiskit's implementation~\cite{zou2024lightsabre} of SABRE~\cite{li2019sabre}, reorders commuting gates and gathers parities while it routes, prices each coupler by its own CZ time, and is searched together with exact rules for dynamic circuits. Quartz names optimizing the logic and the mapping together as an open direction.
+\textbf{Time-aware mapping and rebuilding.} Neither is new. CODAR~\cite{deng2020codar}, TOQM~\cite{zhang2021toqm}, MIRAGE and SCOPE~\cite{zhang2026scope} map by gate time, and SABRE-MS~\cite{cernatinschi2026sabrems}, closest to our router, adds the finish time of the qubits to SABRE's score. CX trees along couplers are known from synthesis~\cite{kissinger2019cnot}. SSR~\cite{huang2025ssr}, HOPPS~\cite{li2025hopps} and Dubal et al.~\cite{dubal2025pauli} rebuild blocks of CX gates, and PAQOC~\cite{chen2023paqoc} picks groups on the critical path but turns each into one pulse. Only the combination is ours: both steps work by the time of the whole circuit, with measurement and feed-forward in the clock, in the device's own gates, with a proof for each output.
 
-\textbf{Rebuilding after routing.} Optimizing a routed circuit is known too. The authors of quspect~\cite{xu2026quspect} ran GUOQ, Queso and Quartz on routed circuits. SSR~\cite{huang2025ssr} picks blocks of CX gates by the expected drop in the depth of the whole circuit, HOPPS~\cite{li2025hopps} finds blocks of CX gates and rotations with the smallest number or depth of CX gates, and Dubal et al.~\cite{dubal2025pauli} rebuild such blocks by reinforcement learning and name picking them on the critical path as future work. PAQOC~\cite{chen2023paqoc} does pick groups on the critical path, by the time that the whole circuit saves, but turns each into one pulse from optimal control. The parts of our step on the slowest path are therefore known, and only their combination is ours: groups with rotations are picked and rebuilt by the time of the whole circuit, in the device's own gates with each coupler's CZ time, with measurement and feed-forward in the clock and a proof for each output. We found no earlier work that does this.
-
-\textbf{Verification.} Burgholzer and Wille~\cite{burgholzer2021advanced,burgholzer2022nonunitaries} check whole circuits, including circuits with non-unitary operations, and Hong et al.~\cite{hong2021equivalence} check the equivalence of dynamic circuits. AlchemQ~\cite{laabs2026alchemq} attaches a recheckable certificate to each optimized unitary circuit. Chuklanov~\cite{chuklanov2026parameterized} evaluates Clifford+$T$ circuits in a finite field to compare circuit generators at every size. We use such evaluation only to propose rules; each rule is then proved exactly, and each output is checked one rewrite at a time.
+\textbf{Verification.} Whole circuits with measurement can be checked by decision diagrams and related methods~\cite{burgholzer2021advanced,burgholzer2022nonunitaries,hong2021equivalence}. AlchemQ~\cite{laabs2026alchemq} attaches a certificate to each optimized unitary circuit. Chuklanov~\cite{chuklanov2026parameterized} evaluates Clifford+$T$ circuits in a finite field; we use such evaluation only to propose rules.
 
 \section{Conclusion}\label{sec:conc}
-We presented a superoptimizer for dynamic circuits whose rules come from a complete enumeration of short circuits with measurement, reset, feed-forward and $T$ gates, and are proved exactly. A production compiler does not reach their cost on most of the short circuits that they improve. On programs, the rules and a search on the schedule save 19.2\% of the modeled time of Qiskit's O3 over 615 circuits. Our router and the step on the slowest path raise this to 34.9\%, and two methods of other compilers to 41.2\%; an earlier version saved 27.7\% in a blind test. On average ours takes 0.765 times as long as quspect and 0.689 times as long as qlin, at the price of more CZ gates than quspect. At equal compile time, adding the rules was shown to help in one of three planned tests, so our claim is the gain of the whole compiler, not of the rules alone. Nor was any family of rules for measurement, reset or feed-forward shown to shorten programs on average, although these rules are what is new in the enumeration.
-
-On the chip the final compiler gave better answers than O3 on average over 40 small known algorithms, and also over the 20 with feed-forward. A further gain from the step on the slowest path was not shown, nor was a gain of an earlier version on random circuits with feed-forward. The next steps are runs on larger circuits and on other chips, and an objective that weighs time against the errors of added gates.
+Rewrite rules for dynamic circuits can be enumerated completely up to four operations on four qubits, and proved exactly. Searched on the schedule of a real device, they save 19.2\% of the modeled time of Qiskit's O3 over 615 circuits, against 6.3\% for picking the best of 100 mappings. The same search carries further steps: with our router and the step on the slowest path the saving is 34.9\%, and with two methods of other compilers 41.2\%. The gain is one of the whole compiler. At equal compile time the rules were shown to help in one of three planned tests, and the rules for measurement, reset and feed-forward, which are what is new in the enumeration, were not shown to shorten programs on average. On the chip the final compiler gave better answers than O3 on 35 of 40 small known algorithms. The next steps are larger circuits, other chips, and an objective that weighs time against the errors of added gates.
 
 \section*{Author Contributions}
 \emph{First version.} Al Waleed Baydoun developed the semantics, exact verifier, enumerator, rule extraction, rewrite pass, whole-program optimization and device model. Rayen Tabet developed the Qiskit interface, baseline and census experiments, copy-aware ECC grouping, rule-family classification, hardware-aware representative selection and extended benchmark evaluation. Both authors analyzed the results and prepared the report. \emph{Second version.} Al Waleed Baydoun set the goals, the rules of the evaluation and the choice of methods, and directed the work, which was carried out with the AI tools named below.
 
 \section*{Code Availability}
-The project code, the rule tables and the result files are available at \url{https://github.com/walidBaydoun/superopt}; the version described here is on the branch \texttt{superopt2.0}, with the final comparison as of commit \texttt{5f1e963}. IBM's raw schedules and counts from all runs on the chip are there too, and \texttt{ibm\_schedules.py} computes the verdicts from them again. The repository also holds whole-program methods from an earlier version, which need extra assumptions about a program's input and output and are not used in this report. The script \texttt{report/final/build\_results.py} draws the figures, fills the result tables from the result files, and checks the numbers in the text against them.
+The project code, the rule tables and the result files are available at \url{https://github.com/walidBaydoun/superopt}; the version described here is on the branch \texttt{superopt2.0}, with the final comparison as of commit \texttt{5f1e963}. IBM's raw schedules and counts from all runs on the chip are there too, and \texttt{ibm\_schedules.py} computes the verdicts from them again. A longer version of this paper, with every table and more checks, is in the history of that branch (commit \texttt{34f7612}). The script \texttt{report/final/build\_results.py} draws the figures, fills the result tables from the result files, and checks the numbers in the text against them.
 
 \section*{Use of AI}
 We used AI tools to support the literature search, code development, data visualization and report editing. In the second version their role was large: Claude (Anthropic) wrote much of the code, ran experiments, searched the literature, and drafted the text of this report, including the proof of Lemma~\ref{lem:fp}, under the direction of Al Waleed Baydoun. The checks in Section~\ref{sec:checks} were set up in part for this reason, so that the correctness of an optimized circuit does not rest on trust in the code that produced it.
