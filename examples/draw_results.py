@@ -41,10 +41,14 @@ def draw(values, colors, path):
     ax.axhline(0, color=c["base"], linewidth=1)
     ax.axhline(mean, color=c["soft"], linewidth=1.5, dashes=(4, 2.7))
     ax.text(n, mean - 2.5, f"average {mean:.1f}%", ha="right", va="top", color=c["ink"], fontsize=13, fontweight="bold")
-    ax.text(n - 8, -38, f"{longer} circuit takes longer" if longer == 1 else f"{longer} circuits take longer", ha="right", va="center", color=c["soft"])
-    ax.text(n - 8, -9, f"{n - shorter - longer} take the same time", ha="right", va="center", color=c["soft"])
-    ax.set(xlim=(0, n + 2), ylim=(-62, 100), yticks=range(-50, 101, 25), xticks=[])
-    ax.set_yticklabels([f"{t}%".replace("-", "−") for t in range(-50, 101, 25)])
+    same = f"{n - shorter - longer} take the same time"
+    if longer:
+        ax.text(n - 8, -38, "1 circuit takes longer" if longer == 1 else f"{longer} circuits take longer", ha="right", va="center", color=c["soft"])
+    ax.text(n - 8, -9, same if longer else f"{same}, none takes longer", ha="right", va="center", color=c["soft"])
+    low = -62 if longer else -18
+    ticks = range(-50 if longer else 0, 101, 25)
+    ax.set(xlim=(0, n + 2), ylim=(low, 100), yticks=ticks, xticks=[])
+    ax.set_yticklabels([f"{t}%".replace("-", "−") for t in ticks])
     ax.set_xlabel(f"The {n} benchmark circuits, sorted by saving", color=c["soft"])
     ax.tick_params(length=0, colors=c["soft"])
     ax.grid(axis="y", color=c["grid"], linewidth=0.8)

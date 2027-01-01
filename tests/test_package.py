@@ -65,7 +65,7 @@ def test_the_compiled_part_is_there():
 
 
 def test_example(result):
-    assert result.time < 0.6 * result.qiskit_time                 # 2.45 us against 5.52 us
+    assert result.time < 0.6 * result.qiskit_time                 # 2.45 us against 5.58 us
     assert "if_else" in result.qiskit_circuit.count_ops() and "if_else" not in result.circuit.count_ops()
     assert result.distance() < 1e-9 and result.check() is True
     assert "shorter" in str(result) and 0.4 < result.saving < 1
