@@ -24,7 +24,7 @@ from superopt import optimize
 
 result = optimize(circuit)       # your QuantumCircuit
 result.circuit                   # the compiled circuit, ready for the device
-print(result)                    # 2.45 us instead of 5.52 us with Qiskit level 3 (56% shorter)
+print(result)                    # 2.45 us instead of 5.58 us with Qiskit level 3 (56% shorter)
 ```
 
 Where a program already uses one of Qiskit's pass managers, this one takes its place:
@@ -44,10 +44,10 @@ about half a minute, because part of the code is compiled for your machine then;
 
 ## Where the time goes
 
-![Schedules of one five-qubit circuit. Compiled by Qiskit it takes 5.52 microseconds, because four qubits wait for the measurement of the fifth. Compiled by this compiler it takes 2.45 microseconds, with almost no waiting.](docs/figures/example_schedule.svg)
+![Schedules of one five-qubit circuit. Compiled by Qiskit it takes 5.58 microseconds, because qubit 3 waits for the measurement of qubit 0. Compiled by this compiler it takes 2.45 microseconds, with almost no waiting.](docs/figures/example_schedule.svg)
 
 *The circuit of the example above ([`examples/compile_circuit.py`](examples/compile_circuit.py)). Qubit 3 must be flipped if qubit 0 is measured as 1, so in Qiskit's version
-the other qubits wait for that result. Our compiler finds an equal circuit that does not need it, with 3 two-qubit gates instead of 7.*
+it waits for that result. Our compiler finds an equal circuit that does not need it, with 3 two-qubit gates instead of 7.*
 
 ## How far to trust the numbers
 

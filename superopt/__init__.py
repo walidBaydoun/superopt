@@ -3,7 +3,7 @@
     from superopt import optimize
     result = optimize(circuit)
 """
-__version__ = "2.1.0"
+__version__ = "2.1.1"
 __all__ = ["Result", "load", "optimize", "pass_manager"]
 
 

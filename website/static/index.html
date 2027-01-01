@@ -75,7 +75,7 @@
   </section>
 
   <section id="average">
-    <p class="big">35.7%</p>
+    <p class="big">34.5%</p>
     <div>
       <h2>shorter on average, on 120 benchmark circuits that were not used to design it</h2>
       <p>The gain depends on the circuit. Some more than halve, and 21 of the 120 do not get shorter at all. All times, here and above, are estimates from a model of the chip’s schedule, compared with Qiskit’s highest optimization level.</p>
@@ -91,7 +91,7 @@
     <pre class="scroll" tabindex="0"><code>from superopt import optimize
 
 result = optimize(circuit)
-print(result)          # 2.45 us instead of 5.52 us with Qiskit level 3 (56% shorter)
+print(result)          # 2.45 us instead of 5.58 us with Qiskit level 3 (56% shorter)
 result.circuit         # the optimized circuit</code></pre>
   </section>
 </main>
