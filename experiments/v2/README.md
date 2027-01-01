@@ -69,9 +69,16 @@ generators at every size (no mid-circuit measurement, no rule discovery). Queso 
 argument, over the complex numbers and for unitary circuits, and keeps the rules with that
 probabilistic guarantee; here each rule is then proved. AlchemQ (arXiv 2609.19160) attaches
 a recheckable certificate to each output, for unitary circuits. qlin (arXiv 2611.19618)
-checks each output for dynamic circuits, with a checker proved sound in Lean; the checker
-here has no machine-checked proof. What we did not find elsewhere is the exact replay of
-gate-level rewrites, T included, in dynamic circuits.
+checks each output for dynamic circuits, with a checker proved sound in Lean, at any width
+and with any gate, T included. So neither is new here. The difference is what is checked.
+qlin's checker treats gates as symbols and confirms that operations were only moved into,
+out of or between conditionals, or dropped because a condition is known; its outputs with
+gates in place of feed-forward are checked by simulation, apart from a Lean theorem for one
+control bit and one gate. The checker here replays rewrites that change gates, measurements,
+resets and conditionals, and proves each replaced piece equal in exact arithmetic, but it has
+no machine-checked proof itself. Others prove the optimizer instead of each output: VOQC
+(arXiv 1912.02250) and Giallar (arXiv 2205.00661), both with some rewrites around
+measurement, and QPPM (arXiv 2610.31694) for Pauli measurements with feedback.
 
 ## 2. Extension 1: T and T†
 
