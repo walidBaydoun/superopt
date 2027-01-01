@@ -2910,8 +2910,14 @@ Sections 16.7, 16.9, 16.10 and 16.14 (seed 0). Circuits with conditionals (`gate
 ### 16.25 The final version on all circuits of the paper (`final_21.py`)
 
 **Status: ran on 2026-12-29 and 2026-12-30 with three seeds. This is no new evidence.** The claims were decided in Sections 16.9, 16.10, 16.14, 16.21, 16.23 and 16.24, and parts of 2.1 were tuned on circuits of the suite and the blind test. This section gives one
-set of numbers for one version: 2.1 with the step on the slowest path (`critical=True`), and for programs with a conditional also `gates=4, feedforward=True`. On the 615 circuits of all tests its outputs are 42.8% shorter than O3's on average, and on the
+set of numbers for one version: 2.1 with the step on the slowest path (`critical=True`), and for programs with a conditional also `gates=4, feedforward=True`. On the 615 circuits of all tests its outputs are 41.2% shorter than O3's on average, and on the
 370 circuits that quspect ran they take 0.765 times as long as quspect's. All times are modeled.
+
+**Repeated in time order.** Everything about the 184 circuits that are timed by IBM's schedule was compiled and timed again on 2026-12-31 and 2027-01-01, for every compiler, after all results had been seen: the time of such a circuit
+depends on the order in which independent instructions are written, the model of IBM's schedule was corrected (Section 16.28), and both of its chip checks on circuits in other orders failed (Section 16.29). So every compiler's circuit is now written and timed in time order
+(`--part order`). The new numbers count, better or worse, and the tables below have them. The mean cut goes from 42.8% to 41.2%, on the circuits with a conditional from 44.2% to 39.0%; against qlin the ratio goes from 0.675 to 0.689. O3 gains more from the sorting
+than ours, because its circuits with many conditionals were written in unfavorable orders. These runs were made in the cloud and not on the laptop, and the ones that ran out of memory were repeated alone. The other 431 circuits are as before. One error was a false
+alarm of our own check for a changed circuit (`time_order.same_circuit`, conditionals with nothing in them, `iqpe_64`); it was fixed and the run repeated.
 
 **The chip tests do not cover this version.** On both days of Section 16.22 the chip ran 2.1 without the option for conditionals (Section 16.23) and without the step on the slowest path (Section 16.24). Whether these two give better answers was not measured. The final version, with the step and without the option, ran later (Section 16.27).
 
@@ -2936,47 +2942,47 @@ runs of the earlier tests, with the claims and rules of those tests. **All claim
 Not affected: the blind test (16.7, none of 720 runs), the comparisons with qlin by IBM's schedule (16.21 and 16.23), 2.1 against 2.0 (16.21) and the chip tests. The other compilers never make such a conditional. The tests of Sections 16.5 (3 of 160
 runs) and 16.15 (14 runs) have a few such outputs and were not repeated.
 
-**Against O3 with the same seed**, cut in % (mean over the circuits ± 95%):
+**Against O3 with the same seed**, cut in % (mean over the circuits ± 95%, with whole families of programs as units; until 2026-12-31 single circuits were, which gave narrower intervals):
 
 | Circuits | Number | 2.1 without the step | **Final** | Final / without the step | Shorter / same / longer than O3 | CZ gates: O3, final |
 |---|---:|---:|---:|---:|---:|---:|
-| Suite (16.6) | 180 | 39.9 ± 4.0 | **43.9 ± 4.0** | 0.924 (0.910 to 0.937) | 159 / 21 / 0 | 393, 592 |
-| of these, not used for the design | 120 | 32.1 ± 5.0 | **35.7 ± 5.1** | 0.935 (0.916 to 0.952) | 99 / 21 / 0 | 404, 659 |
-| of these, without conditionals | 160 | 35.6 ± 3.9 | **39.9 ± 4.0** | 0.922 (0.906 to 0.936) | 139 / 21 / 0 | 430, 547 |
-| of these, with conditionals | 20 | 74.6 ± 6.0 | **75.9 ± 6.1** | 0.945 (0.921 to 0.972) | 20 / 0 / 0 | 95, 949 |
-| Blind test (16.7) | 97 | 37.1 ± 4.1 | **40.8 ± 4.2** | 0.933 (0.919 to 0.946) | 92 / 5 / 0 | 348, 274 |
-| Wide test (16.9) | 100 | 40.8 ± 4.8 | **46.8 ± 4.8** | 0.885 (0.871 to 0.900) | 93 / 7 / 0 | 1096, 1191 |
-| of these, logic | 50 | 44.8 ± 4.5 | **52.8 ± 4.1** | 0.851 (0.832 to 0.870) | 50 / 0 / 0 | 1225, 1443 |
-| of these, others | 50 | 36.7 ± 8.6 | **40.9 ± 8.6** | 0.921 (0.898 to 0.943) | 43 / 7 / 0 | 967, 940 |
-| Parity test (16.14) | 93 | 39.2 ± 4.4 | **43.8 ± 4.3** | 0.917 (0.905 to 0.929) | 92 / 1 / 0 | 490, 396 |
-| Dynamic test (16.10) | 50 | 41.9 ± 8.6 | **43.4 ± 8.6** | 0.967 (0.953 to 0.975) | 45 / 5 / 0 | 44, 40 |
-| Conditionals test (16.13) | 27 | 55.9 ± 6.7 | **57.2 ± 6.5** | 0.968 (0.957 to 0.976) | 27 / 0 / 0 | 27, 39 |
-| Option test (16.23) | 58 | 26.9 ± 6.8 | **28.4 ± 6.8** | 0.975 (0.967 to 0.983) | 56 / 1 / 1 | 55, 53 |
-| All without conditionals | 435 | 37.4 ± 2.2 | **42.2 ± 2.3** | 0.912 (0.904 to 0.919) | 397 / 38 / 0 | 591, 620 |
-| All with conditionals | 180 | 42.9 ± 4.1 | **44.2 ± 4.1** | 0.970 (0.965 to 0.974) | 177 / 2 / 1 | 50, 144 |
-| **All** | 615 | 39.0 ± 2.0 | **42.8 ± 2.0** | 0.929 (0.923 to 0.934) | 574 / 40 / 1 | 433, 481 |
+| Suite (16.6) | 180 | 38.8 ± 7.1 | **42.7 ± 7.2** | 0.925 (0.911 to 0.938) | 159 / 21 / 0 | 393, 585 |
+| of these, not used for the design | 120 | 30.9 ± 8.4 | **34.5 ± 8.7** | 0.935 (0.916 to 0.952) | 99 / 21 / 0 | 404, 652 |
+| of these, without conditionals | 160 | 35.6 ± 7.1 | **39.9 ± 7.3** | 0.922 (0.906 to 0.936) | 139 / 21 / 0 | 430, 547 |
+| of these, with conditionals | 20 | 64.3 ± 24.2 | **65.6 ± 25.0** | 0.951 (0.924 to 0.979) | 20 / 0 / 0 | 95, 889 |
+| Blind test (16.7) | 97 | 36.6 ± 6.0 | **40.2 ± 6.4** | 0.933 (0.919 to 0.946) | 92 / 5 / 0 | 348, 273 |
+| Wide test (16.9) | 100 | 40.8 ± 5.8 | **46.8 ± 5.9** | 0.885 (0.871 to 0.900) | 93 / 7 / 0 | 1096, 1191 |
+| of these, logic | 50 | 44.8 ± 5.5 | **52.8 ± 5.2** | 0.851 (0.832 to 0.870) | 50 / 0 / 0 | 1225, 1443 |
+| of these, others | 50 | 36.7 ± 10.3 | **40.9 ± 10.4** | 0.921 (0.897 to 0.943) | 43 / 7 / 0 | 967, 940 |
+| Parity test (16.14) | 93 | 39.2 ± 5.0 | **43.8 ± 4.9** | 0.917 (0.905 to 0.928) | 92 / 1 / 0 | 490, 396 |
+| Dynamic test (16.10) | 50 | 37.9 ± 12.2 | **39.2 ± 12.3** | 0.970 (0.957 to 0.978) | 45 / 5 / 0 | 44, 37 |
+| Conditionals test (16.13) | 27 | 39.4 ± 15.7 | **41.2 ± 15.4** | 0.968 (0.957 to 0.978) | 27 / 0 / 0 | 27, 38 |
+| Option test (16.23) | 58 | 26.7 ± 6.4 | **27.9 ± 6.5** | 0.980 (0.975 to 0.985) | 57 / 1 / 0 | 55, 50 |
+| All without conditionals | 435 | 37.4 ± 3.5 | **42.2 ± 3.6** | 0.912 (0.904 to 0.919) | 397 / 38 / 0 | 591, 620 |
+| All with conditionals | 180 | 37.7 ± 5.6 | **39.0 ± 5.6** | 0.973 (0.968 to 0.977) | 178 / 2 / 0 | 50, 135 |
+| **All** | 615 | 37.5 ± 2.9 | **41.2 ± 3.0** | 0.929 (0.924 to 0.935) | 575 / 40 / 0 | 433, 478 |
 
 **Against the other compilers** (their stored runs; cuts are against O3; below 1 ours is shorter; intervals over whole families):
 
 | Compiler | Circuits | Its cut | Our cut | Ours / its time | Shorter / same / longer | CZ gates: ours, its |
 |---|---|---:|---:|---:|---:|---:|
-| O3, same compile time | suite, 180 | 7.6 ± 1.2 | 43.9 ± 4.0 | 0.527 (0.463 to 0.591) | 159 / 21 / 0 | |
-| O3, same compile time | blind test, 97 | 7.6 ± 1.7 | 40.8 ± 4.2 | 0.604 (0.555 to 0.636) | 92 / 5 / 0 | |
-| quspect | suite, 105 | 15.5 ± 3.7 | 30.5 ± 5.0 | 0.779 (0.715 to 0.839) | 92 / 11 / 2 | 574, 341 |
-| quspect | blind test, 72 | 32.8 ± 4.3 | 42.5 ± 4.8 | 0.837 (0.794 to 0.882) | 55 / 5 / 12 | 359, 271 |
-| quspect | wide test, 100 | 27.3 ± 4.2 | 46.8 ± 4.8 | 0.677 (0.616 to 0.736) | 98 / 0 / 2 | 1191, 842 |
-| quspect | of these, logic, 50 | 38.1 ± 4.7 | 52.8 ± 4.1 | 0.756 (0.719 to 0.792) | 50 / 0 / 0 | 1443, 826 |
-| quspect | of these, others, 50 | 16.5 ± 5.8 | 40.9 ± 8.6 | 0.605 (0.505 to 0.710) | 48 / 0 / 2 | 940, 858 |
-| quspect | parity test, 93 | 31.7 ± 4.2 | 43.8 ± 4.3 | 0.796 (0.757 to 0.832) | 89 / 0 / 4 | 396, 376 |
-| quspect | RevLib, all tests, 65 | 46.9 ± 3.9 | 54.6 ± 3.7 | 0.843 (0.822 to 0.865) | 59 / 0 / 6 | 203, 184 |
-| quspect | **together**, 370 | 26.1 ± 2.1 | 40.6 ± 2.5 | 0.765 (0.736 to 0.792) | 334 / 16 / 20 | 654, 472 |
-| MIRAGE | suite, 103 | -5.9 ± 11.5 | 29.5 ± 4.9 | 0.652 (0.580 to 0.724) | 86 / 17 / 0 |  |
-| qlin | suite, 9 | 13.7 ± 20.7 | 68.8 ± 12.2 | 0.354 (0.238 to 0.581) | 9 / 0 / 0 | 52, 44 |
-| qlin | dynamic test, 50 | 25.6 ± 8.3 | 43.4 ± 8.6 | 0.704 (0.646 to 0.744) | 45 / 5 / 0 | 40, 67 |
-| qlin | conditionals test, 27 | 35.0 ± 12.0 | 57.2 ± 6.5 | 0.687 (0.576 to 0.800) | 25 / 0 / 2 | 39, 65 |
-| qlin | option test, 58 | 7.3 ± 4.9 | 28.4 ± 6.8 | 0.727 (0.662 to 0.800) | 54 / 1 / 3 | 53, 60 |
-| qlin | blind, 25 | 10.8 ± 8.8 | 35.6 ± 8.7 | 0.705 (0.627 to 0.852) | 24 / 0 / 1 | 30, 47 |
-| qlin | **together**, 159 | 19.1 ± 4.3 | 42.3 ± 4.3 | 0.675 (0.638 to 0.719) | 152 / 1 / 6 | 43, 60 |
+| O3, same compile time | suite, 180 | 7.7 ± 1.9 | 42.7 ± 7.2 | 0.549 (0.492 to 0.606) | 159 / 21 / 0 | |
+| O3, same compile time | blind test, 97 | 7.5 ± 2.5 | 40.2 ± 6.4 | 0.611 (0.571 to 0.640) | 92 / 5 / 0 | |
+| quspect | suite, 105 | 15.5 ± 5.9 | 30.5 ± 8.2 | 0.779 (0.715 to 0.839) | 92 / 11 / 2 | 574, 341 |
+| quspect | blind test, 72 | 32.8 ± 6.3 | 42.5 ± 7.5 | 0.837 (0.794 to 0.882) | 55 / 5 / 12 | 359, 271 |
+| quspect | wide test, 100 | 27.3 ± 5.0 | 46.8 ± 5.9 | 0.677 (0.616 to 0.736) | 98 / 0 / 2 | 1191, 842 |
+| quspect | of these, logic, 50 | 38.1 ± 5.9 | 52.8 ± 5.2 | 0.756 (0.719 to 0.792) | 50 / 0 / 0 | 1443, 826 |
+| quspect | of these, others, 50 | 16.5 ± 6.3 | 40.9 ± 10.4 | 0.605 (0.505 to 0.710) | 48 / 0 / 2 | 940, 858 |
+| quspect | parity test, 93 | 31.7 ± 4.8 | 43.8 ± 4.9 | 0.796 (0.757 to 0.832) | 89 / 0 / 4 | 396, 376 |
+| quspect | RevLib, all tests, 65 | 46.9 ± 5.1 | 54.6 ± 4.9 | 0.843 (0.822 to 0.865) | 59 / 0 / 6 | 203, 184 |
+| quspect | **together**, 370 | 26.1 ± 3.2 | 40.6 ± 3.8 | 0.765 (0.736 to 0.792) | 334 / 16 / 20 | 654, 472 |
+| MIRAGE | suite, 103 | -5.9 ± 11.5 | 29.5 ± 8.0 | 0.652 (0.580 to 0.724) | 86 / 17 / 0 |  |
+| qlin | suite, 9 | 13.6 ± 45.2 | 59.6 ± 24.2 | 0.460 (0.317 to 0.612) | 9 / 0 / 0 | 52, 44 |
+| qlin | dynamic test, 50 | 20.0 ± 11.5 | 39.2 ± 12.3 | 0.710 (0.655 to 0.750) | 45 / 5 / 0 | 37, 67 |
+| qlin | conditionals test, 27 | 12.4 ± 20.9 | 41.2 ± 15.4 | 0.664 (0.537 to 0.815) | 27 / 0 / 0 | 38, 65 |
+| qlin | option test, 58 | 7.1 ± 5.2 | 27.9 ± 6.5 | 0.743 (0.684 to 0.810) | 54 / 1 / 3 | 50, 60 |
+| qlin | blind, 25 | 8.7 ± 11.4 | 33.4 ± 10.1 | 0.707 (0.594 to 0.840) | 24 / 0 / 1 | 27, 47 |
+| qlin | **together**, 159 | 13.1 ± 5.7 | 37.2 ± 5.2 | 0.689 (0.650 to 0.731) | 154 / 1 / 4 | 41, 60 |
 
 * **quspect by size:** 1 to 8 qubits 0.901 (80 / 14 / 4); 9 to 16 qubits 0.830 (63 / 0 / 10); 17 to 32 qubits 0.702 (95 / 0 / 2); 33 to 64 qubits 0.676 (60 / 1 / 1); 65 to 156 qubits 0.654 (36 / 1 / 3). It is still shorter on 20 circuits, most on `qasmbench_gcm_13` (41%), `revlib_miller_11` (29%), `veriq_QCNN_qcnn_4` (20%), `excitation_preserving_48` (15%). It uses fewer CZ gates, 472 against our 654.
 * **Against version 2.0**, on its 425 stored circuits without a conditional: 0.833 (0.816 to 0.847), 370 / 51 / 4. A few of those runs have the mistake in the clock, which makes 2.0 look faster than it is.
@@ -2986,39 +2992,40 @@ runs) and 16.15 (14 runs) have a few such outputs and were not repeated.
 
 | Circuits | Number | Normal | **Main version** | Option | Option / main version | Shorter / same / longer | Option / qlin | CZ gates: O3, normal, main, option, qlin |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| suite | 20 | 49.5 ± 14.4 | **75.9 ± 6.1** | 76.9 ± 5.4 | 0.969 (0.923 to 1.003) | 6 / 11 / 3 | 0.345 (0.237 to 0.552), 9 circuits | 95, 448, 949, 942, 44 |
-| dynamic test | 40 | 23.6 ± 6.8 | **50.6 ± 9.0** | 63.7 ± 5.7 | 0.793 (0.725 to 0.835) | 20 / 18 / 2 | 0.535 (0.473 to 0.580), 40 circuits | 42, 32, 39, 43, 70 |
-| conditionals test | 27 | 27.8 ± 6.9 | **57.2 ± 6.5** | 59.0 ± 6.8 | 0.929 (0.884 to 0.997) | 8 / 19 / 0 | 0.638 (0.520 to 0.789), 27 circuits | 27, 34, 39, 48, 65 |
-| option test | 58 | 19.1 ± 5.2 | **28.4 ± 6.8** | 45.3 ± 6.8 | 0.750 (0.696 to 0.805) | 32 / 24 / 2 | 0.545 (0.499 to 0.596), 58 circuits | 55, 48, 53, 60, 60 |
-| blind | 25 | 28.6 ± 8.5 | **35.6 ± 8.7** | 37.8 ± 8.3 | 0.970 (0.953 to 0.998) | 4 / 21 / 0 | 0.684 (0.613 to 0.849), 25 circuits | 44, 30, 30, 31, 47 |
-| parity | 10 | 27.8 ± 12.2 | **33.5 ± 13.5** | 34.4 ± 13.5 | 0.986 (0.973 to 0.997) | 5 / 5 / 0 |  | 36, 42, 46, 45, – |
-| **together** | 180 | 26.6 ± 3.3 | **44.2 ± 4.1** | 53.3 ± 3.5 | 0.849 (0.821 to 0.875) | 75 / 98 / 7 | 0.563 (0.529 to 0.603), 159 circuits | 50, 84, 144, 147, 60 |
+| suite | 20 | 41.4 ± 50.6 | **65.6 ± 25.0** | 66.2 ± 24.9 | 0.992 (0.959 to 1.008) | 6 / 11 / 3 | 0.449 (0.316 to 0.604), 9 circuits | 95, 449, 889, 894, 44 |
+| dynamic test | 40 | 22.4 ± 8.9 | **45.4 ± 12.1** | 59.5 ± 8.8 | 0.783 (0.715 to 0.826) | 20 / 19 / 1 | 0.535 (0.473 to 0.581), 40 circuits | 42, 29, 37, 42, 70 |
+| conditionals test | 27 | 21.6 ± 19.6 | **41.2 ± 15.4** | 44.2 ± 11.7 | 0.963 (0.939 to 0.997) | 10 / 16 / 1 | 0.640 (0.513 to 0.806), 27 circuits | 27, 30, 38, 48, 65 |
+| option test | 58 | 18.1 ± 4.1 | **27.9 ± 6.5** | 45.1 ± 7.2 | 0.749 (0.693 to 0.805) | 31 / 27 / 0 | 0.557 (0.515 to 0.601), 58 circuits | 55, 45, 50, 55, 60 |
+| blind | 25 | 25.2 ± 11.9 | **33.4 ± 10.1** | 36.1 ± 8.8 | 0.965 (0.945 to 0.998) | 5 / 20 / 0 | 0.682 (0.589 to 0.838), 25 circuits | 44, 27, 27, 28, 47 |
+| parity | 10 | 26.1 ± 16.7 | **32.0 ± 19.7** | 33.0 ± 19.7 | 0.987 (0.976 to 0.998) | 6 / 4 / 0 |  | 36, 41, 44, 44, – |
+| **together** | 180 | 23.6 ± 5.5 | **39.0 ± 5.6** | 48.6 ± 5.0 | 0.853 (0.825 to 0.877) | 78 / 97 / 5 | 0.576 (0.540 to 0.613), 159 circuits | 50, 82, 135, 140, 60 |
 
-* **It costs CZ gates.** On the suite's 20 programs with a conditional the main version uses 949 CZ gates on average, O3 95. The time is shorter, but the errors of the CZs are not in this measure.
+* **It costs CZ gates.** On the suite's 20 programs with a conditional the main version uses 889 CZ gates on average, O3 95. The time is shorter, but the errors of the CZs are not in this measure.
 
 **Where the saving comes from** (seed 0, cut in %):
 
 | Circuits | Number | Our routing alone | With the rules | With the rewrites by parities | With the step (final) |
 |---|---:|---:|---:|---:|---:|
-| suite | 180 | 32.5 ± 4.1 | 37.2 ± 4.0 | 40.0 ± 4.0 | 43.9 ± 4.0 |
-| suite, outside the design set | 120 | 25.5 ± 5.0 | 30.1 ± 5.0 | 32.3 ± 5.0 | 35.7 ± 5.2 |
-| suite, with conditionals | 20 | 73.8 ± 6.4 | 75.0 ± 6.4 | 75.1 ± 6.4 | 76.2 ± 6.5 |
-| blind | 97 | 26.3 ± 3.3 | 31.2 ± 3.7 | 37.5 ± 4.2 | 41.1 ± 4.3 |
+| suite | 180 | 31.2 ± 7.3 | 36.0 ± 7.1 | 38.7 ± 7.2 | 42.6 ± 7.2 |
+| suite, outside the design set | 120 | 24.2 ± 8.4 | 28.9 ± 8.3 | 31.1 ± 8.5 | 34.5 ± 8.8 |
+| suite, with conditionals | 20 | 61.9 ± 25.9 | 63.7 ± 25.5 | 63.6 ± 25.4 | 65.0 ± 26.2 |
+| blind | 97 | 25.4 ± 4.2 | 30.7 ± 5.0 | 37.0 ± 6.0 | 40.5 ± 6.4 |
 | blind, revlib | 25 | 29.7 ± 3.4 | 40.1 ± 4.9 | 53.7 ± 5.7 | 57.3 ± 5.8 |
 
-* **Compile time**, mean processor time per circuit with seed 0: 31 s (median 10), without the step 21 s (median 6). The runs shared the machine with others.
-* **The seed hardly matters:** the mean cut is 42.7%, 42.8%, 42.8% for the three seeds.
-* **A fix made after all results were seen: wide GHZ programs with feed-forward.** 2.1 uses a circuit with gates in place of feed-forward only with a proof, and the proof gave up on a condition that reads more than 10 bits. So faster circuits were found and thrown away, and the
+* **Compile time**, mean processor time per circuit with seed 0: 36 s (median 12), without the step 24 s (median 7). The runs shared the machine with others.
+* **The seed hardly matters:** the mean cut is 41.2%, 41.2%, 41.2% for the three seeds.
+* **A fix made after all results were seen: wide GHZ programs with feed-forward.** (All times and cuts in this point are as first computed, in the written order.) 2.1 uses a circuit with gates in place of feed-forward only with a proof, and the proof gave up on a condition that reads more than 10 bits. So faster circuits were found and thrown away, and the
   results jumped between seeds. Now `conversion_proof.py` reads a condition that is one XOR of any number of bits. Every arm of a program with a conditional that had dropped a candidate without a proof, 15 runs of 7 circuits, was compiled again (`--part proof`), and the new times count, better or worse.
   The final version in us, seeds 0, 1 and 2: `ghz_dynamic_32` 8.2, 42.3, 8.2 before, 6.6, 6.2, 6.9 now; `ghz_dynamic_64` 8.2, 8.2, 8.2 before, 7.1, 7.1, 6.4 now; `ghz_dynamic_128` 24.4, 158.1, 160.6 before, 8.0, 79.2, 6.8 now. The mean cut over all circuits was 42.6% before and is 42.8% now, on the suite 43.4% and 43.9%, on the suite's programs with a conditional 72.1% and 75.9%. No
   comparison with quspect, MIRAGE or qlin has one of these circuits. The new outputs with seed 0 were compared with their programs in a stabilizer simulator: the measured bits have the same distribution (at 128 qubits after the ten free angles, which come in five pairs, were set to multiples of 90 degrees at random, six times). Nearly all
   of the gain comes from `ghz_dynamic_32` and `128`, which belong to the design set. On the suite's circuits outside the design set, where `ghz_dynamic_64` is, the mean cut stays 35.7%. So this is no evidence for new circuits. `ghz_dynamic_128` still depends on the seed. The other runs hardly change, because their proofs fail for other reasons: `dynamic_qft_32`, `dynamic_qft_64` and `iqpe_64` not
-  at all, and `iqpe_32` with seed 2 from 18.9 to 18.7 us, where the main version had dropped nothing and only the machine is another one. On `iqpe_64` with seed 0 the option is still longer than the main version, 88.5 instead of 75.2 us.
-* **One circuit is longer than O3's**, `qiskit_random_7_0`. O3's circuit keeps an `if` with nothing in it. In the model of IBM's schedule this splits the readouts into other groups, and O3's circuit then takes 14.5 us, without the empty `if` 25.4 us; ours takes 22.9 us. The same
-  holds for `qiskit_random_7_1`. Whether the chip would behave like this was not tested. Both stay in, against us.
-* **Checked.** All 2,925 outputs of the main version, the normal version and the option use only Kingston's gates and couplers. Programs with at most 10 qubits and 12 bits were simulated for every seed, and with seed 0 all up to 22 qubits (`--part verify`): 739 of 787 outputs could be
-  simulated, from |0...0> and from a random product state. 726 agree with the program to 1e-9. The other 13 belong to 7 circuits: three random circuits with resets agree from |0...0>, where the device starts, to 1e-13, and only from there (Section 16.10; the first reset of a qubit
-  that starts in |0> is dropped). `HFVQE_hf_10_2_5` (6e-7), `qft_18` (6e-6), `hhl_20` (2e-5) and `copula_20` (2.5e-5) have tiny rotations that Qiskit's level 3 passes round off (Section 16.9).
+  at all, and `iqpe_32` with seed 2 from 18.9 to 18.7 us, where the main version had dropped nothing and only the machine is another one. On `iqpe_64` with seed 0 the option is still longer than the main version, 88.5 instead of 75.2 us. In time order `ghz_dynamic_128` takes 9.2, 8.6 and 8.5 us, so it no longer depends on the seed as much, and `iqpe_64` with seed 0 77.2 us, with the option 94.2 us.
+* **No circuit is longer than O3's.** In the written order one was, `qiskit_random_7_0`: O3's circuit keeps an `if` with nothing in it, and in the model of IBM's schedule this splits the readouts into other groups and shortened it from 25.4 to 14.5 us. In time
+  order it does not help O3.
+* **Checked.** All 2,925 outputs of the main version, the normal version and the option use only Kingston's gates and couplers. Programs with at most 10 qubits and 12 bits were simulated for every seed, and with seed 0 all up to 22 qubits (`--part verify`, run again on the
+  new outputs): 741 of 787 outputs could be simulated, from |0...0> and from a random product state. 725 agree with the program to 1e-9. The other 16 belong to 8 circuits: three random circuits with resets agree from |0...0>, where the device starts, to 1e-13, and only
+  from there (Section 16.10; the first reset of a qubit that starts in |0> is dropped). `bqcp_random_7_1` differs by 1.2e-9. `HFVQE_hf_10_2_5` (6e-7), `qft_18` (6e-6), `hhl_20` (2e-5) and `copula_20` (2.5e-5) have tiny rotations that Qiskit's level 3 passes round off
+  (Section 16.9). The present simulator refuses a measurement or a conditional inside a conditional, so `hand_mbqc_chain4` and `hand_decode_reset` were checked with the one before it. The output of `randomcircuit_16` is only on the laptop and was not compiled again, so its check is the old one.
 * **The path without a proof was not used** (`fallback_check.py`, checked on 2026-12-30). The time router cannot read 17 of the 615 programs. They go through `search_mappings`, whose forms with gates in place of feed-forward are only tested, not proved. None of the 51 circuits
   that the main version returned for them comes from such a form.
 * **Limits.** Kingston's time model, no chip. Three seeds. The laptop compiled 588 light circuits and a cloud machine the 27 heavy ones, each circuit on one machine for all seeds, except seed 2 of `iqpe_32`, repeated in the cloud. The other compilers' runs are the stored ones. `qlin_hand_decode_reset` has a conditional inside a
@@ -3036,19 +3043,19 @@ Cut against O3 with the same seed in %, mean over the circuits ± 95%, with whol
 
 | Circuits | Number | Mapping | Rules and search | Shorter / same / longer than O3 | Router | Own steps | Shorter / same / longer | CZ gates: O3, rules, own steps |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **All** | 615 | 6.0 ± 0.7 | **19.1 ± 1.4** | 496 / 117 / 2 | 30.7 ± 1.8 | **35.9 ± 1.9** | 554 / 60 / 1 | 432, 438, 486 |
-| without conditionals | 435 | 7.1 ± 0.8 | **20.3 ± 1.6** | 353 / 82 / 0 | 32.9 ± 2.1 | **39.8 ± 2.2** | 395 / 40 / 0 | 591, 586, 651 |
-| with conditionals | 180 | 3.5 ± 1.4 | **16.0 ± 2.9** | 143 / 35 / 2 | 25.3 ± 3.5 | **26.3 ± 3.5** | 159 / 20 / 1 | 49, 81, 85 |
-| Suite | 180 | 6.7 ± 1.3 | **21.1 ± 3.0** | 138 / 42 / 0 | 35.0 ± 3.9 | **39.7 ± 3.9** | 159 / 21 / 0 | 392, 449, 561 |
-| of these, not used for the design | 120 | 4.7 ± 1.5 | **16.6 ± 3.6** | 78 / 42 / 0 | 27.9 ± 4.7 | **32.0 ± 4.9** | 99 / 21 / 0 | 405, 467, 618 |
-| of these, with conditionals | 20 | 1.2 ± 1.8 | **29.6 ± 13.4** | 20 / 0 / 0 | 53.0 ± 15.0 | **53.3 ± 15.2** | 20 / 0 / 0 | 90, 440, 451 |
-| Blind test | 97 | 6.4 ± 1.8 | **17.3 ± 2.6** | 80 / 17 / 0 | 29.8 ± 3.7 | **36.9 ± 4.2** | 88 / 9 / 0 | 351, 310, 307 |
+| **All** | 615 | 6.3 ± 1.0 | **19.2 ± 2.3** | 505 / 110 / 0 | 29.7 ± 2.9 | **34.9 ± 3.1** | 558 / 57 / 0 | 432, 439, 485 |
+| without conditionals | 435 | 7.1 ± 1.2 | **20.4 ± 2.5** | 353 / 82 / 0 | 32.9 ± 3.3 | **39.9 ± 3.5** | 395 / 40 / 0 | 591, 586, 651 |
+| with conditionals | 180 | 4.4 ± 1.7 | **16.4 ± 4.8** | 152 / 28 / 0 | 21.9 ± 5.4 | **23.0 ± 5.4** | 163 / 17 / 0 | 49, 81, 83 |
+| Suite | 180 | 6.8 ± 2.1 | **21.5 ± 5.6** | 137 / 43 / 0 | 33.6 ± 6.9 | **38.4 ± 7.0** | 158 / 22 / 0 | 392, 449, 562 |
+| of these, not used for the design | 120 | 4.7 ± 2.0 | **16.4 ± 6.5** | 77 / 43 / 0 | 26.4 ± 7.9 | **30.6 ± 8.3** | 98 / 22 / 0 | 405, 467, 617 |
+| of these, with conditionals | 20 | 2.2 ± 4.1 | **33.0 ± 43.5** | 19 / 1 / 0 | 40.6 ± 49.8 | **41.0 ± 50.5** | 19 / 1 / 0 | 90, 440, 452 |
+| Blind test | 97 | 6.4 ± 2.4 | **17.2 ± 3.9** | 79 / 18 / 0 | 29.0 ± 5.2 | **36.0 ± 6.1** | 87 / 10 / 0 | 351, 310, 307 |
 | of these, RevLib | 25 | 2.8 ± 1.2 | **20.6 ± 2.9** | 25 / 0 / 0 | 40.4 ± 5.0 | **53.3 ± 5.5** | 25 / 0 / 0 | 632, 530, 384 |
-| Wide test | 100 | 7.9 ± 1.7 | **24.3 ± 4.0** | 87 / 13 / 0 | 37.2 ± 4.7 | **44.5 ± 4.7** | 92 / 8 / 0 | 1096, 1083, 1218 |
-| of these, logic | 50 | 7.6 ± 1.9 | **21.5 ± 2.9** | 50 / 0 / 0 | 40.1 ± 3.9 | **49.1 ± 3.9** | 50 / 0 / 0 | 1225, 1138, 1484 |
-| of these, others | 50 | 8.1 ± 3.0 | **27.0 ± 7.5** | 37 / 13 / 0 | 34.3 ± 8.6 | **39.9 ± 8.6** | 42 / 8 / 0 | 966, 1027, 951 |
-| Parity test, without conditionals | 93 | 6.0 ± 1.5 | **20.3 ± 3.1** | 83 / 10 / 0 | 32.0 ± 3.8 | **40.5 ± 4.1** | 91 / 2 / 0 | 486, 485, 431 |
-| Three dynamic sets (16.10, 16.13, 16.23) | 135 | 3.2 ± 1.7 | **13.2 ± 3.0** | 99 / 34 / 2 | 19.9 ± 3.4 | **21.2 ± 3.5** | 114 / 20 / 1 | 46, 37, 40 |
+| Wide test | 100 | 7.9 ± 1.8 | **24.3 ± 4.7** | 87 / 13 / 0 | 37.2 ± 5.5 | **44.5 ± 5.8** | 92 / 8 / 0 | 1096, 1083, 1218 |
+| of these, logic | 50 | 7.6 ± 2.0 | **21.5 ± 3.4** | 50 / 0 / 0 | 40.1 ± 4.5 | **49.1 ± 4.7** | 50 / 0 / 0 | 1225, 1138, 1484 |
+| of these, others | 50 | 8.1 ± 3.1 | **27.0 ± 8.8** | 37 / 13 / 0 | 34.3 ± 10.3 | **39.9 ± 10.4** | 42 / 8 / 0 | 966, 1027, 951 |
+| Parity test, without conditionals | 93 | 6.0 ± 1.7 | **20.3 ± 3.5** | 83 / 10 / 0 | 32.0 ± 4.2 | **40.5 ± 4.7** | 91 / 2 / 0 | 486, 485, 431 |
+| Three dynamic sets (16.10, 16.13, 16.23) | 135 | 4.3 ± 1.8 | **13.5 ± 3.8** | 110 / 25 / 0 | 17.9 ± 4.7 | **19.3 ± 4.8** | 120 / 15 / 0 | 46, 38, 38 |
 
 * **The rules and the search against the mapping alone:** 14.0 ± 2.1% shorter, 490 / 111 / 14.
 * **Against O3 with the same compile time as the rules and the search:** on the suite O3 cuts 6.1 ± 1.9% and the rules and the search 21.5 ± 5.6% (134 / 44 / 2), on the blind test 6.8 ± 2.4% and 17.2 ± 3.9% (74 / 19 / 4). This does not separate the rules from the rest of the search; Section 16.11 does, and there the claim after O3 failed.

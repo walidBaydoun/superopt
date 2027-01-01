@@ -400,12 +400,16 @@ def claims_final(R):
     timed = [x for x in R["final_21_rows"] if "o3_time" in x]
     capped = [x["key"] for x in timed if x["o3_time"]["runs"] == 300]
     yield f"The limit of 300 applied in {len(capped)} of the {len(timed)} runs, on {len(set(capped))} circuits"
+    if a["loss"] == 0:
+        yield f"It is shorter than O3 on {a['win']}, equal on {a['tie']} and longer on none"
     if a["loss"] == 1 and [k for k, v in cuts.items() if v < -0.05] == ["dynamic_qiskit_qiskit_random_7_0"]:
         yield f"It is shorter than O3 on {a['win']}, equal on {a['tie']} and longer on one, \\texttt{{qiskit\\_random\\_7\\_0}}"
     if max(F["cut_by_seed"].values()) - min(F["cut_by_seed"].values()) < 0.2 and len(F["seeds"]) == 3:
         yield "The three seeds differ by less than 0.2 points"
     readme(R, "The mean cut over all circuits was 42.6% before and is 42.8% now")
     ghz = [r["final"]["ns"] / 1000 for r in sorted(R["final_21_rows"], key=lambda r: r["seed"]) if r["key"] == "mqt_ghz_dynamic_128"]
+    if R["final_21"]["option"]["suite"]["option / final"]["families"] == 4:
+        yield "Its 20 programs with conditionals come from only four, so their mean cut"
     yield "from 42.6\\% to 42.8\\%, with the times as written. Nearly all of the gain is on two GHZ programs"
     yield f"its circuits take {ghz[0]:.1f}, {ghz[1]:.1f} and {ghz[2]:.1f}~$\\mu$s"
     outside = [k for k, x in c.items() if x["set"] == "suite" and x["group"] == "outside"]
@@ -571,9 +575,9 @@ def claims_checks(R):
     off = V["over_1e-9"]
     zero = {k for k, _, d in off if d[0] < 1e-9 and d[1] > 0.01}
     rest = [max(d) for k, _, d in off if k not in zero]
-    if not F["not_legal"] and len({k for k, *_ in off}) == 7 and len(zero) == 3 and max(rest) < 2.6e-5:
+    if not F["not_legal"] and len({k for k, *_ in off}) == 8 and len(zero) == 3 and max(rest) < 2.6e-5:
         yield f"All {F['outputs']:,} outputs of our compiler"
-        yield f"Of {V['outputs']} outputs, {V['simulated']} could be simulated, from $\\ket{{0}}$ and from a random product state, and {V['simulated'] - len(off)} agree with the input to within $10^{{-9}}$. The other {len(off)} belong to seven circuits"
+        yield f"Of {V['outputs']} outputs, {V['simulated']} could be simulated, from $\\ket{{0}}$ and from a random product state, and {V['simulated'] - len(off)} agree with the input to within $10^{{-9}}$. The other {len(off)} belong to eight circuits"
         yield "differ by at most $2.6\\cdot10^{-5}$"
     v, per = R["blind_test_verify"], R["blind_test"]["quspect"]["one_run"]["per_circuit"]
     if not v["not_legal"]:

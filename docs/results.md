@@ -5,15 +5,15 @@ The short version is in the [README](../README.md). Every experiment, with its s
 
 ## Version 2.1 (the package and the paper)
 
-Mean cut in modeled Kingston time against Qiskit's level 3 (O3) with the same seed, 3 seeds, ± the 95% interval over circuits (Section 16.25). A higher cut is better.
+Mean cut in modeled Kingston time against Qiskit's level 3 (O3) with the same seed, 3 seeds, ± the 95% interval over families of circuits (Section 16.25). A higher cut is better.
 
 | Circuits | Count | Our cut | Shorter / same / longer |
 |---|---:|---:|---:|
-| All | 615 | 42.8% ± 2.0 | 574 / 40 / 1 |
-| Suite (MQT Bench and QASMBench) | 180 | 43.9% ± 4.0 | 159 / 21 / 0 |
-| … not used to design the search | 120 | 35.7% ± 5.1 | 99 / 21 / 0 |
-| Without conditionals | 435 | 42.2% ± 2.3 | 397 / 38 / 0 |
-| With conditionals | 180 | 44.2% ± 4.1 | 177 / 2 / 1 |
+| All | 615 | 41.2% ± 3.0 | 575 / 40 / 0 |
+| Suite (MQT Bench and QASMBench) | 180 | 42.7% ± 7.2 | 159 / 21 / 0 |
+| … not used to design the search | 120 | 34.5% ± 8.7 | 99 / 21 / 0 |
+| Without conditionals | 435 | 42.2% ± 3.6 | 397 / 38 / 0 |
+| With conditionals | 180 | 39.0% ± 5.6 | 178 / 2 / 0 |
 
 Against other compilers, on the circuits that each one handles:
 
@@ -21,7 +21,7 @@ Against other compilers, on the circuits that each one handles:
 |---|---:|---:|---:|---:|---:|---:|
 | quspect | 370 | 26.1% | 40.6% | 0.765 (0.736 to 0.792) | 334 / 16 / 20 | 654, 472 |
 | MIRAGE | 103 | -5.9% | 29.5% | 0.652 (0.580 to 0.724) | 86 / 17 / 0 | |
-| qlin | 159 | 19.1% | 42.3% | 0.675 (0.638 to 0.719) | 152 / 1 / 6 | 43, 60 |
+| qlin | 159 | 13.1% | 37.2% | 0.689 (0.650 to 0.731) | 154 / 1 / 4 | 41, 60 |
 
 These numbers describe one version and are no blind test: parts of 2.1 were tuned on circuits of the suite and of the blind test below.
 
