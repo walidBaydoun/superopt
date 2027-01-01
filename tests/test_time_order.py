@@ -165,3 +165,26 @@ def test_the_optimizer_writes_its_output_in_time_order(table, alternatives):  # 
     assert written_duration(outs[1], hw.TARGET) == pytest.approx(free(outs[1]), abs=1e-3 * NS)
     assert outs[0].count_ops()["if_else"] >= 6
     assert written_duration(outs[1], hw.TARGET) < written_duration(outs[0], hw.TARGET) - 100 * NS
+
+
+def test_conditionals_without_a_qubit_may_change_places_but_not_pass_a_write_of_their_bit():
+    from qiskit.circuit import IfElseOp
+
+    def circ(first, second, late=False):
+        c = QuantumCircuit(156, 2)
+        c.measure(0, 0)
+        c.measure(4, 1)
+
+        def empty(b):
+            c.append(IfElseOp((c.clbits[b], 1), QuantumCircuit([], [c.clbits[b]])), [], [c.clbits[b]])
+        empty(first)
+        if late:
+            c.measure(0, 0)
+        empty(second)
+        if not late:
+            c.measure(0, 0)
+        return c
+    assert same_circuit(circ(0, 1), circ(1, 0))
+    assert not same_circuit(circ(1, 0), circ(1, 0, late=True))
+    assert not same_circuit(circ(0, 1), circ(1, 1))
+    assert same_circuit(circ(0, 1), in_time_order(circ(0, 1), hw.TARGET))

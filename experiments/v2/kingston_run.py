@@ -82,6 +82,8 @@ def not_allowed(circ):
 def timeline(circ, target, t_ff=T_FF, log=None):
     """(end of the circuit, {qubit: [first start, last end, time in operations]}) in seconds. The schedule of benchmarks/hardware.duration (as
     soon as possible, T_FF after a condition's bit is measured), with the durations of `target`. log: a list that gets (start, end) of every operation."""
+    from qiskit.circuit.classical import expr
+    from qiskit.circuit.controlflow import condition_resources
     qt, bt, use = {}, {}, {}
 
     def go(cc, qs, cs, floor):
@@ -89,11 +91,15 @@ def timeline(circ, target, t_ff=T_FF, log=None):
             name = i.operation.name
             if name == "barrier":
                 raise ValueError("a barrier: finished circuits have none")
+            if name == "store":                                  # a copy of a bit, or of an expression of bits: known when they are
+                to, of = ([cs[k] for k in _index(cc, condition_resources(x).clbits)] for x in (i.operation.lvalue, expr.lift(i.operation.rvalue)))
+                bt.update(dict.fromkeys(to, max([floor] + [bt.get(x, 0.0) for x in of])))
+                continue
             q, c = [qs[k] for k in _index(cc, i.qubits)], [cs[k] for k in _index(cc, i.clbits)]
             start = max([qt.get(x, 0.0) for x in q] + [floor])
             if name == "if_else":
-                cond = i.operation.condition[0]
-                start = max([start] + [bt.get(x, 0.0) + t_ff for x in {cs[cc.find_bit(cond).index], *c}])
+                read = condition_resources(i.operation.condition).clbits
+                start = max([start] + [bt.get(x, 0.0) + t_ff for x in {*(cs[k] for k in _index(cc, read)), *c}])
                 ends, before = dict.fromkeys(q, start), {x: qt.get(x, 0.0) for x in q}
                 for b in i.operation.blocks:
                     if b is not None:

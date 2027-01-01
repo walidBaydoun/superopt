@@ -5,7 +5,7 @@ It finds its own rewrite rules by checking all 15 million circuits of up to four
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/run_time_saved_dark.svg">
-  <img src="docs/figures/run_time_saved.svg" alt="Run time saved against Qiskit's highest optimization level on 615 benchmark circuits, sorted: 574 finish sooner, 40 take the same time, 1 takes longer. The average saving is 42.8%.">
+  <img src="docs/figures/run_time_saved.svg" alt="Run time saved against Qiskit's highest optimization level on 615 benchmark circuits, sorted: 575 finish sooner, 40 take the same time, none takes longer. The average saving is 41.2%.">
 </picture>
 
 **On the real chip:** we ran 40 known algorithms on `ibm_kingston`, chosen by a rule fixed beforehand. Our circuits gave better answers than Qiskit's on 35 of them, and on IBM's own
@@ -53,7 +53,7 @@ the other qubits wait for that result. Our compiler finds an equal circuit that 
 
 * **They are modeled.** All run times come from a model of the 156-qubit IBM Kingston chip and its schedule, not from a stopwatch.
 * **Parts of the compiler were tuned on some of the 615 circuits.** In a blind test on 97 circuits never used before, an earlier version saved 27.7%.
-* **Against other research compilers**, our circuits take 24% less time than quspect's (370 circuits) and 32% less than qlin's (159). They have more two-qubit gates than quspect's, 654 against 472 on average.
+* **Against other research compilers**, our circuits take 24% less time than quspect's (370 circuits) and 31% less than qlin's (159). They have more two-qubit gates than quspect's, 654 against 472 on average.
 * **The chip test is small**: one chip, two days in a row, at most 12 qubits. On 20 random circuits that act on measured bits, an earlier version showed no clear gain
   ([details](experiments/v2/README.md#1622-better-answers-on-circuits-that-nobody-picked-kingston_randompy)).
 
@@ -64,7 +64,7 @@ the other qubits wait for that result. Our compiler finds an equal circuit that 
 3. **Compile.** Apply the rules, place the circuit on the chip, apply them again, and rebuild the slowest path. Every choice is made by the scheduled time on the chip.
 
 It also uses methods of two other compilers: rewrites by parities (quspect) and gates in place of acting on a measured bit (qlin).
-Without them the average saving is 35.9%.
+Without them the average saving is 34.9%.
 
 ## Work on the code
 

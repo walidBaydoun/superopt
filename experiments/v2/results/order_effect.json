@@ -1,0 +1,101 @@
+{
+ "circuits": 183,
+ "errors": [
+  [
+   "blind_qlin_hand_mbqc_chain4",
+   "ValueError: measure inside a conditional"
+  ],
+  [
+   "blind_qlin_qec_repetition11_0",
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/data/lap/final_21/blind_qlin_qec_repetition11_0.final.qpy'"
+  ],
+  [
+   "blind_qlin_qec_repetition11_1",
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/data/lap/final_21/blind_qlin_qec_repetition11_1.final.qpy'"
+  ],
+  [
+   "mqt_dynamic_qft_32",
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/data/lap/final_21/mqt_dynamic_qft_32.final.qpy'"
+  ],
+  [
+   "mqt_dynamic_qft_64",
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/data/lap/final_21/mqt_dynamic_qft_64.final.qpy'"
+  ],
+  [
+   "mqt_ghz_dynamic_128",
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/data/lap/final_21/mqt_ghz_dynamic_128.final.qpy'"
+  ],
+  [
+   "mqt_ghz_dynamic_64",
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/data/lap/final_21/mqt_ghz_dynamic_64.final.qpy'"
+  ],
+  [
+   "mqt_iqpe_64",
+   "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/data/lap/final_21/mqt_iqpe_64.final.qpy'"
+  ],
+  [
+   "qasmbench_cc_151",
+   "error: unpack requires a buffer of 7 bytes"
+  ],
+  [
+   "qasmbench_cc_64",
+   "error: unpack requires a buffer of 7 bytes"
+  ]
+ ],
+ "o3": {
+  "circuits": 182,
+  "saved_by_the_time_order": 3.3,
+  "saved_more_by_the_best_of_all_orders": 0.94
+ },
+ "final": {
+  "circuits": 173,
+  "saved_by_the_time_order": -2.01,
+  "saved_more_by_the_best_of_all_orders": 2.69
+ },
+ "qlin": {
+  "circuits": 159,
+  "saved_by_the_time_order": 0.45,
+  "saved_more_by_the_best_of_all_orders": 0.64
+ },
+ "cut_against_o3": {
+  "circuits": 173,
+  "written": [
+   39.89,
+   5.49
+  ],
+  "time_order": [
+   36.81,
+   5.58
+  ],
+  "best_of_all_orders": [
+   38.4,
+   5.22
+  ]
+ },
+ "cut_against_o3_with_ibm_times": {
+  "circuits_of_o3_on_the_chip": 80,
+  "of_ours": 40,
+  "written": [
+   40.02,
+   5.57
+  ],
+  "time_order": [
+   36.83,
+   5.55
+  ]
+ },
+ "longer_than_o3": {
+  "written": [
+   "dynamic_qiskit_qiskit_random_7_0"
+  ],
+  "time_order": [
+   "blind_qlin_dynamarq_repetition3_0",
+   "dynamic_pennylane_pennylane_lookup_4"
+  ]
+ },
+ "changed_by_more_than_5_percent": {
+  "circuits": 31,
+  "written": 48.3,
+  "time_order": 39.9
+ }
+}

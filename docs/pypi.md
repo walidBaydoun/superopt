@@ -3,7 +3,7 @@
 Compiles Qiskit circuits so that they finish sooner on the quantum chip, including circuits that measure a qubit midway and act on the result.
 It uses rewrite rules that were found by listing all 15 million circuits of up to four operations on four qubits, and each rule is proved exactly.
 
-On 615 benchmark circuits its results are **42.8% shorter on average** than those of Qiskit's highest optimization level. These are run times by a model of
+On 615 benchmark circuits its results are **41.2% shorter on average** than those of Qiskit's highest optimization level. These are run times by a model of
 IBM's 156-qubit Kingston chip, not measurements, and parts of the compiler were tuned on some of these circuits
 ([all numbers and their limits](https://github.com/walidBaydoun/superopt/blob/superopt2.0/experiments/v2/README.md)).
 

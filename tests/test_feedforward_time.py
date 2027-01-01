@@ -6,15 +6,17 @@ import sys
 
 import pytest
 from qiskit import QuantumCircuit
+from qiskit.circuit.classical import expr
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "experiments", "v2"), ROOT, os.path.join(ROOT, "benchmarks")]
 import hardware as hw  # noqa: E402
 import kingston_run as K  # noqa: E402
+import order_check as O  # noqa: E402
 import timing_test as T  # noqa: E402
 import timing_test_2 as T2  # noqa: E402
 
-from superopt.feedforward_time import _before, groups, items, length, ordered  # noqa: E402
+from superopt.feedforward_time import PER_BIT, XOR, XOR_BIT, _before, _Flat, earlier, groups, items, length, ordered  # noqa: E402
 from test_search_rewrite import alternatives, table  # noqa: E402, F401 (fixtures)
 
 DATA, CIRCS = T2.stored()
@@ -42,7 +44,8 @@ def test_new_order_keeps_every_dependence_and_the_prediction_is_the_stored_one(n
     assert sorted(where) == [x.index[0] for x in todo]
     for x, before in zip(todo, _before(todo)):
         assert all(where[todo[p].index[0]] < where[x.index[0]] for p in before)
-    assert T2.predicted(circ, hw.TARGET) == (info["predicted_us"], info["groups"])
+    with earlier():                                              # predicted before the second correction
+        assert T2.predicted(circ, hw.TARGET) == (info["predicted_us"], info["groups"])
 
 
 def test_no_circuit_was_in_an_earlier_test():
@@ -101,3 +104,47 @@ def test_a_copied_bit_waits_for_its_readout():
             circ.x(1)
     from superopt.kingston import T_COPY
     assert length(c, hw.TARGET)[0] == pytest.approx(length(direct, hw.TARGET)[0] + T_COPY, abs=1e-12)
+
+
+def test_conditionals_between_readouts_do_not_keep_them_apart():
+    """Section 16.28: two bits of an XOR, with a conditional on the first written between their readouts."""
+    def program(end):
+        qc = QuantumCircuit(5, 5)
+        qc.measure(0, 0)
+        with qc.if_test((qc.clbits[0], 1)):
+            qc.x(1)
+        if end:
+            qc.measure(1, 3)
+        qc.measure(2, 1)
+        with qc.if_test(expr.bit_xor(qc.clbits[0], qc.clbits[1])):
+            qc.x(4)
+        qc.measure(4, 4)
+        return qc
+    assert groups(items(program(False)))[0] == [0, 2]
+    assert [0, 3] not in groups(items(program(True)))               # the last needed readout, right after one that ends its qubit
+
+
+def test_a_condition_on_several_bits_starts_later():
+    def program(cond):
+        qc = QuantumCircuit(3, 2)
+        qc.measure([0, 1], [0, 1])
+        with qc.if_test(cond(qc)):
+            qc.x(2)
+        return length(qc, _Flat())[0]
+    one, both = program(lambda qc: (qc.clbits[0], 1)), program(lambda qc: expr.bit_xor(*qc.clbits))
+    with earlier():
+        before = program(lambda qc: (qc.clbits[0], 1))
+        assert before == program(lambda qc: expr.bit_xor(*qc.clbits))
+    assert both - before == pytest.approx(PER_BIT + XOR + 2 * XOR_BIT) and one - before in (0.0, pytest.approx(PER_BIT))
+
+
+def test_schedules_of_the_order_check():
+    """The model was corrected with these 142 circuits; this keeps it at the accuracy that the README states."""
+    import ibm_schedules as S
+    errors = {"written": [], "sorted": []}
+    info, pairs = O.stored()
+    ibm = {(r["key"], r["arm"]): r["ibm_us"] for r in S.only("sorted")}
+    for i, pair in zip(info, pairs):
+        for o, c in pair.items():
+            errors[o].append(abs(length(c, hw.TARGET)[0] * 1e6 / ibm[i["key"], f"{i['arm']} {o}"] - 1))
+    assert sum(errors["written"]) / 71 < 0.06 and sum(errors["sorted"]) / 71 < 0.02

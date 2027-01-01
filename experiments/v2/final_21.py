@@ -32,10 +32,15 @@ ARMS        o3        level 3 with the four extra passes, same seed (physical_se
                       more faster candidates were dropped. Now it reads a condition that is one XOR of any number of bits. --part proof compiles every arm of a program with a conditional
                       again that had dropped a candidate for want of a proof, for whatever reason, and its rows replace the old ones, better or worse. The proof is asked only at the end, for
                       the fastest candidate first, so all other outputs stay as they are. The rows that came from the laptop are repeated whole, in the cloud
+            ORDER.    Changed after all results were seen, on the word of an outside reader: on IBM's schedule the time of a circuit with a conditional depends on the order in which independent
+                      instructions are written, and no compiler here chooses that order. Now every finished circuit of every arm is written in time order, also where that is
+                      longer, and timed so (feedforward_time.sorted_order): the model of IBM's schedule failed two tests on circuits as the compilers write them (Sections
+                      16.28 and 16.29); the choice about resets in the four extra passes is made by the same clock. --part order repeats all
+                      rows of the 184 circuits that are timed by IBM's schedule, all arms and seeds, and its rows replace the old ones, better or worse. All other circuits stay as they are
             router, rules     suite and blind, seed 0, to see where the saving comes from: no rule, no rewrite by parities and no step; then with the rules
             quspect, MIRAGE and version 2.0 are not run again: their stored rows count, since the time of a finished circuit does not depend on the machine
 RESULTS     The measures of the report's tables, fixed here before the run:
-            cut       100 (1 - ours / O3) at the same seed, per circuit the mean over the seeds, per group the mean over its circuits with a 95% interval (Student's t)
+            cut       100 (1 - ours / O3) at the same seed, per circuit the mean over the seeds, per group the mean over its circuits with a 95% interval (families as units: family_interval.py; until 2026-12-31 Student's t over circuits)
             ratio     exp of the mean over circuits of the mean over seeds of ln(ours / other), 95% interval from 20,000 resamples of whole families within each group (wide_test.ratio);
                       won or lost by more than 0.05%. Against O3, O3 with the same compile time, quspect (its runs of the suite, the blind, the wide and the parity test), MIRAGE (suite),
                       qlin, version 2.0, and final against itself without the step (same seed; the test at the same compile time is Section 16.24's)
@@ -53,6 +58,7 @@ CHECKS      Every output on Kingston's gates and couplers. Inputs with at most 1
   python experiments/v2/final_21.py --part clock --workers 6 --share light
   python experiments/v2/final_21.py --part schedule --workers 4
   python experiments/v2/final_21.py --part proof --workers 4
+  python experiments/v2/final_21.py --part order --workers 4 --seeds 3
   python experiments/v2/final_21.py --part qlin
   python experiments/v2/final_21.py --part verify --workers 4
   python experiments/v2/final_21.py --part summary
@@ -85,7 +91,7 @@ def files():
     return {k: os.path.join(P.RESULTS, "final_21" + v) for k, v in {"list": "_circuits.json", "rows": "_rows.jsonl.gz", "verify": "_verify.json", "out": ".json", "suite_qlin": "_qlin_suite.tgz"}.items()} | {
         "raw": os.path.join(P.CKPT, "final_21.jsonl"), "raw_qlin": os.path.join(P.CKPT, "final_21_qlin.jsonl"), "raw_without": os.path.join(P.CKPT, "final_21_without.jsonl"),
         "raw_clock": os.path.join(P.CKPT, "final_21_clock.jsonl"), "raw_schedule": os.path.join(P.CKPT, "final_21_schedule.jsonl"),
-        "raw_proof": os.path.join(P.CKPT, "final_21_proof.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
+        "raw_proof": os.path.join(P.CKPT, "final_21_proof.jsonl"), "raw_order": os.path.join(P.CKPT, "final_21_order.jsonl"), "outputs": os.path.join(P.CKPT, "final_21")}
 
 
 def listed():
@@ -143,12 +149,17 @@ def described(out, end, s):
 
 
 def level_3(circ, seed, ibm):
-    """(circuit, seconds on the device, compile seconds) of O3; ibm: timed by the model of IBM's schedule."""
+    """(circuit, seconds on the device, compile seconds) of O3; ibm: timed by the model of IBM's schedule, in time order."""
     import hardware as hw
     import physical_search as P
-    from superopt.feedforward_time import length
-    out, end, s = P.plain(circ, seed)
-    return out, length(out, hw.TARGET)[0] if ibm else end, s
+    from superopt.feedforward_time import fastest
+    if not ibm:
+        return P.plain(circ, seed)
+    from qiskit import transpile
+    t = time.perf_counter()
+    out = transpile(circ, target=hw.TARGET, optimization_level=3, seed_transpiler=seed)
+    s = time.perf_counter() - t
+    return *fastest(out, hw.TARGET), s
 
 
 def qlin_arm(key, seed, ibm):
@@ -172,10 +183,10 @@ def serve():
     g, info = P._setup(), {c["key"]: c for c in listed()}
     os.makedirs(f["outputs"], exist_ok=True)
 
-    def compiled(pre, seed, options):
+    def compiled(pre, seed, options, ibm=False):
         A._forget()                                                  # no result of an earlier circuit is reused
         cpu, t = time.process_time(), time.perf_counter()
-        out, end, rep = search_times(pre, hw.TARGET, seed, g["table"], g["alts"], measure=T._measure, **options)
+        out, end, rep = search_times(pre, hw.TARGET, seed, g["table"], g["alts"], measure=T._measure_ibm if ibm else T._measure, **options)
         t, cpu = time.perf_counter() - t, time.process_time() - cpu
         best = rep.get("best") or min(rep["candidates"], key=lambda c: c["time"])
         without = min(c["time"] for c in rep["candidates"] if not c.get("critical") and "shallower" not in (c.get("form") or ""))
@@ -211,7 +222,7 @@ def serve():
         """One arm of a program with a conditional, as in its row."""
         pre, options = P.load(os.path.join(P.PRE, key)), {"final": {"critical": True}, "option": {"critical": True, "conditionals": True}, "no_step": {},
                                                           "router": {"rules": False, "parity": 0}, "rules": {"parity": 0}}[arm]
-        out, x = compiled(pre, seed, {**DYNAMIC, **options})
+        out, x = compiled(pre, seed, {**DYNAMIC, **options}, True)
         if seed == 0 and arm in ("final", "option"):
             try:
                 with open(os.path.join(f["outputs"], f"{key}.{arm}.qpy"), "wb") as fh:
@@ -236,7 +247,7 @@ def serve():
         ibm = c.get("clock") == "ibm"
         base = {"feedforward": ibm} if not c["conditional"] else DYNAMIC if ibm else {**DYNAMIC, "feedforward": False}
         if again:                                                    # these arms without the step
-            return {"key": key, "seed": seed, **{a: compiled(pre, seed, {**base, **{"final": {}, "normal": {"gates": 0}, "option": {"conditionals": True}}[a]})[1]["ns"] for a in again}}
+            return {"key": key, "seed": seed, **{a: compiled(pre, seed, {**base, **{"final": {}, "normal": {"gates": 0}, "option": {"conditionals": True}}[a]}, ibm)[1]["ns"] for a in again}}
         row = {"key": key, "seed": seed, "o3": described(*level_3(pre, seed, ibm))}
         arms = {"final": {"critical": True}}                         # one_arm has the same options
         if c["conditional"]:
@@ -246,7 +257,7 @@ def serve():
             if c["set"] in TIMED:
                 arms |= {"router": {"rules": False, "parity": 0}, "rules": {"parity": 0}}
         for arm, options in arms.items():
-            out, row[arm] = compiled(pre, seed, {**base, **options})
+            out, row[arm] = compiled(pre, seed, {**base, **options}, ibm)
             if arm in ("final", "normal", "option"):
                 if pre.num_qubits <= CHECK_QUBITS and pre.num_clbits <= CHECK_BITS:
                     row[arm] |= checked(pre, out)
@@ -332,11 +343,12 @@ def rows_so_far(path):
     return rows
 
 
-def run(workers, seeds, heavy, only=None, share=None):
-    """The jobs that are not in the raw file yet, seed after seed, within a seed in hash order; at most `heavy` heavy circuits at once. What crashed is tried again, alone."""
+def run(workers, seeds, heavy, only=None, share=None, raw=None, how=()):
+    """The jobs that are not in the raw file yet, seed after seed, within a seed in hash order; at most `heavy` heavy circuits at once. What crashed is tried again, alone.
+    how: further arguments of every job."""
     import final_compare as F
     F.stay_awake()
-    raw, info = files()["raw"], {c["key"]: c for c in listed() if share is None or (c["cost"] >= HEAVY) == (share == "heavy")}
+    raw, info = raw or files()["raw"], {c["key"]: c for c in listed() if share is None or (c["cost"] >= HEAVY) == (share == "heavy")}
     order = lambda j: (j[1], hashlib.sha256(f"{j[0]} {j[1]}".encode()).digest())          # noqa: E731
     everything = sorted(((k, s) for k in info for s in range(seeds) if not only or k in only), key=order)
     for at_once in (workers, 1):
@@ -363,7 +375,7 @@ def run(workers, seeds, heavy, only=None, share=None):
                 server = Server()
                 while job := take():
                     try:
-                        row = server.ask(*job)
+                        row = server.ask(*job, *how)
                     except (RuntimeError, OSError, ValueError):      # out of memory, say
                         row, server = {"key": job[0], "seed": job[1], "error": "crashed"}, Server()
                     if server.jobs >= FRESH:
@@ -476,15 +488,27 @@ def by_the_schedule(workers, seeds):
             print(json.dumps(row)[:300], flush=True)
 
 
-def add_qlin(seeds):
-    """The arm qlin for the circuits of the suite: its programs were made for Section 16 and are in results/final_21_qlin_suite.tgz."""
+def in_order(workers, seeds, heavy, only=None):
+    """--part order: every row of a circuit that is timed by IBM's schedule, with the quicker of the written and the time order for every compiler; see ORDER above."""
+    unpack_qlin()
+    f, ibm = files(), {c["key"] for c in listed() if c.get("clock") == "ibm"}
+    run(workers, seeds, heavy, ibm & only if only else ibm, raw=f["raw_order"], how=(None, None, "all"))
+
+
+def unpack_qlin():
+    """qlin's programs for the circuits of the suite; returns their keys."""
     import tarfile
 
     f = files()
     import physical_search as P
     with tarfile.open(f["suite_qlin"]) as tar:
-        keys = sorted({os.path.basename(n).split(".")[0] for n in tar.getnames()})
         tar.extractall(P.CKPT, filter="data")
+        return sorted({os.path.basename(n).split(".")[0] for n in tar.getnames()})
+
+
+def add_qlin(seeds):
+    """The arm qlin for the circuits of the suite: its programs were made for Section 16 and are in results/final_21_qlin_suite.tgz."""
+    f, keys = files(), unpack_qlin()
     clock = {c["key"]: c.get("clock") for c in listed()}
     with open(f["raw_qlin"], "w") as fh:
         for key in keys:
@@ -542,7 +566,7 @@ def verify(workers):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--part", required=True, choices=["select", "run", "without", "clock", "schedule", "proof", "qlin", "verify", "summary", "serve"])
+    ap.add_argument("--part", required=True, choices=["select", "run", "without", "clock", "schedule", "proof", "order", "qlin", "verify", "summary", "serve"])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seeds", type=int, default=SEEDS)
     ap.add_argument("--heavy", type=int, default=2, help="how many of the heaviest circuits may run at once")
@@ -562,6 +586,8 @@ def main():
         by_the_schedule(a.workers, a.seeds)
     elif a.part == "proof":
         by_the_proof(a.workers)
+    elif a.part == "order":
+        in_order(a.workers, a.seeds, a.heavy, set(a.only) if a.only else None)
     elif a.part == "qlin":
         add_qlin(a.seeds)
     elif a.part == "verify":

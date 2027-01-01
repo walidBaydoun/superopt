@@ -114,20 +114,33 @@ def in_time_order(circ, target, t_ff=T_FF, t_copy=T_COPY, t_branch=T_BRANCH):
 
 def same_circuit(a: QuantumCircuit, b: QuantumCircuit):
     """Whether a and b are one circuit written in two orders: the same instructions in the same order on every qubit, and on every bit the same
-    writes in the same order with the same reads between them. Then one can be turned into the other by exchanging neighbours that commute."""
+    writes in the same order with the same reads between them. Then one can be turned into the other by exchanging neighbours that commute.
+    A conditional without a qubit does nothing, so its place counts only against the writes of the bits that it reads."""
     def lines(circ):
-        qubits, bits, position = {}, {}, {}
+        qubits, bits, position, idle = {}, {}, {}, []
         for inst in circ.data:
             qs, reads, writes = _touched(circ, inst)
-            on = [("q", q) for q in qs] or [("c", c) for c in sorted(writes)] or [("", 0)]          # the last: a conditional without a qubit
+            if not qs and not writes:
+                idle.append((sorted((c, len(bits.get(c, ())) // 2) for c in reads), inst))
+                continue
+            on = [("q", q) for q in qs] or [("c", c) for c in sorted(writes)]
             name = (on[0], position.get(on[0], 0))           # the how-manieth on its first qubit: the same instruction in both circuits
             for w in on:
                 position[w] = position.get(w, 0) + 1
-            for q in qs or ([] if writes else [None]):
+            for q in qs:
                 qubits.setdefault(q, []).append((name, inst))
             for c in writes:
                 bits.setdefault(c, [set()]).extend([(name, inst if not qs else None), set()])
             for c in reads:
                 bits.setdefault(c, [set()])[-1].add(name)
-        return qubits, bits
-    return (a.num_qubits, a.num_clbits, len(a.data), a.global_phase) == (b.num_qubits, b.num_clbits, len(b.data), b.global_phase) and lines(a) == lines(b)
+        return qubits, bits, idle
+
+    def alike(a, b):
+        """Two lines(...); the conditionals without a qubit in any order."""
+        left = list(b[2])
+        for x in a[2]:
+            if x not in left:
+                return False
+            left.remove(x)
+        return a[:2] == b[:2] and not left
+    return (a.num_qubits, a.num_clbits, len(a.data), a.global_phase) == (b.num_qubits, b.num_clbits, len(b.data), b.global_phase) and alike(lines(a), lines(b))

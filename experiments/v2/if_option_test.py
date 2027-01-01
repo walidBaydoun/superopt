@@ -42,11 +42,15 @@ CHANGED AFTER THE FIRST RUN (161 of 174 runs finished; the claims, the circuits 
               chip does not have. An extra run that stops like this now gives no circuit and its time counts. The run was done again; the bug itself is not fixed here.
             The summary also gives the claims without these runs.
 
+REPEATED    after all results were seen, because the time of a circuit with feed-forward depends on the order of independent instructions (Section 16.28): with --sorted all arms run again
+            with the present code, and every compiler's circuit is written and timed in time order. The rows above stay as they are; the repetition has its own files
+            (if_option_test_sorted*), and the same measure and rules.
+
   python experiments/v2/if_option_test.py --part select --circuits DIR --qlin CLONE
   python experiments/v2/if_option_test.py --part programs --qlin CLONE      # after the list is committed
   python experiments/v2/if_option_test.py --part unpack
   python experiments/v2/if_option_test.py --part run --workers 4
-  python experiments/v2/if_option_test.py --part summary
+  python experiments/v2/if_option_test.py --part summary                       # these two also with --sorted
 """
 import argparse
 import gzip
@@ -77,6 +81,8 @@ D.LIST, D.INPUTS, D.PROGRAMS = (os.path.join(P.RESULTS, "if_option_test_" + f) f
 D.ORIG = os.path.join(P.CKPT, "if_option", "orig")
 ROWS, OUT = os.path.join(P.RESULTS, "if_option_test_rows.jsonl.gz"), os.path.join(P.RESULTS, "if_option_test.json")
 RAW, OUTPUTS = os.path.join(P.CKPT, "if_option_test.jsonl"), os.path.join(P.CKPT, "if_option_outputs")
+SORTED_FILES = (os.path.join(P.RESULTS, "if_option_test_sorted_rows.jsonl.gz"), os.path.join(P.RESULTS, "if_option_test_sorted.json"), os.path.join(P.CKPT, "if_option_test_sorted.jsonl"),
+                os.path.join(P.CKPT, "if_option_sorted_outputs"))
 EARLIER = ("blind_test", "dynamic_test", "conditionals_test", "parity_test")
 
 
@@ -140,11 +146,22 @@ def distance(pre, out, where):
         return None
 
 
-def job(args):
+def use_sorted():
+    global ROWS, OUT, RAW, OUTPUTS
+    ROWS, OUT, RAW, OUTPUTS = SORTED_FILES
+
+
+def sorted_job(args):
+    use_sorted()
+    return job(args, True)
+
+
+def job(args, in_order=False):
     key, seed = args
     start = time.perf_counter()
     try:
         import any_angle as A
+        import final_21 as F
         import hardware as hw
         import time_search as TS
         from qiskit import qpy
@@ -162,12 +179,12 @@ def job(args):
             t = time.perf_counter()
             if ibm:
                 options["accept"] = lambda c: not not_allowed(c)
-            out = search_times(circ, hw.TARGET, seed, g["no_copy" if ibm else "table"], g["alts_no_copy" if ibm else "alts"], measure=TS._measure, gates=GATES, feedforward=True, **options)[0]
+            out = search_times(circ, hw.TARGET, seed, g["no_copy" if ibm else "table"], g["alts_no_copy" if ibm else "alts"], measure=TS._measure_ibm if in_order else TS._measure, gates=GATES, feedforward=True, **options)[0]
             return out, time.perf_counter() - t
 
         def level_3(circs, seed):
             t = time.perf_counter()
-            found = [P.plain(c, seed)[0] for c in circs]
+            found = [(F.level_3(c, seed, True) if in_order else P.plain(c, seed))[0] for c in circs]
             s = time.perf_counter() - t
             return min(found, key=lambda c: timed(c)["ns"]), s
 
@@ -222,7 +239,7 @@ def job(args):
         return {"key": key, "seed": seed, "error": f"{type(e).__name__}: {e}"[:300], "traceback": traceback.format_exc()[-1500:]}
 
 
-def run(workers, only=None):
+def run(workers, only=None, work=job):
     import multiprocessing as mp
     from concurrent.futures import ProcessPoolExecutor, as_completed
     for name in ("SUPEROPT_THREADS", "RAYON_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
@@ -234,7 +251,7 @@ def run(workers, only=None):
     todo = [(c["key"], s) for s in SEEDS for c in sorted(D.listed(), key=lambda c: -c["ops"]) if (c["key"], s) not in done and (not only or c["key"] in only)]
     t0 = time.time()
     with open(RAW, "a") as fh, ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn")) as pool:
-        for n, f in enumerate(as_completed([pool.submit(job, a) for a in todo]), 1):
+        for n, f in enumerate(as_completed([pool.submit(work, a) for a in todo]), 1):
             r = f.result()
             fh.write(json.dumps(r) + "\n")
             fh.flush()
@@ -303,7 +320,10 @@ def main():
     ap.add_argument("--qlin")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--sorted", action="store_true", help="the repetition with every compiler's circuit in time order")
     a = ap.parse_args()
+    if a.sorted:
+        use_sorted()
     if a.part == "select":
         select(a.circuits, os.path.abspath(a.qlin))
     elif a.part == "programs":
@@ -312,7 +332,7 @@ def main():
         with tarfile.open(D.INPUTS) as tar:
             tar.extractall(P.CKPT, filter="data")
     elif a.part == "run":
-        run(a.workers, a.only)
+        run(a.workers, a.only, sorted_job if a.sorted else job)
     else:
         summary()
 

@@ -51,6 +51,15 @@ def _measure(mapped):
     return out, d
 
 
+def _measure_ibm(mapped):
+    """The same by IBM's schedule, in time order (feedforward_time.fastest): for circuits with a conditional."""
+    import hardware as hw
+    from superopt.feedforward_time import fastest
+    out, d = fastest(mapped, hw.TARGET)
+    out._layout = mapped._layout
+    return out, d
+
+
 def compile_arm(arm, pre, seed):
     """(circuit, seconds on the device, report) of one arm."""
     import hardware as hw

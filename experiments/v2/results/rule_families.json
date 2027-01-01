@@ -1,0 +1,1307 @@
+{
+ "circuits": 264,
+ "errors": [],
+ "groups": {
+  "all": {
+   "circuits": 264,
+   "cut": {
+    "all": [
+     19.22,
+     2.22
+    ],
+    "fixed angles": [
+     15.76,
+     1.84
+    ],
+    "none": [
+     7.75,
+     1.08
+    ],
+    "only CX removed": [
+     12.89,
+     1.8
+    ],
+    "only CX to feed-forward": [
+     8.31,
+     1.24
+    ],
+    "only conditional removed": [
+     8.32,
+     1.24
+    ],
+    "only copy removed": [
+     8.26,
+     1.24
+    ],
+    "only feed-forward to CX": [
+     8.94,
+     1.32
+    ],
+    "only measurement removed": [
+     8.26,
+     1.24
+    ],
+    "only measurement to copy": [
+     8.27,
+     1.24
+    ],
+    "only one-qubit gates": [
+     8.3,
+     1.24
+    ],
+    "only rearranged": [
+     14.41,
+     1.89
+    ],
+    "only rearranged + CX removed": [
+     18.3,
+     2.18
+    ],
+    "only rearranged + CX removed + feed-forward to CX": [
+     19.11,
+     2.21
+    ],
+    "only rearranged + CX removed + feed-forward to CX + conditional removed": [
+     19.12,
+     2.21
+    ],
+    "only reset removed": [
+     8.27,
+     1.24
+    ],
+    "only reset to conditional": [
+     8.24,
+     1.24
+    ],
+    "without CX removed": [
+     15.52,
+     1.96
+    ],
+    "without CX to feed-forward": [
+     19.18,
+     2.21
+    ],
+    "without conditional removed": [
+     19.2,
+     2.23
+    ],
+    "without copy removed": [
+     19.22,
+     2.22
+    ],
+    "without feed-forward to CX": [
+     18.68,
+     2.18
+    ],
+    "without measurement removed": [
+     19.22,
+     2.22
+    ],
+    "without measurement to copy": [
+     19.22,
+     2.22
+    ],
+    "without one-qubit gates": [
+     19.13,
+     2.22
+    ],
+    "without rearranged": [
+     14.01,
+     1.88
+    ],
+    "without reset removed": [
+     19.26,
+     2.22
+    ],
+    "without reset to conditional": [
+     19.27,
+     2.22
+    ]
+   },
+   "families": {
+    "measurement to copy": {
+     "gains_alone": [
+      0.52,
+      0.7
+     ],
+     "lost_without": [
+      0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       0.52,
+       1.02
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      3,
+      0
+     ]
+    },
+    "measurement removed": {
+     "gains_alone": [
+      0.5,
+      0.7
+     ],
+     "lost_without": [
+      0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       0.5,
+       1.02
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      2,
+      0
+     ]
+    },
+    "reset to conditional": {
+     "gains_alone": [
+      0.48,
+      0.7
+     ],
+     "lost_without": [
+      -0.05,
+      0.12
+     ],
+     "wide": [
+      [
+       0.48,
+       1.02
+      ],
+      [
+       -0.05,
+       0.17
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      16,
+      18
+     ]
+    },
+    "reset removed": {
+     "gains_alone": [
+      0.51,
+      0.7
+     ],
+     "lost_without": [
+      -0.04,
+      0.08
+     ],
+     "wide": [
+      [
+       0.51,
+       1.02
+      ],
+      [
+       -0.04,
+       0.11
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      4,
+      1
+     ]
+    },
+    "feed-forward to CX": {
+     "gains_alone": [
+      1.19,
+      0.91
+     ],
+     "lost_without": [
+      0.54,
+      0.61
+     ],
+     "wide": [
+      [
+       1.19,
+       1.32
+      ],
+      [
+       0.54,
+       0.88
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      10,
+      34
+     ]
+    },
+    "conditional removed": {
+     "gains_alone": [
+      0.57,
+      0.7
+     ],
+     "lost_without": [
+      0.02,
+      0.14
+     ],
+     "wide": [
+      [
+       0.57,
+       1.02
+      ],
+      [
+       0.02,
+       0.2
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      6,
+      5
+     ]
+    },
+    "CX to feed-forward": {
+     "gains_alone": [
+      0.56,
+      0.71
+     ],
+     "lost_without": [
+      0.04,
+      0.14
+     ],
+     "wide": [
+      [
+       0.56,
+       1.04
+      ],
+      [
+       0.04,
+       0.21
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      18,
+      28
+     ]
+    },
+    "CX removed": {
+     "gains_alone": [
+      5.14,
+      1.31
+     ],
+     "lost_without": [
+      3.7,
+      0.77
+     ],
+     "wide": [
+      [
+       5.14,
+       1.91
+      ],
+      [
+       3.7,
+       1.11
+      ]
+     ],
+     "matters": true,
+     "circuits_changed": [
+      179,
+      183
+     ]
+    },
+    "copy removed": {
+     "gains_alone": [
+      0.5,
+      0.7
+     ],
+     "lost_without": [
+      0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       0.5,
+       1.02
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      2,
+      0
+     ]
+    },
+    "one-qubit gates": {
+     "gains_alone": [
+      0.55,
+      0.71
+     ],
+     "lost_without": [
+      0.09,
+      0.25
+     ],
+     "wide": [
+      [
+       0.55,
+       1.03
+      ],
+      [
+       0.09,
+       0.37
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      37,
+      81
+     ]
+    },
+    "rearranged": {
+     "gains_alone": [
+      6.66,
+      1.6
+     ],
+     "lost_without": [
+      5.21,
+      1.21
+     ],
+     "wide": [
+      [
+       6.66,
+       2.33
+      ],
+      [
+       5.21,
+       1.75
+      ]
+     ],
+     "matters": true,
+     "circuits_changed": [
+      198,
+      195
+     ]
+    }
+   }
+  },
+  "with conditionals": {
+   "circuits": 77,
+   "cut": {
+    "all": [
+     14.63,
+     4.38
+    ],
+    "fixed angles": [
+     12.64,
+     3.86
+    ],
+    "none": [
+     3.93,
+     1.51
+    ],
+    "only CX removed": [
+     8.6,
+     3.19
+    ],
+    "only CX to feed-forward": [
+     6.06,
+     2.75
+    ],
+    "only conditional removed": [
+     5.89,
+     2.71
+    ],
+    "only copy removed": [
+     5.66,
+     2.72
+    ],
+    "only feed-forward to CX": [
+     8.0,
+     3.2
+    ],
+    "only measurement removed": [
+     5.66,
+     2.72
+    ],
+    "only measurement to copy": [
+     5.72,
+     2.71
+    ],
+    "only one-qubit gates": [
+     5.92,
+     2.75
+    ],
+    "only rearranged": [
+     9.77,
+     3.53
+    ],
+    "only rearranged + CX removed": [
+     11.73,
+     3.87
+    ],
+    "only rearranged + CX removed + feed-forward to CX": [
+     14.56,
+     4.31
+    ],
+    "only rearranged + CX removed + feed-forward to CX + conditional removed": [
+     14.6,
+     4.3
+    ],
+    "only reset removed": [
+     5.7,
+     2.72
+    ],
+    "only reset to conditional": [
+     5.61,
+     2.72
+    ],
+    "without CX removed": [
+     13.05,
+     3.98
+    ],
+    "without CX to feed-forward": [
+     14.68,
+     4.34
+    ],
+    "without conditional removed": [
+     14.55,
+     4.41
+    ],
+    "without copy removed": [
+     14.63,
+     4.38
+    ],
+    "without feed-forward to CX": [
+     12.77,
+     3.97
+    ],
+    "without measurement removed": [
+     14.63,
+     4.38
+    ],
+    "without measurement to copy": [
+     14.63,
+     4.38
+    ],
+    "without one-qubit gates": [
+     14.56,
+     4.35
+    ],
+    "without rearranged": [
+     12.53,
+     3.9
+    ],
+    "without reset removed": [
+     14.76,
+     4.36
+    ],
+    "without reset to conditional": [
+     14.86,
+     4.36
+    ]
+   },
+   "families": {
+    "measurement to copy": {
+     "gains_alone": [
+      1.78,
+      2.41
+     ],
+     "lost_without": [
+      0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       1.78,
+       3.54
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      3,
+      0
+     ]
+    },
+    "measurement removed": {
+     "gains_alone": [
+      1.72,
+      2.41
+     ],
+     "lost_without": [
+      0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       1.72,
+       3.54
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      2,
+      0
+     ]
+    },
+    "reset to conditional": {
+     "gains_alone": [
+      1.68,
+      2.43
+     ],
+     "lost_without": [
+      -0.23,
+      0.39
+     ],
+     "wide": [
+      [
+       1.68,
+       3.56
+      ],
+      [
+       -0.23,
+       0.57
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      15,
+      16
+     ]
+    },
+    "reset removed": {
+     "gains_alone": [
+      1.76,
+      2.41
+     ],
+     "lost_without": [
+      -0.14,
+      0.27
+     ],
+     "wide": [
+      [
+       1.76,
+       3.54
+      ],
+      [
+       -0.14,
+       0.4
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      4,
+      1
+     ]
+    },
+    "feed-forward to CX": {
+     "gains_alone": [
+      4.07,
+      3.06
+     ],
+     "lost_without": [
+      1.85,
+      2.09
+     ],
+     "wide": [
+      [
+       4.07,
+       4.49
+      ],
+      [
+       1.85,
+       3.06
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      10,
+      27
+     ]
+    },
+    "conditional removed": {
+     "gains_alone": [
+      1.95,
+      2.42
+     ],
+     "lost_without": [
+      0.08,
+      0.48
+     ],
+     "wide": [
+      [
+       1.95,
+       3.55
+      ],
+      [
+       0.08,
+       0.71
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      6,
+      5
+     ]
+    },
+    "CX to feed-forward": {
+     "gains_alone": [
+      2.13,
+      2.43
+     ],
+     "lost_without": [
+      -0.05,
+      0.46
+     ],
+     "wide": [
+      [
+       2.13,
+       3.56
+      ],
+      [
+       -0.05,
+       0.68
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      16,
+      18
+     ]
+    },
+    "CX removed": {
+     "gains_alone": [
+      4.67,
+      2.83
+     ],
+     "lost_without": [
+      1.58,
+      1.05
+     ],
+     "wide": [
+      [
+       4.67,
+       4.15
+      ],
+      [
+       1.58,
+       1.54
+      ]
+     ],
+     "matters": true,
+     "circuits_changed": [
+      42,
+      42
+     ]
+    },
+    "copy removed": {
+     "gains_alone": [
+      1.72,
+      2.41
+     ],
+     "lost_without": [
+      0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       1.72,
+       3.54
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      2,
+      0
+     ]
+    },
+    "one-qubit gates": {
+     "gains_alone": [
+      1.98,
+      2.43
+     ],
+     "lost_without": [
+      0.06,
+      0.74
+     ],
+     "wide": [
+      [
+       1.98,
+       3.57
+      ],
+      [
+       0.06,
+       1.08
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      13,
+      17
+     ]
+    },
+    "rearranged": {
+     "gains_alone": [
+      5.84,
+      3.02
+     ],
+     "lost_without": [
+      2.1,
+      1.28
+     ],
+     "wide": [
+      [
+       5.84,
+       4.44
+      ],
+      [
+       2.1,
+       1.89
+      ]
+     ],
+     "matters": true,
+     "circuits_changed": [
+      52,
+      48
+     ]
+    }
+   }
+  },
+  "without conditionals": {
+   "circuits": 187,
+   "cut": {
+    "all": [
+     21.11,
+     2.55
+    ],
+    "fixed angles": [
+     17.05,
+     2.05
+    ],
+    "none": [
+     9.33,
+     1.34
+    ],
+    "only CX removed": [
+     14.66,
+     2.15
+    ],
+    "only CX to feed-forward": [
+     9.24,
+     1.33
+    ],
+    "only conditional removed": [
+     9.33,
+     1.34
+    ],
+    "only copy removed": [
+     9.33,
+     1.34
+    ],
+    "only feed-forward to CX": [
+     9.33,
+     1.34
+    ],
+    "only measurement removed": [
+     9.33,
+     1.34
+    ],
+    "only measurement to copy": [
+     9.33,
+     1.34
+    ],
+    "only one-qubit gates": [
+     9.28,
+     1.33
+    ],
+    "only rearranged": [
+     16.33,
+     2.21
+    ],
+    "only rearranged + CX removed": [
+     21.01,
+     2.55
+    ],
+    "only rearranged + CX removed + feed-forward to CX": [
+     20.98,
+     2.55
+    ],
+    "only rearranged + CX removed + feed-forward to CX + conditional removed": [
+     20.98,
+     2.55
+    ],
+    "only reset removed": [
+     9.33,
+     1.34
+    ],
+    "only reset to conditional": [
+     9.32,
+     1.33
+    ],
+    "without CX removed": [
+     16.54,
+     2.24
+    ],
+    "without CX to feed-forward": [
+     21.04,
+     2.54
+    ],
+    "without conditional removed": [
+     21.11,
+     2.55
+    ],
+    "without copy removed": [
+     21.11,
+     2.55
+    ],
+    "without feed-forward to CX": [
+     21.11,
+     2.55
+    ],
+    "without measurement removed": [
+     21.11,
+     2.55
+    ],
+    "without measurement to copy": [
+     21.11,
+     2.55
+    ],
+    "without one-qubit gates": [
+     21.01,
+     2.55
+    ],
+    "without rearranged": [
+     14.62,
+     2.14
+    ],
+    "without reset removed": [
+     21.11,
+     2.55
+    ],
+    "without reset to conditional": [
+     21.09,
+     2.54
+    ]
+   },
+   "families": {
+    "measurement to copy": {
+     "gains_alone": [
+      0.0,
+      0.0
+     ],
+     "lost_without": [
+      0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      0,
+      0
+     ]
+    },
+    "measurement removed": {
+     "gains_alone": [
+      0.0,
+      0.0
+     ],
+     "lost_without": [
+      0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      0,
+      0
+     ]
+    },
+    "reset to conditional": {
+     "gains_alone": [
+      -0.01,
+      0.02
+     ],
+     "lost_without": [
+      0.02,
+      0.05
+     ],
+     "wide": [
+      [
+       -0.01,
+       0.03
+      ],
+      [
+       0.02,
+       0.07
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      1,
+      2
+     ]
+    },
+    "reset removed": {
+     "gains_alone": [
+      0.0,
+      0.0
+     ],
+     "lost_without": [
+      0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      0,
+      0
+     ]
+    },
+    "feed-forward to CX": {
+     "gains_alone": [
+      0.0,
+      0.0
+     ],
+     "lost_without": [
+      -0.0,
+      0.04
+     ],
+     "wide": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       0.06
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      0,
+      7
+     ]
+    },
+    "conditional removed": {
+     "gains_alone": [
+      0.0,
+      0.0
+     ],
+     "lost_without": [
+      -0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      0,
+      0
+     ]
+    },
+    "CX to feed-forward": {
+     "gains_alone": [
+      -0.09,
+      0.12
+     ],
+     "lost_without": [
+      0.07,
+      0.08
+     ],
+     "wide": [
+      [
+       -0.09,
+       0.18
+      ],
+      [
+       0.07,
+       0.12
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      2,
+      10
+     ]
+    },
+    "CX removed": {
+     "gains_alone": [
+      5.33,
+      1.46
+     ],
+     "lost_without": [
+      4.57,
+      0.97
+     ],
+     "wide": [
+      [
+       5.33,
+       2.12
+      ],
+      [
+       4.57,
+       1.41
+      ]
+     ],
+     "matters": true,
+     "circuits_changed": [
+      137,
+      141
+     ]
+    },
+    "copy removed": {
+     "gains_alone": [
+      0.0,
+      0.0
+     ],
+     "lost_without": [
+      0.0,
+      0.0
+     ],
+     "wide": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      0,
+      0
+     ]
+    },
+    "one-qubit gates": {
+     "gains_alone": [
+      -0.04,
+      0.12
+     ],
+     "lost_without": [
+      0.09,
+      0.2
+     ],
+     "wide": [
+      [
+       -0.04,
+       0.17
+      ],
+      [
+       0.09,
+       0.29
+      ]
+     ],
+     "matters": false,
+     "circuits_changed": [
+      24,
+      64
+     ]
+    },
+    "rearranged": {
+     "gains_alone": [
+      7.0,
+      1.9
+     ],
+     "lost_without": [
+      6.49,
+      1.59
+     ],
+     "wide": [
+      [
+       7.0,
+       2.77
+      ],
+      [
+       6.49,
+       2.31
+      ]
+     ],
+     "matters": true,
+     "circuits_changed": [
+      146,
+      147
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "outputs": 7656,
+  "not_legal": [],
+  "simulated": 3163,
+  "above_1e-9": [
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "all"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "none"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "fixed angles"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without measurement to copy"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without measurement removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without reset to conditional"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without reset removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without feed-forward to CX"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without conditional removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without CX to feed-forward"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without CX removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without copy removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without one-qubit gates"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "without rearranged"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only measurement to copy"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only measurement removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only reset to conditional"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only reset removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only feed-forward to CX"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only conditional removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only CX to feed-forward"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only CX removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only copy removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only one-qubit gates"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only rearranged"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only rearranged + CX removed"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only rearranged + CX removed + feed-forward to CX"
+   ],
+   [
+    "dynamic_bqcp_bqcp_random_7_1",
+    "only rearranged + CX removed + feed-forward to CX + conditional removed"
+   ]
+  ]
+ }
+}
